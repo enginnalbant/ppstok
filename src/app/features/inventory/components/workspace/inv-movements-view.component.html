@@ -1,0 +1,146 @@
+<div class="flex flex-col gap-4">
+  <app-inv-movements-top
+    [inQty]="periodTotals().inQty"
+    [outQty]="periodTotals().outQty"
+    [slipCount]="periodTotals().slipCount"
+    [ledgerCount]="periodTotals().ledgerCount" />
+
+  <!-- SEGMENTED MODE SWITCHER, SUMMARY PILLS & PASTEL ACTIONS -->
+  <div class="flex flex-wrap items-center justify-between gap-2.5">
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="flex items-center p-1 rounded-xl border border-slate-200 bg-slate-100/80">
+        <button type="button" (click)="mode.set('slips')"
+                [class.bg-white]="mode() === 'slips'" [class.text-slate-950]="mode() === 'slips'" [class.shadow-xs]="mode() === 'slips'"
+                [class.text-slate-600]="mode() !== 'slips'"
+                class="px-3 py-1.5 text-xs font-semibold rounded-lg cursor-pointer whitespace-nowrap">
+          Fiş & Fiziksel Hareketler ({{ periodTotals().slipCount }})
+        </button>
+        <button type="button" (click)="mode.set('ledger')"
+                [class.bg-white]="mode() === 'ledger'" [class.text-slate-950]="mode() === 'ledger'" [class.shadow-xs]="mode() === 'ledger'"
+                [class.text-slate-600]="mode() !== 'ledger'"
+                class="px-3 py-1.5 text-xs font-semibold rounded-lg cursor-pointer whitespace-nowrap">
+          Denetim Defteri ({{ periodTotals().ledgerCount }})
+        </button>
+      </div>
+      <div class="hidden sm:flex items-center gap-1.5 text-[11px] font-mono tabular-nums">
+        <span class="px-2.5 py-1 rounded-full border border-emerald-200 bg-emerald-50 text-emerald-700 font-semibold">Giriş +{{ periodTotals().inQty | number }}</span>
+        <span class="px-2.5 py-1 rounded-full border border-rose-200 bg-rose-50 text-rose-700 font-semibold">Çıkış/Fire -{{ periodTotals().outQty | number }}</span>
+        <span class="px-2.5 py-1 rounded-full border border-slate-200 bg-white text-slate-700 font-semibold">Net {{ periodTotals().netDelta > 0 ? '+' : '' }}{{ periodTotals().netDelta | number }}</span>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 relative">
+      <button type="button" (click)="showColumnsMenu.set(!showColumnsMenu())"
+              class="px-3 py-1.5 text-xs font-medium rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer flex items-center gap-1 whitespace-nowrap">
+        <mat-icon class="text-[15px]">view_column</mat-icon><span>Sütunları Düzenle</span>
+      </button>
+      @if (showColumnsMenu()) {
+        <div class="absolute right-0 top-10 z-30 w-48 rounded-2xl border border-slate-200 bg-white shadow-lg p-3 flex flex-col gap-2 text-xs">
+          <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Tablo Sütunları</div>
+          <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" [checked]="showBalanceCol()" (change)="showBalanceCol.set(!showBalanceCol())"><span>Önceki → Sonraki</span></label>
+          <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" [checked]="showNotesCol()" (change)="showNotesCol.set(!showNotesCol())"><span>Notlar</span></label>
+        </div>
+      }
+      <button type="button" (click)="dash.setSubView('receipts')"
+              class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 cursor-pointer flex items-center gap-1.5 whitespace-nowrap">
+        <mat-icon class="text-[15px] text-slate-600">receipt_long</mat-icon><span>Fişleri Gör</span>
+      </button>
+      <button type="button" (click)="openBulkWizard()"
+              class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-indigo-200 bg-indigo-50/90 hover:bg-indigo-100/80 text-indigo-900 cursor-pointer flex items-center gap-1 whitespace-nowrap">
+        <mat-icon class="text-[15px] text-indigo-600">bolt</mat-icon><span>Toplu Hareket Girişi</span>
+      </button>
+      <button type="button" (click)="movements.openStokHareketiModal()"
+              class="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xs cursor-pointer flex items-center gap-1 whitespace-nowrap">
+        <mat-icon class="text-[15px]">add</mat-icon><span>Yeni Fiş / Hareket</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SMART FILTER PANEL -->
+  <div class="flex flex-wrap items-end gap-2.5 p-3.5 rounded-2xl border border-slate-200/80 bg-white shadow-2xs">
+    <div class="min-w-[200px] flex-1">
+      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Malzeme / Stok Kartı</label>
+      <select [ngModel]="movements.stockMovementProductCodeFilter()" (ngModelChange)="onProductFilterChange($event)"
+              class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+        <option value="">Tüm Malzemeler / Stoklar</option>
+        @for (st of movements.store.stokKartlari(); track st.id) { <option [value]="st.productCode">{{ st.productCode }} — {{ st.productName }}</option> }
+      </select>
+    </div>
+
+    @if (mode() === 'slips') {
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Fiş / Hareket Türü</label>
+        <select [ngModel]="movements.stockMovementTypeFilter()" (ngModelChange)="movements.stockMovementTypeFilter.set($event)"
+                class="px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+          <option value="">Tüm İşlemler</option>
+          <option value="Giriş">Giriş (Alım)</option>
+          <option value="Çıkış">Çıkış</option>
+          <option value="Düzeltme">Düzeltme (Sayım)</option>
+          <option value="İade">İade</option>
+          <option value="Fire/Hurda">Fire / Hurda</option>
+          <option value="Transfer">Depo Transferi</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Başlangıç</label>
+        <input type="date" [ngModel]="movements.stockMovementDateFrom()" (ngModelChange)="movements.stockMovementDateFrom.set($event)" class="px-2.5 py-2 text-xs font-mono rounded-xl border border-slate-200 bg-slate-50/50">
+      </div>
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Bitiş</label>
+        <input type="date" [ngModel]="movements.stockMovementDateTo()" (ngModelChange)="movements.stockMovementDateTo.set($event)" class="px-2.5 py-2 text-xs font-mono rounded-xl border border-slate-200 bg-slate-50/50">
+      </div>
+    } @else {
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Defter İşlemi</label>
+        <select [ngModel]="opFilter()" (ngModelChange)="opFilter.set($event)" class="px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+          <option value="ALL">Tümü</option><option value="RECEIVE">Giriş (RECEIVE)</option><option value="ISSUE">Çıkış (ISSUE)</option>
+          <option value="TRANSFER">Transfer</option><option value="ADJUST">Düzeltme (ADJUST)</option><option value="RECONCILE">Mutabakat</option><option value="RESERVE">Rezervasyon</option>
+        </select>
+      </div>
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Başlangıç</label>
+        <input type="date" [ngModel]="dateFrom()" (ngModelChange)="dateFrom.set($event)" class="px-2.5 py-2 text-xs font-mono rounded-xl border border-slate-200 bg-slate-50/50">
+      </div>
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Bitiş</label>
+        <input type="date" [ngModel]="dateTo()" (ngModelChange)="dateTo.set($event)" class="px-2.5 py-2 text-xs font-mono rounded-xl border border-slate-200 bg-slate-50/50">
+      </div>
+    }
+
+    <div>
+      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Hızlı Dönem</label>
+      <select [ngModel]="datePreset()" (ngModelChange)="applyDatePreset($event)" class="px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+        <option value="all">Tüm Zamanlar</option><option value="today">Bugün</option><option value="7d">Son 7 Gün</option><option value="30d">Son 30 Gün</option>
+      </select>
+    </div>
+
+    <div class="flex items-center gap-1.5">
+      <button type="button" (click)="exportExcelCsv()" class="px-3 py-2 text-xs font-semibold rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer flex items-center gap-1 whitespace-nowrap">
+        <mat-icon class="text-[15px]">table_view</mat-icon><span>Excel İndir</span>
+      </button>
+      <button type="button" (click)="exportPdfReport()" class="px-3 py-2 text-xs font-semibold rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 cursor-pointer flex items-center gap-1 whitespace-nowrap">
+        <mat-icon class="text-[15px]">picture_as_pdf</mat-icon><span>PDF Rapor</span>
+      </button>
+    </div>
+  </div>
+
+  @if (movements.activeFilteredStock(); as activeSt) {
+    <div class="px-4 py-2.5 rounded-2xl border border-emerald-200 bg-emerald-50/50 flex flex-wrap items-center justify-between gap-3 text-xs">
+      <div class="flex items-center gap-2.5">
+        <span class="font-mono font-bold text-slate-950">{{ activeSt.productCode }}</span><span aria-hidden="true">·</span>
+        <span class="font-semibold text-slate-900">{{ activeSt.productName }}</span><span aria-hidden="true">·</span>
+        <span class="font-mono tabular-nums text-slate-600">Kayıtlı Stok: {{ activeSt.initialQty | number }} {{ activeSt.unit }}</span>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" (click)="dash.openInspect(activeSt.id)" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-800 cursor-pointer">Kartı İncele</button>
+        <button type="button" (click)="onProductFilterChange('')" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 cursor-pointer">Filtreyi Temizle</button>
+      </div>
+    </div>
+  }
+
+  @if (mode() === 'slips') {
+    <app-stok-hareketleri-table [showBalance]="showBalanceCol()" [showNotes]="showNotesCol()" />
+  } @else {
+    <app-inv-ledger-table [entries]="entries()" />
+  }
+</div>

@@ -1,0 +1,14 @@
+[package]
+name = "siparis-wasm"
+version = "0.2.0"
+edition = "2021"
+description = "WebAssembly C-ABI bridge for siparis-domain"
+
+[lib]
+name = "siparis_engine"
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+siparis-domain = { path = "../siparis-domain" }
+product-intelligence-core = { path = "../product-intelligence-core" }
+serde_json = "1.0"

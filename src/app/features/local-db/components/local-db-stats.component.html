@@ -1,0 +1,102 @@
+<div class="flex flex-col gap-6">
+  <div class="border-b border-zinc-200 pb-4 flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h2 class="text-xl font-display font-black tracking-tight text-zinc-900">Veritabanı Genel Durumu</h2>
+      <p class="text-xs text-zinc-400 font-medium">Depolama alanı doluluğu, sağlık skoru, JSON yedekleme ve tablo boyutları.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button (click)="localDb.exportToJson()"
+              class="py-2 px-3.5 bg-emerald-50 border border-emerald-200 hover:bg-emerald-100/70 text-emerald-700 rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer active:scale-95">
+        <mat-icon class="text-emerald-600 text-sm">download</mat-icon>
+        <span>JSON Yedek İndir</span>
+      </button>
+      <label class="py-2 px-3.5 bg-indigo-50 border border-indigo-200 hover:bg-indigo-100/70 text-indigo-700 rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer active:scale-95">
+        <mat-icon class="text-indigo-600 text-sm">upload</mat-icon>
+        <span>JSON Yedek Yükle</span>
+        <input type="file" accept=".json,application/json" (change)="localDb.importFromJson($event)" class="hidden">
+      </label>
+      <button (click)="localDb.resetDatabase()"
+              class="py-2 px-3.5 bg-rose-50 border border-rose-200 hover:bg-rose-100/70 text-rose-700 rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 cursor-pointer active:scale-95">
+        <mat-icon class="text-rose-600 text-sm">restart_alt</mat-icon>
+        <span>Tüm Veritabanını Sıfırla (Temizle)</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- GAUGES -->
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <!-- Health Card -->
+    <div class="p-5 bg-zinc-50 border border-zinc-200/80 rounded-2xl flex items-center gap-4">
+      <div class="w-12 h-12 rounded-xl flex items-center justify-center text-white font-black font-display shrink-0"
+           [class.bg-emerald-500]="localDb.dbStorageStatsComputed().healthScore >= 90"
+           [class.bg-amber-500]="localDb.dbStorageStatsComputed().healthScore < 90 && localDb.dbStorageStatsComputed().healthScore >= 60"
+           [class.bg-rose-500]="localDb.dbStorageStatsComputed().healthScore < 60">
+        {{ localDb.dbStorageStatsComputed().healthScore }}%
+      </div>
+      <div>
+        <h4 class="font-semibold text-xs text-zinc-800">Veritabanı Sağlık Skoru</h4>
+        <p class="text-[10px] text-zinc-400 mt-0.5 leading-relaxed">Referans bütünlüğü, veri tipleri ve boş alanların puanı.</p>
+      </div>
+    </div>
+
+    <!-- Storage Size Card -->
+    <div class="p-5 bg-zinc-50 border border-zinc-200/80 rounded-2xl flex items-center gap-4">
+      <div class="w-12 h-12 bg-indigo-500 rounded-xl text-white flex items-center justify-center shrink-0">
+        <mat-icon>sd_card</mat-icon>
+      </div>
+      <div>
+        <h4 class="font-semibold text-xs text-zinc-800">{{ localDb.dbStorageStatsComputed().totalKB }} KB</h4>
+        <p class="text-[10px] text-zinc-400 mt-0.5 leading-relaxed">Tarayıcı local storage üzerinde işgal edilen tahmini disk boyutu.</p>
+      </div>
+    </div>
+
+    <!-- Quota Utilization -->
+    <div class="p-5 bg-zinc-50 border border-zinc-200/80 rounded-2xl flex flex-col justify-center gap-2">
+      <div class="flex justify-between items-center text-xs font-semibold text-zinc-800">
+        <span>Limit Kullanımı (5MB)</span>
+        <span class="text-indigo-600">{{ localDb.dbStorageStatsComputed().quotaPercentage }}%</span>
+      </div>
+      <div class="w-full bg-zinc-200 h-2 rounded-full overflow-hidden">
+        <div class="bg-indigo-600 h-full rounded-full transition-all duration-500" [style.width.%]="localDb.dbStorageStatsComputed().quotaPercentage"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TABLE STATS GRID -->
+  <div class="flex flex-col gap-3">
+    <h3 class="text-xs font-mono font-bold tracking-wider text-zinc-500 uppercase">YEREL TABLO DETAYLARI</h3>
+    <div class="bg-white border border-zinc-200 rounded-2xl overflow-hidden shadow-sm">
+      <table class="w-full text-left text-xs">
+        <thead class="bg-zinc-50 text-zinc-500 font-semibold border-b border-zinc-200">
+          <tr>
+            <th class="p-4">Tablo Adı</th>
+            <th class="p-4">Kayıt (Satır) Sayısı</th>
+            <th class="p-4">Dosya Boyutu</th>
+            <th class="p-4 text-right">Durum</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-zinc-200">
+          @for (tab of localDb.dbStorageStatsComputed().tableStats; track tab.key) {
+            <tr class="hover:bg-zinc-50/50">
+              <td class="p-4 font-semibold text-zinc-800 flex items-center gap-2">
+                <span class="w-1.5 h-1.5 rounded-full bg-zinc-500"></span>
+                {{ tab.label }}
+              </td>
+              <td class="p-4 font-mono text-zinc-600">{{ tab.rowCount }} satır</td>
+              <td class="p-4 font-mono text-zinc-600">{{ tab.sizeKB }} KB</td>
+              <td class="p-4 text-right">
+                <span class="px-2.5 py-1 text-[10px] font-mono font-bold uppercase rounded-md"
+                      [class.bg-emerald-50]="tab.rowCount > 0"
+                      [class.text-emerald-700]="tab.rowCount > 0"
+                      [class.bg-zinc-100]="tab.rowCount === 0"
+                      [class.text-zinc-500]="tab.rowCount === 0">
+                  {{ tab.rowCount > 0 ? 'AKTİF' : 'BOŞ' }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

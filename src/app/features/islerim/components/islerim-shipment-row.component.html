@@ -1,0 +1,146 @@
+@let s = shipment();
+<!-- Tracking Number / ID -->
+<td class="p-4 pl-6">
+  <div class="flex items-center gap-1.5">
+    @if (s.isExcelImport) {
+      <span class="px-1.5 py-0.5 bg-emerald-50 text-emerald-800 border border-emerald-200 rounded text-[8px] font-black tracking-wider">PORTAL</span>
+    } @else {
+      <span class="px-1.5 py-0.5 bg-zinc-100 text-zinc-800 border border-zinc-200 rounded text-[8px] font-bold tracking-wider">MANUEL</span>
+    }
+    <span class="font-mono font-extrabold text-zinc-900 bg-zinc-100/80 px-2 py-0.5 rounded text-[11px]">{{ s.trackingNo }}</span>
+  </div>
+</td>
+
+<!-- Recipient / Driver -->
+<td class="p-4">
+  <div class="flex flex-col gap-0.5">
+    @if (s.isExcelImport) {
+      <span class="font-bold text-zinc-900 font-sans text-xs flex items-center gap-1">
+        <mat-icon class="text-xs text-zinc-400">person</mat-icon>
+        {{ s.driverName || 'Belirtilmedi' }}
+      </span>
+    } @else {
+      <span class="font-bold text-zinc-800 font-sans text-xs flex items-center gap-1">
+        <mat-icon class="text-xs text-zinc-400">person</mat-icon>
+        {{ s.driverName || 'Belirtilmedi' }}
+      </span>
+      @if (s.driverPhone) {
+        <span class="text-[10px] text-zinc-500 font-mono flex items-center gap-0.5">
+          <mat-icon class="text-[9px] text-zinc-400">phone</mat-icon>
+          {{ s.driverPhone }}
+        </span>
+      }
+    }
+  </div>
+</td>
+
+<!-- Shipping Address with Interactive International Toggle Badge -->
+<td class="p-4 max-w-[220px]">
+  <div class="flex flex-col gap-1.5" [title]="s.destination">
+    <span class="text-zinc-800 font-medium text-[11px] line-clamp-2 leading-tight">{{ s.destination }}</span>
+    <div class="flex items-center gap-1">
+      @if (shipments.isInternationalShipment(s)) {
+        <button (click)="shipments.toggleInternational(s.id)" class="px-1.5 py-0.5 bg-purple-50 hover:bg-purple-100 text-purple-700 border border-purple-200 rounded text-[9px] font-black tracking-wide cursor-pointer flex items-center gap-0.5" title="Yurtiçi sevkiyatı olarak değiştirmek için tıklayın">
+          <mat-icon class="text-[10px] w-2.5 h-2.5">public</mat-icon>
+          YURTDIŞI SEVKİYATI
+        </button>
+      } @else {
+        <button (click)="shipments.toggleInternational(s.id)" class="px-1.5 py-0.5 bg-blue-50 hover:bg-blue-100 text-blue-700 border border-blue-200 rounded text-[9px] font-black tracking-wide cursor-pointer flex items-center gap-0.5" title="Yurtdışı sevkiyatı olarak değiştirmek için tıklayın">
+          <mat-icon class="text-[10px] w-2.5 h-2.5">home</mat-icon>
+          YURTİÇİ SEVKİYAT
+        </button>
+      }
+    </div>
+  </div>
+</td>
+
+<!-- Load details / Price -->
+<td class="p-4 max-w-[200px]" [title]="s.cargoDetails">
+  <div class="flex flex-col gap-0.5 text-zinc-700">
+    <span class="text-[11px] font-medium leading-tight">{{ s.cargoDetails }}</span>
+    @if (s.isExcelImport) {
+      <span class="text-[10px] text-zinc-400">Sipariş No: {{ s.id.replace('exp_', '') }}</span>
+    }
+  </div>
+</td>
+
+<!-- Invoice / Payment status -->
+<td class="p-4">
+  <div class="flex flex-col gap-1">
+    @if (s.isExcelImport) {
+      <div class="flex items-center gap-1">
+        <span class="px-1.5 py-0.5 bg-blue-50 text-blue-700 border border-blue-100 rounded-[4px] text-[9px] font-black uppercase">{{ s.carrierName }}</span>
+        @if (s.plateNo) {
+          <span class="px-1.5 py-0.5 bg-zinc-100 text-zinc-700 rounded-[4px] text-[9px] font-bold">Yön: {{ s.plateNo }}</span>
+        }
+      </div>
+    } @else {
+      <span class="text-[11px] font-semibold text-zinc-700 font-sans flex items-center gap-1">
+        <mat-icon class="text-xs text-zinc-400">local_shipping</mat-icon>
+        {{ s.carrierName }}
+      </span>
+      @if (s.plateNo) {
+        <span class="text-[10px] font-mono font-bold bg-zinc-100 text-zinc-600 px-1.5 py-0.5 rounded w-max mt-0.5">{{ s.plateNo }}</span>
+      }
+    }
+  </div>
+</td>
+
+<!-- Date with Elapsed Tracker Info -->
+<td class="p-4">
+  <div class="flex flex-col gap-0.5">
+    <div class="flex items-center gap-1">
+      <mat-icon class="text-[11px] text-zinc-400">calendar_today</mat-icon>
+      <span class="font-bold font-mono text-zinc-800 text-[11px]">{{ s.estimatedDeliveryDate }}</span>
+    </div>
+    @if (s.createdAt) {
+      <span class="text-[9.5px] text-zinc-500 font-medium">Eklenme: {{ s.createdAt }}</span>
+    }
+    @if (s.actualDeliveryDate) {
+      <span class="text-[10px] text-emerald-600 font-semibold font-sans flex items-center gap-0.5 mt-0.5 bg-emerald-50 px-1 py-0.5 rounded-md w-max">
+        <mat-icon class="text-[9px] w-2.5 h-2.5 flex items-center justify-center">done</mat-icon>
+        Vardı: {{ s.actualDeliveryDate }}
+      </span>
+    }
+  </div>
+</td>
+
+<!-- Delivery Status with dropdown -->
+<td class="p-4 text-center">
+  <div class="flex flex-col items-center gap-1.5">
+    <span class="px-2 py-0.5 rounded text-[9px] font-black uppercase tracking-wider"
+          [class.bg-zinc-100]="s.status === 'Açık'" [class.text-zinc-800]="s.status === 'Açık'"
+          [class.bg-amber-100]="s.status === 'Hazırlanıyor'" [class.text-amber-800]="s.status === 'Hazırlanıyor'"
+          [class.bg-indigo-100]="s.status === 'Sevk Edildi' || s.status === 'Yolda'" [class.text-indigo-800]="s.status === 'Sevk Edildi' || s.status === 'Yolda'"
+          [class.bg-emerald-100]="s.status === 'Teslim Edildi'" [class.text-emerald-800]="s.status === 'Teslim Edildi'"
+          [class.bg-sky-100]="s.status === 'Kalite Kontrolde'" [class.text-sky-800]="s.status === 'Kalite Kontrolde'"
+          [class.bg-red-100]="s.status === 'İptal Edildi'" [class.text-red-800]="s.status === 'İptal Edildi'">
+      {{ s.status }}
+    </span>
+
+    <select [value]="s.status"
+            (change)="shipments.updateShipmentStatus(s.id, $any($event.target).value)"
+            class="p-1 border border-zinc-200 rounded text-[10px] bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950 font-medium text-zinc-700 cursor-pointer"
+            id="select-status-{{ s.id }}">
+      <option value="Açık">Açık / Beklemede</option>
+      <option value="Hazırlanıyor">Hazırlanıyor</option>
+      <option value="Sevk Edildi">Sevk Edildi</option>
+      <option value="Teslim Edildi">Teslim Edildi</option>
+      <option value="Yolda">Yolda (Eski)</option>
+      <option value="Kalite Kontrolde">Kalite Kontrol (Eski)</option>
+      <option value="İptal Edildi">İptal Edildi</option>
+    </select>
+  </div>
+</td>
+
+<!-- Actions with Edit and Delete -->
+<td class="p-4 text-right">
+  <div class="flex items-center justify-end gap-1">
+    <button (click)="shipments.openEditShipmentModal(s)" class="text-zinc-400 hover:text-zinc-950 transition-colors cursor-pointer p-1.5 hover:bg-zinc-100 rounded-lg" title="Sevkiyat Bilgilerini Düzenle" id="btn-edit-shipment-{{ s.id }}">
+      <mat-icon class="text-xs">edit</mat-icon>
+    </button>
+    <button (click)="shipments.deleteShipment(s.id)" class="text-zinc-400 hover:text-red-600 transition-colors cursor-pointer p-1.5 hover:bg-rose-50 rounded-lg" title="Sevkiyatı Sil" id="btn-delete-shipment-{{ s.id }}">
+      <mat-icon class="text-xs">delete</mat-icon>
+    </button>
+  </div>
+</td>

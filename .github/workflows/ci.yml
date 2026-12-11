@@ -1,0 +1,43 @@
+name: CI Quality & Architecture Gate
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Setup Rust + wasm32 target
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt, clippy
+          targets: wasm32-unknown-unknown
+
+      - name: Install Node dependencies
+        run: npm ci
+
+      - name: Rust format, clippy, unit tests, WASM & CLI build
+        run: npm run check:rust && npm run build:wasm && npm run build:cli
+
+      - name: TypeScript typecheck & unit tests (including WASM parity)
+        run: npm run typecheck && npm test
+
+      - name: Architecture & file-size enforcement
+        run: npm run check:arch
+
+      - name: Codebase index freshness check
+        run: npm run index:check
+
+      - name: Angular production build
+        run: npm run build

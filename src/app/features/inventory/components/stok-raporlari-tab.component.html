@@ -1,0 +1,125 @@
+<section class="rounded-2xl border border-slate-200/80 bg-gradient-to-b from-slate-50/70 via-white to-slate-50/50 p-4 md:p-6 flex flex-col gap-5 shadow-xs">
+  <!-- TOP WORKSPACE COMMAND BAR -->
+  <header class="flex flex-col gap-4 border-b border-slate-200/80 pb-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-emerald-50 to-sky-100 border border-emerald-200/70 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" aria-hidden="true">
+            <path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z" fill="#d1fae5" stroke="#059669" stroke-width="1.5"/>
+            <path d="M12 2.5V12m0 0l8-5m-8 5L4 7" stroke="#0ea5e9" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h2 class="text-base md:text-lg font-bold tracking-tight text-slate-900 truncate">Stok Raporları</h2>
+          <p class="text-[11px] text-slate-500 truncate">Depo varlık değerleri, hareketsiz stok tespiti ve en hızlı tüketilen malzemeler raporu</p>
+        </div>
+      </div>
+
+      <!-- SEARCH INPUT (⌘K) -->
+      <div class="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 lg:max-w-md relative flex items-center">
+        <mat-icon class="absolute left-3 text-emerald-600 text-[18px]">auto_awesome</mat-icon>
+        <input #reportSearchInput
+               [value]="reportSearch()"
+               (input)="reportSearch.set($any($event.target).value)"
+               type="text"
+               aria-label="Stok raporlarında arama"
+               placeholder="Raporlarda arayın (ürün, SKU veya işlem türü...)"
+               class="w-full pl-9 pr-14 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-xs shadow-2xs focus:border-emerald-500 focus:outline-none transition-colors">
+        @if (reportSearch()) {
+          <button type="button" (click)="reportSearch.set('')" aria-label="Aramayı temizle"
+                  class="absolute right-10 text-slate-400 hover:text-slate-900 text-xs cursor-pointer px-1">✕</button>
+        }
+        <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-slate-500 bg-slate-100 border border-slate-200 rounded-md absolute right-2.5 pointer-events-none">⌘K</kbd>
+      </div>
+
+      <button type="button" (click)="exportExcelCsv()"
+              class="order-2 lg:order-3 px-3.5 py-2 text-xs font-semibold rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xs transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0">
+        <mat-icon class="text-[16px]">add</mat-icon>
+        <span>Yeni Rapor</span>
+      </button>
+    </div>
+
+    <!-- SUB-VIEW NAV BRIDGE (STOK RAPORLARI ACTIVE) -->
+    <nav aria-label="Stok ve rapor görünümleri" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+      <div class="inline-flex items-center gap-1 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/60">
+        @for (tab of navLinks; track tab.id) {
+          <button type="button"
+                  (click)="navigateTab(tab.id)"
+                  [attr.aria-current]="tab.id === 'reports' ? 'page' : null"
+                  [class.bg-white]="tab.id === 'reports'"
+                  [class.text-slate-950]="tab.id === 'reports'"
+                  [class.font-semibold]="tab.id === 'reports'"
+                  [class.shadow-xs]="tab.id === 'reports'"
+                  [class.border-slate-200]="tab.id === 'reports'"
+                  [class.border-transparent]="tab.id !== 'reports'"
+                  [class.text-slate-600]="tab.id !== 'reports'"
+                  class="px-3 py-1.5 text-xs rounded-xl border hover:text-slate-950 transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5">
+            <mat-icon class="text-[15px] w-4 h-4 flex items-center justify-center"
+                      [class.text-emerald-600]="tab.id === 'reports'"
+                      [class.opacity-70]="tab.id !== 'reports'">{{ tab.icon }}</mat-icon>
+            <span>{{ tab.label }}</span>
+          </button>
+        }
+      </div>
+    </nav>
+  </header>
+
+  <!-- REPORT CONTROLS BAR -->
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div>
+      <h3 class="text-base md:text-lg font-bold text-slate-900">Stok ve Envanter Raporları</h3>
+      <p class="text-xs text-slate-500">Depo maliyetleri, varlık değerleri ve devir hızı özet verileri.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" (click)="cycleRange()"
+              class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-xs font-medium text-slate-700 flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+        <mat-icon class="text-[16px] text-slate-500">calendar_today</mat-icon>
+        <span>{{ inv.stockReportRangeDays() === 0 ? 'Tüm Zamanlar' : 'Son ' + inv.stockReportRangeDays() + ' Gün' }}</span>
+      </button>
+      <button type="button" (click)="inv.exportStockReportPdf()"
+              class="px-3 py-2 rounded-xl bg-indigo-500 hover:bg-indigo-600 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap shadow-xs">
+        <mat-icon class="text-[16px]">download</mat-icon>
+        <span>PDF Rapor</span>
+      </button>
+      <button type="button" (click)="exportExcelCsv()"
+              class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+        <mat-icon class="text-[16px] text-emerald-600">table_view</mat-icon>
+        <span>Excel İndir</span>
+      </button>
+      <button type="button" (click)="showTemplatesBar.set(!showTemplatesBar())"
+              [class.bg-indigo-600]="showTemplatesBar()" [class.text-white]="showTemplatesBar()"
+              [class.bg-white]="!showTemplatesBar()" [class.text-slate-700]="!showTemplatesBar()"
+              class="px-3 py-2 rounded-xl border border-slate-200 text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap transition-colors">
+        <mat-icon class="text-[16px]">bookmarks</mat-icon>
+        <span>Şablonlar</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- PRESET REPORT TEMPLATES STRIP -->
+  @if (showTemplatesBar()) {
+    <div class="rounded-2xl border border-slate-200/80 bg-white px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 shadow-2xs">
+      <span class="text-xs font-bold text-slate-700">Hazır Rapor Şablonları</span>
+      <div class="flex flex-wrap items-center gap-2">
+        @for (tpl of templates; track tpl.id) {
+          <button type="button" (click)="setTemplate(activeTemplate() === tpl.id ? 'all' : tpl.id)"
+                  [class.bg-emerald-50]="activeTemplate() === tpl.id"
+                  [class.border-emerald-300]="activeTemplate() === tpl.id"
+                  [class.text-emerald-800]="activeTemplate() === tpl.id"
+                  [class.bg-slate-50]="activeTemplate() !== tpl.id"
+                  [class.border-slate-200]="activeTemplate() !== tpl.id"
+                  [class.text-slate-700]="activeTemplate() !== tpl.id"
+                  class="px-3 py-1.5 rounded-xl border text-[11px] font-medium hover:border-slate-300 transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap">
+            <mat-icon class="text-[15px] opacity-80">{{ tpl.icon }}</mat-icon>
+            <span>{{ tpl.title }}</span>
+          </button>
+        }
+      </div>
+    </div>
+  }
+
+  <app-stok-rapor-kpis />
+  <app-stok-rapor-middle [query]="reportSearch()" [activeTemplate]="activeTemplate()" />
+  <app-stok-rapor-bottom [query]="reportSearch()" [activeTemplate]="activeTemplate()" (selectTemplate)="setTemplate($event)" />
+  <app-inv-product-inspector />
+</section>

@@ -1,0 +1,76 @@
+<div class="space-y-4">
+  <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-2">
+      <input type="text" [value]="nodeSearch()" (input)="nodeSearch.set($any($event.target).value)"
+             placeholder="Düğüm ara (Vida, DIN 7985, Reformer...)" aria-label="Bilgi grafiği düğüm ara"
+             class="w-64 px-3 py-1.5 rounded-lg border border-slate-200 text-xs">
+      <select [value]="relationFilter()" (change)="relationFilter.set($any($event.target).value)" aria-label="İlişki tipi filtresi"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white font-mono">
+        <option value="ALL">Tüm 12 İlişki Tipi</option>
+        @for (rt of relationTypes; track rt) { <option [value]="rt">{{ rt }}</option> }
+      </select>
+    </div>
+    <span class="font-mono text-xs tabular-nums text-slate-500">{{ filteredEdges().length }} ilişki kenarı</span>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <section class="lg:col-span-8 bg-white border border-slate-200 rounded-xl overflow-hidden">
+      <div class="overflow-x-auto max-h-[480px]">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase sticky top-0">
+              <th class="py-2 px-3">Kaynak Varlık</th>
+              <th class="py-2 px-3">İlişki</th>
+              <th class="py-2 px-3">Hedef Varlık</th>
+              <th class="py-2 px-3 text-right">Güven</th>
+              <th class="py-2 px-3">Durum</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            @for (edge of filteredEdges().slice(0, 60); track edge.id) {
+              <tr (click)="selectedEdge.set(edge)" class="hover:bg-teal-50/40 cursor-pointer"
+                  [class.bg-teal-50]="selectedEdge()?.id === edge.id">
+                <td class="py-2 px-3">
+                  <div class="font-medium text-slate-900">{{ edge.sourceId }}</div>
+                  <div class="text-[10.5px] text-slate-400">{{ edge.sourceType }}</div>
+                </td>
+                <td class="py-2 px-3 font-mono text-[11px] font-semibold text-teal-800">{{ edge.relation }}</td>
+                <td class="py-2 px-3">
+                  <div class="font-medium text-slate-800">{{ edge.targetId }}</div>
+                  <div class="text-[10.5px] text-slate-400">{{ edge.targetType }}</div>
+                </td>
+                <td class="py-2 px-3 text-right font-mono tabular-nums text-slate-700">%{{ (edge.confidence * 100).toFixed(0) }}</td>
+                <td class="py-2 px-3 font-mono text-[10.5px]"
+                    [class]="edge.validationStatus === 'VERIFIED' ? 'text-emerald-700 font-semibold' : 'text-slate-500'">
+                  {{ edge.validationStatus }}
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="5" class="py-8 text-center text-slate-500">Seçilen ilişki filtresinde kenar bulunamadı.</td></tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="lg:col-span-4 bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+      <h4 class="text-sm font-semibold text-slate-900 border-b border-slate-100 pb-2">İlişki Köken Denetçisi</h4>
+      @if (selectedEdge(); as e) {
+        <dl class="space-y-2 text-xs">
+          <div class="flex justify-between"><dt class="text-slate-500">Kaynak</dt><dd class="font-semibold text-slate-900 text-right">{{ e.sourceId }}</dd></div>
+          <div class="flex justify-between"><dt class="text-slate-500">İlişki Tipi</dt><dd class="font-mono font-semibold text-teal-700">{{ e.relation }}</dd></div>
+          <div class="flex justify-between"><dt class="text-slate-500">Hedef</dt><dd class="font-semibold text-slate-900 text-right">{{ e.targetId }}</dd></div>
+          <div class="flex justify-between"><dt class="text-slate-500">Güven</dt><dd class="font-mono tabular-nums">%{{ (e.confidence * 100).toFixed(0) }}</dd></div>
+          <div class="flex justify-between"><dt class="text-slate-500">Köken (Provenance)</dt><dd class="font-mono text-slate-700">{{ e.provenance }}</dd></div>
+          <div class="flex justify-between"><dt class="text-slate-500">Doğrulama</dt><dd class="font-mono text-slate-700">{{ e.validationStatus }}</dd></div>
+          <div class="flex justify-between"><dt class="text-slate-500">Sürüm</dt><dd class="font-mono tabular-nums">v{{ e.version }}</dd></div>
+        </dl>
+      } @else {
+        <p class="text-xs text-slate-500">Köken ve doğrulama detaylarını görmek için soldaki tablodan bir ilişki kenarına tıklayın.</p>
+      }
+      <div class="pt-3 border-t border-slate-100 text-[11px] text-slate-500">
+        Depolama: PostgreSQL tabanlı graf tablosu (<span class="font-mono">pi_semantic_relationships</span>) + canlı bellek grafiği.
+      </div>
+    </section>
+  </div>
+</div>

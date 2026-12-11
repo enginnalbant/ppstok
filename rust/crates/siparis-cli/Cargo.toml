@@ -1,0 +1,12 @@
+[package]
+name = "siparis-cli"
+version = "0.2.0"
+edition = "2021"
+description = "Native Rust governance CLI for architecture enforcement, index integrity, querying, and Rust audit"
+
+[[bin]]
+name = "siparis-cli"
+path = "src/main.rs"
+
+[dependencies]
+siparis-domain = { path = "../siparis-domain" }

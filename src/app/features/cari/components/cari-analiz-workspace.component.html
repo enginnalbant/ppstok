@@ -1,0 +1,134 @@
+@let stats = cari.cariAnalizSummary();
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+  <!-- LEFT: PERFORMANCE KARNESİ -->
+  <div class="lg:col-span-2 rounded-2xl border border-slate-200/80 bg-white shadow-2xs overflow-hidden">
+    <div class="px-4 py-3.5 border-b border-slate-100 flex items-center justify-between gap-2">
+      <div>
+        <h4 class="text-sm font-bold text-slate-900">Tedarikçi Performans Karnesi (OTIF)</h4>
+        <p class="text-xs text-slate-500">Zamanında ve tam miktarda sevk performansına göre sıralı karne.</p>
+      </div>
+      <span class="text-xs font-mono tabular-nums text-slate-500">{{ cari.vendorKpis().length }} firma</span>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs border-collapse whitespace-nowrap">
+        <thead>
+          <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] text-slate-500 font-semibold">
+            <th class="py-2.5 px-4">Tedarikçi / Cari Adı</th>
+            <th class="py-2.5 px-3 text-center">Derece</th>
+            <th class="py-2.5 px-3 text-center">OTIF %</th>
+            <th class="py-2.5 px-3 text-right">Sipariş</th>
+            <th class="py-2.5 px-3 text-right">Toplam Harcama</th>
+            <th class="py-2.5 px-4 text-right">Gecikme</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (kpi of cari.vendorKpis(); track kpi.cariId) {
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-2.5 px-4">
+                <div class="font-semibold text-slate-900 truncate max-w-[200px]">{{ kpi.cariName }}</div>
+                <div class="text-[10px] text-slate-400 font-mono">VKN: {{ kpi.taxNo || '-' }}</div>
+              </td>
+              <td class="py-2.5 px-3 text-center">
+                <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg font-mono font-bold text-xs border"
+                      [class.bg-emerald-50]="kpi.grade === 'A'" [class.text-emerald-700]="kpi.grade === 'A'" [class.border-emerald-200]="kpi.grade === 'A'"
+                      [class.bg-sky-50]="kpi.grade === 'B'" [class.text-sky-700]="kpi.grade === 'B'" [class.border-sky-200]="kpi.grade === 'B'"
+                      [class.bg-amber-50]="kpi.grade === 'C'" [class.text-amber-800]="kpi.grade === 'C'" [class.border-amber-200]="kpi.grade === 'C'"
+                      [class.bg-rose-50]="kpi.grade === 'D'" [class.text-rose-700]="kpi.grade === 'D'" [class.border-rose-200]="kpi.grade === 'D'">
+                  {{ kpi.grade }}
+                </span>
+              </td>
+              <td class="py-2.5 px-3 text-center">
+                <div class="inline-flex flex-col items-center gap-1">
+                  <span class="font-bold text-slate-900 font-mono tabular-nums">%{{ kpi.otifScore }}</span>
+                  <div class="w-14 h-1.5 bg-slate-100 rounded-full overflow-hidden">
+                    <div class="h-full rounded-full"
+                         [class.bg-emerald-500]="kpi.otifScore >= 90"
+                         [class.bg-sky-500]="kpi.otifScore >= 75 && kpi.otifScore < 90"
+                         [class.bg-amber-500]="kpi.otifScore >= 60 && kpi.otifScore < 75"
+                         [class.bg-rose-500]="kpi.otifScore < 60"
+                         [style.width.%]="kpi.otifScore"></div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-slate-700">{{ kpi.orderCount }}</td>
+              <td class="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-emerald-700">₺{{ kpi.totalSpend | number:'1.0-0' }}</td>
+              <td class="py-2.5 px-4 text-right font-mono tabular-nums">
+                <span [class.text-rose-600]="kpi.avgDelay > 0" [class.font-semibold]="kpi.avgDelay > 0" [class.text-emerald-700]="kpi.avgDelay === 0">
+                  {{ kpi.avgDelay > 0 ? kpi.avgDelay + ' gün' : 'Zamanında' }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="6" class="py-10 text-center text-slate-400">Performans analizi için tedarikçi verisi bulunmuyor.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- RIGHT: RISK & ACTION CARDS -->
+  <div class="flex flex-col gap-4">
+    <div class="rounded-2xl border border-slate-200/80 bg-white shadow-2xs p-4 flex flex-col gap-3">
+      <div class="flex items-center gap-2 border-b border-slate-100 pb-2.5">
+        <span class="w-7 h-7 rounded-lg bg-indigo-50 border border-indigo-200/70 text-indigo-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">security</mat-icon>
+        </span>
+        <h4 class="text-sm font-bold text-slate-900">Tedarik Risk Analizi</h4>
+      </div>
+
+      <div class="p-3.5 rounded-xl bg-slate-50/80 border border-slate-200/70">
+        <span class="text-[11px] font-semibold text-slate-500 block">Tedarikçi Bağımlılık Riski</span>
+        <span class="text-2xl font-bold text-slate-950 font-mono tabular-nums">%{{ stats.dependencyRatio }}</span>
+        <p class="text-[11px] text-slate-500 mt-1 leading-relaxed">
+          En büyük iki firmanın toplam hacimdeki payı (%70+ riskli, %40-70 orta, %40 altı dengeli).
+        </p>
+      </div>
+
+      <div class="p-3.5 rounded-xl border flex gap-2.5 items-start text-xs leading-relaxed"
+           [class.bg-rose-50]="stats.dependencyRatio >= 70" [class.border-rose-200]="stats.dependencyRatio >= 70" [class.text-rose-900]="stats.dependencyRatio >= 70"
+           [class.bg-amber-50]="stats.dependencyRatio >= 40 && stats.dependencyRatio < 70" [class.border-amber-200]="stats.dependencyRatio >= 40 && stats.dependencyRatio < 70" [class.text-amber-900]="stats.dependencyRatio >= 40 && stats.dependencyRatio < 70"
+           [class.bg-emerald-50]="stats.dependencyRatio < 40" [class.border-emerald-200]="stats.dependencyRatio < 40" [class.text-emerald-900]="stats.dependencyRatio < 40">
+        <mat-icon class="text-[17px] shrink-0 mt-0.5">{{ stats.dependencyRatio < 40 ? 'verified' : 'warning_amber' }}</mat-icon>
+        <div>
+          <strong class="block font-semibold mb-0.5">Durum Değerlendirmesi</strong>
+          @if (stats.dependencyRatio >= 70) {
+            Satın alma hacmi birkaç tedarikçiye yoğunlaşmış; alternatif tedarikçi eklenmesi önerilir.
+          } @else if (stats.dependencyRatio >= 40) {
+            Yoğunlaşma kabul edilebilir sınırda; kritik kalemlerde yedek tedarikçi hazır tutulmalıdır.
+          } @else {
+            Satın alma hacmi tedarikçiler arasında dengeli ve güvenli bir dağılıma sahip.
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200/80 bg-white shadow-2xs p-4 flex flex-col gap-3">
+      <div class="flex items-center gap-2 border-b border-slate-100 pb-2.5">
+        <span class="w-7 h-7 rounded-lg bg-rose-50 border border-rose-200/70 text-rose-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">priority_high</mat-icon>
+        </span>
+        <h4 class="text-sm font-bold text-slate-900">KPI Bazlı Aksiyon Önerileri</h4>
+      </div>
+      <ul class="flex flex-col gap-2.5">
+        @for (v of stats.lowPerfVendors; track v.cariId) {
+          <li class="flex items-start gap-2.5 p-3 bg-rose-50/60 border border-rose-200/70 rounded-xl">
+            <mat-icon class="text-rose-500 text-[16px] mt-0.5 shrink-0">error_outline</mat-icon>
+            <div class="text-xs">
+              <strong class="text-rose-950 block font-semibold">{{ v.cariName }}</strong>
+              <span class="text-rose-800 text-[11px] leading-relaxed">OTIF %{{ v.otifScore }} · Ortalama {{ v.avgDelay }} gün gecikme. Termin güncellemesi önerilir.</span>
+            </div>
+          </li>
+        } @empty {
+          <li class="flex items-center gap-2.5 p-3.5 bg-emerald-50/70 border border-emerald-200/80 rounded-xl text-emerald-900">
+            <mat-icon class="text-emerald-600 text-[18px] shrink-0">check_circle</mat-icon>
+            <div class="text-xs">
+              <strong class="font-semibold block">Tüm Tedarikçiler Sağlıklı</strong>
+              <span class="text-[11px] text-emerald-800">OTIF %75 altında kritik cari bulunmamaktadır.</span>
+            </div>
+          </li>
+        }
+      </ul>
+    </div>
+  </div>
+</div>

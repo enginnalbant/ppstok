@@ -1,0 +1,57 @@
+@if (quoteWizard.isQuoteWizardOpen()) {
+  <div class="fixed inset-0 z-[110] bg-slate-950/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xl w-full max-w-6xl overflow-hidden flex flex-col max-h-[92vh]">
+      <div class="bg-white px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200/70 text-indigo-700 flex items-center justify-center shrink-0">
+            <mat-icon class="text-[20px]">price_check</mat-icon>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2 flex-wrap">
+              <h2 class="font-display font-bold text-base text-slate-900 tracking-tight leading-tight">Teklif Girişi ve Karşılaştırma Sihirbazı</h2>
+              @if (quoteWizard.activeQuoteGroup()) {
+                <span class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200/70 text-emerald-700 text-[11px] font-mono font-semibold tabular-nums">
+                  {{ quoteWizard.activeQuoteGroup()?.currency }}
+                </span>
+              }
+            </div>
+            @if (quoteWizard.activeQuoteGroup()) {
+              <p class="text-xs text-slate-500 mt-0.5 truncate">
+                Aktif Planlama: <span class="font-semibold text-slate-700">{{ quoteWizard.activeQuoteGroup()?.title }}</span>
+              </p>
+            } @else {
+              <p class="text-xs text-slate-500 mt-0.5">Planlanan kalemler için tedarikçi teklif analizi ve karşılaştırması</p>
+            }
+          </div>
+        </div>
+        <button type="button" (click)="quoteWizard.isQuoteWizardOpen.set(false)" aria-label="Kapat"
+                class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-500 hover:text-slate-800 flex items-center justify-center cursor-pointer transition-colors shrink-0">
+          <mat-icon class="text-[18px]">close</mat-icon>
+        </button>
+      </div>
+
+      <div class="p-5 flex-1 overflow-y-auto bg-[#F8FAFC] flex flex-col gap-4">
+        <app-quote-wizard-vendors />
+        <app-quote-wizard-table />
+      </div>
+
+      <div class="bg-slate-50/80 px-6 py-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shrink-0">
+        <div class="flex items-start gap-2 text-slate-500 text-xs max-w-xl">
+          <mat-icon class="text-indigo-500 shrink-0 text-[16px] mt-0.5">info_outline</mat-icon>
+          <span>Sihirbaz girilen teklifleri karşılaştırarak her kalem için <strong class="font-semibold text-slate-700">en uygun teklifi veren firmayı otomatik belirler</strong>. Kaydettiğinizde planlama onay aşamasına aktarılır.</span>
+        </div>
+        <div class="flex items-center gap-2.5 shrink-0">
+          <button type="button" (click)="quoteWizard.isQuoteWizardOpen.set(false)"
+                  class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold rounded-xl text-xs cursor-pointer transition-colors">
+            İptal
+          </button>
+          <button type="button" (click)="quoteWizard.saveQuotes()"
+                  class="px-5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold rounded-xl text-xs shadow-xs cursor-pointer transition-all flex items-center gap-1.5">
+            <mat-icon class="text-[16px]">save_alt</mat-icon>
+            <span>Teklifleri Kaydet ve Onaya Gönder</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,122 @@
+<section class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-5 flex flex-col gap-5">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 border-b border-slate-100 pb-4">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0">
+        <mat-icon class="!text-[20px] !w-5 !h-5">event_note</mat-icon>
+      </div>
+      <div class="min-w-0">
+        <h2 class="text-sm font-bold text-slate-900 tracking-tight truncate">Gelecek Dönem Sipariş Projeksiyonları</h2>
+        <p class="text-xs text-slate-500 mt-0.5 truncate">Bütçe planlamaları oluşturun, teklifleri toplayın ve tek tıkla kesin siparişe dönüştürün.</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
+      <button type="button" (click)="planned.openRequisitionWizard()"
+              class="px-3 py-2 rounded-xl border border-indigo-200 bg-indigo-50/90 hover:bg-indigo-100/80 text-indigo-900 font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap">
+        <mat-icon class="!text-[16px] !w-4 !h-4 text-indigo-600">auto_awesome</mat-icon>
+        <span>Taleplerden Grup Oluştur</span>
+      </button>
+
+      <button type="button" (click)="planned.openPlanningWizard()"
+              class="px-3 py-2 rounded-xl border border-amber-200 bg-amber-50/90 hover:bg-amber-100/80 text-amber-900 font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap">
+        <mat-icon class="!text-[16px] !w-4 !h-4 text-amber-600">auto_fix_high</mat-icon>
+        <span>Planlama Sihirbazı</span>
+      </button>
+
+      <button type="button" (click)="planned.openNewPlannedModal()"
+              class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-xs flex items-center gap-1.5 shadow-xs shadow-emerald-600/20 transition-all cursor-pointer whitespace-nowrap">
+        <mat-icon class="!text-[16px] !w-4 !h-4">add</mat-icon>
+        <span>Yeni Sipariş Planı</span>
+      </button>
+    </div>
+  </div>
+
+  @if (draftPlannedOrders().length === 0) {
+    <div class="p-12 text-center border border-dashed border-slate-300 rounded-2xl bg-slate-50/40 max-w-lg mx-auto w-full">
+      <div class="w-12 h-12 rounded-2xl bg-white border border-slate-200 flex items-center justify-center text-slate-400 mx-auto mb-3 shadow-2xs">
+        <mat-icon class="!text-[24px] !w-6 !h-6">next_plan</mat-icon>
+      </div>
+      <h3 class="font-bold text-slate-900 text-sm">Taslak Sipariş Planı Bulunmuyor</h3>
+      <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto leading-relaxed">Önümüzdeki dönem hammadde ve ürün tedarik projeksiyonlarını ekleyerek bütçenizi önceden planlayın.</p>
+      <button type="button" (click)="planned.openNewPlannedModal()"
+              class="mt-4 px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-xs transition-all cursor-pointer">
+        İlk Planı Oluştur
+      </button>
+    </div>
+  } @else {
+    <div class="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white">
+      <table class="w-full text-xs text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-semibold text-slate-500">
+            <th class="py-3 pl-4 pr-3">Plan / Referans</th>
+            <th class="py-3 px-3">Kapsam</th>
+            <th class="py-3 px-3 whitespace-nowrap">Planlanan Tarih</th>
+            <th class="py-3 px-3 text-right whitespace-nowrap">Tahmini Bütçe</th>
+            <th class="py-3 px-3 text-center">Öncelik</th>
+            <th class="py-3 px-3 text-center">Aşama</th>
+            <th class="py-3 pl-3 pr-4 text-right">İşlemler</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (pl of draftPlannedOrders(); track pl.id) {
+            <tr class="hover:bg-slate-50/70 transition-colors">
+              <td class="py-3 pl-4 pr-3">
+                <div class="font-semibold text-slate-900">{{ pl.title }}</div>
+                <div class="text-[11px] text-slate-500 mt-0.5 truncate max-w-xs">
+                  <span class="font-mono tabular-nums font-medium text-slate-600">{{ pl.items.length }} kalem</span>
+                  @if (pl.items.length > 0) {
+                    <span> · {{ pl.items[0].productName }}{{ pl.items.length > 1 ? ' vb.' : '' }}</span>
+                  }
+                </div>
+              </td>
+              <td class="py-3 px-3 text-slate-600 font-medium whitespace-nowrap">Grup Planlama</td>
+              <td class="py-3 px-3 font-mono tabular-nums text-slate-600 whitespace-nowrap">{{ pl.plannedDate }}</td>
+              <td class="py-3 px-3 text-right font-mono tabular-nums whitespace-nowrap">
+                <span class="font-bold text-slate-900">{{ planned.getPlannedOrderTotal(pl) | number:'1.0-0' }} {{ pl.currency }}</span>
+                <span class="block text-[10.5px] text-slate-400">Tahmini toplam</span>
+              </td>
+              <td class="py-3 px-3 text-center whitespace-nowrap">
+                @if (pl.priority === 'Kritik') {
+                  <span class="inline-flex px-2 py-0.5 rounded-lg border border-rose-200 bg-rose-50 text-rose-700 text-[10.5px] font-semibold">Kritik</span>
+                } @else if (pl.priority === 'Yüksek') {
+                  <span class="inline-flex px-2 py-0.5 rounded-lg border border-amber-200 bg-amber-50 text-amber-800 text-[10.5px] font-semibold">Yüksek</span>
+                } @else {
+                  <span class="inline-flex px-2 py-0.5 rounded-lg border border-slate-200 bg-slate-50 text-slate-600 text-[10.5px] font-medium">Normal</span>
+                }
+              </td>
+              <td class="py-3 px-3 text-center whitespace-nowrap">
+                @if (pl.stage === 'Siparişe Dönüştürüldü') {
+                  <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 text-[10.5px] font-semibold border border-emerald-200/80">
+                    <mat-icon class="!text-[13px] !w-3.5 !h-3.5 text-emerald-600">check_circle</mat-icon><span>Siparişe Dönüştü</span>
+                  </span>
+                } @else if (pl.stage === 'Onay Bekliyor') {
+                  <span class="inline-flex px-2 py-0.5 rounded-lg bg-amber-50 text-amber-800 text-[10.5px] font-semibold border border-amber-200/80">Onay Bekliyor</span>
+                } @else {
+                  <span class="inline-flex px-2 py-0.5 rounded-lg bg-slate-100 text-slate-600 text-[10.5px] font-medium border border-slate-200">Taslak</span>
+                }
+              </td>
+              <td class="py-3 pl-3 pr-4 text-right whitespace-nowrap">
+                <div class="flex items-center justify-end gap-1.5">
+                  @if (pl.stage !== 'Siparişe Dönüştürüldü') {
+                    <button type="button" (click)="quoteWizard.openQuoteWizard(pl, $event)"
+                            class="px-2.5 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-800 border border-indigo-200/80 font-semibold text-[11px] flex items-center gap-1 cursor-pointer transition-colors">
+                      <mat-icon class="!text-[14px] !w-3.5 !h-3.5 text-indigo-600">assignment_turned_in</mat-icon><span>Teklif Gir</span>
+                    </button>
+                  }
+                  <button type="button" (click)="planned.openEditPlannedModal(pl, $event)" aria-label="Planı düzenle"
+                          class="w-7.5 h-7.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 flex items-center justify-center cursor-pointer transition-colors">
+                    <mat-icon class="!text-[15px] !w-4 !h-4">edit</mat-icon>
+                  </button>
+                  <button type="button" (click)="planned.deletePlannedOrder(pl.id, $event)" aria-label="Planı sil"
+                          class="w-7.5 h-7.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/70 flex items-center justify-center cursor-pointer transition-colors">
+                    <mat-icon class="!text-[15px] !w-4 !h-4">delete_outline</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

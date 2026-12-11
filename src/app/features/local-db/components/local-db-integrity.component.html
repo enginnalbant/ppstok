@@ -1,0 +1,45 @@
+<div class="flex flex-col gap-6">
+  <div class="border-b border-zinc-200 pb-4">
+    <h2 class="text-xl font-display font-black tracking-tight text-zinc-900">Veri Bütünlüğü & Otomatik Onarım</h2>
+    <p class="text-xs text-zinc-400 font-medium">İlişkili tablolar arasında kayıp referans kontrolü yapar ve tek tıkla otomatik onarır.</p>
+  </div>
+
+  <!-- AUDIT REPORTS -->
+  <div class="flex flex-col gap-3">
+    <span class="text-xs font-mono font-bold tracking-wider text-zinc-500 uppercase">SİSTEM SAĞLIK TARAMASI BULGULARI</span>
+
+    @for (rep of localDb.dbAuditReportsComputed(); track rep.message) {
+      <div class="p-4 rounded-2xl border flex flex-col md:flex-row md:items-center justify-between gap-4 animate-in slide-in-from-bottom-2 duration-150"
+           [class.bg-emerald-50/50]="rep.severity === 'success'" [class.border-emerald-200]="rep.severity === 'success'"
+           [class.bg-amber-50/50]="rep.severity === 'warning'" [class.border-amber-200]="rep.severity === 'warning'"
+           [class.bg-rose-50/50]="rep.severity === 'error'" [class.border-rose-200]="rep.severity === 'error'">
+
+        <div class="flex gap-3">
+          <mat-icon class="text-base shrink-0 mt-0.5"
+                    [class.text-emerald-600]="rep.severity === 'success'"
+                    [class.text-amber-600]="rep.severity === 'warning'"
+                    [class.text-rose-600]="rep.severity === 'error'">
+            {{ rep.severity === 'success' ? 'check_circle' : rep.severity === 'warning' ? 'warning' : 'dangerous' }}
+          </mat-icon>
+          <div>
+            <h4 class="font-bold text-xs text-zinc-800">{{ rep.message }}</h4>
+            <p class="text-[11px] text-zinc-500 mt-1 leading-relaxed max-w-2xl">{{ rep.detail }}</p>
+          </div>
+        </div>
+
+        @if (rep.fixAction) {
+          <button (click)="localDb.runDbAuditFix(rep.fixAction)"
+                  class="py-2 px-3.5 bg-zinc-950 hover:bg-zinc-800 text-white rounded-xl text-xs font-bold transition-all shadow-sm flex items-center gap-1.5 shrink-0 cursor-pointer">
+            <mat-icon class="text-sm text-yellow-400">auto_fix_high</mat-icon>
+            <span>Onar (Fix)</span>
+          </button>
+        }
+      </div>
+    }
+  </div>
+
+  <div class="p-4 bg-zinc-50 border border-zinc-200/80 rounded-2xl mt-2">
+    <h4 class="text-xs font-mono font-bold text-zinc-500 mb-1.5 uppercase">BÜTÜNLÜK METRİKLERİ NASIL ÇALIŞIR?</h4>
+    <p class="text-[10px] text-zinc-400 leading-relaxed">Ölçeklenebilir fason karar destek sistemimiz, Sipariş, Fason ve Cari Hareketler üzerindeki tüm yabancı anahtar (foreign key) referanslarını derinlemesine tarar. Kayıp bir cari veya ürün kodu saptandığında otomatik onarım motoru (Health Repair) eksik referanslar için tutarlı placeholder kartlarını veri kaybı yaşatmadan otomatik senkronize eder.</p>
+  </div>
+</div>

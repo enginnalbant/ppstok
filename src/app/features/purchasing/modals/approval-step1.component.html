@@ -1,0 +1,128 @@
+<div class="flex flex-col gap-5">
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    <button type="button" (click)="approval.applySmartAnalysisSelection('cheapest')"
+            [class.border-emerald-500]="approval.smartAnalysisMode() === 'cheapest'"
+            [class.bg-emerald-50/50]="approval.smartAnalysisMode() === 'cheapest'"
+            [class.ring-2]="approval.smartAnalysisMode() === 'cheapest'"
+            [class.ring-emerald-500/15]="approval.smartAnalysisMode() === 'cheapest'"
+            class="p-4 border border-slate-200/80 bg-white rounded-2xl cursor-pointer hover:border-slate-300 transition-all flex items-start gap-3.5 shadow-2xs text-left">
+      <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[20px]">bolt</mat-icon>
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h4 class="font-semibold text-slate-900 text-sm">En Düşük Maliyet Analizi</h4>
+          @if (approval.smartAnalysisMode() === 'cheapest') {
+            <span class="px-2 py-0.5 bg-emerald-600 text-white text-[10px] font-semibold rounded-md">Aktif</span>
+          }
+        </div>
+        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Her ürün kalemi için en düşük birim fiyatı veren teklifi otomatik seçerek maksimum maliyet tasarrufu sağlar.</p>
+      </div>
+    </button>
+
+    <button type="button" (click)="approval.applySmartAnalysisSelection('singleSupplier')"
+            [class.border-indigo-500]="approval.smartAnalysisMode() === 'singleSupplier'"
+            [class.bg-indigo-50/50]="approval.smartAnalysisMode() === 'singleSupplier'"
+            [class.ring-2]="approval.smartAnalysisMode() === 'singleSupplier'"
+            [class.ring-indigo-500/15]="approval.smartAnalysisMode() === 'singleSupplier'"
+            class="p-4 border border-slate-200/80 bg-white rounded-2xl cursor-pointer hover:border-slate-300 transition-all flex items-start gap-3.5 shadow-2xs text-left">
+      <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200/70 text-indigo-700 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[20px]">corporate_fare</mat-icon>
+      </div>
+      <div class="min-w-0">
+        <div class="flex items-center gap-2">
+          <h4 class="font-semibold text-slate-900 text-sm">Tek Tedarikçi Konsolidasyonu</h4>
+          @if (approval.smartAnalysisMode() === 'singleSupplier') {
+            <span class="px-2 py-0.5 bg-indigo-600 text-white text-[10px] font-semibold rounded-md">Aktif</span>
+          }
+        </div>
+        <p class="text-xs text-slate-500 mt-1 leading-relaxed">Kargo ve operasyon süreçlerini sadeleştirmek amacıyla en kapsamlı teklifi sunan tek tedarikçiyi seçer.</p>
+      </div>
+    </button>
+  </div>
+
+  <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-white border border-slate-200/80 p-4 rounded-2xl shadow-2xs">
+    <div>
+      <h4 class="font-semibold text-slate-900 text-sm">Teklif Karşılaştırma Matrisi</h4>
+      <p class="text-xs text-slate-500 mt-0.5">Toplanan tüm tedarikçi tekliflerini Excel veya PDF olarak dışa aktarın.</p>
+    </div>
+    <div class="flex flex-wrap gap-2">
+      <button type="button" (click)="approval.exportMatrixToExcel()"
+              class="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200/80 text-emerald-800 rounded-xl text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5">
+        <mat-icon class="text-[16px]">grid_on</mat-icon>
+        <span>Matris Excel</span>
+      </button>
+      <button type="button" (click)="approval.exportMatrixToPdf()"
+              class="px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5">
+        <mat-icon class="text-[16px] text-rose-600">picture_as_pdf</mat-icon>
+        <span>Matris PDF</span>
+      </button>
+    </div>
+  </div>
+
+  <div class="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-2xs">
+    <table class="w-full text-xs text-left border-collapse">
+      <thead class="bg-slate-50/80 border-b border-slate-200/80">
+        <tr class="text-[11px] font-semibold text-slate-500">
+          <th class="px-5 py-3">Ürün & Miktar</th>
+          <th class="px-4 py-3 text-center">Toplanan Teklifler</th>
+          <th class="px-4 py-3 text-right">Seçili Birim Fiyat</th>
+          <th class="px-4 py-3 text-right">Kalem Toplamı</th>
+          <th class="px-4 py-3 pr-5 text-center">İşlem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        @for (item of approval.activeApprovalGroup()?.items; track item.id) {
+          <tr class="hover:bg-slate-50/60 transition-colors">
+            <td class="px-5 py-3.5">
+              <div class="font-semibold text-slate-900 text-xs">{{ item.productName }}</div>
+              <div class="flex items-center gap-1.5 text-[11px] text-slate-500 mt-1">
+                <span class="px-1.5 py-0.5 bg-slate-100 rounded-md text-slate-700 font-mono tabular-nums">{{ item.quantity | number }} Adet</span>
+                <span>•</span>
+                <span class="font-mono">{{ approval.activeApprovalGroup()?.currency }}</span>
+              </div>
+            </td>
+            <td class="px-4 py-3.5">
+              <div class="flex flex-wrap gap-2 justify-center">
+                @for (quote of item.quotes; track $index) {
+                  @let isChosen = approval.selectedQuotes()[item.id] === $index;
+                  <button type="button" (click)="approval.selectQuoteForItem(item.id, $index); approval.smartAnalysisMode.set('custom')"
+                          [class.border-emerald-500]="isChosen" [class.bg-emerald-50/70]="isChosen"
+                          [class.ring-2]="isChosen" [class.ring-emerald-500/15]="isChosen"
+                          class="px-3 py-2 border border-slate-200 rounded-xl bg-white min-w-[120px] transition-all cursor-pointer hover:border-slate-300 text-left flex flex-col gap-1">
+                    <span class="text-[10px] font-semibold text-slate-500 truncate max-w-[130px]">{{ quote.supplier }}</span>
+                    <div class="flex items-center justify-between gap-2 w-full">
+                      <span class="font-mono font-bold text-slate-900 text-xs tabular-nums">{{ quote.price | number:'1.2-2' }}</span>
+                      @if (isChosen) {
+                        <mat-icon class="text-[15px] text-emerald-600">check_circle</mat-icon>
+                      }
+                    </div>
+                  </button>
+                }
+              </div>
+            </td>
+            <td class="px-4 py-3.5 text-right font-mono font-semibold text-slate-700 tabular-nums whitespace-nowrap">
+              @let sChoice = approval.selectedQuotes()[item.id];
+              @if (sChoice !== undefined && item.quotes[sChoice]) {
+                {{ item.quotes[sChoice].price | number:'1.2-2' }} {{ approval.activeApprovalGroup()?.currency }}
+              } @else { - }
+            </td>
+            <td class="px-4 py-3.5 text-right font-mono font-bold text-slate-900 tabular-nums whitespace-nowrap">
+              @let choiceIdx = approval.selectedQuotes()[item.id];
+              @if (choiceIdx !== undefined && item.quotes[choiceIdx]) {
+                {{ (item.quantity * item.quotes[choiceIdx].price) | number:'1.2-2' }} {{ approval.activeApprovalGroup()?.currency }}
+              } @else { - }
+            </td>
+            <td class="px-4 py-3.5 pr-5 text-center">
+              <button type="button" (click)="approval.removeApprovalItemToRequisitions(item)"
+                      title="Listeden kaldır ve taleplere iade et" aria-label="Taleplere iade et"
+                      class="w-8 h-8 rounded-xl text-slate-400 hover:text-rose-600 hover:bg-rose-50 inline-flex items-center justify-center transition-colors cursor-pointer">
+                <mat-icon class="text-[18px]">remove_circle_outline</mat-icon>
+              </button>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

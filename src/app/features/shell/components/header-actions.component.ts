@@ -1,0 +1,79 @@
+import { ChangeDetectionStrategy, Component, OnDestroy, computed, inject, signal } from '@angular/core';
+import { MatIconModule } from '@angular/material/icon';
+import { AppStoreService } from '../../../core/state/app-store.service';
+import { AppUiService } from '../../../core/state/app-ui.service';
+import { CariMovementsService, CariService } from '../../cari/cari.barrel';
+import { FasonService } from '../../fason/fason.barrel';
+import { StockWizardService } from '../../inventory/inventory.barrel';
+import { PlanningWorkspaceService } from '../../islerim/islerim.barrel';
+import { LocalDbService } from '../../local-db/local-db.barrel';
+import { OrderFormService } from '../../orders/orders.barrel';
+import { computeShellAlertSummary, formatLiveClockParts, type ShellAlertEntry } from '../logic/shell-nav.utils';
+
+@Component({
+  selector: 'app-header-actions',
+  standalone: true,
+  imports: [MatIconModule],
+  templateUrl: './header-actions.component.html',
+  changeDetection: ChangeDetectionStrategy.OnPush,
+  host: { class: 'contents' }
+})
+export class HeaderActionsComponent implements OnDestroy {
+  readonly ui = inject(AppUiService);
+  readonly store = inject(AppStoreService);
+  readonly planning = inject(PlanningWorkspaceService);
+  readonly localDb = inject(LocalDbService);
+  private readonly stockWizard = inject(StockWizardService);
+  private readonly orderForm = inject(OrderFormService);
+  private readonly cari = inject(CariService);
+  private readonly cariMovements = inject(CariMovementsService);
+  private readonly fason = inject(FasonService);
+
+  readonly now = signal<Date>(new Date());
+  readonly openMenu = signal<'alerts' | 'quick' | 'profile' | null>(null);
+
+  private readonly clockTimer = typeof window !== 'undefined'
+    ? window.setInterval(() => this.now.set(new Date()), 1000)
+    : null;
+
+  readonly clockParts = computed(() => formatLiveClockParts(this.now()));
+
+  readonly alertSummary = computed(() =>
+    computeShellAlertSummary(
+      this.store.requisitions(),
+      this.store.reminders(),
+      this.store.kritikStoklarList(),
+      this.store.cariMovements(),
+      this.ui.todayIsoDate
+    )
+  );
+
+  ngOnDestroy(): void {
+    if (this.clockTimer !== null && typeof window !== 'undefined') window.clearInterval(this.clockTimer);
+  }
+
+  toggle(menu: 'alerts' | 'quick' | 'profile'): void {
+    this.openMenu.update(cur => (cur === menu ? null : menu));
+  }
+
+  openAlert(alert: ShellAlertEntry): void {
+    this.openMenu.set(null);
+    this.ui.activeTab.set(alert.targetTab);
+  }
+
+  openReminders(): void {
+    this.openMenu.set(null);
+    this.ui.activeTab.set('islerim');
+    this.planning.islerimSubTab.set('planlama');
+  }
+
+  runQuickAction(action: 'order' | 'in' | 'out' | 'cari' | 'cariMove' | 'fason'): void {
+    this.openMenu.set(null);
+    if (action === 'order') this.orderForm.openNewOrderModal();
+    else if (action === 'in') this.stockWizard.openStockWizard('Giriş');
+    else if (action === 'out') this.stockWizard.openStockWizard('Çıkış');
+    else if (action === 'cari') this.cari.openNewCariModal();
+    else if (action === 'cariMove') this.cariMovements.openCariMovementModal();
+    else this.fason.openNewSubcontractingModal();
+  }
+}

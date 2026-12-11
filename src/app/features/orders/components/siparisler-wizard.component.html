@@ -1,0 +1,130 @@
+<div class="bg-white p-5 rounded-2xl border border-emerald-200/80 shadow-xs flex flex-col gap-4">
+  <div class="flex items-center justify-between gap-3 border-b border-slate-100 pb-3.5">
+    <div class="flex items-center gap-3">
+      <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[18px]">auto_awesome</mat-icon>
+      </div>
+      <div>
+        <h2 class="font-display font-bold text-sm text-slate-900 tracking-tight">Hızlı Sipariş Sihirbazı</h2>
+        <p class="text-xs text-slate-500">Stok kartı ve tedarikçi eşleştirmesiyle saniyeler içinde yeni sipariş oluşturun.</p>
+      </div>
+    </div>
+    <button type="button" (click)="wizard.showSiparisWizard.set(false)" aria-label="Sihirbazı kapat"
+            class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-500 hover:text-slate-800 flex items-center justify-center cursor-pointer transition-colors">
+      <mat-icon class="text-[18px]">close</mat-icon>
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+    <div class="flex flex-col gap-3 bg-slate-50/70 p-4 rounded-xl border border-slate-200/70">
+      <div class="flex items-center gap-2 text-emerald-700 text-xs font-semibold">
+        <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-[11px] font-mono font-bold">1</span>
+        <span>Stok Kartı ve Cari</span>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-[11px] font-semibold text-slate-600">Stok Kartı Seçimi</label>
+        <select [value]="wizard.wizardProductCode()" (change)="wizard.onWizardProductChange($any($event.target).value)"
+                class="w-full px-3 py-2 bg-white border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 rounded-xl text-xs text-slate-900 focus:outline-none">
+          <option value="" disabled selected>Ürün veya stok kartı seçin...</option>
+          @for (st of store.stoklar(); track st.id) {
+            <option [value]="st.productCode">
+              {{ st.productName }} ({{ st.productCode }}) @if (st.isCritical) { [Kritik] }
+            </option>
+          }
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-1">
+        <label class="text-[11px] font-semibold text-slate-600">Tedarikçi Cari Kartı</label>
+        <select [value]="wizard.wizardCariId()" (change)="wizard.wizardCariId.set($any($event.target).value)"
+                class="w-full px-3 py-2 bg-white border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 rounded-xl text-xs text-slate-900 focus:outline-none">
+          <option value="" disabled selected>Cari tedarikçi seçin...</option>
+          @for (c of store.cariler(); track c.id) {
+            <option [value]="c.id">{{ c.name }}</option>
+          }
+        </select>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3 bg-slate-50/70 p-4 rounded-xl border border-slate-200/70">
+      <div class="flex items-center gap-2 text-emerald-700 text-xs font-semibold">
+        <span class="w-5 h-5 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center text-[11px] font-mono font-bold">2</span>
+        <span>Miktar, Fiyat ve Vade</span>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="flex flex-col gap-1">
+          <label class="text-[11px] font-semibold text-slate-600">Miktar</label>
+          <div class="relative flex items-center">
+            <input type="number" [value]="wizard.wizardQty()" (input)="wizard.wizardQty.set(+$any($event.target).value)"
+                   class="w-full pl-3 pr-10 py-2 bg-white border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 rounded-xl text-xs text-slate-900 font-mono font-semibold tabular-nums focus:outline-none" />
+            <span class="absolute right-2.5 text-[10px] font-mono text-slate-400">
+              {{ store.getProductUnit(wizard.wizardProductCode(), '') }}
+            </span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-[11px] font-semibold text-slate-600">Birim Fiyat</label>
+          <input type="number" [value]="wizard.wizardPrice()" (input)="wizard.wizardPrice.set(+$any($event.target).value)"
+                 class="w-full px-3 py-2 bg-white border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 rounded-xl text-xs text-slate-900 font-mono font-semibold tabular-nums text-right focus:outline-none" />
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <div class="flex flex-col gap-1">
+          <label class="text-[11px] font-semibold text-slate-600">Para Birimi</label>
+          <select [value]="wizard.wizardCurrency()" (change)="wizard.wizardCurrency.set($any($event.target).value)"
+                  class="w-full px-3 py-2 bg-white border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 rounded-xl text-xs text-slate-900 focus:outline-none">
+            <option value="₺">TRY (₺)</option>
+            <option value="$">USD ($)</option>
+            <option value="€">EUR (€)</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1">
+          <label class="text-[11px] font-semibold text-slate-600">Vade (Gün)</label>
+          <input type="number" [value]="wizard.wizardVade()" (input)="wizard.wizardVade.set(+$any($event.target).value)" placeholder="30"
+                 class="w-full px-3 py-2 bg-white border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 rounded-xl text-xs text-slate-900 font-mono font-semibold tabular-nums text-right focus:outline-none" />
+        </div>
+      </div>
+    </div>
+
+    <div class="flex flex-col justify-between gap-3 bg-emerald-50/50 p-4 rounded-xl border border-emerald-200/70">
+      <div>
+        <div class="flex items-center gap-2 text-emerald-800 text-xs font-semibold">
+          <span class="w-5 h-5 rounded-lg bg-emerald-600 text-white flex items-center justify-center text-[11px] font-mono font-bold">3</span>
+          <span>Özet ve Onay</span>
+        </div>
+
+        <div class="mt-3 flex flex-col gap-1.5 text-xs">
+          <div class="flex justify-between text-slate-600">
+            <span>Hacim</span>
+            <span class="font-semibold text-slate-900 font-mono tabular-nums">
+              {{ wizard.wizardQty() }} {{ store.getProductUnit(wizard.wizardProductCode(), '') }}
+            </span>
+          </div>
+          <div class="flex justify-between text-slate-600 border-b border-emerald-200/70 pb-2 mb-1">
+            <span>Birim Fiyat</span>
+            <span class="font-semibold text-slate-900 font-mono tabular-nums">
+              {{ wizard.wizardPrice() }} {{ wizard.wizardCurrency() }}
+            </span>
+          </div>
+          <div class="flex justify-between font-bold text-emerald-800 text-sm">
+            <span>Toplam Tutar</span>
+            <span class="font-mono tabular-nums">
+              {{ (wizard.wizardQty() * wizard.wizardPrice()).toLocaleString('tr-TR') }} {{ wizard.wizardCurrency() }}
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <button type="button" (click)="wizard.submitWizardOrder()"
+              class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-all shadow-xs cursor-pointer">
+        <mat-icon class="text-[16px]">auto_awesome</mat-icon>
+        <span>Siparişi Oluştur</span>
+      </button>
+    </div>
+  </div>
+</div>

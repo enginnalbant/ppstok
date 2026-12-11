@@ -1,0 +1,63 @@
+<div class="flex flex-col gap-5 pt-2">
+  <div>
+    <h4 class="font-display text-lg font-bold text-slate-900">İşlem Türünü Seçin</h4>
+    <p class="text-sm text-slate-500 mt-0.5">
+      Tüm fiş kalemleri seçilen hareket kuralına göre atomik olarak işlenecektir.
+    </p>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4" role="radiogroup" aria-label="Stok hareketi türü">
+    @for (opt of options; track opt.value) {
+      @let active = wizard.movementType() === opt.value;
+      <button type="button"
+              role="radio"
+              [attr.aria-checked]="active"
+              [disabled]="opt.disabled"
+              (click)="selectType(opt)"
+              [class]="'text-left p-5 rounded-2xl border flex flex-col justify-between min-h-[260px] lg:min-h-[300px] transition-all ' + (opt.disabled ? opt.cardClass : active ? opt.activeCardClass : opt.cardClass + ' cursor-pointer')">
+        <div>
+          <div class="flex items-start justify-between gap-2">
+            <span class="w-10 h-10 rounded-xl border flex items-center justify-center shrink-0" [class]="opt.iconBoxClass">
+              <mat-icon class="text-xl">{{ opt.icon }}</mat-icon>
+            </span>
+            @if (opt.disabled) {
+              <mat-icon class="text-lg text-slate-400">lock</mat-icon>
+            }
+          </div>
+
+          <h5 class="mt-4 text-base font-bold leading-snug" [class]="opt.disabled ? 'text-slate-600' : 'text-slate-900'">
+            {{ opt.title }}
+          </h5>
+
+          <div class="mt-1.5 flex flex-wrap items-center gap-1.5 min-h-[20px]">
+            @if (active) {
+              <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md border border-emerald-300 bg-white text-emerald-800">
+                <mat-icon class="text-xs">check</mat-icon>
+                <span>Seçili</span>
+              </span>
+            }
+            @if (opt.recommended) {
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-md border border-slate-200 bg-white text-slate-600">
+                Önerilen
+              </span>
+            }
+            @if (opt.disabled) {
+              <span class="text-[11px] font-medium px-2 py-0.5 rounded-md bg-slate-200 text-slate-600">
+                Devre Dışı
+              </span>
+            }
+          </div>
+
+          <p class="mt-3 text-xs leading-relaxed" [class]="opt.disabled ? 'text-slate-500' : 'text-slate-600'">
+            {{ opt.subtitle }}
+          </p>
+        </div>
+
+        <div class="mt-4 px-3 py-2.5 rounded-xl border text-xs font-medium flex items-center gap-2" [class]="opt.ruleClass">
+          <mat-icon class="text-sm shrink-0">{{ opt.ruleIcon }}</mat-icon>
+          <span class="leading-snug">{{ opt.rule }}</span>
+        </div>
+      </button>
+    }
+  </div>
+</div>

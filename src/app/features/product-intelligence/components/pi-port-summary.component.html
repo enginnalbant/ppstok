@@ -1,0 +1,118 @@
+@let st = pi.portCatalog.stats();
+<section class="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+    <div>
+      <h3 class="text-sm font-semibold text-slate-900">Port Pilates 3 Seviyeli Envanter Taksonomisi (Ana Grup &gt; Kategori &gt; Alt Kategori)</h3>
+      @if (st.total > 0) {
+        <p class="text-xs text-slate-500 mt-0.5 font-mono tabular-nums">
+          {{ pi.portCatalog.loadedLabel() }} · {{ st.total }} kalem ({{ st.stocked }} stoklu, {{ st.negative }} negatif stok, {{ st.highConfidence }} HIGH güven, {{ st.anomalyCount }} denetim uyarısı)
+        </p>
+      } @else {
+        <p class="text-xs text-slate-500 mt-0.5">Mevcut stok kataloğunu analiz edin veya kendi CSV/TSV listenizi yükleyip 10 sütunlu UTF-8 çıktıyı indirin.</p>
+      }
+    </div>
+    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+      <button type="button" (click)="loadDefaultCatalog()" [disabled]="pi.portCatalog.loading()"
+              class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 disabled:opacity-50 text-white font-semibold cursor-pointer">
+        {{ pi.portCatalog.loading() ? 'Yükleniyor...' : 'Kataloğu Yükle ve Sınıflandır' }}
+      </button>
+      <label class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold cursor-pointer">
+        CSV Yükle
+        <input type="file" accept=".csv,.tsv,.txt" (change)="onFileSelected($event)" class="hidden">
+      </label>
+      <button type="button" (click)="showPasteBox.set(!showPasteBox())"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-slate-700 font-semibold cursor-pointer">
+        Liste Yapıştır
+      </button>
+      <button type="button" (click)="downloadCsv()" [disabled]="st.total === 0"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 disabled:opacity-40 text-slate-800 font-semibold cursor-pointer">
+        CSV İndir (10 Sütun)
+      </button>
+    </div>
+  </div>
+
+  @if (pi.portCatalog.error(); as err) {
+    <div class="bg-rose-50 border border-rose-200 rounded-lg px-3 py-2 text-xs text-rose-800">{{ err }}</div>
+  }
+
+  @if (showPasteBox()) {
+    <div class="bg-slate-50 border border-slate-200 rounded-lg p-3 space-y-2">
+      <textarea [value]="pasteText()" (input)="pasteText.set($any($event.target).value)" rows="4"
+                placeholder="ID; Stok Kodu; Ürün Adı; Ana Depo biçiminde satırları yapıştırın..."
+                class="w-full px-3 py-2 rounded-lg border border-slate-200 bg-white text-xs font-mono"></textarea>
+      <div class="flex justify-end gap-2">
+        <button type="button" (click)="showPasteBox.set(false)" class="px-2.5 py-1 rounded border border-slate-200 bg-white text-xs cursor-pointer">Kapat</button>
+        <button type="button" (click)="analyzePasted()" class="px-3 py-1 rounded bg-teal-700 text-white text-xs font-semibold cursor-pointer">Sınıflandır</button>
+      </div>
+    </div>
+  }
+
+  @if (st.total > 0) {
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="inline-flex rounded-lg border border-slate-200 p-0.5 bg-slate-50 text-xs">
+        <button type="button" (click)="viewMode.set('summary')"
+                [class]="viewMode() === 'summary' ? 'bg-white text-slate-900 font-semibold shadow-xs' : 'text-slate-600'"
+                class="px-2.5 py-1 rounded-md cursor-pointer">Özet Tablo ({{ filteredSummary().length }})</button>
+        <button type="button" (click)="viewMode.set('deep')"
+                [class]="viewMode() === 'deep' ? 'bg-white text-slate-900 font-semibold shadow-xs' : 'text-slate-600'"
+                class="px-2.5 py-1 rounded-md cursor-pointer">3 Seviye Kırılım ({{ filteredDeep().length }})</button>
+      </div>
+      <select [value]="groupFilter()" (change)="groupFilter.set($any($event.target).value)" aria-label="Ana Grup filtresi"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white text-slate-800">
+        <option value="ALL">Tüm Ana Gruplar ({{ anaGroups().length }})</option>
+        @for (ag of anaGroups(); track ag) {
+          <option [value]="ag">{{ ag }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="overflow-x-auto max-h-[380px] border border-slate-200 rounded-lg">
+      <table class="w-full text-left text-xs">
+        <thead class="sticky top-0 bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase">
+          @if (viewMode() === 'summary') {
+            <tr>
+              <th class="py-2 px-3">Ana Grup</th>
+              <th class="py-2 px-3">Kategori</th>
+              <th class="py-2 px-3">Alt Kategoriler</th>
+              <th class="py-2 px-3 text-right">Kalem</th>
+              <th class="py-2 px-3 text-right">Stoklu</th>
+              <th class="py-2 px-3 text-right">Negatif</th>
+            </tr>
+          } @else {
+            <tr>
+              <th class="py-2 px-3">Ana Grup</th>
+              <th class="py-2 px-3">Kategori</th>
+              <th class="py-2 px-3">Alt Kategori</th>
+              <th class="py-2 px-3 text-right">Adet</th>
+              <th class="py-2 px-3">Örnek Ürün</th>
+            </tr>
+          }
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @if (viewMode() === 'summary') {
+            @for (row of filteredSummary(); track row.anaGrup + '|' + row.kategori) {
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2 px-3 font-medium text-slate-700 whitespace-nowrap">{{ row.anaGrup }}</td>
+                <td class="py-2 px-3 font-semibold text-slate-900">{{ row.kategori }}</td>
+                <td class="py-2 px-3 text-slate-600">{{ row.altKategoriSummary }}</td>
+                <td class="py-2 px-3 text-right font-mono tabular-nums font-semibold text-slate-900">{{ row.itemCount }}</td>
+                <td class="py-2 px-3 text-right font-mono tabular-nums text-emerald-700">{{ row.stockedCount }}</td>
+                <td class="py-2 px-3 text-right font-mono tabular-nums" [class]="row.negativeCount > 0 ? 'text-rose-600 font-semibold' : 'text-slate-400'">{{ row.negativeCount }}</td>
+              </tr>
+            }
+          } @else {
+            @for (row of filteredDeep(); track row.anaGrup + '|' + row.kategori + '|' + row.altKategori) {
+              <tr class="hover:bg-slate-50/70">
+                <td class="py-2 px-3 text-slate-600 whitespace-nowrap">{{ row.anaGrup }}</td>
+                <td class="py-2 px-3 font-medium text-slate-800">{{ row.kategori }}</td>
+                <td class="py-2 px-3 font-semibold text-teal-800">{{ row.altKategori }}</td>
+                <td class="py-2 px-3 text-right font-mono tabular-nums font-semibold">{{ row.itemCount }}</td>
+                <td class="py-2 px-3 text-slate-600 truncate max-w-xs">{{ row.sampleProduct }}</td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

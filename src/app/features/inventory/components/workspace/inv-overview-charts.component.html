@@ -1,0 +1,72 @@
+<div class="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs flex flex-col gap-4">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h3 class="text-sm md:text-base font-bold text-slate-900">Envanter Sağlık Endeksi & 30 Günlük Hacim</h3>
+    <div class="inline-flex items-center p-0.5 rounded-lg bg-slate-100 border border-slate-200/70 text-[11px]">
+      <button type="button" (click)="rightChartMode.set('volume')"
+              [class.bg-white]="rightChartMode() === 'volume'" [class.text-slate-950]="rightChartMode() === 'volume'"
+              [class.font-semibold]="rightChartMode() === 'volume'" [class.shadow-2xs]="rightChartMode() === 'volume'"
+              [class.text-slate-500]="rightChartMode() !== 'volume'"
+              class="px-2.5 py-1 rounded-md cursor-pointer transition-all">30G Hacim</button>
+      <button type="button" (click)="rightChartMode.set('category')"
+              [class.bg-white]="rightChartMode() === 'category'" [class.text-slate-950]="rightChartMode() === 'category'"
+              [class.font-semibold]="rightChartMode() === 'category'" [class.shadow-2xs]="rightChartMode() === 'category'"
+              [class.text-slate-500]="rightChartMode() !== 'category'"
+              class="px-2.5 py-1 rounded-md cursor-pointer transition-all">Kategoriler</button>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+    <!-- 1. INVENTORY HEALTH DOUGHNUT WITH CENTER METRIC & INTERACTIVE 5-DOT LEGEND -->
+    <div class="md:col-span-5 rounded-xl border border-slate-200/70 bg-slate-50/40 p-4 flex flex-col justify-between gap-3">
+      <div class="text-xs font-bold text-slate-800">Envanter Sağlık Endeksi</div>
+      <div class="relative h-44 w-full flex items-center justify-center">
+        <canvas #healthCanvas aria-label="Envanter sağlık endeksi grafiği"></canvas>
+        <div class="absolute inset-0 flex flex-col items-center justify-center pointer-events-none">
+          <span class="text-2xl font-bold font-mono tabular-nums text-slate-900">{{ dash.kpiOverview().totalSkus }}</span>
+          <span class="text-[11px] font-medium text-slate-500">SKU / %{{ healthyPct() }}</span>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center justify-center gap-x-3 gap-y-1.5 pt-1">
+        @for (item of healthLegend(); track item.key) {
+          <button type="button" (click)="filterByHealth(item.key)"
+                  class="inline-flex items-center gap-1.5 text-[11px] text-slate-600 hover:text-slate-950 cursor-pointer">
+            <span class="w-2.5 h-2.5 rounded-full shrink-0" [style.background-color]="item.dot"></span>
+            <span>{{ item.label }}</span>
+            <span class="font-mono text-slate-400">({{ item.count }})</span>
+          </button>
+        }
+      </div>
+    </div>
+
+    <!-- 2. 30-DAY MOVEMENT VOLUME OR CATEGORY BREAKDOWN -->
+    <div class="md:col-span-7 rounded-xl border border-slate-200/70 bg-slate-50/40 p-4 flex flex-col justify-between gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="text-xs font-bold text-slate-800">
+          {{ rightChartMode() === 'volume'
+            ? '30 Günlük Giriş ve Çıkış Hacmi'
+            : (categoryMetricKind() === 'value' ? 'Kategori Değer Dağılımı (₺)' : 'Kategori SKU Dağılımı') }}
+        </div>
+        <button type="button" (click)="dash.drillToView(rightChartMode() === 'volume' ? 'movements' : 'products')"
+                class="text-[11px] font-semibold text-emerald-700 hover:underline cursor-pointer">
+          {{ rightChartMode() === 'volume' ? 'Hareket Defteri →' : 'Ürünleri Aç →' }}
+        </button>
+      </div>
+      <div class="relative h-52 w-full">
+        @if ((rightChartMode() === 'volume' && dash.analyticsReport().movementTimeline.length > 0) ||
+             (rightChartMode() === 'category' && dash.analyticsReport().categoryDistribution.length > 0)) {
+          <canvas #rightCanvas aria-label="Envanter hacim ve kategori grafiği"></canvas>
+        } @else {
+          <div class="h-full flex flex-col items-center justify-center gap-2 text-xs text-slate-400 text-center px-4">
+            <span>{{ rightChartMode() === 'volume' ? 'Son 30 günde henüz giriş veya çıkış hareketi kaydedilmedi.' : 'Kategori dağılımı için aktif ürün kartı ekleyin.' }}</span>
+            @if (rightChartMode() === 'volume') {
+              <button type="button" (click)="movements.openStokHareketiModal('Giriş')"
+                      class="px-3 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-700 hover:bg-slate-50 font-semibold cursor-pointer">
+                İlk Hareketi Kaydet
+              </button>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</div>

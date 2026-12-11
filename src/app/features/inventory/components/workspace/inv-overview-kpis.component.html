@@ -1,0 +1,105 @@
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+  <!-- 1. TOTAL INVENTORY VALUE -->
+  <button type="button" (click)="dash.drillToView('products')"
+          class="text-left p-4 rounded-2xl border border-slate-200/80 bg-white hover:border-emerald-300 shadow-xs hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-[11px] font-semibold text-slate-600 leading-tight">Toplam Envanter Değeri</span>
+      <span class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[16px]">account_balance_wallet</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="text-xl font-bold font-mono tabular-nums text-slate-950 whitespace-nowrap">{{ formattedValue() }}</div>
+      <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
+        <path [attr.d]="valueSpark()" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="text-[11px] text-slate-500 font-mono tabular-nums truncate">
+      {{ dash.kpiOverview().totalSkus }} SKU · {{ dash.kpiOverview().totalUnits | number }} Birim
+    </div>
+  </button>
+
+  <!-- 2. CRITICAL STOCK -->
+  <button type="button" (click)="drillCriticalProducts()"
+          class="text-left p-4 rounded-2xl border border-slate-200/80 bg-white hover:border-rose-300 shadow-xs hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-[11px] font-semibold text-slate-600 leading-tight">Kritik Stok</span>
+      <span class="w-7 h-7 rounded-lg bg-rose-50 border border-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[16px]">warning_amber</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="text-xl font-bold font-mono tabular-nums whitespace-nowrap" [class.text-slate-950]="dash.kpiOverview().criticalCount === 0" [class.text-rose-700]="dash.kpiOverview().criticalCount > 0">
+        {{ dash.kpiOverview().criticalCount }}
+      </div>
+      <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
+        <path [attr.d]="criticalSpark()" stroke="#f43f5e" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div>
+      @if (dash.kpiOverview().criticalCount > 0) {
+        <span class="inline-block px-2 py-0.5 rounded-full bg-amber-50 border border-amber-200/80 text-[10px] font-semibold text-amber-800 whitespace-nowrap">Emniyet Stoğu Altında</span>
+      } @else {
+        <span class="inline-block px-2 py-0.5 rounded-full bg-emerald-50 border border-emerald-200/80 text-[10px] font-semibold text-emerald-700 whitespace-nowrap">Tüm Stoklar Güvende</span>
+      }
+    </div>
+  </button>
+
+  <!-- 3. INCOMING DELIVERIES -->
+  <button type="button" (click)="dash.drillToView('receipts')"
+          class="text-left p-4 rounded-2xl border border-slate-200/80 bg-white hover:border-violet-300 shadow-xs hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-[11px] font-semibold text-slate-600 leading-tight">Beklenen Teslimat</span>
+      <span class="w-7 h-7 rounded-lg bg-violet-50 border border-violet-100 text-violet-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[16px]">inventory</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="text-xl font-bold font-mono tabular-nums text-slate-950 whitespace-nowrap">{{ dash.kpiOverview().incomingCount }} Kalem</div>
+      <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
+        <path [attr.d]="incomingSpark()" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="text-[11px] text-slate-500 font-mono tabular-nums truncate">{{ openOrderCount() }} Açık Sipariş</div>
+  </button>
+
+  <!-- 4. WAREHOUSE UTILIZATION -->
+  <button type="button" (click)="dash.drillToView('warehouses')"
+          class="text-left p-4 rounded-2xl border border-slate-200/80 bg-white hover:border-sky-300 shadow-xs hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-[11px] font-semibold text-slate-600 leading-tight">Depo Doluluğu</span>
+      <span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[16px]">warehouse</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="text-xl font-bold font-mono tabular-nums text-slate-950 whitespace-nowrap">%{{ dash.kpiOverview().avgWarehouseUtilPct }}</div>
+      <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
+        <path [attr.d]="whSpark()" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="text-[11px] text-slate-500 font-mono tabular-nums truncate">
+      {{ engine.warehouses().length }} Depo · {{ engine.locations().length }} Konum
+    </div>
+  </button>
+
+  <!-- 5. OPEN PURCHASE ORDERS -->
+  <button type="button" (click)="openOrdersModule()"
+          class="text-left p-4 rounded-2xl border border-slate-200/80 bg-white hover:border-pink-300 shadow-xs hover:shadow-sm transition-all cursor-pointer flex flex-col justify-between gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-[11px] font-semibold text-slate-600 leading-tight">Açık Siparişler</span>
+      <span class="w-7 h-7 rounded-lg bg-pink-50 border border-pink-100 text-pink-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[16px]">assignment</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="text-xl font-bold font-mono tabular-nums text-slate-950 whitespace-nowrap">{{ openOrderCount() }} Sipariş</div>
+      <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
+        <path [attr.d]="orderSpark()" stroke="#ec4899" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="text-[11px] text-slate-500 font-mono tabular-nums truncate">
+      {{ dash.kpiOverview().purchaseReqCount }} Acil Tedarik
+    </div>
+  </button>
+</div>

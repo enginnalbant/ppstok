@@ -1,0 +1,159 @@
+@let evalRes = wizard.evaluation();
+
+<div class="rounded-2xl border border-slate-200/90 bg-white shadow-xs p-5 sm:p-6 flex flex-col gap-5">
+  <div>
+    <h4 class="font-display text-lg font-bold text-slate-900">Özet &amp; Onay</h4>
+    <p class="text-xs sm:text-sm text-slate-500 mt-0.5">
+      Fiş detaylarını ve stok etkisini gözden geçirin; onayladığınızda stok hareketi atomik olarak kaydedilecektir.
+    </p>
+  </div>
+
+  <!-- FİŞ ÖZETİ CARD -->
+  <div class="rounded-xl border border-slate-200/90 bg-slate-50/40 p-4 flex flex-col gap-4">
+    <div class="text-sm font-bold text-slate-900">Fiş Özeti</div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+      <div>
+        <label class="block text-xs font-medium text-slate-600 mb-1">Fiş No (Otomatik Sıralı)</label>
+        <div class="px-3 py-2 rounded-xl border border-slate-200 bg-white flex items-center justify-between gap-2">
+          <span class="font-mono text-xs sm:text-sm font-semibold text-slate-900">{{ wizard.previewReceiptNumber() }}</span>
+          <span class="inline-flex items-center gap-1 text-[11px] font-semibold px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 border border-emerald-200">
+            <mat-icon class="text-xs">check</mat-icon><span>Otomatik</span>
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <label class="flex items-center gap-1 text-xs font-medium text-slate-600 mb-1">
+          <mat-icon class="text-xs text-slate-400">calendar_today</mat-icon>
+          <span>İşlem Tarihi &amp; Saati (Europe/Istanbul)</span>
+        </label>
+        <div class="px-3 py-2 rounded-xl border border-slate-200 bg-white flex items-center justify-between gap-2">
+          <span class="font-mono text-xs sm:text-sm text-slate-800">{{ wizard.transactionDisplayDate() }}</span>
+          <span class="inline-flex items-center gap-1 text-[11px] font-medium text-slate-400">
+            <mat-icon class="text-xs">lock</mat-icon><span>Kilitli</span>
+          </span>
+        </div>
+      </div>
+
+      <div>
+        <label class="block text-xs font-medium text-slate-600 mb-1">İşlem Türü</label>
+        <select [ngModel]="wizard.movementType()" (ngModelChange)="onTypeChange($event)" aria-label="İşlem Türü"
+                class="w-full px-3 py-2 text-xs sm:text-sm font-semibold rounded-xl border border-slate-200 bg-white text-slate-900 cursor-pointer">
+          <option value="Giriş">Stok Girişi</option>
+          <option value="Çıkış">Stok Çıkışı</option>
+          <option value="Düzeltme">Stok Düzeltme (Sayım)</option>
+          <option value="İade">İade (Stoktan Düşer)</option>
+        </select>
+      </div>
+    </div>
+
+    <div>
+      <label class="flex items-center gap-1 text-xs font-medium text-slate-600 mb-1">
+        <mat-icon class="text-xs text-slate-400">edit_note</mat-icon>
+        <span>Açıklama / Notlar (İsteğe Bağlı)</span>
+      </label>
+      <input type="text" [ngModel]="wizard.description()" (ngModelChange)="wizard.description.set($event)"
+             placeholder="İrsaliye no, tedarikçi veya işlem gerekçesi girebilirsiniz... (Açıklama girilmedi)"
+             class="w-full px-3.5 py-2 text-xs sm:text-sm rounded-xl border border-slate-200 bg-white text-slate-900 focus:outline-none focus:border-slate-400">
+    </div>
+
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
+      <div class="p-3.5 rounded-xl border border-sky-200/80 bg-sky-50/70 flex items-center justify-between gap-2">
+        <div>
+          <span class="block text-xs text-slate-600">Seçili Kalem</span>
+          <span class="font-mono text-base font-bold text-slate-900 tabular-nums mt-0.5 block">{{ evalRes.itemCount }}</span>
+        </div>
+        <mat-icon class="text-lg text-sky-600">list_alt</mat-icon>
+      </div>
+      <div class="p-3.5 rounded-xl border border-purple-200/80 bg-purple-50/70 flex items-center justify-between gap-2">
+        <div>
+          <span class="block text-xs text-slate-600">Toplam Hareket</span>
+          <span class="font-mono text-base font-bold text-slate-900 tabular-nums mt-0.5 block">{{ evalRes.totalMovementQty | number }} Adet</span>
+        </div>
+        <mat-icon class="text-lg text-purple-600">arrow_forward</mat-icon>
+      </div>
+      <div class="p-3.5 rounded-xl border border-amber-200/80 bg-amber-50/70 flex items-center justify-between gap-2">
+        <div>
+          <span class="block text-xs text-slate-600">Uyarı Sayısı</span>
+          <span class="font-mono text-base font-bold text-slate-900 tabular-nums mt-0.5 block">{{ evalRes.warningCount }}</span>
+        </div>
+        <span class="px-2 py-0.5 rounded-md border border-amber-200 bg-amber-100/70 text-[11px] font-semibold text-amber-800">
+          {{ evalRes.warningCount > 0 ? 'Kontrol Et' : 'Sorun Yok' }}
+        </span>
+      </div>
+      <div [class]="'p-3.5 rounded-xl border flex items-center justify-between gap-2 ' + (evalRes.canSubmit ? 'border-emerald-200/80 bg-emerald-50/80' : 'border-rose-200/80 bg-rose-50/80')">
+        <div>
+          <span class="block text-xs text-slate-600">Doğrulama</span>
+          <span class="text-base font-bold mt-0.5 block" [class]="evalRes.canSubmit ? 'text-slate-900' : 'text-rose-800'">
+            {{ evalRes.canSubmit ? 'Onaya Hazır' : 'Hata Var' }}
+          </span>
+        </div>
+        <mat-icon class="text-xl" [class]="evalRes.canSubmit ? 'text-emerald-600' : 'text-rose-600'">
+          {{ evalRes.canSubmit ? 'check_circle' : 'error' }}
+        </mat-icon>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT IMPACT PREVIEW -->
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <h5 class="text-sm font-bold text-slate-900">Ürün &amp; Stok Etkisi Önizlemesi</h5>
+      <span class="px-2 py-0.5 rounded-md bg-slate-100 border border-slate-200 font-mono text-[11px] font-semibold text-slate-600">{{ evalRes.itemCount }} Kalem</span>
+    </div>
+    <button type="button" (click)="wizard.setStep(2)"
+            class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 cursor-pointer flex items-center gap-1.5">
+      <mat-icon class="text-sm">edit</mat-icon><span>Ürün Ekle / Çıkar</span>
+    </button>
+  </div>
+
+  <div class="overflow-x-auto rounded-xl border border-slate-200 bg-white">
+    <table class="w-full text-left text-xs border-collapse">
+      <thead>
+        <tr class="bg-slate-50/90 border-b border-slate-200 text-xs text-slate-500 font-semibold">
+          <th class="py-2.5 px-3.5">Ürün</th>
+          <th class="py-2.5 px-3.5 text-right">Mevcut</th>
+          <th class="py-2.5 px-3.5 text-center">{{ wizard.movementType() === 'Düzeltme' ? 'Sayım' : 'Miktar' }}</th>
+          <th class="py-2.5 px-3.5 text-right">Beklenen Stok</th>
+          <th class="py-2.5 px-3.5">Durum</th>
+          <th class="py-2.5 px-3.5 text-right">Sil</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        @for (line of evalRes.lines; track line.part.id) {
+          <tr class="hover:bg-slate-50/60">
+            <td class="py-2.5 px-3.5">
+              <div class="font-mono text-xs font-bold text-slate-900">{{ line.part.productCode }}</div>
+              <div class="flex flex-wrap items-center gap-1.5 mt-0.5">
+                <span class="text-xs text-slate-500">{{ line.part.productName }}</span>
+                <span class="text-[10px] px-1.5 py-0.5 rounded bg-slate-100 text-slate-500">{{ line.part.category || 'Genel' }}</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-3.5 text-right font-mono tabular-nums text-slate-700">{{ line.currentStock | number }} {{ line.part.unit === 'Ad' ? 'Adet' : line.part.unit }}</td>
+            <td class="py-2.5 px-3.5 text-center">
+              <div class="inline-flex items-center border border-slate-200 rounded-lg bg-white overflow-hidden">
+                <button type="button" (click)="adjustQty(line.part.id, line.inputQty, -1)" aria-label="Miktarı azalt" class="px-2 py-1 text-slate-600 hover:bg-slate-100 cursor-pointer">-</button>
+                <input type="number" [min]="wizard.movementType() === 'Düzeltme' ? 0 : 1" [ngModel]="line.inputQty" (ngModelChange)="onQtyChange(line.part.id, $event)" aria-label="Satır miktarı" class="w-12 px-1 py-1 text-center font-mono tabular-nums text-slate-900 border-x border-slate-200 focus:outline-none">
+                <button type="button" (click)="adjustQty(line.part.id, line.inputQty, 1)" aria-label="Miktarı artır" class="px-2 py-1 text-slate-600 hover:bg-slate-100 cursor-pointer">+</button>
+              </div>
+            </td>
+            <td class="py-2.5 px-3.5 text-right font-mono tabular-nums font-bold" [class]="line.status === 'error' ? 'text-rose-700' : 'text-slate-900'">
+              {{ line.expectedStock | number }} {{ line.part.unit === 'Ad' ? 'Adet' : line.part.unit }} <span class="font-normal text-slate-500">{{ formatDelta(line.delta) }}</span>
+            </td>
+            <td class="py-2.5 px-3.5">
+              <span [class]="'inline-flex items-center gap-1 px-2.5 py-1 rounded-md font-medium ' + (line.status === 'error' ? 'bg-rose-50 text-rose-700' : line.status === 'warning' ? 'bg-amber-50 text-amber-800' : 'bg-emerald-50 text-emerald-700')">
+                <mat-icon class="text-xs">{{ line.status === 'error' ? 'error' : line.status === 'warning' ? 'warning' : 'check' }}</mat-icon><span>{{ line.message }}</span>
+              </span>
+            </td>
+            <td class="py-2.5 px-3.5 text-right">
+              <button type="button" (click)="wizard.removeProduct(line.part.id)" aria-label="Ürünü kaldır" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-700 hover:bg-rose-50 cursor-pointer"><mat-icon class="text-base">delete_outline</mat-icon></button>
+            </td>
+          </tr>
+        } @empty {
+          <tr><td colspan="6" class="py-6 text-center text-xs text-slate-500">Ürün listesi boş. Adım 2'ye dönüp ürün ekleyin.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

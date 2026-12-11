@@ -1,0 +1,48 @@
+<div class="bg-white rounded-3xl border border-zinc-200 p-6 flex flex-col gap-4">
+  <div class="flex items-center justify-between border-b border-zinc-200 pb-4">
+    <div class="flex items-center gap-2">
+      <mat-icon class="text-sky-600">today</mat-icon>
+      <h3 class="font-display font-black text-zinc-900 text-sm">Ajanda & Etkinlik Planlayıcı</h3>
+    </div>
+    <button (click)="planning.openNewEventModal()"
+            class="px-3 py-1.5 bg-zinc-950 hover:bg-zinc-800 text-white font-bold text-[10px] uppercase rounded-lg transition-all cursor-pointer flex items-center gap-1">
+      <mat-icon class="text-xs">add</mat-icon>
+      Etkinlik Ekle
+    </button>
+  </div>
+
+  @if (planning.events().length === 0) {
+    <div class="py-12 text-center flex flex-col items-center justify-center">
+      <mat-icon class="text-zinc-200 text-4xl mb-2">event_busy</mat-icon>
+      <p class="text-xs text-zinc-400">Kayıtlı herhangi bir takvim etkinliği bulunmuyor.</p>
+    </div>
+  } @else {
+    <div class="flex flex-col gap-3 max-h-[350px] overflow-y-auto pr-1">
+      @for (ev of planning.events(); track ev.id) {
+        <div class="p-3.5 bg-zinc-50 border border-zinc-200 rounded-2xl flex items-start justify-between gap-4">
+          <div class="flex items-start gap-3">
+            <div class="px-2 py-1 bg-sky-100 text-sky-800 text-[9px] font-black uppercase tracking-wider rounded-md shrink-0">
+              {{ ev.category }}
+            </div>
+            <div>
+              <h4 class="font-bold text-zinc-800 text-xs font-sans">{{ ev.title }}</h4>
+              <p class="text-[10px] text-zinc-500 mt-1 font-mono flex items-center gap-1">
+                <mat-icon class="text-[11px] w-3 h-3 flex items-center justify-center">schedule</mat-icon>
+                <span>{{ ev.date }}</span>
+                @if (ev.startTime) {
+                  <span>| {{ ev.startTime }} - {{ ev.endTime || '...' }}</span>
+                }
+              </p>
+              @if (ev.notes) {
+                <p class="text-[10px] text-zinc-500 mt-1 bg-white/60 p-2 border border-zinc-200/50 rounded-lg italic">{{ ev.notes }}</p>
+              }
+            </div>
+          </div>
+          <button (click)="planning.deleteEvent(ev.id)" class="text-zinc-400 hover:text-red-600 transition-colors cursor-pointer shrink-0">
+            <mat-icon class="text-xs">delete</mat-icon>
+          </button>
+        </div>
+      }
+    </div>
+  }
+</div>

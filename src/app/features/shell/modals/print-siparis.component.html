@@ -1,0 +1,106 @@
+@let d = data();
+@let o = d.order;
+<div class="flex flex-col gap-8">
+  <!-- Header Section -->
+  <div class="flex justify-between items-start border-b border-zinc-200 pb-6">
+    <div class="flex flex-col gap-1">
+      <h1 class="text-2xl font-black tracking-tight text-indigo-700 uppercase">SATIN ALMA SİPARİŞ FORMU</h1>
+      <p class="text-xs font-mono text-zinc-500">Sipariş Numarası: {{ o.orderNo }}</p>
+      <p class="text-xs text-zinc-500">Oluşturma Tarihi: {{ o.date }}</p>
+    </div>
+    <div class="text-right flex flex-col gap-1">
+      <span class="font-black text-sm text-zinc-800">KARAR DESTEK A.Ş.</span>
+      <span class="text-[10px] text-zinc-500">Merkez OSB Mahallesi, Organize Cad. No: 42</span>
+      <span class="text-[10px] text-zinc-500">Vergi No: 1234567890 / Nilüfer Vergi Dairesi</span>
+    </div>
+  </div>
+
+  <!-- Supplier & Terms Info Grid -->
+  <div class="grid grid-cols-2 gap-6 bg-zinc-50 p-5 rounded-2xl border border-zinc-200 print:bg-transparent print:border">
+    <div>
+      <span class="block text-[10px] font-bold text-zinc-500 uppercase mb-1">TEDARİKÇİ (CARİ)</span>
+      <h3 class="font-bold text-xs text-zinc-900">{{ d.cariName }}</h3>
+      <p class="text-[10px] text-zinc-500 mt-1">Vergi No: {{ d.cari?.taxNo || 'Belirtilmedi' }}</p>
+      <p class="text-[10px] text-zinc-500">Telefon: {{ d.cari?.phone || 'Belirtilmedi' }}</p>
+      <p class="text-[10px] text-zinc-500">Adres: {{ d.cari?.address || 'Belirtilmedi' }}</p>
+    </div>
+    <div class="flex flex-col gap-1 text-right">
+      <div>
+        <span class="block text-[10px] font-bold text-zinc-500 uppercase">Vade Koşulu</span>
+        <span class="font-semibold text-xs text-zinc-800">{{ o.vadeDays ? o.vadeDays + ' Gün Vade' : 'Peşin Ödeme' }}</span>
+      </div>
+      <div class="mt-2">
+        <span class="block text-[10px] font-bold text-zinc-500 uppercase">Cari Sipariş No</span>
+        <span class="font-semibold text-xs text-zinc-800 font-mono">{{ o.cariOrderNo || '-' }}</span>
+      </div>
+      <div class="mt-2">
+        <span class="block text-[10px] font-bold text-zinc-500 uppercase">Para Birimi</span>
+        <span class="font-semibold text-xs text-zinc-800 font-mono">{{ o.currency }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Items Table -->
+  <div class="border border-zinc-200 rounded-2xl overflow-hidden mt-2">
+    <table class="w-full text-left text-xs whitespace-nowrap">
+      <thead>
+        <tr class="bg-zinc-50 border-b border-zinc-200">
+          <th class="p-3 font-bold text-zinc-700">Stok Kodu</th>
+          <th class="p-3 font-bold text-zinc-700">Ürün Adı</th>
+          <th class="p-3 font-bold text-zinc-700 text-right">Miktar</th>
+          <th class="p-3 font-bold text-zinc-700 text-right">Birim Fiyat</th>
+          <th class="p-3 font-bold text-zinc-700 text-center">KDV</th>
+          <th class="p-3 font-bold text-zinc-700 text-right">Toplam (KDV Dahil)</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-zinc-100">
+        @for (it of o.items; track it.id) {
+          <tr>
+            <td class="p-3 font-mono text-zinc-600">{{ it.productCode }}</td>
+            <td class="p-3 font-semibold text-zinc-800">{{ it.productName }}</td>
+            <td class="p-3 font-mono text-right">{{ it.quantity }} Adet</td>
+            <td class="p-3 font-mono text-right">{{ it.price.toLocaleString('tr-TR') }} {{ o.currency }}</td>
+            <td class="p-3 text-center text-zinc-600">%{{ it.vatRate }}</td>
+            <td class="p-3 font-mono font-semibold text-zinc-900 text-right">
+              {{ getSiparisKalemKdvDahilToplam(it).toLocaleString('tr-TR') }} {{ o.currency }}
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- Summary Totals Section -->
+  <div class="flex justify-end mt-4">
+    <div class="w-80 bg-zinc-50/50 p-4 border border-zinc-200 rounded-2xl flex flex-col gap-2 print:border">
+      <div class="flex justify-between text-xs text-zinc-500">
+        <span>Ara Toplam (Brüt):</span>
+        <span class="font-mono font-bold text-zinc-800">{{ getOrderGrossTotal(o).toLocaleString('tr-TR') }} {{ o.currency }}</span>
+      </div>
+      <div class="flex justify-between text-xs text-zinc-500 border-b border-zinc-200 pb-2">
+        <span>KDV Toplamı:</span>
+        <span class="font-mono font-bold text-zinc-800">{{ getOrderVatTotal(o).toLocaleString('tr-TR') }} {{ o.currency }}</span>
+      </div>
+      <div class="flex justify-between text-sm font-bold text-zinc-900 pt-1">
+        <span>Genel Toplam (Net):</span>
+        <span class="font-mono text-indigo-700 text-base">{{ getOrderNetTotal(o).toLocaleString('tr-TR') }} {{ o.currency }}</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Notes & Signatures -->
+  <div class="mt-8">
+    <p class="text-xs text-zinc-500 italic">Notlar: {{ getCleanOrderNotes(o.notes) || 'Belirtilmedi' }}</p>
+  </div>
+
+  <div class="grid grid-cols-2 gap-12 mt-16 text-center text-xs">
+    <div class="flex flex-col gap-12">
+      <span class="font-bold text-zinc-600">Onaylayan / Teslim Eden</span>
+      <span class="text-zinc-400">İmza / Kaşe</span>
+    </div>
+    <div class="flex flex-col gap-12 border-l border-zinc-100">
+      <span class="font-bold text-zinc-600">Alıcı / Teslim Alan</span>
+      <span class="text-zinc-400">İmza / Kaşe</span>
+    </div>
+  </div>
+</div>

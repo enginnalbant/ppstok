@@ -1,0 +1,138 @@
+# =============================================================================
+# LOCAL AI BUSINESS INTELLIGENCE — DOCKER COMPOSE (PHASE 3 FOUNDATION)
+# Target Host: Windows 11 + WSL2 + Docker Desktop
+# Architectural Guarantees:
+#   - `core-postgres` and `ai-postgres` run as completely isolated containers
+#     with separate credentials, separate volumes, and separate networks.
+#   - AI DB outage NEVER affects Core DB or the Angular application.
+# =============================================================================
+
+services:
+  core-postgres:
+    image: postgres:16-alpine
+    container_name: siparis-core-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${CORE_DB_NAME:-siparis_core}
+      POSTGRES_USER: ${CORE_DB_USER:-core_app_user}
+      POSTGRES_PASSWORD: ${CORE_DB_PASSWORD:?Set CORE_DB_PASSWORD in .env}
+      TZ: Europe/Istanbul
+    ports:
+      - "127.0.0.1:${CORE_DB_PORT:-5432}:5432"
+    volumes:
+      - core_pgdata:/var/lib/postgresql/data
+      - ./infrastructure/postgres/core-init.sql:/docker-entrypoint-initdb.d/01_core_init.sql:ro
+      - ./database/core/001_core_schema.sql:/docker-entrypoint-initdb.d/02_core_schema.sql:ro
+    networks:
+      - core-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${CORE_DB_USER:-core_app_user} -d ${CORE_DB_NAME:-siparis_core}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ai-postgres:
+    image: pgvector/pgvector:pg16
+    container_name: siparis-ai-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${AI_DB_NAME:-siparis_ai}
+      POSTGRES_USER: ${AI_DB_USER:-ai_service_user}
+      POSTGRES_PASSWORD: ${AI_DB_PASSWORD:?Set AI_DB_PASSWORD in .env}
+      TZ: Europe/Istanbul
+    ports:
+      - "127.0.0.1:${AI_DB_PORT:-5433}:5432"
+    volumes:
+      - ai_pgdata:/var/lib/postgresql/data
+      - ./infrastructure/postgres/ai-init.sql:/docker-entrypoint-initdb.d/01_ai_init.sql:ro
+      - ./database/ai/001_ai_schema.sql:/docker-entrypoint-initdb.d/02_ai_schema.sql:ro
+      - ./database/ai/seeds/001_initial_ai_seed.sql:/docker-entrypoint-initdb.d/03_ai_seed.sql:ro
+    networks:
+      - ai-net
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${AI_DB_USER:-ai_service_user} -d ${AI_DB_NAME:-siparis_ai}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  ai-service:
+    build:
+      context: ./services/ai-service
+      dockerfile: Dockerfile
+    container_name: siparis-ai-service
+    restart: unless-stopped
+    profiles: ["ai"]
+    depends_on:
+      ai-postgres:
+        condition: service_healthy
+    environment:
+      AI_PROVIDER: ${AI_PROVIDER:-ollama}
+      AI_MODEL: ${AI_MODEL:-qwen3.5:4b}
+      AI_MODEL_CONTEXT_LENGTH: ${AI_MODEL_CONTEXT_LENGTH:-8192}
+      OLLAMA_BASE_URL: ${OLLAMA_BASE_URL:-http://host.docker.internal:11434/v1}
+      LLAMA_CPP_BASE_URL: ${LLAMA_CPP_BASE_URL:-http://host.docker.internal:8080/v1}
+      VLLM_BASE_URL: ${VLLM_BASE_URL:-http://host.docker.internal:8000/v1}
+      AI_DATABASE_URL: postgresql://${AI_DB_USER:-ai_service_user}:${AI_DB_PASSWORD}@ai-postgres:5432/${AI_DB_NAME:-siparis_ai}
+      AI_TOOL_APPROVAL_REQUIRED: ${AI_TOOL_APPROVAL_REQUIRED:-true}
+      AI_AUDIT_ENABLED: ${AI_AUDIT_ENABLED:-true}
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8010:8010"
+    networks:
+      - ai-net
+
+  graph-service:
+    build:
+      context: ./services/graph-service
+      dockerfile: Dockerfile
+    container_name: siparis-graph-service
+    restart: unless-stopped
+    profiles: ["ai"]
+    environment:
+      GRAPH_DB_PATH: ${GRAPH_DATABASE_PATH:-/data/ladybug/business_graph.lbug}
+      GRAPH_SNAPSHOT_PATH: /data/ladybug/business_graph.snapshot.json
+    volumes:
+      - ladybug_data:/data/ladybug
+    ports:
+      - "127.0.0.1:8020:8020"
+    networks:
+      - ai-net
+
+  event-worker:
+    build:
+      context: ./services/event-worker
+      dockerfile: Dockerfile
+    container_name: siparis-event-worker
+    restart: unless-stopped
+    profiles: ["ai"]
+    depends_on:
+      core-postgres:
+        condition: service_healthy
+      ai-postgres:
+        condition: service_healthy
+      graph-service:
+        condition: service_started
+    environment:
+      CORE_DATABASE_URL: postgresql://${CORE_DB_USER:-core_app_user}:${CORE_DB_PASSWORD}@core-postgres:5432/${CORE_DB_NAME:-siparis_core}
+      AI_DATABASE_URL: postgresql://${AI_DB_USER:-ai_service_user}:${AI_DB_PASSWORD}@ai-postgres:5432/${AI_DB_NAME:-siparis_ai}
+      GRAPH_API_URL: ${GRAPH_SERVICE_URL:-http://graph-service:8020}
+      OUTBOX_POLL_INTERVAL_SECONDS: ${OUTBOX_POLL_INTERVAL_SECONDS:-2.0}
+      OUTBOX_MAX_ATTEMPTS: ${OUTBOX_MAX_ATTEMPTS:-10}
+    networks:
+      - core-net
+      - ai-net
+
+volumes:
+  core_pgdata:
+    driver: local
+  ai_pgdata:
+    driver: local
+  ladybug_data:
+    driver: local
+
+networks:
+  core-net:
+    driver: bridge
+  ai-net:
+    driver: bridge

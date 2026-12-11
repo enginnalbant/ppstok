@@ -1,0 +1,553 @@
+{
+  "entities": {
+    "Cari": {
+      "title": "Cari",
+      "description": "Tedarikçi veya müşteri cari kartı",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "address": { "type": "string" },
+        "taxNo": { "type": "string" },
+        "authorizedPerson": { "type": "string" }
+      },
+      "required": ["id", "name"]
+    },
+    "Siparis": {
+      "title": "Siparis",
+      "description": "Satınalma siparişi",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "cariId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "orderNo": { "type": "string" },
+        "cariOrderNo": { "type": "string" },
+        "vadeDays": { "type": "number" },
+        "currency": { "type": "string", "enum": ["₺", "$", "€"] },
+        "notes": { "type": "string" },
+        "siparisDurumu": { "type": "string" },
+        "cancelled": { "type": "boolean" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "productCode": { "type": "string" },
+              "productName": { "type": "string" },
+              "quantity": { "type": "number" },
+              "price": { "type": "number" },
+              "vatRate": { "type": "number" },
+              "vatType": { "type": "string", "enum": ["excluding", "including"] },
+              "discountRate": { "type": "number" },
+              "tevkifatRate": { "type": "string" },
+              "deliveries": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "id": { "type": "string" },
+                    "date": { "type": "string", "format": "date" },
+                    "quantity": { "type": "number" },
+                    "note": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "required": ["id", "cariId", "date", "orderNo", "items"]
+    },
+    "StokKarti": {
+      "title": "StokKarti",
+      "description": "Stok/Malzeme kartı",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productCode": { "type": "string" },
+        "productName": { "type": "string" },
+        "unit": { "type": "string" },
+        "safetyStock": { "type": "number" },
+        "initialQty": { "type": "number" },
+        "notes": { "type": "string" },
+        "barcode": { "type": "string" },
+        "image": { "type": "string" },
+        "targetCariId": { "type": "string" },
+        "purchasePrice": { "type": "number" },
+        "sellingPrice": { "type": "number" },
+        "category": { "type": "string" }
+      },
+      "required": ["id", "productCode", "productName"]
+    },
+    "PlannedOrder": {
+      "title": "PlannedOrder",
+      "description": "Planlanan satınalma siparişi",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "plannedDate": { "type": "string", "format": "date" },
+        "priority": { "type": "string", "enum": ["Düşük", "Orta", "Yüksek", "Kritik"] },
+        "currency": { "type": "string", "enum": ["₺", "$", "€"] },
+        "notes": { "type": "string" },
+        "stage": { "type": "string", "enum": ["Draft", "Onay Bekliyor", "Onaylandı", "Siparişe Dönüştürüldü"] },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": { "type": "string" },
+              "productName": { "type": "string" },
+              "productCode": { "type": "string" },
+              "quantity": { "type": "number" },
+              "price": { "type": "number" },
+              "quotes": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "supplier": { "type": "string" },
+                    "price": { "type": "number" }
+                  }
+                }
+              },
+              "targetCariId": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["id", "title", "items"]
+    },
+    "Requisition": {
+      "title": "Requisition",
+      "description": "Satınalma talebi",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "productName": { "type": "string" },
+        "productCode": { "type": "string" },
+        "quantity": { "type": "number" },
+        "urgency": { "type": "string", "enum": ["Kritik", "Yüksek", "Normal"] },
+        "requestor": { "type": "string" },
+        "notes": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["Beklemede", "Sipariş Geçildi", "İptal"] }
+      },
+      "required": ["id", "productName", "quantity", "date"]
+    },
+    "CariMovement": {
+      "title": "CariMovement",
+      "description": "Cari hesap hareketi",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "cariId": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "dueDate": { "type": "string", "format": "date" },
+        "type": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string", "enum": ["₺", "$", "€"] },
+        "description": { "type": "string" },
+        "documentNo": { "type": "string" },
+        "direction": { "type": "string", "enum": ["A", "B"] }
+      },
+      "required": ["id", "cariId", "date", "amount", "direction"]
+    },
+    "SubcontractingWork": {
+      "title": "SubcontractingWork",
+      "description": "Fason üretim işi",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "fasonNo": { "type": "string" },
+        "cariFasonNo": { "type": "string" },
+        "productName": { "type": "string" },
+        "productCode": { "type": "string" },
+        "quantity": { "type": "number" },
+        "receivedQty": { "type": "number" },
+        "subcontractorId": { "type": "string" },
+        "subcontractorName": { "type": "string" },
+        "sentDate": { "type": "string", "format": "date" },
+        "expectedDate": { "type": "string", "format": "date" },
+        "receivedDate": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["GÖNDERİLDİ", "İŞLEMEDE", "TESLİM ALINDI", "İPTAL"] },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "productName", "quantity", "subcontractorId", "status"]
+    },
+    "MutabakatRecord": {
+      "title": "MutabakatRecord",
+      "description": "Cari mutabakat kaydı",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "cariId": { "type": "string" },
+        "period": { "type": "string" },
+        "ourBalance": { "type": "number" },
+        "supplierBalance": { "type": "number" },
+        "status": { "type": "string", "enum": ["MUTABIK", "FARK VAR", "BEKLEMEDE"] },
+        "notes": { "type": "string" },
+        "updateDate": { "type": "string", "format": "date" }
+      },
+      "required": ["id", "cariId", "period", "ourBalance", "supplierBalance", "status", "updateDate"]
+    },
+    "StokHareketi": {
+      "title": "StokHareketi",
+      "description": "Stok hareket kaydı",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "fisNo": { "type": "string" },
+        "type": { "type": "string", "enum": ["Giriş", "Çıkış", "Transfer", "Fire/Hurda", "İade"] },
+        "productCode": { "type": "string" },
+        "productName": { "type": "string" },
+        "quantity": { "type": "number" },
+        "location": { "type": "string" },
+        "personel": { "type": "string" },
+        "notes": { "type": "string" }
+      },
+      "required": ["id", "date", "fisNo", "type", "productCode", "productName", "quantity"]
+    },
+    "CariFasonFiyat": {
+      "title": "CariFasonFiyat",
+      "description": "Fasoncu cari fiyat ve geçmişi",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "cariId": { "type": "string" },
+        "cariName": { "type": "string" },
+        "productCode": { "type": "string" },
+        "productName": { "type": "string" },
+        "price": { "type": "number" },
+        "currency": { "type": "string", "enum": ["₺", "$", "€"] },
+        "lastUpdated": { "type": "string", "format": "date" },
+        "history": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "price": { "type": "number" },
+              "currency": { "type": "string", "enum": ["₺", "$", "€"] },
+              "date": { "type": "string", "format": "date" },
+              "note": { "type": "string" }
+            }
+          }
+        }
+      },
+      "required": ["id", "cariId", "cariName", "productCode", "productName", "price", "currency", "lastUpdated"]
+    },
+    "PartCategory": {
+      "title": "PartCategory",
+      "description": "Hiyerarşik ürün/parça kategorisi",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "parentId": { "type": "string", "maxLength": 128 },
+        "pathString": { "type": "string", "maxLength": 400 },
+        "description": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["id", "name", "pathString"]
+    },
+    "Warehouse": {
+      "title": "Warehouse",
+      "description": "Fiziksel depo tanımı ve kapasite bilgisi",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 160 },
+        "address": { "type": "string", "maxLength": 400 },
+        "manager": { "type": "string", "maxLength": 120 },
+        "totalCapacity": { "type": "number" },
+        "active": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["id", "code", "name", "totalCapacity", "active"]
+    },
+    "StockLocation": {
+      "title": "StockLocation",
+      "description": "Depo içi hiyerarşik raf/bölge konumu",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "warehouseId": { "type": "string", "maxLength": 128 },
+        "parentId": { "type": "string", "maxLength": 128 },
+        "code": { "type": "string", "maxLength": 64 },
+        "name": { "type": "string", "maxLength": 160 },
+        "pathString": { "type": "string", "maxLength": 400 },
+        "locationType": { "type": "string", "enum": ["zone", "aisle", "rack", "shelf", "bin", "staging"] },
+        "capacity": { "type": "number" },
+        "barcode": { "type": "string", "maxLength": 128 },
+        "structural": { "type": "boolean" }
+      },
+      "required": ["id", "warehouseId", "code", "name", "pathString", "locationType", "capacity"]
+    },
+    "StockItem": {
+      "title": "StockItem",
+      "description": "Lokasyon bazlı fiziksel stok kaydı (InvenTree StockItem)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "partId": { "type": "string", "maxLength": 128 },
+        "productCode": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 240 },
+        "warehouseId": { "type": "string", "maxLength": 128 },
+        "locationId": { "type": "string", "maxLength": 128 },
+        "quantity": { "type": "number" },
+        "reservedQty": { "type": "number" },
+        "status": { "type": "string", "enum": ["OK", "ATTENTION", "DAMAGED", "QUARANTINED", "RETURNED"] },
+        "unitCost": { "type": "number" },
+        "barcode": { "type": "string", "maxLength": 128 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "partId", "productCode", "warehouseId", "locationId", "quantity", "reservedQty", "status", "updatedAt"]
+    },
+    "SupplierPart": {
+      "title": "SupplierPart",
+      "description": "Tedarikçi-Ürün eşleşmesi ve fiyat geçmişi",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "cariId": { "type": "string", "maxLength": 128 },
+        "cariName": { "type": "string", "maxLength": 200 },
+        "partId": { "type": "string", "maxLength": 128 },
+        "productCode": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 240 },
+        "supplierSku": { "type": "string", "maxLength": 128 },
+        "unitPrice": { "type": "number" },
+        "currency": { "type": "string", "enum": ["₺", "$", "€"] },
+        "leadTimeDays": { "type": "number" },
+        "lastUpdated": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "cariId", "partId", "productCode", "supplierSku", "unitPrice", "currency", "leadTimeDays"]
+    },
+    "PurchaseQuotationComparison": {
+      "title": "PurchaseQuotationComparison",
+      "description": "Ürün bazlı en fazla 3 tedarikçi teklif karşılaştırması",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "partId": { "type": "string", "maxLength": 128 },
+        "productCode": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 240 },
+        "requestedQty": { "type": "number" },
+        "status": { "type": "string", "enum": ["Taslak", "Değerlendirmede", "Onaylandı", "Siparişe Dönüştü"] },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "partId", "productCode", "productName", "requestedQty", "status", "createdAt", "updatedAt"]
+    },
+    "InventoryLedgerEntry": {
+      "title": "InventoryLedgerEntry",
+      "description": "Değiştirilemez envanter denetim defteri kaydı",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "transactionId": { "type": "string", "maxLength": 128 },
+        "idempotencyKey": { "type": "string", "maxLength": 160 },
+        "operationType": { "type": "string", "enum": ["RECEIVE", "ISSUE", "ADJUST", "TRANSFER", "RESERVE", "RELEASE_RESERVE", "RECONCILE"] },
+        "partId": { "type": "string", "maxLength": 128 },
+        "productCode": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 240 },
+        "quantityDelta": { "type": "number" },
+        "previousQty": { "type": "number" },
+        "resultingQty": { "type": "number" },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "actor": { "type": "string", "maxLength": 120 }
+      },
+      "required": ["id", "transactionId", "idempotencyKey", "operationType", "partId", "productCode", "quantityDelta", "previousQty", "resultingQty", "timestamp", "actor"]
+    },
+    "InventoryDomainEvent": {
+      "title": "InventoryDomainEvent",
+      "description": "Reaktif envanter alan olayı",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "type": { "type": "string", "maxLength": 64 },
+        "producer": { "type": "string", "maxLength": 120 },
+        "timestamp": { "type": "string", "maxLength": 64 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "summary": { "type": "string", "maxLength": 400 },
+        "actor": { "type": "string", "maxLength": 120 },
+        "severity": { "type": "string", "enum": ["info", "warning", "critical", "success"] }
+      },
+      "required": ["id", "type", "producer", "timestamp", "entityId", "summary", "actor", "severity"]
+    },
+    "InventorySettings": {
+      "title": "InventorySettings",
+      "description": "Envanter motoru kurumsal ayarları ve pano widget dizilimi",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 64 },
+        "allowNegativeStock": { "type": "boolean" },
+        "defaultSafetyStock": { "type": "number" },
+        "lowStockWarningRatio": { "type": "number" },
+        "warehouseCapacityWarningPct": { "type": "number" },
+        "barcodePrefix": { "type": "string", "maxLength": 16 },
+        "defaultActor": { "type": "string", "maxLength": 120 }
+      },
+      "required": ["id", "allowNegativeStock", "defaultSafetyStock", "barcodePrefix"]
+    },
+    "IntegrationOutboxEvent": {
+      "title": "IntegrationOutboxEvent",
+      "description": "Transactional Outbox olay kaydı (AI Database ve Graph senkronizasyon köprüsü)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "eventId": { "type": "string", "maxLength": 128 },
+        "eventType": {
+          "type": "string",
+          "enum": [
+            "StockReceived", "StockIssued", "StockTransferred", "StockAdjusted", "StockReserved", "StockReleased",
+            "PurchaseRequestCreated", "SupplierQuoteReceived", "SupplierQuoteUpdated", "PurchaseOrderCreated", "PurchaseOrderApproved", "PurchaseOrderDelivered",
+            "SubcontractOrderCreated", "SubcontractMaterialSent", "SubcontractMaterialReturned", "SubcontractOperationStarted", "SubcontractOperationCompleted",
+            "AccountTransactionCreated", "InvoiceCreated", "PaymentRecorded", "PaymentReversed"
+          ]
+        },
+        "aggregateType": {
+          "type": "string",
+          "enum": ["Product", "StockItem", "StockMovement", "PurchaseRequest", "SupplierQuote", "PurchaseOrder", "SubcontractOrder", "CurrentAccount", "Invoice", "Payment"]
+        },
+        "aggregateId": { "type": "string", "maxLength": 128 },
+        "sourceSystem": { "type": "string", "enum": ["CORE_FIRESTORE", "CORE_POSTGRES"] },
+        "sourceVersion": { "type": "number" },
+        "idempotencyKey": { "type": "string", "maxLength": 160 },
+        "correlationId": { "type": "string", "maxLength": 128 },
+        "actor": { "type": "string", "maxLength": 120 },
+        "payload": { "type": "object" },
+        "occurredAt": { "type": "string", "maxLength": 64 },
+        "publishedAt": { "type": "string", "maxLength": 64 },
+        "attemptCount": { "type": "number" },
+        "processingStatus": { "type": "string", "enum": ["PENDING", "PROCESSING", "PUBLISHED", "FAILED", "DEAD_LETTER"] },
+        "lastError": { "type": "string", "maxLength": 500 }
+      },
+      "required": ["id", "eventId", "eventType", "aggregateType", "aggregateId", "sourceSystem", "sourceVersion", "idempotencyKey", "correlationId", "actor", "payload", "occurredAt", "attemptCount", "processingStatus"]
+    },
+    "StockReceipt": {
+      "title": "StockReceipt",
+      "description": "Çok kalemli atomik stok hareket fişi",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "receiptNumber": { "type": "string", "maxLength": 64 },
+        "movementType": { "type": "string", "enum": ["Giriş", "Çıkış", "Transfer", "Fire/Hurda", "İade", "Düzeltme"] },
+        "transactionDate": { "type": "string", "maxLength": 64 },
+        "description": { "type": "string", "maxLength": 500 },
+        "status": { "type": "string", "enum": ["COMPLETED", "REVERSED"] },
+        "itemCount": { "type": "number" },
+        "totalQuantity": { "type": "number" },
+        "idempotencyKey": { "type": "string", "maxLength": 160 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "createdBy": { "type": "string", "maxLength": 120 }
+      },
+      "required": ["id", "receiptNumber", "movementType", "transactionDate", "status", "itemCount", "totalQuantity", "idempotencyKey", "createdAt", "createdBy"]
+    },
+    "InventoryCounter": {
+      "title": "InventoryCounter",
+      "description": "Sunucu taraflı atomik fiş sıra numarası sayacı",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "year": { "type": "number" },
+        "lastSeq": { "type": "number" },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "year", "lastSeq", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "cariler": {
+      "schema": { "$ref": "#/entities/Cari" },
+      "description": "Cari kartlar koleksiyonu"
+    },
+    "siparisler": {
+      "schema": { "$ref": "#/entities/Siparis" },
+      "description": "Siparişler koleksiyonu"
+    },
+    "stoklar": {
+      "schema": { "$ref": "#/entities/StokKarti" },
+      "description": "Stok kartları koleksiyonu"
+    },
+    "plannedOrders": {
+      "schema": { "$ref": "#/entities/PlannedOrder" },
+      "description": "Planlanan siparişler koleksiyonu"
+    },
+    "talepler": {
+      "schema": { "$ref": "#/entities/Requisition" },
+      "description": "Satınalma talepleri koleksiyonu"
+    },
+    "cariHareketleri": {
+      "schema": { "$ref": "#/entities/CariMovement" },
+      "description": "Cari hareketler koleksiyonu"
+    },
+    "fasonIsler": {
+      "schema": { "$ref": "#/entities/SubcontractingWork" },
+      "description": "Fason işler koleksiyonu"
+    },
+    "mutabakatlar": {
+      "schema": { "$ref": "#/entities/MutabakatRecord" },
+      "description": "Cari mutabakatlar koleksiyonu"
+    },
+    "stokHareketleri": {
+      "schema": { "$ref": "#/entities/StokHareketi" },
+      "description": "Stok hareketleri koleksiyonu"
+    },
+    "cariFasonFiyatlar": {
+      "schema": { "$ref": "#/entities/CariFasonFiyat" },
+      "description": "Fasoncu cari fiyat tanımları"
+    },
+    "partCategories": {
+      "schema": { "$ref": "#/entities/PartCategory" },
+      "description": "Hiyerarşik ürün kategori ağacı"
+    },
+    "warehouses": {
+      "schema": { "$ref": "#/entities/Warehouse" },
+      "description": "Fiziksel depolar"
+    },
+    "stockLocations": {
+      "schema": { "$ref": "#/entities/StockLocation" },
+      "description": "Depo içi raf/bölge konumları"
+    },
+    "stockItems": {
+      "schema": { "$ref": "#/entities/StockItem" },
+      "description": "Lokasyon bazlı fiziksel stok kalemleri"
+    },
+    "supplierParts": {
+      "schema": { "$ref": "#/entities/SupplierPart" },
+      "description": "Tedarikçi ürün SKU ve fiyat geçmişi"
+    },
+    "purchaseQuotations": {
+      "schema": { "$ref": "#/entities/PurchaseQuotationComparison" },
+      "description": "Ürün bazlı 3 tedarikçi teklif karşılaştırmaları"
+    },
+    "inventoryLedger": {
+      "schema": { "$ref": "#/entities/InventoryLedgerEntry" },
+      "description": "Değiştirilemez envanter denetim defteri"
+    },
+    "inventoryEvents": {
+      "schema": { "$ref": "#/entities/InventoryDomainEvent" },
+      "description": "Reaktif envanter alan olay akışı"
+    },
+    "inventorySettings": {
+      "schema": { "$ref": "#/entities/InventorySettings" },
+      "description": "Envanter kuralları ve canlı pano widget ayarları"
+    },
+    "integrationOutbox": {
+      "schema": { "$ref": "#/entities/IntegrationOutboxEvent" },
+      "description": "AI Database ve Graph senkronizasyonu için silinemez transactional outbox olay kuyruğu"
+    },
+    "stockReceipts": {
+      "schema": { "$ref": "#/entities/StockReceipt" },
+      "description": "Çok ürünlü stok hareket fişleri"
+    },
+    "inventoryCounters": {
+      "schema": { "$ref": "#/entities/InventoryCounter" },
+      "description": "Fiş numarası atomik sıra sayaçları"
+    }
+  }
+}

@@ -1,0 +1,154 @@
+<div class="flex flex-col gap-4">
+  <app-inv-stock-top [summaries]="dash.partSummaries()" />
+
+  <!-- ATOMIC OPERATION & BARCODE WORKBENCH -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+    <form (ngSubmit)="submitTransaction()" class="lg:col-span-8 rounded-2xl border border-slate-200/80 bg-white shadow-2xs p-4 flex flex-col gap-3.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-600 flex items-center justify-center shrink-0">
+            <mat-icon class="text-[17px]">bolt</mat-icon>
+          </span>
+          <div>
+            <h3 class="text-sm font-bold text-slate-900">Atomik Stok İşlem Merkezi</h3>
+            <p class="text-xs text-slate-500">Her işlem denetim defterine kaydedilir ve stok bakiyelerini anlık günceller.</p>
+          </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold border whitespace-nowrap"
+              [class.bg-emerald-50]="!engine.settings().allowNegativeStock" [class.text-emerald-700]="!engine.settings().allowNegativeStock" [class.border-emerald-200]="!engine.settings().allowNegativeStock"
+              [class.bg-amber-50]="engine.settings().allowNegativeStock" [class.text-amber-800]="engine.settings().allowNegativeStock" [class.border-amber-200]="engine.settings().allowNegativeStock">
+          {{ engine.settings().allowNegativeStock ? 'Negatif Stok: Açık' : 'Negatif Stok Koruması: Aktif' }}
+        </span>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-1 p-1 rounded-xl border border-slate-200 bg-slate-100/80">
+        @for (tab of opTabs; track tab.value) {
+          <button type="button" (click)="opType.set(tab.value)"
+                  [class.bg-white]="opType() === tab.value" [class.text-slate-950]="opType() === tab.value" [class.shadow-xs]="opType() === tab.value"
+                  [class.text-slate-600]="opType() !== tab.value"
+                  class="px-2.5 py-1.5 text-xs font-semibold rounded-lg cursor-pointer whitespace-nowrap transition-colors">{{ tab.label }}</button>
+        }
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="sm:col-span-2">
+          <label for="inv-part-id" class="block text-[11px] font-semibold text-slate-500 mb-1">Ürün / Parça</label>
+          <select id="inv-part-id" name="partId" [ngModel]="selectedPartId()" (ngModelChange)="onPartChange($event)" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+            <option value="">Ürün seçiniz...</option>
+            @for (p of dash.activeParts(); track p.id) { <option [value]="p.id">{{ p.productCode }} — {{ p.productName }} (Mevcut: {{ p.initialQty }} {{ p.unit }})</option> }
+          </select>
+        </div>
+        <div>
+          <label for="inv-qty" class="block text-[11px] font-semibold text-slate-500 mb-1">{{ opType() === 'ADJUST' || opType() === 'RECONCILE' ? 'Yeni Fiziksel Miktar' : 'Miktar' }}</label>
+          <input id="inv-qty" name="qty" type="number" [ngModel]="quantity()" (ngModelChange)="quantity.set(+$event)" min="0" class="w-full px-3 py-2 text-xs font-mono tabular-nums rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+        </div>
+      </div>
+
+      @if (selectedSummary(); as sel) {
+        <div class="px-3 py-2 rounded-xl border border-emerald-200/80 bg-emerald-50/50 flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono tabular-nums">
+          <span class="font-bold text-slate-900">{{ sel.productCode }} · {{ sel.productName }}</span>
+          <div class="flex flex-wrap items-center gap-3 text-slate-700">
+            <span>Fiili: <strong class="text-slate-950">{{ sel.onHand | number }}</strong></span>
+            <span>Rezerve: <strong class="text-amber-700">{{ sel.reserved | number }}</strong></span>
+            <span>Kullanılabilir: <strong class="text-emerald-700">{{ sel.available | number }}</strong></span>
+          </div>
+        </div>
+      }
+
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        @if (opType() === 'TRANSFER' || opType() === 'ISSUE') {
+          <div>
+            <label for="inv-src-loc" class="block text-[11px] font-semibold text-slate-500 mb-1">Kaynak Lokasyon</label>
+            <select id="inv-src-loc" name="srcLoc" [ngModel]="sourceLocationId()" (ngModelChange)="sourceLocationId.set($event)" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+              @for (loc of engine.locations(); track loc.id) { <option [value]="loc.id">{{ loc.pathString }}</option> }
+            </select>
+          </div>
+        }
+        @if (opType() !== 'ISSUE') {
+          <div>
+            <label for="inv-dst-loc" class="block text-[11px] font-semibold text-slate-500 mb-1">Hedef Lokasyon</label>
+            <select id="inv-dst-loc" name="dstLoc" [ngModel]="destLocationId()" (ngModelChange)="destLocationId.set($event)" class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+              @for (loc of engine.locations(); track loc.id) { <option [value]="loc.id">{{ loc.pathString }}</option> }
+            </select>
+          </div>
+        }
+        <div>
+          <label for="inv-doc-ref" class="block text-[11px] font-semibold text-slate-500 mb-1">Belge / İrsaliye No</label>
+          <input id="inv-doc-ref" name="docRef" type="text" [ngModel]="documentRef()" (ngModelChange)="documentRef.set($event)" placeholder="IRS-2026-001" class="w-full px-3 py-2 text-xs font-mono rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-end gap-3">
+        <div class="flex-1 min-w-[200px]">
+          <label for="inv-reason" class="block text-[11px] font-semibold text-slate-500 mb-1">Açıklama / Gerekçe</label>
+          <input id="inv-reason" name="reason" type="text" [ngModel]="reason()" (ngModelChange)="reason.set($event)" placeholder="İşlem nedeni..." class="w-full px-3 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+        </div>
+        <button type="submit" [disabled]="engine.busy()"
+                class="px-4 py-2 text-xs font-semibold rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xs transition-colors cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5">
+          <mat-icon class="text-[15px]">check_circle</mat-icon>
+          <span>{{ engine.busy() ? 'Kaydediliyor...' : 'İşlemi Onayla & Deftere Yaz' }}</span>
+        </button>
+      </div>
+    </form>
+
+    <div class="lg:col-span-4">
+      <app-inv-barcode-panel [previewCode]="previewCode()" (scannedPart)="onScannedPart($event)" (scannedLocation)="destLocationId.set($event)" />
+    </div>
+  </div>
+
+  <!-- QUICK AVAILABILITY & ACTION TABLE -->
+  <div class="rounded-2xl border border-slate-200/80 bg-white shadow-2xs overflow-hidden">
+    <div class="px-4 py-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2.5">
+      <div class="flex flex-wrap items-center gap-1 p-1 rounded-xl border border-slate-200 bg-slate-100/80">
+        <button type="button" (click)="quickFilter.set('all')" [class.bg-white]="quickFilter() === 'all'" [class.shadow-xs]="quickFilter() === 'all'" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-slate-800 cursor-pointer">Tümü</button>
+        <button type="button" (click)="quickFilter.set('critical')" [class.bg-white]="quickFilter() === 'critical'" [class.shadow-xs]="quickFilter() === 'critical'" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-rose-700 cursor-pointer">Kritik / Tükenen</button>
+        <button type="button" (click)="quickFilter.set('reserved')" [class.bg-white]="quickFilter() === 'reserved'" [class.shadow-xs]="quickFilter() === 'reserved'" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-amber-800 cursor-pointer">Rezerveli</button>
+        <button type="button" (click)="quickFilter.set('incoming')" [class.bg-white]="quickFilter() === 'incoming'" [class.shadow-xs]="quickFilter() === 'incoming'" class="px-2.5 py-1 text-xs font-semibold rounded-lg text-indigo-700 cursor-pointer">Yolda</button>
+      </div>
+      <span class="text-xs font-mono tabular-nums text-slate-500">{{ filteredSummaries().length }} ürün listeleniyor</span>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-xs text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] text-slate-500 font-semibold">
+            <th class="py-2.5 px-3.5">Kod</th><th class="py-2.5 px-3">Ürün</th><th class="py-2.5 px-3 text-right">Fiili</th>
+            <th class="py-2.5 px-3 text-right">Rezerve</th><th class="py-2.5 px-3 text-right">Kullanılabilir</th><th class="py-2.5 px-3 text-right">Yolda</th>
+            <th class="py-2.5 px-3 text-right">Emniyet</th><th class="py-2.5 px-3 text-right">Değer</th><th class="py-2.5 px-3">Sağlık</th><th class="py-2.5 px-3.5 text-right">Hızlı İşlem</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (row of pagedSummaries(); track row.partId) {
+            @let hm = healthMeta(row.health);
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-2.5 px-3.5 font-mono font-semibold text-slate-800 whitespace-nowrap">{{ row.productCode }}</td>
+              <td class="py-2.5 px-3 font-medium text-slate-900">{{ row.productName }}</td>
+              <td class="py-2.5 px-3 text-right font-mono tabular-nums font-bold text-slate-950">{{ row.onHand | number }}</td>
+              <td class="py-2.5 px-3 text-right font-mono tabular-nums text-amber-700">{{ row.reserved | number }}</td>
+              <td class="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-emerald-700">{{ row.available | number }}</td>
+              <td class="py-2.5 px-3 text-right font-mono tabular-nums text-indigo-700">+{{ row.incoming | number }}</td>
+              <td class="py-2.5 px-3 text-right font-mono tabular-nums text-slate-500">{{ row.safetyStock | number }}</td>
+              <td class="py-2.5 px-3 text-right font-mono tabular-nums text-slate-800 whitespace-nowrap">{{ row.totalValue | number:'1.0-0' }} ₺</td>
+              <td class="py-2.5 px-3 whitespace-nowrap"><span class="inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold" [class]="hm.pillClass">{{ hm.label }}</span></td>
+              <td class="py-2.5 px-3.5 text-right whitespace-nowrap">
+                <div class="inline-flex items-center gap-1">
+                  <button type="button" (click)="selectForAction(row.partId, row.productCode, 'RECEIVE')" class="px-2 py-1 text-[11px] font-semibold text-emerald-700 bg-emerald-50 hover:bg-emerald-100 rounded-lg cursor-pointer">Giriş</button>
+                  <button type="button" (click)="selectForAction(row.partId, row.productCode, 'ISSUE')" class="px-2 py-1 text-[11px] font-semibold text-rose-700 bg-rose-50 hover:bg-rose-100 rounded-lg cursor-pointer">Çıkış</button>
+                  <button type="button" (click)="selectForAction(row.partId, row.productCode, 'TRANSFER')" class="px-2 py-1 text-[11px] font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 rounded-lg cursor-pointer">Transfer</button>
+                </div>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="10" class="py-10 text-center text-slate-400">Seçilen filtreye uygun stok kalemi bulunamadı.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    @if (pagedSummaries().length < filteredSummaries().length) {
+      <div class="px-4 py-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+        <span class="font-mono tabular-nums">{{ pagedSummaries().length }} / {{ filteredSummaries().length }} ürün gösteriliyor</span>
+        <button type="button" (click)="showMore()" class="px-3 py-1 font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 cursor-pointer">Daha Fazla Göster (+50)</button>
+      </div>
+    }
+  </div>
+</div>

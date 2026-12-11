@@ -1,0 +1,114 @@
+@if (reqs.selectedStockInRequisitionModal()) {
+  @let pStock = reqs.selectedStockInRequisitionModal();
+  @let pIndicators = reqs.getStockIndicators(pStock);
+
+  <div class="flex flex-col gap-3.5 p-4 bg-slate-50/70 border border-slate-200/80 rounded-2xl">
+    <div class="flex items-center justify-between border-b border-slate-200/70 pb-2.5">
+      <div class="flex items-center gap-2.5">
+        <div class="w-8 h-8 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-600 flex items-center justify-center shrink-0">
+          <mat-icon class="!text-[17px] !w-[17px] !h-[17px]">analytics</mat-icon>
+        </div>
+        <div>
+          <h4 class="font-bold text-xs text-slate-900">Akıllı Analiz &amp; Karar Destek</h4>
+          <p class="text-[10.5px] text-slate-500">Envanter ve tedarik akışı analizi</p>
+        </div>
+      </div>
+      <button type="button" (click)="reqs.selectedStockInRequisitionModal.set(null)"
+              class="text-slate-500 hover:text-slate-800 font-semibold text-[11px] cursor-pointer">
+        Temizle
+      </button>
+    </div>
+
+    @if (pIndicators && pIndicators.hasProcesses) {
+      <div class="p-3 bg-amber-50/90 border border-amber-200/80 rounded-xl flex gap-2.5 text-xs text-amber-950">
+        <mat-icon class="text-amber-600 !text-[18px] !w-[18px] !h-[18px] shrink-0 mt-0.5">warning_amber</mat-icon>
+        <div class="flex-1 min-w-0">
+          <div class="font-semibold text-xs text-amber-900">Mükerrer Talep / Açık Süreç Uyarısı</div>
+          <p class="text-[11px] text-amber-800 mt-0.5">Bu ürün için sistemde aktif tedarik süreçleri bulunuyor:</p>
+          <ul class="list-disc pl-4 mt-1 flex flex-col gap-0.5 text-[10.5px] font-mono tabular-nums text-amber-950">
+            @if (pIndicators.pendingReqQty > 0) {
+              <li>{{ pIndicators.pendingReqQty }} {{ pStock.unit }} bekleyen satınalma talebi</li>
+            }
+            @for (plan of pIndicators.plannedDetails; track plan) {
+              <li>{{ plan }}</li>
+            }
+            @for (ord of pIndicators.activeOrderDetails; track ord) {
+              <li>{{ ord }}</li>
+            }
+          </ul>
+        </div>
+      </div>
+    }
+
+    @if (pIndicators) {
+      <div class="flex flex-col gap-2.5">
+        <div class="flex items-center justify-between text-[11px] text-slate-500">
+          <span class="font-medium">Stok Kapsama Seviyesi</span>
+          <span class="font-mono tabular-nums text-slate-700">Limit: {{ pStock.safetyStock }} {{ pStock.unit }}</span>
+        </div>
+
+        @let currentPct = (pStock.currentStock / (pStock.safetyStock || 1)) * 100;
+        @let pipelinePct = (pIndicators.totalPipelines / (pStock.safetyStock || 1)) * 100;
+
+        <div class="h-2 bg-slate-200/70 rounded-full overflow-hidden flex">
+          <div class="bg-emerald-500 transition-all" [style.width.%]="currentPct > 100 ? 100 : currentPct"></div>
+          <div class="bg-sky-400 transition-all" [style.width.%]="pipelinePct > 100 ? 100 : pipelinePct"></div>
+        </div>
+
+        <div class="grid grid-cols-4 gap-1 text-center bg-white p-2.5 rounded-xl border border-slate-200/80">
+          <div class="flex flex-col">
+            <span class="text-[10px] text-slate-500 font-medium">Fiziksel</span>
+            <span class="text-xs font-mono tabular-nums font-bold text-emerald-700 mt-0.5">{{ pStock.currentStock }}</span>
+          </div>
+          <div class="flex flex-col border-l border-slate-100">
+            <span class="text-[10px] text-slate-500 font-medium">Süreçte</span>
+            <span class="text-xs font-mono tabular-nums font-bold text-sky-700 mt-0.5">+{{ pIndicators.totalPipelines }}</span>
+          </div>
+          <div class="flex flex-col border-l border-slate-100">
+            <span class="text-[10px] text-slate-500 font-medium">Kapsama</span>
+            <span class="text-xs font-mono tabular-nums font-bold mt-0.5"
+                  [class.text-rose-600]="pIndicators.isUnderSafety" [class.text-emerald-700]="!pIndicators.isUnderSafety">
+              {{ pIndicators.totalCoverage }}
+            </span>
+          </div>
+          <div class="flex flex-col border-l border-slate-100">
+            <span class="text-[10px] text-slate-500 font-medium">Aylık Sarf</span>
+            <span class="text-xs font-mono tabular-nums font-bold text-slate-800 mt-0.5">{{ pIndicators.monthlyUsage }}</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="p-3 bg-emerald-50/70 border border-emerald-200/80 rounded-xl flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <div class="w-8 h-8 rounded-lg bg-white border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
+            <mat-icon class="!text-[16px] !w-4 !h-4">auto_awesome</mat-icon>
+          </div>
+          <div class="min-w-0">
+            <div class="font-semibold text-xs text-slate-900">Sihirbaz Önerisi</div>
+            <p class="text-[11px] text-slate-600 truncate">
+              @if (pIndicators.shortageQty > 0) {
+                Emniyet açığı: <strong class="text-rose-600 font-semibold">{{ pIndicators.shortageQty }} {{ pStock.unit }}</strong>
+              } @else {
+                Stok güvende · Aylık tüketim: <strong>{{ pIndicators.monthlyUsage }} {{ pStock.unit }}</strong>
+              }
+            </p>
+          </div>
+        </div>
+        <button type="button" (click)="reqs.applyWizardSuggestion(pIndicators.shortageQty, pIndicators.monthlyUsage)"
+                class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-[11px] shrink-0 cursor-pointer transition-all">
+          Öneriyi Uygula
+        </button>
+      </div>
+    }
+  </div>
+} @else {
+  <div class="p-5 border border-dashed border-slate-200 rounded-2xl bg-slate-50/50 text-center text-slate-500">
+    <div class="w-9 h-9 bg-white border border-slate-200 rounded-xl flex items-center justify-center mx-auto text-slate-400 mb-2 shadow-2xs">
+      <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">lightbulb</mat-icon>
+    </div>
+    <h4 class="font-semibold text-xs text-slate-800">Akıllı Karar Destek Hazır</h4>
+    <p class="text-[11px] text-slate-500 mt-0.5 max-w-xs mx-auto">
+      Soldan bir stok kartı seçerek emniyet stok analizini ve açık sipariş kontrollerini görüntüleyin.
+    </p>
+  </div>
+}

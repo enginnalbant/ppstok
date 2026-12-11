@@ -1,0 +1,49 @@
+# Shared Engines & Core Infrastructure Catalog
+
+## `core/AGENTS.md`
+- **Files (1):** `src/app/core/AGENTS.md`
+
+## `core/charts`
+- **Files (1):** `src/app/core/charts/dashboard-charts.utils.ts`
+
+## `core/database`
+- **Files (7):** `src/app/core/database/db-audit.utils.ts`, `src/app/core/database/db.service.ts`, `src/app/core/database/firebase.config.ts`, `src/app/core/database/firestore-helpers.ts`, `src/app/core/database/firestore-receipt-tx.utils.ts`, `src/app/core/database/inventory-db.service.ts`, `src/app/core/database/local-migration.utils.ts`
+
+## `core/domain`
+- **Files (25):** `src/app/core/domain/currency.utils.ts`, `src/app/core/domain/index.ts`, `src/app/core/domain/order-math.utils.ts`, `src/app/core/domain/order-status.utils.ts`, `src/app/core/domain/order-summary.utils.ts`, `src/app/core/domain/product-intelligence/index.ts`, `src/app/core/domain/product-intelligence/pi-classification.ts`, `src/app/core/domain/product-intelligence/pi-discovery-graph.ts`, `src/app/core/domain/product-intelligence/pi-evaluation.ts`, `src/app/core/domain/product-intelligence/pi-port-audit.ts`, `src/app/core/domain/product-intelligence/pi-port-classifier.spec.ts`, `src/app/core/domain/product-intelligence/pi-port-classifier.ts` (+13 more)
+
+## `core/import-export`
+- **Files (6):** `src/app/core/import-export/bulk-import-helpers.utils.ts`, `src/app/core/import-export/bulk-import.utils.ts`, `src/app/core/import-export/csv-shipment-parser.utils.ts`, `src/app/core/import-export/stock-wizard-analyzer.utils.ts`, `src/app/core/import-export/stock-wizard-xlsx.utils.ts`, `src/app/core/import-export/turkish-text.utils.ts`
+
+## `core/outbox`
+- **Files (4):** `src/app/core/outbox/outbox-db.service.ts`, `src/app/core/outbox/outbox-event.builder.spec.ts`, `src/app/core/outbox/outbox-event.builder.ts`, `src/app/core/outbox/phase1-3-contracts.spec.ts`
+
+## `core/pdf`
+- **Files (12):** `src/app/core/pdf/fason-pdf.utils.ts`, `src/app/core/pdf/order-detail-pdf-builders.utils.ts`, `src/app/core/pdf/order-detail-pdf.utils.ts`, `src/app/core/pdf/pdf-font.utils.ts`, `src/app/core/pdf/pending-orders-pdf-rows.utils.ts`, `src/app/core/pdf/pending-orders-pdf.utils.ts`, `src/app/core/pdf/planning-form-pdf-sections.utils.ts`, `src/app/core/pdf/planning-form-pdf.utils.ts`, `src/app/core/pdf/planning-matrix-pdf-rows.utils.ts`, `src/app/core/pdf/planning-matrix-pdf.utils.ts`, `src/app/core/pdf/stock-pdf.utils.ts`, `src/app/core/pdf/stock-wizard-pdf.utils.ts`
+
+## `core/product-intelligence`
+- **Files (4):** `src/app/core/product-intelligence/pi-governance.service.ts`, `src/app/core/product-intelligence/pi-port-catalog.service.ts`, `src/app/core/product-intelligence/pi-storage.utils.ts`, `src/app/core/product-intelligence/product-intelligence.service.ts`
+
+## `core/seed`
+- **Files (2):** `src/app/core/seed/industry-seed-data.utils.ts`, `src/app/core/seed/industry-seed.utils.ts`
+
+## `core/state`
+- **Files (2):** `src/app/core/state/app-store.service.ts`, `src/app/core/state/app-ui.service.ts`
+
+## `core/wasm`
+- **Files (8):** `src/app/core/wasm/wasm-analytics.ts`, `src/app/core/wasm/wasm-cari-purchasing.ts`, `src/app/core/wasm/wasm-engine.spec.ts`, `src/app/core/wasm/wasm-engine.ts`, `src/app/core/wasm/wasm-extended.spec.ts`, `src/app/core/wasm/wasm-reconciliation.spec.ts`, `src/app/core/wasm/wasm-text.ts`, `src/app/core/wasm/wasm-types.ts`
+
+## `rust/product-intelligence-api`
+- **Files (5):** `rust/crates/product-intelligence-api/Cargo.toml`, `rust/crates/product-intelligence-api/src/handlers_gov.rs`, `rust/crates/product-intelligence-api/src/handlers.rs`, `rust/crates/product-intelligence-api/src/main.rs`, `rust/crates/product-intelligence-api/src/state.rs`
+
+## `rust/product-intelligence-core`
+- **Files (12):** `rust/crates/product-intelligence-core/Cargo.toml`, `rust/crates/product-intelligence-core/src/classification.rs`, `rust/crates/product-intelligence-core/src/discovery.rs`, `rust/crates/product-intelligence-core/src/evaluation.rs`, `rust/crates/product-intelligence-core/src/learning_graph.rs`, `rust/crates/product-intelligence-core/src/lib.rs`, `rust/crates/product-intelligence-core/src/models.rs`, `rust/crates/product-intelligence-core/src/port_taxonomy.rs`, `rust/crates/product-intelligence-core/src/semantic.rs`, `rust/crates/product-intelligence-core/src/terminology.rs`, `rust/crates/product-intelligence-core/src/tests.rs`, `rust/crates/product-intelligence-core/src/understanding.rs`
+
+## `rust/siparis-cli`
+- **Files (11):** `rust/crates/siparis-cli/Cargo.toml`, `rust/crates/siparis-cli/src/arch_check.rs`, `rust/crates/siparis-cli/src/arch_graph.rs`, `rust/crates/siparis-cli/src/audit.rs`, `rust/crates/siparis-cli/src/index_check.rs`, `rust/crates/siparis-cli/src/index_query_catalog.rs`, `rust/crates/siparis-cli/src/index_query.rs`, `rust/crates/siparis-cli/src/json_mini.rs`, `rust/crates/siparis-cli/src/main.rs`, `rust/crates/siparis-cli/src/sha256.rs`, `rust/crates/siparis-cli/src/tests.rs`
+
+## `rust/siparis-domain`
+- **Files (14):** `rust/crates/siparis-domain/Cargo.toml`, `rust/crates/siparis-domain/src/csv_fields.rs`, `rust/crates/siparis-domain/src/currency.rs`, `rust/crates/siparis-domain/src/financial.rs`, `rust/crates/siparis-domain/src/inventory.rs`, `rust/crates/siparis-domain/src/lib.rs`, `rust/crates/siparis-domain/src/order_status.rs`, `rust/crates/siparis-domain/src/purchasing.rs`, `rust/crates/siparis-domain/src/reconciliation.rs`, `rust/crates/siparis-domain/src/search.rs`, `rust/crates/siparis-domain/src/tests_core.rs`, `rust/crates/siparis-domain/src/tests_extended.rs` (+2 more)
+
+## `rust/siparis-wasm`
+- **Files (6):** `rust/crates/siparis-wasm/Cargo.toml`, `rust/crates/siparis-wasm/src/ffi_analytics.rs`, `rust/crates/siparis-wasm/src/ffi_intelligence.rs`, `rust/crates/siparis-wasm/src/ffi_text.rs`, `rust/crates/siparis-wasm/src/lib.rs`, `rust/crates/siparis-wasm/src/tests.rs`

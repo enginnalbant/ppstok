@@ -1,0 +1,35 @@
+<div class="px-4 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+  <div class="flex flex-wrap items-center gap-3">
+    <button type="button" (click)="mutabakat.clearSelectedCari()" title="Seçimi kapat"
+            class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 flex items-center justify-center cursor-pointer">
+      <mat-icon class="text-[17px]">arrow_back</mat-icon>
+    </button>
+    <div>
+      <h4 class="text-sm font-bold text-slate-900">{{ statement().name }} — Hesap Ekstresi</h4>
+      <div class="flex items-center gap-1 p-0.5 mt-1 rounded-lg border border-slate-200 bg-slate-100/80 w-fit">
+        <button type="button" (click)="mutabakat.mutabakatDetailTab.set('financial')"
+                [class.bg-white]="mutabakat.mutabakatDetailTab() === 'financial'" [class.text-slate-950]="mutabakat.mutabakatDetailTab() === 'financial'" [class.shadow-2xs]="mutabakat.mutabakatDetailTab() === 'financial'"
+                [class.text-slate-600]="mutabakat.mutabakatDetailTab() !== 'financial'"
+                class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold cursor-pointer">
+          Finansal Hareketler
+        </button>
+        <button type="button" (click)="mutabakat.mutabakatDetailTab.set('operational')"
+                [class.bg-white]="mutabakat.mutabakatDetailTab() === 'operational'" [class.text-slate-950]="mutabakat.mutabakatDetailTab() === 'operational'" [class.shadow-2xs]="mutabakat.mutabakatDetailTab() === 'operational'"
+                [class.text-slate-600]="mutabakat.mutabakatDetailTab() !== 'operational'"
+                class="px-2.5 py-0.5 rounded-md text-[11px] font-semibold cursor-pointer">
+          Operasyonel Hareketler
+        </button>
+      </div>
+    </div>
+  </div>
+  <div class="flex flex-wrap items-center gap-2">
+    <button type="button" (click)="mutabakat.printCariMutabakat(statement())"
+            class="px-3 py-1.5 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-800 text-xs font-semibold cursor-pointer flex items-center gap-1 whitespace-nowrap">
+      <mat-icon class="text-[15px]">picture_as_pdf</mat-icon><span>PDF Dışa Aktar</span>
+    </button>
+    <button type="button" (click)="movements.openCariMovementModal(statement().id)"
+            class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-semibold shadow-xs cursor-pointer flex items-center gap-1 whitespace-nowrap">
+      <mat-icon class="text-[15px]">add</mat-icon><span>Yeni İşlem Ekle</span>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,57 @@
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
+  <div class="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col justify-between gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-semibold text-slate-700">Aktif Ürün (SKU)</span>
+      <span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200/70 text-sky-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[15px]">inventory_2</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-end justify-between gap-2">
+      <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ stats().totalSkus | number }}</span>
+      <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="onHandSpark()" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="text-[11px] text-slate-500">{{ stats().criticalCount }} ürün kritik veya tükenen seviyede</div>
+  </div>
+
+  <div class="p-4 rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50/50 to-white shadow-2xs flex flex-col justify-between gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-semibold text-emerald-800">Toplam Fiili Stok</span>
+      <span class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[15px]">layers</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-end justify-between gap-2">
+      <span class="text-xl font-bold font-mono tabular-nums text-emerald-700">{{ stats().totalOnHand | number }}</span>
+      <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="availSpark()" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="text-[11px] text-emerald-700/80">Kullanılabilir: {{ stats().totalAvailable | number }} birim</div>
+  </div>
+
+  <div class="p-4 rounded-2xl border border-amber-200/70 bg-gradient-to-br from-amber-50/50 to-white shadow-2xs flex flex-col justify-between gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-semibold text-amber-900">Rezerve Stok</span>
+      <span class="w-7 h-7 rounded-lg bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[15px]">lock_clock</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-end justify-between gap-2">
+      <span class="text-xl font-bold font-mono tabular-nums text-amber-800">{{ stats().totalReserved | number }}</span>
+      <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="resSpark()" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="text-[11px] text-amber-800/80">Sipariş ve üretim için ayrılan miktar</div>
+  </div>
+
+  <div class="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col justify-between gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-semibold text-slate-700">Yolda / Bekleyen</span>
+      <span class="w-7 h-7 rounded-lg bg-indigo-50 border border-indigo-200/70 text-indigo-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[15px]">local_shipping</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-end justify-between gap-2">
+      <span class="text-xl font-bold font-mono tabular-nums text-indigo-700">+{{ stats().totalIncoming | number }}</span>
+      <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="incSpark()" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="text-[11px] text-slate-500">Açık satınalma siparişlerinden gelecek</div>
+  </div>
+</section>

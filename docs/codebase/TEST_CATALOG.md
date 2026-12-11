@@ -1,0 +1,60 @@
+# Test & Validation Catalog
+
+- **Test Files:** 33
+- **Total Test Cases:** 141
+- **Node Unit Test Command:** `npm test`
+- **Rust Unit Test Command:** `npm run check:rust`
+
+## Test Files
+| File | Framework | Cases | Tested Modules |
+|---|---|---:|---|
+| `rust/crates/product-intelligence-core/src/tests.rs` | cargo test | 4 | rust/product-intelligence-core |
+| `rust/crates/siparis-cli/src/tests.rs` | cargo test | 3 | rust/siparis-cli |
+| `rust/crates/siparis-domain/src/tests_core.rs` | cargo test | 5 | rust/siparis-domain |
+| `rust/crates/siparis-domain/src/tests_extended.rs` | cargo test | 5 | rust/siparis-domain |
+| `rust/crates/siparis-wasm/src/tests.rs` | cargo test | 3 | rust/siparis-wasm |
+| `src/app/core/domain/product-intelligence/pi-port-classifier.spec.ts` | node:test | 3 | core/domain |
+| `src/app/core/domain/product-intelligence/product-intelligence.spec.ts` | node:test | 5 | core/domain |
+| `src/app/core/domain/tests/analytics-kpi.spec.ts` | node:test | 4 | core/domain, models |
+| `src/app/core/domain/tests/core-utils.spec.ts` | node:test | 7 | core/domain, core/import-export, core/wasm, models |
+| `src/app/core/domain/tests/order-financial.spec.ts` | node:test | 6 | core/domain, models |
+| `src/app/core/outbox/outbox-event.builder.spec.ts` | node:test | 7 | models, core/outbox |
+| `src/app/core/outbox/phase1-3-contracts.spec.ts` | node:test | 5 | inferred |
+| `src/app/core/wasm/wasm-engine.spec.ts` | node:test | 2 | core/wasm, core/domain |
+| `src/app/core/wasm/wasm-extended.spec.ts` | node:test | 3 | core/wasm |
+| `src/app/core/wasm/wasm-reconciliation.spec.ts` | node:test | 2 | core/wasm |
+| `src/app/features/ai-assistant/engines/ai-bi-analyzers.spec.ts` | node:test | 5 | models, features/ai-assistant |
+| `src/app/features/ai-assistant/engines/phase10-12-analytics-learning.spec.ts` | node:test | 4 | features/ai-assistant |
+| `src/app/features/ai-assistant/engines/phase6-7-graph-outbox.spec.ts` | node:test | 4 | models, features/ai-assistant |
+| `src/app/features/ai-assistant/engines/phase8-9-gateway-rag.spec.ts` | node:test | 6 | features/ai-assistant |
+| `src/app/features/cari/logic/cari-view-helpers.spec.ts` | node:test | 3 | models, features/cari |
+| `src/app/features/dashboard/tests/dashboard-view.spec.ts` | node:test | 3 | features/dashboard |
+| `src/app/features/inventory/tests/barcode-label-ocr.spec.ts` | node:test | 5 | models, features/inventory |
+| `src/app/features/inventory/tests/inventory-engines.spec.ts` | node:test | 6 | models, features/inventory |
+| `src/app/features/inventory/tests/inventory-intelligence-and-quotes.spec.ts` | node:test | 4 | models, features/inventory |
+| `src/app/features/inventory/tests/inventory-ledger-view.spec.ts` | node:test | 4 | models, features/inventory |
+| `src/app/features/inventory/tests/inventory-ops-view.spec.ts` | node:test | 3 | models, features/inventory |
+| `src/app/features/inventory/tests/inventory-view-helpers.spec.ts` | node:test | 5 | models, features/inventory |
+| `src/app/features/inventory/tests/stock-movement-wizard.spec.ts` | node:test | 6 | models, features/inventory |
+| `src/app/features/inventory/tests/stock-wizard-grouping.spec.ts` | node:test | 2 | core/import-export, features/inventory |
+| `src/app/features/inventory/tests/stock-wizard-view.spec.ts` | node:test | 6 | models, core/import-export, features/inventory |
+| `src/app/features/purchasing/tests/requisition-selection.spec.ts` | node:test | 5 | features/purchasing |
+| `src/app/features/shell/logic/shell-nav.spec.ts` | node:test | 5 | features/shell |
+| `src/app/features/tools/logic/wasm-features.spec.ts` | node:test | 1 | core/wasm, features/cari, features/purchasing, features/inventory, features/tools |
+
+## Modules Without Direct Unit Tests
+- `core/AGENTS.md`
+- `core/charts`
+- `core/database`
+- `core/pdf`
+- `core/product-intelligence`
+- `core/seed`
+- `core/state`
+- `features/fason`
+- `features/islerim`
+- `features/local-db`
+- `features/mal-kabul`
+- `features/orders`
+- `features/planning`
+- `features/product-intelligence`
+- `rust/product-intelligence-api`

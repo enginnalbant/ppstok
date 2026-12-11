@@ -1,0 +1,133 @@
+<div class="flex-1 min-h-0 rounded-2xl border border-slate-200/80 bg-white p-4 md:p-5 shadow-xs flex flex-col gap-4 overflow-hidden">
+  <div class="shrink-0 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 border-b border-slate-100 pb-3">
+    <div>
+      <h4 class="text-sm font-bold text-slate-900">Eşleşen Ürünler ve Stok Karşılaştırması</h4>
+      <p class="text-xs text-slate-500 mt-0.5">Sistemde mevcut olan ürünler listelenmektedir. Eşleşmeyen ürünler ayrı bir adımda gruplanarak seçiminize sunulur.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
+      <span class="text-[11px] py-1 px-2.5 rounded-xl bg-emerald-50 text-emerald-800 font-semibold border border-emerald-200/80">
+        {{ wizard.getMatchedWizardItemsCount() }} Eşleşen Ürün
+      </span>
+      @if (wizard.getUnmatchedWizardItemsCount() > 0) {
+        <button type="button" (click)="wizard.bulkStockWizardStep.set(3)"
+                class="text-[11px] py-1 px-2.5 rounded-xl bg-amber-50 text-amber-800 font-semibold border border-amber-200/80 hover:bg-amber-100 transition-colors cursor-pointer flex items-center gap-1">
+          <span>{{ wizard.getUnmatchedWizardItemsCount() }} Eşleşmeyen (Adım 3)</span>
+          <mat-icon class="text-[14px]">arrow_forward</mat-icon>
+        </button>
+      }
+    </div>
+  </div>
+
+  @if (wizard.getUnmatchedWizardItemsCount() > 0) {
+    <div class="shrink-0 rounded-xl border border-amber-200/80 bg-amber-50/70 px-4 py-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
+      <div class="flex items-start gap-2.5">
+        <mat-icon class="text-[18px] text-amber-600 mt-0.5 shrink-0">workspaces</mat-icon>
+        <p class="text-xs text-amber-950 leading-relaxed">
+          Listede sistemde kayıtlı olmayan <strong>{{ wizard.getUnmatchedWizardItemsCount() }}</strong> ürün tespit edildi ve ayrı bir adıma ayrıldı.
+          Bir sonraki adımda ürün adı başlangıcına ve stok kodu serisine göre gruplanmış olarak hangilerini ekleyeceğinizi seçebilirsiniz.
+        </p>
+      </div>
+      <button type="button" (click)="wizard.bulkStockWizardStep.set(3)"
+              class="px-3 py-1.5 rounded-xl bg-white border border-amber-300 text-amber-900 hover:bg-amber-100 text-[11px] font-bold shrink-0 cursor-pointer transition-colors">
+        Eşleşmeyenlere Geç →
+      </button>
+    </div>
+  }
+
+  <!-- MATCHED PRODUCTS COMPARISON TABLE -->
+  @if (wizard.filteredMatchedItems().length === 0) {
+    <div class="flex-1 min-h-0 flex flex-col items-center justify-center p-8 text-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/50">
+      <mat-icon class="text-slate-400 text-[32px]">inventory_2</mat-icon>
+      <p class="text-xs font-semibold text-slate-700 mt-2">
+        @if (wizard.bulkStockWizardSearch()) {
+          Arama filtresine uyan eşleşmiş ürün bulunamadı.
+        } @else {
+          Mevcut stok listenizle eşleşen ürün bulunamadı. Eşleşmeyen ürünleri incelemek için Adım 3'e geçebilirsiniz.
+        }
+      </p>
+    </div>
+  } @else {
+    <div class="flex-1 min-h-0 overflow-auto custom-scrollbar border border-slate-200/80 rounded-xl">
+      <table class="w-full text-left border-collapse">
+        <thead class="sticky top-0 z-10 bg-slate-50">
+          <tr class="border-b border-slate-200 text-[10px] font-semibold text-slate-500 uppercase tracking-wider">
+            <th class="p-3">Durum</th>
+            <th class="p-3">Stok Kodu</th>
+            <th class="p-3">Stok Adı</th>
+            <th class="p-3">Barkod</th>
+            <th class="p-3">Önceki Stok</th>
+            <th class="p-3">Yeni Stok</th>
+            <th class="p-3">Değişim</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 text-xs text-slate-700">
+          @for (item of wizard.filteredMatchedItems(); track $index) {
+            <tr class="hover:bg-slate-50/70 transition-colors">
+              <td class="p-3">
+                @if (item.shouldUpdateCode) {
+                  <span class="inline-flex items-center gap-1 text-[10px] py-0.5 px-2 bg-violet-50 text-violet-700 font-semibold rounded-lg border border-violet-200">
+                    Kod Değişecek
+                  </span>
+                } @else {
+                  <span class="inline-flex items-center gap-1 text-[10px] py-0.5 px-2 bg-emerald-50 text-emerald-700 font-semibold rounded-lg border border-emerald-200">
+                    Eşleşti
+                  </span>
+                }
+              </td>
+              <td class="p-3 font-mono font-medium text-slate-700">
+                @if (item.shouldUpdateCode) {
+                  <div class="flex flex-col">
+                    <span class="text-slate-400 line-through text-[10px]">{{ item.productCode }}</span>
+                    <span class="text-indigo-600 font-bold flex items-center gap-0.5 text-xs">
+                      <mat-icon class="text-[12px] w-3 h-3 flex items-center justify-center">swap_horiz</mat-icon>
+                      {{ item.newProductCode }}
+                    </span>
+                  </div>
+                } @else {
+                  {{ item.productCode }}
+                }
+              </td>
+              <td class="p-3 font-semibold text-slate-950">{{ item.productName }}</td>
+              <td class="p-3 text-slate-500 font-mono">{{ item.barcode }}</td>
+              <td class="p-3 font-mono font-semibold text-slate-600">{{ item.currentQty }} {{ item.unit }}</td>
+              <td class="p-3">
+                <input type="number"
+                       [value]="item.newQty"
+                       (input)="wizard.updateParsedItemQty(wizard.bulkStockWizardParsedItems().indexOf(item), $any($event.target).valueAsNumber)"
+                       aria-label="Yeni stok miktarı"
+                       class="w-24 px-2 py-1 border border-slate-200 rounded-lg focus:outline-none focus:border-emerald-500 font-mono font-bold text-slate-900 bg-white" />
+              </td>
+              <td class="p-3 font-mono font-bold">
+                @if (item.delta > 0) {
+                  <span class="text-emerald-600">+{{ item.delta }}</span>
+                } @else if (item.delta < 0) {
+                  <span class="text-rose-600">{{ item.delta }}</span>
+                } @else {
+                  <span class="text-slate-400">0</span>
+                }
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+
+  <!-- STEP ACTIONS -->
+  <div class="shrink-0 flex flex-wrap justify-between items-center gap-3 pt-3 border-t border-slate-100">
+    <button type="button" (click)="wizard.bulkStockWizardStep.set(1)"
+            class="py-2 px-4 border border-slate-200 rounded-xl hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition-colors cursor-pointer">
+      <mat-icon class="text-[16px]">arrow_back</mat-icon> Listeye Dön (Adım 1)
+    </button>
+
+    <button type="button" (click)="wizard.proceedFromMatchedStep()"
+            class="py-2 px-5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all cursor-pointer">
+      @if (wizard.getUnmatchedWizardItemsCount() > 0) {
+        <span>Eşleşmeyen Ürünleri İncele (Adım 3 — {{ wizard.getUnmatchedWizardItemsCount() }} Ürün)</span>
+      } @else {
+        <span>Detay ve Onay Adımına Geç (Adım 4)</span>
+      }
+      <mat-icon class="text-[16px]">arrow_forward</mat-icon>
+    </button>
+  </div>
+</div>

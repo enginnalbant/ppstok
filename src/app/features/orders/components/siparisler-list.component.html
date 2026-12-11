@@ -1,0 +1,45 @@
+@if (orders.selectedOrderIds().length > 0) {
+  <div class="px-4 py-3 bg-rose-50/80 border border-rose-200/80 rounded-2xl flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
+    <div class="flex items-center gap-2.5">
+      <input type="checkbox"
+             [checked]="allVisibleSelected()"
+             (change)="orders.toggleAllActiveOrdersSelection($event)"
+             id="selectAllActiveOrdersInline"
+             class="w-4 h-4 accent-emerald-600 border-slate-300 rounded cursor-pointer">
+      <label for="selectAllActiveOrdersInline" class="text-xs text-rose-950 font-semibold select-none cursor-pointer">
+        Tümünü Seç / Kaldır (Seçilen: <strong class="font-mono font-bold text-rose-800 bg-white px-2 py-0.5 rounded-md border border-rose-200/70 tabular-nums">{{ orders.selectedOrderIds().length }}</strong>)
+      </label>
+    </div>
+    <div class="flex items-center gap-2 w-full sm:w-auto">
+      <button type="button" (click)="orders.selectedOrderIds.set([])"
+              class="flex-1 sm:flex-initial px-3.5 py-2 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs rounded-xl border border-slate-200 transition-colors cursor-pointer">
+        Seçimi Temizle
+      </button>
+      <button type="button" (click)="orders.deleteSelectedOrders()"
+              class="flex-1 sm:flex-initial px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 transition-colors shadow-xs cursor-pointer">
+        <mat-icon class="text-[16px]">delete_forever</mat-icon>
+        <span>Seçilenleri Sil</span>
+      </button>
+    </div>
+  </div>
+}
+
+<div class="flex flex-col gap-4">
+  @for (order of orders.activeFilteredSiparisler(); track order.id) {
+    <app-siparisler-card [order]="order" />
+  }
+</div>
+
+@if (orders.activeFilteredSiparisler().length === 0) {
+  <div class="p-14 text-center border border-dashed border-slate-200 rounded-2xl bg-white max-w-xl mx-auto w-full">
+    <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+      <mat-icon class="text-[24px]">inbox</mat-icon>
+    </div>
+    <h3 class="font-display font-bold text-slate-900 text-base">Eşleşen Sipariş Bulunamadı</h3>
+    <p class="text-xs text-slate-500 mt-1 max-w-sm mx-auto leading-relaxed">Arama filtrelerini genişletebilir veya yeni bir aktif sipariş kaydı oluşturabilirsiniz.</p>
+    <button type="button" (click)="orderForm.openNewOrderModal()"
+            class="mt-4 px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-xs rounded-xl shadow-xs cursor-pointer transition-all">
+      Yeni Sipariş Girişi
+    </button>
+  </div>
+}

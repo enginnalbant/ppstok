@@ -1,0 +1,49 @@
+@if (templates.isAddTemplateModalOpen()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm p-4 animate-in fade-in duration-200">
+    <div class="bg-white rounded-3xl shadow-xl w-full max-w-md overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="flex items-center justify-between p-5 border-b border-zinc-200">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-full bg-zinc-100 flex items-center justify-center text-zinc-800">
+            <mat-icon class="text-sm">add_box</mat-icon>
+          </div>
+          <h3 class="font-display font-black text-zinc-900 text-base">Yeni Şablon</h3>
+        </div>
+        <button (click)="templates.isAddTemplateModalOpen.set(false)" class="text-zinc-400 hover:text-zinc-700 hover:bg-zinc-100 p-1.5 rounded-full transition-colors">
+          <mat-icon class="text-sm">close</mat-icon>
+        </button>
+      </div>
+
+      <div class="p-6 flex flex-col gap-4 overflow-y-auto">
+        <div class="flex flex-col gap-1.5">
+          <label class="text-[10px] font-black uppercase tracking-wider text-zinc-500">Şablon Başlığı</label>
+          <input [value]="templates.newTemplateTitle()" (input)="templates.newTemplateTitle.set($any($event.target).value)"
+                 type="text" placeholder="Örn: Fiyat Teklifi İstemi"
+                 class="px-3 py-2.5 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900 focus:border-transparent font-sans transition-shadow">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-[10px] font-black uppercase tracking-wider text-zinc-500">Kategori</label>
+          <input [value]="templates.newTemplateCategory()" (input)="templates.newTemplateCategory.set($any($event.target).value)"
+                 type="text" placeholder="Örn: Tedarikçi, Lojistik, Finans..."
+                 class="px-3 py-2.5 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900 focus:border-transparent font-sans transition-shadow">
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-[10px] font-black uppercase tracking-wider text-zinc-500">İçerik (Varsayılan TR)</label>
+          <textarea [value]="templates.newTemplateContent()" (input)="templates.newTemplateContent.set($any($event.target).value)"
+                    rows="6" placeholder="Şablon metnini yazın..."
+                    class="px-3 py-2.5 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-2 focus:ring-zinc-900 focus:border-transparent resize-y font-sans leading-relaxed transition-shadow"></textarea>
+        </div>
+      </div>
+
+      <div class="p-5 border-t border-zinc-200 bg-zinc-50/50 flex justify-end gap-3">
+        <button (click)="templates.isAddTemplateModalOpen.set(false)" class="px-4 py-2 text-xs font-bold text-zinc-600 hover:text-zinc-900 hover:bg-zinc-200 rounded-xl transition-colors">İptal</button>
+        <button (click)="saveNewTemplate()"
+                [disabled]="!templates.newTemplateTitle().trim() || !templates.newTemplateContent().trim()"
+                class="px-6 py-2 bg-zinc-950 hover:bg-zinc-800 disabled:bg-zinc-200 disabled:text-zinc-400 disabled:cursor-not-allowed text-white font-bold text-xs rounded-xl shadow-sm transition-all flex items-center gap-1.5">
+          <mat-icon class="text-sm">save</mat-icon> Kaydet
+        </button>
+      </div>
+    </div>
+  </div>
+}

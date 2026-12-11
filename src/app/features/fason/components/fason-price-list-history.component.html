@@ -1,0 +1,22 @@
+<div class="border-l-2 border-emerald-300 pl-4 py-1 space-y-2.5">
+  <div class="text-[11px] font-semibold text-slate-500">Fiyat Değişim Tarihçesi</div>
+
+  @if (!history() || history()!.length === 0) {
+    <div class="text-xs text-slate-400">Henüz geçmiş fiyat değişimi kaydedilmemiş.</div>
+  } @else {
+    <div class="space-y-2">
+      @for (hist of history(); track $index) {
+        <div class="flex items-center justify-between gap-3 text-xs bg-white border border-slate-200/80 px-3.5 py-2.5 rounded-xl max-w-2xl shadow-2xs">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="font-mono text-[11px] font-semibold text-slate-500 tabular-nums shrink-0">{{ hist.date }}</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+            <span class="text-slate-700 truncate">{{ hist.note || 'Fiyat kaydı güncellendi.' }}</span>
+          </div>
+          <span class="font-mono font-bold text-slate-900 bg-slate-50 px-2.5 py-0.5 rounded-lg border border-slate-200/80 tabular-nums shrink-0">
+            {{ hist.price | number:'1.2-2' }} {{ hist.currency }}
+          </span>
+        </div>
+      }
+    </div>
+  }
+</div>

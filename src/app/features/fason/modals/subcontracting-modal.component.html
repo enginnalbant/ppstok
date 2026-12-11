@@ -1,0 +1,8 @@
+@if (fason.isSubcontractingModalOpen()) {
+  <div class="fixed inset-0 z-[110] bg-slate-950/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xl w-full max-w-5xl overflow-hidden flex flex-col md:flex-row h-[90vh] md:h-auto max-h-[90vh]">
+      <app-subcontracting-modal-left class="w-full md:w-1/2 flex flex-col overflow-hidden" />
+      <app-subcontracting-modal-right class="w-full md:w-1/2 flex flex-col overflow-hidden" />
+    </div>
+  </div>
+}

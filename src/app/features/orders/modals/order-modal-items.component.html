@@ -1,0 +1,37 @@
+<div class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs overflow-hidden">
+  <div class="px-5 py-3.5 border-b border-slate-100 flex items-center justify-between gap-3">
+    <h3 class="text-xs font-semibold text-slate-800">Sipariş Satır Kalemleri</h3>
+
+    <button type="button" (click)="form.addFormItem()"
+            class="px-3 py-1.5 bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200/80 text-emerald-800 text-xs font-semibold rounded-xl flex items-center gap-1 cursor-pointer transition-colors">
+      <mat-icon class="text-[15px]">add_circle_outline</mat-icon>
+      <span>Satır Ekle</span>
+    </button>
+  </div>
+
+  <div class="overflow-x-auto w-full">
+    <table class="w-full text-xs text-left border-collapse min-w-[1000px]">
+      <thead>
+        <tr class="bg-slate-50/80 border-b border-slate-200/80 font-semibold text-slate-500 text-[11px]">
+          <th class="px-2.5 py-2.5 border-r border-slate-200/70 w-10 text-center">#</th>
+          <th class="px-2.5 py-2.5 border-r border-slate-200/70 w-[110px]">Ürün Kodu</th>
+          <th class="px-2.5 py-2.5 border-r border-slate-200/70 min-w-[180px]">Ürün / Hizmet Adı <span class="text-rose-500">*</span></th>
+          <th class="px-2.5 py-2.5 border-r border-slate-200/70 w-[85px] text-right">Miktar <span class="text-rose-500">*</span></th>
+          <th class="px-2.5 py-2.5 border-r border-slate-200/70 w-[95px] text-right">Birim Fiyat <span class="text-rose-500">*</span></th>
+          <th class="px-2.5 py-2.5 border-r border-slate-200/70 w-[96px] text-center">KDV Tipi</th>
+          <th class="px-2.5 py-2.5 border-r border-slate-200/70 w-[78px] text-center">KDV</th>
+          <th class="px-2.5 py-2.5 border-r border-slate-200/70 w-[72px] text-center">İsk. %</th>
+          <th class="px-2.5 py-2.5 border-r border-slate-200/70 w-[86px] text-center">Tevkifat</th>
+          <th class="px-2.5 py-2.5 border-r border-slate-200/70 text-right w-[92px]">KDV Tutarı</th>
+          <th class="px-2.5 py-2.5 border-r border-slate-200/70 text-right w-[104px] text-slate-700">Net Toplam</th>
+          <th class="px-2.5 py-2.5 text-center w-12">Sil</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100 bg-white">
+        @for (item of form.formItems(); track idx; let idx = $index) {
+          <tr appOrderModalItemRow [item]="item" [idx]="idx" class="hover:bg-slate-50/50"></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

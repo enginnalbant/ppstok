@@ -1,0 +1,46 @@
+<!-- MOBILE BOTTOM DOCK (GLASSMORPHIC) -->
+<nav class="lg:hidden fixed bottom-4 left-4 right-4 z-50 transform-gpu transition-all duration-500 ease-[cubic-bezier(0.23,1,0.32,1)]"
+     [class.translate-y-24]="ui.isMobileMenuOpen()"
+     [class.opacity-0]="ui.isMobileMenuOpen()">
+  <div class="bg-zinc-950/90 backdrop-blur-2xl border border-zinc-800 shadow-[0_20px_50px_rgba(0,0,0,0.3)] rounded-[2.5rem] p-2 flex items-center justify-around touch-none">
+    <button (click)="ui.activeTab.set('dashboard'); ui.isMobileMenuOpen.set(false)"
+            class="flex flex-col items-center justify-center gap-1 w-16 h-14 rounded-2xl transition-all active:scale-90 touch-manipulation"
+            [class.bg-white]="ui.activeTab() === 'dashboard'" [class.text-zinc-950]="ui.activeTab() === 'dashboard'"
+            [class.text-zinc-400]="ui.activeTab() !== 'dashboard'">
+      <mat-icon class="text-[22px]">dashboard</mat-icon>
+      <span class="text-[9px] font-bold tracking-tight">Panel</span>
+    </button>
+
+    <button (click)="ui.activeTab.set('siparisler'); ui.isMobileMenuOpen.set(false)"
+            class="flex flex-col items-center justify-center gap-1 w-16 h-14 rounded-2xl transition-all active:scale-90 touch-manipulation"
+            [class.bg-white]="ui.activeTab() === 'siparisler'" [class.text-zinc-950]="ui.activeTab() === 'siparisler'"
+            [class.text-zinc-400]="ui.activeTab() !== 'siparisler'">
+      <mat-icon class="text-[22px]">shopping_bag</mat-icon>
+      <span class="text-[9px] font-bold tracking-tight">Sipariş</span>
+    </button>
+
+    <button (click)="ui.activeTab.set('talep_listesi'); ui.isMobileMenuOpen.set(false)"
+            class="flex flex-col items-center justify-center gap-1 w-16 h-14 rounded-2xl transition-all active:scale-90 touch-manipulation"
+            [class.bg-white]="ui.activeTab() === 'talep_listesi'" [class.text-zinc-950]="ui.activeTab() === 'talep_listesi'"
+            [class.text-zinc-400]="ui.activeTab() !== 'talep_listesi'">
+      <mat-icon class="text-[22px]">assignment</mat-icon>
+      <span class="text-[9px] font-bold tracking-tight">Talep</span>
+    </button>
+
+    <button (click)="ui.activeTab.set('stoklar'); ui.isMobileMenuOpen.set(false)"
+            class="flex flex-col items-center justify-center gap-1 w-16 h-14 rounded-2xl transition-all active:scale-90 touch-manipulation"
+            [class.bg-white]="ui.activeTab() === 'stoklar'" [class.text-zinc-950]="ui.activeTab() === 'stoklar'"
+            [class.text-zinc-400]="ui.activeTab() !== 'stoklar'">
+      <mat-icon class="text-[22px]">inventory_2</mat-icon>
+      <span class="text-[9px] font-bold tracking-tight">Stok</span>
+    </button>
+
+    <button (click)="ui.isMobileMenuOpen.set(true)"
+            class="flex flex-col items-center justify-center gap-1 w-16 h-14 rounded-2xl transition-all active:scale-90 touch-manipulation"
+            [class.bg-orange-500]="ui.isMobileMenuOpen()" [class.text-white]="ui.isMobileMenuOpen()"
+            [class.text-zinc-400]="!ui.isMobileMenuOpen()">
+      <mat-icon class="text-[22px]">widgets</mat-icon>
+      <span class="text-[9px] font-bold tracking-tight">Menü</span>
+    </button>
+  </div>
+</nav>

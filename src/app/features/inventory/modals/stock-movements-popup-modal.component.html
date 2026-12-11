@@ -1,0 +1,83 @@
+@if (movements.isStockMovementsPopupOpen() && movements.selectedStockForMovements()) {
+  @let selectedSt = movements.selectedStockForMovements()!;
+  <div class="fixed inset-0 z-50 bg-zinc-950/60 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto animate-in fade-in duration-200">
+    <div class="bg-white rounded-3xl border border-zinc-200 shadow-2xl max-w-4xl w-full flex flex-col overflow-hidden my-8 animate-in zoom-in-95 duration-150">
+
+      <!-- HEADER -->
+      <div class="p-6 border-b border-zinc-200 flex items-center justify-between bg-zinc-50">
+        <div class="flex items-center gap-3">
+          <div class="p-2.5 bg-indigo-600 text-white rounded-xl shadow-md">
+            <mat-icon>inventory_2</mat-icon>
+          </div>
+          <div>
+            <h3 class="font-display font-black text-sm tracking-tight text-zinc-900 leading-none">
+              {{ selectedSt.productCode }} - {{ selectedSt.productName }}
+            </h3>
+            <p class="text-[10px] text-zinc-500 font-sans mt-1.5 leading-none">
+              Malzemeye ait tüm hareket kayıtları ve detaylı stok geçmişi.
+            </p>
+          </div>
+        </div>
+        <button (click)="movements.closeStockMovementsPopup()" class="p-1.5 hover:bg-zinc-200 rounded-lg text-zinc-400 hover:text-zinc-700 transition-colors cursor-pointer">
+          <mat-icon class="text-base">close</mat-icon>
+        </button>
+      </div>
+
+      <!-- BODY -->
+      <div class="p-6 flex flex-col gap-6 overflow-y-auto max-h-[70vh]">
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+          <div class="p-4 bg-zinc-50 border border-zinc-200 rounded-2xl md:col-span-2">
+            <p class="text-[10px] font-bold text-zinc-400 uppercase tracking-wider">Malzeme Bilgileri</p>
+            <div class="mt-2 flex flex-col gap-1.5">
+              <div class="flex justify-between text-xs">
+                <span class="text-zinc-500">Kategori:</span>
+                <span class="font-semibold text-zinc-800">{{ selectedSt.category || '-' }}</span>
+              </div>
+              <div class="flex justify-between text-xs">
+                <span class="text-zinc-500">Ölçü Birimi:</span>
+                <span class="font-semibold text-zinc-800">{{ selectedSt.unit || 'Adet' }}</span>
+              </div>
+              <div class="flex justify-between text-xs">
+                <span class="text-zinc-500">Güncel Stok (Envanter):</span>
+                <span class="font-black text-zinc-900 font-mono">{{ selectedSt.initialQty }} {{ selectedSt.unit }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-4 bg-emerald-50/50 border border-emerald-100 rounded-2xl flex flex-col justify-between">
+            <div>
+              <p class="text-[10px] font-bold text-emerald-600 uppercase tracking-wider">Toplam Giriş (Gelen)</p>
+              <p class="text-xl font-black text-emerald-800 mt-2 font-mono">+{{ movements.selectedStockTotalIn() }}</p>
+            </div>
+            <span class="text-[10px] text-emerald-600 font-medium font-sans">Giriş ve İade İşlemleri</span>
+          </div>
+
+          <div class="p-4 bg-rose-50/50 border border-rose-100 rounded-2xl flex flex-col justify-between">
+            <div>
+              <p class="text-[10px] font-bold text-rose-600 uppercase tracking-wider">Toplam Çıkış (Giden)</p>
+              <p class="text-xl font-black text-rose-800 mt-2 font-mono">-{{ movements.selectedStockTotalOut() }}</p>
+            </div>
+            <span class="text-[10px] text-rose-600 font-medium font-sans">Çıkış, Fire ve Transfer</span>
+          </div>
+        </div>
+
+        <div>
+          <h4 class="font-bold text-zinc-800 text-xs uppercase tracking-wider">Tüm Hareket Tarihçesi</h4>
+          <p class="text-[11px] text-zinc-500 mt-0.5">Sınırlama olmadan bu stoğa ait tüm hareketlerin kronolojik listesidir.</p>
+        </div>
+
+        <app-stock-movements-popup-table
+          [movements]="movements.selectedStockMovements()"
+          [unit]="selectedSt.unit || 'Adet'" />
+      </div>
+
+      <!-- FOOTER -->
+      <div class="p-4 bg-zinc-50 border-t border-zinc-200 flex justify-end">
+        <button (click)="movements.closeStockMovementsPopup()" class="px-5 py-2 bg-zinc-200 hover:bg-zinc-300 text-zinc-700 text-xs font-bold rounded-xl cursor-pointer transition-colors">
+          Kapat
+        </button>
+      </div>
+
+    </div>
+  </div>
+}

@@ -1,0 +1,31 @@
+@if (form.isOrderModalOpen()) {
+  <div class="fixed inset-0 z-[110] bg-slate-950/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xl max-w-5xl w-full max-h-[92vh] flex flex-col justify-between overflow-hidden relative">
+      <div class="bg-white px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3.5 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0">
+            <mat-icon class="text-[20px]">receipt</mat-icon>
+          </div>
+          <div class="min-w-0">
+            <h2 class="font-display font-bold text-base text-slate-900 tracking-tight leading-tight">
+              {{ form.editingOrder() ? 'Siparişi Güncelle' : 'Yeni Sipariş Girişi' }}
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">Birim fiyat, iskonto, KDV ve tevkifat tutarları otomatik hesaplanır.</p>
+          </div>
+        </div>
+
+        <button type="button" (click)="form.isOrderModalOpen.set(false)" aria-label="Kapat"
+                class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-500 hover:text-slate-800 flex items-center justify-center cursor-pointer transition-colors shrink-0">
+          <mat-icon class="text-[18px]">close</mat-icon>
+        </button>
+      </div>
+
+      <div class="flex-1 p-6 overflow-y-auto bg-[#F8FAFC] space-y-5">
+        <app-order-modal-general />
+        <app-order-modal-items />
+      </div>
+
+      <app-order-modal-footer />
+    </div>
+  </div>
+}

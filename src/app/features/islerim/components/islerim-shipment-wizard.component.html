@@ -1,0 +1,100 @@
+<section class="bg-white rounded-3xl border border-zinc-200 p-6 md:p-8 flex flex-col gap-6 shadow-xs" id="shipment-entry-wizard-card">
+  <div class="border-b border-zinc-200 pb-4">
+    <div class="flex items-center gap-2">
+      <span class="px-2 py-0.5 bg-zinc-900 text-white text-[10px] font-black uppercase rounded-md">YENİ SİHİRBAZ</span>
+      <h3 class="font-display font-black text-zinc-900 text-base">Sevkiyat Giriş Sihirbazı</h3>
+    </div>
+    <p class="text-xs text-zinc-500 mt-1">İki farklı yöntem ile sisteme sevkiyat planı ekleyebilirsiniz. Otomatik CSV import yöntemi önceliklidir.</p>
+  </div>
+
+  <!-- METHOD SELECTOR TABS -->
+  <div class="flex border-b border-zinc-200" id="wizard-method-tabs">
+    <button (click)="shipments.shipmentWizardActiveMethod.set('excel')"
+            [class.border-b-2]="shipments.shipmentWizardActiveMethod() === 'excel'"
+            [class.border-zinc-900]="shipments.shipmentWizardActiveMethod() === 'excel'"
+            [class.text-zinc-950]="shipments.shipmentWizardActiveMethod() === 'excel'"
+            [class.font-bold]="shipments.shipmentWizardActiveMethod() === 'excel'"
+            [class.text-zinc-500]="shipments.shipmentWizardActiveMethod() !== 'excel'"
+            class="px-5 py-3 text-xs transition-all cursor-pointer flex items-center gap-2"
+            id="tab-method-excel">
+      <mat-icon class="text-emerald-600">table_view</mat-icon>
+      <span>Yöntem 2: CSV / Excel Şablonu ile Otomatik Giriş</span>
+      <span class="px-1.5 py-0.5 bg-emerald-100 text-emerald-800 rounded text-[9px] font-bold">Öncelikli</span>
+    </button>
+
+    <button (click)="shipments.shipmentWizardActiveMethod.set('manual')"
+            [class.border-b-2]="shipments.shipmentWizardActiveMethod() === 'manual'"
+            [class.border-zinc-900]="shipments.shipmentWizardActiveMethod() === 'manual'"
+            [class.text-zinc-950]="shipments.shipmentWizardActiveMethod() === 'manual'"
+            [class.font-bold]="shipments.shipmentWizardActiveMethod() === 'manual'"
+            [class.text-zinc-500]="shipments.shipmentWizardActiveMethod() !== 'manual'"
+            class="px-5 py-3 text-xs transition-all cursor-pointer flex items-center gap-2"
+            id="tab-method-manual">
+      <mat-icon class="text-zinc-500">edit_note</mat-icon>
+      <span>Yöntem 1: Manuel Sevkiyat Girişi</span>
+    </button>
+  </div>
+
+  <!-- METHOD 2: EXCEL / CSV AUTOMATIC IMPORT -->
+  @if (shipments.shipmentWizardActiveMethod() === 'excel') {
+    <div class="flex flex-col gap-5 animate-in fade-in duration-150" id="wizard-excel-content">
+      <div class="p-4 bg-zinc-50 rounded-2xl border border-zinc-200/80 flex flex-col gap-2">
+        <span class="text-[10px] font-black uppercase text-zinc-700 font-mono tracking-wider flex items-center gap-1">
+          <mat-icon class="text-xs text-zinc-500">info</mat-icon> CSV Şablonu Kuralları & Yapısı
+        </span>
+        <p class="text-[11px] text-zinc-500 leading-relaxed">
+          Sihirbaz, yüklediğiniz semi-colon (<code class="bg-zinc-200 px-1 py-0.5 rounded font-mono font-bold">;</code>) ayrıştırılmış CSV formatındaki verileri okur.
+          Yalnızca <strong class="text-zinc-900">TESLİMAT DURUMU</strong> kolonu doldurulmuş olan sipariş satırlarını filtreleyerek sevkiyat tablosuna dahil eder. Diğer boş durumdaki kayıtlar filtrelenir.
+        </p>
+        <div class="grid grid-cols-2 sm:grid-cols-4 md:grid-cols-6 gap-2 mt-1">
+          <div class="p-1.5 bg-white border border-zinc-200 rounded-lg text-center text-[10px] font-medium text-zinc-600 font-mono">ID</div>
+          <div class="p-1.5 bg-white border border-zinc-200 rounded-lg text-center text-[10px] font-medium text-zinc-600 font-mono">FATURA ADRESİ</div>
+          <div class="p-1.5 bg-white border border-zinc-200 rounded-lg text-center text-[10px] font-medium text-zinc-600 font-mono">SEVKİYAT ADRESİ</div>
+          <div class="p-1.5 bg-white border border-zinc-200 rounded-lg text-center text-[10px] font-medium text-zinc-600 font-mono">KİŞİ (ALICI)</div>
+          <div class="p-1.5 bg-white border border-zinc-200 rounded-lg text-center text-[10px] font-medium text-zinc-600 font-mono">TOPLAM</div>
+          <div class="p-1.5 bg-white border border-zinc-200 rounded-lg text-center text-[10px] font-medium text-zinc-600 font-mono">TESLİMAT DURUMU</div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="border-2 border-dashed border-zinc-200 hover:border-zinc-400 rounded-3xl p-6 bg-zinc-50/30 flex flex-col items-center justify-center text-center gap-3 transition-colors group relative">
+          <input type="file" accept=".csv,.txt" (change)="shipments.onCsvFileSelected($event)"
+                 class="absolute inset-0 opacity-0 cursor-pointer w-full h-full z-10" id="csv-file-input">
+          <div class="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 flex items-center justify-center group-hover:scale-105 transition-transform duration-200">
+            <mat-icon class="text-2xl">upload_file</mat-icon>
+          </div>
+          <div>
+            <h4 class="font-bold text-zinc-800 text-xs">CSV Dosyasını Sürükleyin veya Seçin</h4>
+            <p class="text-[10px] text-zinc-500 mt-1">Port Pilates portalından aldığınız .csv dosyasını buraya bırakabilirsiniz.</p>
+          </div>
+          <span class="px-2.5 py-1 bg-white border border-zinc-200 rounded-lg text-[10px] text-zinc-600 font-bold shadow-xs pointer-events-none">Dosya Seç</span>
+        </div>
+
+        <div class="flex flex-col gap-1.5">
+          <label class="text-[10px] font-black uppercase tracking-wider text-zinc-600 font-sans">Veya CSV Verisini Buraya Yapıştırın</label>
+          <textarea [value]="shipments.shipmentCsvPasteText()"
+                    (input)="shipments.shipmentCsvPasteText.set($any($event.target).value); shipments.parseAndPreviewCsv($any($event.target).value)"
+                    rows="5"
+                    placeholder="Port Pilates - Portal ;;;;;;;;;;&#10;ID;FATURA ADRESI;SEVKIYAT ADRESI;KİŞİ;...&#10;780;xxx;xxx;xx;...;Hazırlanıyor"
+                    class="w-full px-3 py-2 text-xs border border-zinc-200 rounded-2xl bg-zinc-50/10 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950 font-mono resize-none leading-relaxed"
+                    id="csv-raw-textarea"></textarea>
+        </div>
+      </div>
+
+      <app-islerim-shipment-csv-preview />
+    </div>
+  }
+
+  <!-- METHOD 1: MANUAL ADDITION -->
+  @if (shipments.shipmentWizardActiveMethod() === 'manual') {
+    <div class="py-4 text-center border border-dashed border-zinc-200 rounded-3xl bg-zinc-50/20 max-w-lg mx-auto w-full animate-in fade-in duration-150" id="wizard-manual-content">
+      <mat-icon class="text-zinc-400 text-4xl mb-2">add_road</mat-icon>
+      <h4 class="font-bold text-zinc-800 text-xs">Tekli Manuel Sevkiyat Ekleme</h4>
+      <p class="text-[11px] text-zinc-500 mt-1">Özel nakliye, plaka ve şoför bilgilerini tek tek el ile kaydetmek istiyorsanız aşağıdaki butona tıklayın.</p>
+      <button (click)="shipments.openNewShipmentModal()" class="mt-4 px-4 py-2 bg-zinc-950 hover:bg-zinc-800 text-white text-xs font-bold rounded-xl flex items-center justify-center gap-1 mx-auto shadow-md cursor-pointer transition-colors" id="btn-open-manual-modal">
+        <mat-icon class="text-sm">add</mat-icon>
+        <span>Manuel Sevkiyat Formu Aç</span>
+      </button>
+    </div>
+  }
+</section>

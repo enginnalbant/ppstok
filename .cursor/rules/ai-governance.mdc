@@ -1,0 +1,14 @@
+---
+description: Universal AI Index-First Development Governance
+globs:
+  - "**/*"
+alwaysApply: true
+---
+
+Follow the repository's centralized AI governance files:
+- `AGENTS.md` (entry point & architecture rules)
+- `AI_WORKFLOW.md` (mandatory 10-step index-first workflow)
+- `AI_CHANGE_PROTOCOL.md` (impact analysis & post-task index synchronization)
+
+Before modifying code, query `docs/codebase/indexes/` (`npm run index:query -- search|symbol|impact|db|tests <term>`).
+After modifying code, run `npm run check:all && npm run index:build && npm run index:check`.

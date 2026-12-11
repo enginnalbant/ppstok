@@ -1,0 +1,39 @@
+<section class="p-4 sm:p-6 lg:px-8 flex flex-col gap-5 text-left">
+  <div class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="flex items-center gap-3.5 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[20px]">precision_manufacturing</mat-icon>
+      </div>
+      <div class="min-w-0">
+        <h1 class="font-display font-bold text-lg text-slate-900 tracking-tight leading-tight">Fason İşler</h1>
+        <p class="text-xs text-slate-500 mt-0.5">Fason atölye sevkleri, üretim kabul takibi ve cari fason fiyat listesi yönetimi.</p>
+      </div>
+    </div>
+
+    <button type="button" (click)="fason.openNewSubcontractingModal()"
+            class="px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 shadow-xs cursor-pointer transition-all self-start sm:self-auto shrink-0">
+      <mat-icon class="text-[16px]">add_circle_outline</mat-icon>
+      <span>Yeni Fason İş Gönder</span>
+    </button>
+  </div>
+
+  <app-fason-status-bar />
+
+  <div class="grid grid-cols-1 lg:grid-cols-4 gap-5 items-start text-left">
+    <div class="lg:col-span-1">
+      <app-fason-sidebar />
+    </div>
+
+    <div class="lg:col-span-3 flex flex-col gap-5 w-full min-w-0">
+      @if (fason.fasonSubTab() === 'cari') {
+        <app-fason-cari-panel />
+      }
+
+      @if (fason.fasonSubTab() === 'priceList') {
+        <app-fason-price-list-panel />
+      } @else {
+        <app-fason-works-table />
+      }
+    </div>
+  </div>
+</section>

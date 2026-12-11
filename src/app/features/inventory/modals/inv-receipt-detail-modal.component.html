@@ -1,0 +1,88 @@
+@if (movements.inspectedReceipt(); as rc) {
+  @let meta = tone(rc.movementType);
+  <div class="fixed inset-0 z-[105] bg-zinc-950/55 flex items-center justify-center p-4 overflow-y-auto"
+       (click)="movements.closeReceiptDetail()">
+    <div class="bg-white rounded-2xl border border-zinc-200 shadow-2xl max-w-3xl w-full flex flex-col overflow-hidden my-6"
+         (click)="$event.stopPropagation()" role="dialog" aria-modal="true" aria-label="Stok Fişi Detayı">
+      <div class="px-5 py-4 border-b border-zinc-200 bg-zinc-50 flex items-center justify-between gap-3">
+        <div>
+          <div class="flex items-center gap-2 text-xs">
+            <span class="font-mono font-bold text-zinc-950">{{ rc.receiptNumber }}</span>
+            <span aria-hidden="true">·</span>
+            <span class="font-semibold" [class]="meta.textClass">{{ meta.label }}</span>
+            <span aria-hidden="true">·</span>
+            <span class="font-mono text-zinc-500">{{ rc.displayDateTime }}</span>
+          </div>
+          <h3 class="text-sm font-bold text-zinc-900 mt-0.5">Stok Hareket Fişi Detayı</h3>
+        </div>
+        <button type="button" (click)="movements.closeReceiptDetail()" aria-label="Fiş detayını kapat"
+                class="p-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-600 cursor-pointer">
+          <mat-icon class="text-base">close</mat-icon>
+        </button>
+      </div>
+
+      <div class="p-5 flex flex-col gap-4 max-h-[75vh] overflow-y-auto custom-scrollbar">
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="p-3 rounded-xl border border-zinc-200 bg-zinc-50/70">
+            <div class="text-zinc-500">Kalem Sayısı</div>
+            <div class="mt-1 text-base font-bold font-mono tabular-nums text-zinc-950">{{ rc.itemCount }}</div>
+          </div>
+          <div class="p-3 rounded-xl border border-zinc-200 bg-zinc-50/70">
+            <div class="text-zinc-500">Toplam Miktar</div>
+            <div class="mt-1 text-base font-bold font-mono tabular-nums text-zinc-950">{{ rc.totalQuantity | number }}</div>
+          </div>
+          <div class="p-3 rounded-xl border border-zinc-200 bg-zinc-50/70">
+            <div class="text-zinc-500">Depo</div>
+            <div class="mt-1 font-medium text-zinc-400">Devre Dışı</div>
+          </div>
+          <div class="p-3 rounded-xl border border-zinc-200 bg-zinc-50/70">
+            <div class="text-zinc-500">Sorumlu Personel</div>
+            <div class="mt-1 font-medium text-zinc-400">Devre Dışı</div>
+          </div>
+        </div>
+
+        @if (rc.description) {
+          <div class="px-3.5 py-2.5 rounded-xl border border-zinc-200 bg-zinc-50/50 text-xs text-zinc-700">
+            <strong class="text-zinc-900">Açıklama:</strong> {{ rc.description }}
+          </div>
+        }
+
+        <div class="overflow-x-auto rounded-xl border border-zinc-200">
+          <table class="w-full text-xs text-left border-collapse whitespace-nowrap">
+            <thead>
+              <tr class="bg-zinc-50 border-b border-zinc-200 text-[11px] text-zinc-500 font-semibold">
+                <th class="py-2 px-3">Kod</th>
+                <th class="py-2 px-3">Ürün</th>
+                <th class="py-2 px-3 text-right">Miktar</th>
+                <th class="py-2 px-3 text-right">Önceki</th>
+                <th class="py-2 px-3 text-right">Sonraki</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-zinc-100">
+              @for (line of rc.lines; track line.id) {
+                <tr class="hover:bg-zinc-50">
+                  <td class="py-2 px-3 font-mono font-semibold text-zinc-800">{{ line.productCode }}</td>
+                  <td class="py-2 px-3">
+                    <button type="button" (click)="inspectProduct(line.partId, line.productCode)" class="font-medium text-indigo-700 hover:underline cursor-pointer">
+                      {{ line.productName }}
+                    </button>
+                  </td>
+                  <td class="py-2 px-3 text-right font-mono tabular-nums font-bold text-zinc-950">{{ line.quantity | number }} {{ line.unit }}</td>
+                  <td class="py-2 px-3 text-right font-mono tabular-nums text-zinc-500">{{ line.previousBalance | number }}</td>
+                  <td class="py-2 px-3 text-right font-mono tabular-nums font-bold text-zinc-950">{{ line.resultingBalance | number }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="px-5 py-3 border-t border-zinc-200 bg-zinc-50 flex justify-end">
+        <button type="button" (click)="movements.closeReceiptDetail()"
+                class="px-4 py-1.5 text-xs font-semibold rounded-lg border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-800 cursor-pointer">
+          Kapat
+        </button>
+      </div>
+    </div>
+  </div>
+}

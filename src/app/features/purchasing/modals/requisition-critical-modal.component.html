@@ -1,0 +1,85 @@
+@if (reqs.isRequisitionCriticalModalOpen()) {
+  <div class="fixed inset-0 bg-slate-950/45 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-2xl w-full shadow-2xl border border-slate-200/90 overflow-hidden flex flex-col max-h-[90vh]">
+      <div class="px-6 py-4 border-b border-slate-100 bg-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-rose-50 border border-rose-200/70 text-rose-600 flex items-center justify-center shrink-0">
+            <mat-icon class="!text-[20px] !w-5 !h-5">report_problem</mat-icon>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-sm font-bold text-slate-900 truncate">Kritik ve Acil Talepler</h3>
+            <p class="text-[11px] text-slate-500 truncate">Öncelikli tedarik edilmesi gereken üretim malzemeleri</p>
+          </div>
+        </div>
+        <button type="button" (click)="reqs.isRequisitionCriticalModalOpen.set(false)" aria-label="Kapat"
+                class="w-8 h-8 rounded-xl border border-slate-200/80 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center cursor-pointer transition-colors">
+          <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">close</mat-icon>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex flex-col gap-4">
+        <div class="flex justify-between items-center text-xs text-slate-500">
+          <span>Bekleyen Acil Talep: <strong class="text-slate-900 font-mono tabular-nums">{{ criticalList().length }} Kalem</strong></span>
+          <span class="text-rose-600 font-semibold">Yüksek Öncelik</span>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-200/80">
+          <table class="w-full text-xs text-left">
+            <thead class="bg-slate-50/80 font-semibold text-slate-500 text-[11px] border-b border-slate-200/80">
+              <tr>
+                <th class="py-2.5 px-3">Tarih</th>
+                <th class="py-2.5 px-3">Ürün / SKU</th>
+                <th class="py-2.5 px-3 text-right">Miktar</th>
+                <th class="py-2.5 px-3">Birim</th>
+                <th class="py-2.5 px-3 text-right">Eylem</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              @for (item of criticalList(); track item.id) {
+                <tr class="hover:bg-slate-50/70">
+                  <td class="py-2.5 px-3 font-mono tabular-nums text-slate-500 whitespace-nowrap">{{ item.date }}</td>
+                  <td class="py-2.5 px-3">
+                    <div class="font-semibold text-slate-900">{{ item.productName }}</div>
+                    @if (item.productCode) {
+                      <span class="font-mono text-[10.5px] text-slate-500">{{ item.productCode }}</span>
+                    }
+                  </td>
+                  <td class="py-2.5 px-3 text-right font-mono tabular-nums font-bold text-rose-700 whitespace-nowrap">{{ item.quantity | number }} Adet</td>
+                  <td class="py-2.5 px-3 text-slate-600 font-medium">{{ item.requestor }}</td>
+                  <td class="py-2.5 px-3 text-right">
+                    <button type="button" (click)="planned.convertRequisitionToPlanned(item, $event); reqs.isRequisitionCriticalModalOpen.set(false)"
+                            class="px-2.5 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-[11px] transition-all cursor-pointer whitespace-nowrap">
+                      Hızlı Planla
+                    </button>
+                  </td>
+                </tr>
+              } @empty {
+                <tr>
+                  <td colspan="5" class="p-8 text-center text-slate-400">Acil veya kritik seviyede bekleyen satınalma talebi bulunmuyor.</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+
+        @if (criticalList().length > 0) {
+          <div class="p-3.5 bg-rose-50/70 border border-rose-200/80 rounded-xl text-xs text-rose-900 flex gap-2.5">
+            <mat-icon class="text-rose-600 !text-[18px] !w-[18px] !h-[18px] shrink-0 mt-0.5">info_outline</mat-icon>
+            <div>
+              <span class="font-semibold block">Kritik Stok Alarmları Mevcut</span>
+              <span class="text-rose-800">Hızlı Planla düğmesiyle kalemleri doğrudan satınalma plan taslağına aktarabilirsiniz.</span>
+            </div>
+          </div>
+        }
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50/80 flex justify-between items-center">
+        <span class="text-[11px] text-slate-500">Tedarik zinciri öncelik paneli</span>
+        <button type="button" (click)="reqs.isRequisitionCriticalModalOpen.set(false)"
+                class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs cursor-pointer transition-colors">
+          Kapat
+        </button>
+      </div>
+    </div>
+  </div>
+}

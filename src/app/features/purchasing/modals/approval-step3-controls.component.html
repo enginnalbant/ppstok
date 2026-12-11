@@ -1,0 +1,48 @@
+<div class="bg-white border border-slate-200/80 p-5 rounded-2xl shadow-2xs space-y-4">
+  <h3 class="font-semibold text-slate-900 text-sm border-b border-slate-100 pb-3">Şablon Kontrol Paneli</h3>
+
+  <div>
+    <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">Münferit Tedarikçi Seçimi</label>
+    <select [value]="approval.selectedSupplierForForm()"
+            (change)="approval.selectedSupplierForForm.set($any($event.target).value)"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 text-xs font-medium text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
+      <option value="">Tedarikçi seçin...</option>
+      @for (s of approval.getActiveGroupSuppliers(); track s) {
+        <option [value]="s">{{ s }}</option>
+      }
+    </select>
+    <p class="text-[11px] text-slate-400 mt-1">Formu görüntülemek istediğiniz tedarikçiyi seçin.</p>
+  </div>
+
+  <div>
+    <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">Öngörülen Teslim Tarihi</label>
+    <input type="date"
+           [value]="approval.offerFormDeliveryDate()"
+           (input)="approval.offerFormDeliveryDate.set($any($event.target).value)"
+           class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 text-xs font-mono text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
+  </div>
+
+  <div>
+    <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">Satın Alma Şartları</label>
+    <textarea rows="4"
+              [value]="approval.offerFormTerms()"
+              (input)="approval.offerFormTerms.set($any($event.target).value)"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 text-xs text-slate-800 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 leading-relaxed"></textarea>
+  </div>
+
+  <div>
+    <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">Onay Şerhi & Operasyon Notu</label>
+    <textarea rows="3"
+              [value]="approval.offerFormNotes()"
+              (input)="approval.offerFormNotes.set($any($event.target).value)"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 text-xs text-slate-800 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 leading-relaxed"></textarea>
+  </div>
+</div>
+
+<div class="bg-indigo-50/80 border border-indigo-200/80 p-4 rounded-2xl flex gap-3 text-indigo-950 mt-4">
+  <mat-icon class="text-indigo-600 shrink-0 text-[18px] mt-0.5">print</mat-icon>
+  <div>
+    <h4 class="font-semibold text-xs">A4 Yazdırma Standardı</h4>
+    <p class="text-[11px] leading-relaxed text-indigo-900/80 mt-0.5">Yazdır komutu verildiğinde yalnızca sağ taraftaki teklif formu temiz A4 düzeninde yazdırılır.</p>
+  </div>
+</div>

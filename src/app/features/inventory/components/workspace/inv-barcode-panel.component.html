@@ -1,0 +1,88 @@
+<div class="rounded-2xl border border-slate-200/80 bg-white shadow-2xs p-4 flex flex-col justify-between gap-3.5 h-full">
+  <div class="flex flex-col gap-2.5">
+    <div class="flex items-start justify-between gap-2">
+      <div>
+        <h3 class="text-sm font-bold text-slate-900">Ürün Kodu & Barkod Tanımlama</h3>
+        <p class="text-[11px] text-slate-500 mt-0.5">
+          Önce <strong>Ürün Kodu</strong> ile eşleştirir; gerektiğinde <strong>barkod görselini</strong> yedek okur.
+        </p>
+      </div>
+      <label class="px-2.5 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-700 hover:bg-emerald-100 text-[11px] font-semibold flex items-center gap-1 cursor-pointer shrink-0">
+        <input type="file" accept="image/*" capture="environment" class="sr-only" (change)="onPhotoSelected($event)" />
+        <mat-icon class="text-[15px]">document_scanner</mat-icon>
+        <span>{{ scanner.isReadingLabel() ? 'Okuyor...' : 'Etiket Oku' }}</span>
+      </label>
+    </div>
+
+    <div class="flex gap-2">
+      <input [ngModel]="barcodeInput()" (ngModelChange)="barcodeInput.set($event)" (keyup.enter)="runLookup()"
+             aria-label="Ürün kodu veya barkod sorgula" type="text" placeholder="Ürün Kodu (öncelikli) veya Barkod..."
+             class="flex-1 min-w-0 px-3 py-2 text-xs font-mono rounded-xl border border-slate-200 bg-slate-50/60 text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500">
+      <button type="button" (click)="runLookup()"
+              class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white cursor-pointer whitespace-nowrap shrink-0">
+        Tanıla
+      </button>
+    </div>
+
+    <div class="flex items-center justify-between gap-2 text-[11px]">
+      <span class="text-slate-400">Hızlı test / seçim:</span>
+      <button type="button" (click)="fillPreviewBarcode()"
+              class="px-2 py-0.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 font-mono text-slate-700 cursor-pointer truncate">
+        {{ previewBarcodeText() }}
+      </button>
+    </div>
+
+    @if (lastLabelMatch(); as scan) {
+      <div class="text-xs px-3 py-2 rounded-xl border flex items-center justify-between gap-2"
+           [class.border-emerald-200]="scan.matched" [class.bg-emerald-50]="scan.matched" [class.text-emerald-900]="scan.matched"
+           [class.border-amber-200]="!scan.matched" [class.bg-amber-50]="!scan.matched" [class.text-amber-900]="!scan.matched">
+        <div class="flex items-center gap-2 min-w-0">
+          <mat-icon class="text-[15px] shrink-0">{{ scan.matched ? 'check_circle' : 'help_outline' }}</mat-icon>
+          <span class="truncate">{{ scan.summary }}</span>
+        </div>
+        @if (scan.matched) {
+          <span class="px-1.5 py-0.5 rounded text-[10px] font-bold shrink-0"
+                [class]="scan.matchedBy === 'barcode' ? 'bg-sky-100 text-sky-800' : 'bg-emerald-100 text-emerald-800'">
+            {{ scan.matchedBy === 'barcode' ? 'Barkod' : 'Ürün Kodu' }}
+          </span>
+        }
+      </div>
+    }
+
+    @if (missingDraft(); as m) {
+      <div class="p-3 rounded-xl border border-sky-200 bg-sky-50/80 flex flex-col gap-2">
+        <div class="text-xs font-bold text-sky-950">Bu ürün listenizde yok — Yeni stok olarak ekleyelim mi?</div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+          <input type="text" [ngModel]="m.productCode" (ngModelChange)="updateMissingDraft({ productCode: $event })"
+                 placeholder="Ürün Kodu" class="px-2 py-1 text-xs font-mono rounded-lg border border-sky-200 bg-white">
+          <input type="text" [ngModel]="m.productName" (ngModelChange)="updateMissingDraft({ productName: $event })"
+                 placeholder="Ürün Adı" class="px-2 py-1 text-xs rounded-lg border border-sky-200 bg-white">
+        </div>
+        <div class="flex justify-end gap-1.5">
+          <button type="button" (click)="missingDraft.set(null)"
+                  class="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-slate-200 bg-white text-slate-600 cursor-pointer">Atla</button>
+          <button type="button" (click)="confirmAddMissing()" [disabled]="savingMissing() || !m.productCode.trim()"
+                  class="px-2.5 py-1 text-[11px] font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer disabled:opacity-50">
+            {{ savingMissing() ? 'Ekleniyor...' : 'Evet, Ekle' }}
+          </button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <div class="rounded-xl border border-slate-200/80 bg-slate-50/70 p-3 flex flex-col items-center gap-2">
+    <svg [attr.viewBox]="'0 0 ' + barcodeSvg().totalWidth + ' 42'" class="w-full max-w-[230px] h-11" role="img" [attr.aria-label]="previewBarcodeText()">
+      @for (bar of barcodeSvg().bars; track $index) {
+        <rect [attr.x]="bar.x" y="2" [attr.width]="bar.width" height="38" fill="#0f172a"></rect>
+      }
+    </svg>
+    <div class="w-full flex items-center justify-between gap-2 pt-1.5 border-t border-slate-200/70">
+      <span class="text-[11px] font-mono tabular-nums font-semibold text-slate-700 truncate">{{ previewBarcodeText() }}</span>
+      <button type="button" (click)="copyBarcode()"
+              class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-700 cursor-pointer flex items-center gap-1 whitespace-nowrap shrink-0">
+        <mat-icon class="text-[13px]">{{ copied() ? 'check' : 'content_copy' }}</mat-icon>
+        <span>{{ copied() ? 'Kopyalandı' : 'Kopyala' }}</span>
+      </button>
+    </div>
+  </div>
+</div>

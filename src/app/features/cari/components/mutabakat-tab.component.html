@@ -1,0 +1,31 @@
+<div class="flex flex-col gap-4 pb-10">
+  <app-mutabakat-overview />
+
+  <!-- DETAYLI EKSTRE VE MUTABAKAT ARAÇLARI -->
+  @if (mutabakat.selectedCariStatement(); as sel) {
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 items-start">
+      <div class="xl:col-span-2 rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col overflow-hidden">
+        <app-mutabakat-detail-header [statement]="sel" />
+        <div class="flex-1 overflow-x-auto min-h-[420px]">
+          @if (mutabakat.mutabakatDetailTab() === 'financial') {
+            <app-mutabakat-financial-panel [statement]="sel" />
+          } @else {
+            <app-mutabakat-operational-panel [statement]="sel" />
+          }
+        </div>
+      </div>
+
+      <app-mutabakat-tools [statement]="sel" [host]="host()" />
+    </div>
+  } @else {
+    <div class="py-14 px-6 flex flex-col items-center justify-center text-center bg-white border border-dashed border-slate-300 rounded-2xl">
+      <div class="w-12 h-12 rounded-2xl bg-slate-50 border border-slate-200 flex items-center justify-center text-slate-400 mb-3">
+        <mat-icon class="text-2xl">contact_page</mat-icon>
+      </div>
+      <h4 class="text-sm font-bold text-slate-900">Ekstre ve Mutabakat Görüntüleyici</h4>
+      <p class="text-xs text-slate-500 max-w-sm mt-1 leading-relaxed">
+        Finansal hareketler, vade takvimi ve mutabakat karşılaştırması için yukarıdaki listeden bir cari firma seçiniz.
+      </p>
+    </div>
+  }
+</div>

@@ -1,0 +1,67 @@
+<section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-xs" id="cari-analytics-dashboard">
+  @let summary = movements.cariReportingSummary();
+
+  <div class="p-4 rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50/50 to-white shadow-2xs flex flex-col justify-between gap-2" id="card-net-bakiye">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-semibold text-emerald-800">Net Bakiye (Nakit Akışı)</span>
+      <span class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[15px]">account_balance_wallet</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-end justify-between gap-2">
+      <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ Math.abs(summary.netBalance) | currency:'TRY':'symbol-narrow':'1.0-0' }}</span>
+      <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="netSpark()" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="text-[11px] font-medium" [class.text-rose-700]="summary.netBalance > 0" [class.text-emerald-700]="summary.netBalance <= 0">
+      {{ summary.netBalance > 0 ? 'Net Alacaklı (Ödeme Yükümlülüğü)' : 'Net Borçlu (Alacağımız Mevcut)' }}
+    </div>
+  </div>
+
+  <div class="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col justify-between gap-2" id="card-toplam-hacim">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-semibold text-slate-700">Toplam Alacak (Fatura)</span>
+      <span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200/70 text-sky-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[15px]">trending_up</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-end justify-between gap-2">
+      <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ summary.totalCredit | currency:'TRY':'symbol-narrow':'1.0-0' }}</span>
+      <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="creditSpark()" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="text-[11px] text-slate-500 font-mono tabular-nums">Ödenen / Borç: {{ summary.totalDebit | currency:'TRY':'symbol-narrow':'1.0-0' }}</div>
+  </div>
+
+  <div class="p-4 rounded-2xl border border-amber-200/70 bg-gradient-to-br from-amber-50/50 to-white shadow-2xs flex flex-col justify-between gap-2" id="card-yaklasan-vadeler">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-semibold text-amber-900">Yaklaşan Vadeler (7 Gün)</span>
+      <span class="w-7 h-7 rounded-lg bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[15px]">schedule</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-end justify-between gap-2">
+      <span class="text-xl font-bold font-mono tabular-nums text-amber-800">{{ summary.upcomingCount }} İşlem</span>
+      <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="debitSpark()" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="text-[11px] text-amber-800/80 font-mono tabular-nums">Toplam: {{ summary.upcomingTotal | currency:'TRY':'symbol-narrow':'1.0-0' }}</div>
+  </div>
+
+  <div class="p-4 rounded-2xl border shadow-2xs flex flex-col justify-between gap-2" id="card-gecikmis-vadeler"
+       [class.border-rose-200/70]="summary.overdueCount > 0" [class.bg-gradient-to-br]="summary.overdueCount > 0" [class.from-rose-50/50]="summary.overdueCount > 0" [class.to-white]="summary.overdueCount > 0"
+       [class.border-slate-200/80]="summary.overdueCount === 0" [class.bg-white]="summary.overdueCount === 0">
+    <div class="flex items-center justify-between gap-2">
+      <span class="font-semibold" [class.text-rose-800]="summary.overdueCount > 0" [class.text-slate-700]="summary.overdueCount === 0">Gecikmiş Vadeler</span>
+      <span class="w-7 h-7 rounded-lg border flex items-center justify-center shrink-0"
+            [class.bg-rose-50]="summary.overdueCount > 0" [class.border-rose-200]="summary.overdueCount > 0" [class.text-rose-600]="summary.overdueCount > 0"
+            [class.bg-slate-50]="summary.overdueCount === 0" [class.border-slate-200]="summary.overdueCount === 0" [class.text-slate-500]="summary.overdueCount === 0">
+        <mat-icon class="text-[15px]">error_outline</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-end justify-between gap-2">
+      <span class="text-xl font-bold font-mono tabular-nums" [class.text-rose-700]="summary.overdueCount > 0" [class.text-slate-950]="summary.overdueCount === 0">{{ summary.overdueCount }} İşlem</span>
+      <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="countSpark()" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round"/></svg>
+    </div>
+    <div class="text-[11px] font-mono tabular-nums" [class.text-rose-700/80]="summary.overdueCount > 0" [class.text-slate-500]="summary.overdueCount === 0">
+      {{ summary.overdueCount > 0 ? ('Geciken: ' + (summary.overdueTotal | currency:'TRY':'symbol-narrow':'1.0-0')) : 'Gecikmiş vade bulunmuyor' }}
+    </div>
+  </div>
+</section>

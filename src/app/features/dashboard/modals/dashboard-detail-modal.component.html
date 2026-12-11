@@ -1,0 +1,99 @@
+<!-- DASHBOARD DETAIL MODAL: THE EXPANDABLE WINDOW -->
+@if (dashboard.isDashboardDetailModalOpen()) {
+  <div class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-zinc-950/60 backdrop-blur-md animate-in fade-in duration-300">
+    <div class="bg-white w-full max-w-4xl max-h-[90vh] rounded-[2.5rem] shadow-2xl overflow-hidden flex flex-col animate-in zoom-in-95 duration-300">
+
+      <!-- MODAL HEADER -->
+      <div class="p-8 border-b border-zinc-100 flex items-center justify-between">
+        <div>
+          <h2 class="text-2xl font-black text-zinc-950 flex items-center gap-3">
+            @if (dashboard.dashboardDetailType() === 'spend') { <mat-icon class="text-blue-600">payments</mat-icon> Harcama ve Bütçe Analitiği }
+            @else if (dashboard.dashboardDetailType() === 'performance') { <mat-icon class="text-emerald-600">verified</mat-icon> Operasyonel Performans }
+            @else if (dashboard.dashboardDetailType() === 'inventory') { <mat-icon class="text-rose-600">warning</mat-icon> Kritik Stok ve Envanter Analizi }
+            @else if (dashboard.dashboardDetailType() === 'urgent') { <mat-icon class="text-amber-600">bolt</mat-icon> Acil Bekleyen İşlemler }
+            @else { Detaylı Bilgi }
+          </h2>
+          <p class="text-xs text-zinc-500 mt-1 italic">Seçilen metriğe dair derinlemesine veri seti ve aksiyonlar</p>
+        </div>
+        <button (click)="dashboard.closeDashboardDetail()" class="p-3 bg-zinc-50 hover:bg-zinc-100 rounded-2xl text-zinc-400 hover:text-zinc-950 transition-all cursor-pointer">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <!-- MODAL CONTENT -->
+      <div class="flex-1 overflow-y-auto p-8 bg-zinc-50/50">
+        <app-dashboard-detail-performance />
+
+        @if (dashboard.dashboardDetailType() === 'inventory') {
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="bg-white p-6 rounded-3xl border border-zinc-200">
+              <h4 class="text-xs font-black uppercase text-zinc-400 mb-4 tracking-widest">Acil Tedarik Listesi</h4>
+              <div class="space-y-4">
+                @for (st of store.kritikStoklarList().slice(0, 8); track st.id) {
+                  <div class="flex items-center justify-between p-3 bg-rose-50/50 rounded-2xl border border-rose-100">
+                    <div>
+                      <p class="text-xs font-black text-zinc-950">{{ st.productName }}</p>
+                      <p class="text-[10px] text-rose-700 font-mono font-bold">{{ st.currentStock }} / {{ st.safetyStock }} {{ st.unit }}</p>
+                    </div>
+                    <button (click)="openQuickPurchaseFromModal(st)" class="p-2 bg-white text-rose-600 rounded-xl shadow-sm border border-rose-200 hover:bg-rose-600 hover:text-white transition-all">
+                      <mat-icon class="text-sm">shopping_cart</mat-icon>
+                    </button>
+                  </div>
+                }
+              </div>
+            </div>
+            <div class="flex flex-col gap-6">
+              <div class="bg-rose-600 p-8 rounded-[2rem] text-white">
+                <h4 class="text-base font-black uppercase italic tracking-tighter">Stok Alarm Seviyesi: Yüksek</h4>
+                <p class="text-xs text-rose-100 mt-2">Toplam {{ store.kritikStoklarList().length }} ürün emniyet stoğu altında. Bu durum üretim bantlarında gecikmeye yol açabilir.</p>
+                <div class="mt-6 p-4 bg-white/10 rounded-2xl border border-white/20 flex items-center gap-3">
+                  <mat-icon class="text-amber-400 animate-pulse">priority_high</mat-icon>
+                  <p class="text-[11px] font-bold italic">Otomatik sipariş sihirbazı ile eksikleri tek tıkla tamamlayabilirsiniz.</p>
+                </div>
+              </div>
+              <button (click)="ui.activeTab.set('stoklar'); dashboard.closeDashboardDetail()" class="w-full py-4 bg-white border border-zinc-200 text-zinc-950 rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-zinc-100 transition-all shadow-sm">Stok Raporlarını Görüntüle</button>
+            </div>
+          </div>
+        }
+
+        @if (dashboard.dashboardDetailType() === 'urgent') {
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <div class="space-y-4">
+              <h4 class="text-[10px] font-black uppercase text-zinc-400 tracking-widest pl-2">Bekleyen Talepler ({{ dashboard.acikTaleplerList().length }})</h4>
+              <div class="max-h-80 overflow-y-auto space-y-2 pr-2">
+                @for (t of dashboard.acikTaleplerList(); track t.id) {
+                  <div class="p-4 bg-white border border-zinc-200 rounded-3xl flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-black text-zinc-950">{{ t.productName }}</p>
+                      <p class="text-[10px] text-zinc-500 font-medium">{{ t.requestor }} birimi</p>
+                    </div>
+                    <span class="text-[10px] font-mono font-bold px-2 py-0.5 bg-orange-50 text-orange-700 rounded">{{ t.quantity }} {{ store.getProductUnit(t.productCode, t.productName) }}</span>
+                  </div>
+                }
+              </div>
+            </div>
+            <div class="space-y-4">
+              <h4 class="text-[10px] font-black uppercase text-zinc-400 tracking-widest pl-2">Onay Bekleyen Planlar ({{ dashboard.onayBekleyenSiparislerList().length }})</h4>
+              <div class="max-h-80 overflow-y-auto space-y-2 pr-2">
+                @for (pl of dashboard.onayBekleyenSiparislerList(); track pl.id) {
+                  <div class="p-4 bg-white border border-zinc-200 rounded-3xl flex items-center justify-between">
+                    <div>
+                      <p class="text-xs font-black text-zinc-950">{{ pl.title }}</p>
+                      <p class="text-[10px] text-zinc-500 font-medium">{{ pl.items.length }} Kalem</p>
+                    </div>
+                    <button (click)="approval.openApprovalWizard(pl); dashboard.closeDashboardDetail()" class="px-3 py-1.5 bg-emerald-600 text-white rounded-xl text-[9px] font-black uppercase shadow-sm">Hemen Onayla</button>
+                  </div>
+                }
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+
+      <!-- MODAL FOOTER -->
+      <div class="p-6 bg-white border-t border-zinc-100 flex justify-end gap-3">
+        <button (click)="dashboard.closeDashboardDetail()" class="px-8 py-3 bg-zinc-950 text-white rounded-2xl text-xs font-black uppercase tracking-widest shadow-lg shadow-black/20 hover:scale-105 active:scale-95 transition-all cursor-pointer">Kapat</button>
+      </div>
+    </div>
+  </div>
+}

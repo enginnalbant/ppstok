@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.angular/
+rust/siparis-engine/target/
+.DS_Store
+*.log
+.env
+.env.local
+.env.*.local
+backups/
+*.dump
+*.sql.gz
+__pycache__/
+.venv/
+venv/

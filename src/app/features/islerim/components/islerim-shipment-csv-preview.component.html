@@ -1,0 +1,40 @@
+@if (shipments.shipmentCsvParsedPreview().length > 0) {
+  <div class="border border-zinc-200 rounded-2xl overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200" id="csv-preview-panel">
+    <!-- Comparison Statistics Header -->
+    <div class="bg-zinc-950 text-white px-5 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 border-b border-zinc-800">
+      <div class="flex items-center gap-2">
+        <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
+        <span class="text-xs font-bold uppercase tracking-wider">CSV Karşılaştırma Analiz Raporu</span>
+      </div>
+      <div class="flex flex-wrap gap-2 text-[10px] font-bold">
+        <span class="px-2 py-1 bg-emerald-500/15 text-emerald-300 border border-emerald-500/25 rounded-md flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
+          {{ shipments.newImportRecords().length }} Yeni Kayıt
+        </span>
+        <span class="px-2 py-1 bg-blue-500/15 text-blue-300 border border-blue-500/25 rounded-md flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+          {{ shipments.duplicateImportRecords().length }} Mevcut (Güncellenecek)
+        </span>
+        <span class="px-2 py-1 bg-amber-500/15 text-amber-300 border border-amber-500/25 rounded-md flex items-center gap-1">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
+          {{ shipments.missingFromLatestImport().length }} Eksik Aktif Kayıt
+        </span>
+      </div>
+    </div>
+
+    <div class="p-5 flex flex-col gap-6 bg-zinc-50/40">
+      <app-islerim-shipment-csv-section kind="new" [records]="shipments.newImportRecords()" />
+      <app-islerim-shipment-csv-section kind="duplicate" [records]="shipments.duplicateImportRecords()" />
+      <app-islerim-shipment-csv-section kind="missing" [records]="shipments.missingFromLatestImport()" />
+    </div>
+
+    <!-- Footer Action Controls -->
+    <div class="p-4 bg-zinc-50 border-t border-zinc-200 flex justify-end gap-2">
+      <button (click)="shipments.clearShipmentWizard()" class="px-4 py-2 border border-zinc-200 bg-white hover:bg-zinc-100 rounded-xl text-xs font-bold text-zinc-600 transition-colors" id="btn-cancel-import">İptal Et / Temizle</button>
+      <button (click)="shipments.applyShipmentWizardImport()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl text-xs font-bold flex items-center gap-1 shadow-sm transition-all" id="btn-apply-import">
+        <mat-icon class="text-sm">done_all</mat-icon>
+        <span>Sisteme Entegre Et ({{ shipments.newImportRecords().length }} Yeni Ekle & {{ shipments.duplicateImportRecords().length }} Durum Güncelle)</span>
+      </button>
+    </div>
+  </div>
+}

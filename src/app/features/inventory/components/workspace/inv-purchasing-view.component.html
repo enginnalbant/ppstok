@@ -1,0 +1,97 @@
+<div class="flex flex-col gap-5">
+  <!-- AUTO PURCHASE SUGGESTIONS -->
+  <div class="rounded-xl border border-zinc-200 bg-white overflow-x-auto">
+    <div class="px-4 py-3 border-b border-zinc-200 flex items-center justify-between">
+      <div>
+        <h3 class="text-sm font-bold text-zinc-900">Otomatik Satın Alma Gereksinimleri</h3>
+        <p class="text-xs text-zinc-500">Fiili stok, rezervasyonlar, beklenen siparişler ve emniyet eşiği birlikte hesaplanır.</p>
+      </div>
+      <span class="text-xs font-mono tabular-nums text-zinc-600">{{ dash.purchaseRequirements().length }} öneri</span>
+    </div>
+    <table class="w-full text-xs text-left border-collapse">
+      <thead>
+        <tr class="bg-zinc-50 border-b border-zinc-200 text-[11px] text-zinc-500 font-semibold">
+          <th class="py-2.5 px-3">Ürün</th>
+          <th class="py-2.5 px-3 text-right">Kullanılabilir</th>
+          <th class="py-2.5 px-3 text-right">Yoldaki</th>
+          <th class="py-2.5 px-3 text-right">Emniyet</th>
+          <th class="py-2.5 px-3 text-right">Önerilen Miktar</th>
+          <th class="py-2.5 px-3">Gerekçe</th>
+          <th class="py-2.5 px-3 text-right">Aksiyon</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-zinc-100">
+        @for (req of pagedRequirements(); track req.partId) {
+          <tr class="hover:bg-zinc-50/70">
+            <td class="py-2.5 px-3">
+              <div class="font-semibold text-zinc-900">{{ req.productCode }} · {{ req.productName }}</div>
+              <div class="text-[11px] font-semibold" [class.text-rose-700]="req.urgency === 'Kritik'" [class.text-amber-700]="req.urgency === 'Yüksek'" [class.text-zinc-600]="req.urgency === 'Normal'">
+                Öncelik: {{ req.urgency }}
+              </div>
+            </td>
+            <td class="py-2.5 px-3 text-right font-mono tabular-nums">{{ req.available | number }}</td>
+            <td class="py-2.5 px-3 text-right font-mono tabular-nums text-indigo-700">+{{ req.incoming | number }}</td>
+            <td class="py-2.5 px-3 text-right font-mono tabular-nums text-zinc-500">{{ req.safetyStock | number }}</td>
+            <td class="py-2.5 px-3 text-right font-mono tabular-nums font-bold text-zinc-950 whitespace-nowrap">{{ req.recommendedOrderQty | number }} {{ req.unit }}</td>
+            <td class="py-2.5 px-3 text-zinc-600 max-w-xs">{{ req.explanation }}</td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap">
+              <button type="button" (click)="openQuotationFromSuggestion(req)"
+                      class="px-2.5 py-1.5 text-[11px] font-semibold rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white cursor-pointer">
+                3 Teklif Topla
+              </button>
+            </td>
+          </tr>
+        }
+        @if (dash.purchaseRequirements().length === 0) {
+          <tr><td colspan="7" class="py-10 text-center text-zinc-400">Tüm aktif ürünlerin mevcut + yoldaki stoğu emniyet eşiğinin üzerinde.</td></tr>
+        }
+      </tbody>
+    </table>
+    @if (pagedRequirements().length < dash.purchaseRequirements().length) {
+      <div class="px-4 py-2.5 border-t border-zinc-100 flex items-center justify-between text-xs text-zinc-500">
+        <span class="font-mono tabular-nums">{{ pagedRequirements().length }} / {{ dash.purchaseRequirements().length }} öneri gösteriliyor</span>
+        <button type="button" (click)="showMore()" class="px-3 py-1 font-semibold rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-zinc-800 cursor-pointer">Daha Fazla Göster (+40)</button>
+      </div>
+    }
+  </div>
+
+  <!-- INCOMING ORDERS & PARTIAL RECEIVING -->
+  <div class="rounded-xl border border-zinc-200 bg-white overflow-x-auto">
+    <div class="px-4 py-3 border-b border-zinc-200 flex items-center justify-between">
+      <h3 class="text-sm font-bold text-zinc-900">Beklenen Sipariş Teslimatları & Hızlı Kabul</h3>
+      <span class="text-xs font-mono tabular-nums text-zinc-600">{{ dash.incomingDeliveries().length }} açık kalem</span>
+    </div>
+    <table class="w-full text-xs text-left border-collapse">
+      <thead>
+        <tr class="bg-zinc-50 border-b border-zinc-200 text-[11px] text-zinc-500 font-semibold">
+          <th class="py-2 px-3">Sipariş No</th>
+          <th class="py-2 px-3">Ürün</th>
+          <th class="py-2 px-3 text-right">Sipariş / Gelen</th>
+          <th class="py-2 px-3 text-right">Kalan</th>
+          <th class="py-2 px-3 text-right">Birim Fiyat</th>
+          <th class="py-2 px-3 text-right">Hızlı Mal Kabul</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-zinc-100">
+        @for (inc of dash.incomingDeliveries(); track inc.orderId + inc.productCode) {
+          <tr class="hover:bg-zinc-50/70">
+            <td class="py-2 px-3 font-mono font-semibold text-zinc-700">{{ inc.orderNo }} · {{ inc.orderDate }}</td>
+            <td class="py-2 px-3 text-zinc-900">{{ inc.productCode }} · {{ inc.productName }}</td>
+            <td class="py-2 px-3 text-right font-mono tabular-nums text-zinc-600">{{ inc.orderedQty | number }} / {{ inc.receivedQty | number }} (%{{ inc.completionPct }})</td>
+            <td class="py-2 px-3 text-right font-mono tabular-nums font-bold text-emerald-700">{{ inc.remainingQty | number }}</td>
+            <td class="py-2 px-3 text-right font-mono tabular-nums">{{ inc.unitPrice | number:'1.2-2' }} {{ inc.currency }}</td>
+            <td class="py-2 px-3 text-right">
+              <button type="button" (click)="receivePartial(inc.productCode, inc.remainingQty, inc.orderNo)"
+                      class="px-2.5 py-1 text-[11px] font-semibold rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer">
+                Kalanı Depoya Al
+              </button>
+            </td>
+          </tr>
+        }
+        @if (dash.incomingDeliveries().length === 0) {
+          <tr><td colspan="6" class="py-8 text-center text-zinc-400">Bekleyen açık sipariş kalemi bulunmuyor.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

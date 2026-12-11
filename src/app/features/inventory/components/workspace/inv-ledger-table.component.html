@@ -1,0 +1,45 @@
+@if (inspectedEntry(); as entry) {
+  <div class="rounded-xl border border-zinc-300 bg-zinc-50 p-4 flex flex-col gap-2 text-xs mb-3">
+    <div class="flex items-center justify-between">
+      <span class="font-bold text-zinc-900">Denetim Detayı · {{ entry.transactionId }}</span>
+      <button type="button" (click)="inspectedEntry.set(null)" class="text-zinc-500 hover:text-zinc-900 cursor-pointer">Kapat</button>
+    </div>
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-2 font-mono tabular-nums">
+      <div><span class="text-zinc-400 block font-sans">Ürün</span>{{ entry.productCode }} · {{ entry.productName }}</div>
+      <div><span class="text-zinc-400 block font-sans">Önceki → Sonuç</span>{{ entry.previousQty }} → {{ entry.resultingQty }} (Δ {{ entry.quantityDelta }})</div>
+      <div><span class="text-zinc-400 block font-sans">Konumlar</span>{{ entry.sourceLocationId || '-' }} → {{ entry.destinationLocationId || '-' }}</div>
+      <div><span class="text-zinc-400 block font-sans">Idempotency</span>{{ entry.idempotencyKey }}</div>
+    </div>
+    <div class="text-zinc-600">Kullanıcı: {{ entry.actor }} · Belge: {{ entry.documentRef || '-' }} · Not: {{ entry.reason || '-' }}</div>
+  </div>
+}
+
+<div class="rounded-xl border border-zinc-200 bg-white overflow-x-auto">
+  <table class="w-full text-xs text-left border-collapse">
+    <thead>
+      <tr class="bg-zinc-50 border-b border-zinc-200 text-[11px] text-zinc-500 font-semibold">
+        <th class="py-2.5 px-3">Zaman</th><th class="py-2.5 px-3">İşlem</th><th class="py-2.5 px-3">Ürün</th>
+        <th class="py-2.5 px-3 text-right">Değişim</th><th class="py-2.5 px-3 text-right">Önceki → Yeni</th>
+        <th class="py-2.5 px-3">Belge / Sorumlu</th><th class="py-2.5 px-3 text-right">Detay</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-zinc-100">
+      @for (row of entries().slice(0, 80); track row.id) {
+        <tr class="hover:bg-zinc-50/70">
+          <td class="py-2 px-3 font-mono tabular-nums text-zinc-500 whitespace-nowrap">{{ row.timestamp.slice(0, 16).replace('T', ' ') }}</td>
+          <td class="py-2 px-3 font-mono font-semibold text-zinc-800">{{ row.operationType }}</td>
+          <td class="py-2 px-3"><span class="font-mono font-semibold text-zinc-700">{{ row.productCode }}</span> <span class="text-zinc-500 ml-1">{{ row.productName }}</span></td>
+          <td class="py-2 px-3 text-right font-mono tabular-nums font-bold" [class.text-emerald-700]="row.quantityDelta > 0" [class.text-rose-700]="row.quantityDelta < 0" [class.text-zinc-700]="row.quantityDelta === 0">
+            {{ row.quantityDelta > 0 ? '+' : '' }}{{ row.quantityDelta | number }}
+          </td>
+          <td class="py-2 px-3 text-right font-mono tabular-nums text-zinc-600">{{ row.previousQty | number }} → {{ row.resultingQty | number }}</td>
+          <td class="py-2 px-3 text-zinc-600">{{ row.documentRef || row.transactionId }} · {{ row.actor }}</td>
+          <td class="py-2 px-3 text-right"><button type="button" (click)="inspectedEntry.set(row)" class="text-xs font-medium text-zinc-700 hover:text-zinc-950 underline cursor-pointer">İncele</button></td>
+        </tr>
+      }
+      @if (entries().length === 0) {
+        <tr><td colspan="7" class="py-10 text-center text-zinc-400">Eşleşen denetim defteri kaydı bulunamadı.</td></tr>
+      }
+    </tbody>
+  </table>
+</div>

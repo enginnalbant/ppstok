@@ -1,0 +1,119 @@
+<section class="rounded-2xl border border-slate-200/80 bg-gradient-to-b from-slate-50/70 via-white to-slate-50/50 p-4 md:p-6 flex flex-col gap-5 shadow-xs">
+  <!-- TOP WORKSPACE COMMAND BAR -->
+  <header class="flex flex-col gap-4 border-b border-slate-200/80 pb-4">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-50 to-emerald-100 border border-indigo-200/70 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-5 h-5" fill="none" aria-hidden="true">
+            <path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z" fill="#e0e7ff" stroke="#4f46e5" stroke-width="1.5"/>
+            <path d="M12 2.5V12m0 0l8-5m-8 5L4 7" stroke="#10b981" stroke-width="1.4" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <h2 class="text-base md:text-lg font-bold tracking-tight text-slate-900 truncate">Stok Analiz ve Öngörüleri</h2>
+          <p class="text-[11px] text-slate-500 truncate">Çoklu projeksiyon modelleri, talep tahmini, emniyet stoğu ve tedarik optimizasyon merkezi</p>
+        </div>
+      </div>
+
+      <!-- SEARCH INPUT (⌘K) -->
+      <div class="order-3 lg:order-2 w-full lg:w-auto lg:flex-1 lg:max-w-md relative flex items-center">
+        <mat-icon class="absolute left-3 text-indigo-600 text-[18px]">auto_awesome</mat-icon>
+        <input #analysisSearchInput
+               [value]="analysisSearch()"
+               (input)="analysisSearch.set($any($event.target).value)"
+               type="text"
+               aria-label="Stok analiz ve modellerde arama"
+               placeholder="Akıllı Arama, Analiz & Tahmin Modelleri..."
+               class="w-full pl-9 pr-14 py-2 rounded-xl border border-slate-200 bg-white text-slate-900 text-xs shadow-2xs focus:border-indigo-500 focus:outline-none transition-colors">
+        @if (analysisSearch()) {
+          <button type="button" (click)="analysisSearch.set('')" aria-label="Aramayı temizle"
+                  class="absolute right-10 text-slate-400 hover:text-slate-900 text-xs cursor-pointer px-1">✕</button>
+        }
+        <kbd class="hidden sm:inline-flex items-center px-1.5 py-0.5 text-[10px] font-mono text-slate-500 bg-slate-100 border border-slate-200 rounded-md absolute right-2.5 pointer-events-none">⌘K</kbd>
+      </div>
+
+      <button type="button" (click)="exportAnalysisModel()"
+              class="order-2 lg:order-3 px-3.5 py-2 text-xs font-semibold rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xs transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0">
+        <mat-icon class="text-[16px]">add</mat-icon>
+        <span>Yeni Analiz Modeli</span>
+      </button>
+    </div>
+
+    <!-- SUB-VIEW NAV BRIDGE (ANALİZ & ÖNGÖRÜLER ACTIVE) -->
+    <nav aria-label="Stok ve analiz görünümleri" class="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+      <div class="inline-flex items-center gap-1 p-1 rounded-2xl bg-slate-100/90 border border-slate-200/60">
+        @for (tab of navLinks; track tab.id) {
+          <button type="button"
+                  (click)="navigateTab(tab.id)"
+                  [attr.aria-current]="tab.id === 'analysis' ? 'page' : null"
+                  [class.bg-white]="tab.id === 'analysis'"
+                  [class.text-slate-950]="tab.id === 'analysis'"
+                  [class.font-semibold]="tab.id === 'analysis'"
+                  [class.shadow-xs]="tab.id === 'analysis'"
+                  [class.border-slate-200]="tab.id === 'analysis'"
+                  [class.border-transparent]="tab.id !== 'analysis'"
+                  [class.text-slate-600]="tab.id !== 'analysis'"
+                  class="px-3 py-1.5 text-xs rounded-xl border hover:text-slate-950 transition-all cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1.5">
+            <mat-icon class="text-[15px] w-4 h-4 flex items-center justify-center"
+                      [class.text-emerald-600]="tab.id === 'analysis'"
+                      [class.opacity-70]="tab.id !== 'analysis'">{{ tab.icon }}</mat-icon>
+            <span>{{ tab.label }}</span>
+          </button>
+        }
+      </div>
+    </nav>
+  </header>
+
+  <!-- 6-CARD PRESET ANALYSIS TEMPLATES STRIP -->
+  <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-2xs flex flex-col gap-3">
+    <div class="flex items-center justify-between gap-2">
+      <h3 class="text-xs font-bold text-slate-800">Hazır Analiz & Öngörü Şablonları</h3>
+      @if (activeTemplate() !== 'all') {
+        <button type="button" (click)="activeTemplate.set('all')" class="text-[11px] font-semibold text-emerald-700 hover:underline cursor-pointer">
+          Tüm Modelleri Göster
+        </button>
+      }
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5">
+      @for (tpl of templates; track tpl.id) {
+        <button type="button" (click)="toggleTemplate(tpl.id)"
+                [class]="'text-left p-2.5 rounded-xl border transition-all cursor-pointer flex items-center gap-2.5 ' + tpl.bgClass"
+                [class.ring-2]="activeTemplate() === tpl.id"
+                [class.ring-emerald-500]="activeTemplate() === tpl.id">
+          <span [class]="'w-8 h-8 rounded-lg bg-white/90 border border-slate-200/70 flex items-center justify-center shrink-0 ' + tpl.iconClass">
+            <mat-icon class="text-[17px]">{{ tpl.icon }}</mat-icon>
+          </span>
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold text-slate-900 leading-tight line-clamp-2">{{ tpl.title }}</div>
+            <div class="text-[10px] text-slate-500 mt-0.5">{{ tpl.subtitle }}</div>
+          </div>
+        </button>
+      }
+    </div>
+  </div>
+
+  <!-- 5 KPI SUMMARY STRIP -->
+  <app-stok-analiz-kpis />
+
+  <!-- ASYMMETRIC MIDDLE BAND: MULTI-SCENARIO PROJECTION (8) + HEALTH MATRIX (4) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+    <div class="lg:col-span-8">
+      <app-stok-analiz-charts [activeTemplate]="activeTemplate()" />
+    </div>
+    <div class="lg:col-span-4">
+      <app-stok-analiz-matrix [activeTemplate]="activeTemplate()" />
+    </div>
+  </div>
+
+  <!-- ASYMMETRIC BOTTOM BAND: EOQ & ROP PROPOSALS (7) + ALERT STREAM (5) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+    <div class="lg:col-span-7">
+      <app-stok-analiz-bottom [query]="analysisSearch()" [activeTemplate]="activeTemplate()" />
+    </div>
+    <div class="lg:col-span-5">
+      <app-stok-analiz-insights [host]="host()" [query]="analysisSearch()" />
+    </div>
+  </div>
+
+  <app-inv-product-inspector />
+</section>

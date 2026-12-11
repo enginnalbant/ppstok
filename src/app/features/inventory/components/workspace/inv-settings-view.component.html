@@ -1,0 +1,86 @@
+<div class="flex flex-col gap-5">
+  @let s = engine.settings();
+
+  <!-- POLICY & INTEGRITY SETTINGS -->
+  <div class="rounded-xl border border-zinc-200 bg-white p-4 flex flex-col gap-4">
+    <div>
+      <h3 class="text-sm font-bold text-zinc-900">Envanter Politikaları & Veri Bütünlüğü</h3>
+      <p class="text-xs text-zinc-500">Negatif stok koruması, eşik uyarıları ve barkod ön eki tüm stok motorlarını anlık yönetir.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 text-xs">
+      <label class="flex items-center justify-between p-3 rounded-lg border border-zinc-200 cursor-pointer">
+        <div>
+          <div class="font-semibold text-zinc-900">Negatif Stoka İzin Ver</div>
+          <div class="text-[11px] text-zinc-500">Kapalıyken yetersiz stok çıkışları engellenir.</div>
+        </div>
+        <input type="checkbox" [checked]="s.allowNegativeStock" (change)="updateField('allowNegativeStock', $any($event.target).checked)">
+      </label>
+
+      <div class="p-3 rounded-lg border border-zinc-200">
+        <label class="block font-semibold text-zinc-900 mb-1">Depo Kapasite Uyarı Eşiği (%)</label>
+        <input type="number" [ngModel]="s.warehouseCapacityWarningPct" (ngModelChange)="updateField('warehouseCapacityWarningPct', +$event)"
+               min="50" max="100" class="w-full px-2.5 py-1.5 font-mono rounded border border-zinc-200">
+      </div>
+
+      <div class="p-3 rounded-lg border border-zinc-200">
+        <label class="block font-semibold text-zinc-900 mb-1">Barkod Ön Eki (InvenTree Format)</label>
+        <input type="text" [ngModel]="s.barcodePrefix" (ngModelChange)="updateField('barcodePrefix', $event)"
+               class="w-full px-2.5 py-1.5 font-mono rounded border border-zinc-200">
+      </div>
+
+      <div class="p-3 rounded-lg border border-zinc-200">
+        <label class="block font-semibold text-zinc-900 mb-1">Varsayılan Emniyet Stoğu</label>
+        <input type="number" [ngModel]="s.defaultSafetyStock" (ngModelChange)="updateField('defaultSafetyStock', +$event)"
+               min="0" class="w-full px-2.5 py-1.5 font-mono rounded border border-zinc-200">
+      </div>
+
+      <div class="p-3 rounded-lg border border-zinc-200">
+        <label class="block font-semibold text-zinc-900 mb-1">Varsayılan İşlem Sorumlusu</label>
+        <input type="text" [ngModel]="s.defaultActor" (ngModelChange)="updateField('defaultActor', $event)"
+               class="w-full px-2.5 py-1.5 rounded border border-zinc-200">
+      </div>
+    </div>
+  </div>
+
+  <!-- DASHBOARD WIDGET CONFIGURATION -->
+  <div class="rounded-xl border border-zinc-200 bg-white p-4 flex flex-col gap-3">
+    <div>
+      <h3 class="text-sm font-bold text-zinc-900">Canlı Pano Bileşenleri (Göster / Gizle / Sırala)</h3>
+      <p class="text-xs text-zinc-500">Genel Bakış panelinde hangi bileşenlerin hangi sırada görüneceğini belirleyin.</p>
+    </div>
+    <div class="divide-y divide-zinc-100">
+      @for (w of dash.orderedWidgets(); track w.id) {
+        <div class="py-2 flex items-center justify-between gap-2 text-xs">
+          <label class="flex items-center gap-2.5 cursor-pointer">
+            <input type="checkbox" [checked]="w.visible" (change)="dash.toggleWidget(w.id)">
+            <span class="font-medium text-zinc-900">{{ w.title }}</span>
+          </label>
+          <div class="flex items-center gap-1">
+            <button type="button" (click)="dash.moveWidget(w.id, -1)" class="px-2 py-1 rounded border border-zinc-200 hover:bg-zinc-50 cursor-pointer">Yukarı</button>
+            <button type="button" (click)="dash.moveWidget(w.id, 1)" class="px-2 py-1 rounded border border-zinc-200 hover:bg-zinc-50 cursor-pointer">Aşağı</button>
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- EXTENSION POINTS & DORMANT TRACKING CAPABILITIES -->
+  <div class="rounded-xl border border-zinc-200 bg-zinc-50/60 p-4 flex flex-col gap-2">
+    <h3 class="text-sm font-bold text-zinc-900">Genişleme Noktaları & Gelecek Katmanlar</h3>
+    @for (ext of dash.extensionPoints; track ext.id) {
+      <div class="flex items-center justify-between gap-3 text-xs py-1.5 border-b border-zinc-200/70 last:border-0">
+        <div>
+          <span class="font-semibold text-zinc-900">{{ ext.name }}</span>
+          <p class="text-zinc-500">{{ ext.description }}</p>
+        </div>
+        <span class="font-mono text-[11px] shrink-0" [class.text-emerald-700]="ext.active" [class.text-zinc-400]="!ext.active">
+          {{ ext.active ? 'Aktif' : 'Kanca Hazır (Pasif)' }}
+        </span>
+      </div>
+    }
+    <p class="text-[11px] text-zinc-500 pt-1">
+      Not: Parti (Lot), Seri No, FIFO ve FEFO izleme alanları <code class="font-mono">StockItem.trackingExtension</code> üzerinde uyumlu genişleme noktası olarak tanımlıdır ve mevcut iş akışlarını karmaşıklaştırmamak için pasif tutulur.
+    </p>
+  </div>
+</div>

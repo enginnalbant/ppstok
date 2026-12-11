@@ -1,0 +1,59 @@
+<div class="flex-1 min-h-0 rounded-xl border border-slate-200 bg-white overflow-auto custom-scrollbar">
+  <table class="w-full text-left border-collapse text-xs">
+    <thead class="sticky top-0 z-10 bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-600 uppercase tracking-wide">
+      <tr>
+        <th class="py-2 px-3 w-12 text-right">#</th>
+        <th class="py-2 px-3 w-36">Stok Kodu</th>
+        <th class="py-2 px-3">Ürün Adı</th>
+        <th class="py-2 px-3 w-28 text-right">Ana Depo</th>
+        <th class="py-2 px-3 w-36 text-right">Durum</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      @for (item of visibleRows(); track $index) {
+        <tr class="hover:bg-slate-50/80 transition-colors">
+          <td class="py-1.5 px-3 text-right font-mono text-[11px] text-slate-400">{{ $index + 1 }}</td>
+          <td class="py-1.5 px-3 font-mono font-semibold text-slate-800 whitespace-nowrap">{{ item.productCode }}</td>
+          <td class="py-1.5 px-3 text-slate-900">{{ item.productName }}</td>
+          <td class="py-1.5 px-3 text-right font-mono font-bold whitespace-nowrap"
+              [class.text-rose-600]="item.newQty < 0"
+              [class.text-emerald-700]="item.newQty > 0"
+              [class.text-slate-600]="item.newQty === 0">
+            {{ item.newQty }} {{ item.unit }}
+          </td>
+          <td class="py-1.5 px-3 text-right whitespace-nowrap">
+            @if (item.found) {
+              <span class="px-2 py-0.5 rounded-md bg-emerald-50 border border-emerald-200 text-emerald-700 text-[10px] font-semibold">
+                Eşleşti ({{ item.currentQty }})
+              </span>
+            } @else {
+              <span class="px-2 py-0.5 rounded-md bg-amber-50 border border-amber-200 text-amber-800 text-[10px] font-semibold">
+                Listede Yok
+              </span>
+            }
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="5" class="py-8 text-center text-xs text-slate-500">Arama kriteriyle eşleşen satır bulunamadı.</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+
+  @if (filteredAll().length > visibleRows().length) {
+    <div class="sticky bottom-0 bg-slate-50/95 backdrop-blur-xs border-t border-slate-200 px-3 py-2 flex items-center justify-between text-[11px] text-slate-600">
+      <span>İlk <strong>{{ visibleRows().length }}</strong> satır gösteriliyor (Toplam <strong>{{ filteredAll().length }}</strong> satır)</span>
+      <div class="flex items-center gap-2">
+        <button type="button" (click)="showMoreRows()"
+                class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 font-semibold text-slate-700 cursor-pointer">
+          +300 Daha Göster
+        </button>
+        <button type="button" (click)="showAllRows()"
+                class="px-2.5 py-1 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 font-semibold text-emerald-800 cursor-pointer">
+          Tümünü Göster
+        </button>
+      </div>
+    </div>
+  }
+</div>

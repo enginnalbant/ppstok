@@ -1,0 +1,1015 @@
+# STOCK MANAGEMENT MODULE REDESIGN & IMPLEMENTATION GUIDE
+
+## 1. Project Objective
+
+Redesign and improve the existing Stock Management module.
+
+The goal is to create a modern, intelligent, interactive, and efficient stock management experience with a redesigned stock overview page and a multi-step stock movement wizard.
+
+This is not just a UI redesign. All changes must be connected to the existing database, inventory logic, stock balances, transaction records, and related application pages.
+
+### Core Requirements
+
+1. Remove Suppliers, Procurement, and Offers headings from the Stock Ledger page navigation.
+2. Merge the Products and Stock Movements sections into one unified, intelligent stock management page.
+3. Completely redesign the New Stock Movement wizard.
+4. Implement barcode scanning using a dedicated barcode scanning library.
+5. Support multiple stock items within a single stock movement receipt.
+6. Automatically generate receipt numbers and transaction dates.
+7. Keep warehouse and responsible personnel fields disabled for now.
+8. Provide a detailed review and editing stage before saving.
+9. Update stock balances and movement records consistently after saving.
+10. Display all generated records in the Movements and Receipts sections.
+
+---
+
+# 2. Initial Codebase Inspection
+
+Before making any changes, inspect the existing project thoroughly.
+
+Do not assume the current architecture, database schema, component structure, or technology stack.
+
+Identify:
+
+- Existing Stock Management module structure.
+- Products page and its components.
+- Stock Ledger page and its components.
+- Stock Movements page.
+- Receipts page.
+- Existing stock movement types.
+- Product and inventory database models.
+- Existing stock balance calculation logic.
+- Existing transaction and receipt relationships.
+- Existing API endpoints and services.
+- Existing reusable UI components.
+- Existing design tokens, themes, typography, and interaction patterns.
+- Existing mobile and responsive layouts.
+
+### Important implementation rule
+
+Reuse existing infrastructure whenever possible.
+
+Do not create duplicate database models, APIs, services, or state management systems if suitable implementations already exist.
+
+Do not rewrite unrelated application modules.
+
+Preserve existing functionality unless a specific requirement in this document explicitly changes it.
+
+---
+
+# 3. Stock Ledger Navigation Changes
+
+Inside the Stock Ledger page, remove these headings from its page-level navigation:
+
+- Suppliers
+- Procurement
+- Offers
+
+Important: Remove these headings from this page's navigation only.
+
+Do not delete the corresponding application modules, database tables, routes, or functionality.
+
+Other modules must remain accessible through their existing navigation locations.
+
+---
+
+# 4. Unified Products & Stock Movements Page
+
+Merge the existing Products and Stock Movements sections into one unified page.
+
+The new page should provide a complete overview of inventory and stock activity without forcing users to navigate between separate pages for related information.
+
+## 4.1 Page Structure
+
+Create a modern dashboard-style layout.
+
+### A. Overview Panel
+
+At the top, provide dynamic information cards.
+
+Suggested indicators:
+
+- Total products.
+- Total available stock.
+- Total stock value, if reliable cost data exists.
+- Low-stock products.
+- Out-of-stock products.
+- Total incoming movements.
+- Total outgoing movements.
+- Recent stock activity.
+
+All indicators must use actual database data.
+
+Do not use static or fabricated values.
+
+### B. Product & Movement Workspace
+
+Combine product information and stock movement information in a unified workspace.
+
+Suggested sections:
+
+**Product Overview**
+- Product name.
+- Product code / SKU.
+- Barcode.
+- Category.
+- Unit.
+- Current stock.
+- Available stock.
+- Minimum stock level.
+- Stock status.
+
+**Movement Overview**
+- Movement type.
+- Receipt number.
+- Date.
+- Product.
+- Quantity.
+- Movement status.
+- Related receipt.
+
+### C. Intelligent Interaction
+
+Implement:
+
+- Global search.
+- Product and barcode search.
+- Movement filtering.
+- Date range filtering.
+- Movement type filtering.
+- Stock status filtering.
+- Sorting.
+- Column visibility controls.
+- Dynamic data summaries.
+- Quick product details.
+- Quick movement details.
+- Contextual actions.
+
+Users should be able to move from a product to its movement history and from a movement record to the corresponding product details.
+
+### D. Product Details
+
+When a product is selected, display a contextual detail panel or expandable detail view.
+
+Include:
+
+- Product information.
+- Current stock balance.
+- Stock status.
+- Recent movements.
+- Incoming and outgoing quantities.
+- Historical stock activity.
+- Related receipts.
+
+Keep the interface compact and readable.
+
+Avoid excessive cards and unnecessary visual decoration.
+
+---
+
+# 5. New Stock Movement Wizard
+
+Completely redesign the existing New Stock Movement wizard.
+
+The new wizard must be multi-step, dynamic, interactive, and responsive.
+
+It must support adding multiple products to a single receipt.
+
+## Wizard Overview
+
+Implement the following four steps:
+
+1. Movement Type
+2. Product Selection
+3. Receipt Information
+4. Review & Save
+
+Use a clear progress indicator.
+
+Users must be able to move backward and forward without losing entered information.
+
+The wizard must preserve its state while navigating between steps.
+
+---
+
+# 6. STEP 1: Movement Type Selection
+
+The first step must ask the user to select the stock movement type.
+
+Display movement types as interactive selection cards.
+
+Initial movement types:
+
+- Stock In
+- Stock Out
+- Stock Transfer
+- Stock Adjustment
+- Stock Return
+
+Use existing movement types and business rules if they already exist.
+
+Do not create incompatible duplicate movement definitions.
+
+### Expected behavior
+
+When a movement type is selected:
+
+- Highlight the selected card.
+- Display a short explanation.
+- Display relevant contextual information.
+- Update subsequent wizard behavior.
+- Validate whether the selected operation is supported.
+
+For example:
+
+**Stock In**
+Adds quantities to inventory.
+
+**Stock Out**
+Removes quantities from inventory.
+
+**Stock Transfer**
+Moves quantities between locations. Keep this option unavailable or disabled until warehouse management is implemented.
+
+**Stock Adjustment**
+Corrects inventory quantities according to the existing adjustment rules.
+
+**Stock Return**
+Records returned inventory according to the supported return workflow.
+
+Important: Do not enable unsupported operations merely to make the interface look complete.
+
+---
+
+# 7. STEP 2: Product Selection
+
+This step must provide three different methods for selecting products.
+
+## 7.1 Selection Method A: Manual List
+
+Display an interactive product selection list.
+
+Features:
+
+- Search products.
+- Filter by category.
+- Filter by stock status.
+- Sort products.
+- Select multiple products.
+- Display product codes and available stock.
+- Display current stock quantities.
+- Display units.
+- Display barcode information when available.
+
+When a product is selected, add it to the selected product list.
+
+## 7.2 Selection Method B: Search by Typing
+
+Create an intelligent search field.
+
+Users should be able to search using:
+
+- Product name.
+- Product code.
+- SKU.
+- Barcode.
+- Category.
+- Other existing product identifiers.
+
+Display matching products dynamically while typing.
+
+Provide:
+
+- Search suggestions.
+- Keyboard navigation.
+- Clear search.
+- Product preview.
+- Quick selection.
+
+Search results must come from the actual product database.
+
+Avoid loading the entire product database into the browser when the dataset is large. Use appropriate search APIs, pagination, or server-side filtering.
+
+## 7.3 Selection Method C: Barcode Scanner
+
+Create a dedicated barcode scanning integration.
+
+The barcode scanner must be integrated into the product selection component.
+
+Add a prominent camera/scanner shortcut inside the selection box.
+
+When the user activates this shortcut:
+
+1. Request camera permission.
+2. Open the camera interface.
+3. Prefer the rear-facing camera on mobile devices.
+4. Start barcode recognition.
+5. Identify the scanned barcode.
+6. Search for a matching product in the database.
+7. Automatically add the matching product to the selected product list.
+8. Display the scanned product in the list below the scanner.
+
+The user must be able to scan both individual and multiple products continuously.
+
+### Barcode Scanning Repository
+
+Use the following repository as the initial implementation choice:
+
+Repository: https://github.com/zxing-js/browser
+
+Package: `@zxing/browser`
+
+License: MIT
+
+Installation:
+
+```bash
+npm install @zxing/browser
+```
+
+Use its browser camera integration and continuous decoding functionality.
+
+Relevant capabilities:
+
+- Camera device selection.
+- Video stream scanning.
+- Single barcode decoding.
+- Continuous barcode decoding.
+- Image and video decoding.
+- Multiple barcode formats.
+
+Official documentation:
+
+https://github.com/zxing-js/browser
+
+Do not build a barcode decoder from scratch.
+
+Create an application-level barcode scanning service that encapsulates the library.
+
+Suggested service responsibilities:
+
+- Camera initialization.
+- Camera permission handling.
+- Camera selection.
+- Barcode decoding.
+- Continuous scanning.
+- Scan result processing.
+- Duplicate scan protection.
+- Camera shutdown.
+- Error handling.
+
+Keep barcode library-specific code isolated from the product selection component.
+
+This will make it easier to replace the scanner implementation in the future.
+
+### Supported Barcode Formats
+
+Initially support commonly used formats:
+
+- EAN-13
+- EAN-8
+- UPC-A
+- UPC-E
+- CODE-128
+- CODE-39
+- QR Code
+- ITF
+
+Only add formats supported by the installed library version.
+
+### Continuous Scanning Behavior
+
+The scanner must support two modes:
+
+**Single Scan Mode**
+
+Scan one barcode and pause scanning after a successful match.
+
+**Continuous Scan Mode**
+
+Keep the camera active and automatically add recognized products to the selected list.
+
+For continuous scanning:
+
+- Prevent duplicate detections caused by the same barcode remaining in the camera frame.
+- Use a configurable short debounce/cooldown mechanism.
+- Do not accidentally add the same product repeatedly from a single detection.
+- Allow intentional repeated scans to increase the quantity.
+- Provide a visible scan status.
+- Provide a Stop Scanning action.
+- Stop camera tracks when the scanner closes or the wizard is abandoned.
+
+### Barcode-to-Product Matching
+
+The barcode value must be matched against the product database.
+
+If a matching product exists:
+
+- Add it to the selected products.
+- Display product information.
+- Increase its quantity according to the scanning rules.
+
+If the same product is scanned again:
+
+- Increase its quantity by one by default.
+- Update the selected product list.
+- Show a clear visual confirmation.
+
+If the barcode is unknown:
+
+- Display an informative message.
+- Do not add an unknown product.
+- Offer a manual product search.
+
+Do not automatically create new products from unknown barcodes.
+
+### Camera Interface
+
+Create a dedicated scanner panel or modal.
+
+Include:
+
+- Live camera preview.
+- Scanning frame.
+- Camera selection when multiple cameras exist.
+- Flashlight control when supported.
+- Single/continuous mode selection.
+- Scan count.
+- Last scanned product.
+- Stop scanning control.
+- Camera permission and error messages.
+
+Camera access must work in a secure browser context.
+
+Use HTTPS in deployed environments. Localhost can be used during development.
+
+Do not assume camera access is automatically granted.
+
+---
+
+# 8. Selected Product List
+
+Below the selection interface, display all selected products.
+
+This list must work consistently regardless of which selection method was used.
+
+For each selected product, display:
+
+- Product name.
+- Product code.
+- Barcode, if available.
+- Unit.
+- Current stock.
+- Movement quantity.
+- Movement type.
+- Quantity controls.
+- Remove action.
+
+### Quantity Management
+
+Users must be able to:
+
+- Enter quantities manually.
+- Increase quantities.
+- Decrease quantities.
+- Edit quantities directly.
+- Remove products.
+- Add additional products.
+
+Quantity validation must respect the product's unit and existing precision rules.
+
+### Stock Validation
+
+For Stock Out:
+
+- Check available stock.
+- Prevent invalid negative stock unless the existing business rules explicitly allow it.
+- Display a warning if the requested quantity exceeds available stock.
+
+For Stock In:
+
+- Validate positive quantities.
+- Calculate the resulting stock balance.
+
+For Stock Adjustment:
+
+- Follow the existing adjustment logic.
+- Clearly distinguish the counted quantity from the adjustment difference.
+
+For Stock Return:
+
+- Follow the existing return validation and relationship rules.
+
+Do not apply one universal quantity rule to every movement type.
+
+---
+
+# 9. STEP 3: Receipt Information
+
+After product selection and quantity entry, display the receipt information step.
+
+Fields:
+
+### Receipt Number
+
+- Automatically generate a unique receipt number.
+- Use the existing numbering system if available.
+- Otherwise implement a reliable server-side sequence.
+- Prevent duplicate receipt numbers.
+- Do not rely on browser-generated numbers.
+
+### Date
+
+- Automatically populate the current transaction date and time.
+- Use a consistent timezone strategy.
+- Store timestamps reliably.
+- Display dates in the application's configured locale.
+- Allow editing only if supported by the existing accounting and inventory rules.
+
+### Description
+
+Allow the user to optionally enter a description.
+
+Examples:
+
+- Initial stock entry.
+- Supplier delivery.
+- Production consumption.
+- Damaged product removal.
+- Inventory correction.
+
+### Disabled Fields
+
+For now, include the following fields as disabled or inactive:
+
+- Warehouse.
+- Responsible Personnel.
+
+They must not affect the transaction.
+
+Do not create fake default values for these fields.
+
+Keep the architecture ready for future activation.
+
+---
+
+# 10. STEP 4: Review & Save
+
+Before saving, display a comprehensive review screen.
+
+This is an important step.
+
+Do not simply show a basic confirmation dialog.
+
+Create an intelligent transaction summary.
+
+### Receipt Summary
+
+Display:
+
+- Receipt number.
+- Transaction date.
+- Movement type.
+- Description.
+- Total selected product count.
+- Total movement quantity.
+- Number of warnings.
+- Validation status.
+
+### Product Summary
+
+For every selected product, display:
+
+- Product name.
+- Product code.
+- Current stock.
+- Movement quantity.
+- Expected resulting stock.
+- Unit.
+- Movement type.
+- Validation status.
+
+For Stock In:
+
+`Expected Stock = Current Stock + Incoming Quantity`
+
+For Stock Out:
+
+`Expected Stock = Current Stock - Outgoing Quantity`
+
+For Stock Adjustment:
+
+Use the application's existing adjustment rules.
+
+For Stock Transfer:
+
+Display source and destination quantities only when warehouse support exists.
+
+### Intelligent Indicators
+
+Add contextual indicators:
+
+- Valid transaction.
+- Insufficient stock.
+- Unavailable product.
+- Invalid quantity.
+- Potential duplicate item.
+- Missing required information.
+- Stock balance warning.
+
+Do not use arbitrary AI-generated calculations.
+
+All numerical calculations must come from the deterministic inventory calculation service.
+
+### Editing
+
+Users must be able to edit information before saving.
+
+Provide direct editing for:
+
+- Movement type.
+- Selected products.
+- Quantities.
+- Description.
+- Date, if permitted.
+
+When a value changes, immediately recalculate all dependent indicators and resulting stock balances.
+
+Do not lose previously entered data.
+
+### Save Action
+
+Provide a clear final action:
+
+`Save Stock Movement`
+
+Before saving:
+
+- Validate all products.
+- Validate all quantities.
+- Validate movement type.
+- Validate receipt information.
+- Check stock availability where applicable.
+- Check user permissions.
+
+Prevent accidental repeated submissions.
+
+---
+
+# 11. Database and Transaction Logic
+
+This section is critical.
+
+The wizard must not merely save a receipt visually.
+
+Every selected product must generate its own stock movement record.
+
+A single receipt may contain multiple movement lines.
+
+Suggested logical structure:
+
+## Receipt
+
+Represents the overall transaction.
+
+Fields may include:
+
+- id
+- receipt_number
+- movement_type
+- transaction_date
+- description
+- status
+- created_at
+- created_by
+
+Reuse existing fields and models where possible.
+
+## Receipt Items
+
+Represents individual products within the receipt.
+
+Fields may include:
+
+- id
+- receipt_id
+- product_id
+- quantity
+- unit
+- movement_direction
+- unit_cost, if applicable
+- created_at
+
+## Stock Movements
+
+Represents the actual inventory movement for each product.
+
+Fields may include:
+
+- id
+- receipt_id
+- receipt_item_id
+- product_id
+- movement_type
+- quantity
+- direction
+- previous_balance
+- resulting_balance
+- transaction_date
+- created_at
+
+These are logical requirements, not instructions to duplicate existing database tables.
+
+Inspect the current database schema and map these requirements to the existing models.
+
+### Saving Requirements
+
+When the user confirms the transaction:
+
+1. Validate the complete receipt.
+2. Start a database transaction.
+3. Generate or reserve the receipt number safely.
+4. Create the receipt.
+5. Create receipt item records.
+6. Create individual stock movement records.
+7. Update stock balances using the existing inventory service.
+8. Commit the database transaction.
+
+If any operation fails:
+
+- Roll back the entire transaction.
+- Do not leave partial receipt records.
+- Do not leave partially updated stock balances.
+- Return a meaningful error message.
+
+### Critical Consistency Rules
+
+- Use database transactions.
+- Prevent race conditions when multiple users modify stock simultaneously.
+- Use appropriate row locking or equivalent concurrency control where supported.
+- Prevent duplicate submission.
+- Ensure every stock movement is traceable to its receipt.
+- Do not calculate stock balances independently in multiple pages.
+- Use one authoritative inventory calculation and update service.
+
+The stock movement ledger should be the source of truth for inventory history.
+
+If the application maintains cached or denormalized stock balances, update them through the same transaction and keep them reconcilable with the ledger.
+
+Never silently overwrite historical stock movements.
+
+If a saved transaction needs correction, use the application's reversal or correction mechanism and preserve the audit history.
+
+---
+
+# 12. Application-Wide Data Synchronization
+
+After saving a receipt, all relevant pages must reflect the updated inventory data.
+
+Update or invalidate the appropriate queries, caches, and application state.
+
+Affected areas include:
+
+- Unified Products & Stock Movements page.
+- Product details.
+- Stock Ledger.
+- Stock balance indicators.
+- Stock movement history.
+- Receipts page.
+- Movement reports.
+- Low-stock indicators.
+- Other pages that depend on current stock balances.
+
+Do not implement separate stock calculation logic for each page.
+
+All pages must use the same authoritative inventory data and calculation rules.
+
+### Movements Page
+
+Every saved product movement must appear in the Movements section.
+
+Display:
+
+- Movement ID.
+- Receipt number.
+- Product.
+- Movement type.
+- Quantity.
+- Previous balance.
+- Resulting balance.
+- Transaction date.
+
+### Receipts Page
+
+Every saved receipt must appear in the Receipts section.
+
+Display:
+
+- Receipt number.
+- Date.
+- Movement type.
+- Product count.
+- Total quantity.
+- Description.
+- Status.
+
+Opening a receipt must display all products and movement details associated with that receipt.
+
+---
+
+# 13. User Interface & Design Requirements
+
+The new interface should feel like a modern professional inventory management system.
+
+Prioritize:
+
+- Clear information hierarchy.
+- Compact but readable layouts.
+- Responsive design.
+- Smooth transitions.
+- Useful interactive feedback.
+- Consistent spacing.
+- Reusable components.
+- Accessible controls.
+- Strong typography.
+- Clear data visualization.
+
+Avoid:
+
+- Excessive decorative cards.
+- Unnecessary animations.
+- Overly bright colors.
+- Excessive glow effects.
+- Cluttered tables.
+- Unnecessary modal dialogs.
+- Repeated information.
+- Static dashboard values.
+
+Use the existing application design system.
+
+If the application uses a glass-based visual language, apply it selectively and preserve readability.
+
+The barcode scanner should have a focused interface that works well on both desktop and mobile.
+
+The wizard should be fully responsive.
+
+---
+
+# 14. Error Handling & Edge Cases
+
+Implement and test the following cases:
+
+1. Camera permission denied.
+2. Camera not available.
+3. Camera already in use.
+4. Unknown barcode.
+5. Repeated barcode detection.
+6. Product without a barcode.
+7. Product no longer available.
+8. Invalid quantity.
+9. Zero or negative quantity.
+10. Insufficient stock.
+11. Duplicate product selection.
+12. Network interruption during save.
+13. Duplicate save submission.
+14. Database transaction failure.
+15. Concurrent stock modification.
+16. User closes the wizard while scanning.
+17. User navigates backward during the wizard.
+18. User changes movement type after selecting products.
+19. Receipt number generation conflict.
+20. Date validation failure.
+
+All errors must be presented clearly and must not leave inconsistent data.
+
+---
+
+# 15. Testing Requirements
+
+Do not consider the task complete after the UI renders.
+
+Implement and execute tests.
+
+## Functional Tests
+
+- Remove the requested page-level headings.
+- Confirm other modules remain accessible.
+- Confirm the unified page displays real data.
+- Confirm all three product selection methods work.
+- Confirm barcode scanning works.
+- Confirm continuous scanning works.
+- Confirm repeated scan handling works.
+- Confirm quantity editing works.
+- Confirm receipt number generation works.
+- Confirm date generation works.
+- Confirm disabled fields cannot be modified.
+- Confirm the review step allows editing.
+- Confirm multiple products can be saved under one receipt.
+
+## Inventory Tests
+
+- Stock In updates balances correctly.
+- Stock Out updates balances correctly.
+- Insufficient stock is handled correctly.
+- Stock Adjustment follows existing rules.
+- Every product generates its own movement record.
+- Every movement is associated with the correct receipt.
+- Historical movement records remain intact.
+- Receipt and movement totals are consistent.
+
+## Database Tests
+
+- Successful transaction commits all records.
+- Failed transaction rolls back all changes.
+- Duplicate submissions are prevented.
+- Concurrent updates do not produce incorrect balances.
+- Stock balances reconcile with the movement ledger.
+
+## Responsive Tests
+
+Test:
+
+- Desktop.
+- Tablet.
+- Mobile.
+
+Pay particular attention to camera permissions and rear-camera behavior on mobile browsers.
+
+---
+
+# 16. Implementation Rules
+
+Follow these rules throughout development:
+
+1. Inspect before modifying.
+2. Reuse existing components and services.
+3. Preserve unrelated functionality.
+4. Avoid unnecessary dependencies.
+5. Use the existing framework and architecture.
+6. Keep barcode scanning isolated in a dedicated service.
+7. Keep inventory calculations in a single authoritative service.
+8. Keep receipt and movement relationships consistent.
+9. Use database transactions for saving.
+10. Preserve historical records.
+11. Do not use mock data in production functionality.
+12. Do not claim a feature is complete without testing it.
+13. Do not introduce placeholder implementations for required functionality.
+14. Do not silently disable existing features.
+15. Document any unavoidable limitations.
+
+Do not introduce an AI model or AI-based inventory calculations for this task. This functionality should use deterministic business logic.
+
+---
+
+# 17. Final Acceptance Criteria
+
+The implementation is complete only when all of the following are true:
+
+- [ ] Suppliers, Procurement, and Offers are removed from the Stock Ledger page-level navigation only.
+- [ ] Products and Stock Movements are combined into one unified page.
+- [ ] The unified page displays real inventory data.
+- [ ] The New Stock Movement wizard has four working steps.
+- [ ] Movement type selection works.
+- [ ] Manual product selection works.
+- [ ] Search-based product selection works.
+- [ ] Barcode scanning works through the dedicated scanner service.
+- [ ] Single and continuous scanning work.
+- [ ] Repeated scans update quantities correctly.
+- [ ] Multiple products can be included in one receipt.
+- [ ] Quantities can be edited manually.
+- [ ] Receipt number is generated automatically.
+- [ ] Transaction date is generated automatically.
+- [ ] Description is optional.
+- [ ] Warehouse and Responsible Personnel remain disabled.
+- [ ] Review screen displays detailed transaction information.
+- [ ] Users can edit information before saving.
+- [ ] Every selected product generates an individual movement record.
+- [ ] Stock balances update correctly.
+- [ ] All records are saved atomically.
+- [ ] Movements page displays the generated movement records.
+- [ ] Receipts page displays the generated receipts.
+- [ ] Other inventory-dependent pages reflect updated information.
+- [ ] Existing historical records remain intact.
+- [ ] Desktop and mobile interfaces work correctly.
+- [ ] Functional and database tests pass.
+
+---
+
+# 18. Final Deliverable
+
+After implementation, provide a concise technical report containing:
+
+1. Existing architecture inspected.
+2. Components and pages modified.
+3. New components and services created.
+4. Barcode library installed and integration details.
+5. Database models reused or modified.
+6. API endpoints created or updated.
+7. Inventory calculation logic implemented.
+8. Transaction and consistency mechanisms.
+9. Tests executed and their results.
+10. Known limitations or remaining issues.
+
+Do not finish with a visual-only implementation.
+
+The final result must be a fully functional stock management workflow connected to the existing application database and inventory system.

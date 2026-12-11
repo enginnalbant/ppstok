@@ -1,0 +1,88 @@
+@if (reqs.autoReorderProposedItems().length === 0) {
+  <div class="py-12 text-center">
+    <div class="w-12 h-12 bg-emerald-50 border border-emerald-200/80 rounded-2xl flex items-center justify-center mx-auto text-emerald-600 mb-3">
+      <mat-icon class="!text-[24px] !w-6 !h-6">check_circle_outline</mat-icon>
+    </div>
+    <h4 class="font-bold text-slate-900 text-sm">Tüm Stoklar Güvende</h4>
+    <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">Mevcut stok ve tedarik sürecindeki toplam miktar tüm ürünler için emniyet seviyesinin üzerindedir.</p>
+  </div>
+} @else {
+  <div class="border border-slate-200/80 rounded-2xl overflow-x-auto bg-white">
+    <table class="w-full border-collapse text-left text-xs text-slate-600">
+      <thead class="bg-slate-50/80 text-[11px] font-semibold text-slate-500 border-b border-slate-200/80">
+        <tr>
+          <th class="py-3 px-3 text-center w-10">
+            <input type="checkbox" aria-label="Tümünü seç"
+                   [checked]="reqs.autoReorderProposedItems().length > 0 && reqs.autoReorderProposedItems().every(item => item.selected)"
+                   (change)="reqs.toggleAllProposedItems($any($event.target).checked)"
+                   class="rounded border-slate-300 text-emerald-600 accent-emerald-600 cursor-pointer h-4 w-4">
+          </th>
+          <th class="py-3 px-3 min-w-[160px]">Malzeme / Ürün</th>
+          <th class="py-3 px-3 text-right">Fiziksel / Limit</th>
+          <th class="py-3 px-3 text-center">Süreç (T / P / S)</th>
+          <th class="py-3 px-3 text-right">Kapsama / Eksik</th>
+          <th class="py-3 px-3 text-right min-w-[95px]">Miktar</th>
+          <th class="py-3 px-3 min-w-[100px]">Öncelik</th>
+          <th class="py-3 px-3 min-w-[115px]">İstek Sahibi</th>
+          <th class="py-3 px-3 min-w-[140px]">Not</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100 bg-white">
+        @for (item of reqs.autoReorderProposedItems(); track item.productName; let i = $index) {
+          <tr class="hover:bg-slate-50/70 transition-colors" [class.opacity-55]="!item.selected">
+            <td class="py-2.5 px-3 text-center">
+              <input type="checkbox" [attr.aria-label]="'Seç: ' + item.productName"
+                     [checked]="item.selected"
+                     (change)="reqs.updateProposedItem(i, 'selected', $any($event.target).checked)"
+                     class="rounded border-slate-300 text-emerald-600 accent-emerald-600 cursor-pointer h-4 w-4">
+            </td>
+            <td class="py-2.5 px-3">
+              <div class="font-semibold text-slate-900 leading-tight">{{ item.productName }}</div>
+              @if (item.productCode) {
+                <div class="font-mono text-[10.5px] text-slate-400 mt-0.5">{{ item.productCode }}</div>
+              }
+            </td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap font-mono tabular-nums">
+              <div class="font-semibold text-slate-800">{{ item.currentStock | number }} Adet</div>
+              <div class="text-[10.5px] text-slate-400">Limit: {{ item.safetyStock | number }}</div>
+            </td>
+            <td class="py-2.5 px-3 text-center whitespace-nowrap font-mono tabular-nums text-[10.5px]">
+              <span class="text-amber-700 font-semibold" title="Bekleyen Talep">T:{{ item.requisitionQty }}</span>
+              <span class="text-slate-300 mx-1">·</span>
+              <span class="text-sky-700 font-semibold" title="Planlanan">P:{{ item.plannedQty }}</span>
+              <span class="text-slate-300 mx-1">·</span>
+              <span class="text-emerald-700 font-semibold" title="Yoldaki Sipariş">S:{{ item.pendingOrderQty }}</span>
+            </td>
+            <td class="py-2.5 px-3 text-right whitespace-nowrap font-mono tabular-nums">
+              <div class="text-slate-700">Top: <strong>{{ item.totalCoverage | number }}</strong></div>
+              <div class="text-[10.5px] text-rose-600 font-semibold">Eksik: -{{ item.shortageQty | number }}</div>
+            </td>
+            <td class="py-2.5 px-3">
+              <input type="number" [value]="item.suggestedQty"
+                     (input)="reqs.updateProposedItem(i, 'suggestedQty', +$any($event.target).value)"
+                     class="w-full text-right px-2.5 py-1.5 border border-slate-200 rounded-lg bg-slate-50/70 focus:bg-white focus:border-emerald-500 text-xs font-mono tabular-nums outline-none">
+            </td>
+            <td class="py-2.5 px-3">
+              <select [value]="item.urgency" (change)="reqs.updateProposedItem(i, 'urgency', $any($event.target).value)"
+                      class="w-full px-2 py-1.5 border border-slate-200 rounded-lg bg-slate-50/70 focus:bg-white focus:border-emerald-500 text-xs outline-none cursor-pointer">
+                <option value="Kritik">Kritik</option>
+                <option value="Yüksek">Yüksek</option>
+                <option value="Normal">Normal</option>
+              </select>
+            </td>
+            <td class="py-2.5 px-3">
+              <input type="text" [value]="item.requestor" (input)="reqs.updateProposedItem(i, 'requestor', $any($event.target).value)"
+                     placeholder="Birim..."
+                     class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg bg-slate-50/70 focus:bg-white focus:border-emerald-500 text-xs outline-none">
+            </td>
+            <td class="py-2.5 px-3">
+              <input type="text" [value]="item.notes" (input)="reqs.updateProposedItem(i, 'notes', $any($event.target).value)"
+                     placeholder="Not..."
+                     class="w-full px-2.5 py-1.5 border border-slate-200 rounded-lg bg-slate-50/70 focus:bg-white focus:border-emerald-500 text-xs outline-none">
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+}

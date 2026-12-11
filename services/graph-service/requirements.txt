@@ -1,0 +1,12 @@
+# =============================================================================
+# Graph API Service — Single-Writer LadybugDB Service (Phase 6)
+# All dependencies strictly MIT / Apache-2.0 / BSD-3-Clause
+# =============================================================================
+fastapi>=0.115.0,<1.0.0           # MIT
+uvicorn[standard]>=0.32.0,<1.0.0  # BSD-3-Clause
+pydantic>=2.10.0,<3.0.0           # MIT
+pydantic-settings>=2.6.0,<3.0.0   # MIT
+# LadybugDB embedded property graph engine (MIT):
+# Install `ladybug` (or `real_ladybug` depending on platform wheel) on target host.
+# Service transparently loads LadybugDB when available and falls back to
+# single-writer persisted property-graph mode during bootstrap/CI.

@@ -1,0 +1,63 @@
+@if (bulkCount.isBulkCountModalOpen()) {
+  <div class="fixed inset-0 z-[110] bg-zinc-950/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-zinc-200 shadow-2xl max-w-2xl w-full overflow-hidden animate-in">
+      <div class="bg-zinc-900 text-white px-6 py-4 flex items-center justify-between">
+        <span class="font-display font-medium uppercase text-xs tracking-wider">Stok Sayım Sihirbazı - {{ bulkCount.bulkCountStep() | uppercase }}</span>
+        <button (click)="bulkCount.closeBulkCountModal()" class="text-white/70 hover:text-white"><mat-icon>close</mat-icon></button>
+      </div>
+      <div class="p-6">
+        @switch (bulkCount.bulkCountStep()) {
+          @case ('upload') {
+            <div class="flex flex-col items-center justify-center border-2 border-dashed border-zinc-200 rounded-3xl p-10 bg-zinc-50/50">
+              <mat-icon class="text-5xl text-zinc-300 mb-4">cloud_upload</mat-icon>
+              <h4 class="font-bold text-zinc-900 mb-1">Excel veya CSV Listesi Yükleyin</h4>
+              <p class="text-xs text-zinc-500 mb-6 text-center max-w-xs">Sütunlar: "Ürün Kodu" ve "Yeni Miktar" içermelidir.</p>
+              <input type="file" (change)="bulkCount.onBulkCountFileSelect($event)" accept=".csv,.xlsx" class="hidden" #bulkFile>
+              <button (click)="bulkFile.click()" class="px-6 py-3 bg-zinc-950 text-white rounded-2xl text-xs font-bold hover:bg-zinc-800">Dosya Seçin</button>
+            </div>
+          }
+          @case ('review') {
+            <div class="flex flex-col gap-4">
+              <div class="max-h-64 overflow-y-auto border border-zinc-200 rounded-xl">
+                <table class="w-full text-xs">
+                  <thead class="bg-zinc-50 text-zinc-500 sticky top-0">
+                    <tr>
+                      <th class="p-2 text-left">Ürün Kodu</th>
+                      <th class="p-2 text-right">Eski</th>
+                      <th class="p-2 text-right">Yeni</th>
+                      <th class="p-2 text-right">Fark</th>
+                    </tr>
+                  </thead>
+                  <tbody class="divide-y divide-zinc-100">
+                    @for (row of bulkCount.bulkCountPreview(); track $index) {
+                      <tr>
+                        <td class="p-2 font-mono">{{ row.productCode }}</td>
+                        <td class="p-2 text-right">{{ row.oldQty | number }}</td>
+                        <td class="p-2 text-right font-bold">{{ row.newQty | number }}</td>
+                        <td class="p-2 text-right font-bold" [class.text-rose-600]="row.newQty < row.oldQty" [class.text-emerald-600]="row.newQty >= row.oldQty">
+                          {{ row.newQty - row.oldQty | number }}
+                        </td>
+                      </tr>
+                    }
+                  </tbody>
+                </table>
+              </div>
+              <div class="flex gap-3">
+                <button (click)="bulkCount.bulkCountStep.set('upload')" class="flex-1 py-3 border border-zinc-200 rounded-xl text-xs font-bold">Geri</button>
+                <button (click)="bulkCount.processBulkCount()" class="flex-1 py-3 bg-emerald-600 text-white rounded-xl text-xs font-bold">Sayımı Onayla ve İşle</button>
+              </div>
+            </div>
+          }
+          @case ('result') {
+            <div class="flex flex-col items-center justify-center py-6">
+              <mat-icon class="text-5xl text-emerald-500 mb-4">check_circle</mat-icon>
+              <h4 class="font-bold text-zinc-900 mb-2 text-center">Toplu Sayım Başarıyla Tamamlandı</h4>
+              <p class="text-xs text-zinc-500 text-center mb-6">Tüm stok seviyeleri güncellendi ve hareket kayıtları oluşturuldu.</p>
+              <button (click)="bulkCount.closeBulkCountModal()" class="w-full py-3 bg-zinc-600 text-white rounded-xl text-xs font-bold mt-4">Kapat</button>
+            </div>
+          }
+        }
+      </div>
+    </div>
+  </div>
+}

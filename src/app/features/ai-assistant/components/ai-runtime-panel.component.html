@@ -1,0 +1,89 @@
+<section class="p-4 border-b border-zinc-200 bg-zinc-50/90 space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div>
+      <h3 class="text-sm font-bold text-zinc-900">Açık Kaynak Yerel AI Motoru Ayarları</h3>
+      <p class="text-xs text-zinc-600">Yalnızca Ollama'ya bağlı değilsiniz; llama.cpp, vLLM, LM Studio veya çevrimdışı Yerel BI Motoru arasında geçiş yapabilirsiniz.</p>
+    </div>
+    <button type="button" (click)="ai.isRuntimePanelOpen.set(false)"
+            class="px-3 py-1.5 rounded-lg border border-zinc-200 bg-white text-xs font-medium text-zinc-700 hover:bg-zinc-100 cursor-pointer">
+      Kapat
+    </button>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-2">
+    @for (preset of presets; track preset.id) {
+      <button type="button" (click)="ai.selectProvider(preset.id)"
+              [class.border-zinc-900]="ai.runtimeConfig().provider === preset.id"
+              [class.bg-white]="ai.runtimeConfig().provider === preset.id"
+              [class.shadow-xs]="ai.runtimeConfig().provider === preset.id"
+              [class.border-zinc-200]="ai.runtimeConfig().provider !== preset.id"
+              [class.bg-zinc-50]="ai.runtimeConfig().provider !== preset.id"
+              class="p-3 rounded-xl border text-left transition-colors cursor-pointer">
+        <div class="text-xs font-bold text-zinc-900">{{ preset.label }}</div>
+        <div class="text-[11px] font-mono text-zinc-500 mt-0.5">{{ preset.license }}</div>
+        <p class="text-[11px] text-zinc-600 mt-1.5 leading-snug">{{ preset.description }}</p>
+      </button>
+    }
+  </div>
+
+  @if (ai.runtimeConfig().provider !== 'local_bi') {
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 items-end">
+      <div>
+        <label for="aiServiceUrl" class="block text-xs font-medium text-zinc-700 mb-1">AI Service Adresi (FastAPI SSE)</label>
+        <input id="aiServiceUrl" type="text"
+               [ngModel]="ai.runtimeConfig().serviceBaseUrl"
+               (ngModelChange)="ai.updateRuntime({ serviceBaseUrl: $event })"
+               class="w-full px-3 py-2 rounded-lg border border-zinc-300 bg-white text-xs font-mono text-zinc-900" />
+      </div>
+      <div>
+        <label for="aiModelName" class="block text-xs font-medium text-zinc-700 mb-1">Açık Kaynak Model Kimliği</label>
+        <input id="aiModelName" type="text"
+               [ngModel]="ai.runtimeConfig().modelName"
+               (ngModelChange)="ai.updateRuntime({ modelName: $event })"
+               class="w-full px-3 py-2 rounded-lg border border-zinc-300 bg-white text-xs font-mono text-zinc-900" />
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" (click)="ai.testConnection()"
+                class="px-4 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold cursor-pointer whitespace-nowrap">
+          Bağlantıyı Test Et
+        </button>
+        <label class="flex items-center gap-1.5 text-xs text-zinc-700 cursor-pointer">
+          <input type="checkbox"
+                 [ngModel]="ai.runtimeConfig().autoFallbackToLocalBi"
+                 (ngModelChange)="ai.updateRuntime({ autoFallbackToLocalBi: $event })" />
+          <span>Çevrimdışı yedekleme</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 text-xs">
+      <span class="text-zinc-500">Hızlı model seçimi:</span>
+      @for (m of modelQuickPicks; track m) {
+        <button type="button" (click)="ai.updateRuntime({ modelName: m })"
+                [class.bg-zinc-900]="ai.runtimeConfig().modelName === m"
+                [class.text-white]="ai.runtimeConfig().modelName === m"
+                [class.bg-white]="ai.runtimeConfig().modelName !== m"
+                [class.text-zinc-700]="ai.runtimeConfig().modelName !== m"
+                class="px-2.5 py-1 rounded-md border border-zinc-200 font-mono text-[11px] cursor-pointer">
+          {{ m }}
+        </button>
+      }
+    </div>
+
+    @if (ai.healthResult()) {
+      <div class="text-xs px-3 py-2 rounded-lg border"
+           [class.bg-emerald-50]="ai.healthResult()!.reachable"
+           [class.border-emerald-200]="ai.healthResult()!.reachable"
+           [class.text-emerald-800]="ai.healthResult()!.reachable"
+           [class.bg-amber-50]="!ai.healthResult()!.reachable"
+           [class.border-amber-200]="!ai.healthResult()!.reachable"
+           [class.text-amber-900]="!ai.healthResult()!.reachable">
+        @if (ai.healthResult()!.reachable) {
+          Bağlantı başarılı ({{ ai.healthResult()!.provider }}). Kullanılabilir modeller: {{ ai.healthResult()!.availableModels.join(', ') || ai.runtimeConfig().modelName }}
+        } @else {
+          Yerel servis henüz erişilebilir değil ({{ ai.healthResult()!.error }}). Docker + Ollama/llama.cpp/vLLM başlatıldığında otomatik bağlanır; bu sırada Yerel BI Motoru canlı verilerle çalışmaya devam eder.
+        }
+      </div>
+    }
+  }
+</section>

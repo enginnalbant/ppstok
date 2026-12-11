@@ -1,0 +1,61 @@
+<div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-col gap-4">
+  <div class="flex items-center gap-2 border-b border-slate-100 pb-3">
+    <div class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center">
+      <mat-icon class="text-[16px]">input</mat-icon>
+    </div>
+    <span class="text-xs font-semibold text-slate-800">Mal Kabul Kaydı</span>
+  </div>
+
+  @if (!mk.selectedSiparisItemForKabul()) {
+    <div class="py-12 text-center text-slate-400 text-xs">
+      Teslim miktarı girmek için ortadaki listeden bir kalem seçin.
+    </div>
+  } @else {
+    @let item = mk.selectedSiparisItemForKabul()!;
+    @let unit = store.getProductUnit(item.productCode, item.productName);
+    <div class="flex flex-col gap-4">
+      <div class="p-3.5 bg-emerald-50/60 border border-emerald-200/70 rounded-xl flex flex-col gap-1">
+        <span class="text-[10px] font-semibold text-emerald-700 uppercase tracking-wide">Kabul Yapılacak Ürün</span>
+        <p class="text-xs font-bold text-slate-900 leading-snug">{{ item.productName }}</p>
+        <div class="flex items-center gap-4 mt-1 font-mono text-[11px] text-slate-600 tabular-nums">
+          <span>Kod: <strong class="text-slate-800">{{ item.productCode || '-' }}</strong></span>
+          <span>Kalan: <strong class="text-emerald-700">{{ mk.getItemRemainingQty(item) }} {{ unit }}</strong></span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-[11px] font-semibold text-slate-600">Kabul Tarihi</label>
+        <input type="date"
+               [value]="mk.siparisKabulDate()"
+               (input)="mk.siparisKabulDate.set($any($event.target).value)"
+               class="w-full px-3 py-2 bg-slate-50/70 focus:bg-white text-slate-900 font-mono text-xs border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 rounded-xl outline-none transition-all" />
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-[11px] font-semibold text-slate-600">Gelen Miktar ({{ unit }})</label>
+        <div class="relative flex items-center">
+          <input type="number" min="1"
+                 [value]="mk.siparisKabulQty()"
+                 (input)="mk.siparisKabulQty.set(+$any($event.target).value)"
+                 class="w-full pl-3 pr-14 py-2 bg-slate-50/70 focus:bg-white text-slate-900 font-mono font-bold text-xs tabular-nums border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 rounded-xl outline-none transition-all" />
+          <span class="absolute right-3 font-mono font-semibold text-[11px] text-slate-400">{{ unit }}</span>
+        </div>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-[11px] font-semibold text-slate-600">Kabul Açıklaması / Notlar</label>
+        <textarea rows="3"
+                  [value]="mk.siparisKabulNotes()"
+                  (input)="mk.siparisKabulNotes.set($any($event.target).value)"
+                  placeholder="İrsaliye no, kalite kontrol notları veya hasar durumu..."
+                  class="w-full px-3 py-2 bg-slate-50/70 focus:bg-white text-slate-900 text-xs border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 rounded-xl outline-none transition-all resize-none"></textarea>
+      </div>
+
+      <button type="button" (click)="mk.submitSiparisMalKabul()"
+              class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-all">
+        <mat-icon class="text-[16px]">check_circle</mat-icon>
+        <span>Kabulü Tamamla ve Stoğa Aktar</span>
+      </button>
+    </div>
+  }
+</div>

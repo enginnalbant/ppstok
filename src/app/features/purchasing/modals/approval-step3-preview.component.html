@@ -1,0 +1,110 @@
+<div class="mb-3 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+  <span class="text-xs text-slate-500 font-semibold">Teklif Formu Önizleme</span>
+  <div class="flex flex-wrap gap-2">
+    @if (approval.selectedSupplierForForm()) {
+      <button type="button" (click)="approval.exportFormToExcel(approval.selectedSupplierForForm())"
+              class="px-3.5 py-2 bg-emerald-50 hover:bg-emerald-100/80 border border-emerald-200/80 text-emerald-800 rounded-xl text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5">
+        <mat-icon class="text-[16px]">grid_on</mat-icon>
+        <span>Excel (CSV)</span>
+      </button>
+      <button type="button" (click)="approval.exportFormToPdf(approval.selectedSupplierForForm())"
+              class="px-3.5 py-2 bg-indigo-50 hover:bg-indigo-100/80 border border-indigo-200/80 text-indigo-800 rounded-xl text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5">
+        <mat-icon class="text-[16px]">picture_as_pdf</mat-icon>
+        <span>PDF İndir</span>
+      </button>
+    }
+    <button type="button" (click)="ui.triggerPrint()"
+            class="px-3.5 py-2 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-xl text-xs font-semibold transition-colors cursor-pointer flex items-center gap-1.5">
+      <mat-icon class="text-[16px]">print</mat-icon>
+      <span>Yazdır</span>
+    </button>
+  </div>
+</div>
+
+<div class="bg-white border border-slate-200/90 rounded-2xl shadow-xs p-7 font-sans min-h-[540px] text-slate-900" id="printable-area">
+  @if (!approval.selectedSupplierForForm()) {
+    <div class="py-20 text-center">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+        <mat-icon class="text-[24px]">ballot</mat-icon>
+      </div>
+      <p class="text-sm font-semibold text-slate-700">Münferit Tedarikçi Seçilmedi</p>
+      <p class="text-xs text-slate-400 mt-1">Sol panelden bir tedarikçi seçerek teklif formunu görüntüleyin.</p>
+    </div>
+  } @else {
+    <div class="border-b border-slate-200 pb-6 mb-6 flex flex-col md:flex-row justify-between items-start md:items-end gap-4">
+      <div>
+        <span class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-emerald-700 bg-emerald-50 border border-emerald-200/70 px-2 py-0.5 rounded-md mb-2">
+          Sipariş Analisti
+        </span>
+        <h1 class="font-display font-bold text-2xl tracking-tight text-slate-900">Sipariş Teklif Formu</h1>
+        <p class="text-xs text-slate-500 mt-0.5">Satın Alma Karar Destek Raporu</p>
+      </div>
+      <div class="font-mono text-xs text-slate-700 bg-slate-50 border border-slate-200/80 rounded-xl p-3 min-w-[200px] space-y-1 tabular-nums">
+        <div class="flex justify-between gap-4"><span class="text-slate-400">Tarih:</span> <strong class="text-slate-900">23.06.2026</strong></div>
+        <div class="flex justify-between gap-4"><span class="text-slate-400">Referans:</span> <strong class="text-slate-900">SA-RAPOR-{{ approval.activeApprovalGroup()?.id }}</strong></div>
+      </div>
+    </div>
+
+    <div class="mb-6 bg-emerald-50/70 border border-emerald-200/80 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-white border border-emerald-200/80 text-emerald-700 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[18px]">storefront</mat-icon>
+        </div>
+        <div>
+          <span class="text-[11px] font-medium text-emerald-800/80 block">Muhatap Tedarikçi</span>
+          <span class="text-sm font-bold text-slate-900">{{ approval.selectedSupplierForForm() }}</span>
+        </div>
+      </div>
+      <span class="px-2.5 py-1 bg-white text-emerald-700 text-[11px] font-semibold rounded-lg border border-emerald-200/80 self-start sm:self-center">
+        Onaylanan Tedarikçi
+      </span>
+    </div>
+
+    <div class="mb-6 overflow-x-auto rounded-xl border border-slate-200/80 bg-white">
+      <table class="w-full text-xs text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50/80 text-slate-500 font-semibold text-[11px] border-b border-slate-200/80">
+            <th class="px-4 py-3">Malzeme Kodu</th>
+            <th class="px-4 py-3">Malzeme Tanımı</th>
+            <th class="px-4 py-3 text-center">Miktar</th>
+            <th class="px-4 py-3 text-right">Birim Fiyat</th>
+            <th class="px-4 py-3 text-right">Toplam</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (it of approval.getSupplierFormItems(approval.selectedSupplierForForm()); track $index) {
+            <tr class="hover:bg-slate-50/50">
+              <td class="px-4 py-3 font-mono font-medium text-slate-500">{{ it.productCode || 'STK-GENEL' }}</td>
+              <td class="px-4 py-3 font-semibold text-slate-900">{{ it.productName }}</td>
+              <td class="px-4 py-3 text-center font-mono font-semibold text-slate-700 tabular-nums">{{ it.quantity | number }} Adet</td>
+              <td class="px-4 py-3 text-right font-mono text-slate-700 tabular-nums">{{ it.price | number:'1.2-2' }}</td>
+              <td class="px-4 py-3 text-right font-mono font-bold text-slate-900 tabular-nums">{{ it.total | number:'1.2-2' }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+
+    <div class="flex justify-end mb-6">
+      <div class="w-full md:w-80 bg-slate-50/80 border border-slate-200/80 rounded-xl p-4 flex flex-col gap-2 text-xs">
+        <div class="flex justify-between">
+          <span class="text-slate-500 font-medium">Ara Toplam</span>
+          <span class="font-mono font-semibold text-slate-900 tabular-nums">{{ approval.getSupplierFormSubtotal(approval.selectedSupplierForForm()) | number:'1.2-2' }} {{ approval.activeApprovalGroup()?.currency }}</span>
+        </div>
+        <div class="flex justify-between border-t border-slate-200/70 pt-2">
+          <span class="text-slate-500">KDV (%20)</span>
+          <span class="font-mono font-medium text-slate-700 tabular-nums">+{{ approval.getSupplierFormVat(approval.selectedSupplierForForm()) | number:'1.2-2' }} {{ approval.activeApprovalGroup()?.currency }}</span>
+        </div>
+        <div class="flex justify-between items-baseline border-t border-slate-300 pt-2.5 text-sm font-bold text-slate-900">
+          <span>Genel Toplam</span>
+          <span class="font-mono tabular-nums text-emerald-700">{{ approval.getSupplierFormGrandTotal(approval.selectedSupplierForForm()) | number:'1.2-2' }} {{ approval.activeApprovalGroup()?.currency }}</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="border-t border-slate-100 pt-4 flex items-center gap-1.5 text-slate-400 text-[11px]">
+      <mat-icon class="text-[14px] text-emerald-600">verified</mat-icon>
+      <span>Sipariş Analisti tarafından dijital olarak hazırlanmış teklif formudur.</span>
+    </div>
+  }
+</div>

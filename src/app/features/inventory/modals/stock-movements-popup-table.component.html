@@ -1,0 +1,46 @@
+<div class="overflow-x-auto border border-zinc-200 rounded-2xl bg-white">
+  <table class="w-full text-left text-xs whitespace-nowrap">
+    <thead>
+      <tr class="bg-zinc-50 border-b border-zinc-100">
+        <th class="p-3 font-semibold text-zinc-600 text-[10px] tracking-wider uppercase">Tarih</th>
+        <th class="p-3 font-semibold text-zinc-600 text-[10px] tracking-wider uppercase">Fiş No</th>
+        <th class="p-3 font-semibold text-zinc-600 text-[10px] tracking-wider uppercase">İşlem Türü</th>
+        <th class="p-3 font-semibold text-zinc-600 text-[10px] tracking-wider uppercase text-right">Miktar</th>
+        <th class="p-3 font-semibold text-zinc-600 text-[10px] tracking-wider uppercase">Lokasyon / Depo</th>
+        <th class="p-3 font-semibold text-zinc-600 text-[10px] tracking-wider uppercase">Personel</th>
+        <th class="p-3 font-semibold text-zinc-600 text-[10px] tracking-wider uppercase">Notlar</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-zinc-50">
+      @for (m of movements(); track m.id) {
+        <tr class="hover:bg-zinc-50/50 transition-colors">
+          <td class="p-3 font-mono text-zinc-600">{{ m.date }}</td>
+          <td class="p-3 font-mono font-bold text-zinc-900">{{ m.fisNo }}</td>
+          <td class="p-3">
+            @if (m.type === 'Giriş') {
+              <span class="inline-flex items-center gap-1 py-0.5 px-1.5 rounded bg-emerald-50 text-emerald-700 font-bold text-[10px] border border-emerald-100">Giriş</span>
+            } @else if (m.type === 'Çıkış') {
+              <span class="inline-flex items-center gap-1 py-0.5 px-1.5 rounded bg-zinc-100 text-zinc-700 font-bold text-[10px] border border-zinc-200">Çıkış</span>
+            } @else if (m.type === 'Transfer') {
+              <span class="inline-flex items-center gap-1 py-0.5 px-1.5 rounded bg-blue-50 text-blue-700 font-bold text-[10px] border border-blue-100">Transfer</span>
+            } @else if (m.type === 'Fire/Hurda') {
+              <span class="inline-flex items-center gap-1 py-0.5 px-1.5 rounded bg-amber-50 text-amber-700 font-bold text-[10px] border border-amber-100">Fire / Hurda</span>
+            } @else if (m.type === 'İade') {
+              <span class="inline-flex items-center gap-1 py-0.5 px-1.5 rounded bg-rose-50 text-rose-700 font-bold text-[10px] border border-rose-100">İade</span>
+            }
+          </td>
+          <td class="p-3 font-mono font-bold text-zinc-900 text-right">{{ m.quantity }} {{ unit() }}</td>
+          <td class="p-3 text-zinc-600">{{ m.location || 'Merkez Depo' }}</td>
+          <td class="p-3 text-zinc-600">{{ m.personel || 'Sistem' }}</td>
+          <td class="p-3 text-zinc-500 max-w-[180px] truncate" [title]="m.notes || ''">{{ m.notes || '-' }}</td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="7" class="p-8 text-center text-zinc-400 italic bg-zinc-50/5">
+            Bu malzemeye ait herhangi bir stok hareketi kaydı bulunamadı.
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

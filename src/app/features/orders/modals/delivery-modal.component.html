@@ -1,0 +1,135 @@
+@let ord = delivery.selectedOrderForDelivery();
+@let item = delivery.selectedItemForDelivery();
+@if (delivery.isDeliveryModalOpen() && ord && item) {
+  <div class="fixed inset-0 z-[110] bg-slate-950/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xl max-w-xl w-full max-h-[90vh] flex flex-col overflow-hidden">
+      <div class="bg-white px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0">
+            <mat-icon class="text-[20px]">local_shipping</mat-icon>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-base text-slate-900 tracking-tight leading-tight">Sevkiyat ve Mal Kabul</h2>
+            <p class="text-xs text-slate-500 mt-0.5">Kısmi veya tam teslimat girişlerini buradan kaydedin.</p>
+          </div>
+        </div>
+        <button type="button" (click)="delivery.closeDeliveryModal()" aria-label="Kapat"
+                class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-500 hover:text-slate-800 flex items-center justify-center cursor-pointer transition-colors shrink-0">
+          <mat-icon class="text-[18px]">close</mat-icon>
+        </button>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1 bg-[#F8FAFC] flex flex-col gap-4">
+        <div class="p-4 bg-white border border-slate-200/80 rounded-2xl grid grid-cols-2 gap-x-4 gap-y-3 text-xs shadow-2xs">
+          <div class="flex flex-col gap-0.5">
+            <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wide">Sipariş No</span>
+            <span class="font-mono font-bold text-slate-900">{{ ord.orderNo }}</span>
+          </div>
+
+          <div class="flex flex-col gap-0.5">
+            <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wide">Tedarikçi Cari</span>
+            <span class="font-semibold text-slate-900 truncate" [title]="store.getCariName(ord.cariId)">
+              {{ store.getCariName(ord.cariId) }}
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-0.5 col-span-2 border-t border-slate-100 pt-2.5">
+            <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wide">Ürün Kalemi</span>
+            <span class="font-semibold text-slate-900 mt-0.5">
+              @if (item.productCode) {
+                <span class="font-mono text-slate-600 bg-slate-100 px-1.5 py-0.5 rounded-md text-[10px] mr-1.5">{{ item.productCode }}</span>
+              }
+              {{ item.productName }}
+            </span>
+          </div>
+
+          <div class="flex flex-col gap-0.5 border-t border-slate-100 pt-2.5">
+            <span class="text-[10px] font-semibold text-slate-400 uppercase tracking-wide">Sipariş Miktarı</span>
+            <span class="font-mono font-bold text-sm text-slate-800 tabular-nums">{{ item.quantity | number }} adet</span>
+          </div>
+
+          <div class="flex flex-col gap-0.5 border-t border-slate-100 pt-2.5">
+            <span class="text-[10px] font-semibold text-rose-500 uppercase tracking-wide">Beklenen Kalan</span>
+            <span class="font-mono font-bold text-sm text-rose-600 tabular-nums">{{ getItemRemainingQty(item) | number }} adet</span>
+          </div>
+        </div>
+
+        @if (item.deliveries.length) {
+          <div class="flex flex-col gap-2">
+            <h3 class="text-xs font-semibold text-slate-700 px-0.5">Önceki Mal Kabul Geçmişi</h3>
+            <div class="border border-slate-200/80 rounded-2xl overflow-hidden bg-white shadow-2xs">
+              <table class="w-full text-xs">
+                <thead class="bg-slate-50/80 border-b border-slate-200/80 text-slate-500 font-semibold text-[11px]">
+                  <tr>
+                    <th class="px-3.5 py-2.5 text-left">Tarih</th>
+                    <th class="px-3 py-2.5 text-right">Miktar</th>
+                    <th class="px-3 py-2.5 text-left">Notlar</th>
+                    <th class="px-3 py-2.5 text-center w-14">Sil</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  @for (d of item.deliveries; track d.id) {
+                    <tr class="hover:bg-slate-50/60">
+                      <td class="px-3.5 py-2.5 font-mono text-slate-600 tabular-nums">{{ d.date }}</td>
+                      <td class="px-3 py-2.5 text-right font-mono font-bold text-slate-900 tabular-nums">{{ d.quantity | number }}</td>
+                      <td class="px-3 py-2.5 text-slate-500">{{ d.note || '-' }}</td>
+                      <td class="px-3 py-2.5 text-center">
+                        <button (click)="delivery.deleteDelivery(d.id)" type="button" aria-label="Teslimat kaydını sil"
+                                class="w-7 h-7 text-rose-500 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer inline-flex items-center justify-center" title="Teslimat kaydını sil">
+                          <mat-icon class="text-[16px]">delete_outline</mat-icon>
+                        </button>
+                      </td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          </div>
+        }
+
+        <div class="p-4 bg-emerald-50/60 border border-emerald-200/80 rounded-2xl flex flex-col gap-3.5">
+          <h3 class="text-xs font-semibold text-emerald-900 flex items-center gap-1.5">
+            <mat-icon class="text-[16px] text-emerald-700">add_circle_outline</mat-icon>
+            <span>Yeni Mal Kabul Girişi</span>
+          </h3>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div class="flex flex-col gap-1">
+              <label class="text-[11px] font-semibold text-slate-600">Kabul Tarihi <span class="text-rose-500">*</span></label>
+              <input [value]="delivery.deliveryDate()" (input)="delivery.deliveryDate.set($any($event.target).value)"
+                     type="date"
+                     class="px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs font-mono text-slate-900 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
+            </div>
+
+            <div class="flex flex-col gap-1">
+              <label class="text-[11px] font-semibold text-slate-600">Teslim Alınan Miktar <span class="text-rose-500">*</span></label>
+              <input [value]="delivery.deliveryQty()" (input)="delivery.deliveryQty.set($any($event.target).valueAsNumber)"
+                     type="number" min="0.01" step="any"
+                     class="px-3 py-2 border border-slate-200 rounded-xl bg-white font-mono text-xs text-right tabular-nums text-slate-900 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
+            </div>
+
+            <div class="flex flex-col gap-1 sm:col-span-2">
+              <label class="text-[11px] font-semibold text-slate-600">İrsaliye / Kalite Notu</label>
+              <input [value]="delivery.deliveryNote()" (input)="delivery.deliveryNote.set($any($event.target).value)"
+                     type="text" placeholder="Örn: 2 adet numune ayrıldı, kalan depoya sevk edildi."
+                     class="px-3 py-2 border border-slate-200 rounded-xl bg-white text-xs text-slate-900 focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
+            </div>
+          </div>
+
+          <button type="button" (click)="delivery.addDelivery()"
+                  class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-all">
+            <mat-icon class="text-[16px]">local_shipping</mat-icon>
+            <span>Kabulü Onayla ve Stoğa Ekle</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="bg-slate-50/80 px-6 py-4 border-t border-slate-100 flex justify-end shrink-0">
+        <button type="button" (click)="delivery.closeDeliveryModal()"
+                class="px-4 py-2 border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs rounded-xl cursor-pointer transition-colors">
+          Kapat
+        </button>
+      </div>
+    </div>
+  </div>
+}

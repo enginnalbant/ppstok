@@ -1,0 +1,146 @@
+<div class="flex-1 min-h-0 rounded-2xl border border-slate-200/80 bg-white p-4 md:p-5 shadow-xs flex flex-col gap-4 overflow-hidden">
+  <div class="shrink-0">
+    <h4 class="text-sm font-bold text-slate-900">Detaylı Bilgi ve Denetim</h4>
+    <p class="text-xs text-slate-500 mt-0.5">
+      Eşleşen mevcut stoklar güncellenir; listede bulunmayan ürünlerden yalnızca onaylayıp seçtikleriniz sisteme yeni stok kartı olarak eklenir.
+    </p>
+  </div>
+
+  <div class="flex-1 min-h-0 overflow-y-auto custom-scrollbar pr-1 space-y-4">
+
+  @if (wizard.getUnmatchedWizardItemsCount() > 0) {
+    <div class="flex items-center justify-between gap-2 px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200/80 text-xs">
+      <span class="text-slate-600">
+        Eşleşmeyen <strong>{{ wizard.getUnmatchedWizardItemsCount() }}</strong> üründen <strong>{{ wizard.getNewWizardItemsCount() }}</strong> tanesi eklenmek üzere seçildi.
+      </span>
+      <button type="button" (click)="wizard.bulkStockWizardStep.set(3)"
+              class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-800 hover:bg-slate-100 text-[11px] font-bold shrink-0 cursor-pointer">
+        Grupları Düzenle (Adım 3)
+      </button>
+    </div>
+  }
+
+  <!-- STATS GRID -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
+    <div class="p-4 bg-slate-50/70 rounded-2xl border border-slate-200/70 flex items-center gap-3">
+      <div class="p-2.5 bg-emerald-100 text-emerald-700 rounded-xl shrink-0">
+        <mat-icon class="text-[20px]">check_circle</mat-icon>
+      </div>
+      <div>
+        <span class="block text-[10px] text-slate-500 font-bold uppercase tracking-wider">Güncellenecek Ürün</span>
+        <span class="block text-xl font-bold font-mono text-slate-950">{{ wizard.getMatchedWizardItemsCount() }}</span>
+      </div>
+    </div>
+
+    <div class="p-4 bg-slate-50/70 rounded-2xl border border-slate-200/70 flex items-center gap-3">
+      <div class="p-2.5 bg-sky-100 text-sky-700 rounded-xl shrink-0">
+        <mat-icon class="text-[20px]">add_box</mat-icon>
+      </div>
+      <div>
+        <span class="block text-[10px] text-slate-500 font-bold uppercase tracking-wider">Yeni Eklenecek Stok</span>
+        <span class="block text-xl font-bold font-mono text-sky-700">{{ wizard.getNewWizardItemsCount() }}</span>
+      </div>
+    </div>
+
+    <div class="p-4 bg-slate-50/70 rounded-2xl border border-slate-200/70 flex items-center gap-3">
+      <div class="p-2.5 bg-amber-100 text-amber-700 rounded-xl shrink-0">
+        <mat-icon class="text-[20px]">do_not_disturb_on</mat-icon>
+      </div>
+      <div>
+        <span class="block text-[10px] text-slate-500 font-bold uppercase tracking-wider">Atlanacak</span>
+        <span class="block text-xl font-bold font-mono text-amber-700">{{ wizard.getSkippedWizardItemsCount() }}</span>
+      </div>
+    </div>
+
+    <div class="p-4 bg-slate-50/70 rounded-2xl border border-slate-200/70 flex items-center gap-3">
+      <div class="p-2.5 bg-indigo-100 text-indigo-700 rounded-xl shrink-0">
+        <mat-icon class="text-[20px]">compare_arrows</mat-icon>
+      </div>
+      <div>
+        <span class="block text-[10px] text-slate-500 font-bold uppercase tracking-wider">Fark (Toplam Delta)</span>
+        <span class="block text-xl font-bold font-mono text-slate-950">{{ wizard.getTotalWizardDelta() }}</span>
+      </div>
+    </div>
+  </div>
+
+  @if (wizard.getNewWizardItemsCount() > 0) {
+    <div class="p-4 bg-sky-50/70 border border-sky-200/80 rounded-2xl flex gap-3">
+      <mat-icon class="text-sky-600 shrink-0">library_add</mat-icon>
+      <div class="flex-1 min-w-0">
+        <h5 class="text-xs font-bold text-sky-950">Seçtiğiniz Yeni Stok Kartları ({{ wizard.getNewWizardItemsCount() }})</h5>
+        <p class="text-[11px] text-sky-800 mt-0.5">Aşağıdaki ürünler onayınızla Ana Depo miktarlarıyla birlikte yeni stok kartı olarak açılacaktır.</p>
+        <div class="mt-2 text-[11px] font-mono text-sky-950 max-h-36 overflow-y-auto bg-sky-100/60 p-2.5 rounded-xl divide-y divide-sky-200/60">
+          @for (item of wizard.getSelectedNewWizardItems(); track $index) {
+            <div class="py-1.5 flex items-center justify-between gap-2">
+              <span class="truncate">{{ item.productCode }} - {{ item.productName }}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="font-bold text-sky-800">Ana Depo: {{ item.newQty }}</span>
+                <button type="button" (click)="wizard.toggleMissingItemSelection(item)"
+                        class="px-2 py-0.5 rounded-lg bg-white border border-sky-300 text-[10px] font-sans font-semibold text-sky-800 hover:bg-rose-50 hover:text-rose-700 hover:border-rose-300 cursor-pointer">
+                  Çıkar
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  @if (wizard.getSkippedWizardItemsCount() > 0) {
+    <div class="p-4 bg-amber-50/70 border border-amber-200/80 rounded-2xl flex gap-3">
+      <mat-icon class="text-amber-600 shrink-0">warning</mat-icon>
+      <div class="flex-1 min-w-0">
+        <h5 class="text-xs font-bold text-amber-900">Eklenmeden Atlanacak Ürünler ({{ wizard.getSkippedWizardItemsCount() }})</h5>
+        <p class="text-[11px] text-amber-800 mt-0.5">Bu ürünler stok listenizde yok ve eklenmek üzere seçilmedi; dilerseniz yanlarındaki butondan ekleyebilirsiniz.</p>
+        <div class="mt-2 text-[11px] font-mono text-amber-950 max-h-32 overflow-y-auto bg-amber-100/60 p-2.5 rounded-xl divide-y divide-amber-200/60">
+          @for (item of wizard.getSkippedWizardItems(); track $index) {
+            <div class="py-1.5 flex items-center justify-between gap-2">
+              <span class="truncate">{{ item.productCode }} - {{ item.productName }}</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <span class="font-bold text-amber-800">Ana Depo: {{ item.newQty }}</span>
+                <button type="button" (click)="wizard.toggleMissingItemSelection(item)"
+                        class="px-2 py-0.5 rounded-lg bg-white border border-amber-300 text-[10px] font-sans font-semibold text-emerald-700 hover:bg-emerald-50 hover:border-emerald-300 cursor-pointer">
+                  + Ekle
+                </button>
+              </div>
+            </div>
+          }
+        </div>
+      </div>
+    </div>
+  }
+
+  <div class="p-4 border border-slate-200/80 rounded-2xl bg-slate-50/60 flex flex-col gap-2">
+    <h5 class="text-xs font-bold text-slate-900 flex items-center gap-1.5">
+      <mat-icon class="text-[16px] text-emerald-600">verified_user</mat-icon> Veri Doğrulama ve Güvenceler
+    </h5>
+    <ul class="text-[11px] text-slate-600 list-disc list-inside space-y-1">
+      <li>Güncellenen tüm stok kartlarına "Sihirbaz Güncellemesi" etiketi ve işlem notu işlenir.</li>
+      <li>Yeni eklenen stok kartları Stok Kodu, Ürün Adı ve Ana Depo miktarıyla doğrudan veritabanına kaydedilir.</li>
+      <li>Hareket kaydı açıksa "Stok Hareketleri" defterine "STK-SAYIM-..." fiş numarası ile kaydedilir.</li>
+    </ul>
+  </div>
+
+  </div>
+
+  <!-- STEP ACTIONS -->
+  <div class="shrink-0 flex flex-wrap justify-between items-center gap-3 pt-3 border-t border-slate-100">
+    <button type="button" (click)="wizard.goBackFromAuditStep()"
+            class="py-2 px-4 border border-slate-200 rounded-xl hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition-colors cursor-pointer">
+      <mat-icon class="text-[16px]">arrow_back</mat-icon>
+      <span>{{ wizard.getUnmatchedWizardItemsCount() > 0 ? 'Eşleşmeyenlere Dön (Adım 3)' : 'Eşleşenlere Dön (Adım 2)' }}</span>
+    </button>
+
+    <button type="button" (click)="wizard.saveStockWizard()"
+            [disabled]="wizard.isBulkStockWizardProcessing()"
+            class="py-2 px-5 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all cursor-pointer disabled:opacity-55">
+      @if (!wizard.isBulkStockWizardProcessing()) {
+        <span>Stok Güncellemesini Tamamla ve Onayla</span>
+        <mat-icon class="text-[16px]">check</mat-icon>
+      } @else {
+        <span class="flex items-center gap-1.5">Güncelleniyor (%{{ wizard.bulkUpdateProgress() }})...</span>
+      }
+    </button>
+  </div>
+</div>

@@ -1,0 +1,125 @@
+<div class="p-5 space-y-4">
+  @if (svc.statusBanner()) {
+    <div class="px-4 py-2.5 rounded-xl bg-zinc-900 text-white text-xs flex items-center justify-between gap-2">
+      <span>{{ svc.statusBanner() }}</span>
+      <button type="button" (click)="svc.statusBanner.set(null)" class="font-semibold text-zinc-300 hover:text-white cursor-pointer">Kapat</button>
+    </div>
+  }
+
+  <!-- LEARNING CENTER METRICS (GUIDE §10.3) -->
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-2.5">
+    <div class="rounded-xl border border-zinc-200 bg-zinc-50/70 p-3">
+      <div class="text-[11px] text-zinc-500">Geri Bildirim</div>
+      <div class="text-lg font-bold font-mono text-zinc-900 mt-0.5">{{ svc.feedbacks().length }}</div>
+    </div>
+    <div class="rounded-xl border border-zinc-200 bg-zinc-50/70 p-3">
+      <div class="text-[11px] text-zinc-500">Onaylı Kurallar</div>
+      <div class="text-lg font-bold font-mono text-emerald-700 mt-0.5">{{ svc.approvedRuleTexts().length }}</div>
+    </div>
+    <div class="rounded-xl border border-zinc-200 bg-zinc-50/70 p-3">
+      <div class="text-[11px] text-zinc-500">Bekleyen Aday</div>
+      <div class="text-lg font-bold font-mono text-amber-700 mt-0.5">{{ svc.pendingCandidatesCount() }}</div>
+    </div>
+    <div class="rounded-xl border border-zinc-200 bg-zinc-50/70 p-3">
+      <div class="text-[11px] text-zinc-500">Hafıza Kaydı</div>
+      <div class="text-lg font-bold font-mono text-zinc-900 mt-0.5">{{ svc.memories().length }}</div>
+    </div>
+    <div class="rounded-xl border border-zinc-200 bg-zinc-50/70 p-3">
+      <div class="text-[11px] text-zinc-500">Eğitim Örneği</div>
+      <div class="text-lg font-bold font-mono text-zinc-900 mt-0.5">{{ svc.feedbacks().length + svc.approvedRuleTexts().length }}</div>
+    </div>
+    <div class="rounded-xl border border-zinc-200 bg-zinc-50/70 p-3">
+      <div class="text-[11px] text-zinc-500">Aktif Model</div>
+      <div class="text-xs font-mono font-bold text-zinc-900 mt-1.5 truncate">{{ svc.activeModel().versionTag }}</div>
+    </div>
+  </div>
+
+  <!-- RULE APPROVAL & QLORA EXPORT -->
+  <div class="grid grid-cols-1 xl:grid-cols-2 gap-4">
+    <div class="rounded-xl border border-zinc-200 bg-white overflow-hidden">
+      <div class="px-4 py-2.5 border-b border-zinc-200 bg-zinc-50 flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-xs font-bold text-zinc-800">Öğrenilmiş Kurallar (Aday → Onay → Geri Al)</h3>
+        <button type="button" (click)="svc.downloadQloraDataset()" class="px-3 py-1 rounded-lg border border-zinc-300 bg-white hover:bg-zinc-50 text-[11px] font-semibold text-zinc-800 cursor-pointer">
+          QLoRA Veri Seti (.jsonl) İndir
+        </button>
+      </div>
+      <div class="p-3 border-b border-zinc-100 flex flex-wrap items-center gap-2 bg-zinc-50/40">
+        <input type="text" [ngModel]="newRuleText()" (ngModelChange)="newRuleText.set($event)" (keydown.enter)="addRule()"
+               placeholder="Yeni iş kuralı/tercihi ekle (örn: Sac alımında İzmir tedarikçilere öncelik ver)"
+               class="flex-1 min-w-[200px] px-3 py-1.5 rounded-lg border border-zinc-300 bg-white text-xs text-zinc-900" />
+        <button type="button" (click)="addRule()" class="px-3 py-1.5 rounded-lg bg-zinc-900 text-white text-xs font-semibold cursor-pointer">Aday Ekle</button>
+      </div>
+      <div class="divide-y divide-zinc-100 max-h-64 overflow-y-auto">
+        @if (svc.learnedRules().length === 0) {
+          <div class="p-5 text-center text-xs text-zinc-500">Henüz öğrenilmiş kural yok. Sohbet geri bildirimleri veya yukarıdan yeni kural ekleyebilirsiniz.</div>
+        } @else {
+          @for (r of svc.learnedRules(); track r.id) {
+            <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+              <div class="min-w-0 flex-1">
+                <div class="font-semibold text-zinc-900">{{ r.ruleText }}</div>
+                <div class="text-[11px] font-mono text-zinc-500">{{ r.ruleCode }} · {{ r.domain }}</div>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <span class="px-2 py-0.5 rounded border text-[10px] font-mono font-semibold" [class]="ruleTone(r.status)">{{ r.status }}</span>
+                @if (r.status !== 'APPROVED') {
+                  <button type="button" (click)="svc.setRuleStatus(r.id, 'APPROVED')" class="px-2.5 py-1 rounded bg-zinc-900 text-white text-[11px] font-semibold cursor-pointer">Onayla</button>
+                }
+                @if (r.status !== 'REVOKED') {
+                  <button type="button" (click)="svc.setRuleStatus(r.id, 'REVOKED')" class="px-2.5 py-1 rounded border border-zinc-200 text-zinc-700 text-[11px] cursor-pointer">Geri Al</button>
+                }
+              </div>
+            </div>
+          }
+        }
+      </div>
+    </div>
+
+    <!-- EVALUATION HARNESS & MODEL VERSIONS -->
+    <div class="rounded-xl border border-zinc-200 bg-white overflow-hidden">
+      <div class="px-4 py-2.5 border-b border-zinc-200 bg-zinc-50 flex flex-wrap items-center justify-between gap-2">
+        <h3 class="text-xs font-bold text-zinc-800">Model Sürümleri & 8-Görev Değerlendirme (Guide §10.4)</h3>
+        <div class="flex items-center gap-1.5">
+          <button type="button" (click)="svc.runEvaluation('mv_qwen_qlora', false)" class="px-3 py-1 rounded-lg bg-zinc-900 text-white text-[11px] font-semibold cursor-pointer">8-Görev Testini Çalıştır</button>
+          <button type="button" (click)="svc.runEvaluation('mv_qwen_qlora', true)" class="px-2.5 py-1 rounded-lg border border-zinc-200 text-zinc-700 text-[11px] cursor-pointer">Regresyon Simüle</button>
+        </div>
+      </div>
+      <div class="divide-y divide-zinc-100">
+        @for (mv of svc.modelVersions(); track mv.id) {
+          <div class="p-3 flex flex-wrap items-center justify-between gap-2 text-xs">
+            <div>
+              <div class="font-bold text-zinc-900">{{ mv.modelName }} <span class="font-mono text-zinc-500">({{ mv.versionTag }})</span></div>
+              <div class="text-[11px] text-zinc-500">{{ mv.notes }}</div>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="px-2 py-0.5 rounded border text-[10px] font-mono font-semibold" [class]="mv.isCurrent ? 'bg-emerald-50 text-emerald-800 border-emerald-200' : 'bg-zinc-100 text-zinc-600 border-zinc-200'">
+                {{ mv.isCurrent ? 'ACTIVE' : mv.status }}
+              </span>
+              @if (!mv.isCurrent) {
+                <button type="button" (click)="svc.switchModelVersion(mv.id)" class="px-2.5 py-1 rounded border border-zinc-300 bg-white hover:bg-zinc-50 text-[11px] font-semibold cursor-pointer">
+                  {{ mv.status === 'CANDIDATE' ? 'Yükselt' : 'Geri Dön (Rollback)' }}
+                </button>
+              }
+            </div>
+          </div>
+        }
+      </div>
+      @if (svc.evalRuns().length > 0) {
+        <div class="p-3.5 border-t border-zinc-200 bg-zinc-50/50 space-y-2">
+          <div class="flex items-center justify-between text-xs">
+            <span class="font-bold text-zinc-900">Son Değerlendirme: {{ svc.evalRuns()[0].modelLabel }}</span>
+            <span class="font-mono font-bold" [class]="svc.evalRuns()[0].meetsGate ? 'text-emerald-700' : 'text-red-600'">
+              {{ svc.evalRuns()[0].passedCases }}/{{ svc.evalRuns()[0].totalCases }} (%{{ (svc.evalRuns()[0].accuracyScore * 100).toFixed(0) }})
+            </span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-1.5">
+            @for (c of svc.evalRuns()[0].results; track c.id) {
+              <div class="px-2 py-1 rounded border text-[10px] font-mono flex items-center justify-between" [class]="c.passed ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-red-50 border-red-200 text-red-700'">
+                <span class="truncate">{{ c.category }}</span><span>{{ c.passed ? 'OK' : 'FAIL' }}</span>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

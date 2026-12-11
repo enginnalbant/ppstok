@@ -1,0 +1,40 @@
+<section class="rounded-2xl border border-slate-200/80 bg-white shadow-2xs p-4 flex flex-col gap-3" id="cari-trend-analysis-panel">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div>
+      <h4 class="font-bold text-slate-900 text-xs">Aylık Borç / Alacak Trend Analizi</h4>
+      <p class="text-[11px] text-slate-500">Nakit akış planlaması için aylık işlem bazlı borç-alacak hacimleri.</p>
+    </div>
+    <div class="flex items-center gap-3 text-[11px] text-slate-500">
+      <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-emerald-500"></span>Borç / Ödeme</span>
+      <span class="inline-flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-rose-500"></span>Alacak / Fatura</span>
+    </div>
+  </div>
+
+  @if (movements.cariTrendAnalysis().length > 0) {
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+      @for (t of movements.cariTrendAnalysis(); track t.month) {
+        <div class="bg-slate-50/70 p-3 rounded-xl border border-slate-200/70 flex flex-col justify-between gap-2.5">
+          <span class="text-xs font-bold text-slate-700 font-mono tabular-nums">{{ t.month }}</span>
+          <div class="flex flex-col gap-1.5">
+            <div class="flex items-center justify-between text-[11px]">
+              <span class="text-slate-500">Borç</span>
+              <span class="font-semibold text-emerald-700 font-mono tabular-nums">{{ t.debit | currency:'TRY':'symbol-narrow':'1.0-0' }}</span>
+            </div>
+            <div class="w-full bg-slate-200/70 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-emerald-500 h-full rounded-full" [style.width.%]="t.debit + t.credit > 0 ? (t.debit / (t.debit + t.credit)) * 100 : 0"></div>
+            </div>
+            <div class="flex items-center justify-between text-[11px] mt-0.5">
+              <span class="text-slate-500">Alacak</span>
+              <span class="font-semibold text-rose-700 font-mono tabular-nums">{{ t.credit | currency:'TRY':'symbol-narrow':'1.0-0' }}</span>
+            </div>
+            <div class="w-full bg-slate-200/70 h-1.5 rounded-full overflow-hidden">
+              <div class="bg-rose-500 h-full rounded-full" [style.width.%]="t.debit + t.credit > 0 ? (t.credit / (t.debit + t.credit)) * 100 : 0"></div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+  } @else {
+    <div class="py-5 text-center text-xs text-slate-400">Trend analizi için henüz yeterli hareket verisi bulunmuyor.</div>
+  }
+</section>

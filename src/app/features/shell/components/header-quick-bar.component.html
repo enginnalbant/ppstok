@@ -1,0 +1,33 @@
+<nav aria-label="Modül hızlı geçiş"
+     class="bg-slate-50/75 border-t border-slate-200/70 px-4 lg:px-5 py-2 flex items-center justify-between gap-3 overflow-x-auto custom-scrollbar">
+  <div class="flex items-center gap-2 shrink-0">
+    @for (item of navItems; track item.id) {
+      @let isActive = activeQuickId() === item.id;
+      <button type="button"
+              (click)="navigate(item.id)"
+              [attr.aria-current]="isActive ? 'page' : null"
+              [class]="isActive
+                ? 'bg-gradient-to-r from-teal-50 via-emerald-50/90 to-cyan-50 border-teal-300/80 text-teal-900 font-semibold shadow-[0_2px_12px_rgba(20,184,166,0.18)]'
+                : 'bg-white border-slate-200/85 text-slate-700 hover:border-slate-300 hover:text-slate-950 font-medium shadow-2xs'"
+              class="px-3.5 py-1.5 rounded-full border text-xs transition-all cursor-pointer whitespace-nowrap inline-flex items-center gap-1.5 shrink-0">
+        @if (item.id === 'dashboard') {
+          <span [class]="isActive ? 'bg-teal-500 shadow-[0_0_8px_rgba(20,184,166,0.75)]' : 'bg-slate-300'"
+                class="w-2 h-2 rounded-full shrink-0 transition-all"></span>
+        } @else {
+          <mat-icon class="!text-[15px] !w-[15px] !h-[15px] shrink-0"
+                    [class.text-teal-600]="isActive"
+                    [class.text-indigo-500]="!isActive && item.id === 'analysis'"
+                    [class.text-slate-500]="!isActive && item.id !== 'analysis'">{{ item.icon }}</mat-icon>
+        }
+        <span>{{ item.label }}</span>
+      </button>
+    }
+  </div>
+
+  @if (!activeQuickId()) {
+    <div class="hidden xl:flex items-center gap-1.5 px-3 py-1 rounded-full bg-white border border-slate-200/80 text-[11px] font-semibold text-slate-700 shadow-2xs shrink-0">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+      <span>{{ pageMeta().title }}</span>
+    </div>
+  }
+</nav>

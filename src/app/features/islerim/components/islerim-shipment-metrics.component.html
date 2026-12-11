@@ -1,0 +1,45 @@
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4" id="shipment-status-metrics">
+  <!-- AÇIK -->
+  <div class="bg-zinc-50 border border-zinc-200 p-4 rounded-2xl flex items-center gap-3 shadow-xs" id="metric-acik">
+    <div class="w-10 h-10 rounded-xl bg-zinc-600 text-white flex items-center justify-center">
+      <mat-icon>hourglass_empty</mat-icon>
+    </div>
+    <div>
+      <p class="text-[9px] font-mono font-bold text-zinc-500 uppercase tracking-wider">Açık / Beklemede</p>
+      <p class="text-xl font-display font-black text-zinc-900">{{ shipments.acikCount() }} Sevkiyat</p>
+    </div>
+  </div>
+
+  <!-- HAZIRLANIYOR -->
+  <div class="bg-amber-50/40 border border-amber-200 p-4 rounded-2xl flex items-center gap-3 shadow-xs" id="metric-hazirlaniyor">
+    <div class="w-10 h-10 rounded-xl bg-amber-500 text-white flex items-center justify-center">
+      <mat-icon>inventory_2</mat-icon>
+    </div>
+    <div>
+      <p class="text-[9px] font-mono font-bold text-amber-600 uppercase tracking-wider">Hazırlanıyor</p>
+      <p class="text-xl font-display font-black text-amber-900">{{ shipments.hazirlaniyorCount() }} Paket</p>
+    </div>
+  </div>
+
+  <!-- SEVK EDİLDİ / YOLDA -->
+  <div class="bg-indigo-50/40 border border-indigo-200 p-4 rounded-2xl flex items-center gap-3 shadow-xs" id="metric-sevk-edildi">
+    <div class="w-10 h-10 rounded-xl bg-indigo-600 text-white flex items-center justify-center">
+      <mat-icon>local_shipping</mat-icon>
+    </div>
+    <div>
+      <p class="text-[9px] font-mono font-bold text-indigo-600 uppercase tracking-wider">Sevk Edildi</p>
+      <p class="text-xl font-display font-black text-indigo-900">{{ shipments.sevkEdildiCount() }} Araç</p>
+    </div>
+  </div>
+
+  <!-- TESLİM EDİLDİ -->
+  <div class="bg-emerald-50/40 border border-emerald-200 p-4 rounded-2xl flex items-center gap-3 shadow-xs" id="metric-teslim-edildi">
+    <div class="w-10 h-10 rounded-xl bg-emerald-500 text-white flex items-center justify-center">
+      <mat-icon>verified</mat-icon>
+    </div>
+    <div>
+      <p class="text-[9px] font-mono font-bold text-emerald-600 uppercase tracking-wider">Teslim Edildi</p>
+      <p class="text-xl font-display font-black text-emerald-900">{{ shipments.teslimEdildiCount() }} Sevk</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,156 @@
+<div class="flex-1 min-h-0 rounded-2xl border border-slate-200/80 bg-white p-3.5 md:p-4 shadow-xs flex flex-col gap-3 overflow-hidden">
+  <div class="shrink-0 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-2 border-b border-slate-100 pb-2.5">
+    <div class="flex items-start gap-2.5">
+      <div class="w-9 h-9 rounded-xl bg-amber-50 text-amber-700 border border-amber-200 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[18px]">workspaces</mat-icon>
+      </div>
+      <div>
+        <h4 class="text-sm font-bold text-slate-900">Eşleşmeyen Ürünler — Hangilerini Sisteme Ekleyelim?</h4>
+        <p class="text-[11px] text-slate-500 mt-0.5">
+          Sistemde bulunmayan <strong>{{ wizard.getUnmatchedWizardItemsCount() }}</strong> ürün ({{ wizard.groupedMissingItems().length }} grup) listelendi; ister grup bazında ister tek tek seçin.
+        </p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-1.5 shrink-0">
+      <span class="text-[11px] py-1 px-2.5 rounded-xl bg-sky-50 text-sky-800 font-semibold border border-sky-200/80">
+        Seçilen: +{{ wizard.getNewWizardItemsCount() }} / {{ wizard.getUnmatchedWizardItemsCount() }}
+      </span>
+      <span class="text-[11px] py-1 px-2.5 rounded-xl bg-amber-50 text-amber-800 font-semibold border border-amber-200/80">
+        Atlanacak: {{ wizard.getSkippedWizardItemsCount() }}
+      </span>
+    </div>
+  </div>
+
+  <!-- GROUPING MODE & BULK CONTROLS -->
+  <div class="shrink-0 flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-50/80 border border-slate-200/80">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="text-[11px] font-bold text-slate-600 uppercase tracking-wider">Gruplama:</span>
+      <div class="inline-flex p-0.5 rounded-xl bg-white border border-slate-200 shadow-2xs">
+        <button type="button" (click)="wizard.missingGroupMode.set('name')"
+                [class]="wizard.missingGroupMode() === 'name' ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white flex items-center gap-1 transition-all cursor-pointer' : 'px-2.5 py-1 rounded-lg text-[11px] text-slate-600 hover:text-slate-900 flex items-center gap-1 transition-all cursor-pointer'">
+          <mat-icon class="text-[14px]">sort_by_alpha</mat-icon>
+          <span>Ürün Adına Göre</span>
+        </button>
+        <button type="button" (click)="wizard.missingGroupMode.set('code')"
+                [class]="wizard.missingGroupMode() === 'code' ? 'px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-600 text-white flex items-center gap-1 transition-all cursor-pointer' : 'px-2.5 py-1 rounded-lg text-[11px] text-slate-600 hover:text-slate-900 flex items-center gap-1 transition-all cursor-pointer'">
+          <mat-icon class="text-[14px]">qr_code_2</mat-icon>
+          <span>Stok Koduna Göre (Seri)</span>
+        </button>
+      </div>
+      @if (wizard.groupedMissingItems().length > 1) {
+        <button type="button" (click)="collapseAllVisible()" class="px-2 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-[10px] font-semibold text-slate-600 cursor-pointer">Daralt</button>
+        <button type="button" (click)="expandAllVisible()" class="px-2 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-[10px] font-semibold text-slate-600 cursor-pointer">Tümünü Aç</button>
+      }
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button type="button" (click)="wizard.selectAllMissingItems()"
+              class="px-2.5 py-1.5 rounded-xl border border-emerald-300 bg-white text-emerald-800 hover:bg-emerald-600 hover:text-white text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer">
+        <mat-icon class="text-[14px]">library_add</mat-icon>
+        <span>Tümünü Ekle ({{ wizard.getUnmatchedWizardItemsCount() }})</span>
+      </button>
+      <button type="button" (click)="wizard.deselectAllMissingItems()"
+              class="px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-800 hover:text-white text-[11px] font-bold flex items-center gap-1 transition-colors cursor-pointer">
+        <mat-icon class="text-[14px]">block</mat-icon>
+        <span>Hiçbirini Ekleme</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- GROUPED CARDS (BLOCK FLOW + SPACE-Y-3 SO CARDS NEVER FLEX-SHRINK TO 2PX STRIPES) -->
+  @if (wizard.groupedMissingItems().length === 0) {
+    <div class="flex-1 min-h-0 flex flex-col items-center justify-center p-8 text-center rounded-2xl border border-dashed border-slate-200 bg-slate-50/50">
+      <mat-icon class="text-emerald-500 text-[32px]">check_circle</mat-icon>
+      <p class="text-xs font-semibold text-slate-700 mt-2">
+        {{ wizard.bulkStockWizardSearch() ? 'Arama filtresine uyan eşleşmeyen ürün bulunamadı.' : 'Eşleşmeyen ürün bulunmuyor. Tüm ürünler sistemde mevcut!' }}
+      </p>
+    </div>
+  } @else {
+    <div class="flex-1 min-h-0 overflow-y-auto custom-scrollbar pr-1 space-y-3">
+      @for (group of visibleGroups(); track group.id) {
+        <div [class]="group.selectedCount > 0 ? 'rounded-2xl border border-sky-300 bg-sky-50/20 overflow-hidden transition-colors' : 'rounded-2xl border border-slate-200/90 bg-white overflow-hidden transition-colors'">
+          <div class="px-4 py-2.5 bg-slate-50/90 border-b border-slate-200/70 flex flex-wrap items-center justify-between gap-2.5">
+            <div class="flex items-center gap-2.5 min-w-0">
+              <label class="flex items-center gap-2 cursor-pointer select-none">
+                <input type="checkbox" [checked]="isGroupAllSelected(group)" [indeterminate]="isGroupPartial(group)"
+                       (change)="toggleGroupSelection(group)" [attr.aria-label]="group.label + ' grubunu seç'"
+                       class="w-4 h-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500 cursor-pointer" />
+                <span class="text-xs sm:text-sm font-bold text-slate-900 truncate">{{ group.label }}</span>
+              </label>
+              <span [class]="group.selectedCount > 0 ? 'px-2 py-0.5 rounded-lg text-[10px] font-bold border bg-sky-100 text-sky-800 border-sky-200' : 'px-2 py-0.5 rounded-lg text-[10px] font-bold border bg-slate-100 text-slate-600 border-slate-200'">
+                {{ group.selectedCount }} / {{ group.items.length }} Seçili
+              </span>
+              <span class="hidden sm:inline-flex px-2 py-0.5 rounded-lg bg-white border border-slate-200 text-[10px] font-mono font-semibold text-slate-600">
+                Toplam Ana Depo: {{ group.totalQty }}
+              </span>
+            </div>
+
+            <div class="flex items-center gap-2 shrink-0">
+              <button type="button" (click)="toggleGroupSelection(group)"
+                      [class]="isGroupAllSelected(group) ? 'px-2.5 py-1 rounded-lg border border-slate-300 bg-white text-slate-700 text-[10px] font-bold cursor-pointer' : 'px-2.5 py-1 rounded-lg border border-sky-600 bg-sky-600 text-white text-[10px] font-bold cursor-pointer'">
+                {{ isGroupAllSelected(group) ? 'Grubu Kaldır' : 'Grubu Ekle' }}
+              </button>
+              <button type="button" (click)="toggleCollapse(group.id)" [attr.aria-label]="isCollapsed(group.id) ? 'Grubu aç' : 'Grubu daralt'"
+                      class="p-1 rounded-lg hover:bg-slate-200/70 text-slate-500 flex items-center justify-center cursor-pointer">
+                <mat-icon class="text-[18px]">{{ isCollapsed(group.id) ? 'expand_more' : 'expand_less' }}</mat-icon>
+              </button>
+            </div>
+          </div>
+
+          @if (!isCollapsed(group.id)) {
+            <div class="divide-y divide-slate-100 bg-white">
+              @for (item of group.items; track $index) {
+                <div class="px-4 py-2 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 hover:bg-slate-50/70 transition-colors"
+                     [class.bg-sky-50/40]="item.selectedToAdd === true">
+                  <label class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer select-none">
+                    <input type="checkbox" [checked]="item.selectedToAdd === true" (change)="wizard.toggleMissingItemSelection(item)"
+                           class="w-4 h-4 rounded border-slate-300 text-sky-600 focus:ring-sky-500 shrink-0 cursor-pointer" />
+                    <div class="min-w-0 flex-1 flex flex-wrap items-center gap-2">
+                      <span class="text-xs font-bold text-slate-900 truncate">{{ item.productName }}</span>
+                      <span class="px-1.5 py-0.5 rounded-md bg-slate-100 text-slate-600 font-mono text-[10px] font-semibold">{{ item.productCode }}</span>
+                    </div>
+                  </label>
+
+                  <div class="flex items-center gap-2.5 shrink-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="text-[10px] font-semibold text-slate-500">Ana Depo:</span>
+                      <input type="number" [value]="item.newQty"
+                             (input)="wizard.updateParsedItemQty(wizard.bulkStockWizardParsedItems().indexOf(item), $any($event.target).valueAsNumber)"
+                             aria-label="Yeni ürün Ana Depo miktarı"
+                             class="w-20 px-2 py-1 border border-slate-200 rounded-lg focus:outline-none focus:border-sky-500 font-mono text-xs font-bold text-slate-900 bg-white" />
+                    </div>
+                    <span [class]="item.selectedToAdd === true ? 'inline-flex items-center justify-center px-2 py-0.5 rounded-lg text-[10px] font-bold border min-w-[78px] bg-sky-50 text-sky-700 border-sky-200' : 'inline-flex items-center justify-center px-2 py-0.5 rounded-lg text-[10px] font-bold border min-w-[78px] bg-amber-50 text-amber-700 border-amber-200'">
+                      {{ item.selectedToAdd === true ? 'Eklenecek' : 'Atlanacak' }}
+                    </span>
+                  </div>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      @if (wizard.groupedMissingItems().length > visibleGroups().length) {
+        <div class="rounded-xl border border-slate-200 bg-slate-50 px-4 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+          <span>İlk <strong>{{ visibleGroups().length }}</strong> grup gösteriliyor (Toplam <strong>{{ wizard.groupedMissingItems().length }}</strong> grup)</span>
+          <div class="flex items-center gap-2">
+            <button type="button" (click)="showMoreGroups()" class="px-3 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 font-semibold text-slate-700 cursor-pointer">+100 Grup Daha</button>
+            <button type="button" (click)="showAllGroups()" class="px-3 py-1 rounded-lg border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 font-semibold text-emerald-800 cursor-pointer">Tüm Grupları Göster</button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  <div class="shrink-0 flex flex-wrap justify-between items-center gap-2.5 pt-2.5 border-t border-slate-100">
+    <button type="button" (click)="wizard.bulkStockWizardStep.set(2)"
+            class="py-1.5 px-3.5 border border-slate-200 rounded-xl hover:bg-slate-50 text-xs font-semibold text-slate-700 flex items-center gap-1.5 transition-colors cursor-pointer">
+      <mat-icon class="text-[16px]">arrow_back</mat-icon> Eşleşenlere Dön (Adım 2)
+    </button>
+    <button type="button" (click)="wizard.bulkStockWizardStep.set(4)"
+            class="py-1.5 px-4 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white rounded-xl text-xs font-bold flex items-center gap-1.5 shadow-xs transition-all cursor-pointer">
+      <span>Detay ve Onay Adımına Geç (Adım 4)</span>
+      <mat-icon class="text-[16px]">arrow_forward</mat-icon>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,116 @@
+@let section = kind();
+@let items = records();
+<div class="rounded-xl border shadow-xs"
+     [class.bg-white]="section !== 'missing'"
+     [class.border-emerald-200]="section === 'new'"
+     [class.border-blue-200]="section === 'duplicate'"
+     [class.bg-amber-50/35]="section === 'missing'"
+     [class.border-amber-200/80]="section === 'missing'">
+  <div class="px-4 py-3 border-b flex items-center justify-between"
+       [class.bg-emerald-50/50]="section === 'new'" [class.border-emerald-100]="section === 'new'"
+       [class.bg-blue-50/50]="section === 'duplicate'" [class.border-blue-100]="section === 'duplicate'"
+       [class.bg-amber-50/80]="section === 'missing'" [class.border-amber-200/60]="section === 'missing'">
+    <span class="text-xs font-black flex items-center gap-1.5 font-sans"
+          [class.text-emerald-800]="section === 'new'"
+          [class.text-blue-800]="section === 'duplicate'"
+          [class.text-amber-800]="section === 'missing'">
+      <mat-icon class="text-sm">{{ section === 'new' ? 'add_circle' : section === 'duplicate' ? 'sync' : 'warning' }}</mat-icon>
+      @if (section === 'new') {
+        1. Yeni Eklenecek Kayıtlar ({{ items.length }})
+      } @else if (section === 'duplicate') {
+        2. Çiftleme Önlenen & Durumu Güncellenecek Kayıtlar ({{ items.length }})
+      } @else {
+        ⚠️ 3. Sistemde Bulunup Yeni Listede Olmayan Aktif Kayıtlar ({{ items.length }})
+      }
+    </span>
+    <span class="text-[10px] font-sans"
+          [class.text-zinc-500]="section !== 'missing'" [class.font-medium]="section !== 'missing'"
+          [class.text-amber-800]="section === 'missing'" [class.font-extrabold]="section === 'missing'">
+      @if (section === 'new') {
+        Sisteme ilk kez yüklenecek olan siparişler
+      } @else if (section === 'duplicate') {
+        Mükerrer ekleme önlenerek sadece teslimat durumları güncellenecektir
+      } @else {
+        KAÇIRMAMANIZ GEREKENLER!
+      }
+    </span>
+  </div>
+
+  @if (section === 'missing') {
+    <div class="p-3 bg-amber-50 text-amber-900 text-[10.5px] border-b border-amber-100 flex items-start gap-2 leading-relaxed">
+      <mat-icon class="text-amber-600 text-base">info_outline</mat-icon>
+      <span>
+        Bu kayıtlar sisteminizde <strong>aktif sevkiyat planı</strong> olarak kayıtlı ancak yüklediğiniz en güncel CSV listesinde <strong>yer almamaktadır</strong>.
+        Önceki günden kalan veya listeden çıkarılmış siparişleri takip edebilmeniz için bu kayıtlar korunmuş ve silinmemiştir.
+      </span>
+    </div>
+  }
+
+  <div class="overflow-x-auto max-h-[160px]" [class.bg-white]="section === 'missing'">
+    @if (items.length === 0) {
+      <div class="p-4 text-center text-zinc-400 text-xs italic">
+        @if (section === 'new') {
+          Bu listede yeni eklenecek bir kayıt tespit edilmedi.
+        } @else if (section === 'duplicate') {
+          Bu listede mevcut olan bir kayıt tespit edilmedi.
+        } @else {
+          Son listede bulunmayan hiçbir aktif kayıt bulunmuyor. Her şey eksiksiz!
+        }
+      </div>
+    } @else {
+      <table class="w-full text-left text-[11px] border-collapse">
+        <thead>
+          <tr class="bg-zinc-50 border-b border-zinc-200 text-[9px] text-zinc-500 font-bold uppercase font-mono">
+            <th class="p-2 pl-4">ID</th>
+            <th class="p-2">ALICI / KİŞİ</th>
+            <th class="p-2">SEVKİYAT ADRESİ</th>
+            <th class="p-2">{{ section === 'missing' ? 'ÖNCELİK / TARİH' : 'EK TARİHİ' }}</th>
+            <th class="p-2">ÖDEME DURUMU</th>
+            <th class="p-2 text-center">
+              {{ section === 'new' ? 'TESLİMAT DURUMU' : section === 'duplicate' ? 'YENİ TESLİMAT DURUMU' : 'GÜNCEL DURUMU (KORUNAN)' }}
+            </th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-zinc-100">
+          @for (item of items; track item.id) {
+            <tr class="hover:bg-zinc-50/50"
+                [class.bg-blue-50/5]="section === 'duplicate'"
+                [class.bg-amber-50/5]="section === 'missing'">
+              <td class="p-2 pl-4 font-mono"
+                  [class.font-black]="section === 'new'" [class.text-emerald-700]="section === 'new'" [class.bg-emerald-50/10]="section === 'new'"
+                  [class.font-bold]="section !== 'new'" [class.text-blue-800]="section === 'duplicate'"
+                  [class.text-amber-800]="section === 'missing'" [class.bg-amber-50/10]="section === 'missing'">
+                {{ item.id.replace('exp_', '') }}
+              </td>
+              <td class="p-2 font-bold text-zinc-800">{{ item.driverName }}</td>
+              <td class="p-2 max-w-[180px] truncate text-zinc-600" [title]="item.destination">
+                @if (section === 'new') {
+                  <div class="flex items-center gap-1">
+                    @if (shipments.isInternationalShipment(item)) {
+                      <span class="text-[9px] bg-purple-50 text-purple-700 px-1 py-0.2 rounded font-black">INT</span>
+                    } @else {
+                      <span class="text-[9px] bg-blue-50 text-blue-700 px-1 py-0.2 rounded font-black">TR</span>
+                    }
+                    <span>{{ item.destination }}</span>
+                  </div>
+                } @else {
+                  {{ item.destination }}
+                }
+              </td>
+              <td class="p-2 font-mono text-zinc-500">{{ item.estimatedDeliveryDate }}</td>
+              <td class="p-2"><span class="px-1.5 py-0.5 bg-zinc-100 rounded text-[9px] font-medium text-zinc-700">{{ item.carrierName }}</span></td>
+              <td class="p-2 text-center">
+                <span class="px-2 py-0.5 rounded-full text-[9px] font-black uppercase border"
+                      [class.bg-amber-50]="section === 'new'" [class.text-amber-800]="section === 'new'" [class.border-amber-200]="section === 'new'"
+                      [class.bg-blue-100]="section === 'duplicate'" [class.text-blue-900]="section === 'duplicate'" [class.border-blue-200]="section === 'duplicate'"
+                      [class.bg-indigo-100]="section === 'missing'" [class.text-indigo-800]="section === 'missing'" [class.border-indigo-200]="section === 'missing'">
+                  {{ item.status }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+</div>

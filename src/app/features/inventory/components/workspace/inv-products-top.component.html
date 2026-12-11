@@ -1,0 +1,148 @@
+<div class="flex flex-col gap-3.5">
+  <!-- TAKİP & STOK HATIRLATICILARI -->
+  <section class="rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50/90 via-orange-50/40 to-amber-50/80 px-4 py-3 flex flex-col gap-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <div class="flex items-center gap-1.5 text-amber-950 font-bold text-xs mr-1">
+          <mat-icon class="text-[17px] text-amber-600">warning_amber</mat-icon>
+          <span>Takip & Stok Hatırlatıcıları</span>
+        </div>
+        <button type="button" (click)="filter.set('all')"
+                [class.bg-white]="filter() === 'all'" [class.shadow-2xs]="filter() === 'all'"
+                class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold text-amber-900 hover:bg-white/80 cursor-pointer">
+          Tümü ({{ counts().all }})
+        </button>
+        <button type="button" (click)="filter.set('critical')"
+                [class.bg-white]="filter() === 'critical'" [class.shadow-2xs]="filter() === 'critical'"
+                class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium text-amber-900 hover:bg-white/80 cursor-pointer">
+          Kritik ({{ counts().critical }})
+        </button>
+        <button type="button" (click)="filter.set('out')"
+                [class.bg-white]="filter() === 'out'" [class.shadow-2xs]="filter() === 'out'"
+                class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium text-rose-800 hover:bg-white/80 cursor-pointer">
+          Tükenen ({{ counts().out }})
+        </button>
+        <button type="button" (click)="filter.set('movement')"
+                [class.bg-white]="filter() === 'movement'" [class.shadow-2xs]="filter() === 'movement'"
+                class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium text-emerald-800 hover:bg-white/80 cursor-pointer">
+          Son Hareketler ({{ counts().movement }})
+        </button>
+      </div>
+      <button type="button" (click)="openAllAlerts()"
+              class="text-[11px] font-semibold text-amber-900 hover:underline cursor-pointer flex items-center gap-0.5 whitespace-nowrap">
+        <span>Tüm Uyarıları Yönet</span>
+        <mat-icon class="text-[14px]">arrow_forward</mat-icon>
+      </button>
+    </div>
+
+    @if (visibleReminders().length > 0) {
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+        @for (card of visibleReminders(); track card.id) {
+          <div class="bg-white/95 rounded-xl border border-amber-200/80 px-3 py-2 flex items-center justify-between gap-2 shadow-2xs">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-slate-900 truncate">{{ card.title }}</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[9px] font-semibold border shrink-0"
+                      [class.bg-rose-50]="card.badgeTone === 'rose'" [class.text-rose-700]="card.badgeTone === 'rose'" [class.border-rose-200]="card.badgeTone === 'rose'"
+                      [class.bg-amber-50]="card.badgeTone === 'amber'" [class.text-amber-800]="card.badgeTone === 'amber'" [class.border-amber-200]="card.badgeTone === 'amber'"
+                      [class.bg-emerald-50]="card.badgeTone === 'emerald'" [class.text-emerald-700]="card.badgeTone === 'emerald'" [class.border-emerald-200]="card.badgeTone === 'emerald'"
+                      [class.bg-sky-50]="card.badgeTone === 'sky'" [class.text-sky-700]="card.badgeTone === 'sky'" [class.border-sky-200]="card.badgeTone === 'sky'">
+                  {{ card.badgeLabel }}
+                </span>
+              </div>
+              <div class="text-[10px] text-slate-500 truncate mt-0.5">{{ card.subtitle }}</div>
+            </div>
+            <button type="button" (click)="handleReminderAction(card)"
+                    class="px-2.5 py-1 rounded-lg bg-amber-100/80 hover:bg-amber-200/80 text-amber-950 text-[10px] font-semibold whitespace-nowrap shrink-0 cursor-pointer">
+              {{ card.actionLabel }}
+            </button>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="text-[11px] text-amber-800/80">Seçili kategoride aktif stok uyarısı veya hareket hatırlatması bulunmuyor.</div>
+    }
+  </section>
+
+  <!-- 6-CARD KPI STRIP WITH SPARKLINES -->
+  <section class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-2.5 text-xs">
+    <div class="p-3.5 rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col justify-between gap-1.5">
+      <div class="flex items-center justify-between text-[11px] font-medium text-slate-500">
+        <span>Toplam Ürün</span>
+        <mat-icon class="text-[15px] text-slate-400">inventory_2</mat-icon>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ dash.kpiOverview().totalSkus | number }}</span>
+        <svg viewBox="0 0 64 24" class="w-12 h-5 shrink-0" aria-hidden="true"><path [attr.d]="skuSpark()" fill="none" stroke="#64748b" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+
+    <div class="p-3.5 rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col justify-between gap-1.5">
+      <div class="flex items-center justify-between text-[11px] font-medium text-slate-500">
+        <span>Kullanılabilir Stok</span>
+        <mat-icon class="text-[15px] text-sky-500">check_circle_outline</mat-icon>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ dash.kpiOverview().totalAvailableUnits | number }}</span>
+        <svg viewBox="0 0 64 24" class="w-12 h-5 shrink-0" aria-hidden="true"><path [attr.d]="availSpark()" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+
+    @if (dash.kpiOverview().totalValue > 0) {
+      <div class="p-3.5 rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col justify-between gap-1.5">
+        <div class="flex items-center justify-between text-[11px] font-medium text-slate-500">
+          <span>Stok Değeri</span>
+          <mat-icon class="text-[15px] text-indigo-500">payments</mat-icon>
+        </div>
+        <div class="flex items-end justify-between gap-2">
+          <span class="text-lg font-bold font-mono tabular-nums text-slate-950 whitespace-nowrap">{{ formattedValue() }}</span>
+          <svg viewBox="0 0 64 24" class="w-12 h-5 shrink-0" aria-hidden="true"><path [attr.d]="inSpark()" fill="none" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    } @else {
+      <div class="p-3.5 rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col justify-between gap-1.5">
+        <div class="flex items-center justify-between text-[11px] font-medium text-slate-500">
+          <span>Kayıtlı Hareket</span>
+          <mat-icon class="text-[15px] text-indigo-500">swap_horiz</mat-icon>
+        </div>
+        <div class="flex items-end justify-between gap-2">
+          <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ totalMovements() | number }}</span>
+          <svg viewBox="0 0 64 24" class="w-12 h-5 shrink-0" aria-hidden="true"><path [attr.d]="inSpark()" fill="none" stroke="#6366f1" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+      </div>
+    }
+
+    <div class="p-3.5 rounded-2xl border border-rose-200/80 bg-gradient-to-br from-rose-50/70 to-white shadow-2xs flex flex-col justify-between gap-1.5">
+      <div class="flex items-center justify-between text-[11px] font-semibold text-rose-700">
+        <span>Düşük / Tükenen</span>
+        <mat-icon class="text-[15px] text-rose-500">warning_amber</mat-icon>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-rose-700">{{ dash.kpiOverview().lowStockCount }} / {{ dash.kpiOverview().outOfStockCount }}</span>
+        <svg viewBox="0 0 64 24" class="w-12 h-5 shrink-0" aria-hidden="true"><path [attr.d]="critSpark()" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+
+    <div class="p-3.5 rounded-2xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50/70 to-white shadow-2xs flex flex-col justify-between gap-1.5">
+      <div class="flex items-center justify-between text-[11px] font-semibold text-emerald-700">
+        <span>Toplam Giriş</span>
+        <mat-icon class="text-[15px] text-emerald-600">south_west</mat-icon>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-emerald-700">+{{ totalIn() | number }}</span>
+        <svg viewBox="0 0 64 24" class="w-12 h-5 shrink-0" aria-hidden="true"><path [attr.d]="inSpark()" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+
+    <div class="p-3.5 rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col justify-between gap-1.5">
+      <div class="flex items-center justify-between text-[11px] font-medium text-slate-600">
+        <span>Toplam Çıkış / Fire</span>
+        <mat-icon class="text-[15px] text-rose-500">north_east</mat-icon>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-slate-900">-{{ totalOut() | number }}</span>
+        <svg viewBox="0 0 64 24" class="w-12 h-5 shrink-0" aria-hidden="true"><path [attr.d]="outSpark()" fill="none" stroke="#ef4444" stroke-width="1.8" stroke-linecap="round"/></svg>
+      </div>
+    </div>
+  </section>
+</div>

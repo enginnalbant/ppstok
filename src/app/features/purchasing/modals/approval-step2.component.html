@@ -1,0 +1,72 @@
+<div class="flex flex-col gap-5">
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
+      <span class="text-[11px] font-semibold text-slate-500 block">Proje Ön-Maliyeti</span>
+      <span class="font-mono font-bold text-lg text-slate-900 tabular-nums block mt-1.5">{{ planned.getPlannedOrderTotal(approval.activeApprovalGroup()!) | number:'1.0-2' }} {{ approval.activeApprovalGroup()?.currency }}</span>
+      <div class="text-[11px] text-slate-400 mt-1">Bütçe tahmini</div>
+    </div>
+
+    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
+      <span class="text-[11px] font-semibold text-slate-500 block">Optimize Maliyet</span>
+      <span class="font-mono font-bold text-lg text-indigo-700 tabular-nums block mt-1.5">{{ approval.getSelectedApprovalTotal() | number:'1.0-2' }} {{ approval.activeApprovalGroup()?.currency }}</span>
+      <div class="text-[11px] text-slate-400 mt-1">Seçili teklifler toplamı</div>
+    </div>
+
+    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
+      <span class="text-[11px] font-semibold text-slate-500 block">Elde Edilen Tasarruf</span>
+      <span class="font-mono font-bold text-lg text-emerald-700 tabular-nums block mt-1.5">{{ (planned.getPlannedOrderTotal(approval.activeApprovalGroup()!) - approval.getSelectedApprovalTotal()) | number:'1.0-2' }} {{ approval.activeApprovalGroup()?.currency }}</span>
+      <div class="text-[11px] text-slate-400 mt-1">Net finansal avantaj</div>
+    </div>
+
+    <div class="bg-white p-4 rounded-2xl border border-slate-200/80 shadow-2xs">
+      <span class="text-[11px] font-semibold text-slate-500 block">Tasarruf Oranı</span>
+      <span class="font-mono font-bold text-lg text-emerald-700 tabular-nums block mt-1.5">%{{ approval.getApprovalPotentialSavingsPercent() | number:'1.1-1' }}</span>
+      <div class="text-[11px] text-slate-400 mt-1">Optimize karar kazanımı</div>
+    </div>
+  </div>
+
+  <div class="bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs">
+    <h3 class="font-semibold text-slate-900 text-sm mb-4">Kalem Bazlı Teklif Dağılımı</h3>
+    <div class="space-y-4">
+      @for (item of approval.activeApprovalGroup()?.items; track item.id) {
+        <div class="p-4 bg-slate-50/70 border border-slate-200/70 rounded-xl">
+          <div class="flex flex-wrap justify-between items-center gap-2 mb-3">
+            <span class="font-semibold text-slate-900 text-xs">{{ item.productName }}</span>
+            <span class="text-xs text-slate-500 font-mono tabular-nums">Miktar: {{ item.quantity }} Adet</span>
+          </div>
+
+          <div class="space-y-2.5">
+            @for (q of item.quotes; track $index) {
+              @let isSelected = approval.selectedQuotes()[item.id] === $index;
+              <div class="flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-3">
+                <div class="w-36 text-xs font-medium text-slate-700 truncate shrink-0">{{ q.supplier }}</div>
+                <div class="flex-1 bg-slate-100 h-7 rounded-lg overflow-hidden relative border border-slate-200/60">
+                  <div class="h-full rounded-lg transition-all duration-300"
+                       [class.bg-emerald-600]="isSelected" [class.bg-slate-200]="!isSelected"
+                       [style.width.%]="q.price < 500 ? q.price / 5 : 85"></div>
+                  <span class="absolute inset-y-0 left-3 flex items-center text-[11px] font-mono font-semibold tabular-nums"
+                        [class.text-white]="isSelected" [class.text-slate-800]="!isSelected">
+                    {{ q.price | number:'1.2-2' }} {{ approval.activeApprovalGroup()?.currency }}
+                  </span>
+                </div>
+                <div class="w-20 shrink-0 flex items-center justify-end">
+                  @if (isSelected) {
+                    <span class="text-emerald-700 font-semibold text-xs inline-flex items-center gap-1">
+                      <mat-icon class="text-[15px]">check_circle</mat-icon>
+                      Seçili
+                    </span>
+                  } @else {
+                    <button type="button" (click)="approval.selectQuoteForItem(item.id, $index)"
+                            class="px-2.5 py-1 text-[11px] bg-white border border-slate-200 hover:border-emerald-300 hover:text-emerald-700 rounded-lg text-slate-600 font-semibold cursor-pointer transition-colors">
+                      Seç
+                    </button>
+                  }
+                </div>
+              </div>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  </div>
+</div>

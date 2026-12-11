@@ -1,0 +1,105 @@
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+  <form (ngSubmit)="addWarehouse()" class="rounded-2xl border border-slate-200/80 bg-white shadow-2xs p-4 flex flex-col gap-3">
+    <div class="flex items-center gap-2">
+      <span class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200/70 text-emerald-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[15px]">add_business</mat-icon>
+      </span>
+      <div>
+        <h3 class="text-xs font-bold text-slate-900">Yeni Depo Tanımla</h3>
+        <p class="text-[11px] text-slate-500">Fiziksel veya saha deposunu kapasitesiyle kaydedin.</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+      <div>
+        <label class="block text-[10px] font-semibold text-slate-500 mb-1">Depo Kodu</label>
+        <input name="whCode" [ngModel]="whCode()" (ngModelChange)="whCode.set($event)" placeholder="WH-03"
+               class="w-full px-2.5 py-2 text-xs font-mono rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+      </div>
+      <div>
+        <label class="block text-[10px] font-semibold text-slate-500 mb-1">Depo Adı</label>
+        <input name="whName" [ngModel]="whName()" (ngModelChange)="whName.set($event)" placeholder="Üretim Deposu"
+               class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+      </div>
+      <div class="col-span-2 sm:col-span-1">
+        <label class="block text-[10px] font-semibold text-slate-500 mb-1">Kapasite</label>
+        <input name="whCap" type="number" [ngModel]="whCapacity()" (ngModelChange)="whCapacity.set(+$event)" placeholder="2000"
+               class="w-full px-2.5 py-2 text-xs font-mono tabular-nums rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+      </div>
+    </div>
+    <div class="flex flex-wrap items-end gap-2">
+      <div class="flex-1 min-w-[160px]">
+        <label class="block text-[10px] font-semibold text-slate-500 mb-1">Adres / Saha Notu</label>
+        <input name="whAddr" [ngModel]="whAddress()" (ngModelChange)="whAddress.set($event)" placeholder="B Blok, Giriş Kat"
+               class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+      </div>
+      <button type="submit"
+              class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xs cursor-pointer whitespace-nowrap shrink-0 flex items-center gap-1">
+        <mat-icon class="text-[15px]">add</mat-icon><span>Depo Ekle</span>
+      </button>
+    </div>
+  </form>
+
+  <form (ngSubmit)="addLocation()" class="rounded-2xl border border-slate-200/80 bg-white shadow-2xs p-4 flex flex-col gap-3">
+    <div class="flex items-center gap-2">
+      <span class="w-7 h-7 rounded-lg bg-indigo-50 border border-indigo-200/70 text-indigo-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[15px]">shelves</mat-icon>
+      </span>
+      <div>
+        <h3 class="text-xs font-bold text-slate-900">İç İçe Konum / Raf Ekle</h3>
+        <p class="text-[11px] text-slate-500">Bölge, koridor, raf ve göz hiyerarşisini genişletin.</p>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+      <div>
+        <label class="block text-[10px] font-semibold text-slate-500 mb-1">Depo</label>
+        <select name="lWh" [ngModel]="locWarehouseId()" (ngModelChange)="locWarehouseId.set($event)"
+                class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+          @for (w of engine.warehouses(); track w.id) { <option [value]="w.id">{{ w.name }}</option> }
+        </select>
+      </div>
+      <div>
+        <label class="block text-[10px] font-semibold text-slate-500 mb-1">Üst Konum</label>
+        <select name="lParent" [ngModel]="locParentId()" (ngModelChange)="locParentId.set($event)"
+                class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+          <option value="">Kök Konum</option>
+          @for (l of engine.locations(); track l.id) { <option [value]="l.id">{{ l.pathString }}</option> }
+        </select>
+      </div>
+      <div>
+        <label class="block text-[10px] font-semibold text-slate-500 mb-1">Konum Tipi</label>
+        <select name="lType" [ngModel]="locType()" (ngModelChange)="locType.set($event)"
+                class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+          <option value="zone">Bölge (Zone)</option>
+          <option value="aisle">Koridor (Aisle)</option>
+          <option value="rack">Raf Bloğu (Rack)</option>
+          <option value="shelf">Raf (Shelf)</option>
+          <option value="bin">Göz (Bin)</option>
+          <option value="staging">Kabul / Sevk</option>
+        </select>
+      </div>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 items-end">
+      <div>
+        <label class="block text-[10px] font-semibold text-slate-500 mb-1">Konum Kodu</label>
+        <input name="lCode" [ngModel]="locCode()" (ngModelChange)="locCode.set($event)" placeholder="A2-R1"
+               class="w-full px-2.5 py-2 text-xs font-mono rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+      </div>
+      <div>
+        <label class="block text-[10px] font-semibold text-slate-500 mb-1">Konum Adı</label>
+        <input name="lName" [ngModel]="locName()" (ngModelChange)="locName.set($event)" placeholder="Raf A2"
+               class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+      </div>
+      <div class="flex items-end gap-1.5">
+        <div class="flex-1">
+          <label class="block text-[10px] font-semibold text-slate-500 mb-1">Kapasite</label>
+          <input name="lCap" type="number" [ngModel]="locCapacity()" (ngModelChange)="locCapacity.set(+$event)" placeholder="500"
+                 class="w-full px-2.5 py-2 text-xs font-mono tabular-nums rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+        </div>
+        <button type="submit"
+                class="px-3.5 py-2 text-xs font-semibold rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xs cursor-pointer whitespace-nowrap shrink-0">
+          Ekle
+        </button>
+      </div>
+    </div>
+  </form>
+</div>

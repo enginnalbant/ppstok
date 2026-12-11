@@ -1,0 +1,139 @@
+@let sel = statement();
+@let ourAbsBalance = Math.abs(sel.totalBalance || 0);
+@let supplierBalInput = mutabakat.mutabakatSupplierBalance() ?? ourAbsBalance;
+@let netMutabakatDiff = Math.abs(ourAbsBalance - Math.abs(supplierBalInput));
+
+<div class="flex flex-col gap-4">
+  <!-- HESAP MUTABAKATI KARTI -->
+  <div class="rounded-2xl border border-slate-200/80 bg-white shadow-2xs p-4 flex flex-col gap-3.5">
+    <div class="flex items-center justify-between gap-2 border-b border-slate-100 pb-2.5">
+      <div class="flex items-center gap-2">
+        <span class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200/70 text-emerald-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">verified</mat-icon>
+        </span>
+        <h5 class="text-sm font-bold text-slate-900">Hesap Mutabakatı</h5>
+      </div>
+      @if (sel.mutabakatRecord) {
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold border"
+              [class.bg-emerald-50]="sel.mutabakatRecord.status === 'MUTABIK'" [class.text-emerald-700]="sel.mutabakatRecord.status === 'MUTABIK'" [class.border-emerald-200]="sel.mutabakatRecord.status === 'MUTABIK'"
+              [class.bg-rose-50]="sel.mutabakatRecord.status !== 'MUTABIK'" [class.text-rose-700]="sel.mutabakatRecord.status !== 'MUTABIK'" [class.border-rose-200]="sel.mutabakatRecord.status !== 'MUTABIK'">
+          {{ sel.mutabakatRecord.status }}
+        </span>
+      }
+    </div>
+
+    <div class="p-3 rounded-xl border flex items-center gap-2.5 text-xs"
+         [class.bg-rose-50/70]="sel.dueCount > 0" [class.border-rose-200]="sel.dueCount > 0" [class.text-rose-900]="sel.dueCount > 0"
+         [class.bg-emerald-50/70]="sel.dueCount === 0" [class.border-emerald-200]="sel.dueCount === 0" [class.text-emerald-900]="sel.dueCount === 0">
+      <mat-icon class="text-[18px] shrink-0" [class.text-rose-600]="sel.dueCount > 0" [class.text-emerald-600]="sel.dueCount === 0">
+        {{ sel.dueCount > 0 ? 'priority_high' : 'done_all' }}
+      </mat-icon>
+      <div>
+        <div class="font-bold">{{ sel.dueCount > 0 ? 'Ödeme Gecikmesi Mevcut' : 'Vade Durumu Mutabık' }}</div>
+        <div class="text-[11px] opacity-80">{{ sel.dueCount > 0 ? (sel.dueCount + ' kalemin vadesi geçti') : 'Geciken ödeme kaydı bulunmuyor' }}</div>
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-3 text-xs">
+      <div class="flex justify-between items-center py-1.5 px-3 rounded-xl bg-slate-50/80 border border-slate-200/70">
+        <span class="text-slate-500 font-medium">Bizde Gözüken</span>
+        <span class="font-bold text-slate-950 font-mono tabular-nums">₺{{ ourAbsBalance | number:'1.2-2' }}</span>
+      </div>
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Cari Bildirimi (₺)</label>
+        <input type="number" step="0.01" [value]="supplierBalInput"
+               (input)="mutabakat.mutabakatSupplierBalance.set($any($event.target).value === '' ? 0 : +$any($event.target).value)"
+               class="w-full px-3 py-2 bg-slate-50/50 border border-slate-200 rounded-xl text-xs font-bold text-slate-900 font-mono tabular-nums outline-none focus:border-emerald-500 focus:bg-white">
+      </div>
+      <div>
+        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Mutabakat Notu</label>
+        <input type="text" [value]="mutabakat.mutabakatNotesInput()"
+               (input)="mutabakat.mutabakatNotesInput.set($any($event.target).value)"
+               placeholder="Örn: Fatura farkı inceleniyor..."
+               class="w-full px-3 py-2 bg-slate-50/50 border border-slate-200 rounded-xl text-xs text-slate-900 outline-none focus:border-emerald-500 focus:bg-white">
+      </div>
+      <div class="flex justify-between items-center pt-2 border-t border-slate-100">
+        <span class="font-semibold text-slate-600">Net Fark</span>
+        <span class="text-lg font-bold font-mono tabular-nums" [class.text-emerald-700]="netMutabakatDiff < 0.01" [class.text-rose-700]="netMutabakatDiff >= 0.01">
+          ₺{{ netMutabakatDiff | number:'1.2-2' }}
+        </span>
+      </div>
+      @if (sel.mutabakatRecord) {
+        <div class="text-[11px] text-slate-400 font-mono">Son kayıt: {{ sel.mutabakatRecord.updateDate }}</div>
+      }
+    </div>
+
+    <div class="flex flex-col gap-2 pt-1">
+      <button type="button" (click)="mutabakat.saveCariMutabakat(sel)"
+              class="w-full py-2 px-3.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-semibold shadow-xs cursor-pointer">
+        Mutabakatı Kaydet
+      </button>
+      <button type="button" (click)="mutabakat.printCariMutabakat(sel)"
+              class="w-full py-2 px-3.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer">
+        Mutabakat Mektubu Hazırla
+      </button>
+    </div>
+  </div>
+
+  <!-- AKILLI ÖDEME TAKVİMİ -->
+  <div class="rounded-2xl border border-slate-200/80 bg-white shadow-2xs p-4 flex flex-col gap-3">
+    <div class="flex items-center gap-2">
+      <span class="w-7 h-7 rounded-lg bg-amber-50 border border-amber-200/70 text-amber-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[15px]">event_note</mat-icon>
+      </span>
+      <h5 class="text-sm font-bold text-slate-900">Akıllı Ödeme Takvimi</h5>
+    </div>
+
+    <div class="p-3 rounded-xl bg-slate-50/80 border border-slate-200/70 flex flex-col gap-1">
+      <div class="flex justify-between items-center text-[11px]">
+        <span class="text-slate-500">{{ sel.nextDueInfo.dueDate ? 'Yaklaşan Vade' : 'Vade Durumu' }}</span>
+        <span class="font-mono font-semibold" [class.text-rose-600]="sel.nextDueInfo.dueDate" [class.text-slate-400]="!sel.nextDueInfo.dueDate">
+          {{ sel.nextDueInfo.dueDate ? (sel.nextDueInfo.dueDate | date:'dd.MM.yyyy') : 'Kayıt yok' }}
+        </span>
+      </div>
+      <div class="flex justify-between items-end">
+        <span class="text-xs font-semibold text-slate-800">{{ sel.nextDueInfo.dueDate ? 'Ödeme Tutarı' : 'Açık Bakiye' }}</span>
+        <span class="text-base font-bold text-slate-950 font-mono tabular-nums">₺{{ (sel.nextDueInfo.amount || ourAbsBalance) | number:'1.2-2' }}</span>
+      </div>
+    </div>
+
+    <p class="text-[11px] text-slate-500 leading-relaxed">
+      {{ sel.nextDueInfo.avgPaymentDays > 0 ? ('Ortalama ödeme vadesi: ' + sel.nextDueInfo.avgPaymentDays + ' gün.') : 'Ortalama vade hesaplanacak hareket henüz oluşmamıştır.' }}
+    </p>
+
+    <button type="button" (click)="mutabakat.addCariPaymentToCalendar(sel, host())"
+            class="w-full py-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-900 text-xs font-semibold cursor-pointer">
+      Takvime Ekle
+    </button>
+  </div>
+
+  <!-- SİPARİŞ & TESLİMAT TAKİBİ -->
+  <div class="rounded-2xl border border-slate-200/80 bg-white shadow-2xs p-4 flex flex-col gap-3">
+    <div class="flex items-center gap-2">
+      <span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200/70 text-sky-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[15px]">compare_arrows</mat-icon>
+      </span>
+      <h5 class="text-sm font-bold text-slate-900">Sipariş & Teslimat Takibi</h5>
+    </div>
+    <div class="flex flex-col gap-1.5 text-xs">
+      <div class="flex justify-between items-center">
+        <span class="text-slate-500">Toplam Sipariş</span>
+        <span class="font-mono font-bold text-slate-900">{{ sel.allOrders.length }} Adet</span>
+      </div>
+      <div class="flex justify-between items-center">
+        <span class="text-slate-500">Açık / Eksik Teslimat</span>
+        <span class="font-mono font-bold text-rose-700">{{ sel.openOrders.length }} Sipariş</span>
+      </div>
+    </div>
+    @if (sel.openOrders.length > 0) {
+      <div class="flex flex-col gap-1.5 pt-2 border-t border-slate-100">
+        @for (order of sel.openOrders.slice(0, 3); track order.id) {
+          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-50 border border-slate-200/70 text-[11px] font-mono">
+            <span class="font-semibold text-slate-800">{{ order.orderNo }}</span>
+            <span class="text-slate-500">{{ order.date }}</span>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</div>

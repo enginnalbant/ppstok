@@ -1,0 +1,56 @@
+@if (planning.isReminderModalOpen()) {
+  <div class="fixed inset-0 z-50 bg-zinc-950/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-zinc-200 shadow-2xl max-w-md w-full overflow-hidden animate-in zoom-in-95 duration-200">
+      <div class="bg-zinc-950 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <mat-icon class="text-amber-400">add_alarm</mat-icon>
+          <h4 class="font-display font-bold text-xs uppercase tracking-wide">Yeni Hatırlatıcı Kur</h4>
+        </div>
+        <button (click)="planning.isReminderModalOpen.set(false)" class="text-white/60 hover:text-white cursor-pointer">
+          <mat-icon class="text-sm">close</mat-icon>
+        </button>
+      </div>
+
+      <div class="p-5 flex flex-col gap-4">
+        <div class="flex flex-col gap-1 text-zinc-900">
+          <label class="text-[9.5px] font-black uppercase tracking-wider text-zinc-500">Hatırlatıcı Başlığı</label>
+          <input [value]="planning.reminderFormTitle()"
+                 (input)="planning.reminderFormTitle.set($any($event.target).value)"
+                 type="text" placeholder="Örn: Fason sevk kalite kontrol denetimi"
+                 class="px-3 py-2 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div class="flex flex-col gap-1 text-zinc-900">
+            <label class="text-[9.5px] font-black uppercase tracking-wider text-zinc-500">Tarih</label>
+            <input [value]="planning.reminderFormDate()"
+                   (input)="planning.reminderFormDate.set($any($event.target).value)"
+                   type="date"
+                   class="px-3 py-2 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+          </div>
+          <div class="flex flex-col gap-1 text-zinc-900">
+            <label class="text-[9.5px] font-black uppercase tracking-wider text-zinc-500">Saat</label>
+            <input [value]="planning.reminderFormTime()"
+                   (input)="planning.reminderFormTime.set($any($event.target).value)"
+                   type="time"
+                   class="px-3 py-2 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1 text-zinc-900">
+          <label class="text-[9.5px] font-black uppercase tracking-wider text-zinc-500 font-sans">Detaylı Notlar</label>
+          <textarea [value]="planning.reminderFormNotes()"
+                    (input)="planning.reminderFormNotes.set($any($event.target).value)"
+                    placeholder="Varsa ek notlar, hatırlama açıklaması..."
+                    rows="3"
+                    class="px-3 py-2 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950"></textarea>
+        </div>
+      </div>
+
+      <div class="p-5 bg-zinc-50 border-t border-zinc-200 flex justify-end gap-2">
+        <button (click)="planning.isReminderModalOpen.set(false)" class="px-4 py-2 border border-zinc-200 hover:bg-zinc-200 rounded-xl text-xs font-bold text-zinc-600 transition-colors cursor-pointer">Vazgeç</button>
+        <button (click)="planning.saveReminder()" [disabled]="!planning.reminderFormTitle().trim()" class="px-5 py-2 bg-zinc-950 hover:bg-zinc-800 disabled:bg-zinc-200 disabled:text-zinc-400 disabled:cursor-not-allowed text-white font-bold text-xs rounded-xl shadow-sm transition-all cursor-pointer">Hatırlatıcıyı Kaydet</button>
+      </div>
+    </div>
+  </div>
+}

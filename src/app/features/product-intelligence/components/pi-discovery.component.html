@@ -1,0 +1,53 @@
+<div class="space-y-4">
+  <div class="bg-white border border-slate-200 rounded-xl p-4 flex flex-wrap items-center justify-between gap-2">
+    <div>
+      <h3 class="text-sm font-semibold text-slate-900">Artımlı Ürün Ailesi Keşfi ve Gereklilik Analizi</h3>
+      <p class="text-xs text-slate-500 mt-0.5">
+        Keşif ve kategori oluşturma ayrı kararlardır; tekil aykırı (outlier) ürünler için otomatik kategori açılmaz.
+      </p>
+    </div>
+    <span class="font-mono text-xs text-slate-600 tabular-nums">{{ pi.discoveredFamilies().length }} küme</span>
+  </div>
+
+  <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase">
+            <th class="py-2.5 px-3">Ürün Ailesi · Kimlik</th>
+            <th class="py-2.5 px-3">Alt Tip</th>
+            <th class="py-2.5 px-3 text-right">Ürün</th>
+            <th class="py-2.5 px-3 text-right">Tutarlılık</th>
+            <th class="py-2.5 px-3">Gereklilik Kararı</th>
+            <th class="py-2.5 px-3 text-right">Kontrollü Öneri</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (fam of pi.discoveredFamilies(); track fam.familyKey) {
+            <tr class="hover:bg-slate-50/70">
+              <td class="py-2.5 px-3">
+                <div class="font-semibold text-slate-900">{{ fam.familyName }} · {{ fam.productIdentity }}</div>
+                <div class="text-[11px] text-slate-500 truncate max-w-md">{{ fam.memberNames.join(', ') }}</div>
+              </td>
+              <td class="py-2.5 px-3 text-slate-700">{{ fam.subtype || 'Genel' }}</td>
+              <td class="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-slate-900">{{ fam.memberIds.length }}</td>
+              <td class="py-2.5 px-3 text-right font-mono tabular-nums text-emerald-700">%{{ (fam.coherenceScore * 100).toFixed(0) }}</td>
+              <td class="py-2.5 px-3">
+                <span class="font-mono text-[10.5px] font-semibold px-2 py-0.5 rounded"
+                      [class]="fam.isOutlier ? 'bg-amber-50 text-amber-700' : fam.shouldCreateCategory ? 'bg-teal-50 text-teal-800' : 'bg-slate-100 text-slate-700'">
+                  {{ fam.necessityVerdict }}
+                </span>
+              </td>
+              <td class="py-2.5 px-3 text-right">
+                <button type="button" (click)="proposeFromFamily(fam)" [disabled]="fam.isOutlier"
+                        class="px-2.5 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-40 text-slate-700 font-semibold cursor-pointer">
+                  Kategori Öner
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

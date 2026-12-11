@@ -1,0 +1,96 @@
+@let stats = cari.cariAnalizSummary();
+<div class="flex flex-col gap-3.5">
+  <!-- TEDARİK PERFORMANS & RİSK UYARILARI -->
+  <section class="rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50/90 via-orange-50/40 to-amber-50/80 px-4 py-3 flex flex-col gap-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 text-amber-950 font-bold text-xs">
+        <mat-icon class="text-[17px] text-amber-600">insights</mat-icon>
+        <span>Tedarikçi Performans & OTIF Uyarıları ({{ stats.lowPerfVendors.length }})</span>
+      </div>
+      <span class="text-[11px] font-mono tabular-nums text-amber-900/80">Bağımlılık Oranı: %{{ stats.dependencyRatio }} · {{ stats.totalCount }} Cari</span>
+    </div>
+
+    @if (stats.lowPerfVendors.length > 0) {
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+        @for (v of stats.lowPerfVendors.slice(0, 3); track v.cariId) {
+          <div class="bg-white/95 rounded-xl border border-amber-200/80 px-3 py-2 flex items-center justify-between gap-2 shadow-2xs">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-slate-900 truncate">{{ v.cariName }}</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[9px] font-semibold border bg-rose-50 text-rose-700 border-rose-200 shrink-0">OTIF %{{ v.otifScore }}</span>
+              </div>
+              <div class="text-[10px] text-slate-500 truncate mt-0.5">Ortalama {{ v.avgDelay }} gün gecikme · {{ v.orderCount }} sipariş</div>
+            </div>
+            <button type="button" (click)="movements.viewCariMovementsById(v.cariId)"
+                    class="px-2.5 py-1 rounded-lg bg-amber-100/80 hover:bg-amber-200/80 text-amber-950 text-[10px] font-semibold whitespace-nowrap shrink-0 cursor-pointer">
+              Ekstre
+            </button>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="text-[11px] text-amber-800/80">OTIF başarı oranı kritik eşiğin altında kalan tedarikçi bulunmuyor.</div>
+    }
+  </section>
+
+  <!-- 4-CARD KPI STRIP -->
+  <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
+    <div class="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col justify-between gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold text-slate-700">Analiz Edilen Cari</span>
+        <span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200/70 text-sky-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">donut_large</mat-icon>
+        </span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ stats.totalCount | number }}</span>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="ordSpark()" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="text-[11px] text-slate-500">Bağımlılık yoğunlaşma oranı: %{{ stats.dependencyRatio }}</div>
+    </div>
+
+    <div class="p-4 rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50/50 to-white shadow-2xs flex flex-col justify-between gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold text-emerald-800">Ortalama OTIF Başarısı</span>
+        <span class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">verified</mat-icon>
+        </span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-emerald-700">%{{ stats.avgOtif }}</span>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="otifSpark()" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="text-[11px]" [class.text-emerald-700]="stats.avgOtif >= 85" [class.text-amber-700]="stats.avgOtif < 85 && stats.avgOtif >= 70" [class.text-rose-700]="stats.avgOtif < 70">
+        {{ stats.avgOtif >= 85 ? 'Mükemmel teslimat performansı' : stats.avgOtif >= 70 ? 'Orta derece teslimat uyumu' : 'Kritik teslimat performansı' }}
+      </div>
+    </div>
+
+    <div class="p-4 rounded-2xl border border-rose-200/70 bg-gradient-to-br from-rose-50/50 to-white shadow-2xs flex flex-col justify-between gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold text-rose-800">Ortalama Gecikme</span>
+        <span class="w-7 h-7 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">schedule</mat-icon>
+        </span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-rose-700">{{ stats.avgDelay }} Gün</span>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="delaySpark()" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="text-[11px] text-rose-700/80">Sipariş vadesi sonrası ortalama sapma</div>
+    </div>
+
+    <div class="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col justify-between gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold text-slate-700">Toplam Satın Alma Hacmi</span>
+        <span class="w-7 h-7 rounded-lg bg-indigo-50 border border-indigo-200/70 text-indigo-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">payments</mat-icon>
+        </span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-slate-950">₺{{ stats.totalSpend | number:'1.0-0' }}</span>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="spendSpark()" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="text-[11px] text-slate-500">Aktif sipariş defteri KDV hariç toplamı</div>
+    </div>
+  </section>
+</div>

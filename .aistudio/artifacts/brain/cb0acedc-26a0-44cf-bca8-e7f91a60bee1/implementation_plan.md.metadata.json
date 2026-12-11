@@ -1,0 +1,6 @@
+{
+  "summary":  "Aurolis Business Suite için Hibrit Rust Çekirdeği (WASM + Axum API), PostgreSQL/pgvector izolasyonu, 6 kademeli çıkarım hattı (yerel Ollama + deterministik çevrimdışı yedek), 11 aşamalı ürün anlama boru hattı, 5 katmanlı doğrulanmış öğrenme hafızası, bilgi grafiği, yönetişim/geri alma mekanizması ve 11 bölümlü AI Kategorizasyon Merkezi tasarımını kapsayan kapsamlı mimari ve uygulama planı.",
+  "updatedAt":  "2026-12-11T07:29:06.408549815Z",
+  "requestFeedback":  true,
+  "userFacing":  true
+}

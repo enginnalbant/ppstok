@@ -1,0 +1,129 @@
+<div class="bg-white border border-slate-200/80 rounded-2xl shadow-2xs overflow-hidden flex flex-col text-left">
+  <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row gap-3 items-stretch sm:items-center justify-between">
+    <div>
+      <h2 class="font-display font-bold text-slate-900 text-sm">Cari Fason Ürün Fiyat Listesi</h2>
+      <p class="text-xs text-slate-500 mt-0.5">Fason atölyelerinin ürün bazlı aktif birim fiyatları ve fiyat revizyon geçmişi.</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <select [value]="pricing.priceListCariFilter()" (change)="pricing.priceListCariFilter.set($any($event.target).value)"
+              class="px-3 py-2 bg-slate-50/70 focus:bg-white border border-slate-200 text-slate-800 rounded-xl text-xs font-medium outline-none cursor-pointer focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
+        <option value="">Tüm Fasoncular</option>
+        @for (cari of store.cariler(); track cari.id) {
+          <option [value]="cari.id">{{ cari.name }}</option>
+        }
+      </select>
+      <div class="relative">
+        <input type="text"
+               [value]="pricing.priceListSearchQuery()"
+               (input)="pricing.priceListSearchQuery.set($any($event.target).value)"
+               placeholder="Ürün, kod veya cari ara..."
+               class="pl-8 pr-3 py-2 bg-slate-50/70 focus:bg-white border border-slate-200 rounded-xl text-xs outline-none w-48 sm:w-60 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 text-slate-800">
+        <mat-icon class="absolute left-2.5 top-1/2 -translate-y-1/2 text-slate-400 text-[16px]">search</mat-icon>
+      </div>
+    </div>
+  </div>
+
+  @if (pricing.filteredCariFasonFiyatlar().length === 0) {
+    <div class="py-16 px-6 flex flex-col items-center justify-center text-center">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+        <mat-icon class="text-[24px]">payments</mat-icon>
+      </div>
+      <h3 class="font-semibold text-slate-900 text-sm">Fiyat Kaydı Bulunmuyor</h3>
+      <p class="text-xs text-slate-500 mt-1 max-w-sm leading-relaxed">
+        Seçilen kriterlere uygun fason ürün fiyat kaydı bulunamadı. Fason sevkiyatı oluşturdukça fiyatlar burada otomatik listelenir.
+      </p>
+    </div>
+  } @else {
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs border-collapse">
+        <thead>
+          <tr class="bg-slate-50/80 text-slate-500 font-semibold text-[11px] border-b border-slate-200/80">
+            <th class="px-5 py-3">Fasoncu / Cari</th>
+            <th class="px-4 py-3">Ürün Kartı</th>
+            <th class="px-4 py-3 text-right">Aktif Birim Fiyat</th>
+            <th class="px-4 py-3 text-center">Son Güncelleme</th>
+            <th class="px-5 py-3 text-center">İşlemler</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (fiyat of pricing.filteredCariFasonFiyatlar(); track fiyat.id) {
+            <tr class="hover:bg-slate-50/60 transition-colors">
+              <td class="px-5 py-3.5">
+                <div class="flex flex-col">
+                  <span class="font-semibold text-slate-900 max-w-[180px] truncate">{{ fiyat.cariName }}</span>
+                  <span class="text-[10px] font-medium text-indigo-600 mt-0.5">Fason Atölyesi</span>
+                </div>
+              </td>
+              <td class="px-4 py-3.5">
+                <div class="flex flex-col gap-0.5">
+                  <span class="font-semibold text-slate-900 max-w-[200px] truncate" [title]="fiyat.productName">{{ fiyat.productName }}</span>
+                  <span class="text-[10px] font-mono text-slate-500 bg-slate-100 px-1.5 py-0.5 rounded-md w-max">{{ fiyat.productCode }}</span>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 text-right font-mono tabular-nums">
+                @if (pricing.editingPriceKey() === fiyat.id) {
+                  <div class="flex items-center justify-end gap-1.5" (click)="$event.stopPropagation()">
+                    <input type="number"
+                           [value]="pricing.editingPriceValue()"
+                           (input)="pricing.editingPriceValue.set(+$any($event.target).value)"
+                           class="w-20 px-2 py-1 bg-white border border-slate-300 text-right text-xs font-mono font-semibold rounded-lg outline-none text-slate-900 focus:border-emerald-500">
+                    <select [value]="pricing.editingPriceCurrency()"
+                            (change)="pricing.editingPriceCurrency.set($any($event.target).value)"
+                            class="px-1.5 py-1 bg-white border border-slate-300 text-xs font-semibold rounded-lg outline-none text-slate-900 cursor-pointer">
+                      <option value="₺">₺</option>
+                      <option value="$">$</option>
+                      <option value="€">€</option>
+                    </select>
+                    <input type="text"
+                           [value]="pricing.editingPriceNote()"
+                           (input)="pricing.editingPriceNote.set($any($event.target).value)"
+                           placeholder="Revizyon notu..."
+                           class="w-28 px-2 py-1 bg-white border border-slate-300 text-xs font-sans rounded-lg outline-none text-slate-800">
+                    <button type="button" (click)="pricing.saveEditedPrice(fiyat)"
+                            class="px-2.5 py-1 bg-emerald-600 hover:bg-emerald-700 text-white font-sans font-semibold text-[11px] rounded-lg transition-colors cursor-pointer">
+                      Kaydet
+                    </button>
+                    <button type="button" (click)="pricing.editingPriceKey.set(null)"
+                            class="px-2 py-1 bg-white border border-slate-200 text-slate-600 font-sans font-semibold text-[11px] rounded-lg hover:bg-slate-50 transition-colors cursor-pointer">
+                      İptal
+                    </button>
+                  </div>
+                } @else {
+                  <button type="button" class="inline-flex items-center justify-end gap-1.5 group cursor-pointer" (click)="pricing.startEditingPrice(fiyat, $event)">
+                    <span class="text-sm font-bold text-slate-900">{{ fiyat.price | number:'1.2-2' }} {{ fiyat.currency }}</span>
+                    <mat-icon class="text-[14px] text-slate-400 group-hover:text-emerald-700 transition-colors">edit</mat-icon>
+                  </button>
+                }
+              </td>
+              <td class="px-4 py-3.5 text-center font-mono text-[11px] text-slate-500 tabular-nums">
+                {{ fiyat.lastUpdated }}
+              </td>
+              <td class="px-5 py-3.5 text-center">
+                <div class="flex items-center justify-center gap-1.5">
+                  <button type="button" (click)="pricing.togglePriceHistory(fiyat.id)"
+                          [title]="pricing.expandedPriceHistoryKey() === fiyat.id ? 'Tarihçeyi kapat' : 'Fiyat geçmişini göster'"
+                          class="px-2.5 py-1.5 bg-slate-50 hover:bg-slate-100 border border-slate-200 rounded-xl text-slate-700 font-semibold text-xs cursor-pointer transition-colors inline-flex items-center gap-1">
+                    <mat-icon class="text-[14px]">{{ pricing.expandedPriceHistoryKey() === fiyat.id ? 'expand_less' : 'history' }}</mat-icon>
+                    <span>Tarihçe</span>
+                    <span class="bg-white border border-slate-200 text-slate-600 text-[10px] font-mono px-1.5 rounded-md tabular-nums">{{ fiyat.history.length || 0 }}</span>
+                  </button>
+                  <button type="button" (click)="pricing.deleteCariFasonFiyat(fiyat.id)" title="Fiyat tanımını sil" aria-label="Fiyat tanımını sil"
+                          class="w-8 h-8 text-rose-500 hover:bg-rose-50 rounded-xl cursor-pointer transition-colors inline-flex items-center justify-center">
+                    <mat-icon class="text-[17px]">delete_outline</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </tr>
+            @if (pricing.expandedPriceHistoryKey() === fiyat.id) {
+              <tr>
+                <td colspan="5" class="bg-slate-50/60 p-4">
+                  <app-fason-price-list-history [history]="fiyat.history" />
+                </td>
+              </tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

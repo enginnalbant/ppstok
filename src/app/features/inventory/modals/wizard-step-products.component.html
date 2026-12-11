@@ -1,0 +1,121 @@
+<div class="rounded-2xl border border-slate-200/90 bg-white shadow-xs p-5 flex flex-col gap-4">
+  <!-- UNIFIED SEARCH + BARCODE SCAN CTA -->
+  <div class="relative flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 py-1.5 focus-within:border-slate-400">
+    <mat-icon class="text-lg text-slate-400 shrink-0">search</mat-icon>
+    <input type="text"
+           [ngModel]="queryInput()"
+           (ngModelChange)="onQueryChange($event)"
+           (keydown)="onSearchKeydown($event)"
+           placeholder="Akıllı arama yapın, SKU girin veya barkod okutun..."
+           class="flex-1 min-w-0 py-1.5 text-xs sm:text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none">
+    @if (queryInput()) {
+      <button type="button" (click)="clearQuery()" aria-label="Aramayı temizle"
+              class="p-1 text-slate-400 hover:text-slate-700 cursor-pointer shrink-0">
+        <mat-icon class="text-base">close</mat-icon>
+      </button>
+    }
+    <button type="button" (click)="toggleScanner()"
+            [class]="wizard.selectionMethod() === 'scanner'
+              ? 'px-3 py-1.5 text-xs font-semibold rounded-lg bg-violet-600 text-white cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0'
+              : 'px-3 py-1.5 text-xs font-semibold rounded-lg border border-violet-200 bg-violet-50 hover:bg-violet-100 text-violet-700 cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0'">
+      <mat-icon class="text-sm">qr_code_scanner</mat-icon>
+      <span>{{ wizard.selectionMethod() === 'scanner' ? 'Kataloğa Dön' : 'Barkod Tara' }}</span>
+    </button>
+  </div>
+
+  @if (wizard.selectionMethod() === 'scanner') {
+    <app-wizard-barcode-scanner (switchToSearch)="wizard.setSelectionMethod('manual')" />
+  } @else {
+    <!-- FILTER BAR & BATCH MARKDOWN -->
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-2">
+        <select [ngModel]="categoryFilter()" (ngModelChange)="categoryFilter.set($event)"
+                aria-label="Kategori filtresi"
+                class="px-3.5 py-1.5 text-xs font-medium rounded-full border border-slate-200 bg-white text-slate-700 cursor-pointer">
+          <option value="all">Tüm Kategoriler</option>
+          @for (cat of categories(); track cat) { <option [value]="cat">{{ cat }}</option> }
+        </select>
+        <select [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event)"
+                aria-label="Stok durumu filtresi"
+                class="px-3.5 py-1.5 text-xs font-medium rounded-full border border-slate-200 bg-white text-slate-700 cursor-pointer">
+          <option value="all">Tüm Durumlar</option>
+          <option value="in">Stokta Var</option>
+          <option value="low">Kritik / Düşük</option>
+          <option value="out">Tükendi</option>
+        </select>
+        <select [ngModel]="sortBy()" (ngModelChange)="sortBy.set($event)"
+                aria-label="Sıralama"
+                class="px-3.5 py-1.5 text-xs font-medium rounded-full border border-slate-200 bg-white text-slate-700 cursor-pointer">
+          <option value="name">Sıralama: Ad (A-Z)</option>
+          <option value="code">Sıralama: Kod (A-Z)</option>
+          <option value="stock">Sıralama: Stok (Çoktan Aza)</option>
+        </select>
+      </div>
+
+      <button type="button" (click)="toggleMarkdown()"
+              [class]="showMarkdown()
+                ? 'px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-slate-900 text-white cursor-pointer flex items-center gap-1.5'
+                : 'px-3.5 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 cursor-pointer flex items-center gap-1.5'">
+        <mat-icon class="text-sm">playlist_add</mat-icon>
+        <span>Toplu İşlem</span>
+      </button>
+    </div>
+
+    @if (showMarkdown()) {
+      <app-wizard-markdown-batch (closed)="showMarkdown.set(false)" />
+    }
+
+    <!-- PRODUCT CATALOG ROWS -->
+    <div class="rounded-xl border border-slate-200 bg-white divide-y divide-slate-100 max-h-[284px] overflow-y-auto">
+      @for (p of visibleProducts(); track p.id; let i = $index) {
+        @let selQty = selectedMap().get(p.id);
+        @let inStock = (p.initialQty || 0) > 0;
+        <div [class]="i === activeIndex() && queryInput()
+                ? 'px-3.5 py-2.5 flex items-center justify-between gap-3 bg-sky-50/60'
+                : 'px-3.5 py-2.5 flex items-center justify-between gap-3 hover:bg-slate-50/80'">
+          <div class="flex items-center gap-3 min-w-0">
+            <span class="w-9 h-9 rounded-xl border border-slate-200 bg-slate-50 text-slate-500 flex items-center justify-center shrink-0">
+              <mat-icon class="text-lg">inventory_2</mat-icon>
+            </span>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="font-mono text-xs text-slate-500">{{ p.productCode }}</span>
+                <span class="text-xs sm:text-sm font-semibold text-slate-900 truncate">{{ p.productName }}</span>
+                <span class="text-[11px] px-1.5 py-0.5 rounded-md border border-slate-200 bg-slate-50 text-slate-500">{{ p.category || 'Genel' }}</span>
+              </div>
+              <div class="mt-1 flex flex-wrap items-center gap-2 text-[11px] font-mono tabular-nums">
+                <span [class]="inStock
+                        ? 'inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-emerald-50 text-emerald-700 font-medium'
+                        : 'inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-rose-50 text-rose-700 font-medium'">
+                  <span>{{ inStock ? '●' : '○' }} Mevcut: {{ p.initialQty | number }} {{ p.unit === 'Ad' ? 'Adet' : p.unit }}</span>
+                </span>
+                @if (p.barcode) {
+                  <span class="text-slate-400">#{{ p.barcode }}</span>
+                }
+              </div>
+            </div>
+          </div>
+
+          <button type="button" (click)="wizard.addOrIncrementProduct(p, 1)"
+                  [class]="selQty !== undefined
+                    ? 'px-3 py-1.5 text-xs font-semibold rounded-lg border border-emerald-300 bg-emerald-50 text-emerald-800 hover:bg-emerald-100 cursor-pointer whitespace-nowrap shrink-0'
+                    : 'px-3 py-1.5 text-xs font-semibold rounded-lg border border-emerald-200 bg-emerald-50/70 text-emerald-700 hover:bg-emerald-100 cursor-pointer whitespace-nowrap shrink-0'">
+            {{ selQty !== undefined ? 'Listede (' + selQty + ') +1' : '+ Ekle' }}
+          </button>
+        </div>
+      } @empty {
+        <div class="p-6 text-center text-xs text-slate-500">Filtreye uyan ürün bulunamadı.</div>
+      }
+      @if (filteredProducts().length > visibleProducts().length) {
+        <button type="button" (click)="catalogLimit.set(catalogLimit() + 30)"
+                class="w-full py-2.5 text-xs font-semibold text-sky-700 hover:bg-sky-50 cursor-pointer">
+          Daha Fazla Göster ({{ filteredProducts().length - visibleProducts().length }} kalan)
+        </button>
+      }
+    </div>
+  }
+
+  <div class="pt-3 border-t border-slate-200/80">
+    <app-wizard-selected-list />
+  </div>
+</div>

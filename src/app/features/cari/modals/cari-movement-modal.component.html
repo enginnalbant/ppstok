@@ -1,0 +1,147 @@
+@if (movements.isCariMovementModalOpen()) {
+  <div class="fixed inset-0 z-[110] bg-slate-950/45 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xl max-w-xl w-full flex flex-col overflow-hidden my-6">
+
+      <!-- HEADER -->
+      <div class="px-6 py-4.5 border-b border-slate-100 bg-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-sky-50 border border-sky-200/70 text-sky-700 flex items-center justify-center shrink-0">
+            <mat-icon class="!text-[20px] !w-5 !h-5">add_card</mat-icon>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-sm font-bold text-slate-900 tracking-tight truncate">
+              Yeni Cari Hesap Hareketi Sihirbazı
+            </h3>
+            <p class="text-[11px] text-slate-500 mt-0.5 truncate">
+              Tedarikçi fatura, ödeme, tahsilat ve dekont işlemlerini tek adımda kaydedin.
+            </p>
+          </div>
+        </div>
+        <button type="button" (click)="movements.closeCariMovementModal()" aria-label="Kapat"
+                class="w-8 h-8 rounded-xl border border-slate-200/80 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center cursor-pointer transition-colors shrink-0">
+          <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">close</mat-icon>
+        </button>
+      </div>
+
+      <!-- FORM BODY -->
+      <div class="p-6 flex flex-col gap-4 max-h-[75vh] overflow-y-auto" [formGroup]="movements.cariMovementForm">
+
+        <!-- QUICK MOVEMENT TYPE SELECTOR -->
+        <div class="flex flex-col gap-2">
+          <label class="text-[11px] font-semibold text-slate-600">
+            İşlem Türü Seçimi <span class="text-rose-500">*</span>
+          </label>
+          <div class="grid grid-cols-3 gap-2">
+            @for (qt of quickTypes; track qt.value) {
+              <button type="button" (click)="selectType(qt.value)"
+                      [class]="selectedType() === qt.value
+                        ? (isCreditType(qt.value)
+                          ? 'bg-rose-50 border-rose-300 text-rose-800 shadow-2xs'
+                          : 'bg-emerald-50 border-emerald-300 text-emerald-800 shadow-2xs')
+                        : 'bg-slate-50/70 border-slate-200/80 text-slate-600 hover:bg-white hover:border-slate-300'"
+                      class="px-2.5 py-2 rounded-xl border text-[11px] font-semibold flex items-center gap-1.5 cursor-pointer transition-all text-left">
+                <mat-icon class="!text-[15px] !w-[15px] !h-[15px] shrink-0">{{ qt.icon }}</mat-icon>
+                <span class="truncate">{{ qt.label }}</span>
+              </button>
+            }
+          </div>
+        </div>
+
+        <!-- LIVE DIRECTION IMPACT BANNER -->
+        <div [class]="isCreditType()
+               ? 'bg-rose-50/70 border-rose-200/80 text-rose-800'
+               : 'bg-emerald-50/70 border-emerald-200/80 text-emerald-800'"
+             class="px-3.5 py-2.5 rounded-xl border flex items-center gap-2.5 text-[11px] font-medium">
+          <mat-icon class="!text-[17px] !w-[17px] !h-[17px] shrink-0">
+            {{ isCreditType() ? 'trending_up' : 'trending_down' }}
+          </mat-icon>
+          <span>
+            @if (isCreditType()) {
+              <strong>Alacak (A) Kaydı:</strong> Tedarikçi alacağı ve ödenecek borç bakiyemiz artar.
+            } @else {
+              <strong>Borç (B) Kaydı:</strong> Yapılan ödeme veya indirim nedeniyle borç bakiyemiz azalır.
+            }
+          </span>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">
+            Tedarikçi / Cari Seçimi <span class="text-rose-500">*</span>
+          </label>
+          <select formControlName="cariId"
+                  class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl bg-slate-50/60 text-xs text-slate-800 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 focus:outline-none cursor-pointer transition-all">
+            <option value="">Tedarikçi Seçiniz...</option>
+            @for (c of store.cariler(); track c.id) {
+              <option [value]="c.id">{{ c.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">
+              İşlem Tarihi <span class="text-rose-500">*</span>
+            </label>
+            <input type="date" formControlName="date"
+                   class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl bg-slate-50/60 font-mono text-xs text-slate-800 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 focus:outline-none transition-all">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">Vade Tarihi</label>
+            <input type="date" formControlName="dueDate"
+                   class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl bg-slate-50/60 font-mono text-xs text-slate-800 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 focus:outline-none transition-all">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">
+              Belge / Fiş No <span class="text-rose-500">*</span>
+            </label>
+            <input type="text" formControlName="documentNo" placeholder="FİŞ-2026-001"
+                   class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl bg-slate-50/60 font-mono text-xs text-slate-800 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 focus:outline-none transition-all">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">
+              Tutar <span class="text-rose-500">*</span>
+            </label>
+            <input type="number" formControlName="amount" placeholder="0.00" step="0.01" min="0.01"
+                   class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl bg-slate-50/60 font-mono tabular-nums text-xs text-slate-900 font-semibold focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 focus:outline-none transition-all">
+          </div>
+          <div>
+            <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">
+              Döviz <span class="text-rose-500">*</span>
+            </label>
+            <select formControlName="currency"
+                    class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl bg-slate-50/60 text-xs font-semibold text-slate-800 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 focus:outline-none cursor-pointer transition-all">
+              <option value="₺">₺ (TRY)</option>
+              <option value="$">$ (USD)</option>
+              <option value="€">€ (EUR)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-[11px] font-semibold text-slate-600 mb-1.5">
+            Açıklama <span class="text-rose-500">*</span>
+          </label>
+          <textarea formControlName="description" rows="2" placeholder="İşlem detaylarını, banka/kasa veya fatura bilgisini giriniz..."
+                    class="w-full px-3.5 py-2.5 border border-slate-200 rounded-xl bg-slate-50/60 text-xs text-slate-800 placeholder:text-slate-400 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 focus:outline-none resize-none transition-all"></textarea>
+        </div>
+      </div>
+
+      <!-- FOOTER ACTIONS -->
+      <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/80 flex items-center justify-end gap-2.5 text-xs">
+        <button type="button" (click)="movements.closeCariMovementModal()"
+                class="px-4 py-2 border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 font-semibold rounded-xl cursor-pointer transition-colors">
+          Vazgeç
+        </button>
+        <button type="button" (click)="movements.confirmAddCariMovement()"
+                class="inline-flex items-center gap-1.5 px-5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold rounded-xl shadow-sm shadow-emerald-600/20 cursor-pointer transition-all">
+          <mat-icon class="!text-[16px] !w-4 !h-4">check</mat-icon>
+          <span>Hareketi Kaydet</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+}

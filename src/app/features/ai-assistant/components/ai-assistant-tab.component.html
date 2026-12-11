@@ -1,0 +1,118 @@
+<div class="space-y-3">
+  <div class="inline-flex flex-wrap items-center gap-1 rounded-xl border border-zinc-200 bg-white p-1" role="tablist" aria-label="AI İş Zekası çalışma alanları">
+    @for (m of workspaceModes; track m.id) {
+      <button type="button" role="tab" [attr.aria-selected]="workspaceMode() === m.id" (click)="workspaceMode.set(m.id)"
+              class="px-3.5 py-2 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap"
+              [class.bg-zinc-900]="workspaceMode() === m.id" [class.text-white]="workspaceMode() === m.id"
+              [class.text-zinc-700]="workspaceMode() !== m.id">
+        <mat-icon class="text-sm w-4 h-4 flex items-center justify-center">{{ m.icon }}</mat-icon>
+        <span>{{ m.label }}</span>
+      </button>
+    }
+  </div>
+
+  @if (workspaceMode() === 'graph') {
+    <section class="rounded-2xl border border-zinc-200 bg-white overflow-hidden"><app-ai-graph-panel /></section>
+  } @else if (workspaceMode() === 'outbox') {
+    <section class="rounded-2xl border border-zinc-200 bg-white overflow-hidden"><app-ai-outbox-panel /></section>
+  } @else if (workspaceMode() === 'gateway') {
+    <section class="rounded-2xl border border-zinc-200 bg-white overflow-hidden"><app-ai-gateway-panel /></section>
+  } @else if (workspaceMode() === 'rag') {
+    <section class="rounded-2xl border border-zinc-200 bg-white overflow-hidden"><app-ai-rag-panel /></section>
+  } @else if (workspaceMode() === 'analytics') {
+    <section class="rounded-2xl border border-zinc-200 bg-white overflow-hidden"><app-ai-analytics-panel /></section>
+  } @else if (workspaceMode() === 'learning') {
+    <section class="rounded-2xl border border-zinc-200 bg-white overflow-hidden"><app-ai-learning-eval-panel /></section>
+  } @else {
+    <div class="flex flex-col lg:flex-row gap-4 min-h-[68vh]">
+      <aside class="w-full lg:w-64 shrink-0 rounded-2xl border border-zinc-200 bg-white p-3 flex flex-col gap-3">
+        <button type="button" (click)="ai.createNewSession()" class="w-full py-2.5 px-4 rounded-xl bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold flex items-center justify-center gap-2 cursor-pointer whitespace-nowrap">
+          <mat-icon class="text-base">add</mat-icon><span>Yeni Sohbet</span>
+        </button>
+        <div>
+          <label for="aiSessionFilter" class="sr-only">Sohbetlerde ara</label>
+          <input id="aiSessionFilter" type="text" [ngModel]="sessionSearch()" (ngModelChange)="sessionSearch.set($event)" placeholder="Sohbet geçmişinde ara..." class="w-full px-3 py-2 rounded-lg border border-zinc-200 bg-zinc-50 text-xs text-zinc-900" />
+        </div>
+        <div class="flex-1 overflow-y-auto space-y-1 max-h-96 lg:max-h-[50vh]">
+          @for (sess of filteredSessions(); track sess.id) {
+            <div class="group flex items-center justify-between gap-1 rounded-lg px-2.5 py-2 transition-colors" [class.bg-zinc-100]="sess.id === ai.activeSession().id" [class.hover:bg-zinc-50]="sess.id !== ai.activeSession().id">
+              <button type="button" (click)="ai.selectSession(sess.id)" class="flex-1 min-w-0 text-left cursor-pointer">
+                <div class="text-xs font-medium text-zinc-900 truncate">{{ sess.title }}</div>
+                <div class="text-[11px] font-mono text-zinc-500">{{ sess.messages.length }} mesaj</div>
+              </button>
+              <button type="button" (click)="ai.deleteSession(sess.id)" [attr.aria-label]="'Sohbeti sil: ' + sess.title" class="p-1 text-zinc-400 hover:text-red-600 cursor-pointer">
+                <mat-icon class="text-sm w-4 h-4 flex items-center justify-center">delete_outline</mat-icon>
+              </button>
+            </div>
+          }
+        </div>
+      </aside>
+      <section class="flex-1 min-w-0 rounded-2xl border border-zinc-200 bg-white flex flex-col overflow-hidden">
+        <div class="px-5 py-3.5 border-b border-zinc-200 flex flex-wrap items-center justify-between gap-3">
+          <div class="min-w-0">
+            <h2 class="text-sm font-bold text-zinc-900 truncate">{{ ai.activeSession().title }}</h2>
+            <div class="flex items-center gap-2 text-xs text-zinc-500 mt-0.5">
+              <span>{{ ai.activePreset().label }}</span><span aria-hidden="true">·</span><span class="font-mono">{{ ai.runtimeConfig().modelName }}</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-2 shrink-0">
+            <button type="button" (click)="ai.isRuntimePanelOpen.set(!ai.isRuntimePanelOpen())" class="px-3.5 py-2 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 text-xs font-semibold text-zinc-800 flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+              <mat-icon class="text-sm w-4 h-4 flex items-center justify-center">tune</mat-icon><span>Motor Ayarları</span>
+            </button>
+            <button type="button" (click)="ai.exportSessionMarkdown()" [disabled]="ai.activeSession().messages.length === 0" class="px-3.5 py-2 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 disabled:opacity-40 text-xs font-medium text-zinc-700 cursor-pointer whitespace-nowrap">Dışa Aktar (.md)</button>
+          </div>
+        </div>
+        @if (ai.isRuntimePanelOpen()) { <app-ai-runtime-panel /> }
+        @if (ai.actionNotice()) {
+          <div class="px-5 py-2 bg-emerald-50 border-b border-emerald-200 text-xs text-emerald-900 flex items-center justify-between">
+            <span>{{ ai.actionNotice() }}</span><button type="button" (click)="ai.actionNotice.set(null)" class="text-emerald-700 font-semibold cursor-pointer">Kapat</button>
+          </div>
+        }
+        <div class="flex-1 overflow-y-auto p-5 space-y-5 max-h-[56vh]">
+          @if (ai.activeSession().messages.length === 0) {
+            <div class="max-w-3xl mx-auto py-6 space-y-5">
+              <div>
+                <h3 class="text-xl font-bold text-zinc-900 tracking-tight">Yerel İş Zekası ve Operasyon Asistanı</h3>
+                <p class="text-sm text-zinc-600 mt-1.5 leading-relaxed">Canlı stok, açık sipariş, cari bakiye, fason iş ve yüklenen belgeleri analiz eder. İsterseniz yerel Ollama, llama.cpp veya vLLM sunucunuzu da bağlayabilirsiniz.</p>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                @for (q of quickPrompts; track q) {
+                  <button type="button" (click)="submitPrompt(q)" class="p-3.5 rounded-xl border border-zinc-200 bg-zinc-50/70 hover:bg-zinc-100 text-left text-xs font-medium text-zinc-800 transition-colors cursor-pointer">{{ q }}</button>
+                }
+              </div>
+            </div>
+          } @else {
+            @for (msg of ai.activeSession().messages; track msg.id) {
+              <app-ai-message-card [message]="msg" (approveAction)="ai.decideApproval($event.messageId, $event.decision)" (submitFeedback)="ai.recordFeedback($event.messageId, $event.decision, $event.reason)" />
+            }
+          }
+          @if (ai.isStreaming()) {
+            <div class="max-w-xl p-4 rounded-xl border border-zinc-200 bg-zinc-50 text-xs text-zinc-700 space-y-1 font-mono">
+              @for (step of ai.liveSteps(); track step.index) { <div>[{{ step.index }}] {{ step.label }}...</div> }
+            </div>
+          }
+        </div>
+        <div class="p-4 border-t border-zinc-200 bg-zinc-50/60 space-y-2.5">
+          @if (ai.pendingAttachments().length > 0) {
+            <div class="flex flex-wrap items-center gap-2">
+              @for (att of ai.pendingAttachments(); track att.id) {
+                <div class="flex items-center gap-2 px-2.5 py-1 rounded-lg bg-white border border-zinc-200 text-xs text-zinc-700">
+                  <span>{{ att.fileName }}</span><button type="button" (click)="ai.removeAttachment(att.id)" [attr.aria-label]="'Eki kaldır: ' + att.fileName" class="text-zinc-400 hover:text-red-600 cursor-pointer">×</button>
+                </div>
+              }
+            </div>
+          }
+          <div class="flex items-end gap-2">
+            <label class="px-3 py-2.5 rounded-xl border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 cursor-pointer flex items-center gap-1.5 text-xs font-medium shrink-0">
+              <mat-icon class="text-base">attach_file</mat-icon><span class="hidden sm:inline">Belge</span>
+              <input type="file" class="hidden" multiple accept=".pdf,.xlsx,.xls,.csv,.docx,.txt,.json" (change)="onFilesSelected($event)" />
+            </label>
+            <label for="aiPromptInput" class="sr-only">AI asistan sorusu</label>
+            <textarea id="aiPromptInput" rows="2" [ngModel]="draftPrompt()" (ngModelChange)="draftPrompt.set($event)" (keydown)="onKeyDown($event)" placeholder="Stok, satınalma, cari veya fason hakkında soru sorun... (Göndermek için Enter)" class="flex-1 px-3.5 py-2.5 rounded-xl border border-zinc-300 bg-white text-sm text-zinc-900 resize-none focus:outline-none focus:border-zinc-900"></textarea>
+            <button type="button" (click)="submitPrompt()" [disabled]="ai.isStreaming() || !draftPrompt().trim()" class="px-5 py-2.5 rounded-xl bg-zinc-900 hover:bg-zinc-800 disabled:opacity-40 text-white text-xs font-semibold cursor-pointer whitespace-nowrap shrink-0">Gönder</button>
+          </div>
+        </div>
+      </section>
+    </div>
+  }
+</div>

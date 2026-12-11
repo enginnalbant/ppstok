@@ -1,0 +1,96 @@
+<div [formGroup]="form.orderForm" class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-5">
+  <h3 class="text-xs font-semibold text-slate-800 mb-4 pb-2.5 border-b border-slate-100">Genel Belge ve Tedarikçi Bilgileri</h3>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+    <div class="flex flex-col gap-1.5 relative">
+      <label class="text-[11px] font-semibold text-slate-600">Tedarikçi (Cari) <span class="text-rose-500">*</span></label>
+
+      <div class="relative">
+        <input type="text"
+               [value]="form.showOrderCariDropdown() ? form.orderCariSearchQuery() : form.orderFormCariName()"
+               (input)="form.orderCariSearchQuery.set($any($event.target).value); form.showOrderCariDropdown.set(true)"
+               (focus)="form.showOrderCariDropdown.set(true); form.orderCariSearchQuery.set('')"
+               placeholder="Tedarikçi adını yazın..."
+               list="allCaris"
+               class="w-full px-3 py-2 pr-8 border border-slate-200 rounded-xl bg-slate-50/70 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
+
+        <button type="button" (click)="form.showOrderCariDropdown.set(!form.showOrderCariDropdown())" aria-label="Tedarikçi seç"
+                class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 flex items-center justify-center cursor-pointer">
+          <mat-icon class="text-[16px] transition-transform duration-200" [class.rotate-180]="form.showOrderCariDropdown()">keyboard_arrow_down</mat-icon>
+        </button>
+      </div>
+
+      @if (form.showOrderCariDropdown()) {
+        <div class="fixed inset-0 z-10" (click)="form.showOrderCariDropdown.set(false)"></div>
+        <ul class="absolute z-25 left-0 right-0 top-full mt-1.5 max-h-56 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-lg divide-y divide-slate-100">
+          @if (form.orderFilteredCaris().length === 0) {
+            <li class="px-3 py-2 text-xs text-slate-400">Sonuç bulunamadı.</li>
+          } @else {
+            @for (c of form.orderFilteredCaris(); track c.id) {
+              <li (mousedown)="form.setOrderCari(c.id)"
+                  class="px-3 py-2 text-xs hover:bg-slate-50 cursor-pointer text-slate-800 transition-colors flex items-center justify-between">
+                <span>{{ c.name }}</span>
+                @if (form.orderForm.get('cariId')?.value === c.id) {
+                  <mat-icon class="text-[15px] text-emerald-600">check</mat-icon>
+                }
+              </li>
+            }
+          }
+        </ul>
+      }
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label class="text-[11px] font-semibold text-slate-600">Sipariş No (Genel Seri) <span class="text-rose-500">*</span></label>
+      <input formControlName="orderNo" type="text" placeholder="SIP-2026-X"
+             class="px-3 py-2 border border-slate-200 rounded-xl bg-slate-50/70 text-xs font-mono text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label class="text-[11px] font-semibold text-slate-600">Sipariş No (Cari Özel Seri) <span class="text-rose-500">*</span></label>
+      <input formControlName="cariOrderNo" type="text" placeholder="SIP-CARI-2026-XXXX"
+             class="px-3 py-2 border border-slate-200 rounded-xl bg-slate-50/70 text-xs font-mono text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label class="text-[11px] font-semibold text-slate-600">Sipariş Tarihi <span class="text-rose-500">*</span></label>
+      <input formControlName="date" type="date"
+             class="px-3 py-2 border border-slate-200 rounded-xl bg-slate-50/70 text-xs font-mono text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label class="text-[11px] font-semibold text-slate-600">Ödeme Vadesi (Gün)</label>
+      <input formControlName="vadeDays" type="number" placeholder="Örn: 30"
+             class="px-3 py-2 border border-slate-200 rounded-xl bg-slate-50/70 text-xs font-mono text-right text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label class="text-[11px] font-semibold text-slate-600">Para Birimi <span class="text-rose-500">*</span></label>
+      <select formControlName="currency"
+              class="px-3 py-2 border border-slate-200 rounded-xl bg-slate-50/70 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
+        <option value="₺">Türk Lirası (₺)</option>
+        <option value="$">ABD Doları ($)</option>
+        <option value="€">Avro (€)</option>
+      </select>
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label class="text-[11px] font-semibold text-slate-600">Sipariş Durumu <span class="text-rose-500">*</span></label>
+      <select formControlName="siparisDurumu"
+              class="px-3 py-2 border border-slate-200 rounded-xl bg-slate-50/70 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
+        <option value="Sipariş Verildi">Sipariş Verildi</option>
+        <option value="Hazırlanıyor">Hazırlanıyor</option>
+        <option value="Sevk Edildi">Sevk Edildi</option>
+        <option value="Yolda">Yolda</option>
+        <option value="Tamamlandı">Tamamlandı</option>
+        <option value="İptal Edildi">İptal Edildi</option>
+      </select>
+    </div>
+
+    <div class="flex flex-col gap-1.5 sm:col-span-2">
+      <label class="text-[11px] font-semibold text-slate-600">İç Süreç / Sevkiyat Notu</label>
+      <input formControlName="notes" type="text" placeholder="Sevkiyat limanı, depo bölgesi veya teslimat notu..."
+             class="px-3 py-2 border border-slate-200 rounded-xl bg-slate-50/70 text-xs text-slate-900 focus:bg-white focus:outline-none focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15">
+    </div>
+  </div>
+</div>

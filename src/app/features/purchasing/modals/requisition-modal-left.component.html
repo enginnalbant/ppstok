@@ -1,0 +1,103 @@
+<div class="px-5 py-4 border-b border-slate-100 bg-white flex items-center justify-between gap-2 shrink-0">
+  <div class="flex items-center gap-2.5 min-w-0">
+    <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0">
+      <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">add_shopping_cart</mat-icon>
+    </div>
+    <div class="min-w-0">
+      <h3 class="text-sm font-bold text-slate-900 truncate">Satınalma Talebi Oluştur</h3>
+      <p class="text-[11px] text-slate-500 font-mono tabular-nums">{{ reqs.reqBasket().length }} ürün sepette</p>
+    </div>
+  </div>
+</div>
+
+<div class="p-5 flex flex-col gap-4 overflow-y-auto flex-1 bg-slate-50/40">
+  <div class="flex flex-col gap-1.5">
+    <label class="text-[11px] font-semibold text-slate-600">Stok Kartlarında Ara</label>
+    <div class="relative flex items-center">
+      <mat-icon class="absolute left-3 text-slate-400 !text-[17px] !w-[17px] !h-[17px]">search</mat-icon>
+      <input type="text" [value]="reqs.stockSearchInModal()" (input)="reqs.stockSearchInModal.set($any($event.target).value)"
+             placeholder="Ürün adı, stok kodu veya barkod..."
+             class="w-full pl-9 pr-3.5 py-2.5 bg-white border border-slate-200 rounded-xl text-xs text-slate-800 placeholder:text-slate-400 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 outline-none transition-all">
+    </div>
+  </div>
+
+  <div>
+    @if (isScannerVisible()) {
+      <div class="relative rounded-2xl overflow-hidden border border-emerald-400 shadow-sm bg-slate-950">
+        <video #readerVideo playsinline muted class="w-full h-44 object-cover"></video>
+        @if (scannerError()) {
+          <div class="px-3 py-2 bg-rose-950/90 text-rose-100 text-[11px] font-medium">{{ scannerError() }}</div>
+        }
+        <button type="button" (click)="stopScanner()" aria-label="Kamerayı kapat"
+                class="absolute top-2 right-2 w-8 h-8 bg-rose-600 hover:bg-rose-700 text-white rounded-xl flex items-center justify-center cursor-pointer">
+          <mat-icon class="!text-[16px] !w-4 !h-4">close</mat-icon>
+        </button>
+      </div>
+    } @else {
+      <button type="button" (click)="startScanner()"
+              class="w-full flex items-center justify-center gap-2 py-2.5 border border-dashed border-slate-300 bg-white hover:border-emerald-400 hover:text-emerald-700 rounded-xl text-slate-600 text-xs font-semibold transition-colors cursor-pointer">
+        <mat-icon class="!text-[17px] !w-[17px] !h-[17px]">qr_code_scanner</mat-icon>
+        <span>Barkod / QR Okut</span>
+      </button>
+    }
+  </div>
+
+  <div class="flex flex-col gap-2">
+    <span class="text-[11px] font-semibold text-slate-500">Stok Havuzu Sonuçları</span>
+    <div class="flex flex-col gap-2 max-h-[400px] overflow-y-auto pr-1">
+      @for (stock of reqs.filteredStocksInModal(); track stock.id) {
+        @let indicators = reqs.getStockIndicators(stock);
+        <button type="button" (click)="reqs.selectStockForRequisition(stock)"
+                [class]="reqs.selectedStockInRequisitionModal()?.id === stock.id ? 'border-emerald-400 bg-emerald-50/40 ring-1 ring-emerald-500/20' : 'border-slate-200/80 bg-white hover:border-slate-300'"
+                class="w-full text-left flex flex-col p-3 rounded-xl border transition-all cursor-pointer shadow-2xs">
+          <div class="flex items-start gap-2.5">
+            <div class="w-9 h-9 rounded-xl border flex items-center justify-center font-bold text-xs shrink-0"
+                 [class]="indicators?.isUnderSafety ? 'bg-rose-50 border-rose-200 text-rose-700' : 'bg-slate-50 border-slate-200 text-slate-600'">
+              <mat-icon class="!text-[17px] !w-[17px] !h-[17px]">inventory_2</mat-icon>
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="font-semibold text-xs truncate"
+                   [class.text-rose-700]="indicators?.isUnderSafety" [class.text-slate-900]="!indicators?.isUnderSafety">
+                {{ stock.productName }}
+              </div>
+              <div class="flex items-center gap-1.5 text-[10.5px] text-slate-500 font-mono mt-0.5 truncate">
+                <span>{{ stock.productCode }}</span>
+                @if (stock.barcode) {
+                  <span>·</span><span>{{ stock.barcode }}</span>
+                }
+              </div>
+            </div>
+            <div class="text-right shrink-0">
+              <div class="text-xs font-mono tabular-nums font-bold"
+                   [class.text-rose-600]="indicators?.isUnderSafety" [class.text-emerald-700]="!indicators?.isUnderSafety">
+                {{ stock.currentStock }} {{ stock.unit }}
+              </div>
+              <span class="text-[10px] font-semibold"
+                    [class.text-rose-600]="indicators?.isUnderSafety" [class.text-emerald-600]="!indicators?.isUnderSafety">
+                {{ indicators?.isUnderSafety ? 'Kritik' : 'Güvenli' }}
+              </span>
+            </div>
+          </div>
+
+          @if (indicators) {
+            <div class="flex flex-wrap items-center gap-x-2.5 gap-y-1 mt-2 pt-2 border-t border-slate-100 text-[10px] font-mono tabular-nums text-slate-500">
+              <span>Limit: <strong class="text-slate-700">{{ stock.safetyStock }}</strong></span>
+              <span>·</span>
+              <span>Aylık: <strong class="text-slate-700">{{ indicators.monthlyUsage }}</strong></span>
+              @if (indicators.pendingOrderQty > 0 || indicators.plannedQty > 0) {
+                <span class="text-sky-700 font-semibold">· Yolda: {{ indicators.pendingOrderQty + indicators.plannedQty }}</span>
+              }
+              @if (indicators.pendingReqQty > 0) {
+                <span class="text-amber-700 font-semibold">· Talep: {{ indicators.pendingReqQty }}</span>
+              }
+            </div>
+          }
+        </button>
+      } @empty {
+        <div class="py-10 text-center text-slate-400 text-xs bg-white border border-dashed border-slate-200 rounded-xl">
+          Eşleşen stok kartı bulunamadı.
+        </div>
+      }
+    </div>
+  </div>
+</div>

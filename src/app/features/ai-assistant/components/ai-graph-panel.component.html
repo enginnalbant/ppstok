@@ -1,0 +1,128 @@
+<div class="p-5 space-y-4">
+  @if (svc.statusBanner()) {
+    <div class="px-4 py-2.5 rounded-xl bg-emerald-50 border border-emerald-200 text-xs text-emerald-900 flex items-center justify-between gap-2">
+      <span>{{ svc.statusBanner() }}</span>
+      <button type="button" (click)="svc.statusBanner.set(null)" class="font-semibold text-emerald-700 cursor-pointer">Kapat</button>
+    </div>
+  }
+
+  <!-- KPI STRIP -->
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+    <div class="rounded-xl border border-zinc-200 bg-zinc-50/70 p-3.5">
+      <div class="text-[11px] font-medium text-zinc-500">Toplam Düğüm (Node)</div>
+      <div class="text-xl font-bold font-mono tabular-nums text-zinc-900 mt-1">{{ svc.knowledgeGraph().nodes.length }}</div>
+    </div>
+    <div class="rounded-xl border border-zinc-200 bg-zinc-50/70 p-3.5">
+      <div class="text-[11px] font-medium text-zinc-500">Toplam İlişki (Edge)</div>
+      <div class="text-xl font-bold font-mono tabular-nums text-zinc-900 mt-1">{{ svc.knowledgeGraph().edges.length }}</div>
+    </div>
+    <div class="rounded-xl border border-zinc-200 bg-zinc-50/70 p-3.5">
+      <div class="text-[11px] font-medium text-zinc-500">Kritik / Riskli Düğüm</div>
+      <div class="text-xl font-bold font-mono tabular-nums text-red-600 mt-1">{{ svc.riskNodeCount() }}</div>
+    </div>
+    <div class="rounded-xl border border-zinc-200 bg-zinc-50/70 p-3.5">
+      <div class="text-[11px] font-medium text-zinc-500">Aktif Şema Katmanı</div>
+      <div class="text-xl font-bold font-mono tabular-nums text-zinc-900 mt-1">{{ svc.coveredLabelCount() }} / 15</div>
+    </div>
+  </div>
+
+  <!-- FILTER & ACTIONS -->
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Düğüm tipi filtresi">
+      @for (f of filterOptions; track f.id) {
+        <button type="button" (click)="svc.selectedLabel.set(f.id)"
+                class="px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors cursor-pointer whitespace-nowrap"
+                [class.bg-zinc-900]="svc.selectedLabel() === f.id"
+                [class.text-white]="svc.selectedLabel() === f.id"
+                [class.border-zinc-900]="svc.selectedLabel() === f.id"
+                [class.bg-white]="svc.selectedLabel() !== f.id"
+                [class.text-zinc-700]="svc.selectedLabel() !== f.id"
+                [class.border-zinc-200]="svc.selectedLabel() !== f.id">
+          {{ f.label }}
+        </button>
+      }
+    </div>
+    <button type="button" (click)="svc.rebuildGraphFromCore()"
+            class="px-3.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
+      <mat-icon class="text-sm w-4 h-4 flex items-center justify-center">refresh</mat-icon>
+      <span>Grafı Yeniden Kur</span>
+    </button>
+  </div>
+
+  <!-- GRAPH CANVAS + INSPECTOR -->
+  <div class="grid grid-cols-1 xl:grid-cols-3 gap-4">
+    <div class="xl:col-span-2 rounded-xl border border-zinc-200 bg-zinc-50/50 p-3 overflow-x-auto">
+      <div class="flex items-center justify-between text-[11px] font-mono text-zinc-500 px-1 mb-2">
+        <span>LadybugDB Property Graph Projeksiyonu (Core DB 1:1 Kaynak Kimliği)</span>
+        <span>Tek-Yazıcı API: {{ svc.graphApiUrl() }}</span>
+      </div>
+      <svg viewBox="0 0 860 420" class="w-full min-w-[680px] h-[400px] bg-white rounded-lg border border-zinc-200"
+           role="img" aria-label="İşletme Bilgi Grafı Diyagramı">
+        <!-- Column Guides -->
+        <text x="110" y="22" text-anchor="middle" fill="#71717a" font-size="11" font-weight="600">Tedarikçi / Cari</text>
+        <text x="330" y="22" text-anchor="middle" fill="#71717a" font-size="11" font-weight="600">Ürün &amp; Depo</text>
+        <text x="560" y="22" text-anchor="middle" fill="#71717a" font-size="11" font-weight="600">Sipariş &amp; Talep</text>
+        <text x="760" y="22" text-anchor="middle" fill="#71717a" font-size="11" font-weight="600">Fason Operasyon</text>
+
+        <!-- Edges -->
+        @for (edge of edgePaths(); track edge.id) {
+          <path [attr.d]="edge.d" fill="none"
+                [attr.stroke]="edge.highlighted ? '#18181b' : '#d4d4d8'"
+                [attr.stroke-width]="edge.highlighted ? 2 : 1.2" />
+          @if (edge.highlighted) {
+            <text [attr.x]="edge.midX" [attr.y]="edge.midY - 3" text-anchor="middle"
+                  fill="#52525b" font-size="9" font-family="monospace">{{ edge.type }}</text>
+          }
+        }
+
+        <!-- Nodes -->
+        @for (node of svc.positionedNodes(); track node.id) {
+          <g class="cursor-pointer" (click)="svc.selectedNodeId.set(node.id)"
+             [attr.transform]="'translate(' + (node.x - 74) + ',' + (node.y - 18) + ')'">
+            <rect width="148" height="36" rx="8"
+                  [attr.fill]="nodeFill(node)" [attr.stroke]="nodeStroke(node)" stroke-width="1.5" />
+            <text x="8" y="14" font-size="9" font-family="monospace"
+                  [attr.fill]="svc.activeNodeId() === node.id ? '#a1a1aa' : '#71717a'">{{ node.label }}</text>
+            <text x="8" y="27" font-size="11" font-weight="600"
+                  [attr.fill]="nodeTextColor(node)">{{ shortName(node.name) }}</text>
+          </g>
+        }
+      </svg>
+    </div>
+
+    <!-- NODE INSPECTOR -->
+    <div class="rounded-xl border border-zinc-200 bg-white p-4 space-y-3">
+      @if (svc.selectedNeighborhood(); as hood) {
+        <div class="border-b border-zinc-100 pb-2.5">
+          <div class="text-[11px] font-mono text-zinc-500">{{ hood.center.label }} · {{ hood.center.sourceSystem }}</div>
+          <h3 class="text-sm font-bold text-zinc-900 mt-0.5">{{ hood.center.name }}</h3>
+          <div class="text-xs font-mono text-zinc-500 mt-0.5">source_id: {{ hood.center.sourceId }}</div>
+        </div>
+
+        <div class="space-y-1.5">
+          <div class="text-xs font-semibold text-zinc-700">Bağlı Komşular ({{ hood.neighbors.length }})</div>
+          @if (hood.neighbors.length === 0) {
+            <p class="text-xs text-zinc-500">Bu düğüm için mevcut filtrede doğrudan bağlantı bulunmuyor.</p>
+          } @else {
+            <div class="space-y-1 max-h-40 overflow-y-auto">
+              @for (nb of hood.neighbors; track nb.id) {
+                <button type="button" (click)="svc.selectedNodeId.set(nb.id)"
+                        class="w-full text-left px-2.5 py-1.5 rounded-lg border border-zinc-200 hover:bg-zinc-50 text-xs flex items-center justify-between gap-2 cursor-pointer">
+                  <span class="font-medium text-zinc-800 truncate">{{ nb.name }}</span>
+                  <span class="text-[10px] font-mono text-zinc-500 shrink-0">{{ nb.label }}</span>
+                </button>
+              }
+            </div>
+          }
+        </div>
+
+        <div class="space-y-1">
+          <div class="text-xs font-semibold text-zinc-700">LadybugDB Cypher Sorgusu</div>
+          <pre class="p-2.5 rounded-lg bg-zinc-900 text-zinc-100 text-[11px] font-mono whitespace-pre-wrap break-all">{{ hood.cypherPreview }}</pre>
+        </div>
+      } @else {
+        <p class="text-xs text-zinc-500">İncelemek için grafik üzerinden bir düğüm seçin.</p>
+      }
+    </div>
+  </div>
+</div>

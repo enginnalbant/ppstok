@@ -1,0 +1,51 @@
+<div class="space-y-4">
+  <app-pi-port-anomalies />
+  <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-2">
+      <input type="text" [value]="query()" (input)="query.set($any($event.target).value)"
+             placeholder="Olay, hedef kimlik veya detay ara..." aria-label="Denetim günlüğünde ara"
+             class="w-64 px-3 py-1.5 rounded-lg border border-slate-200 text-xs">
+      <select [value]="actionFilter()" (change)="actionFilter.set($any($event.target).value)" aria-label="Olay tipi filtresi"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs bg-white font-mono">
+        <option value="ALL">Tüm Olay Tipleri</option>
+        <option value="FEEDBACK_RECORDED">FEEDBACK_RECORDED</option>
+        <option value="CATEGORY_PROPOSED">CATEGORY_PROPOSED</option>
+        <option value="CATEGORY_APPROVED">CATEGORY_APPROVED</option>
+        <option value="CATEGORY_MERGED">CATEGORY_MERGED</option>
+        <option value="CATEGORY_ROLLBACK">CATEGORY_ROLLBACK</option>
+        <option value="POLICY_UPDATED">POLICY_UPDATED</option>
+        <option value="EVALUATION_RUN">EVALUATION_RUN</option>
+      </select>
+    </div>
+    <span class="text-xs text-slate-500 font-mono tabular-nums">{{ filteredEvents().length }} değiştirilemez kayıt</span>
+  </div>
+
+  <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase">
+            <th class="py-2.5 px-3">Kayıt ID</th>
+            <th class="py-2.5 px-3">Eylem</th>
+            <th class="py-2.5 px-3">Aktör · Rol</th>
+            <th class="py-2.5 px-3">Detay</th>
+            <th class="py-2.5 px-3">Sürüm</th>
+            <th class="py-2.5 px-3 text-right">Zaman Damgası</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (ev of filteredEvents(); track ev.id) {
+            <tr class="hover:bg-slate-50/70">
+              <td class="py-2 px-3 font-mono text-[11px] text-slate-500">{{ ev.id }}</td>
+              <td class="py-2 px-3 font-mono text-[11px] font-semibold text-slate-800 whitespace-nowrap">{{ ev.action }}</td>
+              <td class="py-2 px-3 text-slate-600 whitespace-nowrap">{{ ev.actor }} · <span class="font-mono text-[10.5px]">{{ ev.actorRole }}</span></td>
+              <td class="py-2 px-3 text-slate-700">{{ ev.detail }}</td>
+              <td class="py-2 px-3 font-mono text-[10.5px] text-slate-400 whitespace-nowrap">{{ ev.ruleVersion }}</td>
+              <td class="py-2 px-3 text-right font-mono tabular-nums text-[11px] text-slate-400 whitespace-nowrap">{{ ev.timestamp.replace('T', ' ').slice(0, 19) }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

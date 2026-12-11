@@ -1,0 +1,117 @@
+<!-- 2 • İŞLERİM -->
+<div class="flex flex-col mt-1">
+  <button type="button" (click)="ui.isPlanlamaMenuExpanded.set(!ui.isPlanlamaMenuExpanded())"
+          class="w-full text-left px-3 py-2.5 rounded-xl font-bold text-xs flex items-center justify-between bg-white hover:bg-white border border-slate-200/80 shadow-2xs text-slate-800 transition-all cursor-pointer">
+    <span class="flex items-center gap-2.5 min-w-0">
+      <mat-icon class="!text-[17px] !w-[17px] !h-[17px] text-slate-500 shrink-0">playlist_add_check</mat-icon>
+      <span class="truncate">2 · İŞLERİM</span>
+    </span>
+    <mat-icon class="!text-[17px] !w-[17px] !h-[17px] text-slate-400 transition-transform duration-200 shrink-0"
+              [class.rotate-180]="ui.isPlanlamaMenuExpanded()">expand_more</mat-icon>
+  </button>
+
+  @if (ui.isPlanlamaMenuExpanded()) {
+    <div class="relative ml-4 pl-4 border-l border-slate-300/85 mt-2 flex flex-col gap-0.5">
+      <div class="relative flex items-center">
+        <span class="absolute -left-4 top-0 w-3.5 h-4 border-l border-b border-slate-300/85 rounded-bl-lg pointer-events-none"></span>
+        <button type="button" (click)="ui.activeTab.set('islerim'); planning.islerimSubTab.set('dashboard'); ui.isMobileMenuOpen.set(false)"
+                [class]="ui.activeTab() === 'islerim' && planning.islerimSubTab() === 'dashboard' ? 'bg-white text-slate-950 font-semibold border-slate-300/85 shadow-2xs' : 'border-transparent text-slate-700 hover:bg-white/70 hover:text-slate-950'"
+                class="w-full text-[12px] py-1.5 px-2.5 rounded-lg border text-left transition-all cursor-pointer flex items-center gap-2">
+          <mat-icon class="!text-[15px] !w-4 !h-4 text-slate-500">grid_view</mat-icon>
+          <span>Dashboard</span>
+        </button>
+      </div>
+
+      <div class="relative flex items-center">
+        <span class="absolute -left-4 top-0 w-3.5 h-4 border-l border-b border-slate-300/85 rounded-bl-lg pointer-events-none"></span>
+        <button type="button" (click)="ui.activeTab.set('islerim'); planning.islerimSubTab.set('planlama'); ui.isMobileMenuOpen.set(false)"
+                [class]="ui.activeTab() === 'islerim' && planning.islerimSubTab() === 'planlama' ? 'bg-white text-slate-950 font-semibold border-slate-300/85 shadow-2xs' : 'border-transparent text-slate-700 hover:bg-white/70 hover:text-slate-950'"
+                class="w-full text-[12px] py-1.5 px-2.5 rounded-lg border text-left transition-all cursor-pointer flex items-center justify-between gap-2">
+          <span class="flex items-center gap-2 min-w-0">
+            <mat-icon class="!text-[15px] !w-4 !h-4 text-slate-500 shrink-0">schedule</mat-icon>
+            <span class="truncate">Notlar &amp; Hatırlatıcılar</span>
+          </span>
+          @if (activeRemindersCount() > 0) {
+            <span class="min-w-[20px] h-5 px-1.5 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[10px] font-bold inline-flex items-center justify-center shrink-0">
+              {{ activeRemindersCount() }}
+            </span>
+          }
+        </button>
+      </div>
+
+      <div class="relative flex items-center">
+        <span class="absolute -left-4 top-0 w-3.5 h-4 border-l border-b border-slate-300/85 rounded-bl-lg pointer-events-none"></span>
+        <button type="button" (click)="ui.activeTab.set('islerim'); planning.islerimSubTab.set('sablonlar'); ui.isMobileMenuOpen.set(false)"
+                [class]="ui.activeTab() === 'islerim' && planning.islerimSubTab() === 'sablonlar' ? 'bg-white text-slate-950 font-semibold border-slate-300/85 shadow-2xs' : 'border-transparent text-slate-700 hover:bg-white/70 hover:text-slate-950'"
+                class="w-full text-[12px] py-1.5 px-2.5 rounded-lg border text-left transition-all cursor-pointer flex items-center gap-2">
+          <mat-icon class="!text-[15px] !w-4 !h-4 text-slate-500">description</mat-icon>
+          <span>Şablonlar</span>
+        </button>
+      </div>
+
+      <div class="relative flex items-center">
+        <span class="absolute -left-4 top-0 w-3.5 h-4 border-l border-b border-slate-300/85 rounded-bl-lg pointer-events-none"></span>
+        <button type="button" (click)="ui.activeTab.set('islerim'); planning.islerimSubTab.set('sevkiyatlar'); ui.isMobileMenuOpen.set(false)"
+                [class]="ui.activeTab() === 'islerim' && planning.islerimSubTab() === 'sevkiyatlar' ? 'bg-white text-slate-950 font-semibold border-slate-300/85 shadow-2xs' : 'border-transparent text-slate-700 hover:bg-white/70 hover:text-slate-950'"
+                class="w-full text-[12px] py-1.5 px-2.5 rounded-lg border text-left transition-all cursor-pointer flex items-center gap-2">
+          <mat-icon class="!text-[15px] !w-4 !h-4 text-slate-500">local_shipping</mat-icon>
+          <span>Sevkiyatlar</span>
+        </button>
+      </div>
+    </div>
+  }
+</div>
+
+<!-- 3 • ARAÇLAR MODÜLÜ -->
+<div class="flex flex-col mt-1">
+  <button type="button" (click)="ui.isAraclarMenuExpanded.set(!ui.isAraclarMenuExpanded())"
+          class="w-full text-left px-3 py-2.5 rounded-xl font-bold text-xs flex items-center justify-between bg-white hover:bg-white border border-slate-200/80 shadow-2xs text-slate-800 transition-all cursor-pointer">
+    <span class="flex items-center gap-2.5 min-w-0">
+      <mat-icon class="!text-[17px] !w-[17px] !h-[17px] text-slate-500 shrink-0">construction</mat-icon>
+      <span class="truncate">3 · ARAÇLAR MODÜLÜ</span>
+    </span>
+    <mat-icon class="!text-[17px] !w-[17px] !h-[17px] text-slate-400 transition-transform duration-200 shrink-0"
+              [class.rotate-180]="ui.isAraclarMenuExpanded()">expand_more</mat-icon>
+  </button>
+
+  @if (ui.isAraclarMenuExpanded()) {
+    <div class="relative ml-4 pl-4 border-l border-slate-300/85 mt-2 flex flex-col gap-0.5">
+      <div class="relative flex items-center">
+        <span class="absolute -left-4 top-0 w-3.5 h-4 border-l border-b border-slate-300/85 rounded-bl-lg pointer-events-none"></span>
+        <button type="button" (click)="ui.activeTab.set('araclar'); tools.toolsSubTab.set('dashboard'); ui.isMobileMenuOpen.set(false)"
+                [class]="ui.activeTab() === 'araclar' && tools.toolsSubTab() === 'dashboard' ? 'bg-white text-sky-700 font-semibold border-sky-200/80 shadow-2xs' : 'border-transparent text-slate-700 hover:bg-white/70 hover:text-slate-950'"
+                class="w-full text-[12px] py-1.5 px-2.5 rounded-lg border text-left transition-all cursor-pointer">
+          Araçlar Paneli
+        </button>
+      </div>
+
+      <div class="relative flex items-center">
+        <span class="absolute -left-4 top-0 w-3.5 h-4 border-l border-b border-slate-300/85 rounded-bl-lg pointer-events-none"></span>
+        <button type="button" (click)="ui.activeTab.set('araclar'); tools.toolsSubTab.set('text'); ui.isMobileMenuOpen.set(false)"
+                [class]="ui.activeTab() === 'araclar' && tools.toolsSubTab() === 'text' ? 'bg-white text-sky-700 font-semibold border-sky-200/80 shadow-2xs' : 'border-transparent text-slate-700 hover:bg-white/70 hover:text-slate-950'"
+                class="w-full text-[12px] py-1.5 px-2.5 rounded-lg border text-left transition-all cursor-pointer">
+          Metin Düzenleyici
+        </button>
+      </div>
+
+      <div class="relative flex items-center">
+        <span class="absolute -left-4 top-0 w-3.5 h-4 border-l border-b border-slate-300/85 rounded-bl-lg pointer-events-none"></span>
+        <button type="button" (click)="ui.activeTab.set('araclar'); tools.toolsSubTab.set('translate'); ui.isMobileMenuOpen.set(false)"
+                [class]="ui.activeTab() === 'araclar' && tools.toolsSubTab() === 'translate' ? 'bg-white text-sky-700 font-semibold border-sky-200/80 shadow-2xs' : 'border-transparent text-slate-700 hover:bg-white/70 hover:text-slate-950'"
+                class="w-full text-[12px] py-1.5 px-2.5 rounded-lg border text-left transition-all cursor-pointer">
+          Endüstriyel Çevirmen
+        </button>
+      </div>
+
+      <div class="relative flex items-center">
+        <span class="absolute -left-4 top-0 w-3.5 h-4 border-l border-b border-slate-300/85 rounded-bl-lg pointer-events-none"></span>
+        <button type="button" (click)="ui.activeTab.set('araclar'); tools.toolsSubTab.set('bookmarks'); ui.isMobileMenuOpen.set(false)"
+                [class]="ui.activeTab() === 'araclar' && tools.toolsSubTab() === 'bookmarks' ? 'bg-white text-sky-700 font-semibold border-sky-200/80 shadow-2xs' : 'border-transparent text-slate-700 hover:bg-white/70 hover:text-slate-950'"
+                class="w-full text-[12px] py-1.5 px-2.5 rounded-lg border text-left transition-all cursor-pointer flex items-center gap-1.5">
+          <mat-icon class="!text-[14px] !w-3.5 !h-3.5 text-slate-500">star</mat-icon>
+          <span class="truncate">Sık Kullanılanlar (Yer İmleri)</span>
+        </button>
+      </div>
+    </div>
+  }
+</div>

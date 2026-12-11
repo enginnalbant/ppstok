@@ -1,0 +1,19 @@
+@if (ui.activeTab() === 'dashboard') {
+  <div class="p-3 md:p-5">
+    <section class="rounded-2xl border border-slate-200/80 bg-gradient-to-b from-slate-50/70 via-white to-slate-50/50 p-4 md:p-5 flex flex-col gap-5 shadow-xs animate-in fade-in duration-300">
+      <app-dashboard-overdue-banner />
+      <app-dashboard-shortcuts [searchQuery]="ui.globalSearchQuery()" />
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+        <div class="lg:col-span-8">
+          <app-dashboard-charts />
+        </div>
+        <div class="lg:col-span-4">
+          <app-dashboard-tables [searchQuery]="ui.globalSearchQuery()" />
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <app-dashboard-detail-modal />
+}

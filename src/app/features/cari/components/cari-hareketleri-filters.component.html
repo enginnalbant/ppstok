@@ -1,0 +1,87 @@
+<div class="flex flex-col gap-3 rounded-2xl border border-slate-200/80 bg-slate-50/50 p-3.5" id="cari-filters-panel">
+  <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+    <div class="relative w-full">
+      <mat-icon class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[17px]">domain</mat-icon>
+      <select [value]="movements.cariMovementCariIdFilter()"
+              (change)="movements.cariMovementCariIdFilter.set($any($event.target).value)"
+              class="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 text-xs font-medium cursor-pointer text-slate-800">
+        <option value="">Tüm Tedarikçiler / Müşteriler</option>
+        @for (c of store.cariler(); track c.id) { <option [value]="c.id">{{ c.name }}</option> }
+      </select>
+    </div>
+
+    <div class="relative w-full">
+      <mat-icon class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[17px]">search</mat-icon>
+      <input type="text" [value]="movements.cariMovementSearchQuery()" (input)="movements.cariMovementSearchQuery.set($any($event.target).value)"
+             placeholder="Açıklama, belge no veya cari ara..."
+             class="w-full pl-9 pr-3 py-2 bg-white border border-slate-200 rounded-xl focus:outline-none focus:border-emerald-500 text-xs text-slate-900 placeholder:text-slate-400">
+    </div>
+
+    <div class="flex gap-2 items-center w-full min-w-0">
+      <input type="date" [value]="movements.cariMovementStartDateFilter()" (change)="movements.cariMovementStartDateFilter.set($any($event.target).value)"
+             class="flex-1 min-w-0 px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono outline-none focus:border-emerald-500 text-slate-700">
+      <span class="text-slate-400 font-semibold shrink-0">-</span>
+      <input type="date" [value]="movements.cariMovementEndDateFilter()" (change)="movements.cariMovementEndDateFilter.set($any($event.target).value)"
+             class="flex-1 min-w-0 px-2.5 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono outline-none focus:border-emerald-500 text-slate-700">
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-2.5 pt-2.5 border-t border-slate-200/70">
+    <div class="flex flex-wrap items-center gap-1 p-1 rounded-xl border border-slate-200 bg-slate-100/80">
+      @for (pill of [
+        { key: 'ALL', label: 'Tümü' },
+        { key: 'SATINALMA', label: 'Satınalma' },
+        { key: 'SATIŞ', label: 'Satış' },
+        { key: 'FASON', label: 'Fason' },
+        { key: 'TAHSILAT_ODEME', label: 'Tahsilat / Ödeme' },
+        { key: 'DIGER', label: 'İade / Diğer' }
+      ]; track pill.key) {
+        <button type="button" (click)="movements.cariMovementTypeFilter.set(pill.key)"
+                [class.bg-white]="movements.cariMovementTypeFilter() === pill.key"
+                [class.text-slate-950]="movements.cariMovementTypeFilter() === pill.key"
+                [class.shadow-xs]="movements.cariMovementTypeFilter() === pill.key"
+                [class.text-slate-600]="movements.cariMovementTypeFilter() !== pill.key"
+                class="px-2.5 py-1 rounded-lg text-xs font-semibold cursor-pointer whitespace-nowrap transition-colors">
+          {{ pill.label }}
+        </button>
+      }
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1 p-1 rounded-xl border border-slate-200 bg-slate-100/80">
+      <button type="button" (click)="movements.cariMovementVadeFilter.set('ALL')" [class.bg-white]="movements.cariMovementVadeFilter() === 'ALL'" [class.shadow-xs]="movements.cariMovementVadeFilter() === 'ALL'" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-slate-700 cursor-pointer">Tüm Vadeler</button>
+      <button type="button" (click)="movements.cariMovementVadeFilter.set('VADESI_GELMIS')" [class.bg-white]="movements.cariMovementVadeFilter() === 'VADESI_GELMIS'" [class.shadow-xs]="movements.cariMovementVadeFilter() === 'VADESI_GELMIS'" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-amber-800 cursor-pointer">Bugün</button>
+      <button type="button" (click)="movements.cariMovementVadeFilter.set('YAKLASAN')" [class.bg-white]="movements.cariMovementVadeFilter() === 'YAKLASAN'" [class.shadow-xs]="movements.cariMovementVadeFilter() === 'YAKLASAN'" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-orange-700 cursor-pointer">7 Gün</button>
+      <button type="button" (click)="movements.cariMovementVadeFilter.set('VADESI_GECMIS')" [class.bg-white]="movements.cariMovementVadeFilter() === 'VADESI_GECMIS'" [class.shadow-xs]="movements.cariMovementVadeFilter() === 'VADESI_GECMIS'" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold text-rose-700 cursor-pointer">Gecikmiş</button>
+    </div>
+  </div>
+</div>
+
+@if (movements.selectedFilterCari(); as activeCari) {
+  @let activeStatement = movements.selectedFilterStatement();
+  <div class="px-4 py-3 rounded-2xl border border-emerald-200/80 bg-emerald-50/50 flex flex-wrap justify-between items-center gap-3" id="cari-detail-alert-card">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-9 h-9 rounded-xl bg-emerald-600 text-white flex items-center justify-center font-bold text-sm shrink-0">
+        {{ activeCari.name.substring(0, 1).toUpperCase() }}
+      </div>
+      <div class="min-w-0">
+        <div class="text-xs font-bold text-slate-900 truncate">{{ activeCari.name }} — Seçili Ekstre</div>
+        <div class="text-[11px] text-slate-500 font-mono truncate">
+          VKN: {{ activeCari.taxNo || '-' }} · Tel: {{ activeCari.phone || '-' }}
+        </div>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <div class="text-right font-mono tabular-nums">
+        <div class="text-[10px] font-semibold text-slate-500">Güncel Bakiye</div>
+        <div class="text-sm font-bold" [class.text-rose-700]="(activeStatement?.totalBalance || 0) > 0" [class.text-emerald-700]="(activeStatement?.totalBalance || 0) <= 0">
+          {{ Math.abs(activeStatement?.totalBalance || 0) | currency:'TRY':'symbol-narrow':'1.2-2' }}
+          <span class="text-[10px] font-sans">{{ (activeStatement?.totalBalance || 0) > 0 ? '(Borcumuz)' : '(Alacağımız)' }}</span>
+        </div>
+      </div>
+      <button type="button" (click)="movements.resetFilters()"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer">
+        Filtreyi Temizle
+      </button>
+    </div>
+  </div>
+}

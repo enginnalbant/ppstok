@@ -1,0 +1,91 @@
+@if (fason.isOrderDetailModalOpen() && fason.selectedOrder()) {
+  <div class="fixed inset-0 z-[110] bg-slate-950/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xl max-w-4xl w-full flex flex-col max-h-[85vh] overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between gap-4 bg-white shrink-0">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200/70 text-indigo-700 flex items-center justify-center shrink-0">
+            <mat-icon class="text-[20px]">receipt_long</mat-icon>
+          </div>
+          <div class="min-w-0">
+            <h2 class="font-display font-bold text-base text-slate-900 truncate">Fason Sipariş Detayı: <span class="font-mono">{{ fason.selectedOrder()?.fasonNo }}</span></h2>
+            <p class="text-xs text-slate-500 truncate">{{ fason.selectedOrder()?.subcontractorName }}</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" (click)="fason.exportOrderDetailsPdf(fason.selectedOrder()!)"
+                  class="px-3.5 py-2 bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 text-xs font-semibold rounded-xl transition-colors cursor-pointer flex items-center gap-1.5 border border-slate-200 hover:border-rose-200">
+            <mat-icon class="text-[16px] text-rose-600">picture_as_pdf</mat-icon>
+            <span>PDF İndir</span>
+          </button>
+          <button type="button" (click)="fason.isOrderDetailModalOpen.set(false)" aria-label="Kapat"
+                  class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer">
+            <mat-icon class="text-[18px]">close</mat-icon>
+          </button>
+        </div>
+      </div>
+
+      <div class="p-6 overflow-y-auto flex-1 bg-[#F8FAFC]">
+        <div class="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-2xs">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-semibold text-slate-500">
+                <th class="px-4 py-3">Ürün</th>
+                <th class="px-4 py-3 text-right">Miktar</th>
+                <th class="px-4 py-3 text-right">Alınan</th>
+                <th class="px-4 py-3 text-right">Durum</th>
+                <th class="px-4 py-3 text-center">İşlemler</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              @for (work of fason.selectedOrder()?.items; track work.id) {
+                <tr class="hover:bg-slate-50/60 transition-colors">
+                  <td class="px-4 py-3 font-semibold text-slate-900">{{ work.productName }}</td>
+                  <td class="px-4 py-3 font-mono font-semibold text-slate-700 text-right tabular-nums">{{ work.quantity }}</td>
+                  <td class="px-4 py-3 font-mono font-semibold text-emerald-700 text-right tabular-nums">{{ work.receivedQty || 0 }}</td>
+                  <td class="px-4 py-3 text-right">
+                    <span class="px-2 py-0.5 rounded-md text-[10px] font-semibold border"
+                          [class.bg-indigo-50]="work.status === 'GÖNDERİLDİ' || work.status === 'İŞLEMEDE'"
+                          [class.text-indigo-700]="work.status === 'GÖNDERİLDİ' || work.status === 'İŞLEMEDE'"
+                          [class.border-indigo-200]="work.status === 'GÖNDERİLDİ' || work.status === 'İŞLEMEDE'"
+                          [class.bg-emerald-50]="work.status === 'TESLİM ALINDI'"
+                          [class.text-emerald-700]="work.status === 'TESLİM ALINDI'"
+                          [class.border-emerald-200]="work.status === 'TESLİM ALINDI'"
+                          [class.bg-rose-50]="work.status === 'İPTAL'"
+                          [class.text-rose-700]="work.status === 'İPTAL'"
+                          [class.border-rose-200]="work.status === 'İPTAL'">
+                      {{ work.status }}
+                    </span>
+                  </td>
+                  <td class="px-4 py-3 text-center">
+                    <div class="flex items-center justify-center gap-1.5">
+                      <button type="button" (click)="fason.editSubcontractingWork(work.id); $event.stopPropagation()"
+                              title="Fason kaydını düzenle" aria-label="Düzenle"
+                              class="w-7 h-7 text-amber-600 hover:bg-amber-50 rounded-lg cursor-pointer transition-colors inline-flex items-center justify-center">
+                        <mat-icon class="text-[16px]">edit</mat-icon>
+                      </button>
+
+                      @if (work.status !== 'TESLİM ALINDI' && work.status !== 'İPTAL') {
+                        <button type="button" (click)="fason.receiveSubcontractingWork(work.id); $event.stopPropagation()"
+                                title="Fasoncudan teslim al"
+                                class="px-2.5 py-1 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-[11px] rounded-lg cursor-pointer transition-all inline-flex items-center gap-1 shadow-2xs">
+                          <mat-icon class="text-[14px]">move_to_inbox</mat-icon>
+                          <span>Teslim Al</span>
+                        </button>
+                      }
+
+                      <button type="button" (click)="fason.deleteSubcontractingWork(work.id); $event.stopPropagation()"
+                              title="Fason kaydını sil" aria-label="Sil"
+                              class="w-7 h-7 text-rose-500 hover:bg-rose-50 rounded-lg cursor-pointer transition-colors inline-flex items-center justify-center">
+                        <mat-icon class="text-[16px]">delete_outline</mat-icon>
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+}

@@ -1,0 +1,9 @@
+# Sipariş Takip Sistemi
+
+Gelişmiş Sipariş ve Stok Takip Sistemi. Bu web uygulaması carileri, stok kartlarını, siparişleri, mal kabullerini, fason işleri ve tedarikçi performanslarını yönetmeyi sağlar.
+
+## Temel Özellikler
+- **Cari Yönetimi**: Tedarikçiler ve fasoncular için risk karnesi, bakiye takibi ve OTIF (Zamanında ve Eksiksiz Teslimat) başarı oranları.
+- **Sipariş Defteri**: Açık, kısmi sevk edilmiş veya tamamlanmış siparişlerin listesi, detayları ve yeni sipariş girişleri.
+- **Stok Takibi**: Hammadde ve mamul stok seviyeleri, kritik limit uyarıları ve stok hareket geçmişi.
+- **Fason Takip**: Cari fasonculara gönderilen, bekleyen ve teslim alınan fason işlerin durumları ve maliyetleri.

@@ -1,0 +1,129 @@
+<div class="flex flex-col gap-4 border-b border-slate-100 pb-4">
+  <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0">
+        <mat-icon class="!text-[20px] !w-5 !h-5">playlist_add_check</mat-icon>
+      </div>
+      <div class="min-w-0">
+        <h2 class="text-sm font-bold text-slate-900 tracking-tight truncate">Satınalma Talepleri</h2>
+        <p class="text-xs text-slate-500 mt-0.5 truncate">Departman taleplerini filtreleyin ve tek tıkla sipariş planına dönüştürün.</p>
+      </div>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
+      <button type="button" (click)="reqs.deleteSelectedRequisitions()"
+              [disabled]="reqs.selectedExistingRequisitionIds().length === 0 || reqs.isBulkDeleting()"
+              [title]="reqs.selectedExistingRequisitionIds().length > 0 ? 'Seçili ' + reqs.selectedExistingRequisitionIds().length + ' talebi kalıcı olarak siler' : 'Toplu silmek için tablodan en az bir talep seçin'"
+              aria-label="Seçili talepleri toplu sil"
+              class="px-3 py-2 rounded-xl border font-semibold text-xs flex items-center gap-1.5 transition-colors whitespace-nowrap"
+              [class]="reqs.selectedExistingRequisitionIds().length > 0 && !reqs.isBulkDeleting()
+                ? 'border-rose-200 bg-rose-50/90 hover:bg-rose-100/90 text-rose-700 cursor-pointer'
+                : 'border-slate-200 bg-slate-50/70 text-slate-400 cursor-not-allowed'">
+        <mat-icon class="!text-[16px] !w-4 !h-4">delete_sweep</mat-icon>
+        <span>
+          @if (reqs.isBulkDeleting()) {
+            Siliniyor...
+          } @else if (reqs.selectedExistingRequisitionIds().length > 0) {
+            Toplu Sil ({{ reqs.selectedExistingRequisitionIds().length }})
+          } @else {
+            Toplu Sil
+          }
+        </span>
+      </button>
+
+      <button type="button" (click)="reqs.runAutoReorderAnalysis()"
+              title="Tüm stok seviyelerini ve açık süreçleri tarayarak eksik listesi sihirbazını açar."
+              class="px-3 py-2 rounded-xl border border-amber-200 bg-amber-50/90 hover:bg-amber-100/80 text-amber-900 font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap">
+        <mat-icon class="!text-[16px] !w-4 !h-4 text-amber-600">bolt</mat-icon>
+        <span>Otomatik Reorder</span>
+      </button>
+
+      <button type="button" (click)="reqs.exportRequisitionsPDF()"
+              class="px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold text-xs flex items-center gap-1.5 transition-colors cursor-pointer whitespace-nowrap">
+        <mat-icon class="!text-[16px] !w-4 !h-4 text-slate-500">picture_as_pdf</mat-icon>
+        <span>PDF Rapor</span>
+      </button>
+
+      <button type="button" (click)="reqs.openNewRequisitionModal()"
+              class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-xs flex items-center gap-1.5 shadow-xs shadow-emerald-600/20 transition-all cursor-pointer whitespace-nowrap">
+        <mat-icon class="!text-[16px] !w-4 !h-4">add_shopping_cart</mat-icon>
+        <span>Yeni Talep</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- FILTERS GRID -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
+    <div class="relative flex items-center">
+      <mat-icon class="absolute left-3 text-slate-400 !text-[17px] !w-[17px] !h-[17px]">search</mat-icon>
+      <input [value]="reqs.requisitionSearchQuery()"
+             (input)="reqs.requisitionSearchQuery.set($any($event.target).value)"
+             type="text"
+             aria-label="Taleplerde ara"
+             placeholder="Ürün adı, SKU veya departman ara..."
+             class="w-full pl-9 pr-8 py-2 rounded-xl border border-slate-200 bg-slate-50/60 text-slate-900 text-xs placeholder:text-slate-400 focus:border-emerald-500 focus:bg-white focus:outline-none transition-all">
+      @if (reqs.requisitionSearchQuery()) {
+        <button type="button" (click)="reqs.requisitionSearchQuery.set('')" aria-label="Aramayı temizle"
+                class="absolute right-2.5 text-slate-400 hover:text-slate-700 cursor-pointer flex items-center">
+          <mat-icon class="!text-[15px] !w-4 !h-4">close</mat-icon>
+        </button>
+      }
+    </div>
+
+    <select [value]="reqs.requisitionUrgencyFilter()"
+            (change)="reqs.requisitionUrgencyFilter.set($any($event.target).value)"
+            aria-label="Aciliyet filtresi"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 text-slate-800 text-xs font-medium focus:border-emerald-500 focus:bg-white focus:outline-none transition-all cursor-pointer">
+      <option value="All">Tüm Aciliyet Seviyeleri</option>
+      <option value="Kritik">Kritik Seviye</option>
+      <option value="Yüksek">Yüksek Seviye</option>
+      <option value="Normal">Normal Seviye</option>
+    </select>
+
+    <select [value]="reqs.requisitionStatusFilter()"
+            (change)="reqs.requisitionStatusFilter.set($any($event.target).value)"
+            aria-label="Durum filtresi"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 text-slate-800 text-xs font-medium focus:border-emerald-500 focus:bg-white focus:outline-none transition-all cursor-pointer">
+      <option value="All">Tüm Durumlar</option>
+      <option value="Beklemede">Beklemede (Açık)</option>
+      <option value="Sipariş Geçildi">Sipariş Geçildi</option>
+      <option value="İptal">İptal Edilenler</option>
+    </select>
+
+    <select [value]="reqs.requisitionDeptFilter()"
+            (change)="reqs.requisitionDeptFilter.set($any($event.target).value)"
+            aria-label="Birim filtresi"
+            class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/60 text-slate-800 text-xs font-medium focus:border-emerald-500 focus:bg-white focus:outline-none transition-all cursor-pointer">
+      <option value="All">Tüm İstek Sahibi Birimler</option>
+      @for (dept of reqs.requisitionDepartments(); track dept) {
+        <option [value]="dept">{{ dept }}</option>
+      }
+    </select>
+  </div>
+
+  <!-- ACTIVE FILTERS SUMMARY -->
+  @if (reqs.requisitionSearchQuery() || reqs.requisitionUrgencyFilter() !== 'All' || reqs.requisitionStatusFilter() !== 'All' || reqs.requisitionDeptFilter() !== 'All') {
+    <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-50/80 border border-slate-200/80 px-3.5 py-2 rounded-xl text-xs text-slate-600">
+      <div class="flex items-center gap-2 flex-wrap">
+        <span class="font-semibold text-slate-800">Aktif Filtreler:</span>
+        @if (reqs.requisitionSearchQuery()) {
+          <span class="font-mono text-slate-700">"{{ reqs.requisitionSearchQuery() }}"</span>
+        }
+        @if (reqs.requisitionUrgencyFilter() !== 'All') {
+          <span class="text-rose-700 font-medium">Aciliyet: {{ reqs.requisitionUrgencyFilter() }}</span>
+        }
+        @if (reqs.requisitionStatusFilter() !== 'All') {
+          <span class="text-amber-700 font-medium">Durum: {{ reqs.requisitionStatusFilter() }}</span>
+        }
+        @if (reqs.requisitionDeptFilter() !== 'All') {
+          <span class="text-sky-700 font-medium">Birim: {{ reqs.requisitionDeptFilter() }}</span>
+        }
+        <span class="text-slate-400 font-mono tabular-nums">· {{ reqs.filteredRequisitions().length }} sonuç</span>
+      </div>
+      <button type="button" (click)="reqs.clearFilters()"
+              class="text-emerald-700 hover:text-emerald-900 font-semibold cursor-pointer text-xs shrink-0">
+        Filtreleri Temizle
+      </button>
+    </div>
+  }
+</div>

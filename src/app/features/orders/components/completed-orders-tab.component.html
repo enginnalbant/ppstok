@@ -1,0 +1,97 @@
+<section class="p-4 sm:p-6 lg:px-8 flex flex-col gap-5">
+  <div class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="flex items-center gap-3.5 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[20px]">task_alt</mat-icon>
+      </div>
+      <div class="min-w-0">
+        <h1 class="font-display font-bold text-lg text-slate-900 tracking-tight leading-tight">Tamamlanan Siparişler</h1>
+        <p class="text-xs text-slate-500 mt-0.5">Tüm kalemleri teslim alınmış ve sonuçlandırılmış sipariş arşivi.</p>
+      </div>
+    </div>
+    <div class="inline-flex items-center gap-2 px-3.5 py-2 bg-slate-50 border border-slate-200/80 rounded-xl text-xs text-slate-600 shrink-0">
+      <span>Arşivdeki Sipariş:</span>
+      <strong class="text-slate-900 font-mono font-bold tabular-nums">{{ orders.completedFilteredSiparisler().length }}</strong>
+    </div>
+  </div>
+
+  <div class="flex flex-col gap-4">
+    @for (order of orders.completedFilteredSiparisler(); track order.id) {
+      <div class="bg-white border border-slate-200/80 rounded-2xl overflow-hidden shadow-2xs">
+        <div class="bg-slate-50/70 px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-200/70">
+          <div class="flex items-center gap-3.5 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-700 flex items-center justify-center border border-emerald-200/70 shrink-0">
+              <mat-icon class="text-[20px]">task_alt</mat-icon>
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-2 flex-wrap">
+                <h2 class="font-mono font-bold text-sm text-slate-900">{{ order.orderNo }}</h2>
+                @if (order.cariOrderNo) {
+                  <span class="px-2 py-0.5 rounded-md bg-white text-slate-600 border border-slate-200 font-mono text-[10px] font-semibold">{{ order.cariOrderNo }}</span>
+                }
+                <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[10px] font-semibold rounded-md">Tamamlandı</span>
+              </div>
+              <p class="text-xs text-slate-500 mt-0.5 truncate">{{ store.getCariName(order.cariId) }} • <span class="font-mono tabular-nums">{{ order.date }}</span></p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button type="button" (click)="orders.exportPendingOrdersReport()" title="PDF Raporu" aria-label="PDF Raporu"
+                    class="w-8 h-8 bg-white hover:bg-slate-100 text-slate-600 rounded-xl border border-slate-200 transition-colors cursor-pointer flex items-center justify-center">
+              <mat-icon class="text-[18px] text-rose-600">picture_as_pdf</mat-icon>
+            </button>
+            <button type="button" (click)="orders.deleteOrder(order.id, $event)" title="Kaydı arşivden sil" aria-label="Kaydı arşivden sil"
+                    class="w-8 h-8 bg-rose-50/80 hover:bg-rose-100 text-rose-600 rounded-xl border border-rose-200/80 transition-colors cursor-pointer flex items-center justify-center">
+              <mat-icon class="text-[18px]">delete_outline</mat-icon>
+            </button>
+          </div>
+        </div>
+
+        <div class="p-4 overflow-x-auto">
+          <table class="w-full text-xs text-left border-collapse">
+            <thead>
+              <tr class="text-slate-500 font-semibold text-[11px] bg-slate-50/70 border-b border-slate-200/80">
+                <th class="px-3.5 py-2.5">Ürün</th>
+                <th class="px-3 py-2.5 text-right">Sipariş</th>
+                <th class="px-3 py-2.5 text-right text-emerald-700">Teslim Alınan</th>
+                <th class="px-3 py-2.5 text-right">Birim Fiyat</th>
+                <th class="px-3.5 py-2.5 text-right">Toplam (Net)</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              @for (item of order.items; track item.id) {
+                <tr class="hover:bg-slate-50/50">
+                  <td class="px-3.5 py-2.5 font-semibold text-slate-800">
+                    <div>{{ item.productName }}</div>
+                    @if (item.productCode) {
+                      <div class="font-mono text-[10px] text-slate-400">Kod: {{ item.productCode }}</div>
+                    }
+                  </td>
+                  <td class="px-3 py-2.5 text-right font-mono text-slate-600 tabular-nums">{{ item.quantity | number }}</td>
+                  <td class="px-3 py-2.5 text-right font-mono text-emerald-700 font-bold tabular-nums">{{ getItemReceivedQty(item) | number }}</td>
+                  <td class="px-3 py-2.5 text-right font-mono text-slate-600 tabular-nums">{{ item.price | number:'1.2-2' }} {{ order.currency }}</td>
+                  <td class="px-3.5 py-2.5 text-right font-mono font-bold text-slate-900 tabular-nums">{{ getItemEffectiveTotal(item, order) | number:'1.2-2' }} {{ order.currency }}</td>
+                </tr>
+              }
+            </tbody>
+            <tfoot>
+              <tr class="bg-slate-50/80 border-t border-slate-200/80 font-bold text-slate-900">
+                <td class="px-3.5 py-3 text-right text-xs text-slate-600" colspan="4">Arşivlenen Net Toplam:</td>
+                <td class="px-3.5 py-3 text-right font-mono text-sm text-emerald-700 tabular-nums">{{ getOrderTotalWithVat(order) | number:'1.2-2' }} {{ order.currency }}</td>
+              </tr>
+            </tfoot>
+          </table>
+        </div>
+      </div>
+    }
+
+    @if (orders.completedFilteredSiparisler().length === 0) {
+      <div class="py-16 px-6 text-center border border-dashed border-slate-200 rounded-2xl bg-white max-w-xl mx-auto w-full">
+        <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3">
+          <mat-icon class="text-[24px]">inventory_2</mat-icon>
+        </div>
+        <h3 class="font-display font-bold text-slate-900 text-base">Tamamlanan Sipariş Arşivi Boş</h3>
+        <p class="text-xs text-slate-500 max-w-xs mx-auto mt-1 leading-relaxed">Tüm kalemleri teslim alınan siparişler otomatik olarak bu arşivde listelenir.</p>
+      </div>
+    }
+  </div>
+</section>

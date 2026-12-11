@@ -1,0 +1,125 @@
+<div class="flex flex-col gap-3.5">
+  <!-- TAKİP HATIRLATICILARI & HAREKET UYARILARI -->
+  <section class="rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50/90 via-orange-50/40 to-amber-50/80 px-4 py-3 flex flex-col gap-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <div class="flex items-center gap-1.5 text-amber-950 font-bold text-xs mr-1">
+          <mat-icon class="text-[17px] text-amber-600">warning_amber</mat-icon>
+          <span>Takip Hatırlatıcıları & Hareket Uyarıları</span>
+        </div>
+        <button type="button" (click)="filter.set('all')"
+                [class.bg-white]="filter() === 'all'" [class.shadow-2xs]="filter() === 'all'"
+                class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold text-amber-900 hover:bg-white/80 cursor-pointer">
+          Tümü ({{ counts().all }})
+        </button>
+        <button type="button" (click)="filter.set('discrepancy')"
+                [class.bg-white]="filter() === 'discrepancy'" [class.shadow-2xs]="filter() === 'discrepancy'"
+                class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium text-amber-900 hover:bg-white/80 cursor-pointer">
+          Sayım Farkları ({{ counts().discrepancy }})
+        </button>
+        <button type="button" (click)="filter.set('shipment')"
+                [class.bg-white]="filter() === 'shipment'" [class.shadow-2xs]="filter() === 'shipment'"
+                class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium text-rose-800 hover:bg-white/80 cursor-pointer">
+          Geciken Sevkiyat ({{ counts().shipment }})
+        </button>
+        <button type="button" (click)="filter.set('receipt')"
+                [class.bg-white]="filter() === 'receipt'" [class.shadow-2xs]="filter() === 'receipt'"
+                class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium text-emerald-800 hover:bg-white/80 cursor-pointer">
+          Son Fişler ({{ counts().receipt }})
+        </button>
+      </div>
+      <button type="button" (click)="openAllAlerts()"
+              class="text-[11px] font-semibold text-amber-900 hover:underline cursor-pointer flex items-center gap-0.5 whitespace-nowrap">
+        <span>Tüm Uyarıları Yönet</span>
+        <mat-icon class="text-[14px]">arrow_forward</mat-icon>
+      </button>
+    </div>
+
+    @if (visibleReminders().length > 0) {
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+        @for (card of visibleReminders(); track card.id) {
+          <div class="bg-white/95 rounded-xl border border-amber-200/80 px-3 py-2 flex items-center justify-between gap-2 shadow-2xs">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-slate-900 truncate">{{ card.title }}</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[9px] font-semibold border shrink-0"
+                      [class.bg-rose-50]="card.badgeTone === 'rose'" [class.text-rose-700]="card.badgeTone === 'rose'" [class.border-rose-200]="card.badgeTone === 'rose'"
+                      [class.bg-amber-50]="card.badgeTone === 'amber'" [class.text-amber-800]="card.badgeTone === 'amber'" [class.border-amber-200]="card.badgeTone === 'amber'"
+                      [class.bg-emerald-50]="card.badgeTone === 'emerald'" [class.text-emerald-700]="card.badgeTone === 'emerald'" [class.border-emerald-200]="card.badgeTone === 'emerald'"
+                      [class.bg-sky-50]="card.badgeTone === 'sky'" [class.text-sky-700]="card.badgeTone === 'sky'" [class.border-sky-200]="card.badgeTone === 'sky'">
+                  {{ card.badgeLabel }}
+                </span>
+              </div>
+              <div class="text-[10px] text-slate-500 truncate mt-0.5">{{ card.subtitle }}</div>
+            </div>
+            <button type="button" (click)="handleAction(card)"
+                    class="px-2.5 py-1 rounded-lg bg-amber-100/80 hover:bg-amber-200/80 text-amber-950 text-[10px] font-semibold whitespace-nowrap shrink-0 cursor-pointer">
+              {{ card.actionLabel }}
+            </button>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="text-[11px] text-amber-800/80">Geciken sevkiyat veya tekrarlayan sayım farkı uyarısı bulunmuyor.</div>
+    }
+  </section>
+
+  <!-- 4-CARD KPI STRIP WITH PASTEL ICON BADGES & SPARKLINES -->
+  <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
+    <div class="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col justify-between gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold text-slate-700">Toplam Hareket</span>
+        <span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200/70 text-sky-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">swap_horiz</mat-icon>
+        </span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ slipCount() | number }}</span>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="moveSpark()" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="text-[11px] text-slate-500">Denetim defteri: {{ ledgerCount() | number }} atomik kayıt</div>
+    </div>
+
+    <div class="p-4 rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50/50 to-white shadow-2xs flex flex-col justify-between gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold text-emerald-800">Toplam Giriş</span>
+        <span class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">south_west</mat-icon>
+        </span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-emerald-700">+{{ inQty() | number }}</span>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="inSpark()" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="text-[11px] text-emerald-700/80">Mal kabul ve stok giriş fişleri</div>
+    </div>
+
+    <div class="p-4 rounded-2xl border border-rose-200/70 bg-gradient-to-br from-rose-50/50 to-white shadow-2xs flex flex-col justify-between gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold text-rose-800">Çıkış / Fire</span>
+        <span class="w-7 h-7 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">north_east</mat-icon>
+        </span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-rose-700">-{{ outQty() | number }}</span>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="outSpark()" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="text-[11px] text-rose-700/80">Üretim sarfı, çıkış ve fire kayıtları</div>
+    </div>
+
+    <div class="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col justify-between gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold text-slate-700">Denetim Uyumu</span>
+        <span class="w-7 h-7 rounded-lg bg-indigo-50 border border-indigo-200/70 text-indigo-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">verified_user</mat-icon>
+        </span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-slate-950">%{{ auditCompliancePct() }}</span>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="auditSpark()" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="text-[11px] text-slate-500">{{ discrepancies().length }} tekrarlayan düzeltme uyarısı</div>
+    </div>
+  </section>
+</div>

@@ -1,0 +1,90 @@
+<header class="sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-slate-200/80 shadow-2xs">
+  <div class="px-3 lg:px-4 py-2 flex items-center justify-between gap-2 lg:gap-2.5">
+
+    <!-- LEFT: SIDEBAR TOGGLE + PRISM BRAND + ACTIVE CONTEXT -->
+    <div class="flex items-center gap-2 shrink-0 min-w-0">
+      <button type="button" (click)="toggleSidebar()" aria-label="Menüyü Aç/Daralt"
+              class="w-8.5 h-8.5 rounded-xl border border-teal-200/70 bg-gradient-to-br from-white via-cyan-50/40 to-amber-50/60 hover:border-teal-300 shadow-2xs flex items-center justify-center text-slate-700 cursor-pointer transition-all shrink-0">
+        <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">menu_open</mat-icon>
+      </button>
+
+      <button type="button" (click)="ui.activeTab.set('dashboard')" class="flex items-center gap-2 text-left cursor-pointer min-w-0">
+        <div class="w-8.5 h-8.5 rounded-xl bg-gradient-to-br from-cyan-100 via-indigo-100 to-rose-100 border border-indigo-200/60 p-1.5 shadow-2xs flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-5.5 h-5.5" fill="none" aria-hidden="true">
+            <path d="M12 2L20.5 6.8V17.2L12 22L3.5 17.2V6.8L12 2Z" fill="url(#prismFill)" stroke="#6366f1" stroke-width="1.4" stroke-linejoin="round"/>
+            <path d="M12 2V12M12 12L20.5 6.8M12 12L3.5 6.8" stroke="#14b8a6" stroke-width="1.4" stroke-linecap="round"/>
+            <defs>
+              <linearGradient id="prismFill" x1="3" y1="2" x2="21" y2="22" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#a5f3fc" stop-opacity="0.7"/>
+                <stop offset="0.5" stop-color="#c4b5fd" stop-opacity="0.55"/>
+                <stop offset="1" stop-color="#fbcfe8" stop-opacity="0.75"/>
+              </linearGradient>
+            </defs>
+          </svg>
+        </div>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="text-[13.5px] font-extrabold text-slate-900 tracking-tight whitespace-nowrap">Sipariş Analisti</span>
+            <span class="hidden 2xl:inline-flex items-center px-1.5 py-0.5 rounded-full text-[9px] font-semibold bg-gradient-to-r from-cyan-50 via-indigo-50 to-purple-50 border border-indigo-200/70 text-indigo-700 whitespace-nowrap">
+              v2.6 · AI Destekli
+            </span>
+          </div>
+          <div class="flex items-center gap-0.5 text-[10.5px] text-slate-500 font-medium truncate max-w-[145px] xl:max-w-[175px]">
+            <span class="truncate">{{ pageMeta().title }}</span>
+            <mat-icon class="!text-[13px] !w-3.5 !h-3.5 text-slate-400 shrink-0">expand_more</mat-icon>
+          </div>
+        </div>
+      </button>
+    </div>
+
+    <!-- CENTER: IRIDESCENT SMART COMMAND & SEARCH BAR -->
+    <div class="hidden md:block flex-1 min-w-[260px] max-w-2xl relative">
+      <div class="p-[1.5px] rounded-2xl bg-gradient-to-r from-teal-300/75 via-sky-300/75 to-purple-300/75 focus-within:from-teal-400 focus-within:via-sky-400 focus-within:to-purple-400 shadow-xs transition-all">
+        <div class="bg-white/95 rounded-[14.5px] px-2.5 py-1.5 flex items-center gap-1.5">
+          <mat-icon class="!text-[15px] !w-4 !h-4 text-indigo-500 shrink-0">auto_awesome</mat-icon>
+          <mat-icon class="!text-[15px] !w-4 !h-4 text-slate-400 shrink-0">search</mat-icon>
+          <input #globalSearchInput
+                 type="text"
+                 [value]="ui.globalSearchQuery()"
+                 (focus)="isSearchOpen.set(true)"
+                 (input)="ui.globalSearchQuery.set($any($event.target).value); isSearchOpen.set(true)"
+                 aria-label="Akıllı arama ve komut çubuğu"
+                 placeholder="Akıllı Arama & Komut (Sipariş, ürün, barkod veya sihirbaz başlat...)"
+                 class="w-full min-w-0 bg-transparent text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none">
+          @if (ui.globalSearchQuery()) {
+            <button type="button" (click)="ui.globalSearchQuery.set('')" aria-label="Aramayı temizle"
+                    class="text-slate-400 hover:text-slate-800 text-xs px-1 cursor-pointer">✕</button>
+          }
+          <kbd class="hidden xl:inline-flex items-center px-1.5 py-0.5 rounded-md border border-slate-200 bg-slate-100 text-[9.5px] font-mono text-slate-500 shrink-0">⌘K</kbd>
+          <button type="button" (click)="ui.activeTab.set('ai_asistan'); isSearchOpen.set(false)"
+                  class="hidden lg:inline-flex items-center gap-1 px-2 py-0.5 rounded-full border border-teal-200/80 bg-gradient-to-r from-cyan-50 to-teal-50 text-[9.5px] font-semibold text-teal-700 hover:border-teal-300 cursor-pointer shrink-0 whitespace-nowrap">
+            <span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>AI Aktif
+          </button>
+        </div>
+      </div>
+
+      @if (isSearchOpen()) {
+        <div class="absolute left-0 right-0 mt-1.5 rounded-2xl border border-slate-200 bg-white shadow-xl p-1.5 z-50 flex flex-col gap-0.5 max-h-72 overflow-y-auto">
+          @for (item of searchResults(); track item.id) {
+            <button type="button" (click)="selectCommand(item)"
+                    class="w-full text-left px-3 py-2 rounded-xl hover:bg-slate-50 flex items-center justify-between gap-2 text-xs cursor-pointer transition-colors">
+              <span class="flex items-center gap-2 min-w-0">
+                <mat-icon class="!text-[16px] !w-4 !h-4 text-slate-400 shrink-0">{{ item.icon }}</mat-icon>
+                <span class="font-medium text-slate-800 truncate">{{ item.label }}</span>
+              </span>
+              <span class="px-2 py-0.5 rounded-full bg-slate-100 text-[10px] font-medium text-slate-500 shrink-0">{{ item.category }}</span>
+            </button>
+          } @empty {
+            <div class="px-3 py-4 text-center text-xs text-slate-400">Eşleşen modül veya kayıt bulunamadı.</div>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- RIGHT UTILITIES -->
+    <app-header-actions />
+  </div>
+
+  <!-- ROW 2: QUICK MODULE SWITCHER PILL BAR -->
+  <app-header-quick-bar />
+</header>

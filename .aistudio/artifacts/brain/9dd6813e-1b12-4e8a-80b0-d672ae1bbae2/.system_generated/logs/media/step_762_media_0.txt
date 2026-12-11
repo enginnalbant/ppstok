@@ -1,0 +1,2150 @@
+# LOCAL AI BUSINESS INTELLIGENCE
+## Stok, Satınalma, Cari ve Fason Yönetimi için Yerel AI Altyapısı
+
+**Teknik Mimari, Repository Seçimi, Kurulum ve Entegrasyon Rehberi**
+
+**Doküman sürümü:** 1.0  
+**Hedef:** Windows 11 / WSL2 / Docker Desktop  
+**AI çalışma modeli:** Local-first, offline-capable  
+**Lisans tercihi:** MIT, ardından Apache-2.0 ve diğer izin verici açık kaynak lisansları
+
+---
+
+# 1. PROJENİN AMACI
+
+Mevcut işletme yönetim uygulamasına yerel çalışan, işletmenin operasyonel verilerini anlayabilen ve ilgili süreçlerde görev alabilen bir AI altyapısı kazandırılacaktır.
+
+Bu altyapı yalnızca kullanıcı sorularını cevaplayan bir chatbot olmayacaktır.
+
+AI aşağıdaki alanlarda görev alacaktır:
+
+1. Stok yönetimi ve stok hareketleri.
+2. Satınalma ihtiyaçları ve sipariş planlaması.
+3. Tedarikçi yönetimi ve teklif karşılaştırma.
+4. Fason iş ve üretim operasyonları.
+5. Cari hesap ve bakiye takibi.
+6. Maliyet, fiyat ve finansal analiz.
+7. Tahmin, öneri ve karar desteği.
+8. Grafik, infografik ve rapor oluşturma.
+9. PDF, Excel ve diğer dokümanların analizi.
+10. Hatırlatmalar ve otomatik iş akışları.
+11. Kullanıcı davranışlarından ve işlem sonuçlarından öğrenme.
+
+## 1.1 Temel mimari prensipler
+
+Aşağıdaki kurallar bütün proje boyunca korunmalıdır.
+
+| Prensip | Açıklama |
+|---|---|
+| Local-first | AI mümkün olduğunca yerel çalışacak. |
+| No API dependency | Ana AI çalışma süreci ücretli API'ye bağlı olmayacak. |
+| Modular | Her iş modülü bağımsız geliştirilebilir olacak. |
+| Database isolation | AI veritabanı ana veritabanından ayrı olacak. |
+| Graph integration | İşletme verileri arasındaki ilişkiler graph üzerinden sorgulanabilecek. |
+| Persistent memory | AI geçmiş işlemleri ve öğrenilmiş tercihleri hatırlayacak. |
+| Controlled learning | Model kendisini kontrolsüz biçimde değiştirmeyecek. |
+| Auditable | AI'nin bütün işlemleri kayıt altına alınacak. |
+| Deterministic business logic | Finansal ve stok hesapları gerçek iş kurallarıyla yapılacak. |
+| Replaceable models | AI modeli gelecekte değiştirilebilecek. |
+| Rebuildable projections | Graph ve AI hafızası ana veriden yeniden oluşturulabilecek. |
+
+**En önemli mimari kural:**
+
+AI, işletmenin gerçek kayıtlarının sahibi değildir. Gerçek verinin sahibi ana uygulamadır. AI verileri yorumlar, analiz eder ve izin verilen işlemleri ana uygulama üzerinden gerçekleştirir.
+
+---
+
+# 2. TEKNOLOJİ VE REPOSITORY SEÇİMİ
+
+## 2.1 Ana teknoloji listesi
+
+| Katman | Tercih | Lisans |
+|---|---|---|
+| Ana AI modeli | Qwen3.5 4B | Apache-2.0 |
+| AI Runtime | Ollama | MIT |
+| AI Agent | PydanticAI | MIT |
+| Chatbot UI | assistant-ui | MIT |
+| AI Database | PostgreSQL | PostgreSQL License |
+| Vector Database Extension | pgvector | PostgreSQL License |
+| Graph Database | LadybugDB | MIT |
+| Embedding Model | multilingual-e5-small | MIT |
+| Stok altyapısı | Mevcut StockYard | Mevcut projenin lisansına bağlı |
+| Stok referans projesi | InvenTree | MIT |
+| Cari hesap | Özel subledger + Python Accounting değerlendirmesi | MIT |
+| PDF | pdfmake | MIT |
+| Excel | ExcelJS | MIT |
+| Document Parsing | Docling | MIT |
+| Grafik | Chart.js | MIT |
+| Tablo | TanStack Table | MIT |
+| Analitik | DuckDB | MIT |
+| Workflow | Temporal | MIT |
+
+Lisanslar yalnızca ana repository için değil, kullanılan paketler, eklentiler, model ağırlıkları ve dağıtım biçimleri için ayrıca kontrol edilmelidir.
+
+## 2.2 AI modeli
+
+### Ana tercih: Qwen3.5 4B
+
+Repository:
+
+https://huggingface.co/Qwen/Qwen3.5-4B
+
+Ollama:
+
+https://ollama.com/library/qwen3.5
+
+Modelin görevleri:
+
+- Türkçe doğal dil anlama.
+- İşletme verileriyle ilgili soruları yorumlama.
+- AI araçlarını seçme ve çağırma.
+- Raporları açıklama.
+- Öneriler üretme.
+- Kullanıcı tercihlerini öğrenme altyapısına aktarma.
+- Doküman içeriklerini yorumlama.
+- Çok aşamalı görevleri yönetme.
+
+Model Apache-2.0 lisanslıdır. Ollama üzerinde yerel çalıştırma kullanılacaktır.
+
+### Kurulum
+
+```bash
+ollama pull qwen3.5:4b
+ollama run qwen3.5:4b
+```
+
+Model boyutu quantization seçeneğine göre değişir.
+
+Başlangıçta 4-bit quantized sürüm kullanılmalıdır. Büyük context değerleri yerine 8K-16K bağlamla başlanmalı, bellek tüketimi ve yanıt performansı ölçülmelidir.
+
+### Model yedekleme stratejisi
+
+İlk model 4B olacak.
+
+Daha sonra aynı görev testleri 9B gibi daha büyük modellerde çalıştırılabilir. Böylece işletme verilerine ve Türkçe görevlere göre en başarılı model seçilebilir.
+
+Model servisinin API sözleşmesi modelden bağımsız tutulmalıdır.
+
+Örneğin:
+
+```text
+AI Model Interface
+    |
+    +-- Qwen 4B
+    |
+    +-- Qwen 9B
+    |
+    +-- Future Local Model
+```
+
+AI Agent, hangi modelin çalıştığını bilmek zorunda kalmamalıdır.
+
+---
+
+## 2.3 AI Runtime
+
+### Ollama
+
+Repository:
+
+https://github.com/ollama/ollama
+
+Lisans: MIT
+
+Görevi:
+
+- Model indirme.
+- Quantized modelleri çalıştırma.
+- Yerel model sunucusu.
+- Model değiştirme.
+- Model API erişimi.
+
+Uygulama Ollama'ya HTTP üzerinden bağlanmalıdır.
+
+Örnek:
+
+```text
+AI Service
+    |
+    | HTTP
+    v
+Ollama API
+    |
+    v
+Qwen3.5 4B
+```
+
+Ollama'nın kullanıcı arayüzü veya terminal komutları uygulamanın ana AI arayüzü olarak kullanılmamalıdır.
+
+Kendi AI servisimiz bulunmalıdır.
+
+---
+
+## 2.4 AI Agent
+
+### PydanticAI
+
+Repository:
+
+https://github.com/pydantic/pydantic-ai
+
+Lisans: MIT
+
+Görevi:
+
+- AI modelini uygulama araçlarına bağlamak.
+- Tool Calling.
+- Yapılandırılmış yanıtlar.
+- Veri doğrulama.
+- Agent görev yönetimi.
+- Onay gerektiren işlemler.
+- Farklı AI görev profilleri.
+
+Kurulum:
+
+```bash
+pip install "pydantic-ai-slim[openai]"
+```
+
+Ollama'nın OpenAI uyumlu yerel API arayüzü kullanılabilir.
+
+Örnek bağlantı:
+
+```text
+http://localhost:11434/v1
+```
+
+PydanticAI, modelin uygulamadaki fonksiyonları kontrollü şekilde kullanmasını sağlayacaktır.
+
+Örneğin:
+
+```python
+@agent.tool
+async def get_stock(product_id: str):
+    """
+    Returns current stock information.
+    """
+    return await stock_service.get_stock(product_id)
+```
+
+Bu örnek yalnızca mimariyi gösterir. Gerçek uygulamada kullanıcı kimliği, yetki, giriş doğrulama ve audit mekanizmaları da bulunmalıdır.
+
+---
+
+## 2.5 Chatbot arayüzü
+
+### assistant-ui
+
+Repository:
+
+https://github.com/assistant-ui/assistant-ui
+
+Lisans: MIT
+
+React tabanlı uygulama kullanılması durumunda önerilen chatbot arayüzüdür.
+
+İçermesi gereken özellikler:
+
+- Streaming yanıtlar.
+- Mesaj geçmişi.
+- Sohbet oturumları.
+- Dosya ve belge ekleme.
+- AI araçlarının çalışma durumları.
+- Onay ekranları.
+- Grafik ve tablo sonuçlarının gösterimi.
+- Rapor oluşturma.
+- Sohbet içinde işlem başlatma.
+- Kullanıcı geri bildirimi.
+
+Arayüz yalnızca metin alışverişi yapmamalıdır.
+
+Örneğin AI bir satınalma analizi hazırlarken aşağıdaki durumlar gösterilebilmelidir:
+
+```text
+[1] Stok verileri inceleniyor
+[2] Açık siparişler kontrol ediliyor
+[3] Tedarikçi fiyatları karşılaştırılıyor
+[4] Graph ilişkileri analiz ediliyor
+[5] Rapor hazırlanıyor
+[6] Analiz tamamlandı
+```
+
+React kullanılmıyorsa assistant-ui zorunlu tutulmamalıdır. Diğer frontend seçeneklerinde mevcut uygulamanın bileşen sistemiyle aynı backend API'sine bağlanan bir chatbot arayüzü geliştirilmelidir.
+
+---
+
+# 3. VERİTABANI MİMARİSİ
+
+Sistemde üç ayrı veri alanı bulunacaktır.
+
+1. Ana uygulama veritabanı.
+2. AI veritabanı.
+3. Graph veritabanı.
+
+Bu üç sistem aynı verileri farklı amaçlarla kullanacak, ancak birbirlerinin görevlerini üstlenmeyecektir.
+
+## 3.1 Ana database
+
+Ana veritabanı işletmenin gerçek kayıtlarını tutar.
+
+İçermesi gereken temel tablolar:
+
+```text
+CORE DATABASE
+│
+├── products
+├── product_categories
+├── units
+│
+├── warehouses
+├── warehouse_locations
+├── stock_items
+├── stock_movements
+├── stock_reservations
+│
+├── business_partners
+├── suppliers
+├── customers
+├── current_accounts
+├── account_transactions
+│
+├── purchase_requests
+├── purchase_request_lines
+├── supplier_quotes
+├── supplier_quote_lines
+├── purchase_orders
+├── purchase_order_lines
+├── goods_receipts
+│
+├── subcontractors
+├── subcontract_orders
+├── subcontract_materials
+├── subcontract_movements
+│
+├── invoices
+├── payments
+│
+├── workflow_approvals
+├── reminders
+├── notifications
+│
+└── integration_outbox
+```
+
+Ana database uygulamanın mevcut veritabanını ve veri modelini esas alacaktır.
+
+Mevcut StockYard yapısındaki tabloları incelemeden aynı görevi yapan yeni tablolar veya ikinci bir stok motoru oluşturulmamalıdır.
+
+## 3.2 AI Database
+
+Önerilen altyapı:
+
+- PostgreSQL
+- pgvector
+- Ayrı veritabanı kullanıcısı.
+- Ayrı Docker servisi.
+- Ayrı veri volume'u.
+- Bağımsız yedekleme.
+
+PostgreSQL:
+
+https://www.postgresql.org/
+
+pgvector:
+
+https://github.com/pgvector/pgvector
+
+pgvector, metinlerin embedding karşılıklarını PostgreSQL içerisinde saklayıp benzerlik araması yapılmasını sağlar.
+
+### AI Database tabloları
+
+```text
+AI DATABASE
+│
+├── ai_conversations
+├── ai_messages
+├── ai_memory
+├── ai_user_preferences
+│
+├── ai_embeddings
+├── ai_documents
+├── ai_document_chunks
+│
+├── ai_activity_events
+├── ai_feedback
+├── ai_learned_rules
+│
+├── ai_training_examples
+├── ai_evaluation_datasets
+├── ai_evaluation_runs
+│
+├── ai_model_versions
+├── ai_model_configs
+├── ai_training_jobs
+│
+├── ai_tool_calls
+├── ai_tool_results
+├── ai_suggestions
+│
+├── ai_prompt_versions
+└── ai_audit_logs
+```
+
+### Önemli tablo açıklamaları
+
+**ai_conversations**
+
+Her sohbetin benzersiz kimliğini, kullanıcısını ve oluşturulma zamanını tutar.
+
+**ai_messages**
+
+Kullanıcı mesajlarını, AI yanıtlarını, kullanılan araçları ve sonuçlarını tutar.
+
+**ai_memory**
+
+AI'nin uzun süreli hafızasını içerir.
+
+Örneğin:
+
+- Kullanıcının tercih ettiği tedarikçiler.
+- Sık kullanılan ürünler.
+- Onaylanmış işletme kuralları.
+- Tekrarlanan satınalma davranışları.
+- Kullanıcının düzelttiği öneriler.
+
+**ai_feedback**
+
+Kullanıcının AI önerilerini değerlendirir.
+
+Örnek:
+
+```text
+Suggestion ID: 124
+User Decision: Rejected
+Reason: Supplier delivery too slow
+Related Product: 105
+Related Supplier: 25
+```
+
+**ai_learned_rules**
+
+Öğrenilmiş ve onaylanmış işletme kurallarını saklar.
+
+Örnek:
+
+```text
+Rule:
+For critical raw materials, prioritize
+delivery reliability over a small price difference.
+
+Source:
+Repeated user decisions
+
+Status:
+Approved
+
+Confidence:
+Verified by historical decisions
+```
+
+**ai_model_versions**
+
+Modelin hangi sürümünün, hangi yapılandırmayla çalıştığını kaydeder.
+
+**ai_evaluation_runs**
+
+Yeni model sürümlerinin başarı testlerini tutar.
+
+### Veri izolasyonu
+
+AI veritabanı ana database ile doğrudan ortak tablo kullanmamalıdır.
+
+İki veritabanının haberleşmesi API ve event mekanizmasıyla yapılmalıdır.
+
+AI veritabanı bozulduğunda stok işlemleri ve satınalma süreçleri çalışmaya devam etmelidir.
+
+---
+
+# 4. GRAPH DATABASE
+
+## 4.1 Seçilecek altyapı
+
+LadybugDB:
+
+https://github.com/LadybugDB/ladybug
+
+Lisans: MIT
+
+LadybugDB, Cypher sorgu dili, property graph veri modeli, ilişkisel sorgulama ve gömülü çalışma özellikleri sunar.
+
+Kurulum:
+
+Node.js:
+
+```bash
+npm install @ladybugdb/core
+```
+
+Python:
+
+```bash
+pip install ladybug
+```
+
+Bu iki bağlantıdan biri tercih edilmelidir. Aynı graph veritabanını iki farklı servisin bağımsız yazma süreçlerine açmamak gerekir.
+
+## 4.2 Graph'ın görevleri
+
+Graph bütün uygulamanın ilişkisel bilgi katmanı olacaktır.
+
+Örnek:
+
+```text
+PRODUCT
+  |
+  +-- SUPPLIER
+  |      |
+  |      +-- QUOTE
+  |      +-- PURCHASE ORDER
+  |      +-- INVOICE
+  |
+  +-- WAREHOUSE
+  |      |
+  |      +-- STOCK MOVEMENT
+  |
+  +-- SUBCONTRACTOR
+         |
+         +-- WORK ORDER
+         +-- MATERIAL OUT
+         +-- MATERIAL RETURN
+```
+
+### Node tipleri
+
+```text
+Product
+Supplier
+Customer
+Warehouse
+StockMovement
+PurchaseRequest
+SupplierQuote
+PurchaseOrder
+Subcontractor
+SubcontractOrder
+WorkOrder
+Invoice
+Payment
+CurrentAccount
+Document
+```
+
+### Relationship tipleri
+
+```text
+SUPPLIES
+QUOTED_FOR
+REQUESTED_AS
+ORDERED_AS
+DELIVERED_AS
+STORED_AT
+MOVED_FROM
+MOVED_TO
+CONSUMED_BY
+OUTSOURCED_TO
+PROCESSED_BY
+RETURNED_FROM
+INVOICED_BY
+PAID_BY
+BELONGS_TO
+```
+
+### Örnek bağlantı
+
+```text
+(Product)-[:SUPPLIED_BY]->(Supplier)
+
+(Product)-[:HAS_QUOTE]->(SupplierQuote)
+
+(SupplierQuote)-[:CONVERTED_TO]->(PurchaseOrder)
+
+(PurchaseOrder)-[:RECEIVED_AS]->(GoodsReceipt)
+
+(SubcontractOrder)-[:USES_MATERIAL]->(Product)
+
+(SubcontractOrder)-[:ASSIGNED_TO]->(Subcontractor)
+```
+
+## 4.3 Graph veri modelleme kuralları
+
+Her node ana database üzerindeki benzersiz kayıt ID'sini taşımalıdır.
+
+Örneğin:
+
+```text
+Product {
+    id: "PRODUCT-105",
+    source_id: 105,
+    source_system: "CORE",
+    name: "Raw Material A",
+    last_synced_at: "...",
+    source_version: 12
+}
+```
+
+Graph içerisindeki kayıtların ana veritabanıyla eşleşmesi zorunludur.
+
+Graph içerisinde yeni bir ürün oluşturulup ana database dışında bağımsız işletme kaydı meydana getirilmemelidir.
+
+### Graph ve eşzamanlılık
+
+LadybugDB gömülü bir veritabanıdır. Tek bir veritabanı dosyasında bir adet READ_WRITE Database nesnesi kullanılmalı; yazma işlemleri aynı servis üzerinden yönetilmelidir.
+
+Bunun için:
+
+```text
+Applications
+     |
+     v
+Graph API Service
+     |
+     v
+LadybugDB
+```
+
+Birden fazla bağımsız yazma süreci aynı dosyaya bağlanmamalıdır.
+
+Bu nedenle Graph API tek bir yazma sahibi olacak şekilde tasarlanmalıdır.
+
+### Graph alternatifleri
+
+İleride LadybugDB'nin eşzamanlı yazma ve dağıtık çalışma modeli yetersiz kalırsa Apache AGE değerlendirilebilir.
+
+https://github.com/apache/age
+
+Apache-2.0 lisanslıdır.
+
+---
+
+# 5. VERİ SENKRONİZASYONU VE EVENT SİSTEMİ
+
+Ana veritabanı, AI Database ve Graph arasında veri senkronizasyonu gereklidir.
+
+Bunun için Transactional Outbox Pattern kullanılmalıdır.
+
+## 5.1 Outbox sistemi
+
+Ana database üzerinde:
+
+```text
+integration_outbox
+```
+
+adında bir tablo bulunmalıdır.
+
+Önerilen alanlar:
+
+```text
+event_id
+event_type
+aggregate_type
+aggregate_id
+payload
+occurred_at
+published_at
+attempt_count
+processing_status
+```
+
+Bir stok hareketi gerçekleştiğinde ana kayıt ve event aynı transaction içerisinde kaydedilmelidir.
+
+Örnek:
+
+```text
+User creates stock receipt
+          |
+          v
+Main DB transaction
+          |
+          +-- Stock Movement
+          |
+          +-- Outbox Event
+                    |
+                    v
+              Event Worker
+                    |
+          +---------+---------+
+          |         |         |
+          v         v         v
+         AI DB    Graph     Analytics
+```
+
+## 5.2 Event tipleri
+
+Stok:
+
+```text
+StockReceived
+StockIssued
+StockTransferred
+StockAdjusted
+StockReserved
+StockReleased
+```
+
+Satınalma:
+
+```text
+PurchaseRequestCreated
+SupplierQuoteReceived
+SupplierQuoteUpdated
+PurchaseOrderCreated
+PurchaseOrderApproved
+PurchaseOrderDelivered
+```
+
+Fason:
+
+```text
+SubcontractOrderCreated
+SubcontractMaterialSent
+SubcontractMaterialReturned
+SubcontractOperationStarted
+SubcontractOperationCompleted
+```
+
+Cari:
+
+```text
+AccountTransactionCreated
+InvoiceCreated
+PaymentRecorded
+PaymentReversed
+```
+
+## 5.3 Event kuralları
+
+- Her event benzersiz kimliğe sahip olmalı.
+- Aynı event iki kez işlendiğinde çift kayıt oluşmamalı.
+- İşlenemeyen event tekrar denenmeli.
+- Başarısız kayıtlar incelenebilmelidir.
+- Event geçmişi silinmemelidir.
+- Graph ve AI Database ana veritabanından yeniden oluşturulabilmelidir.
+
+Başlangıçta Kafka gibi ağır bir mesajlaşma altyapısı kurmaya gerek yoktur. Outbox tablosu ve bir worker yeterlidir.
+
+---
+
+# 6. STOK YÖNETİMİ MODÜLÜ
+
+## 6.1 Repository
+
+Mevcut StockYard altyapısı korunacaktır.
+
+Karşılaştırma ve özellik referansı:
+
+https://github.com/inventree/InvenTree
+
+InvenTree MIT lisanslıdır.
+
+Stok yönetimi için referans alınacak özellikleri:
+
+- Product / Part Management.
+- Stock Locations.
+- Stock Movements.
+- Stock Transfers.
+- Stock History.
+- Supplier Pricing.
+- Purchase Orders.
+- BOM.
+- Manufacturing.
+- API.
+
+Ancak InvenTree ayrı bir stok sahibi olarak kurulmayacaktır. Önce mevcut StockYard yapısının bu yetenekleri karşılayıp karşılamadığı incelenmelidir.
+
+## 6.2 Önerilen stok veri modeli
+
+```text
+Product
+├── Product Code
+├── Product Name
+├── Category
+├── Unit
+├── Minimum Stock
+├── Maximum Stock
+├── Reorder Point
+├── Preferred Supplier
+└── Active Status
+
+Warehouse
+├── Warehouse Code
+├── Name
+└── Locations
+
+Stock Balance
+├── Product ID
+├── Warehouse ID
+├── Quantity
+├── Reserved Quantity
+├── Available Quantity
+└── In Transit Quantity
+
+Stock Movement
+├── Movement ID
+├── Product ID
+├── Movement Type
+├── Quantity Delta
+├── Unit Cost
+├── Warehouse
+├── Source Document
+├── Transaction Date
+└── User ID
+```
+
+Stok miktarı doğrudan değiştirilmemelidir.
+
+Miktar, stok hareketlerinden hesaplanmalıdır.
+
+Örneğin:
+
+```text
+Opening Stock:       100
+Stock Received:       50
+Stock Issued:         20
+Stock Transferred:     0
+------------------------
+Current Stock:       130
+```
+
+Stok transferi toplam stok miktarını değiştirmemelidir. Sadece depolar arasındaki dağılımı değiştirmelidir.
+
+AI aşağıdaki verileri okuyabilmelidir:
+
+- Mevcut miktar.
+- Kullanılabilir miktar.
+- Rezerve miktar.
+- Geçmiş tüketim.
+- Ortalama tüketim.
+- Son giriş ve çıkış.
+- Açık satınalma siparişleri.
+- Bekleyen fason malzemeleri.
+- Kritik stok durumu.
+
+---
+
+# 7. CARİ HESAP MODÜLÜ
+
+## 7.1 Önerilen altyapı
+
+Özel cari hesap modülü ana uygulama içinde geliştirilecektir.
+
+Referans kütüphane:
+
+https://github.com/ekmungai/python-accounting
+
+Lisans: MIT
+
+Python Accounting, çift taraflı muhasebe ve finansal kayıtlar için kullanılabilecek bir kütüphanedir. Ancak hazır cari yönetim uygulaması değildir.
+
+İşletmenin gerçek muhasebe ve mevzuat ihtiyaçları doğrulanmadan ana finans motoru olarak kabul edilmemelidir.
+
+## 7.2 Cari veri modeli
+
+```text
+Business Partner
+    |
+    +-- Supplier Account
+    |
+    +-- Customer Account
+    |
+    +-- Account Transactions
+            |
+            +-- Invoice
+            +-- Payment
+            +-- Credit Note
+            +-- Debit Note
+            +-- Adjustment
+```
+
+Temel tablolar:
+
+```text
+business_partners
+current_accounts
+account_transactions
+invoices
+payments
+payment_allocations
+account_periods
+currency_rates
+```
+
+## 7.3 Finansal kayıt kuralları
+
+Cari bakiye basit bir sayı olarak saklanmamalıdır.
+
+Bakiye, finansal hareketlerden hesaplanmalıdır.
+
+Örneğin:
+
+```text
+Supplier Invoice:       +50,000 TL
+Payment:                -20,000 TL
+Credit Note:             -5,000 TL
+-----------------------------------
+Outstanding:             25,000 TL
+```
+
+İşletmenin borç ve alacak yönleri açık bir muhasebe politikasıyla tanımlanmalıdır.
+
+Finansal kayıtlar silinmemeli, hatalı kayıtlar ters kayıt veya düzeltme hareketleriyle giderilmelidir.
+
+## 7.4 AI görevleri
+
+AI:
+
+- Cari bakiye sorgulayabilir.
+- Vade yaklaşmalarını gösterebilir.
+- Geciken ödemeleri listeleyebilir.
+- Borç ve alacak yaşlandırması oluşturabilir.
+- Tedarikçi bazında ödeme geçmişini inceleyebilir.
+- Aylık finansal hareketleri karşılaştırabilir.
+- Ödeme planı taslağı oluşturabilir.
+- Cari ekstre PDF ve Excel çıktısı üretebilir.
+
+AI'nin ödeme kaydı oluşturması mutlaka yetki ve onaya tabi olmalıdır.
+
+---
+
+# 8. SATINALMA MODÜLÜ
+
+Satınalma bağımsız bir modül olacaktır.
+
+Ancak ürün, stok, tedarikçi ve cari verileri ana uygulamanın ortak veri modelinden kullanılacaktır.
+
+## 8.1 Alt modüller
+
+```text
+PROCUREMENT
+│
+├── Purchase Requests
+├── Demand Planning
+├── RFQ Management
+├── Supplier Quotes
+├── Quote Comparison
+├── Purchase Orders
+├── Supplier Management
+├── Delivery Tracking
+├── Cost Management
+└── Approval Workflow
+```
+
+## 8.2 Satınalma iş akışı
+
+```text
+Stock Requirement
+      |
+      v
+Purchase Request
+      |
+      v
+Demand Validation
+      |
+      v
+RFQ Creation
+      |
+      v
+Supplier Quotes
+      |
+      v
+Quote Comparison
+      |
+      v
+Approval
+      |
+      v
+Purchase Order
+      |
+      v
+Goods Receipt
+      |
+      v
+Invoice Matching
+      |
+      v
+Account Transaction
+```
+
+## 8.3 Teklif karşılaştırma motoru
+
+Tedarikçilerden en fazla üç teklif alınması başlangıç yapılandırması olarak desteklenebilir.
+
+Her teklif şu bilgileri içermelidir:
+
+```text
+Supplier
+Product
+Quantity
+Unit Price
+Currency
+Tax
+Shipping
+Delivery Time
+Payment Term
+Quote Validity
+Quality Score
+```
+
+AI fiyatı tek başına değerlendirmemelidir.
+
+Karşılaştırma motoru şu kriterleri kullanmalıdır:
+
+- Gerçek satınalma maliyeti.
+- Vergi ve nakliye.
+- Teslimat süresi.
+- Ödeme vadesi.
+- Tedarikçi güvenilirliği.
+- Geçmiş fiyat performansı.
+- Kalite geçmişi.
+- Mevcut stok ve ihtiyaç tarihi.
+
+AI bu hesaplamaların çıktısını yorumlayacaktır.
+
+## 8.4 Satınalma AI araçları
+
+```text
+get_purchase_requests()
+get_open_purchase_orders()
+get_supplier_history()
+get_supplier_prices()
+
+create_purchase_request_draft()
+create_rfq()
+compare_supplier_quotes()
+
+create_purchase_order_draft()
+approve_purchase_order()
+get_delivery_status()
+```
+
+`approve_purchase_order()` gibi araçlar yetki kontrolüne ve onaya tabi olacaktır.
+
+---
+
+# 9. FASON OPERASYONLARI
+
+Fason operasyonları ayrı bir domain modülü olarak geliştirilmelidir.
+
+## 9.1 Veri modeli
+
+```text
+Subcontractor
+├── Basic Information
+├── Contact Information
+├── Operation Types
+├── Performance Score
+└── Account Information
+
+Subcontract Order
+├── Work Order ID
+├── Subcontractor ID
+├── Product ID
+├── Planned Quantity
+├── Sent Quantity
+├── Returned Quantity
+├── Scrap Quantity
+├── Unit Cost
+├── Planned Delivery
+└── Actual Delivery
+```
+
+Ek tablolar:
+
+```text
+subcontractors
+subcontract_orders
+subcontract_order_lines
+subcontract_materials
+subcontract_shipments
+subcontract_receipts
+subcontract_operations
+subcontract_quality_checks
+subcontract_costs
+```
+
+## 9.2 Fason süreç akışı
+
+```text
+Work Order
+    |
+    v
+Subcontractor Selection
+    |
+    v
+Material Reservation
+    |
+    v
+Material Dispatch
+    |
+    v
+Processing
+    |
+    v
+Material / Product Return
+    |
+    v
+Quality Control
+    |
+    v
+Stock Update
+    |
+    v
+Cost Calculation
+    |
+    v
+Account Transaction
+```
+
+## 9.3 AI yetenekleri
+
+AI aşağıdaki görevleri yerine getirebilmelidir:
+
+- Geciken fason işleri bulmak.
+- Tahmini teslimat tarihi oluşturmak.
+- Fasoncu performanslarını karşılaştırmak.
+- İş başına maliyet hesaplarını yorumlamak.
+- Eksik malzemeleri tespit etmek.
+- Fason işlerde fire oranlarını izlemek.
+- Fasoncunun cari durumunu kontrol etmek.
+- Beklenen ve gerçekleşen maliyetleri karşılaştırmak.
+
+Gönderilen malzeme, fasoncunun üzerinde bulunan işletmeye ait stok olarak takip edilmelidir. Sadece depodan çıkmış olması işletme mülkiyetinden çıktığı anlamına gelmez.
+
+---
+
+# 10. AI HAFIZA VE ÖĞRENME MOTORU
+
+Bu sistemin en önemli bileşenlerinden biridir.
+
+AI'nin her işlemden öğrenmesi istenmektedir. Bunun için hafıza ve model eğitimi birbirinden ayrılmalıdır.
+
+## 10.1 Öğrenme katmanları
+
+### Katman A: Short-Term Memory
+
+Kullanıcının devam eden sohbetini ve görev bağlamını saklar.
+
+Örnek:
+
+- Şu an incelenen ürün.
+- Açık satınalma talebi.
+- Devam eden analiz.
+- Geçici karşılaştırma sonuçları.
+
+### Katman B: Long-Term Memory
+
+Kalıcı bilgileri tutar.
+
+Örnek:
+
+- Sık kullanılan tedarikçiler.
+- Kullanıcının onayladığı iş kuralları.
+- Tercih edilen rapor biçimleri.
+- Sürekli tekrarlanan operasyonel tercihler.
+
+### Katman C: Business Memory
+
+İşletme geçmişini tutar.
+
+Örnek:
+
+- Geçmiş satınalmalar.
+- Ürün tüketim geçmişi.
+- Tedarikçi fiyat geçmişi.
+- Fason teslimat performansı.
+- Cari hareket geçmişi.
+
+Bu verinin asıl sahibi ana database'dir. AI gerektiğinde ilgili veriyi sorgular ve hafıza indekslerini kullanır.
+
+### Katman D: Behavioral Learning
+
+Kullanıcının davranışlarından örüntüler çıkarır.
+
+Örnek:
+
+```text
+AI Suggestion:
+Supplier A recommended.
+
+User Decision:
+Supplier B selected.
+
+Feedback:
+Supplier B provides more reliable delivery.
+
+System:
+Decision stored as feedback.
+
+Future:
+Include supplier reliability more heavily
+in this user's purchasing recommendations.
+```
+
+### Katman E: Model Fine-Tuning
+
+Yeterli kaliteli örnek biriktiğinde model özelleştirilir.
+
+Önerilen projeler:
+
+Unsloth:
+https://github.com/unslothai/unsloth
+
+Hugging Face PEFT:
+https://github.com/huggingface/peft
+
+Unsloth QLoRA/LoRA eğitimini kolaylaştırır. PEFT ise adaptör tabanlı özelleştirme altyapısıdır.
+
+Bu aşama ilk kurulumun zorunlu parçası değildir.
+
+## 10.2 Öğrenme kayıt akışı
+
+```text
+USER ACTION
+     |
+     v
+ACTION EVENT
+     |
+     v
+AI ACTIVITY LOG
+     |
+     v
+PATTERN DETECTION
+     |
+     v
+LEARNING CANDIDATE
+     |
+     v
+USER FEEDBACK / VALIDATION
+     |
+     v
+APPROVED MEMORY OR RULE
+     |
+     v
+FUTURE AI CONTEXT
+```
+
+Her kullanıcı davranışı otomatik olarak kalıcı kural haline getirilmemelidir.
+
+Tekrarlanan tercihler, güvenilir işlem sonuçları ve açık geri bildirimlerle doğrulanmalıdır.
+
+## 10.3 Öğrenme yönetim paneli
+
+Yeni bir AI Learning ekranı oluşturulmalıdır.
+
+Gösterilecek bilgiler:
+
+```text
+AI LEARNING CENTER
+
+Total Events
+Learned Preferences
+Approved Rules
+Pending Learning Candidates
+User Feedback
+Rejected Suggestions
+Training Dataset Size
+Current Model Version
+Previous Model Version
+Last Evaluation
+Latest Training Run
+Model Accuracy Metrics
+```
+
+Ayrıca:
+
+- Öğrenilmiş kurallar düzenlenebilmeli.
+- Yanlış öğrenmeler geri alınabilmeli.
+- Kullanıcı belirli hafıza kayıtlarını silebilmeli.
+- Eğitim veri setleri sürümlenmeli.
+- Yeni model eski sürümle karşılaştırılmalı.
+- Başarısız model geri alınabilmeli.
+
+## 10.4 Model değerlendirmesi
+
+Yeni bir model sürümü için test veri seti hazırlanmalıdır.
+
+Örnek görevler:
+
+1. Stok ihtiyacı belirleme.
+2. Tedarikçi fiyat karşılaştırma.
+3. Sipariş gecikmesi tespiti.
+4. Cari bakiye açıklama.
+5. Fason iş takibi.
+6. Finansal rapor yorumlama.
+7. Doğru aracı seçme.
+8. Kullanıcı talebini doğru anlama.
+
+Model yeni sürümü ancak önceden belirlenen başarı kriterlerini karşılıyorsa kullanılmalıdır.
+
+---
+
+# 11. RAG VE BELGE BİLGİ MOTORU
+
+AI'nin yalnızca database içeriğini değil, işletme belgelerini de anlayabilmesi gerekir.
+
+Bu nedenle RAG altyapısı kurulmalıdır.
+
+## 11.1 Doküman işleme
+
+Docling:
+
+https://github.com/docling-project/docling
+
+Lisans: MIT
+
+Desteklediği belge türleri arasında PDF, DOCX, XLSX, PPTX, CSV, HTML ve çeşitli görsel formatları bulunur.
+
+Görevi:
+
+- Belge içeriğini çıkarmak.
+- Tabloları anlamlandırmak.
+- PDF içeriğini parçalamak.
+- Yapılandırılmış doküman çıktısı oluşturmak.
+- RAG sistemine uygun veri hazırlamak.
+
+## 11.2 Embedding modeli
+
+Önerilen:
+
+https://huggingface.co/elastic/multilingual-e5-small
+
+Lisans: MIT
+
+Bu model Türkçe dahil çok dilli metinlerde vektör oluşturmak için başlangıç adayıdır.
+
+Alternatif:
+
+https://huggingface.co/BAAI/bge-m3
+
+Lisans: MIT
+
+BGE-M3 daha kapsamlı bir retrieval alternatifi olarak değerlendirilmelidir.
+
+## 11.3 RAG veri akışı
+
+```text
+PDF / EXCEL / DOCX
+       |
+       v
+DOCUMENT PARSER
+       |
+       v
+TEXT + TABLE EXTRACTION
+       |
+       v
+DOCUMENT CHUNKING
+       |
+       v
+EMBEDDING MODEL
+       |
+       v
+PGVECTOR
+       |
+       v
+RETRIEVAL
+       |
+       v
+QWEN
+```
+
+Belge içeriği, kaynağı ve sayfa bilgisiyle saklanmalıdır.
+
+AI bir fiyat bilgisi verdiğinde bunun hangi teklif veya hangi belgeden geldiğini gösterebilmelidir.
+
+Dokümanlardan gelen veriler otomatik olarak ana işletme kayıtlarına dönüştürülmemelidir. Önce doğrulama ekranından geçmelidir.
+
+---
+
+# 12. RAPOR, PDF VE EXCEL MOTORU
+
+## 12.1 PDF üretimi
+
+Repository:
+
+https://github.com/bpampuch/pdfmake
+
+Lisans: MIT
+
+Kullanım:
+
+- Stok raporları.
+- Cari ekstreleri.
+- Satınalma siparişleri.
+- Fason iş raporları.
+- Tedarikçi teklif karşılaştırmaları.
+- Yönetici raporları.
+
+## 12.2 Excel üretimi
+
+Repository:
+
+https://github.com/exceljs/exceljs
+
+Lisans: MIT
+
+Kullanım:
+
+- Stok listeleri.
+- Stok hareket dökümleri.
+- Cari hareket raporları.
+- Fiyat karşılaştırmaları.
+- Tedarikçi listeleri.
+- Satınalma planları.
+- Fason maliyetleri.
+
+## 12.3 Document Engine
+
+Her belge türü ayrı tasarım şablonuyla oluşturulmalıdır.
+
+Önerilen yapı:
+
+```text
+DOCUMENT ENGINE
+│
+├── PDF Engine
+├── Excel Engine
+├── Template Manager
+├── Report Generator
+├── Export Manager
+└── File Storage Adapter
+```
+
+AI rapor üretme talebinde bulunduğunda doğrudan PDF dosyası yazmamalıdır.
+
+Önce ilgili rapor verisini uygulamanın raporlama servisinden almalı, ardından belge motoruna göndermelidir.
+
+---
+
+# 13. ANALİTİK VE TAHMİN MOTORU
+
+Grafik üretimi için:
+
+https://github.com/chartjs/Chart.js
+
+Lisans: MIT
+
+Tablo altyapısı:
+
+https://github.com/TanStack/table
+
+Lisans: MIT
+
+Analitik için:
+
+https://github.com/duckdb/duckdb
+
+Lisans: MIT
+
+DuckDB başlangıçta zorunlu değildir. Ana database üzerinde performans sorunu oluşturmayan raporlar mevcut sorgulama servisleriyle yürütülebilir.
+
+## 13.1 Hazırlanacak KPI sistemleri
+
+### Stok
+
+- Toplam stok miktarı.
+- Kritik stok sayısı.
+- Stok devir hızı.
+- Ortalama tüketim.
+- Stokta bekleme süresi.
+- Fazla stok miktarı.
+- Stok maliyeti.
+
+### Satınalma
+
+- Toplam satınalma tutarı.
+- Ortalama birim alış fiyatı.
+- Fiyat değişim oranı.
+- Açık sipariş sayısı.
+- Geciken teslimatlar.
+- Tedarikçi bazlı harcama.
+- Teklif kazanma oranı.
+
+### Cari
+
+- Toplam borç.
+- Toplam alacak.
+- Vadesi yaklaşan ödemeler.
+- Gecikmiş ödemeler.
+- Cari bakiye değişimi.
+- Ödeme geçmişi.
+
+### Fason
+
+- Açık fason iş sayısı.
+- Geciken iş sayısı.
+- Ortalama işlem süresi.
+- Fire oranı.
+- Fason birim maliyeti.
+- Fasoncu performansı.
+
+## 13.2 Tahmin motoru
+
+AI tek başına istatistiksel tahmin yapmaya zorlanmamalıdır.
+
+Tüketim ve fiyat tahmini için veri analizi servisleri kullanılmalıdır.
+
+Örnek hesaplamalar:
+
+```text
+Average Consumption
+Daily Consumption
+Monthly Consumption
+Stock Coverage Days
+Safety Stock
+Reorder Point
+Expected Demand
+Expected Delivery
+```
+
+Örnek:
+
+```text
+Available Stock: 500
+Average Daily Consumption: 25
+
+Estimated Stock Coverage:
+20 days
+```
+
+Bu hesaplama uygulama servisinde yapılmalı ve AI sonucu yorumlamalıdır.
+
+Daha gelişmiş tahminler için ileride StatsForecast gibi ayrı bir istatistik motoru değerlendirilebilir.
+
+---
+
+# 14. AI ACTION GATEWAY
+
+AI'nin uygulamada işlem yapabilmesi için merkezi bir araç ve yetki katmanı oluşturulmalıdır.
+
+Adı:
+
+`AI Action Gateway`
+
+## 14.1 Görevleri
+
+- Kullanıcı kimliği kontrolü.
+- İzin kontrolü.
+- Parametre doğrulama.
+- İşlem limitleri.
+- Onay mekanizması.
+- Audit log.
+- İşlem sonucunun AI'ye geri aktarılması.
+
+AI doğrudan SQL çalıştırmamalıdır.
+
+## 14.2 Araç kategorileri
+
+### Read Tools
+
+```text
+get_stock()
+get_stock_history()
+get_product_details()
+
+get_supplier_prices()
+get_purchase_requests()
+get_purchase_orders()
+
+get_subcontract_orders()
+get_subcontract_status()
+
+get_account_balance()
+get_account_transactions()
+
+get_graph_relationships()
+get_business_analytics()
+```
+
+### Draft Tools
+
+```text
+create_purchase_request_draft()
+create_rfq_draft()
+create_purchase_order_draft()
+
+create_subcontract_order_draft()
+create_payment_plan_draft()
+
+create_pdf_report()
+create_excel_report()
+```
+
+### Approval Required Tools
+
+```text
+approve_purchase_order()
+confirm_stock_adjustment()
+submit_supplier_order()
+record_payment()
+
+finalize_subcontract_receipt()
+```
+
+Kullanıcının rolü, işletme politikası ve işlem türü doğrulanmadan bu araçlar çalıştırılmamalıdır.
+
+## 14.3 Onay sistemi
+
+Örnek:
+
+```text
+AI:
+Supplier A için 100 adet sipariş oluşturulmasını öneriyorum.
+
+System:
+Sipariş taslağı oluşturuldu.
+
+User:
+Siparişi onayla.
+
+System:
+Kullanıcı yetkisi kontrol edildi.
+
+Approval:
+Approved.
+
+System:
+Purchase Order oluşturuldu.
+```
+
+Onay yalnızca sohbet geçmişindeki bir mesaj olarak tutulmamalıdır. Sunucu tarafında saklanan gerçek bir onay kaydı bulunmalıdır.
+
+---
+
+# 15. HATIRLATICI VE WORKFLOW MOTORU
+
+İlk aşamada uygulamanın kendi görev ve bildirim altyapısı kullanılabilir.
+
+İş akışları karmaşıklaştığında:
+
+https://github.com/temporalio/temporal
+
+Lisans: MIT
+
+Temporal özellikle uzun süre devam eden süreçler için uygundur.
+
+Örnek:
+
+```text
+Purchase Order Created
+       |
+       v
+Wait for Supplier Confirmation
+       |
+       v
+Delivery Date Approaching
+       |
+       v
+Check Delivery
+       |
+       +-- Delivered
+       |
+       +-- Delayed
+                |
+                v
+          Notify User
+                |
+                v
+          Update AI Analysis
+```
+
+AI şu hatırlatmaları oluşturabilmelidir:
+
+- Kritik stok seviyesine yaklaşma.
+- Sipariş teslimat tarihi.
+- Geciken tedarikçi.
+- Vadesi yaklaşan cari hesap.
+- Geciken fason iş.
+- Teklif geçerlilik süresinin dolması.
+- Bekleyen satınalma onayı.
+
+AI hatırlatmaları bir görev motoruna dönüştürülmeli, sadece sohbet mesajı olarak bırakılmamalıdır.
+
+---
+
+# 16. API VE SERVİS MİMARİSİ
+
+Mevcut ana backend korunmalıdır.
+
+AI tarafında ayrı Python servisi oluşturulabilir.
+
+Önerilen servisler:
+
+```text
+MAIN APPLICATION
+│
+├── Main API
+├── Inventory Module
+├── Procurement Module
+├── Current Account Module
+├── Subcontract Module
+├── Reporting Module
+│
+├── Integration Worker
+│
+├── AI SERVICE
+│   ├── Model Manager
+│   ├── Agent Manager
+│   ├── Memory Manager
+│   ├── RAG Service
+│   ├── Learning Engine
+│   └── Action Gateway
+│
+├── GRAPH SERVICE
+│   ├── Graph API
+│   ├── Query Manager
+│   └── Graph Synchronizer
+│
+└── DOCUMENT SERVICE
+    ├── PDF Generator
+    ├── Excel Generator
+    └── Document Parser
+```
+
+## 16.1 Önerilen API uçları
+
+```text
+POST /api/ai/chat
+GET  /api/ai/conversations
+GET  /api/ai/conversations/{id}
+
+GET  /api/ai/memory
+GET  /api/ai/learning
+
+POST /api/ai/feedback
+POST /api/ai/actions/{id}/approve
+
+GET  /api/graph/entities/{id}
+GET  /api/graph/relationships/{id}
+
+POST /api/reports/pdf
+POST /api/reports/excel
+
+GET  /api/tasks
+POST /api/tasks
+```
+
+Bunlar önerilen endpoint sözleşmeleridir. Ana backend'in mevcut API kurallarına göre isimlendirilmelidir.
+
+---
+
+# 17. PROJE KLASÖR YAPISI
+
+Aşağıdaki yapı örnektir. Mevcut projenin klasör ve teknoloji tercihleri incelendikten sonra uyarlanmalıdır.
+
+```text
+business-platform/
+│
+├── apps/
+│   ├── web/
+│   └── api/
+│
+├── modules/
+│   ├── inventory/
+│   ├── procurement/
+│   ├── accounting/
+│   ├── subcontract/
+│   ├── reporting/
+│   └── notifications/
+│
+├── services/
+│   │
+│   ├── ai-service/
+│   │   ├── models/
+│   │   ├── agents/
+│   │   ├── tools/
+│   │   ├── memory/
+│   │   ├── rag/
+│   │   ├── learning/
+│   │   ├── training/
+│   │   ├── evaluation/
+│   │   └── api/
+│   │
+│   ├── graph-service/
+│   │   ├── schema/
+│   │   ├── nodes/
+│   │   ├── relationships/
+│   │   ├── queries/
+│   │   └── synchronization/
+│   │
+│   ├── document-service/
+│   │   ├── pdf/
+│   │   ├── excel/
+│   │   ├── parsing/
+│   │   └── templates/
+│   │
+│   └── event-worker/
+│       ├── consumers/
+│       ├── handlers/
+│       └── retry/
+│
+├── packages/
+│   ├── shared-types/
+│   ├── api-contracts/
+│   ├── permissions/
+│   └── utilities/
+│
+├── database/
+│   ├── core/
+│   ├── ai/
+│   ├── graph/
+│   ├── migrations/
+│   └── seeds/
+│
+├── infrastructure/
+│   ├── docker/
+│   ├── ollama/
+│   ├── postgres/
+│   ├── monitoring/
+│   └── backups/
+│
+├── docs/
+│   ├── architecture/
+│   ├── database/
+│   ├── ai/
+│   ├── graph/
+│   ├── security/
+│   └── api/
+│
+├── tests/
+│   ├── integration/
+│   ├── ai-evaluation/
+│   ├── business-rules/
+│   └── security/
+│
+├── docker-compose.yml
+├── .env.example
+└── README.md
+```
+
+---
+
+# 18. WINDOWS VE DOCKER KURULUM MİMARİSİ
+
+Hedef ortam Windows 11, Docker Desktop ve WSL2 olacaktır.
+
+Ollama'nın Windows üzerinde yerel kurulumu tercih edilebilir. Model dosyaları yerel makinede saklanır.
+
+Docker servisleri:
+
+```text
+DOCKER ENVIRONMENT
+│
+├── app-api
+├── ai-service
+├── graph-service
+├── document-service
+├── event-worker
+│
+├── core-postgres
+└── ai-postgres
+```
+
+Ollama ayrı host servisi olarak çalışabilir.
+
+Servisler birbirinden bağımsız başlatılabilmelidir.
+
+### Environment değişkenleri
+
+```env
+# MAIN DATABASE
+CORE_DATABASE_URL=
+
+# AI DATABASE
+AI_DATABASE_URL=
+
+# AI MODEL
+AI_PROVIDER=ollama
+AI_MODEL=qwen3.5:4b
+OLLAMA_BASE_URL=
+
+# EMBEDDINGS
+EMBEDDING_MODEL=elastic/multilingual-e5-small
+
+# GRAPH
+GRAPH_SERVICE_URL=
+GRAPH_DATABASE_PATH=
+
+# SECURITY
+AI_TOOL_APPROVAL_REQUIRED=true
+AI_AUDIT_ENABLED=true
+
+# DOCUMENTS
+DOCUMENT_STORAGE_PATH=
+```
+
+Gerçek erişim bilgileri `.env.example` dosyasına yazılmamalıdır.
+
+Gizli bilgiler yerel secret yönetiminde tutulmalıdır.
+
+### Servis sağlık kontrolleri
+
+Her servis için health endpoint oluşturulmalıdır.
+
+```text
+/api/health
+/api/health/database
+/api/health/ai
+/api/health/graph
+/api/health/documents
+```
+
+AI servisi çalışmıyor olsa bile ana uygulama temel operasyonlarına devam edebilmelidir.
+
+---
+
+# 19. GÜVENLİK VE YEDEKLEME
+
+## 19.1 Yetkilendirme
+
+AI'nin bütün verilere erişmesi, her veriyi değiştirebilmesi anlamına gelmemelidir.
+
+Aşağıdaki ayrım uygulanmalıdır:
+
+```text
+Read Permission
+Draft Permission
+Write Permission
+Approval Permission
+Administrative Permission
+```
+
+AI araçları çağrıldığı anda gerçek kullanıcı yetkisi kontrol edilmelidir.
+
+## 19.2 Audit Logs
+
+Her işlemde:
+
+```text
+User ID
+AI Session ID
+Tool Name
+Action
+Parameters
+Approval Status
+Timestamp
+Result
+Related Entity IDs
+Correlation ID
+```
+
+tutulmalıdır.
+
+## 19.3 Yedekleme
+
+Ana database, AI database ve graph ayrı ayrı yedeklenmelidir.
+
+AI ve Graph verileri ana database üzerinden yeniden oluşturulabilecek şekilde tasarlanmalıdır.
+
+Ancak AI'nin konuşma geçmişi, geri bildirimleri ve onaylanmış öğrenme kayıtları ayrıca yedeklenmelidir.
+
+Önerilen:
+
+- Günlük yedekleme.
+- Düzenli geri yükleme testi.
+- Model konfigürasyonu yedeği.
+- Eğitim veri seti sürümleme.
+- Graph yeniden oluşturma testi.
+
+---
+
+# 20. TEST VE KABUL KRİTERLERİ
+
+Sistem tamamlandığında yalnızca chatbot cevap veriyor diye başarılı kabul edilmemelidir.
+
+Aşağıdaki kontrollerin tamamlanması gerekir.
+
+## Database
+
+- [ ] Ana database ve AI database birbirinden izole.
+- [ ] AI veritabanı ana kayıtları değiştiremiyor.
+- [ ] Ana kayıtlar AI kapalı olsa da çalışıyor.
+- [ ] AI veritabanı yedekten geri yüklenebiliyor.
+
+## Graph
+
+- [ ] Ürün ve tedarikçi ilişkileri oluşturuluyor.
+- [ ] Sipariş ve stok hareketleri ilişkilendiriliyor.
+- [ ] Cari hareketler ilgili belgelerle eşleşiyor.
+- [ ] Graph güncelleniyor.
+- [ ] Graph yeniden oluşturulabiliyor.
+- [ ] Tek yazma servisi kuralı korunuyor.
+
+## AI
+
+- [ ] Model tamamen yerel çalışıyor.
+- [ ] Ücretli API zorunluluğu bulunmuyor.
+- [ ] Türkçe görevleri doğru anlayabiliyor.
+- [ ] Araçları doğru seçebiliyor.
+- [ ] Yanlış veya eksik veri durumunda uyarı veriyor.
+- [ ] Geçmiş işlemleri sorgulayabiliyor.
+- [ ] Öğrenilmiş tercihleri kullanabiliyor.
+
+## Stok
+
+- [ ] Stok hareketleri doğru hesaplanıyor.
+- [ ] Transferler çift kayıt oluşturmuyor.
+- [ ] Rezervasyon ve kullanılabilir stok ayrılıyor.
+- [ ] Kritik stok analizi yapılıyor.
+
+## Satınalma
+
+- [ ] Satınalma talebi oluşturulabiliyor.
+- [ ] Üç tedarikçi teklifi karşılaştırılabiliyor.
+- [ ] Sipariş taslağı hazırlanabiliyor.
+- [ ] Onay sistemi çalışıyor.
+- [ ] Teslimat gecikmesi algılanabiliyor.
+
+## Cari
+
+- [ ] Borç ve alacak hareketleri doğru.
+- [ ] Bakiye hareketlerden hesaplanıyor.
+- [ ] Ödeme ve fatura eşleşmesi yapılıyor.
+- [ ] Ters kayıt mekanizması çalışıyor.
+
+## Fason
+
+- [ ] Malzeme gönderimi takip ediliyor.
+- [ ] Fasoncudaki malzeme miktarı hesaplanıyor.
+- [ ] İade ve fire kayıtları doğru.
+- [ ] Fason maliyeti hesaplanıyor.
+
+## Raporlama
+
+- [ ] PDF oluşturuluyor.
+- [ ] Excel oluşturuluyor.
+- [ ] Türkçe karakterler doğru gösteriliyor.
+- [ ] Raporlar gerçek kaynak verilerine dayanıyor.
+- [ ] AI analizleri kaynaklarla ilişkilendirilebiliyor.
+
+## Öğrenme
+
+- [ ] Kullanıcı geri bildirimi kaydediliyor.
+- [ ] Öğrenilmiş kurallar görüntülenebiliyor.
+- [ ] Yanlış öğrenmeler geri alınabiliyor.
+- [ ] Model sürümleri karşılaştırılabiliyor.
+- [ ] Yeni model için regresyon testi çalışıyor.
+
+---
+
+# 21. GELİŞTİRME VE ENTEGRASYON PLANI
+
+Projenin tüm parçaları birlikte tasarlanmalı, ancak entegrasyonlar kontrol edilebilir alt sistemlerle gerçekleştirilmelidir.
+
+| Aşama | Çalışma | Tamamlanma koşulu |
+|---|---|---|
+| 1 | Mevcut uygulama ve StockYard incelemesi | Veri sahipliği netleşmiş |
+| 2 | Ana veri modelinin doğrulanması | Stok, cari, satınalma ve fason ilişkileri tanımlanmış |
+| 3 | AI Database kurulumu | Bağımsız bağlantı ve yedekleme |
+| 4 | Ollama + Qwen | Yerel model API'si çalışıyor |
+| 5 | AI Agent + Chatbot | Araç çağırabilen sohbet |
+| 6 | Graph Database | Node ve relationship şemaları hazır |
+| 7 | Outbox + Event Worker | Senkronizasyon çalışıyor |
+| 8 | AI Action Gateway | Yetki ve onaylar çalışıyor |
+| 9 | RAG + Document Engine | Dosyalar analiz edilebiliyor |
+| 10 | Analytics | KPI ve raporlar doğrulanıyor |
+| 11 | Learning Engine | Geri bildirim ve hafıza çalışıyor |
+| 12 | Evaluation + Fine-Tuning | Model iyileştirmesi test ediliyor |
+
+Fine-tuning son aşamada değerlendirilmelidir. RAG ve hafıza çalışmadan model eğitimi yapmak erken optimizasyondur.
+
+---
+
+# 22. GÜNCEL REPOSITORY LİSTESİ
+
+Ana projede kullanılacak bağlantılar:
+
+### AI
+
+- Qwen3.5: https://huggingface.co/Qwen/Qwen3.5-4B
+- Ollama: https://github.com/ollama/ollama
+- PydanticAI: https://github.com/pydantic/pydantic-ai
+- assistant-ui: https://github.com/assistant-ui/assistant-ui
+
+### Graph ve Database
+
+- LadybugDB: https://github.com/LadybugDB/ladybug
+- PostgreSQL: https://www.postgresql.org/
+- pgvector: https://github.com/pgvector/pgvector
+
+### Stok ve Cari
+
+- InvenTree: https://github.com/inventree/InvenTree
+- Python Accounting: https://github.com/ekmungai/python-accounting
+
+### Öğrenme ve Hafıza
+
+- Unsloth: https://github.com/unslothai/unsloth
+- Hugging Face PEFT: https://github.com/huggingface/peft
+- multilingual-e5-small: https://huggingface.co/elastic/multilingual-e5-small
+- BGE-M3: https://huggingface.co/BAAI/bge-m3
+
+### Doküman ve Rapor
+
+- Docling: https://github.com/docling-project/docling
+- pdfmake: https://github.com/bpampuch/pdfmake
+- ExcelJS: https://github.com/exceljs/exceljs
+
+### Yardımcı Motorlar
+
+- Temporal: https://github.com/temporalio/temporal
+- DuckDB: https://github.com/duckdb/duckdb
+- Chart.js: https://github.com/chartjs/Chart.js
+- TanStack Table: https://github.com/TanStack/table
+
+---
+
+# 23. NİHAİ MİMARİ KARARLAR
+
+Bu projenin temel mimarisinde aşağıdaki kararlar korunmalıdır.
+
+**1. AI modeli:** Qwen3.5 4B ile başlanacak. Modelin performansı gerçek Türkçe işletme görevleriyle ölçülecek.
+
+**2. Model çalışma altyapısı:** Ollama kullanılacak.
+
+**3. AI Agent:** PydanticAI kullanılacak. Başlangıçta LangGraph ve Qwen-Agent gibi ikinci bir agent mimarisi eklenmeyecek.
+
+**4. AI Database:** PostgreSQL ve pgvector kullanılacak. Ana uygulama veritabanından bağımsız olacak.
+
+**5. Graph:** LadybugDB kullanılacak. Tek Graph API yazma sahibi olacak.
+
+**6. Stok:** Mevcut StockYard sistemi korunacak. InvenTree doğrudan ikinci stok sistemi olarak değil, karşılaştırma ve özellik referansı olarak değerlendirilecek.
+
+**7. Cari:** İşletme ihtiyacına özel cari ve finansal hareket altyapısı oluşturulacak.
+
+**8. Satınalma:** Ayrı bir domain modülü oluşturulacak.
+
+**9. Fason:** Bağımsız operasyon modülü oluşturulacak.
+
+**10. Document Engine:** PDF ve Excel üretimi için pdfmake ve ExcelJS kullanılacak. Docling belge okuma işlemlerini yapacak.
+
+**11. Learning Engine:** Önce hafıza, RAG ve geri bildirim altyapısı kurulacak. Fine-tuning daha sonra eklenecek.
+
+**12. AI yetkileri:** AI bütün işletme verilerini yetkileri ölçüsünde görebilecek ve operasyonların hazırlanmasında görev alabilecek. Kritik işlemler için uygulama tarafında doğrulama ve onay mekanizması bulunacak.
+
+**13. Veri sahipliği:** Ana database gerçek işletme verilerinin tek kaynağı olacak. AI database ve Graph yeniden oluşturulabilir yardımcı veri katmanları olarak çalışacak.
+
+---
+
+# SONUÇ
+
+Ortaya çıkacak sistem, yalnızca bir yapay zekâ chatbot'u değil, işletmenin stok, satınalma, fason ve cari operasyonları üzerinde çalışan bir Business Intelligence ve Operations Assistant altyapısı olacaktır.
+
+Sistemin en önemli özelliği, zaman içerisinde işletmenin gerçek çalışma biçimini anlayabilmesidir.
+
+Geçmiş fiyatları, tüketimleri, tedarikçileri, siparişleri, ödemeleri ve kullanıcı tercihlerini birlikte değerlendirebilir.
+
+Yeni işlemlerden veri toplar, kullanıcı geri bildirimlerinden tercihlerini geliştirir ve kontrollü eğitimlerle modelini özelleştirebilir.
+
+Ancak hiçbir model sürümü, test edilmeden işletmenin kritik işlemlerinde kullanılmamalıdır.
+
+**Nihai hedef:** Yerel çalışan, API ücretine bağımlı olmayan, kendi verilerini yöneten, Graph ve AI hafızasıyla geçmişini anlayan, modüler, genişletilebilir ve işletmeye özel bir AI operasyon altyapısı oluşturmak.

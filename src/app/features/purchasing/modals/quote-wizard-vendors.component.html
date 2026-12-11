@@ -1,0 +1,42 @@
+<div class="grid grid-cols-1 md:grid-cols-3 gap-4 shrink-0">
+  @for (cfg of vendorConfigs; track cfg.index) {
+    <div class="bg-white border border-slate-200/80 rounded-2xl p-4 shadow-2xs hover:border-slate-300 transition-colors flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <span class="text-[11px] font-semibold tracking-wide uppercase" [class]="cfg.textClass">{{ cfg.label }}</span>
+        <span class="text-[11px] text-slate-400 font-medium inline-flex items-center gap-1">
+          <mat-icon class="text-[14px] text-slate-400">storefront</mat-icon>
+          Cari Kart
+        </span>
+      </div>
+
+      <input type="text" list="wizardCariList"
+             [value]="getVendorName(cfg.index)"
+             (input)="quoteWizard.updateVendorName(cfg.index, $any($event.target).value)"
+             placeholder="Cari seçin veya yazın..."
+             class="w-full px-3 py-2 border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 bg-slate-50/60 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 outline-none transition-all placeholder:text-slate-400">
+
+      <div class="grid grid-cols-2 gap-3 pt-3 border-t border-slate-100">
+        <div>
+          <span class="text-[11px] text-slate-400 font-medium block">Toplam Teklif</span>
+          <span class="text-sm font-mono font-bold text-slate-900 tabular-nums mt-0.5 block">
+            {{ quoteWizard.getQuoteVendorSubtotal(cfg.index) | number:'1.2-2' }}
+            <span class="text-[11px] text-slate-500 font-sans font-medium">{{ quoteWizard.activeQuoteGroup()?.currency }}</span>
+          </span>
+        </div>
+        <div class="text-right">
+          <span class="text-[11px] text-slate-400 font-medium block">En Uygun Kalem</span>
+          <span class="inline-flex items-center justify-end gap-1 text-sm font-mono font-bold text-emerald-700 tabular-nums mt-0.5">
+            {{ quoteWizard.getQuoteVendorBestCount(cfg.index) }}
+            <span class="text-[11px] text-slate-400 font-sans font-medium">/ {{ quoteWizard.quoteItems().length }}</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  }
+</div>
+
+<datalist id="wizardCariList">
+  @for (c of store.cariler(); track c.id) {
+    <option [value]="c.name"></option>
+  }
+</datalist>

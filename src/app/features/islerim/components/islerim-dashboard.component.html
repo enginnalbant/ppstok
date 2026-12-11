@@ -1,0 +1,54 @@
+<div class="flex flex-col gap-6 animate-in fade-in duration-200">
+  <!-- METRIC CARDS -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+    <!-- Card 1 -->
+    <div class="bg-white rounded-2xl border border-zinc-200 p-5 flex items-center gap-4 shadow-xs">
+      <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center border border-amber-100 shrink-0">
+        <mat-icon class="text-2xl">local_shipping</mat-icon>
+      </div>
+      <div>
+        <p class="text-[10px] font-mono font-bold text-zinc-400 uppercase tracking-wider">Aktif Sevkiyatlar</p>
+        <p class="text-xl font-display font-black text-zinc-900 mt-0.5">{{ shipments.yoldaCount() }} Adet</p>
+      </div>
+    </div>
+
+    <!-- Card 2 -->
+    <div class="bg-white rounded-2xl border border-zinc-200 p-5 flex items-center gap-4 shadow-xs">
+      <div class="w-12 h-12 rounded-xl bg-red-50 text-red-600 flex items-center justify-center border border-red-100 shrink-0">
+        <mat-icon class="text-2xl">playlist_add_check</mat-icon>
+      </div>
+      <div>
+        <p class="text-[10px] font-mono font-bold text-zinc-400 uppercase tracking-wider">Bekleyen Görevler</p>
+        <p class="text-xl font-display font-black text-zinc-900 mt-0.5">{{ planning.pendingTodosCount() }} İş</p>
+      </div>
+    </div>
+
+    <!-- Card 3 -->
+    <div class="bg-white rounded-2xl border border-zinc-200 p-5 flex items-center gap-4 shadow-xs">
+      <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center border border-sky-100 shrink-0">
+        <mat-icon class="text-2xl">event</mat-icon>
+      </div>
+      <div>
+        <p class="text-[10px] font-mono font-bold text-zinc-400 uppercase tracking-wider">Toplam Etkinlik</p>
+        <p class="text-xl font-display font-black text-zinc-900 mt-0.5">{{ planning.events().length }} Kayıt</p>
+      </div>
+    </div>
+
+    <!-- Card 4 -->
+    <div class="bg-white rounded-2xl border border-zinc-200 p-5 flex items-center gap-4 shadow-xs">
+      <div class="w-12 h-12 rounded-xl bg-green-50 text-green-600 flex items-center justify-center border border-green-100 shrink-0">
+        <mat-icon class="text-2xl">assignment</mat-icon>
+      </div>
+      <div>
+        <p class="text-[10px] font-mono font-bold text-zinc-400 uppercase tracking-wider">Hazır Yazışmalar</p>
+        <p class="text-xl font-display font-black text-zinc-900 mt-0.5">{{ templates.responseTemplates().length }} Şablon</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TWO COLUMN WORKSPACE -->
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <app-islerim-dashboard-agenda />
+    <app-islerim-dashboard-todos />
+  </div>
+</div>

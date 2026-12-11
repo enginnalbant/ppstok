@@ -1,0 +1,68 @@
+<div class="flex flex-col gap-6 animate-in slide-in-from-bottom-4 duration-300">
+  <!-- Selected Product Info -->
+  <div class="p-4 bg-zinc-950 text-white rounded-3xl flex items-center gap-4">
+    <div class="w-12 h-12 rounded-xl bg-white/10 flex items-center justify-center">
+      <mat-icon>check_circle</mat-icon>
+    </div>
+    <div class="flex-1">
+      <p class="text-[10px] font-mono text-zinc-400 uppercase tracking-widest">Seçili Ürün</p>
+      <p class="font-bold text-sm">{{ wizard.stockWizardSelectedProduct()?.productName }}</p>
+      <div class="flex items-center gap-2">
+        <p class="text-[10px] opacity-60">{{ wizard.stockWizardSelectedProduct()?.productCode }}</p>
+        <span class="w-1 h-1 rounded-full bg-white/30"></span>
+        <p class="text-[10px] font-bold text-emerald-400">
+          Güncel Stok: {{ wizard.getStockBalance(wizard.stockWizardSelectedProduct()?.productCode || '') }} {{ wizard.stockWizardSelectedProduct()?.unit }}
+        </p>
+      </div>
+    </div>
+    <button (click)="wizard.stockWizardStep.set(1)" class="p-2 hover:bg-white/10 rounded-lg transition-colors touch-manipulation">
+      <mat-icon class="text-sm">edit</mat-icon>
+    </button>
+  </div>
+
+  <!-- Detail Form -->
+  <div class="grid grid-cols-1 gap-5">
+    <div class="flex flex-col gap-1.5">
+      <label class="text-xs font-bold text-zinc-700 ml-1">Miktar ({{ wizard.stockWizardSelectedProduct()?.unit }})</label>
+      <div class="relative">
+        <input type="number"
+               [value]="wizard.stockWizardQty()"
+               (input)="wizard.stockWizardQty.set($any($event.target).valueAsNumber)"
+               class="w-full p-4 bg-zinc-50 border border-zinc-200 rounded-2xl text-lg font-bold focus:bg-white focus:border-zinc-950 focus:outline-none transition-all">
+        <div class="absolute right-4 top-1/2 -translate-y-1/2 px-2 py-1 bg-zinc-200 rounded-lg text-[10px] font-black uppercase">
+          {{ wizard.stockWizardSelectedProduct()?.unit }}
+        </div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-2 gap-4">
+      <div class="flex flex-col gap-1.5">
+        <label class="text-xs font-bold text-zinc-700 ml-1">Lokasyon</label>
+        <select [value]="wizard.stockWizardLocation()"
+                (change)="wizard.stockWizardLocation.set($any($event.target).value)"
+                class="w-full p-3 bg-zinc-50 border border-zinc-200 rounded-xl text-xs focus:bg-white focus:border-zinc-950 focus:outline-none transition-all">
+          <option value="Merkez Depo">Merkez Depo</option>
+          <option value="Üretim Sahası">Üretim Sahası</option>
+          <option value="Fason Depo">Fason Depo</option>
+          <option value="Karantina Bölgesi">Karantina Bölgesi</option>
+        </select>
+      </div>
+      <div class="flex flex-col gap-1.5">
+        <label class="text-xs font-bold text-zinc-700 ml-1">Sorumlu</label>
+        <input type="text"
+               [value]="wizard.stockWizardPersonel()"
+               (input)="wizard.stockWizardPersonel.set($any($event.target).value)"
+               class="w-full p-3 bg-zinc-50 border border-zinc-200 rounded-xl text-xs focus:bg-white focus:border-zinc-950 focus:outline-none transition-all">
+      </div>
+    </div>
+
+    <div class="flex flex-col gap-1.5">
+      <label class="text-xs font-bold text-zinc-700 ml-1">İşlem Notu</label>
+      <textarea [value]="wizard.stockWizardNotes()"
+                (input)="wizard.stockWizardNotes.set($any($event.target).value)"
+                rows="3"
+                placeholder="İşlem ile ilgili kısa bir not girin..."
+                class="w-full p-4 bg-zinc-50 border border-zinc-200 rounded-2xl text-xs focus:bg-white focus:border-zinc-950 focus:outline-none transition-all"></textarea>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,91 @@
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3.5">
+  <!-- 1. FULFILLMENT & FORECAST COMPLIANCE -->
+  <div class="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-xs flex flex-col justify-between gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-[11px] font-semibold text-slate-600 leading-tight">Karşılama & Tahmin Uyumu</span>
+      <span class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-100 text-emerald-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[16px]">track_changes</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="text-xl font-bold font-mono tabular-nums text-slate-950 whitespace-nowrap">%{{ inv.fulfillmentRatio() }}</div>
+      <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
+        <path [attr.d]="forecastSpark()" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="text-[11px] text-slate-500 truncate">Stok Sağlığı %{{ healthPct() }} · Baz & Sezon</div>
+  </div>
+
+  <!-- 2. CRITICAL SUPPLY RISK -->
+  <div class="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-xs flex flex-col justify-between gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-[11px] font-semibold text-slate-600 leading-tight">Kritik Tedarik Risk Skoru</span>
+      <span class="w-7 h-7 rounded-lg bg-rose-50 border border-rose-100 text-rose-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[16px]">warning_amber</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="text-xl font-bold font-mono tabular-nums whitespace-nowrap"
+           [class.text-rose-700]="dash.criticalSummaries().length > 0"
+           [class.text-slate-950]="dash.criticalSummaries().length === 0">
+        {{ dash.criticalSummaries().length }} Ürün
+      </div>
+      <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
+        <path [attr.d]="riskSpark()" stroke="#f43f5e" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="text-[11px] text-slate-500 truncate">Emniyet stoğu altı & gecikme riski</div>
+  </div>
+
+  <!-- 3. OPTIMIZATION SAVINGS -->
+  <div class="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-xs flex flex-col justify-between gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-[11px] font-semibold text-slate-600 leading-tight">Optimizasyon Tasarrufu</span>
+      <span class="w-7 h-7 rounded-lg bg-teal-50 border border-teal-100 text-teal-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[16px]">savings</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="text-xl font-bold font-mono tabular-nums text-slate-950 whitespace-nowrap">{{ savingsLabel() }}</div>
+      <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
+        <path [attr.d]="savingsSpark()" stroke="#14b8a6" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="text-[11px] text-slate-500 truncate">Teklif & fazla stok tasarrufu</div>
+  </div>
+
+  <!-- 4. ROP SUGGESTIONS -->
+  <button type="button" (click)="openPlanlama()"
+          class="text-left p-4 rounded-2xl border border-slate-200/80 bg-white hover:border-violet-300 shadow-xs transition-all cursor-pointer flex flex-col justify-between gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-[11px] font-semibold text-slate-600 leading-tight">Sipariş Noktası (ROP) Önerisi</span>
+      <span class="w-7 h-7 rounded-lg bg-violet-50 border border-violet-100 text-violet-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[16px]">shopping_cart</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="text-xl font-bold font-mono tabular-nums text-slate-950 whitespace-nowrap">{{ dash.purchaseRequirements().length }} Kalem</div>
+      <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
+        <path [attr.d]="ropSpark()" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="text-[11px] text-slate-500 truncate">Acil tedarik gereksinimi · Planla →</div>
+  </button>
+
+  <!-- 5. TURNOVER MULTIPLIER -->
+  <div class="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-xs flex flex-col justify-between gap-2">
+    <div class="flex items-center justify-between gap-2">
+      <span class="text-[11px] font-semibold text-slate-600 leading-tight">Tahmini Devir Hızı (Turnover)</span>
+      <span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-100 text-sky-600 flex items-center justify-center shrink-0">
+        <mat-icon class="text-[16px]">autorenew</mat-icon>
+      </span>
+    </div>
+    <div class="flex items-center justify-between gap-2">
+      <div class="text-xl font-bold font-mono tabular-nums text-slate-950 whitespace-nowrap">{{ turnoverLabel() }}</div>
+      <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
+        <path [attr.d]="turnoverSpark()" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/>
+      </svg>
+    </div>
+    <div class="text-[11px] text-slate-500 font-mono truncate">{{ dash.kpiOverview().totalSkus }} aktif SKU · Yıllıklandırılmış</div>
+  </div>
+</div>

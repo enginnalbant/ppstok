@@ -1,0 +1,115 @@
+@if (reqs.isRequisitionDetailModalOpen()) {
+  @let req = reqs.selectedRequisitionForDetail();
+  @if (req) {
+    <div class="fixed inset-0 bg-slate-950/45 backdrop-blur-sm z-[110] flex items-center justify-center p-4">
+      <div class="bg-white rounded-2xl max-w-lg w-full shadow-2xl border border-slate-200/90 overflow-hidden flex flex-col">
+        <div class="px-6 py-4 border-b border-slate-100 bg-white flex items-center justify-between gap-3">
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-600 flex items-center justify-center shrink-0">
+              <mat-icon class="!text-[20px] !w-5 !h-5">shopping_basket</mat-icon>
+            </div>
+            <div class="min-w-0">
+              <h3 class="text-sm font-bold text-slate-900 truncate">Talep Detaylı Analizi</h3>
+              <span class="text-[11px] font-mono text-slate-500">Kayıt: {{ req.id }}</span>
+            </div>
+          </div>
+          <button type="button" (click)="reqs.isRequisitionDetailModalOpen.set(false)" aria-label="Kapat"
+                  class="w-8 h-8 rounded-xl border border-slate-200/80 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center cursor-pointer transition-colors">
+            <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">close</mat-icon>
+          </button>
+        </div>
+
+        <div class="p-6 flex flex-col gap-5 overflow-y-auto max-h-[70vh]">
+          <div class="bg-slate-50/70 border border-slate-200/80 p-4 rounded-xl">
+            <div class="flex justify-between items-start gap-4">
+              <div class="min-w-0">
+                <span class="text-[11px] text-slate-500 font-medium">Ürün / Malzeme</span>
+                <h4 class="font-bold text-slate-900 text-sm mt-0.5">{{ req.productName }}</h4>
+                @if (req.productCode) {
+                  <span class="font-mono text-[11px] text-slate-500">SKU: {{ req.productCode }}</span>
+                }
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-[11px] text-slate-500 font-medium block">Talep Miktarı</span>
+                <span class="text-base font-bold text-slate-900 font-mono tabular-nums">{{ req.quantity | number }} Adet</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4 mt-3.5 pt-3 border-t border-slate-200/70 text-xs">
+              <div>
+                <span class="text-slate-500">İstek Sahibi</span>
+                <span class="font-semibold text-slate-800 block mt-0.5">{{ req.requestor }}</span>
+              </div>
+              <div>
+                <span class="text-slate-500">Talep Tarihi</span>
+                <span class="font-semibold text-slate-800 block font-mono tabular-nums mt-0.5">{{ req.date }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <h5 class="font-bold text-slate-800 text-xs mb-2">Mevcut Envanter &amp; Satınalma Durumu</h5>
+            @let metrics = reqs.getProductCompactInfo(req.productName);
+            <div class="grid grid-cols-3 gap-2.5">
+              <div class="p-3 bg-slate-50/70 border border-slate-200/80 rounded-xl text-center">
+                <span class="text-[10.5px] text-slate-500">Fiziksel Stok</span>
+                <div class="text-sm font-bold text-slate-900 mt-1 font-mono tabular-nums">{{ metrics.stock | number }}</div>
+              </div>
+              <div class="p-3 bg-slate-50/70 border border-slate-200/80 rounded-xl text-center">
+                <span class="text-[10.5px] text-slate-500">Yoldaki Sipariş</span>
+                <div class="text-sm font-bold text-sky-700 mt-1 font-mono tabular-nums">{{ metrics.pendingQty | number }}</div>
+              </div>
+              <div class="p-3 bg-slate-50/70 border border-slate-200/80 rounded-xl text-center">
+                <span class="text-[10.5px] text-slate-500">Son Birim Fiyat</span>
+                <div class="text-sm font-bold text-slate-900 mt-1 font-mono tabular-nums">
+                  {{ metrics.lastPrice > 0 ? (metrics.lastPrice | number:'1.2-2') + ' ₺' : '—' }}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          @if (req.notes) {
+            <div>
+              <h5 class="font-bold text-slate-800 text-xs mb-1.5">Talep Açıklaması</h5>
+              <div class="p-3 bg-amber-50/50 border border-amber-200/70 text-slate-700 rounded-xl text-xs leading-relaxed">
+                "{{ req.notes }}"
+              </div>
+            </div>
+          }
+
+          <div class="pt-3 border-t border-slate-100 flex flex-col gap-2">
+            @if (req.status === 'Beklemede') {
+              <button type="button" (click)="planned.convertRequisitionToPlanned(req, $event); reqs.isRequisitionDetailModalOpen.set(false)"
+                      class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-xs flex items-center justify-center gap-1.5 shadow-xs cursor-pointer transition-all">
+                <mat-icon class="!text-[16px] !w-4 !h-4">next_plan</mat-icon>
+                <span>Satınalma Planına Aktar</span>
+              </button>
+              <button type="button" (click)="reqs.updateRequisitionStatus(req, 'Sipariş Geçildi'); reqs.isRequisitionDetailModalOpen.set(false)"
+                      class="w-full py-2.5 px-4 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold text-xs border border-emerald-200/80 flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+                <mat-icon class="!text-[16px] !w-4 !h-4">check_circle_outline</mat-icon>
+                <span>"Sipariş Geçildi" Olarak İşaretle</span>
+              </button>
+              <button type="button" (click)="reqs.updateRequisitionStatus(req, 'İptal'); reqs.isRequisitionDetailModalOpen.set(false)"
+                      class="w-full py-2 px-4 rounded-xl bg-white hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-slate-600 font-semibold text-xs border border-slate-200 flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+                <mat-icon class="!text-[16px] !w-4 !h-4">close</mat-icon>
+                <span>Talebi İptal Et</span>
+              </button>
+            } @else {
+              <button type="button" (click)="reqs.updateRequisitionStatus(req, 'Beklemede'); reqs.isRequisitionDetailModalOpen.set(false)"
+                      class="w-full py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 border border-amber-200 text-amber-900 font-semibold text-xs flex items-center justify-center gap-1.5 cursor-pointer transition-colors">
+                <mat-icon class="!text-[16px] !w-4 !h-4">replay</mat-icon>
+                <span>Talebi Yeniden Aç ("Beklemede")</span>
+              </button>
+            }
+          </div>
+        </div>
+
+        <div class="px-6 py-3.5 border-t border-slate-100 bg-slate-50/80 flex justify-end">
+          <button type="button" (click)="reqs.isRequisitionDetailModalOpen.set(false)"
+                  class="px-4 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 font-semibold text-xs cursor-pointer transition-colors">
+            Kapat
+          </button>
+        </div>
+      </div>
+    </div>
+  }
+}

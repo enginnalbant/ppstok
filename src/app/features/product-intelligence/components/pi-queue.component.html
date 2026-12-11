@@ -1,0 +1,119 @@
+<div class="space-y-4">
+  <div class="bg-white border border-slate-200 rounded-xl p-3.5 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-2">
+      <input type="text" [value]="searchQuery()" (input)="searchQuery.set($any($event.target).value)"
+             placeholder="Ürün adı, kimlik veya kategori ara..." aria-label="Kuyrukta ara"
+             class="w-64 px-3 py-1.5 rounded-lg border border-slate-200 text-xs focus:outline-none focus:border-teal-600">
+      <select [value]="decisionFilter()" (change)="decisionFilter.set($any($event.target).value)" aria-label="Karar bandı filtresi"
+              class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs text-slate-700 bg-white">
+        <option value="ALL">Tüm Kararlar</option>
+        <option value="AUTO_APPROVAL_ELIGIBLE">Otomatik Uygun (≥%95)</option>
+        <option value="RECOMMENDATION">Öneri (%80–94)</option>
+        <option value="HUMAN_REVIEW_REQUIRED">İnsan İncelemesi (%60–79)</option>
+        <option value="UNCLASSIFIED">Sınıflandırılmamış (&lt;%60)</option>
+        <option value="CONFLICT">Bağlam Çakışması</option>
+      </select>
+    </div>
+    <button type="button" (click)="pi.batchApproveEligible()" [disabled]="eligibleCount() === 0"
+            class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 disabled:opacity-40 text-white text-xs font-semibold whitespace-nowrap cursor-pointer">
+      Yüksek Güvenli Ürünleri Toplu Onayla ({{ eligibleCount() }})
+    </button>
+  </div>
+
+  <div class="bg-white border border-slate-200 rounded-xl overflow-hidden">
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase">
+            <th class="py-2.5 px-3">Ürün</th>
+            <th class="py-2.5 px-3">Kimlik · Aile</th>
+            <th class="py-2.5 px-3">Önerilen Kategori</th>
+            <th class="py-2.5 px-3 text-right">Güven</th>
+            <th class="py-2.5 px-3">Durum</th>
+            <th class="py-2.5 px-3 text-right">Eylemler</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (item of filteredItems(); track item.productId) {
+            <tr class="hover:bg-slate-50/70">
+              <td class="py-2.5 px-3">
+                <div class="font-semibold text-slate-900">{{ item.productName }}</div>
+                <div class="text-[11px] text-slate-400 font-mono">{{ item.sku || item.productId }} · {{ item.inferenceTier }}</div>
+              </td>
+              <td class="py-2.5 px-3 text-slate-700">
+                <span class="font-medium">{{ item.productIdentity }}</span>
+                <span class="text-slate-400"> · {{ item.productFamily }}</span>
+              </td>
+              <td class="py-2.5 px-3">
+                @if (item.approvedCategory || item.proposedCategory) {
+                  <span class="font-medium text-teal-800">{{ item.approvedCategory || item.proposedCategory }}</span>
+                } @else {
+                  <span class="text-slate-400 italic">Sınıflandırılmadı</span>
+                }
+                @if (item.portTaxonomy; as pt) {
+                  <div class="text-[10.5px] text-slate-500 truncate max-w-xs">{{ pt.anaGrup }} &gt; {{ pt.kategori }} &gt; {{ pt.altKategori }}</div>
+                }
+                @if (item.conflictDetected) {
+                  <div class="text-[11px] text-rose-600 font-medium">Çakışma: İnceleme zorunlu</div>
+                }
+              </td>
+              <td class="py-2.5 px-3 text-right font-mono tabular-nums font-semibold"
+                  [class]="item.confidence.overall >= 0.9 ? 'text-emerald-700' : item.confidence.overall >= 0.7 ? 'text-amber-600' : 'text-rose-600'">
+                %{{ (item.confidence.overall * 100).toFixed(0) }}
+              </td>
+              <td class="py-2.5 px-3">
+                <span class="font-mono text-[10.5px] font-semibold px-2 py-0.5 rounded"
+                      [class]="item.approvalState === 'APPROVED' || item.approvalState === 'CORRECTED' ? 'bg-emerald-50 text-emerald-700' : item.approvalState === 'REJECTED' ? 'bg-rose-50 text-rose-700' : 'bg-slate-100 text-slate-700'">
+                  {{ item.approvalState }}
+                </span>
+              </td>
+              <td class="py-2.5 px-3 text-right whitespace-nowrap space-x-1.5">
+                <button type="button" (click)="pi.submitFeedback(item, 'APPROVED')" [disabled]="!item.proposedCategory"
+                        class="px-2 py-1 rounded border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 font-semibold disabled:opacity-40 cursor-pointer">
+                  Onayla
+                </button>
+                <button type="button" (click)="startCorrection(item)"
+                        class="px-2 py-1 rounded border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 font-semibold cursor-pointer">
+                  Düzelt
+                </button>
+                <button type="button" (click)="pi.submitFeedback(item, 'REJECTED')"
+                        class="px-2 py-1 rounded border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 font-semibold cursor-pointer">
+                  Reddet
+                </button>
+              </td>
+            </tr>
+            @if (correctingId() === item.productId) {
+              <tr class="bg-amber-50/40">
+                <td colspan="6" class="px-3 py-2.5">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <select [value]="correctedCategory()" (change)="correctedCategory.set($any($event.target).value)" aria-label="Doğru kategori seç"
+                            class="px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
+                      @for (cat of pi.governance.categories(); track cat.id) {
+                        <option [value]="cat.name">{{ cat.path.join(' / ') }}</option>
+                      }
+                    </select>
+                    <input type="text" [value]="correctionReason()" (input)="correctionReason.set($any($event.target).value)"
+                           placeholder="Düzeltme gerekçesi (öğrenme hafızasına kaydedilir)..." aria-label="Düzeltme gerekçesi"
+                           class="flex-1 min-w-48 px-2.5 py-1.5 rounded-lg border border-slate-300 bg-white text-xs">
+                    <button type="button" (click)="saveCorrection(item)"
+                            class="px-3 py-1.5 rounded-lg bg-teal-700 text-white text-xs font-semibold cursor-pointer">
+                      Doğrula ve Öğret
+                    </button>
+                    <button type="button" (click)="correctingId.set(null)"
+                            class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-slate-600 text-xs cursor-pointer">
+                      Vazgeç
+                    </button>
+                  </div>
+                </td>
+              </tr>
+            }
+          } @empty {
+            <tr>
+              <td colspan="6" class="py-8 text-center text-slate-500">Seçili filtrelere uyan ürün bulunamadı.</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</div>

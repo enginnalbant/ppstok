@@ -1,0 +1,81 @@
+<div class="overflow-x-auto border border-slate-200 rounded-2xl bg-white shadow-2xs">
+  <table class="w-full text-left text-xs whitespace-nowrap border-collapse">
+    <thead>
+      <tr class="bg-slate-50 border-b border-slate-200 text-[11px] text-slate-500 font-semibold">
+        <th class="py-2.5 px-3">Tarih</th>
+        <th class="py-2.5 px-3">Fiş No</th>
+        <th class="py-2.5 px-3">İşlem Türü</th>
+        <th class="py-2.5 px-3">Stok Kodu / Adı</th>
+        <th class="py-2.5 px-3 text-right">Miktar</th>
+        @if (showBalance()) {
+          <th class="py-2.5 px-3 text-right">Önceki → Sonraki</th>
+        }
+        @if (showNotes()) {
+          <th class="py-2.5 px-3">Notlar</th>
+        }
+        <th class="py-2.5 px-3 text-right">İşlem</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      @for (m of movements.filteredStokHareketleri(); track m.id) {
+        @let meta = tone(m.type);
+        <tr class="hover:bg-slate-50/80 transition-colors">
+          <td class="py-2.5 px-3 font-mono tabular-nums text-slate-600">{{ m.date }}</td>
+          <td class="py-2.5 px-3">
+            <button type="button" (click)="movements.openReceiptByNumber(m.fisNo, $event)"
+                    class="font-mono font-bold text-indigo-700 hover:underline cursor-pointer">
+              {{ m.fisNo }}
+            </button>
+          </td>
+          <td class="py-2.5 px-3">
+            <span class="inline-flex items-center px-2 py-0.5 rounded-full border text-[10px] font-semibold"
+                  [class]="meta.borderClass + ' ' + meta.textClass">{{ meta.label }}</span>
+          </td>
+          <td class="py-2.5 px-3">
+            <button type="button" (click)="movements.viewStokHareketleriByCode(m.productCode, $event)" class="text-left group cursor-pointer focus:outline-none">
+              <span class="font-mono font-semibold text-slate-800 group-hover:text-slate-950 group-hover:underline">{{ m.productCode }}</span>
+              <span class="text-slate-600 ml-1.5">{{ m.productName }}</span>
+            </button>
+          </td>
+          <td class="py-2.5 px-3 font-mono tabular-nums font-bold text-slate-950 text-right">{{ m.quantity | number }} {{ m.unit || '' }}</td>
+          @if (showBalance()) {
+            <td class="py-2.5 px-3 font-mono tabular-nums text-right text-slate-600">
+              @if (m.previousQty !== undefined && m.resultingQty !== undefined) {
+                {{ m.previousQty | number }} → <strong class="text-slate-950">{{ m.resultingQty | number }}</strong>
+              } @else {
+                <span class="text-slate-400">-</span>
+              }
+            </td>
+          }
+          @if (showNotes()) {
+            <td class="py-2.5 px-3 text-slate-500 max-w-[220px] truncate" [title]="m.notes || ''">{{ m.notes || '-' }}</td>
+          }
+          <td class="py-2.5 px-3 text-right">
+            <div class="inline-flex items-center justify-end gap-1">
+              <button type="button" (click)="movements.openReceiptByNumber(m.fisNo, $event)"
+                      class="px-2 py-0.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-[10px] font-semibold text-slate-700 cursor-pointer">
+                Detay
+              </button>
+              <button type="button" (click)="movements.viewStokHareketleriByCode(m.productCode, $event)"
+                      class="px-2 py-0.5 rounded-lg border border-indigo-200 bg-indigo-50/70 hover:bg-indigo-100 text-[10px] font-semibold text-indigo-700 cursor-pointer">
+                Kart
+              </button>
+              <button type="button"
+                      (click)="movements.deleteStokHareketi(m.id)"
+                      class="p-1 hover:bg-rose-50 text-slate-400 hover:text-rose-700 rounded-lg cursor-pointer"
+                      title="Hareketi Sil ve Envanteri Geri Al">
+                <mat-icon class="text-[16px]">delete</mat-icon>
+              </button>
+            </div>
+          </td>
+        </tr>
+      } @empty {
+        <tr>
+          <td colspan="8" class="py-12 text-center text-slate-400">
+            Seçili filtrelere uygun stok hareketi veya fiş kaydı bulunamadı.
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,121 @@
+<div class="flex flex-col gap-3.5">
+  <!-- DEPO KAPASİTE & YERLEŞİM UYARILARI -->
+  <section class="rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50/90 via-orange-50/40 to-amber-50/80 px-4 py-3 flex flex-col gap-2.5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <div class="flex items-center gap-1.5 text-amber-950 font-bold text-xs mr-1">
+          <mat-icon class="text-[17px] text-amber-600">warehouse</mat-icon>
+          <span>Depo Kapasite & Yerleşim Uyarıları</span>
+        </div>
+        <button type="button" (click)="alertFilter.set('all')"
+                [class.bg-white]="alertFilter() === 'all'" [class.shadow-2xs]="alertFilter() === 'all'"
+                class="px-2.5 py-0.5 rounded-lg text-[11px] font-semibold text-amber-900 hover:bg-white/80 cursor-pointer">
+          Tümü ({{ counts().all }})
+        </button>
+        <button type="button" (click)="alertFilter.set('capacity')"
+                [class.bg-white]="alertFilter() === 'capacity'" [class.shadow-2xs]="alertFilter() === 'capacity'"
+                class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium text-rose-800 hover:bg-white/80 cursor-pointer">
+          Yüksek Doluluk ({{ counts().capacity }})
+        </button>
+        <button type="button" (click)="alertFilter.set('idle')"
+                [class.bg-white]="alertFilter() === 'idle'" [class.shadow-2xs]="alertFilter() === 'idle'"
+                class="px-2.5 py-0.5 rounded-lg text-[11px] font-medium text-sky-800 hover:bg-white/80 cursor-pointer">
+          Boş / Eksik Konum ({{ counts().idle }})
+        </button>
+      </div>
+      @if (dash.selectedWarehouseId() !== 'all') {
+        <button type="button" (click)="dash.selectedWarehouseId.set('all')"
+                class="text-[11px] font-semibold text-amber-900 hover:underline cursor-pointer flex items-center gap-0.5 whitespace-nowrap">
+          <span>Tüm Depoları Göster</span>
+          <mat-icon class="text-[14px]">restart_alt</mat-icon>
+        </button>
+      }
+    </div>
+
+    @if (visibleAlerts().length > 0) {
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+        @for (card of visibleAlerts(); track card.id) {
+          <div class="bg-white/95 rounded-xl border border-amber-200/80 px-3 py-2 flex items-center justify-between gap-2 shadow-2xs">
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <span class="text-[11px] font-semibold text-slate-900 truncate">{{ card.title }}</span>
+                <span class="px-1.5 py-0.5 rounded-full text-[9px] font-semibold border shrink-0"
+                      [class.bg-rose-50]="card.badgeTone === 'rose'" [class.text-rose-700]="card.badgeTone === 'rose'" [class.border-rose-200]="card.badgeTone === 'rose'"
+                      [class.bg-amber-50]="card.badgeTone === 'amber'" [class.text-amber-800]="card.badgeTone === 'amber'" [class.border-amber-200]="card.badgeTone === 'amber'"
+                      [class.bg-sky-50]="card.badgeTone === 'sky'" [class.text-sky-700]="card.badgeTone === 'sky'" [class.border-sky-200]="card.badgeTone === 'sky'">
+                  {{ card.badgeLabel }}
+                </span>
+              </div>
+              <div class="text-[10px] text-slate-500 truncate mt-0.5">{{ card.subtitle }}</div>
+            </div>
+            <button type="button" (click)="focusWarehouse(card)"
+                    class="px-2.5 py-1 rounded-lg bg-amber-100/80 hover:bg-amber-200/80 text-amber-950 text-[10px] font-semibold whitespace-nowrap shrink-0 cursor-pointer">
+              {{ card.actionLabel }}
+            </button>
+          </div>
+        }
+      </div>
+    } @else {
+      <div class="text-[11px] text-amber-800/80">Tüm depolar dengeli doluluk sınırları içinde çalışıyor.</div>
+    }
+  </section>
+
+  <!-- 4-CARD KPI STRIP -->
+  <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
+    <div class="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col justify-between gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold text-slate-700">Aktif Depo</span>
+        <span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200/70 text-sky-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">domain</mat-icon>
+        </span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ metrics().warehouseCount | number }}</span>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="qtySpark()" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="text-[11px] text-slate-500">{{ metrics().warningCount }} depo kapasite uyarısı veriyor</div>
+    </div>
+
+    <div class="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col justify-between gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold text-slate-700">Konum / Raf Ağı</span>
+        <span class="w-7 h-7 rounded-lg bg-indigo-50 border border-indigo-200/70 text-indigo-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">account_tree</mat-icon>
+        </span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ metrics().locationCount | number }}</span>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="locSpark()" fill="none" stroke="#6366f1" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="text-[11px] text-slate-500">Tanımlı bölge, koridor, raf ve göz</div>
+    </div>
+
+    <div class="p-4 rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50/50 to-white shadow-2xs flex flex-col justify-between gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold text-emerald-800">Ortalama Doluluk</span>
+        <span class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">donut_large</mat-icon>
+        </span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-emerald-700">%{{ metrics().avgUtilizationPct }}</span>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="utilSpark()" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="text-[11px] text-emerald-700/80">Toplam {{ metrics().totalQty | number }} birim yerleştirildi</div>
+    </div>
+
+    <div class="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col justify-between gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold text-slate-700">Depo Envanter Değeri</span>
+        <span class="w-7 h-7 rounded-lg bg-amber-50 border border-amber-200/70 text-amber-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">payments</mat-icon>
+        </span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ metrics().totalValue | number:'1.0-0' }} ₺</span>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="valSpark()" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="text-[11px] text-slate-500">Tüm aktif depoların toplam stok değeri</div>
+    </div>
+  </section>
+</div>

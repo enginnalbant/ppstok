@@ -1,0 +1,26 @@
+<div class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+  <div class="flex items-center gap-3.5 min-w-0">
+    <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0">
+      <mat-icon class="text-[20px]">assignment</mat-icon>
+    </div>
+    <div class="min-w-0">
+      <h1 class="font-display font-bold text-lg text-slate-900 tracking-tight leading-tight">Sipariş Defteri</h1>
+      <p class="text-xs text-slate-500 mt-0.5">Sözleşmesi yapılmış, üretimi ve sevkiyatları devam eden aktif siparişlerin takip merkezi.</p>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-2 shrink-0">
+    <button type="button" (click)="orders.showSiparisDashboard.set(!orders.showSiparisDashboard())"
+            [class]="orders.showSiparisDashboard() ? 'bg-slate-100 text-slate-900 border-slate-300' : 'bg-white text-slate-600 hover:bg-slate-50 border-slate-200'"
+            class="py-2 px-3.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors">
+      <mat-icon class="text-[16px]">dashboard</mat-icon>
+      <span>{{ orders.showSiparisDashboard() ? 'Göstergeleri Gizle' : 'Göstergeleri Göster' }}</span>
+    </button>
+    <button type="button" (click)="wizard.showSiparisWizard.set(!wizard.showSiparisWizard())"
+            [class]="wizard.showSiparisWizard() ? 'bg-gradient-to-r from-emerald-600 to-teal-600 text-white border-transparent shadow-xs' : 'bg-emerald-50/90 text-emerald-800 hover:bg-emerald-100/80 border-emerald-200/80'"
+            class="py-2 px-3.5 rounded-xl border text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-all">
+      <mat-icon class="text-[16px]">auto_awesome</mat-icon>
+      <span>{{ wizard.showSiparisWizard() ? 'Hızlı Sihirbazı Kapat' : 'Hızlı Sipariş Sihirbazı' }}</span>
+    </button>
+  </div>
+</div>

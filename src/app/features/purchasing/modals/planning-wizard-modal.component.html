@@ -1,0 +1,105 @@
+@if (planned.isPlanningWizardOpen()) {
+  <div class="fixed inset-0 z-[110] bg-slate-950/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xl max-w-2xl w-full overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 bg-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-600 flex items-center justify-center shrink-0">
+            <mat-icon class="!text-[20px] !w-5 !h-5">auto_fix_high</mat-icon>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-sm font-bold text-slate-900 truncate">Sipariş Planlama Sihirbazı</h3>
+            <p class="text-[11px] text-slate-500">Adım: {{ planned.planningStep() === 'strategy' ? 'Strateji Seçimi' : (planned.planningStep() === 'processing' ? 'Kalem Seçimi' : 'Onay ve Kayıt') }}</p>
+          </div>
+        </div>
+        <button type="button" (click)="planned.isPlanningWizardOpen.set(false)" aria-label="Kapat"
+                class="w-8 h-8 rounded-xl border border-slate-200/80 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center cursor-pointer transition-colors">
+          <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">close</mat-icon>
+        </button>
+      </div>
+
+      <div class="p-6">
+        @switch (planned.planningStep()) {
+          @case ('strategy') {
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <button type="button" (click)="planned.planningStep.set('processing')"
+                      class="p-5 border border-slate-200/80 rounded-2xl bg-slate-50/50 hover:bg-white hover:border-emerald-400 text-left transition-all cursor-pointer flex flex-col gap-2">
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center">
+                  <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">add_circle_outline</mat-icon>
+                </div>
+                <span class="font-bold text-sm text-slate-900">Yeni Planlama Başlat</span>
+                <span class="text-xs text-slate-500">Stok havuzundan ürünleri seçerek yeni bir dönem planı oluşturun.</span>
+              </button>
+              <button type="button" (click)="planned.planningStep.set('processing')"
+                      class="p-5 border border-slate-200/80 rounded-2xl bg-slate-50/50 hover:bg-white hover:border-indigo-400 text-left transition-all cursor-pointer flex flex-col gap-2">
+                <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200/70 text-indigo-700 flex items-center justify-center">
+                  <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">playlist_add_check</mat-icon>
+                </div>
+                <span class="font-bold text-sm text-slate-900">Taleplerden Planla</span>
+                <span class="text-xs text-slate-500">Mevcut departman ihtiyaçlarını tek bir satınalma grubuna dönüştürün.</span>
+              </button>
+            </div>
+          }
+          @case ('processing') {
+            <div [formGroup]="planned.planningForm" class="flex flex-col gap-4">
+              <div class="relative">
+                <input formControlName="search" (input)="planned.findPlanningStockByInput($any($event.target).value)"
+                       type="text" placeholder="Stok kodu, barkod veya ürün adı ara..."
+                       class="w-full px-3.5 py-2.5 border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 rounded-xl text-xs outline-none transition-all">
+                @if (planned.planningSuggestions().length > 0) {
+                  <div class="absolute z-10 w-full bg-white border border-slate-200 rounded-xl shadow-lg mt-1 overflow-hidden">
+                    @for (stok of planned.planningSuggestions(); track stok.id) {
+                      <button type="button" (click)="planned.selectPlanningSuggestion(stok)"
+                              class="block w-full text-left px-3.5 py-2 hover:bg-slate-50 text-xs text-slate-800 cursor-pointer">
+                        <span class="font-semibold">{{ stok.productName }}</span>
+                        <span class="text-slate-400 font-mono ml-1.5">{{ stok.productCode }}</span>
+                      </button>
+                    }
+                  </div>
+                }
+              </div>
+              <div class="flex gap-2">
+                <input formControlName="qty" type="number" placeholder="Planlanan miktar"
+                       class="w-36 px-3.5 py-2.5 border border-slate-200 bg-slate-50/60 focus:bg-white focus:border-emerald-500 rounded-xl text-xs font-mono tabular-nums outline-none">
+                <button type="button" (click)="planned.addToPlanningList()"
+                        class="px-4 py-2 rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-semibold cursor-pointer transition-colors">
+                  Listeye Ekle
+                </button>
+              </div>
+              <div class="max-h-60 overflow-y-auto flex flex-col gap-1.5">
+                @for (item of planned.planningList(); track item.id) {
+                  <div class="p-3 border border-slate-200/80 rounded-xl bg-slate-50/60 flex justify-between items-center text-xs">
+                    <span class="font-semibold text-slate-800">{{ item.productName }}</span>
+                    <div class="flex items-center gap-3">
+                      <span class="font-mono tabular-nums text-emerald-700 font-bold">{{ item.plannedQty }} Adet</span>
+                      <button type="button" (click)="planned.removeFromPlanningList(item)" title="Listeden Kaldır" aria-label="Listeden kaldır"
+                              class="w-6 h-6 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 flex items-center justify-center transition-colors cursor-pointer">
+                        <mat-icon class="!text-[14px] !w-3.5 !h-3.5">close</mat-icon>
+                      </button>
+                    </div>
+                  </div>
+                } @empty {
+                  <div class="py-6 text-center text-xs text-slate-400 border border-dashed border-slate-200 rounded-xl">Henüz kalem eklenmedi.</div>
+                }
+              </div>
+              <button type="button" (click)="planned.planningStep.set('review')"
+                      class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-semibold shadow-sm cursor-pointer transition-all">
+                İleri: Özet &amp; Kayıt
+              </button>
+            </div>
+          }
+          @case ('review') {
+            <div class="p-5 bg-emerald-50/60 border border-emerald-200/80 rounded-xl text-center">
+              <mat-icon class="text-emerald-600 !text-[32px] !w-8 !h-8 mb-1">check_circle</mat-icon>
+              <p class="text-sm font-bold text-slate-900">Planlama Kayda Hazır</p>
+              <p class="text-xs text-slate-600 mt-1 font-mono tabular-nums">{{ planned.planningList().length }} kalem plan taslağına eklenecek.</p>
+            </div>
+            <button type="button" (click)="planned.savePlanning()"
+                    class="w-full py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-semibold mt-4 shadow-sm cursor-pointer transition-all">
+              Planı Kaydet
+            </button>
+          }
+        }
+      </div>
+    </div>
+  </div>
+}

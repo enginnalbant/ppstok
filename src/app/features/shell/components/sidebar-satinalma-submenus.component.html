@@ -1,0 +1,85 @@
+<!-- STOKLAR SUB-TREE -->
+<div class="relative flex flex-col mt-1">
+  <span class="absolute -left-4 top-0 w-3.5 h-4 border-l border-b border-slate-300/85 rounded-bl-lg pointer-events-none"></span>
+  <button type="button" (click)="ui.isStoklarMenuExpanded.set(!ui.isStoklarMenuExpanded())"
+          class="w-full text-left px-2 py-1.5 rounded-lg text-[11.5px] font-bold text-slate-800 hover:bg-white/70 flex items-center justify-between transition-all cursor-pointer">
+    <span class="flex items-center gap-2">
+      <mat-icon class="!text-[15px] !w-4 !h-4 text-slate-500">inventory_2</mat-icon>
+      <span>STOKLAR</span>
+    </span>
+    <mat-icon class="!text-[15px] !w-4 !h-4 text-slate-400 transition-transform duration-200"
+              [class.rotate-180]="ui.isStoklarMenuExpanded()">expand_more</mat-icon>
+  </button>
+
+  @if (ui.isStoklarMenuExpanded()) {
+    <div class="ml-3.5 pl-3 border-l border-slate-200/80 mt-0.5 flex flex-col gap-0.5">
+      <button type="button" (click)="ui.activeTab.set('stoklar'); ui.isMobileMenuOpen.set(false)"
+              [class]="ui.activeTab() === 'stoklar' ? 'bg-white text-rose-700 font-semibold border-rose-200/80 shadow-2xs' : 'border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900'"
+              class="text-[11.5px] py-1.5 px-2.5 rounded-lg border text-left transition-all cursor-pointer">
+        Stok Defteri
+      </button>
+      <button type="button" (click)="ui.activeTab.set('stok_raporlari'); ui.isMobileMenuOpen.set(false)"
+              [class]="ui.activeTab() === 'stok_raporlari' ? 'bg-white text-rose-700 font-semibold border-rose-200/80 shadow-2xs' : 'border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900'"
+              class="text-[11.5px] py-1.5 px-2.5 rounded-lg border text-left transition-all cursor-pointer">
+        Stok Raporları
+      </button>
+      <button type="button" (click)="ui.activeTab.set('stok_analiz'); ui.isMobileMenuOpen.set(false)"
+              [class]="ui.activeTab() === 'stok_analiz' ? 'bg-white text-rose-700 font-semibold border-rose-200/80 shadow-2xs' : 'border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900'"
+              class="text-[11.5px] py-1.5 px-2.5 rounded-lg border text-left transition-all cursor-pointer">
+        Analiz &amp; Öngörüler
+      </button>
+      <button type="button" (click)="ui.activeTab.set('stok_sihirbazi'); stockWizard.bulkStockWizardStep.set(1); ui.isMobileMenuOpen.set(false)"
+              [class]="ui.activeTab() === 'stok_sihirbazi'
+                ? 'bg-gradient-to-r from-rose-50 via-red-50/90 to-white border-rose-200 text-rose-700 font-semibold shadow-xs'
+                : 'bg-rose-50/45 border-rose-200/60 text-rose-700/90 hover:bg-rose-50 font-medium'"
+              class="text-[11.5px] py-1.5 px-2.5 mt-0.5 rounded-xl border text-left transition-all cursor-pointer flex items-center gap-1.5">
+        <mat-icon class="!text-[14px] !w-3.5 !h-3.5 text-rose-500">auto_awesome</mat-icon>
+        <span>Toplu Stok Sihirbazı</span>
+      </button>
+    </div>
+  }
+</div>
+
+<!-- CARİLER SUB-TREE -->
+<div class="relative flex flex-col mt-1.5">
+  <span class="absolute -left-4 top-0 w-3.5 h-4 border-l border-b border-slate-300/85 rounded-bl-lg pointer-events-none"></span>
+  <button type="button" (click)="ui.isCarilerMenuExpanded.set(!ui.isCarilerMenuExpanded())"
+          class="w-full text-left px-2 py-1.5 rounded-lg text-[11.5px] font-bold text-slate-800 hover:bg-white/70 flex items-center justify-between transition-all cursor-pointer">
+    <span class="flex items-center gap-2">
+      <mat-icon class="!text-[15px] !w-4 !h-4 text-slate-500">groups</mat-icon>
+      <span>CARİLER</span>
+    </span>
+    <mat-icon class="!text-[15px] !w-4 !h-4 text-slate-400 transition-transform duration-200"
+              [class.rotate-180]="ui.isCarilerMenuExpanded()">expand_more</mat-icon>
+  </button>
+
+  @if (ui.isCarilerMenuExpanded()) {
+    <div class="ml-3.5 pl-3 border-l border-slate-200/80 mt-0.5 flex flex-col gap-0.5">
+      <button type="button" (click)="ui.activeTab.set('cariler'); ui.isMobileMenuOpen.set(false)"
+              [class]="ui.activeTab() === 'cariler' ? 'bg-emerald-50/90 text-emerald-700 font-semibold border-emerald-200/80 shadow-2xs' : 'border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900'"
+              class="text-[11.5px] py-1.5 px-2.5 rounded-lg border text-left transition-all cursor-pointer">
+        Cari Listesi
+      </button>
+      <button type="button" (click)="ui.activeTab.set('cari_hareketleri'); ui.isMobileMenuOpen.set(false)"
+              [class]="ui.activeTab() === 'cari_hareketleri' ? 'bg-emerald-50/90 text-emerald-700 font-semibold border-emerald-200/80 shadow-2xs' : 'border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900'"
+              class="text-[11.5px] py-1.5 px-2.5 rounded-lg border text-left transition-all cursor-pointer">
+        Cari Hareketleri
+      </button>
+      <button type="button" (click)="ui.activeTab.set('cari_bakiye'); ui.isMobileMenuOpen.set(false)"
+              [class]="ui.activeTab() === 'cari_bakiye' ? 'bg-emerald-50/90 text-emerald-700 font-semibold border-emerald-200/80 shadow-2xs' : 'border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900'"
+              class="text-[11.5px] py-1.5 px-2.5 rounded-lg border text-left transition-all cursor-pointer">
+        Bakiye &amp; Döküm
+      </button>
+      <button type="button" (click)="ui.activeTab.set('cari_analiz'); ui.isMobileMenuOpen.set(false)"
+              [class]="ui.activeTab() === 'cari_analiz' ? 'bg-emerald-50/90 text-emerald-700 font-semibold border-emerald-200/80 shadow-2xs' : 'border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900'"
+              class="text-[11.5px] py-1.5 px-2.5 rounded-lg border text-left transition-all cursor-pointer">
+        Analiz &amp; Risk
+      </button>
+      <button type="button" (click)="ui.activeTab.set('mutabakat'); ui.isMobileMenuOpen.set(false)"
+              [class]="ui.activeTab() === 'mutabakat' ? 'bg-emerald-50/90 text-emerald-700 font-semibold border-emerald-200/80 shadow-2xs' : 'border-transparent text-slate-600 hover:bg-white/70 hover:text-slate-900'"
+              class="text-[11.5px] py-1.5 px-2.5 rounded-lg border text-left transition-all cursor-pointer">
+        Mutabakat &amp; Ekstre
+      </button>
+    </div>
+  }
+</div>

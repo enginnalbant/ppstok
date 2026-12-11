@@ -1,0 +1,61 @@
+<div [class.ring-2]="activeTemplate() === 'forecast'"
+     [class.ring-emerald-400]="activeTemplate() === 'forecast'"
+     class="rounded-2xl border border-slate-200/80 bg-white p-4 md:p-5 shadow-xs flex flex-col gap-4 h-full">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-2.5">
+      <h3 class="text-sm md:text-base font-bold text-slate-900">Çoklu Projeksiyon, Trend & Sezonsallık Analizi</h3>
+      <select [value]="inv.stockAnalysisCategory()"
+              (change)="inv.stockAnalysisCategory.set($any($event.target).value)"
+              aria-label="Projeksiyon kategori filtresi"
+              class="px-2.5 py-1 rounded-lg border border-slate-200 bg-slate-50 text-[11px] font-semibold text-slate-700 cursor-pointer focus:outline-none focus:border-emerald-500">
+        <option value="ALL">Tüm Kategoriler</option>
+        @for (cat of inv.stockCategories(); track cat) {
+          <option [value]="cat">{{ cat }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="inline-flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-100/90 border border-slate-200/70">
+      <button type="button" (click)="selectBaseOnly()"
+              [class.bg-white]="baseOnly()" [class.text-slate-950]="baseOnly()" [class.shadow-2xs]="baseOnly()"
+              [class.text-slate-600]="!baseOnly()"
+              class="px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer transition-colors whitespace-nowrap">
+        Talep Tahmini (Base)
+      </button>
+      <button type="button" (click)="showOptimistic.set(!showOptimistic())"
+              [class.bg-emerald-50]="showOptimistic()" [class.text-emerald-800]="showOptimistic()" [class.border-emerald-200]="showOptimistic()"
+              [class.text-slate-600]="!showOptimistic()" [class.border-transparent]="!showOptimistic()"
+              class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold cursor-pointer transition-colors whitespace-nowrap">
+        İyimser (+20%)
+      </button>
+      <button type="button" (click)="showPessimistic.set(!showPessimistic())"
+              [class.bg-rose-50]="showPessimistic()" [class.text-rose-800]="showPessimistic()" [class.border-rose-200]="showPessimistic()"
+              [class.text-slate-600]="!showPessimistic()" [class.border-transparent]="!showPessimistic()"
+              class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold cursor-pointer transition-colors whitespace-nowrap">
+        Kötümser (-15%)
+      </button>
+      <button type="button" (click)="showSeasonality.set(!showSeasonality())"
+              [class.bg-amber-50]="showSeasonality()" [class.text-amber-800]="showSeasonality()" [class.border-amber-200]="showSeasonality()"
+              [class.text-slate-600]="!showSeasonality()" [class.border-transparent]="!showSeasonality()"
+              class="px-2.5 py-1 rounded-lg border text-[11px] font-semibold cursor-pointer transition-colors whitespace-nowrap">
+        Sezonsallık Etkisi
+      </button>
+    </div>
+  </div>
+
+  <!-- CALLOUT & PROJECTION CHART -->
+  <div class="flex flex-wrap items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50/80 border border-slate-200/70">
+    <div class="flex items-center gap-2 text-xs">
+      <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+      <span class="font-semibold text-slate-700">{{ nextForecast().label }}:</span>
+      <span class="font-mono font-bold text-slate-950">{{ nextForecast().quantity | number }} Adet</span>
+    </div>
+    <span class="text-[11px] text-slate-500 font-mono">
+      Kategori: {{ inv.stockAnalysisCategory() === 'ALL' ? 'Tüm Stoklar' : inv.stockAnalysisCategory() }} · Karşılama %{{ inv.fulfillmentRatio() }}
+    </span>
+  </div>
+
+  <div class="relative w-full h-56 sm:h-64">
+    <canvas #scenarioCanvas aria-label="Çoklu talep projeksiyonu grafiği"></canvas>
+  </div>
+</div>

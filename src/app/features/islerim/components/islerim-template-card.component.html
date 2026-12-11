@@ -1,0 +1,117 @@
+@let temp = template();
+<div class="break-inside-avoid border border-zinc-200 rounded-3xl overflow-hidden shadow-sm bg-white hover:border-zinc-300 transition-all group/card">
+  <!-- Template Header -->
+  <div class="bg-zinc-50/80 p-4 border-b border-zinc-200 flex flex-col gap-2">
+    <div class="flex items-start justify-between">
+      <div class="flex flex-col gap-1.5 w-full">
+        <div class="flex items-center justify-between">
+          <span class="px-2 py-0.5 rounded text-[8px] font-black uppercase tracking-wider bg-zinc-200 text-zinc-700">
+            {{ temp.category }}
+          </span>
+          <div class="flex items-center gap-1 opacity-0 group-hover/card:opacity-100 transition-opacity">
+            @if (templates.editingTemplateId() !== temp.id) {
+              <button (click)="templates.startAddTranslation(temp.id)" class="text-indigo-600 hover:bg-indigo-50 p-1 rounded transition-colors" title="Yeni Dil Ekle">
+                <mat-icon class="text-[14px]">add</mat-icon>
+              </button>
+              <button (click)="templates.startEditTemplate(temp.id, temp.title, temp.category)" class="text-zinc-500 hover:text-zinc-900 hover:bg-zinc-100 p-1 rounded transition-colors" title="Şablonu Düzenle">
+                <mat-icon class="text-[14px]">edit</mat-icon>
+              </button>
+              <button (click)="templates.deleteCustomTemplate(temp.id)" class="text-red-400 hover:text-red-600 hover:bg-red-50 p-1 rounded transition-colors" title="Şablonu Sil">
+                <mat-icon class="text-[14px]">delete</mat-icon>
+              </button>
+            }
+          </div>
+        </div>
+
+        @if (templates.editingTemplateId() === temp.id) {
+          <div class="flex flex-col gap-2 mt-1">
+            <input [value]="templates.editingTemplateData().title" (input)="templates.editingTemplateData.set({title: $any($event.target).value, category: templates.editingTemplateData().category})" class="px-2 py-1.5 border border-zinc-300 rounded text-xs font-bold w-full bg-white shadow-inner">
+            <div class="flex items-center gap-2">
+              <input [value]="templates.editingTemplateData().category" (input)="templates.editingTemplateData.set({title: templates.editingTemplateData().title, category: $any($event.target).value})" class="px-2 py-1.5 border border-zinc-300 rounded text-xs w-full bg-white shadow-inner" placeholder="Kategori">
+              <button (click)="templates.saveEditTemplate(temp.id)" class="text-emerald-600 bg-emerald-50 hover:bg-emerald-100 p-1.5 rounded transition-colors"><mat-icon class="text-sm">check</mat-icon></button>
+              <button (click)="templates.cancelEditTemplate()" class="text-zinc-500 bg-zinc-100 hover:bg-zinc-200 p-1.5 rounded transition-colors"><mat-icon class="text-sm">close</mat-icon></button>
+            </div>
+          </div>
+        } @else {
+          <h4 class="font-bold text-zinc-900 text-[13px] font-sans leading-tight pr-4">{{ temp.title }}</h4>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Translations List -->
+  <div class="flex flex-col divide-y divide-zinc-100">
+    @if (templates.newTranslationForTemplateId() === temp.id) {
+      <div class="p-3 bg-indigo-50/50 flex flex-col gap-2">
+        <input [value]="templates.newTranslationData().language" (input)="templates.newTranslationData.set({language: $any($event.target).value, content: templates.newTranslationData().content})" class="px-2 py-1 text-[10px] font-bold border border-indigo-200 rounded uppercase bg-white w-20 shadow-inner" placeholder="Dil (TR)">
+        <textarea [value]="templates.newTranslationData().content" (input)="templates.newTranslationData.set({language: templates.newTranslationData().language, content: $any($event.target).value})" rows="3" placeholder="Metni girin..." class="w-full text-[11px] p-2 border border-indigo-200 rounded resize-none bg-white shadow-inner"></textarea>
+        <div class="flex justify-end gap-2 mt-1">
+          <button (click)="templates.cancelAddTranslation()" class="text-[10px] font-bold text-zinc-500 hover:bg-zinc-200 px-2 py-1 rounded transition-colors">İptal</button>
+          <button (click)="templates.saveAddTranslation(temp.id)" class="text-[10px] font-bold bg-indigo-600 text-white px-2 py-1 rounded hover:bg-indigo-700 transition-colors">Ekle</button>
+        </div>
+      </div>
+    }
+
+    @for (tr of temp.translations; track tr.id) {
+      <div class="p-4 flex flex-col gap-2 relative group/tr">
+        @if (templates.editingTranslationId() === tr.id) {
+          <div class="flex flex-col gap-2">
+            <input [value]="templates.editingTranslationData().language" (input)="templates.editingTranslationData.set({language: $any($event.target).value, content: templates.editingTranslationData().content})" class="px-2 py-1 text-[10px] font-bold w-16 border border-zinc-300 rounded uppercase text-center shadow-inner" placeholder="Dil">
+            <textarea [value]="templates.editingTranslationData().content" (input)="templates.editingTranslationData.set({language: templates.editingTranslationData().language, content: $any($event.target).value})" rows="4" class="w-full text-[11px] p-2 border border-zinc-300 rounded resize-none shadow-inner"></textarea>
+            <div class="flex justify-end gap-2">
+              <button (click)="templates.cancelEditTranslation()" class="text-[10px] font-bold text-zinc-500 hover:bg-zinc-100 px-2 py-1 rounded">İptal</button>
+              <button (click)="templates.saveEditTranslation(temp.id, tr.id)" class="text-[10px] font-bold bg-zinc-900 text-white px-2 py-1 rounded">Kaydet</button>
+            </div>
+          </div>
+        } @else {
+          <div class="flex justify-between items-center mb-1">
+            <div class="flex items-center gap-1.5">
+              <span class="bg-zinc-100 text-zinc-800 font-bold text-[9px] uppercase tracking-wider px-1.5 py-0.5 rounded flex items-center gap-0.5">
+                <mat-icon class="text-[10px] text-zinc-500">language</mat-icon> {{ tr.language }}
+              </span>
+            </div>
+            <div class="flex items-center gap-0.5 opacity-0 group-hover/tr:opacity-100 transition-opacity">
+              <button (click)="templates.startEditTranslation(tr.id, tr.language, tr.content)" class="text-zinc-400 hover:text-indigo-600 p-1 rounded hover:bg-indigo-50 cursor-pointer transition-colors" title="Düzenle">
+                <mat-icon class="text-[12px]">edit</mat-icon>
+              </button>
+              <button (click)="templates.deleteTranslation(temp.id, tr.id)" class="text-zinc-400 hover:text-red-600 p-1 rounded hover:bg-red-50 cursor-pointer transition-colors" title="Sil">
+                <mat-icon class="text-[12px]">delete</mat-icon>
+              </button>
+            </div>
+          </div>
+
+          <div class="text-[11px] leading-relaxed text-zinc-600 font-sans whitespace-pre-line pr-1 line-clamp-4 group-hover/tr:line-clamp-none transition-all">
+            {{ tr.content }}
+          </div>
+
+          <button (click)="templates.copyMessageTemplateToClipboard(tr.content, tr.id)"
+                  class="mt-2 w-full py-1.5 border font-bold text-[9px] uppercase tracking-wider rounded-lg flex items-center justify-center gap-1 cursor-pointer transition-all"
+                  [class.bg-emerald-500]="templates.copiedTranslationId() === tr.id"
+                  [class.text-white]="templates.copiedTranslationId() === tr.id"
+                  [class.border-emerald-600]="templates.copiedTranslationId() === tr.id"
+                  [class.bg-zinc-50]="templates.copiedTranslationId() !== tr.id"
+                  [class.text-zinc-500]="templates.copiedTranslationId() !== tr.id"
+                  [class.border-zinc-200]="templates.copiedTranslationId() !== tr.id"
+                  [class.hover:bg-zinc-100]="templates.copiedTranslationId() !== tr.id"
+                  [class.hover:border-zinc-300]="templates.copiedTranslationId() !== tr.id"
+                  [class.hover:text-zinc-900]="templates.copiedTranslationId() !== tr.id">
+            @if (templates.copiedTranslationId() === tr.id) {
+              <mat-icon class="text-[12px] animate-in zoom-in duration-200">check</mat-icon>
+              <span class="animate-in fade-in slide-in-from-bottom-1 duration-200">Kopyalandı!</span>
+            } @else {
+              <mat-icon class="text-[12px]">content_copy</mat-icon>
+              Hemen Kopyala
+            }
+          </button>
+        }
+      </div>
+    }
+
+    @if (temp.translations.length === 0 && templates.newTranslationForTemplateId() !== temp.id) {
+      <div class="p-6 flex flex-col items-center justify-center text-center gap-2">
+        <mat-icon class="text-zinc-300 text-2xl">g_translate</mat-icon>
+        <p class="text-[10px] text-zinc-400">Henüz çeviri eklenmemiş.</p>
+      </div>
+    }
+  </div>
+</div>

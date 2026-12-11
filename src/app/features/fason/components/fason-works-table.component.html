@@ -1,0 +1,93 @@
+<div class="bg-white border border-slate-200/80 rounded-2xl shadow-2xs overflow-hidden flex flex-col text-left">
+  <div class="px-5 py-4 border-b border-slate-100 flex flex-col sm:flex-row gap-3 items-start sm:items-center justify-between">
+    <div>
+      <h2 class="font-display font-bold text-slate-900 text-sm">
+        @if (fason.fasonSubTab() === 'open') { Aktif Fason Süreçleri }
+        @else if (fason.fasonSubTab() === 'completed') { Tamamlanan Fason Kayıtları }
+        @else if (fason.fasonSubTab() === 'cari') { Fasoncu Analiz Sonuçları }
+        @else { Tüm Fason Kayıt Arşivi }
+      </h2>
+      <p class="text-xs text-slate-500 mt-0.5">
+        @if (fason.fasonSubTab() === 'open') { İşlem aşamasında, nakliye veya atölye sürecindeki fason iş emirleri. }
+        @else if (fason.fasonSubTab() === 'completed') { Kalite kontrolü tamamlanmış ve stoğa alınmış fason kayıtları. }
+        @else if (fason.fasonSubTab() === 'cari') { Seçilen fason atölyesine göre filtrelenmiş sevk ve kabul kayıtları. }
+        @else { Fabrikadan çıkan ve fasoncudan teslim alınan tüm fason transfer kayıtları. }
+      </p>
+    </div>
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
+      <button type="button" (click)="fason.exportFasonListToPdf()"
+              class="px-3 py-1.5 bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 text-xs font-semibold rounded-xl transition-colors cursor-pointer flex items-center gap-1.5 border border-slate-200 hover:border-rose-200">
+        <mat-icon class="text-[15px] text-rose-600">picture_as_pdf</mat-icon>
+        <span>PDF</span>
+      </button>
+      <button type="button" (click)="fason.exportFasonListToExcel()"
+              class="px-3 py-1.5 bg-white hover:bg-emerald-50 text-slate-700 hover:text-emerald-700 text-xs font-semibold rounded-xl transition-colors cursor-pointer flex items-center gap-1.5 border border-slate-200 hover:border-emerald-200">
+        <mat-icon class="text-[15px] text-emerald-600">table_chart</mat-icon>
+        <span>Excel</span>
+      </button>
+      <span class="text-xs text-slate-500 font-medium bg-slate-50 px-2.5 py-1.5 border border-slate-200/80 rounded-xl">
+        Kayıt: <strong class="text-slate-900 font-mono font-bold tabular-nums">{{ fason.filteredSubWorks().length }}</strong>
+      </span>
+    </div>
+  </div>
+
+  @if (fason.groupedSubWorks().length === 0) {
+    <div class="py-16 px-6 flex flex-col items-center justify-center text-center">
+      <div class="w-12 h-12 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mb-3">
+        <mat-icon class="text-[24px]">precision_manufacturing</mat-icon>
+      </div>
+      <h3 class="font-semibold text-slate-900 text-sm">Kayıt Bulunmuyor</h3>
+      <p class="text-xs text-slate-500 mt-1 max-w-sm leading-relaxed">
+        @if (fason.fasonSubTab() === 'cari') { İncelemek istediğiniz fasoncu firmayı yukarıdaki listeden seçin. }
+        @else { Bu görünüm için henüz oluşturulmuş fason iş emri bulunmuyor. }
+      </p>
+      @if (fason.fasonSubTab() !== 'cari') {
+        <button type="button" (click)="fason.openNewSubcontractingModal()"
+                class="mt-4 px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl text-xs font-semibold cursor-pointer shadow-xs transition-all">
+          İlk Fason İş Kaydını Gönder
+        </button>
+      }
+    </div>
+  } @else {
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs border-collapse">
+        <thead>
+          <tr class="bg-slate-50/80 text-slate-500 font-semibold text-[11px] border-b border-slate-200/80">
+            <th class="px-5 py-3">Fason No</th>
+            <th class="px-4 py-3">Fasoncu / Cari</th>
+            <th class="px-4 py-3 text-right">Kalem Sayısı</th>
+            <th class="px-5 py-3 text-center">İşlemler</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (order of fason.groupedSubWorks(); track order.fasonNo) {
+            <tr class="hover:bg-slate-50/60 transition-colors cursor-pointer" (click)="fason.openOrderDetails(order)">
+              <td class="px-5 py-3.5">
+                <div class="flex flex-col">
+                  <span class="font-bold text-slate-900 font-mono text-xs">{{ order.fasonNo }}</span>
+                  <span class="text-[10px] font-mono font-semibold text-indigo-600 mt-0.5">{{ order.cariFasonNo || 'CARI-FSN' }}</span>
+                </div>
+              </td>
+              <td class="px-4 py-3.5">
+                <div class="flex flex-col">
+                  <span class="font-semibold text-slate-800 max-w-[220px] truncate">{{ order.subcontractorName }}</span>
+                  <span class="text-[11px] text-slate-400">Fason Atölyesi</span>
+                </div>
+              </td>
+              <td class="px-4 py-3.5 text-right font-bold text-slate-900 font-mono tabular-nums">
+                {{ order.items.length }}
+              </td>
+              <td class="px-5 py-3.5 text-center">
+                <button type="button" (click)="fason.openOrderDetails(order); $event.stopPropagation()"
+                        class="px-3 py-1.5 bg-slate-50 hover:bg-emerald-50 border border-slate-200 hover:border-emerald-200 rounded-xl text-slate-700 hover:text-emerald-700 font-semibold text-xs cursor-pointer transition-colors inline-flex items-center gap-1">
+                  <mat-icon class="text-[15px]">visibility</mat-icon>
+                  <span>Detay</span>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

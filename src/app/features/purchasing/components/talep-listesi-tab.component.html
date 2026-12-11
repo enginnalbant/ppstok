@@ -1,0 +1,39 @@
+@if (reqs.selectedExistingRequisitionIds().length > 0) {
+  <div class="fixed bottom-6 left-1/2 -translate-x-1/2 z-40 w-max max-w-[calc(100vw-2rem)] bg-white/95 backdrop-blur-md text-slate-900 px-5 py-3.5 rounded-2xl shadow-xl border border-emerald-200/90 flex flex-col lg:flex-row lg:items-center gap-3.5 lg:gap-4">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/80 text-emerald-700 flex items-center justify-center shrink-0">
+        <mat-icon class="!text-[20px] !w-5 !h-5">fact_check</mat-icon>
+      </div>
+      <div class="flex flex-col">
+        <span class="text-xs font-bold text-slate-900 font-mono tabular-nums">{{ reqs.selectedExistingRequisitionIds().length }} Talep Seçildi</span>
+        <span class="text-[11px] text-slate-500">Seçili talepleri sipariş planına aktarabilir veya toplu silebilirsiniz.</span>
+      </div>
+    </div>
+    <div class="hidden lg:block h-8 w-px bg-slate-200 shrink-0"></div>
+    <div class="flex flex-wrap items-center gap-2 shrink-0">
+      <button type="button" (click)="reqs.selectedRequisitionIds.set([])" [disabled]="reqs.isBulkDeleting()"
+              class="px-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 text-xs font-semibold transition-colors cursor-pointer disabled:opacity-50">
+        Seçimi Kaldır
+      </button>
+      <button type="button" (click)="reqs.deleteSelectedRequisitions()" [disabled]="reqs.isBulkDeleting()"
+              class="px-3.5 py-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm shadow-rose-600/20 transition-all cursor-pointer whitespace-nowrap disabled:opacity-60">
+        <mat-icon class="!text-[16px] !w-4 !h-4">delete_outline</mat-icon>
+        <span>{{ reqs.isBulkDeleting() ? 'Siliniyor...' : 'Seçilenleri Sil' }}</span>
+      </button>
+      <button type="button" (click)="planned.createPlannedOrderFromSelected()" [disabled]="reqs.isBulkDeleting()"
+              class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-semibold flex items-center gap-1.5 shadow-sm shadow-emerald-600/20 transition-all cursor-pointer whitespace-nowrap disabled:opacity-60">
+        <mat-icon class="!text-[16px] !w-4 !h-4">next_plan</mat-icon>
+        <span>Satınalmayı Planla</span>
+      </button>
+    </div>
+  </div>
+}
+
+<div class="p-4 sm:p-6 lg:px-8 flex flex-col gap-5">
+  <app-talep-kpi-cards />
+
+  <section class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-5 flex flex-col gap-5">
+    <app-talep-controls />
+    <app-talep-table />
+  </section>
+</div>

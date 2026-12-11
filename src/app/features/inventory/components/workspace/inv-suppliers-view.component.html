@@ -1,0 +1,89 @@
+<div class="flex flex-col gap-5">
+  <!-- LINK SUPPLIER-PRODUCT FORM -->
+  <form (ngSubmit)="addSupplierPart()" class="rounded-xl border border-zinc-200 bg-white p-4 flex flex-col gap-3">
+    <div>
+      <h3 class="text-sm font-bold text-zinc-900">Tedarikçi — Ürün Eşleşmesi & Birim Fiyat Tanımı</h3>
+      <p class="text-xs text-zinc-500">Mevcut Cari kayıtları ile ürünleri eşleştirin, tedarikçi SKU ve tarihsel fiyat geçmişi oluşturun.</p>
+    </div>
+    <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+      <select name="spCari" [ngModel]="cariId()" (ngModelChange)="cariId.set($event)" class="px-2.5 py-2 text-xs rounded-lg border border-zinc-200 bg-white">
+        <option value="">Tedarikçi (Cari)...</option>
+        @for (c of dash.store.cariler(); track c.id) { <option [value]="c.id">{{ c.name }}</option> }
+      </select>
+      <select name="spPart" [ngModel]="partId()" (ngModelChange)="partId.set($event)" class="px-2.5 py-2 text-xs rounded-lg border border-zinc-200 bg-white">
+        <option value="">Ürün Seçiniz...</option>
+        @for (p of dash.activeParts(); track p.id) { <option [value]="p.id">{{ p.productCode }} — {{ p.productName }}</option> }
+      </select>
+      <input name="spSku" [ngModel]="supplierSku()" (ngModelChange)="supplierSku.set($event)" placeholder="Tedarikçi SKU" class="px-2.5 py-2 text-xs font-mono rounded-lg border border-zinc-200">
+      <div class="flex gap-1.5">
+        <input name="spPrice" type="number" [ngModel]="unitPrice()" (ngModelChange)="unitPrice.set(+$event)" placeholder="Fiyat" class="w-full px-2 py-2 text-xs font-mono rounded-lg border border-zinc-200">
+        <select name="spCur" [ngModel]="currency()" (ngModelChange)="currency.set($event)" class="w-14 px-1.5 py-2 text-xs rounded-lg border border-zinc-200 bg-white">
+          <option value="₺">₺</option><option value="$">$</option><option value="€">€</option>
+        </select>
+      </div>
+      <input name="spLead" type="number" [ngModel]="leadTimeDays()" (ngModelChange)="leadTimeDays.set(+$event)" placeholder="Termin (gün)" class="px-2.5 py-2 text-xs font-mono rounded-lg border border-zinc-200">
+      <button type="submit" class="px-3 py-2 text-xs font-semibold rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white cursor-pointer whitespace-nowrap shrink-0">Eşleştir</button>
+    </div>
+  </form>
+
+  <!-- SUPPLIER PROFILES & PERFORMANCE -->
+  <div class="rounded-xl border border-zinc-200 bg-white overflow-x-auto">
+    <table class="w-full text-xs text-left border-collapse">
+      <thead>
+        <tr class="bg-zinc-50 border-b border-zinc-200 text-[11px] text-zinc-500 font-semibold">
+          <th class="py-2.5 px-3">Tedarikçi</th>
+          <th class="py-2.5 px-3">İletişim</th>
+          <th class="py-2.5 px-3 text-right">Eşleşen Ürün</th>
+          <th class="py-2.5 px-3 text-right">Açık Sipariş</th>
+          <th class="py-2.5 px-3 text-right">Teslimat Oranı</th>
+          <th class="py-2.5 px-3 text-right">Ort. Termin</th>
+          <th class="py-2.5 px-3 text-right">Toplam Hacim</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-zinc-100">
+        @for (sp of supplierProfiles(); track sp.cari.id) {
+          <tr class="hover:bg-zinc-50/70">
+            <td class="py-2.5 px-3 font-semibold text-zinc-900">{{ sp.cari.name }}</td>
+            <td class="py-2.5 px-3 text-zinc-500">{{ sp.cari.authorizedPerson || '-' }} · {{ sp.cari.phone || '-' }}</td>
+            <td class="py-2.5 px-3 text-right font-mono tabular-nums">{{ sp.mappedPartCount }}</td>
+            <td class="py-2.5 px-3 text-right font-mono tabular-nums">{{ sp.activeOrderCount }}</td>
+            <td class="py-2.5 px-3 text-right font-mono tabular-nums font-semibold" [class.text-emerald-700]="sp.fulfillmentPct >= 85" [class.text-amber-700]="sp.fulfillmentPct < 85">%{{ sp.fulfillmentPct }}</td>
+            <td class="py-2.5 px-3 text-right font-mono tabular-nums text-zinc-600">{{ sp.avgLeadTimeDays }} gün</td>
+            <td class="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-zinc-900">{{ sp.totalSpend | number:'1.0-0' }} ₺</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+
+  <!-- MAPPED SUPPLIER PARTS -->
+  @if (dash.store.invDb.supplierParts().length > 0) {
+    <div class="rounded-xl border border-zinc-200 bg-white overflow-x-auto">
+      <div class="px-4 py-3 border-b border-zinc-100 text-xs font-bold text-zinc-900">Tedarikçi SKU & Fiyat Geçmişi Matrisi</div>
+      <table class="w-full text-xs text-left border-collapse">
+        <thead>
+          <tr class="bg-zinc-50 border-b border-zinc-200 text-[11px] text-zinc-500 font-semibold">
+            <th class="py-2 px-3">Ürün</th>
+            <th class="py-2 px-3">Tedarikçi</th>
+            <th class="py-2 px-3">Tedarikçi SKU</th>
+            <th class="py-2 px-3 text-right">Birim Fiyat</th>
+            <th class="py-2 px-3 text-right">Termin</th>
+            <th class="py-2 px-3 text-right">Fiyat Geçmişi</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-zinc-100">
+          @for (item of dash.store.invDb.supplierParts(); track item.id) {
+            <tr>
+              <td class="py-2 px-3 font-medium text-zinc-900">{{ item.productCode }} · {{ item.productName }}</td>
+              <td class="py-2 px-3 text-zinc-700">{{ item.cariName }}</td>
+              <td class="py-2 px-3 font-mono text-zinc-600">{{ item.supplierSku }}</td>
+              <td class="py-2 px-3 text-right font-mono tabular-nums font-bold text-zinc-950">{{ item.unitPrice | number:'1.2-2' }} {{ item.currency }}</td>
+              <td class="py-2 px-3 text-right font-mono tabular-nums text-zinc-600">{{ item.leadTimeDays }} gün</td>
+              <td class="py-2 px-3 text-right font-mono tabular-nums text-zinc-500">{{ item.priceHistory.length }} kayıt</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

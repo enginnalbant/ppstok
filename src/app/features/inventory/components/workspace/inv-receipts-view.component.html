@@ -1,0 +1,153 @@
+<div class="flex flex-col gap-4">
+  <app-inv-receipts-top [receipts]="filteredReceipts()" />
+
+  <!-- ACTION BAR -->
+  <div class="flex flex-wrap items-center justify-between gap-2.5">
+    <div class="flex flex-wrap items-center gap-2">
+      <div>
+        <h3 class="text-sm font-bold text-slate-900">Stok Hareket Fişleri</h3>
+        <p class="text-xs text-slate-500">Tek fiş altında kaydedilen tüm kalemler ve bakiye değişimleri izlenir.</p>
+      </div>
+      <span class="px-2.5 py-1 rounded-full border border-slate-200 bg-white text-[11px] font-mono tabular-nums font-semibold text-slate-700">
+        {{ filteredReceipts().length }} fiş
+      </span>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-2">
+      <button type="button" (click)="exportCsv()"
+              class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-emerald-200 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 cursor-pointer flex items-center gap-1 whitespace-nowrap">
+        <mat-icon class="text-[15px]">table_view</mat-icon>
+        <span>Excel İndir</span>
+      </button>
+      <button type="button" (click)="dash.setSubView('movements')"
+              class="px-3 py-1.5 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 cursor-pointer flex items-center gap-1 whitespace-nowrap">
+        <mat-icon class="text-[15px] text-slate-600">swap_horiz</mat-icon>
+        <span>Hareket Defteri</span>
+      </button>
+      <button type="button" (click)="movements.openStokHareketiModal()"
+              class="px-3.5 py-1.5 text-xs font-semibold rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xs cursor-pointer flex items-center gap-1 whitespace-nowrap">
+        <mat-icon class="text-[15px]">add</mat-icon>
+        <span>Yeni Fiş / Hareket</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- SMART FILTER PANEL -->
+  <div class="flex flex-wrap items-end gap-2.5 p-3.5 rounded-2xl border border-slate-200/80 bg-white shadow-2xs">
+    <div>
+      <label class="block text-[11px] font-semibold text-slate-500 mb-1">İşlem Türü</label>
+      <select [ngModel]="typeFilter()" (ngModelChange)="typeFilter.set($event)"
+              class="px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+        <option value="ALL">Tüm Fişler</option>
+        <option value="Giriş">Giriş</option>
+        <option value="Çıkış">Çıkış</option>
+        <option value="Düzeltme">Düzeltme</option>
+        <option value="İade">İade</option>
+        <option value="Fire/Hurda">Fire / Hurda</option>
+      </select>
+    </div>
+    <div>
+      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Başlangıç</label>
+      <input type="date" [ngModel]="dateFrom()" (ngModelChange)="dateFrom.set($event)"
+             class="px-2.5 py-2 text-xs font-mono rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+    </div>
+    <div>
+      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Bitiş</label>
+      <input type="date" [ngModel]="dateTo()" (ngModelChange)="dateTo.set($event)"
+             class="px-2.5 py-2 text-xs font-mono rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+    </div>
+    <div>
+      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Hızlı Dönem</label>
+      <select [ngModel]="datePreset()" (ngModelChange)="applyDatePreset($event)"
+              class="px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+        <option value="all">Tüm Zamanlar</option>
+        <option value="today">Bugün</option>
+        <option value="7d">Son 7 Gün</option>
+        <option value="30d">Son 30 Gün</option>
+      </select>
+    </div>
+    @if (hasActiveFilters()) {
+      <button type="button" (click)="clearFilters()"
+              class="px-3 py-2 text-xs font-medium rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 text-slate-700 cursor-pointer whitespace-nowrap">
+        Filtreleri Temizle
+      </button>
+    }
+  </div>
+
+  <!-- RECEIPTS TABLE -->
+  <div class="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white shadow-2xs">
+    <table class="w-full text-xs text-left border-collapse whitespace-nowrap">
+      <thead>
+        <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] text-slate-500 font-semibold">
+          <th class="py-2.5 px-3.5">Fiş No</th>
+          <th class="py-2.5 px-3">Tarih / Saat</th>
+          <th class="py-2.5 px-3">İşlem Türü</th>
+          <th class="py-2.5 px-3 text-right">Ürün Kalemi</th>
+          <th class="py-2.5 px-3 text-right">Toplam Miktar</th>
+          <th class="py-2.5 px-3">Açıklama</th>
+          <th class="py-2.5 px-3">Durum</th>
+          <th class="py-2.5 px-3.5 text-right">İşlem</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        @for (r of filteredReceipts(); track r.id) {
+          @let meta = tone(r.movementType);
+          <tr (click)="toggleExpand(r.id)" class="hover:bg-slate-50/80 cursor-pointer transition-colors">
+            <td class="py-2.5 px-3.5">
+              <div class="flex items-center gap-1.5">
+                <mat-icon class="text-[15px] text-slate-400">{{ expandedReceiptId() === r.id ? 'expand_more' : 'chevron_right' }}</mat-icon>
+                <span class="font-mono font-bold text-slate-950">{{ r.receiptNumber }}</span>
+              </div>
+            </td>
+            <td class="py-2.5 px-3 font-mono tabular-nums text-slate-600">{{ r.displayDateTime }}</td>
+            <td class="py-2.5 px-3">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border" [class]="meta.borderClass + ' ' + meta.textClass">
+                {{ meta.label }}
+              </span>
+            </td>
+            <td class="py-2.5 px-3 text-right font-mono tabular-nums text-slate-800">{{ r.itemCount }}</td>
+            <td class="py-2.5 px-3 text-right font-mono tabular-nums font-bold text-slate-950">{{ r.totalQuantity | number }}</td>
+            <td class="py-2.5 px-3 text-slate-600 max-w-[240px] truncate">{{ r.description || '-' }}</td>
+            <td class="py-2.5 px-3">
+              <span class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold border"
+                    [class.bg-rose-50]="r.status === 'REVERSED'" [class.text-rose-700]="r.status === 'REVERSED'" [class.border-rose-200]="r.status === 'REVERSED'"
+                    [class.bg-emerald-50]="r.status !== 'REVERSED'" [class.text-emerald-700]="r.status !== 'REVERSED'" [class.border-emerald-200]="r.status !== 'REVERSED'">
+                {{ r.status === 'REVERSED' ? 'İptal' : 'Tamamlandı' }}
+              </span>
+            </td>
+            <td class="py-2.5 px-3.5 text-right" (click)="$event.stopPropagation()">
+              <button type="button" (click)="movements.inspectedReceipt.set(r)"
+                      class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 font-semibold cursor-pointer">
+                Fişi Aç
+              </button>
+            </td>
+          </tr>
+          @if (expandedReceiptId() === r.id) {
+            <tr class="bg-slate-50/70">
+              <td colspan="8" class="px-4 py-3">
+                <div class="rounded-xl border border-slate-200/80 bg-white divide-y divide-slate-100">
+                  @for (line of r.lines; track line.id) {
+                    <div class="px-3.5 py-2 flex flex-wrap items-center justify-between gap-2 text-xs">
+                      <button type="button" (click)="dash.openInspect(line.partId)" class="text-left hover:underline cursor-pointer">
+                        <span class="font-mono font-bold text-slate-900">{{ line.productCode }}</span>
+                        <span class="text-slate-600 ml-1.5">{{ line.productName }}</span>
+                      </button>
+                      <div class="font-mono tabular-nums text-slate-600">
+                        {{ line.previousBalance | number }} → <strong class="text-slate-950">{{ line.resultingBalance | number }}</strong>
+                        <span class="ml-2 text-slate-500">({{ line.quantity | number }} {{ line.unit }})</span>
+                      </div>
+                    </div>
+                  }
+                </div>
+              </td>
+            </tr>
+          }
+        } @empty {
+          <tr>
+            <td colspan="8" class="py-12 text-center text-slate-400">Kayıtlı stok hareket fişi bulunamadı.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

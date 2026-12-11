@@ -1,0 +1,6 @@
+{
+  "name": "Sipariş Takip Uygulaması",
+  "description": "Premium SaaS temalı, gelişmiş Stok, Cari, Sipariş takibi, sevkiyat kontrol paneli, analiz ve raporlama uygulaması.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

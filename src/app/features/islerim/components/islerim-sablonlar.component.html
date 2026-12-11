@@ -1,0 +1,61 @@
+<div class="flex flex-col gap-6 animate-in fade-in duration-200 relative">
+  <!-- HEADER & SEARCH ROW -->
+  <div class="flex flex-col sm:flex-row justify-between items-center gap-4 bg-white p-4 rounded-3xl border border-zinc-200 shadow-sm">
+    <div class="flex items-center gap-4 w-full sm:w-auto">
+      <div class="flex items-center gap-2">
+        <mat-icon class="text-indigo-600">translate</mat-icon>
+        <div>
+          <h3 class="font-display font-black text-zinc-900 text-sm">Çok Dilli Şablon Havuzu</h3>
+          <p class="text-[10px] text-zinc-500 font-sans mt-0.5">Metinleri kategorize edin ve tek tıkla kopyalayın</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+      <div class="relative w-full sm:w-64">
+        <span class="absolute inset-y-0 left-0 flex items-center pl-3 pointer-events-none text-zinc-400">
+          <mat-icon class="text-sm">search</mat-icon>
+        </span>
+        <input [value]="templates.searchTemplateQuery()"
+               (input)="templates.searchTemplateQuery.set($any($event.target).value)"
+               type="text" placeholder="Şablon veya içerik ara..."
+               class="pl-9 pr-4 py-2 border border-zinc-200 rounded-xl text-xs w-full focus:outline-none focus:ring-1 focus:ring-zinc-950 font-sans">
+      </div>
+      <button (click)="templates.isAddTemplateModalOpen.set(true)"
+              class="bg-zinc-950 hover:bg-zinc-800 text-white px-4 py-2 rounded-xl text-xs font-bold whitespace-nowrap flex items-center gap-1.5 transition-colors shadow-sm">
+        <mat-icon class="text-sm">add</mat-icon> Yeni Şablon
+      </button>
+    </div>
+  </div>
+
+  <!-- TEMPLATES GRID (GROUPED) -->
+  <div class="flex flex-col gap-10">
+    @for (group of templates.groupedTemplates(); track group.category) {
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center gap-3">
+          <div class="h-px bg-zinc-200 flex-1"></div>
+          <span class="px-3 py-1 rounded-full text-xs font-black uppercase tracking-widest bg-zinc-100 text-zinc-600 border border-zinc-200 shadow-sm">
+            {{ group.category }}
+          </span>
+          <div class="h-px bg-zinc-200 flex-1"></div>
+        </div>
+
+        <div class="columns-1 md:columns-2 xl:columns-3 gap-6 space-y-6">
+          @for (temp of group.templates; track temp.id) {
+            <app-islerim-template-card [template]="temp" />
+          }
+        </div>
+      </div>
+    }
+
+    @if (templates.groupedTemplates().length === 0) {
+      <div class="flex flex-col items-center justify-center py-20 bg-white rounded-3xl border border-dashed border-zinc-300 text-zinc-400 gap-3">
+        <mat-icon class="text-4xl text-zinc-300">note_add</mat-icon>
+        <p class="text-sm font-bold">Havuzda hiç şablon bulunmuyor</p>
+        <p class="text-[11px]">Yeni bir şablon ekleyerek başlayın veya aramanızı değiştirin.</p>
+      </div>
+    }
+  </div>
+
+  <app-islerim-add-template-modal />
+</div>

@@ -1,0 +1,95 @@
+<div class="flex flex-col gap-5">
+  <!-- NEW QUOTATION MATRIX -->
+  <form (ngSubmit)="createComparison()" class="rounded-xl border border-zinc-200 bg-white p-4 flex flex-wrap items-end gap-3">
+    <div class="flex-1 min-w-[220px]">
+      <label class="block text-[11px] font-medium text-zinc-500 mb-1">Ürün Seçimi (Kalem başına en fazla 3 tedarikçi teklifi)</label>
+      <select name="qPart" [ngModel]="newPartId()" (ngModelChange)="newPartId.set($event)" class="w-full px-2.5 py-2 text-xs rounded-lg border border-zinc-200 bg-white">
+        <option value="">Teklif karşılaştırması için ürün seçin...</option>
+        @for (p of dash.activeParts(); track p.id) {
+          <option [value]="p.id">{{ p.productCode }} — {{ p.productName }}</option>
+        }
+      </select>
+    </div>
+    <div class="w-32">
+      <label class="block text-[11px] font-medium text-zinc-500 mb-1">Talep Miktarı</label>
+      <input name="qQty" type="number" [ngModel]="newQty()" (ngModelChange)="newQty.set(+$event)" min="1"
+             class="w-full px-2.5 py-2 text-xs font-mono rounded-lg border border-zinc-200">
+    </div>
+    <button type="submit" class="px-4 py-2 text-xs font-semibold rounded-lg bg-zinc-950 hover:bg-zinc-800 text-white cursor-pointer whitespace-nowrap shrink-0">
+      Teklif Dosyası Aç
+    </button>
+  </form>
+
+  <!-- QUOTATION COMPARISON CARDS (UP TO 3 QUOTES PER ITEM) -->
+  @if (evaluatedQuotations().length === 0) {
+    <div class="rounded-xl border border-zinc-200 bg-white p-10 text-center text-xs text-zinc-500">
+      Henüz teklif karşılaştırma dosyası yok. Yukarıdan bir ürün seçerek 3 tedarikçi teklifini yan yana karşılaştırabilirsiniz.
+    </div>
+  } @else {
+    <div class="flex flex-col gap-4">
+      @for (row of evaluatedQuotations(); track row.comparison.id) {
+        <div class="rounded-xl border border-zinc-200 bg-white p-4 flex flex-col gap-3.5">
+          <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-100 pb-3">
+            <div>
+              <div class="text-sm font-bold text-zinc-900">{{ row.comparison.productCode }} · {{ row.comparison.productName }}</div>
+              <div class="text-xs text-zinc-500 font-mono tabular-nums">
+                Miktar: {{ row.comparison.requestedQty | number }} · Durum: {{ row.comparison.status }} · Geçmiş Ort.: {{ row.comparison.historicalAvgPrice || 0 | number:'1.2-2' }} ₺
+                @if (row.evaluation.deltaVsHistoricalPct !== null) {
+                  <span> · Sapma: {{ row.evaluation.deltaVsHistoricalPct > 0 ? '+' : '' }}%{{ row.evaluation.deltaVsHistoricalPct }}</span>
+                }
+              </div>
+            </div>
+            <div class="text-right font-mono tabular-nums text-xs">
+              <div class="font-semibold text-emerald-700">Tasarruf Potansiyeli: {{ row.evaluation.savingsVsHighest | number:'1.0-0' }} ₺</div>
+              <div class="text-zinc-500">{{ row.evaluation.quoteCount }} / 3 tedarikçi teklifi</div>
+            </div>
+          </div>
+
+          <!-- 3-COLUMN QUOTE SLOTS -->
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            @for (slot of [1, 2, 3]; track slot) {
+              @let q = quoteForSlot(row.comparison, slot);
+              <div class="p-3 rounded-lg border" [class.border-emerald-400]="row.comparison.selectedSlotIndex === slot" [class.bg-emerald-50/30]="row.comparison.selectedSlotIndex === slot" [class.border-zinc-200]="row.comparison.selectedSlotIndex !== slot">
+                <div class="flex items-center justify-between text-[11px] text-zinc-500 mb-1.5">
+                  <span class="font-semibold">Teklif #{{ slot }}</span>
+                  @if (q && row.evaluation.bestPriceSlot?.slotIndex === q.slotIndex) {
+                    <span class="font-semibold text-emerald-700">En İyi Fiyat</span>
+                  }
+                </div>
+                @if (q) {
+                  <div class="text-xs font-bold text-zinc-900">{{ q.supplierName }}</div>
+                  <div class="text-lg font-bold font-mono tabular-nums text-zinc-950 mt-1">{{ q.unitPrice | number:'1.2-2' }} {{ q.currency }}</div>
+                  <div class="text-[11px] text-zinc-500 font-mono tabular-nums">Toplam: {{ q.unitPrice * row.comparison.requestedQty | number:'1.0-0' }} {{ q.currency }} · Termin: {{ q.leadTimeDays }} gün</div>
+                  <button type="button" (click)="approveSlot(row.comparison, q.slotIndex)"
+                          class="mt-2.5 w-full py-1.5 text-[11px] font-semibold rounded border border-zinc-200 hover:bg-zinc-900 hover:text-white transition-colors cursor-pointer">
+                    {{ row.comparison.selectedSlotIndex === q.slotIndex ? 'Seçilen Kazanan' : 'Bu Teklifi Onayla' }}
+                  </button>
+                } @else {
+                  <div class="text-xs text-zinc-400 py-4">Henüz teklif girilmedi</div>
+                }
+              </div>
+            }
+          </div>
+
+          <!-- ADD / UPDATE SLOT FORM -->
+          <div class="pt-2 border-t border-zinc-100 grid grid-cols-2 sm:grid-cols-6 gap-2">
+            <select aria-label="Teklif slotu" [ngModel]="slotIndex()" (ngModelChange)="setSlot($event)" class="px-2 py-1.5 text-xs rounded-lg border border-zinc-200 bg-white">
+              <option [value]="1">Slot #1</option><option [value]="2">Slot #2</option><option [value]="3">Slot #3</option>
+            </select>
+            <select [ngModel]="cariId()" (ngModelChange)="cariId.set($event)" class="px-2 py-1.5 text-xs rounded-lg border border-zinc-200 bg-white">
+              <option value="">Kayıtlı Cari...</option>
+              @for (c of dash.store.cariler(); track c.id) { <option [value]="c.id">{{ c.name }}</option> }
+            </select>
+            <input [ngModel]="supplierName()" (ngModelChange)="supplierName.set($event)" placeholder="veya Tedarikçi Adı" class="px-2 py-1.5 text-xs rounded-lg border border-zinc-200">
+            <input type="number" [ngModel]="unitPrice()" (ngModelChange)="unitPrice.set(+$event)" placeholder="Birim Fiyat" class="px-2 py-1.5 text-xs font-mono rounded-lg border border-zinc-200">
+            <input type="number" [ngModel]="leadTimeDays()" (ngModelChange)="leadTimeDays.set(+$event)" placeholder="Termin (gün)" class="px-2 py-1.5 text-xs font-mono rounded-lg border border-zinc-200">
+            <button type="button" (click)="addQuoteSlot(row.comparison)"
+                    class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-zinc-900 hover:bg-zinc-800 text-white cursor-pointer">
+              Teklif Kaydet
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,114 @@
+<div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+  <!-- 1. MONTHLY IN / OUT BALANCE LINE CHART -->
+  <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs flex flex-col gap-3">
+    <div class="flex items-center justify-between gap-2">
+      <div class="flex items-center gap-1.5 min-w-0">
+        <mat-icon class="text-[17px] text-slate-400 shrink-0">show_chart</mat-icon>
+        <h4 class="text-xs font-bold text-slate-900 leading-snug">Stok Giriş / Çıkış Dengesi</h4>
+      </div>
+      <span class="px-2 py-0.5 rounded-md border border-slate-200 text-[10px] font-medium text-slate-600 shrink-0">
+        {{ inv.stockReportRangeDays() === 0 ? 'Tümü' : 'Son ' + inv.stockReportRangeDays() + ' Gün' }}
+      </span>
+    </div>
+    <div class="relative h-44 w-full">
+      @if (dash.analyticsReport().movementTimeline.length > 0) {
+        <canvas #balanceCanvas aria-label="Aylık stok giriş çıkış dengesi grafiği"></canvas>
+      } @else {
+        <div class="h-full flex items-center justify-center text-xs text-slate-400 text-center px-3">
+          Dönemsel giriş/çıkış hareketi henüz yok.
+        </div>
+      }
+    </div>
+  </div>
+
+  <!-- 2. CATEGORY SHARE DOUGHNUT & WAREHOUSE UTILIZATION -->
+  <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs flex flex-col gap-3">
+    <div class="flex items-center gap-1.5">
+      <mat-icon class="text-[17px] text-slate-400 shrink-0">donut_small</mat-icon>
+      <h4 class="text-xs font-bold text-slate-900 leading-snug">Kategori & Depo Doluluk</h4>
+    </div>
+    <div class="grid grid-cols-12 gap-2 items-center flex-1">
+      <div class="col-span-5 h-28 relative">
+        <canvas #catCanvas aria-label="Kategori stok dağılımı"></canvas>
+      </div>
+      <div class="col-span-7 flex flex-col gap-1.5 text-[11px]">
+        @for (c of categoryShares(); track c.label) {
+          <div class="flex items-center justify-between gap-1.5">
+            <span class="inline-flex items-center gap-1.5 truncate text-slate-700">
+              <span class="w-2 h-2 rounded-full shrink-0" [style.background-color]="c.color"></span>
+              <span class="truncate">{{ c.label }}</span>
+            </span>
+            <span class="font-mono font-bold text-slate-900 shrink-0">%{{ c.pct }}</span>
+          </div>
+        }
+        <div class="mt-1 pt-1.5 border-t border-slate-100 flex items-center justify-between">
+          <span class="text-slate-500">Depo Doluluk</span>
+          <span class="font-mono font-bold text-emerald-700">%{{ dash.kpiOverview().avgWarehouseUtilPct }}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 3. RECENT STOCK MOVEMENTS & DISPATCH REPORT -->
+  <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs flex flex-col gap-3">
+    <div class="flex items-center gap-1.5">
+      <mat-icon class="text-[17px] text-slate-400 shrink-0">receipt_long</mat-icon>
+      <h4 class="text-xs font-bold text-slate-900 leading-snug">Son Stok Hareketleri</h4>
+    </div>
+    @if (recentSlips().length === 0) {
+      <div class="text-xs text-slate-400 py-8 text-center">Kayıtlı stok hareketi bulunmuyor.</div>
+    } @else {
+      <table class="w-full text-left border-collapse text-[11px] table-fixed">
+        <thead>
+          <tr class="border-b border-slate-200 text-slate-500 font-semibold">
+            <th class="py-1.5 pr-1 w-[20%]">Tarih</th>
+            <th class="py-1.5 px-1 w-[22%]">Tür</th>
+            <th class="py-1.5 px-1 w-[42%]">Ürün</th>
+            <th class="py-1.5 pl-1 text-right w-[16%]">Adet</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (mv of recentSlips(); track mv.id) {
+            <tr class="hover:bg-slate-50">
+              <td class="py-1.5 pr-1 font-mono text-slate-500 whitespace-nowrap">{{ mv.date.slice(5, 10) }}</td>
+              <td class="py-1.5 px-1 whitespace-nowrap">
+                <span class="px-1.5 py-0.5 rounded text-[10px] font-semibold border" [class]="mv.tone.borderClass + ' ' + mv.tone.textClass">{{ mv.tone.label }}</span>
+              </td>
+              <td class="py-1.5 px-1 text-slate-800 truncate">{{ mv.productName }}</td>
+              <td class="py-1.5 pl-1 text-right font-mono font-bold text-slate-900 whitespace-nowrap">{{ mv.quantity | number }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </div>
+
+  <!-- 4. REPORT & ANALYSIS TEMPLATES TABLE -->
+  <div class="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs flex flex-col gap-3">
+    <div class="flex items-center gap-1.5">
+      <mat-icon class="text-[17px] text-slate-400 shrink-0">description</mat-icon>
+      <h4 class="text-xs font-bold text-slate-900 leading-snug">Rapor ve Analiz Şablonları</h4>
+    </div>
+    <table class="w-full text-left border-collapse text-[11px] table-fixed">
+      <thead>
+        <tr class="border-b border-slate-200 text-slate-500 font-semibold">
+          <th class="py-1.5 pr-1 w-[62%]">Rapor & Kapsam</th>
+          <th class="py-1.5 pl-1 text-right w-[38%]">Kullanım</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        @for (tpl of templates; track tpl.id) {
+          <tr (click)="selectTemplate.emit(activeTemplate() === tpl.id ? 'all' : tpl.id)"
+              [class.bg-emerald-50/70]="activeTemplate() === tpl.id"
+              class="hover:bg-slate-50 cursor-pointer transition-colors">
+            <td class="py-1.5 pr-1">
+              <div class="font-semibold text-slate-900 truncate">{{ tpl.title }}</div>
+              <div class="text-[10px] text-slate-500 truncate">{{ tpl.scope }}</div>
+            </td>
+            <td class="py-1.5 pl-1 text-right font-medium text-emerald-700 truncate">{{ tpl.usageLabel }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

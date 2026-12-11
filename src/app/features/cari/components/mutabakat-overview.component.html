@@ -1,0 +1,144 @@
+<div class="flex flex-col gap-4">
+  <!-- 4-CARD MUTABAKAT KPI STRIP -->
+  <section class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3 text-xs">
+    <div class="p-4 rounded-2xl border border-rose-200/70 bg-gradient-to-br from-rose-50/50 to-white shadow-2xs flex flex-col justify-between gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold text-rose-800">Toplam Borç Bakiyesi</span>
+        <span class="w-7 h-7 rounded-lg bg-rose-50 border border-rose-200 text-rose-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">account_balance_wallet</mat-icon>
+        </span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-rose-700">₺{{ mutabakat.totalCariBalance() | number:'1.0-0' }}</span>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="balSpark()" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="text-[11px] text-rose-700/80">Tüm tedarikçilerin güncel net bakiyesi</div>
+    </div>
+
+    <div class="p-4 rounded-2xl border border-emerald-200/70 bg-gradient-to-br from-emerald-50/50 to-white shadow-2xs flex flex-col justify-between gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold text-emerald-800">Mutabık / Sıfır Bakiye</span>
+        <span class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200 text-emerald-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">verified</mat-icon>
+        </span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-emerald-700">{{ mutabakat.mutabikCariCount() | number }} Cari</span>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="moveSpark()" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="text-[11px] text-emerald-700/80">Açık bakiyesi kapanmış cari hesaplar</div>
+    </div>
+
+    <div class="p-4 rounded-2xl border border-amber-200/70 bg-gradient-to-br from-amber-50/50 to-white shadow-2xs flex flex-col justify-between gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold text-amber-900">Vadesi Geçen Kalemler</span>
+        <span class="w-7 h-7 rounded-lg bg-amber-50 border border-amber-200 text-amber-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">event_busy</mat-icon>
+        </span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-amber-800">{{ totalDueItems() | number }}</span>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="dueSpark()" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="text-[11px] text-amber-800/80">{{ overdueCariCount() }} cari hesapta gecikme mevcut</div>
+    </div>
+
+    <div class="p-4 rounded-2xl border border-slate-200/80 bg-white shadow-2xs flex flex-col justify-between gap-2">
+      <div class="flex items-center justify-between gap-2">
+        <span class="font-semibold text-slate-700">Toplam Aktif Cari</span>
+        <span class="w-7 h-7 rounded-lg bg-sky-50 border border-sky-200/70 text-sky-600 flex items-center justify-center shrink-0">
+          <mat-icon class="text-[15px]">business</mat-icon>
+        </span>
+      </div>
+      <div class="flex items-end justify-between gap-2">
+        <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ mutabakat.cariStatements().length | number }}</span>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="ordSpark()" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/></svg>
+      </div>
+      <div class="text-[11px] text-slate-500">Mutabakat ve ekstre seçimine hazır</div>
+    </div>
+  </section>
+
+  <!-- CARI MATRIX SELECTOR -->
+  <section class="rounded-2xl border border-slate-200/80 bg-white shadow-2xs overflow-hidden">
+    <div class="px-4 py-3.5 border-b border-slate-100 flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h3 class="text-sm font-bold text-slate-900">Cari Hesap Rehberi & Bakiyeler</h3>
+        <p class="text-xs text-slate-500">Hesap ekstresi ve mutabakat panelini açmak için bir cari satırına tıklayın.</p>
+      </div>
+      <div class="relative w-60">
+        <mat-icon class="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[17px]">search</mat-icon>
+        <input type="text" [value]="cari.cariSearchQuery()" (input)="cari.cariSearchQuery.set($any($event.target).value)"
+               placeholder="Cari veya VKN ara..."
+               class="w-full pl-9 pr-3 py-1.5 bg-slate-50/60 border border-slate-200 rounded-xl text-xs text-slate-900 focus:border-emerald-500 focus:bg-white outline-none">
+      </div>
+    </div>
+
+    <div class="overflow-x-auto overflow-y-auto max-h-[360px] custom-scrollbar">
+      <table class="w-full text-left text-xs border-collapse whitespace-nowrap">
+        <thead>
+          <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] text-slate-500 font-semibold">
+            <th class="py-2.5 px-4">Tedarikçi Firma</th>
+            <th class="py-2.5 px-3">Son Hareket</th>
+            <th class="py-2.5 px-3">İşlem & Sipariş</th>
+            <th class="py-2.5 px-3 text-right">Güncel Bakiye</th>
+            <th class="py-2.5 px-4 text-right">Seç</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (statement of mutabakat.cariStatements(); track statement.id) {
+            @let isSelected = mutabakat.selectedCariIdForMutabakat() === statement.id;
+            <tr (click)="mutabakat.selectCariForMutabakat(statement)"
+                [class.bg-emerald-50/60]="isSelected"
+                class="hover:bg-slate-50/80 transition-colors cursor-pointer">
+              <td class="py-2.5 px-4">
+                <div class="flex items-center gap-2.5">
+                  <div class="w-8 h-8 rounded-xl border flex items-center justify-center font-bold text-xs shrink-0"
+                       [class.bg-emerald-600]="isSelected" [class.text-white]="isSelected" [class.border-emerald-600]="isSelected"
+                       [class.bg-slate-50]="!isSelected" [class.text-slate-700]="!isSelected" [class.border-slate-200]="!isSelected">
+                    {{ statement.name.charAt(0).toUpperCase() }}
+                  </div>
+                  <div>
+                    <div class="font-semibold text-slate-900">{{ statement.name }}</div>
+                    <div class="text-[10px] font-mono text-slate-400">VKN: {{ statement.taxNo || '-' }}</div>
+                  </div>
+                </div>
+              </td>
+              <td class="py-2.5 px-3">
+                <div class="font-mono tabular-nums text-slate-700">{{ statement.movements[statement.movements.length - 1]?.date || '-' }}</div>
+                <div class="text-[10px] text-slate-400">{{ statement.movements[statement.movements.length - 1]?.type || 'Hareket yok' }}</div>
+              </td>
+              <td class="py-2.5 px-3">
+                <div class="flex items-center gap-1.5">
+                  <span class="font-mono tabular-nums text-slate-700 font-medium">{{ statement.movements.length }} hareket</span>
+                  @if (statement.openOrders.length > 0) {
+                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">{{ statement.openOrders.length }} açık</span>
+                  }
+                  @if (statement.dueCount > 0) {
+                    <span class="px-1.5 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">{{ statement.dueCount }} geciken</span>
+                  }
+                </div>
+              </td>
+              <td class="py-2.5 px-3 text-right font-mono tabular-nums">
+                <div class="font-bold" [class.text-rose-700]="statement.totalBalance > 0" [class.text-emerald-700]="statement.totalBalance <= 0">
+                  ₺{{ (statement.totalBalance >= 0 ? statement.totalBalance : -statement.totalBalance) | number:'1.2-2' }}
+                </div>
+                <div class="text-[10px] font-sans" [class.text-rose-600]="statement.totalBalance > 0" [class.text-emerald-600]="statement.totalBalance < 0" [class.text-slate-400]="statement.totalBalance === 0">
+                  {{ statement.totalBalance > 0 ? 'Ödeyeceğiz' : (statement.totalBalance < 0 ? 'Alacağız' : 'Mutabık') }}
+                </div>
+              </td>
+              <td class="py-2.5 px-4 text-right">
+                <span class="inline-flex items-center px-2.5 py-1 rounded-lg text-[11px] font-semibold border"
+                      [class.bg-emerald-600]="isSelected" [class.text-white]="isSelected" [class.border-emerald-600]="isSelected"
+                      [class.bg-white]="!isSelected" [class.text-slate-700]="!isSelected" [class.border-slate-200]="!isSelected">
+                  {{ isSelected ? 'Seçili' : 'İncele' }}
+                </span>
+              </td>
+            </tr>
+          } @empty {
+            <tr><td colspan="5" class="py-10 text-center text-slate-400">Eşleşen cari hesap bulunamadı.</td></tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>

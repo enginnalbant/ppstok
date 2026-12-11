@@ -1,0 +1,49 @@
+<div class="bg-white rounded-3xl border border-zinc-200 shadow-sm p-6 flex flex-col gap-4">
+  <div class="flex items-center justify-between border-b border-zinc-200 pb-4">
+    <div class="flex items-center gap-2">
+      <mat-icon class="text-amber-600">notifications_active</mat-icon>
+      <h3 class="font-display font-black text-zinc-900 text-sm">Akıllı Hatırlatıcılar</h3>
+    </div>
+    <button (click)="planning.openNewReminderModal()"
+            class="px-3 py-1.5 bg-amber-600 hover:bg-amber-700 text-white font-bold text-[10px] uppercase rounded-xl transition-all cursor-pointer flex items-center gap-1">
+      <mat-icon class="text-xs">add_alarm</mat-icon>
+      <span>Ekle</span>
+    </button>
+  </div>
+
+  <div class="flex flex-col gap-2.5 max-h-[420px] overflow-y-auto pr-1 custom-scrollbar">
+    @for (rem of planning.reminders(); track rem.id) {
+      <div class="p-3.5 rounded-2xl border border-zinc-200 bg-zinc-50/70 flex items-start justify-between gap-3"
+           [class.opacity-60]="rem.status === 'Completed'">
+        <div class="flex items-start gap-2.5 min-w-0">
+          <button (click)="planning.toggleReminderStatus(rem)"
+                  class="mt-0.5 w-5 h-5 rounded-full border flex items-center justify-center cursor-pointer shrink-0 transition-all"
+                  [class.bg-emerald-500]="rem.status === 'Completed'"
+                  [class.border-emerald-500]="rem.status === 'Completed'"
+                  [class.text-white]="rem.status === 'Completed'"
+                  [class.border-zinc-300]="rem.status !== 'Completed'">
+            @if (rem.status === 'Completed') {
+              <mat-icon class="text-xs">check</mat-icon>
+            }
+          </button>
+          <div class="min-w-0">
+            <h4 class="text-xs font-bold text-zinc-900" [class.line-through]="rem.status === 'Completed'">{{ rem.title }}</h4>
+            <p class="text-[10px] font-mono text-zinc-500 mt-0.5">{{ rem.date }} @if (rem.time) { • {{ rem.time }} }</p>
+            @if (rem.notes) {
+              <p class="text-[10px] text-zinc-500 mt-1 italic">{{ rem.notes }}</p>
+            }
+          </div>
+        </div>
+        <button (click)="planning.deleteReminder(rem.id)"
+                class="text-zinc-400 hover:text-rose-600 cursor-pointer shrink-0">
+          <mat-icon class="text-sm">delete</mat-icon>
+        </button>
+      </div>
+    } @empty {
+      <div class="py-12 text-center border-2 border-dashed border-zinc-200 rounded-2xl bg-zinc-50/40">
+        <mat-icon class="text-3xl text-zinc-300 mb-2">alarm_off</mat-icon>
+        <p class="text-xs text-zinc-400">Kayıtlı hatırlatıcı bulunmuyor.</p>
+      </div>
+    }
+  </div>
+</div>

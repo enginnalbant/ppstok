@@ -1,0 +1,138 @@
+@if (wizard.isOpen()) {
+  @let step = wizard.currentStep();
+  @let evalRes = wizard.evaluation();
+  <div class="fixed inset-0 z-[110] bg-[#f6f8fa] text-slate-900 flex flex-col"
+       role="dialog" aria-modal="true" aria-label="Yeni Stok Hareketi Sihirbazı">
+    <!-- TOP BAR -->
+    <header class="bg-white border-b border-slate-200/80 px-4 sm:px-6 py-3 flex items-center justify-between gap-4 shrink-0">
+      <div class="flex items-center gap-3 min-w-0">
+        <button type="button" (click)="goBack()" [disabled]="wizard.saving()"
+                [attr.aria-label]="step > 1 ? 'Önceki adıma dön' : 'Sihirbazı kapat'"
+                class="w-9 h-9 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 flex items-center justify-center cursor-pointer shrink-0 disabled:opacity-40">
+          <mat-icon class="text-lg">arrow_back</mat-icon>
+        </button>
+        <div class="min-w-0">
+          <h3 class="font-display font-bold text-sm sm:text-base text-slate-900 leading-tight truncate">
+            Yeni Stok Hareketi Sihirbazı
+          </h3>
+          <p class="text-xs text-slate-500 mt-0.5 font-mono truncate">
+            @if (step > 1) { Adım {{ step }} / 4 · }{{ wizard.previewReceiptNumber() }} · Çoklu ürünlü atomik fiş kaydı
+          </p>
+        </div>
+      </div>
+
+      <!-- STEPPER PILL TRACK -->
+      <nav aria-label="Sihirbaz adımları"
+           class="hidden lg:flex items-center gap-1 rounded-full border border-slate-200 bg-white px-2 py-1 shadow-xs">
+        @for (s of steps; track s.step; let last = $last) {
+          @let active = step === s.step;
+          @let completed = step > s.step;
+          @let reachable = canJumpTo(s.step);
+          <button type="button" [disabled]="!reachable || wizard.saving()" (click)="wizard.setStep(s.step)"
+                  [class]="active
+                    ? 'px-3 py-1 rounded-full border text-xs font-semibold flex items-center gap-1.5 whitespace-nowrap cursor-pointer ' + (step === 1 ? 'bg-emerald-50 border-emerald-300 text-emerald-900' : 'bg-sky-50 border-sky-300 text-sky-900')
+                    : completed
+                      ? 'px-2.5 py-1 rounded-full bg-emerald-50/70 border border-emerald-200 text-emerald-800 text-xs font-medium flex items-center gap-1.5 whitespace-nowrap cursor-pointer'
+                      : reachable
+                        ? 'px-2.5 py-1 rounded-full text-slate-600 hover:bg-slate-100 text-xs font-medium flex items-center gap-1.5 whitespace-nowrap cursor-pointer'
+                        : 'px-2.5 py-1 rounded-full text-slate-400 text-xs font-medium flex items-center gap-1.5 whitespace-nowrap cursor-not-allowed'">
+            @if (completed) {
+              <mat-icon class="text-sm text-emerald-600">check</mat-icon>
+            } @else {
+              <span class="w-5 h-5 rounded-full text-[10px] font-mono font-bold flex items-center justify-center"
+                    [class]="active ? (step === 1 ? 'bg-emerald-600 text-white' : 'bg-sky-600 text-white') : 'bg-slate-100 text-slate-500'">
+                {{ s.num }}
+              </span>
+            }
+            <span>{{ s.label }}</span>
+            @if (active) {
+              <span class="text-[10px] font-semibold opacity-75">· Aktif</span>
+            } @else if (completed && (s.step === 2 || (step === 2 && s.step === 1))) {
+              <span class="text-[10px] font-medium text-emerald-700">Tamamlandı</span>
+            }
+          </button>
+          @if (!last) {
+            <span class="w-4 h-px bg-slate-200 shrink-0" aria-hidden="true"></span>
+          }
+        }
+      </nav>
+
+      <div class="flex items-center gap-2 shrink-0">
+        <span class="lg:hidden text-xs font-mono font-semibold text-slate-600 px-2.5 py-1 rounded-full border border-slate-200 bg-slate-50">
+          {{ step }} / 4
+        </span>
+        <button type="button" (click)="wizard.requestClose()" [disabled]="wizard.saving()"
+                aria-label="Sihirbazı kapat"
+                class="w-9 h-9 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-slate-500 hover:text-slate-900 flex items-center justify-center cursor-pointer disabled:opacity-40">
+          <mat-icon class="text-lg">close</mat-icon>
+        </button>
+      </div>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="flex-1 overflow-y-auto px-4 sm:px-6 py-5 sm:py-7">
+      <div class="max-w-[1160px] mx-auto w-full flex flex-col gap-4">
+        @if (step === 1) {
+          <app-wizard-step-type />
+        } @else if (step === 2) {
+          <app-wizard-step-products />
+        } @else if (step === 3) {
+          <app-wizard-step-receipt />
+        } @else {
+          <app-wizard-step-review />
+        }
+
+        @if (wizard.submitError(); as err) {
+          <div class="p-3.5 rounded-xl border border-rose-200 bg-rose-50 text-rose-800 text-xs flex items-start gap-2">
+            <mat-icon class="text-base text-rose-600 shrink-0">error_outline</mat-icon>
+            <span>{{ err }}</span>
+          </div>
+        }
+      </div>
+    </main>
+
+    <!-- FOOTER BAR -->
+    <footer class="bg-white border-t border-slate-200/80 px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3 shrink-0">
+      <div class="flex items-center gap-2 text-xs text-slate-600">
+        <span class="w-2 h-2 rounded-full shrink-0"
+              [class]="step === 1 || wizard.selectedItems().length > 0 ? 'bg-emerald-500' : 'bg-slate-400'"></span>
+        @if (step === 1) {
+          <span><strong class="font-semibold text-slate-900">{{ selectedTypeLabel() }}</strong> seçildi · Devam etmeye hazır</span>
+        } @else if (wizard.selectedItems().length === 0) {
+          <span><strong class="font-semibold text-slate-800">Henüz ürün eklenmedi</strong> · Devam etmek için en az bir ürün ekleyin</span>
+        } @else {
+          <span><strong class="font-mono tabular-nums font-semibold text-slate-900">{{ wizard.selectedItems().length }} ürün</strong> seçili · {{ wizard.movementType() }}</span>
+        }
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" (click)="wizard.requestClose()" [disabled]="wizard.saving()"
+                class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 flex items-center gap-2 cursor-pointer disabled:opacity-40">
+          <kbd class="hidden sm:inline px-1.5 py-0.5 text-[10px] font-mono bg-slate-100 border border-slate-200 rounded text-slate-500">ESC</kbd>
+          <span>Vazgeç</span>
+        </button>
+        @if (step > 1) {
+          <button type="button" (click)="goBack()" [disabled]="wizard.saving()"
+                  class="px-3.5 py-2 text-xs font-semibold rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 flex items-center gap-1.5 cursor-pointer disabled:opacity-40">
+            <mat-icon class="text-sm">arrow_back</mat-icon>
+            <span>Geri</span>
+          </button>
+        }
+        @if (step < 4) {
+          <button type="button" (click)="goNext()" [disabled]="!canAdvance()"
+                  class="px-4 py-2 text-xs font-semibold rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white shadow-xs flex items-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            <kbd class="hidden sm:inline px-1.5 py-0.5 text-[10px] font-mono bg-emerald-600/80 border border-emerald-400/50 rounded text-white">ENTER</kbd>
+            <span>İleri</span>
+            <mat-icon class="text-sm">arrow_forward</mat-icon>
+          </button>
+        } @else {
+          <button type="button" (click)="wizard.saveReceipt()" [disabled]="wizard.saving() || !evalRes.canSubmit"
+                  class="px-4 py-2 text-xs font-semibold rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white shadow-xs flex items-center gap-1.5 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+            <mat-icon class="text-sm">check</mat-icon>
+            <span>{{ wizard.saving() ? 'Kaydediliyor...' : 'Stok Hareketini Kaydet' }}</span>
+          </button>
+        }
+      </div>
+    </footer>
+  </div>
+}

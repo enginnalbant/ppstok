@@ -1,0 +1,147 @@
+<div class="min-h-screen flex flex-col lg:flex-row layer-bg text-slate-900 antialiased font-sans pb-20 lg:pb-0 relative overflow-x-clip">
+  <!-- GLOBAL SHELL NAVIGATION -->
+  <app-mobile-dock />
+  <app-sidebar />
+
+  <!-- MAIN CONTENT AREA -->
+  <main class="flex-1 flex flex-col min-w-0 overflow-x-clip">
+    <app-header />
+
+    <!-- DASHBOARD -->
+    <app-dashboard-tab />
+
+    <!-- ORDERS -->
+    @if (ui.activeTab() === 'siparisler') {
+      <app-siparisler-tab />
+    }
+    @if (ui.activeTab() === 'completed_orders') {
+      <app-completed-orders-tab />
+    }
+
+    <!-- INVENTORY / STOCK -->
+    @if (ui.activeTab() === 'stoklar') {
+      <app-stoklar-tab [host]="this" />
+    }
+    @if (ui.activeTab() === 'stok_raporlari') {
+      <app-stok-raporlari-tab />
+    }
+    @if (ui.activeTab() === 'stok_sihirbazi') {
+      <app-stok-sihirbazi-tab />
+    }
+    @if (ui.activeTab() === 'stok_analiz') {
+      <app-stok-analiz-tab [host]="this" />
+    }
+
+    <!-- PURCHASING & PLANNING -->
+    @if (ui.activeTab() === 'planlama') {
+      <app-planlama-tab />
+    }
+    @if (ui.activeTab() === 'talep_listesi') {
+      <app-talep-listesi-tab />
+    }
+
+    <!-- WORKSPACE (İŞLERİM) -->
+    @if (ui.activeTab() === 'islerim') {
+      <app-islerim-tab />
+    }
+
+    <!-- CARI & RECONCILIATION -->
+    @if (ui.activeTab() === 'cariler') {
+      <app-cariler-tab [host]="this" />
+    }
+    @if (ui.activeTab() === 'cari_hareketleri') {
+      <app-cari-hareketleri-tab [host]="this" />
+    }
+    @if (ui.activeTab() === 'cari_bakiye') {
+      <app-cari-bakiye-tab />
+    }
+    @if (ui.activeTab() === 'cari_analiz') {
+      <app-cari-analiz-tab />
+    }
+    @if (ui.activeTab() === 'mutabakat') {
+      <app-mutabakat-tab [host]="this" />
+    }
+
+    <!-- FASON & MAL KABUL -->
+    @if (ui.activeTab() === 'fason') {
+      <app-fason-tab />
+    }
+    @if (ui.activeTab() === 'mal_kabul') {
+      <app-mal-kabul-tab />
+    }
+
+    <!-- TOOLS (ARAÇLAR) -->
+    <app-tools-tab />
+
+    <!-- LOCAL AI BUSINESS INTELLIGENCE ASSISTANT -->
+    @if (ui.activeTab() === 'ai_asistan') {
+      <app-ai-assistant-tab />
+    }
+
+    <!-- PRODUCT INTELLIGENCE / AI CATEGORIZATION CENTER -->
+    @if (ui.activeTab() === 'ai_kategorizasyon') {
+      <app-product-intelligence-tab />
+    }
+  </main>
+
+  <!-- GLOBAL MODALS & WIZARDS -->
+  <app-stock-wizard-modal />
+  <app-stok-modal />
+  <app-bulk-tagging-modal />
+  <app-stok-hareketi-modal />
+  <app-bulk-count-modal />
+  <app-stock-movements-popup-modal />
+
+  <app-cari-modal />
+  <app-cari-movement-modal />
+
+  <app-order-modal />
+  <app-delivery-modal />
+
+  <app-planning-wizard-modal />
+  <app-planned-modal />
+  <app-requisition-modal />
+  <app-requisition-stats-modal />
+  <app-requisition-critical-modal />
+  <app-requisition-detail-modal />
+  <app-auto-reorder-modal />
+  <app-approval-wizard-modal />
+  <app-quote-wizard-modal />
+
+  <app-subcontracting-modal />
+  <app-edit-subcontracting-modal />
+  <app-fason-order-detail-modal />
+  <app-receive-subcontracting-modal />
+  <app-price-list-wizard-modal />
+
+  <app-shipment-modal />
+  <app-notebook-modal />
+  <app-note-modal />
+  <app-todo-modal />
+  <app-event-modal />
+  <app-reminder-modal />
+
+  <app-local-db-modal />
+  <app-bulk-import-modal />
+  <app-print-preview-modal />
+  <app-custom-confirm-modal />
+
+  <!-- SHARED AUTOCOMPLETE DATALISTS -->
+  <datalist id="allStockCodes">
+    @for (st of store.stokKartlari(); track st.id) {
+      <option [value]="st.productCode">{{ st.productName }}</option>
+    }
+  </datalist>
+
+  <datalist id="allStockNames">
+    @for (st of store.stokKartlari(); track st.id) {
+      <option [value]="st.productName">{{ st.productCode }}</option>
+    }
+  </datalist>
+
+  <datalist id="allCaris">
+    @for (c of store.cariler(); track c.id) {
+      <option [value]="c.name">{{ c.phone }}</option>
+    }
+  </datalist>
+</div>

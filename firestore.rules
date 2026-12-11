@@ -1,0 +1,247 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-\\.]+$');
+    }
+
+    function isStr(v, maxLen) {
+      return v is string && v.size() <= maxLen;
+    }
+
+    function isValidPartCategory(d) {
+      return d.keys().hasAll(['id', 'name', 'pathString'])
+        && isStr(d.id, 128) && isStr(d.name, 160) && isStr(d.pathString, 400);
+    }
+
+    function isValidWarehouse(d) {
+      return d.keys().hasAll(['id', 'code', 'name', 'totalCapacity', 'active'])
+        && isStr(d.id, 128) && isStr(d.code, 64) && isStr(d.name, 160)
+        && d.totalCapacity is number && d.totalCapacity >= 0
+        && d.active is bool;
+    }
+
+    function isValidStockLocation(d) {
+      return d.keys().hasAll(['id', 'warehouseId', 'code', 'name', 'pathString', 'locationType', 'capacity'])
+        && isStr(d.id, 128) && isStr(d.warehouseId, 128) && isStr(d.code, 64)
+        && isStr(d.name, 160) && isStr(d.pathString, 400)
+        && d.locationType in ['zone', 'aisle', 'rack', 'shelf', 'bin', 'staging']
+        && d.capacity is number && d.capacity >= 0;
+    }
+
+    function isValidStockItem(d) {
+      return d.keys().hasAll(['id', 'partId', 'productCode', 'warehouseId', 'locationId', 'quantity', 'reservedQty', 'status', 'updatedAt'])
+        && isStr(d.id, 128) && isStr(d.partId, 128) && isStr(d.productCode, 128)
+        && isStr(d.warehouseId, 128) && isStr(d.locationId, 128)
+        && d.quantity is number && d.reservedQty is number && d.reservedQty >= 0
+        && d.status in ['OK', 'ATTENTION', 'DAMAGED', 'QUARANTINED', 'RETURNED']
+        && isStr(d.updatedAt, 64);
+    }
+
+    function isValidSupplierPart(d) {
+      return d.keys().hasAll(['id', 'cariId', 'partId', 'productCode', 'supplierSku', 'unitPrice', 'currency', 'leadTimeDays'])
+        && isStr(d.id, 128) && isStr(d.cariId, 128) && isStr(d.partId, 128)
+        && isStr(d.productCode, 128) && isStr(d.supplierSku, 128)
+        && d.unitPrice is number && d.unitPrice >= 0
+        && d.currency in ['₺', '$', '€']
+        && d.leadTimeDays is number && d.leadTimeDays >= 0;
+    }
+
+    function isValidPurchaseQuotation(d) {
+      return d.keys().hasAll(['id', 'partId', 'productCode', 'productName', 'requestedQty', 'status', 'quotes', 'createdAt', 'updatedAt'])
+        && isStr(d.id, 128) && isStr(d.partId, 128) && isStr(d.productCode, 128)
+        && isStr(d.productName, 240) && d.requestedQty is number && d.requestedQty > 0
+        && d.status in ['Taslak', 'Değerlendirmede', 'Onaylandı', 'Siparişe Dönüştü']
+        && d.quotes is list && d.quotes.size() <= 3;
+    }
+
+    function isValidLedgerEntry(d) {
+      return d.keys().hasAll(['id', 'transactionId', 'idempotencyKey', 'operationType', 'partId', 'productCode', 'quantityDelta', 'previousQty', 'resultingQty', 'timestamp', 'actor'])
+        && isStr(d.id, 128) && isStr(d.transactionId, 128) && isStr(d.idempotencyKey, 160)
+        && d.operationType in ['RECEIVE', 'ISSUE', 'ADJUST', 'TRANSFER', 'RESERVE', 'RELEASE_RESERVE', 'RECONCILE']
+        && isStr(d.partId, 128) && isStr(d.productCode, 128)
+        && d.quantityDelta is number && d.previousQty is number && d.resultingQty is number
+        && isStr(d.timestamp, 64) && isStr(d.actor, 120);
+    }
+
+    function isValidInventoryEvent(d) {
+      return d.keys().hasAll(['id', 'type', 'producer', 'timestamp', 'entityId', 'summary', 'actor', 'severity'])
+        && isStr(d.id, 128) && isStr(d.type, 64) && isStr(d.producer, 120)
+        && isStr(d.timestamp, 64) && isStr(d.entityId, 128)
+        && isStr(d.summary, 400) && isStr(d.actor, 120)
+        && d.severity in ['info', 'warning', 'critical', 'success'];
+    }
+
+    function isValidInventorySettings(d) {
+      return d.keys().hasAll(['id', 'allowNegativeStock', 'defaultSafetyStock', 'barcodePrefix'])
+        && isStr(d.id, 64) && d.allowNegativeStock is bool
+        && d.defaultSafetyStock is number && d.defaultSafetyStock >= 0
+        && isStr(d.barcodePrefix, 16);
+    }
+
+    function isValidIntegrationOutboxEvent(d) {
+      return d.keys().hasAll([
+          'id', 'eventId', 'eventType', 'aggregateType', 'aggregateId',
+          'sourceSystem', 'sourceVersion', 'idempotencyKey', 'correlationId',
+          'actor', 'payload', 'occurredAt', 'attemptCount', 'processingStatus'
+        ])
+        && d.keys().hasOnly([
+          'id', 'eventId', 'eventType', 'aggregateType', 'aggregateId',
+          'sourceSystem', 'sourceVersion', 'idempotencyKey', 'correlationId',
+          'actor', 'payload', 'occurredAt', 'publishedAt', 'attemptCount',
+          'processingStatus', 'lastError'
+        ])
+        && isValidId(d.id) && d.eventId == d.id
+        && d.eventType in [
+          'StockReceived', 'StockIssued', 'StockTransferred', 'StockAdjusted', 'StockReserved', 'StockReleased',
+          'PurchaseRequestCreated', 'SupplierQuoteReceived', 'SupplierQuoteUpdated',
+          'PurchaseOrderCreated', 'PurchaseOrderApproved', 'PurchaseOrderDelivered',
+          'SubcontractOrderCreated', 'SubcontractMaterialSent', 'SubcontractMaterialReturned',
+          'SubcontractOperationStarted', 'SubcontractOperationCompleted',
+          'AccountTransactionCreated', 'InvoiceCreated', 'PaymentRecorded', 'PaymentReversed'
+        ]
+        && d.aggregateType in [
+          'Product', 'StockItem', 'StockMovement', 'PurchaseRequest', 'SupplierQuote',
+          'PurchaseOrder', 'SubcontractOrder', 'CurrentAccount', 'Invoice', 'Payment'
+        ]
+        && isStr(d.aggregateId, 128) && d.aggregateId.size() > 0
+        && d.sourceSystem in ['CORE_FIRESTORE', 'CORE_POSTGRES']
+        && d.sourceVersion is number && d.sourceVersion >= 1
+        && isStr(d.idempotencyKey, 160) && d.idempotencyKey.size() > 0
+        && isStr(d.correlationId, 128) && d.correlationId.size() > 0
+        && isStr(d.actor, 120) && d.actor.size() > 0
+        && d.payload is map
+        && isStr(d.occurredAt, 64) && d.occurredAt.size() > 0
+        && (!('publishedAt' in d) || d.publishedAt == null || isStr(d.publishedAt, 64))
+        && d.attemptCount is number && d.attemptCount >= 0 && d.attemptCount <= 10
+        && d.processingStatus in ['PENDING', 'PROCESSING', 'PUBLISHED', 'FAILED', 'DEAD_LETTER']
+        && (!('lastError' in d) || d.lastError == null || isStr(d.lastError, 500));
+    }
+
+    // Existing application collections (preserved for full backward compatibility)
+    match /cariler/{id} { allow read, write: if true; }
+    match /siparisler/{id} { allow read, write: if true; }
+    match /stoklar/{id} { allow read, write: if true; }
+    match /plannedOrders/{id} { allow read, write: if true; }
+    match /talepler/{id} { allow read, write: if true; }
+    match /cariHareketleri/{id} { allow read, write: if true; }
+    match /fasonIsler/{id} { allow read, write: if true; }
+    match /mutabakatlar/{id} { allow read, write: if true; }
+    match /stokHareketleri/{id} { allow read, write: if true; }
+    match /stokSayimRaporlar/{id} { allow read, write: if true; }
+    match /cariFasonFiyatlar/{id} { allow read, write: if true; }
+    match /jobShipments/{id} { allow read, write: if true; }
+    match /sablonlar/{id} { allow read, write: if true; }
+    match /notebooks/{id} { allow read, write: if true; }
+    match /notes/{id} { allow read, write: if true; }
+    match /todos/{id} { allow read, write: if true; }
+    match /events/{id} { allow read, write: if true; }
+    match /reminders/{id} { allow read, write: if true; }
+    match /bookmarks/{id} { allow read, write: if true; }
+
+    // InvenTree-powered Inventory Engine collections with schema validation & immutable audit ledger
+    match /partCategories/{id} {
+      allow read: if true;
+      allow create, update: if isValidId(id) && isValidPartCategory(request.resource.data);
+      allow delete: if isValidId(id);
+    }
+    match /warehouses/{id} {
+      allow read: if true;
+      allow create, update: if isValidId(id) && isValidWarehouse(request.resource.data);
+      allow delete: if isValidId(id);
+    }
+    match /stockLocations/{id} {
+      allow read: if true;
+      allow create, update: if isValidId(id) && isValidStockLocation(request.resource.data);
+      allow delete: if isValidId(id);
+    }
+    match /stockItems/{id} {
+      allow read: if true;
+      allow create, update: if isValidId(id) && isValidStockItem(request.resource.data);
+      allow delete: if isValidId(id);
+    }
+    match /supplierParts/{id} {
+      allow read: if true;
+      allow create, update: if isValidId(id) && isValidSupplierPart(request.resource.data);
+      allow delete: if isValidId(id);
+    }
+    match /purchaseQuotations/{id} {
+      allow read: if true;
+      allow create, update: if isValidId(id) && isValidPurchaseQuotation(request.resource.data);
+      allow delete: if isValidId(id);
+    }
+    match /inventoryLedger/{id} {
+      allow read: if true;
+      allow create: if isValidId(id) && isValidLedgerEntry(request.resource.data);
+      allow update, delete: if false; // Immutable audit trail
+    }
+    match /inventoryEvents/{id} {
+      allow read: if true;
+      allow create: if isValidId(id) && isValidInventoryEvent(request.resource.data);
+      allow update, delete: if false; // Immutable event log
+    }
+    match /inventorySettings/{id} {
+      allow read: if true;
+      allow create, update: if isValidId(id) && isValidInventorySettings(request.resource.data);
+      allow delete: if false;
+    }
+
+    function isValidStockReceipt(d) {
+      return d.keys().hasAll([
+          'id', 'receiptNumber', 'movementType', 'transactionDate', 'status',
+          'itemCount', 'totalQuantity', 'idempotencyKey', 'lines', 'createdAt', 'createdBy'
+        ])
+        && isValidId(d.id)
+        && isStr(d.receiptNumber, 64) && d.receiptNumber.size() > 0
+        && d.movementType in ['Giriş', 'Çıkış', 'Transfer', 'Fire/Hurda', 'İade', 'Düzeltme']
+        && isStr(d.transactionDate, 64)
+        && d.status in ['COMPLETED', 'REVERSED']
+        && d.itemCount is number && d.itemCount > 0 && d.itemCount <= 200
+        && d.totalQuantity is number && d.totalQuantity >= 0
+        && isStr(d.idempotencyKey, 160)
+        && d.lines is list && d.lines.size() > 0 && d.lines.size() <= 200
+        && isStr(d.createdAt, 64) && isStr(d.createdBy, 120);
+    }
+
+    function isValidInventoryCounter(d) {
+      return d.keys().hasAll(['id', 'year', 'lastSeq', 'updatedAt'])
+        && isValidId(d.id)
+        && d.year is number && d.year >= 2020 && d.year <= 2100
+        && d.lastSeq is number && d.lastSeq >= 0
+        && isStr(d.updatedAt, 64);
+    }
+
+    match /stockReceipts/{id} {
+      allow read: if true;
+      allow create: if isValidId(id) && isValidStockReceipt(request.resource.data);
+      allow update: if isValidId(id)
+        && isValidStockReceipt(request.resource.data)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
+      allow delete: if false;
+    }
+    match /inventoryCounters/{id} {
+      allow read: if true;
+      allow create, update: if isValidId(id) && isValidInventoryCounter(request.resource.data);
+      allow delete: if false;
+    }
+
+    // Transactional Outbox Bridge (Phase 2 — AI DB & LadybugDB sync; append-only, terminal-state locked)
+    match /integrationOutbox/{id} {
+      allow read: if true;
+      allow create: if isValidId(id)
+        && isValidIntegrationOutboxEvent(request.resource.data)
+        && request.resource.data.id == id
+        && request.resource.data.processingStatus == 'PENDING'
+        && request.resource.data.attemptCount == 0;
+      allow update: if isValidId(id)
+        && isValidIntegrationOutboxEvent(request.resource.data)
+        && resource.data.processingStatus != 'PUBLISHED'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['processingStatus', 'attemptCount', 'publishedAt', 'lastError']);
+      allow delete: if false; // Event history must never be deleted (Guide §5.3)
+    }
+  }
+}

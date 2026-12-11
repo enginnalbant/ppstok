@@ -1,0 +1,126 @@
+@if (shipments.isShipmentModalOpen()) {
+  <div class="fixed inset-0 z-50 bg-zinc-950/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-zinc-200 shadow-2xl max-w-lg w-full overflow-hidden animate-in zoom-in-95 duration-200 font-sans">
+      <div class="bg-zinc-950 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <mat-icon class="text-amber-400">local_shipping</mat-icon>
+          <h4 class="font-display font-bold text-xs uppercase tracking-wide">
+            @if (shipments.editingShipment()) {
+              Sevkiyat Planını Düzenle ({{ shipments.editingShipment()?.trackingNo }})
+            } @else {
+              Yeni Sevkiyat Planı Ekle
+            }
+          </h4>
+        </div>
+        <button (click)="shipments.isShipmentModalOpen.set(false)" class="text-white/60 hover:text-white cursor-pointer">
+          <mat-icon class="text-sm">close</mat-icon>
+        </button>
+      </div>
+
+      <div class="p-5 grid grid-cols-1 sm:grid-cols-2 gap-4 max-h-[450px] overflow-y-auto">
+        <div class="flex flex-col gap-1 text-zinc-900">
+          <label class="text-[9.5px] font-black uppercase tracking-wider text-zinc-500">Kargo / Nakliye Şirketi *</label>
+          <input [value]="shipments.shipmentFormCarrierName()"
+                 (input)="shipments.shipmentFormCarrierName.set($any($event.target).value)"
+                 type="text" placeholder="Örn: Öz Lojistik A.Ş."
+                 class="px-3 py-2 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+        </div>
+
+        <div class="flex flex-col gap-1 text-zinc-900">
+          <label class="text-[9.5px] font-black uppercase tracking-wider text-zinc-500">Araç Plakası</label>
+          <input [value]="shipments.shipmentFormPlateNo()"
+                 (input)="shipments.shipmentFormPlateNo.set($any($event.target).value)"
+                 type="text" placeholder="Örn: 34 AB 123"
+                 class="px-3 py-2 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+        </div>
+
+        <div class="flex flex-col gap-1 text-zinc-900">
+          <label class="text-[9.5px] font-black uppercase tracking-wider text-zinc-500">Şoför Adı Soyadı</label>
+          <input [value]="shipments.shipmentFormDriverName()"
+                 (input)="shipments.shipmentFormDriverName.set($any($event.target).value)"
+                 type="text" placeholder="Örn: Ahmet Öztürk"
+                 class="px-3 py-2 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+        </div>
+
+        <div class="flex flex-col gap-1 text-zinc-900">
+          <label class="text-[9.5px] font-black uppercase tracking-wider text-zinc-500">Şoför İletişim Telefonu</label>
+          <input [value]="shipments.shipmentFormDriverPhone()"
+                 (input)="shipments.shipmentFormDriverPhone.set($any($event.target).value)"
+                 type="text" placeholder="Örn: 0532 999 99 99"
+                 class="px-3 py-2 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+        </div>
+
+        <div class="flex flex-col gap-1 text-zinc-900">
+          <label class="text-[9.5px] font-black uppercase tracking-wider text-zinc-500">Çıkış Noktası *</label>
+          <input [value]="shipments.shipmentFormOrigin()"
+                 (input)="shipments.shipmentFormOrigin.set($any($event.target).value)"
+                 type="text" placeholder="Örn: Port Pilates Fabrikası"
+                 class="px-3 py-2 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+        </div>
+
+        <div class="flex flex-col gap-1 text-zinc-900">
+          <label class="text-[9.5px] font-black uppercase tracking-wider text-zinc-500">Varış Noktası *</label>
+          <input [value]="shipments.shipmentFormDestination()"
+                 (input)="shipments.shipmentFormDestination.set($any($event.target).value)"
+                 type="text" placeholder="Örn: Bursa Fason Deposu"
+                 class="px-3 py-2 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+        </div>
+
+        <div class="flex flex-col gap-1 text-zinc-900 sm:col-span-2">
+          <label class="text-[9.5px] font-black uppercase tracking-wider text-zinc-500">Yük / Emtia Detayları *</label>
+          <input [value]="shipments.shipmentFormCargoDetails()"
+                 (input)="shipments.shipmentFormCargoDetails.set($any($event.target).value)"
+                 type="text" placeholder="Örn: 500 Metre Dokuma Kumaş, 15 Bobin Elyaf"
+                 class="px-3 py-2 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+        </div>
+
+        <div class="flex flex-col gap-1 text-zinc-900" [class.sm:col-span-2]="!shipments.editingShipment()">
+          <label class="text-[9.5px] font-black uppercase tracking-wider text-zinc-500">Tahmini Teslimat Tarihi *</label>
+          <input [value]="shipments.shipmentFormEstimatedDeliveryDate()"
+                 (input)="shipments.shipmentFormEstimatedDeliveryDate.set($any($event.target).value)"
+                 type="date"
+                 class="px-3 py-2 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+        </div>
+
+        @if (shipments.editingShipment()) {
+          <div class="flex flex-col gap-1 text-zinc-900">
+            <label class="text-[9.5px] font-black uppercase tracking-wider text-zinc-500">Fiili Teslimat Tarihi</label>
+            <input [value]="shipments.shipmentFormActualDeliveryDate()"
+                   (input)="shipments.shipmentFormActualDeliveryDate.set($any($event.target).value)"
+                   type="date"
+                   class="px-3 py-2 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+          </div>
+        }
+
+        <div class="flex flex-col gap-1 text-zinc-900 sm:col-span-2 bg-zinc-50/80 p-3 rounded-xl border border-zinc-200">
+          <div class="flex items-center justify-between">
+            <div class="flex flex-col gap-0.5">
+              <span class="text-xs font-bold text-zinc-800">Yurtdışı Sevkiyatı mı?</span>
+              <span class="text-[10px] text-zinc-500 leading-tight">Yurtdışı ise 1-3-5-7-10-15-30 gün; Yurtiçi ise 1-3-5-7 gün takip hatırlatıcıları kullanılır.</span>
+            </div>
+            <label class="relative inline-flex items-center cursor-pointer">
+              <input type="checkbox" [checked]="shipments.shipmentFormIsInternational()" (change)="shipments.shipmentFormIsInternational.set(!shipments.shipmentFormIsInternational())" class="sr-only peer">
+              <div class="w-11 h-6 bg-zinc-200 rounded-full peer peer-focus:outline-none peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-zinc-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-zinc-950"></div>
+            </label>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1 text-zinc-900 sm:col-span-2">
+          <label class="text-[9.5px] font-black uppercase tracking-wider text-zinc-500">Lojistik Özel Notları</label>
+          <textarea [value]="shipments.shipmentFormNotes()"
+                    (input)="shipments.shipmentFormNotes.set($any($event.target).value)"
+                    rows="2" placeholder="Süreçle ilgili özel notları buraya girin..."
+                    class="px-3 py-2 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950 resize-y"></textarea>
+        </div>
+      </div>
+
+      <div class="p-5 bg-zinc-50 border-t border-zinc-200 flex justify-end gap-2">
+        <button (click)="shipments.isShipmentModalOpen.set(false)" class="px-4 py-2 border border-zinc-200 hover:bg-zinc-200 rounded-xl text-xs font-bold text-zinc-600 transition-colors cursor-pointer">Vazgeç</button>
+        <button (click)="shipments.saveShipment()" class="px-5 py-2 bg-zinc-950 hover:bg-zinc-800 text-white font-bold text-xs rounded-xl shadow-md transition-all cursor-pointer flex items-center gap-1">
+          <mat-icon class="text-sm">check</mat-icon>
+          <span>@if (shipments.editingShipment()) { Değişiklikleri Kaydet } @else { Sevkiyatı Kaydet }</span>
+        </button>
+      </div>
+    </div>
+  </div>
+}

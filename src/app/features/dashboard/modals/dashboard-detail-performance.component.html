@@ -1,0 +1,73 @@
+@if (dashboard.dashboardDetailType() === 'spend') {
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+    <div class="bg-white p-6 rounded-3xl border border-zinc-200">
+      <h4 class="text-xs font-black uppercase text-zinc-400 mb-4 tracking-widest">En Yüksek Harcama Kalemleri</h4>
+      <div class="space-y-4">
+        @for (it of dashboard.categorySpending().slice(0, 8); track it.name) {
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold text-zinc-700">{{ it.name }}</span>
+            <span class="text-xs font-mono font-black text-zinc-950">{{ it.value | number:'1.0-0' }} ₺</span>
+          </div>
+          <div class="w-full bg-zinc-100 h-1 rounded-full overflow-hidden">
+            <div class="bg-blue-600 h-full" [style.width.%]="(it.value / (dashboard.categorySpending()[0]?.value || 1)) * 100"></div>
+          </div>
+        }
+      </div>
+    </div>
+    <div class="flex flex-col gap-6">
+      <div class="bg-white p-6 rounded-3xl border border-zinc-200 shadow-sm">
+        <h4 class="text-xs font-black uppercase text-zinc-400 mb-2 tracking-widest">Aylık Projeksiyon</h4>
+        <p class="text-sm font-medium text-zinc-800">Son 6 ayda toplam harcama hacmi <span class="text-blue-600 font-bold">2.4M ₺</span> seviyesine ulaşmıştır. Ortalama aylık büyüme oranı <span class="text-emerald-600 font-bold">%4.2</span> olarak hesaplanmıştır.</p>
+      </div>
+      <button (click)="ui.activeTab.set('siparisler'); dashboard.closeDashboardDetail()" class="w-full py-4 bg-zinc-950 text-white rounded-2xl text-xs font-black uppercase tracking-widest hover:bg-zinc-800 transition-all">Sipariş Defterini Aç</button>
+    </div>
+  </div>
+}
+
+@if (dashboard.dashboardDetailType() === 'performance') {
+  <div class="space-y-6">
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+      <div class="bg-white p-5 rounded-3xl border border-zinc-200 text-center">
+        <p class="text-[10px] font-bold text-zinc-400 uppercase">Tam Zamanında</p>
+        <h5 class="text-2xl font-black text-emerald-600 mt-1">%94</h5>
+      </div>
+      <div class="bg-white p-5 rounded-3xl border border-zinc-200 text-center">
+        <p class="text-[10px] font-bold text-zinc-400 uppercase">Hatalı Ürün</p>
+        <h5 class="text-2xl font-black text-rose-600 mt-1">%1.2</h5>
+      </div>
+      <div class="bg-white p-5 rounded-3xl border border-zinc-200 text-center">
+        <p class="text-[10px] font-bold text-zinc-400 uppercase">Fiyat Sapması</p>
+        <h5 class="text-2xl font-black text-amber-600 mt-1">%3.4</h5>
+      </div>
+    </div>
+    <div class="bg-white p-6 rounded-3xl border border-zinc-200">
+      <h4 class="text-xs font-black uppercase text-zinc-400 mb-6 tracking-widest">En İyi Performans Veren Tedarikçiler</h4>
+      <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+          <thead>
+            <tr class="text-[10px] text-zinc-400 font-black uppercase border-b border-zinc-100">
+              <th class="pb-3">Cari İsim</th>
+              <th class="pb-3 text-center">OTIF Skor</th>
+              <th class="pb-3 text-center">Kategori</th>
+              <th class="pb-3 text-right">Durum</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-zinc-50">
+            @for (v of cari.vendorKpis().slice(0, 5); track v.cariId) {
+              <tr>
+                <td class="py-4 font-bold text-zinc-950">{{ v.cariName }}</td>
+                <td class="py-4 text-center">
+                  <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded-full font-mono font-bold">%{{ v.otifScore }}</span>
+                </td>
+                <td class="py-4 text-center text-zinc-500 italic">{{ v.performanceText }}</td>
+                <td class="py-4 text-right">
+                  <span class="px-2 py-0.5 bg-zinc-950 text-white rounded text-[9px] font-bold uppercase tracking-tighter">{{ v.grade }} SKOR</span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+}

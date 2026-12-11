@@ -1,0 +1,55 @@
+<div class="bg-white rounded-3xl border border-zinc-200 p-6 flex flex-col gap-4">
+  <div class="flex items-center justify-between border-b border-zinc-200 pb-4">
+    <div class="flex items-center gap-2">
+      <mat-icon class="text-red-600">playlist_add_check</mat-icon>
+      <h3 class="font-display font-black text-zinc-900 text-sm">Yapılacak İşler Checklist</h3>
+    </div>
+    <button (click)="planning.openNewTodoModal()"
+            class="px-3 py-1.5 bg-zinc-950 hover:bg-zinc-800 text-white font-bold text-[10px] uppercase rounded-lg transition-all cursor-pointer flex items-center gap-1">
+      <mat-icon class="text-xs">add_task</mat-icon>
+      Hızlı İş Ekle
+    </button>
+  </div>
+
+  @if (planning.todos().length === 0) {
+    <div class="py-12 text-center flex flex-col items-center justify-center">
+      <mat-icon class="text-zinc-200 text-4xl mb-2">assignment_turned_in</mat-icon>
+      <p class="text-xs text-zinc-400">Mükemmel! Yapılacaklar listeniz tamamen boş.</p>
+    </div>
+  } @else {
+    <div class="flex flex-col gap-2.5 max-h-[350px] overflow-y-auto pr-1">
+      @for (td of planning.todos(); track td.id) {
+        <div class="p-3 bg-zinc-50 border border-zinc-200/80 rounded-2xl flex items-center justify-between gap-4 transition-all" [class.opacity-60]="td.checked">
+          <div class="flex items-center gap-3">
+            <button (click)="planning.toggleTodo(td)" class="w-5 h-5 rounded-full border flex items-center justify-center transition-all cursor-pointer"
+                    [class.bg-emerald-500]="td.checked" [class.border-emerald-500]="td.checked" [class.text-white]="td.checked" [class.border-zinc-300]="!td.checked">
+              @if (td.checked) {
+                <mat-icon class="text-sm">check</mat-icon>
+              }
+            </button>
+            <div>
+              <span class="text-xs font-semibold font-sans transition-all" [class.line-through]="td.checked" [class.text-zinc-400]="td.checked" [class.text-zinc-800]="!td.checked">
+                {{ td.title }}
+              </span>
+              <div class="flex items-center gap-1.5 mt-1">
+                <span class="text-[9px] px-1.5 py-0.5 rounded-sm font-black uppercase"
+                      [class.bg-red-100]="td.priority === 'Kritik'" [class.text-red-800]="td.priority === 'Kritik'"
+                      [class.bg-orange-100]="td.priority === 'Yüksek'" [class.text-orange-800]="td.priority === 'Yüksek'"
+                      [class.bg-zinc-200]="td.priority === 'Normal'" [class.text-zinc-700]="td.priority === 'Normal'"
+                      [class.bg-sky-100]="td.priority === 'Düşük'" [class.text-sky-800]="td.priority === 'Düşük'">
+                  {{ td.priority }} Öncelik
+                </span>
+                @if (td.category) {
+                  <span class="text-[9px] font-mono font-medium text-zinc-400 bg-zinc-100 px-1 rounded">{{ td.category }}</span>
+                }
+              </div>
+            </div>
+          </div>
+          <button (click)="planning.deleteTodo(td.id)" class="text-zinc-400 hover:text-red-600 transition-colors cursor-pointer font-sans">
+            <mat-icon class="text-xs">delete</mat-icon>
+          </button>
+        </div>
+      }
+    </div>
+  }
+</div>

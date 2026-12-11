@@ -1,0 +1,84 @@
+<!-- 1 • SATINALMA & STOK -->
+<div class="flex flex-col mt-0.5">
+  <button type="button" (click)="ui.isSatinalmaMenuExpanded.set(!ui.isSatinalmaMenuExpanded())"
+          class="w-full text-left px-3 py-2.5 rounded-xl font-bold text-xs flex items-center justify-between bg-white hover:bg-white border border-slate-200/80 shadow-2xs text-slate-800 transition-all cursor-pointer">
+    <span class="flex items-center gap-2.5 min-w-0">
+      <mat-icon class="!text-[17px] !w-[17px] !h-[17px] text-slate-500 shrink-0">shopping_cart</mat-icon>
+      <span class="truncate">1 · SATINALMA &amp; STOK</span>
+    </span>
+    <mat-icon class="!text-[17px] !w-[17px] !h-[17px] text-slate-400 transition-transform duration-200 shrink-0"
+              [class.rotate-180]="ui.isSatinalmaMenuExpanded()">expand_more</mat-icon>
+  </button>
+
+  @if (ui.isSatinalmaMenuExpanded()) {
+    <div class="relative ml-4 pl-4 border-l border-slate-300/85 mt-2 flex flex-col gap-0.5">
+
+      <!-- Talepler -->
+      <div class="relative flex items-center">
+        <span class="absolute -left-4 top-0 w-3.5 h-4 border-l border-b border-slate-300/85 rounded-bl-lg pointer-events-none"></span>
+        <button type="button" (click)="ui.activeTab.set('talep_listesi'); ui.isMobileMenuOpen.set(false)"
+                [class]="ui.activeTab() === 'talep_listesi' ? 'bg-white text-slate-950 font-semibold border-slate-300/85 shadow-2xs' : 'border-transparent text-slate-700 hover:bg-white/70 hover:text-slate-950'"
+                class="w-full text-left px-2.5 py-1.5 rounded-lg border text-[12px] flex items-center justify-between gap-2 transition-all cursor-pointer">
+          <span class="truncate">Talepler</span>
+          @if (pendingRequisitionsCount() > 0) {
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 border border-rose-200/80 text-rose-600 shrink-0">
+              {{ pendingRequisitionsCount() }} Yeni
+            </span>
+          }
+        </button>
+      </div>
+
+      <!-- Sipariş Planlama -->
+      <div class="relative flex items-center">
+        <span class="absolute -left-4 top-0 w-3.5 h-4 border-l border-b border-slate-300/85 rounded-bl-lg pointer-events-none"></span>
+        <button type="button" (click)="ui.activeTab.set('planlama'); planned.planningSubTab.set('projeksiyonlar'); ui.isMobileMenuOpen.set(false)"
+                [class]="ui.activeTab() === 'planlama' ? 'bg-white text-slate-950 font-semibold border-slate-300/85 shadow-2xs' : 'border-transparent text-slate-700 hover:bg-white/70 hover:text-slate-950'"
+                class="w-full text-left px-2.5 py-1.5 rounded-lg border text-[12px] transition-all cursor-pointer truncate">
+          Sipariş Planlama
+        </button>
+      </div>
+
+      <!-- Sipariş Defteri -->
+      <div class="relative flex items-center">
+        <span class="absolute -left-4 top-0 w-3.5 h-4 border-l border-b border-slate-300/85 rounded-bl-lg pointer-events-none"></span>
+        <button type="button" (click)="ui.activeTab.set('siparisler'); ui.isMobileMenuOpen.set(false)"
+                [class]="ui.activeTab() === 'siparisler' ? 'bg-white text-slate-950 font-semibold border-slate-300/85 shadow-2xs' : 'border-transparent text-slate-700 hover:bg-white/70 hover:text-slate-950'"
+                class="w-full text-left px-2.5 py-1.5 rounded-lg border text-[12px] transition-all cursor-pointer truncate">
+          Sipariş Defteri
+        </button>
+      </div>
+
+      <!-- Fason İşler -->
+      <div class="relative flex items-center">
+        <span class="absolute -left-4 top-0 w-3.5 h-4 border-l border-b border-slate-300/85 rounded-bl-lg pointer-events-none"></span>
+        <button type="button" (click)="ui.activeTab.set('fason'); ui.isMobileMenuOpen.set(false)"
+                [class]="ui.activeTab() === 'fason' ? 'bg-white text-slate-950 font-semibold border-slate-300/85 shadow-2xs' : 'border-transparent text-slate-700 hover:bg-white/70 hover:text-slate-950'"
+                class="w-full text-left px-2.5 py-1.5 rounded-lg border text-[12px] transition-all cursor-pointer truncate">
+          Fason İşler
+        </button>
+      </div>
+
+      <!-- Mal Kabul İstasyonu -->
+      <div class="relative flex items-center">
+        <span class="absolute -left-4 top-0 w-3.5 h-4 border-l border-b border-slate-300/85 rounded-bl-lg pointer-events-none"></span>
+        <button type="button" (click)="ui.activeTab.set('mal_kabul'); ui.isMobileMenuOpen.set(false)"
+                [class]="ui.activeTab() === 'mal_kabul' ? 'bg-white text-slate-950 font-semibold border-slate-300/85 shadow-2xs' : 'border-transparent text-slate-700 hover:bg-white/70 hover:text-slate-950'"
+                class="w-full text-left px-2.5 py-1.5 rounded-lg border text-[12px] transition-all cursor-pointer truncate">
+          Mal Kabul İstasyonu
+        </button>
+      </div>
+
+      <!-- Tamamlanan Siparişler -->
+      <div class="relative flex items-center">
+        <span class="absolute -left-4 top-0 w-3.5 h-4 border-l border-b border-slate-300/85 rounded-bl-lg pointer-events-none"></span>
+        <button type="button" (click)="ui.activeTab.set('completed_orders'); ui.isMobileMenuOpen.set(false)"
+                [class]="ui.activeTab() === 'completed_orders' ? 'bg-white text-slate-950 font-semibold border-slate-300/85 shadow-2xs' : 'border-transparent text-slate-700 hover:bg-white/70 hover:text-slate-950'"
+                class="w-full text-left px-2.5 py-1.5 rounded-lg border text-[12px] transition-all cursor-pointer truncate">
+          Tamamlanan Siparişler
+        </button>
+      </div>
+
+      <app-sidebar-satinalma-submenus />
+    </div>
+  }
+</div>

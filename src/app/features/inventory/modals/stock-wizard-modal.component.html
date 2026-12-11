@@ -1,0 +1,71 @@
+@if (wizard.isStockWizardOpen()) {
+  <div class="fixed inset-0 z-[100] bg-zinc-950/80 backdrop-blur-md flex items-center justify-center p-4 transition-all duration-300">
+    <div class="bg-white rounded-[2.5rem] border border-zinc-200 shadow-[0_20px_50px_rgba(0,0,0,0.3)] max-w-lg w-full overflow-hidden flex flex-col transform-gpu animate-in zoom-in-95 duration-300">
+
+      <!-- MODAL HEADER -->
+      <div class="p-6 border-b border-zinc-200 flex items-center justify-between bg-zinc-50/50">
+        <div class="flex items-center gap-3">
+          <div [class]="'w-10 h-10 rounded-xl flex items-center justify-center text-white shadow-lg ' + (wizard.stockWizardType() === 'Giriş' ? 'bg-emerald-600 shadow-emerald-600/20' : 'bg-rose-600 shadow-rose-600/20')">
+            <mat-icon>{{ wizard.stockWizardType() === 'Giriş' ? 'add_shopping_cart' : 'file_upload' }}</mat-icon>
+          </div>
+          <div>
+            <h3 class="font-display font-bold text-lg text-zinc-900 tracking-tight">Stok {{ wizard.stockWizardType() }} Sihirbazı</h3>
+            <p class="text-[10px] text-zinc-500 font-mono uppercase tracking-widest">Adım {{ wizard.stockWizardStep() }} / 3</p>
+          </div>
+        </div>
+        <button (click)="wizard.closeStockWizard()" class="p-2 text-zinc-400 hover:text-zinc-900 hover:bg-zinc-100 rounded-xl transition-all active:scale-90 touch-manipulation">
+          <mat-icon>close</mat-icon>
+        </button>
+      </div>
+
+      <!-- MODAL CONTENT -->
+      <div class="flex-1 overflow-y-auto p-6 min-h-[400px]">
+        @if (wizard.stockWizardStep() === 1) {
+          <app-stock-wizard-modal-step1 />
+        }
+        @if (wizard.stockWizardStep() === 2) {
+          <app-stock-wizard-modal-step2 />
+        }
+        @if (wizard.stockWizardStep() === 3) {
+          <div class="flex flex-col items-center justify-center py-10 animate-in zoom-in-95 duration-500">
+            <div class="w-24 h-24 rounded-full bg-emerald-100 text-emerald-600 flex items-center justify-center mb-6">
+              <mat-icon class="text-5xl">task_alt</mat-icon>
+            </div>
+            <h3 class="text-2xl font-display font-bold text-zinc-900 mb-2">İşlem Tamamlandı!</h3>
+            <p class="text-zinc-500 text-center text-sm px-10">
+              Stok hareketi başarıyla işlendi ve envanter seviyeleri güncellendi.
+            </p>
+          </div>
+        }
+      </div>
+
+      <!-- MODAL FOOTER -->
+      <div class="p-6 bg-zinc-50 border-t border-zinc-200 flex gap-3">
+        @if (wizard.stockWizardStep() === 1) {
+          <button (click)="wizard.closeStockWizard()"
+                  class="flex-1 py-3 px-4 border border-zinc-200 hover:bg-zinc-100 text-zinc-600 font-bold rounded-2xl text-xs transition-all active:scale-95 touch-manipulation">
+            Vazgeç
+          </button>
+        } @else if (wizard.stockWizardStep() === 2) {
+          <button (click)="wizard.stockWizardStep.set(1)"
+                  class="py-3 px-6 border border-zinc-200 hover:bg-zinc-100 text-zinc-600 font-bold rounded-2xl text-xs transition-all active:scale-95 touch-manipulation">
+            Geri
+          </button>
+          <button (click)="wizard.confirmWizardMovement()"
+                  [disabled]="wizard.stockWizardQty() <= 0"
+                  [class]="'flex-1 py-3 px-4 text-white font-bold rounded-2xl text-xs transition-all active:scale-95 shadow-lg flex items-center justify-center gap-2 touch-manipulation ' +
+                           (wizard.stockWizardQty() <= 0 ? 'bg-zinc-400 cursor-not-allowed' : (wizard.stockWizardType() === 'Giriş' ? 'bg-emerald-600 shadow-emerald-600/20' : 'bg-rose-600 shadow-rose-600/20'))">
+            <mat-icon class="text-sm">check</mat-icon>
+            <span>İşlemi Onayla ve Kaydet</span>
+          </button>
+        } @else if (wizard.stockWizardStep() === 3) {
+          <button (click)="wizard.closeStockWizard()"
+                  class="flex-1 py-4 px-4 bg-zinc-950 text-white font-bold rounded-2xl text-sm transition-all active:scale-95 shadow-xl touch-manipulation">
+            Sihirbazı Kapat
+          </button>
+        }
+      </div>
+
+    </div>
+  </div>
+}

@@ -1,0 +1,107 @@
+@if (inv.isStokModalOpen()) {
+  <div class="fixed inset-0 z-[110] bg-zinc-950/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-zinc-200 shadow-2xl max-w-md w-full overflow-hidden animate-in duration-200">
+
+      <!-- HEADER -->
+      <div class="bg-zinc-950 text-white px-6 py-4.5 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <mat-icon class="text-[#10B981]">inventory_2</mat-icon>
+          <span class="font-display font-medium uppercase text-xs tracking-wider">
+            {{ inv.editingStok() ? 'Stok Kartı Düzenle' : 'Yeni Stok Kartı Tanımlama' }}
+          </span>
+        </div>
+        <button (click)="inv.isStokModalOpen.set(false)"
+                class="w-7 h-7 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer transition-colors outline-none">
+          <mat-icon class="text-sm">close</mat-icon>
+        </button>
+      </div>
+
+      <!-- FORM BODY -->
+      <div class="p-6 flex flex-col gap-4.5" [formGroup]="inv.stokForm">
+        @if (inv.editingStok()) {
+          <div class="px-4 py-3 bg-emerald-50 border border-emerald-100 rounded-2xl flex items-center justify-between mb-2">
+            <div class="flex items-center gap-2">
+              <mat-icon class="text-emerald-600 text-sm">inventory</mat-icon>
+              <span class="text-[10px] font-bold text-emerald-800 uppercase tracking-widest">GÜNCEL STOK DURUMU</span>
+            </div>
+            <span class="font-mono text-xs font-black text-emerald-700">
+              {{ inv.getStockBalance(inv.stokForm.get('productCode')?.value || '') }} {{ inv.stokForm.get('unit')?.value }}
+            </span>
+          </div>
+        }
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5 text-zinc-[950]">
+            <label class="text-[10px] font-mono font-bold text-zinc-500 uppercase tracking-wider pl-1">Ürün Kodu <span class="text-rose-500">*</span></label>
+            <input formControlName="productCode" type="text" placeholder="KOD-123"
+                   class="px-3 py-2.5 border border-zinc-200 rounded-xl bg-zinc-50/50 text-xs font-mono focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+          </div>
+
+          <div class="flex flex-col gap-1.5 text-zinc-[950]">
+            <label class="text-[10px] font-mono font-bold text-zinc-500 uppercase tracking-wider pl-1">Ölçü Birimi <span class="text-rose-500">*</span></label>
+            <select formControlName="unit"
+                    class="px-3 py-2.5 border border-zinc-200 rounded-xl bg-zinc-50/50 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+              <option value="Adet">Adet</option>
+              <option value="Kg">Kg</option>
+              <option value="Metre">Metre</option>
+              <option value="Litre">Litre</option>
+              <option value="Koli">Koli</option>
+              <option value="Palet">Palet</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5 text-zinc-[950]">
+          <label class="text-[10px] font-mono font-bold text-zinc-500 uppercase tracking-wider pl-1">Ürün / Malzeme Adı <span class="text-rose-500">*</span></label>
+          <input formControlName="productName" type="text" placeholder="Raf Kaynaklı Ham Metal Levha..."
+                 class="px-3 py-2.5 border border-zinc-200 rounded-xl bg-zinc-50/50 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5 text-zinc-[950]">
+            <label class="text-[10px] font-mono font-bold text-zinc-500 uppercase tracking-wider pl-1">Açılış Devir Stoğu</label>
+            <input formControlName="initialQty" type="number" min="0" placeholder="0"
+                   class="px-3 py-2.5 border border-zinc-200 rounded-xl bg-zinc-50/50 font-mono text-xs focus:bg-white focus:outline-none text-right">
+          </div>
+
+          <div class="flex flex-col gap-1.5 text-zinc-[950]">
+            <label class="text-[10px] font-mono font-bold text-zinc-500 uppercase tracking-wider pl-1">Emniyet Stoğu Sınırı</label>
+            <input formControlName="safetyStock" type="number" min="0" placeholder="Örn: 50"
+                   class="px-3 py-2.5 border border-zinc-200 rounded-xl bg-zinc-50/50 font-mono text-xs focus:bg-white focus:outline-none text-right">
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4">
+          <div class="flex flex-col gap-1.5 text-zinc-[950]">
+            <label class="text-[10px] font-mono font-bold text-zinc-500 uppercase tracking-wider pl-1">Kategori</label>
+            <input formControlName="category" type="text" placeholder="Örn: Hammadde"
+                   class="px-3 py-2.5 border border-zinc-200 rounded-xl bg-zinc-50/50 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+          </div>
+          <div class="flex flex-col gap-1.5 text-zinc-[950]">
+            <label class="text-[10px] font-mono font-bold text-zinc-500 uppercase tracking-wider pl-1">Etiketler (Virgülle Ayırın)</label>
+            <input formControlName="tags" type="text" placeholder="Örn: Acil, Bakım, Gümrük"
+                   class="px-3 py-2.5 border border-zinc-200 rounded-xl bg-zinc-50/50 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5 text-zinc-[950]">
+          <label class="text-[10px] font-mono font-bold text-zinc-500 uppercase tracking-wider pl-1">Malzeme Depo/Raf Notu</label>
+          <textarea formControlName="notes" rows="2" placeholder="Ham madde deposu kuzey holü..."
+                    class="px-3 py-2.5 border border-zinc-200 rounded-xl bg-zinc-50/50 text-xs focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950"></textarea>
+        </div>
+      </div>
+
+      <!-- FOOTER -->
+      <div class="bg-zinc-50 px-6 py-4.5 border-t border-zinc-200 flex justify-end gap-2 text-xs">
+        <button (click)="inv.isStokModalOpen.set(false)"
+                class="px-4 py-2 border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 font-bold rounded-xl cursor-pointer">
+          Vazgeç
+        </button>
+        <button (click)="inv.saveStok()"
+                class="px-6 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl cursor-pointer shadow-md shadow-emerald-500/20 active:scale-95 transition-all">
+          Kaydet
+        </button>
+      </div>
+    </div>
+  </div>
+}

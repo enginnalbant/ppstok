@@ -1,0 +1,50 @@
+@if (planning.isNoteModalOpen()) {
+  <div class="fixed inset-0 z-50 bg-zinc-950/40 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-zinc-200 shadow-2xl max-w-2xl w-full overflow-hidden animate-in zoom-in-95 duration-200">
+      <div class="bg-zinc-950 text-white px-5 py-4 flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <mat-icon class="text-sky-400">description</mat-icon>
+          <h4 class="font-display font-bold text-xs uppercase tracking-wide">Belge / Not Girişi</h4>
+        </div>
+        <button (click)="planning.isNoteModalOpen.set(false)" class="text-white/60 hover:text-white cursor-pointer">
+          <mat-icon class="text-sm">close</mat-icon>
+        </button>
+      </div>
+
+      <div class="p-5 flex flex-col gap-4">
+        <div class="flex flex-col gap-1 text-zinc-950">
+          <label class="text-[9.5px] font-black uppercase tracking-wider text-zinc-500">Klasör</label>
+          <select [value]="planning.noteFormNotebookId()"
+                  (change)="planning.noteFormNotebookId.set($any($event.target).value)"
+                  class="px-3 py-2 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+            @for (nb of planning.notebooks(); track nb.id) {
+              <option [value]="nb.id">{{ nb.name }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1 text-zinc-900">
+          <label class="text-[9.5px] font-black uppercase tracking-wider text-zinc-500">Not Başlığı</label>
+          <input [value]="planning.noteFormTitle()"
+                 (input)="planning.noteFormTitle.set($any($event.target).value)"
+                 type="text" placeholder="Örn: Toplantı Notları - Metal A.Ş."
+                 class="px-3 py-2 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950">
+        </div>
+
+        <div class="flex flex-col gap-1 text-zinc-900">
+          <label class="text-[9.5px] font-black uppercase tracking-wider text-zinc-500">Not İçeriği</label>
+          <textarea [value]="planning.noteFormContent()"
+                    (input)="planning.noteFormContent.set($any($event.target).value)"
+                    placeholder="Not içeriğini buraya girin..."
+                    rows="8"
+                    class="px-3 py-2 border border-zinc-200 rounded-xl text-xs bg-zinc-50/50 focus:bg-white focus:outline-none focus:ring-1 focus:ring-zinc-950 leading-relaxed"></textarea>
+        </div>
+      </div>
+
+      <div class="p-5 bg-zinc-50 border-t border-zinc-200 flex justify-end gap-2">
+        <button (click)="planning.isNoteModalOpen.set(false)" class="px-4 py-2 border border-zinc-200 hover:bg-zinc-200 rounded-xl text-xs font-bold text-zinc-600 transition-colors cursor-pointer">Vazgeç</button>
+        <button (click)="planning.saveNote()" [disabled]="!planning.noteFormTitle().trim()" class="px-5 py-2 bg-zinc-950 hover:bg-zinc-800 disabled:bg-zinc-200 disabled:text-zinc-400 disabled:cursor-not-allowed text-white font-bold text-xs rounded-xl shadow-sm transition-all cursor-pointer">Notu Kaydet</button>
+      </div>
+    </div>
+  </div>
+}

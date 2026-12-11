@@ -1,0 +1,59 @@
+<div class="space-y-4">
+  <section class="bg-white border border-slate-200 rounded-xl p-4 space-y-3">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <div>
+        <h3 class="text-sm font-semibold text-slate-900">6 Kademeli Çıkarım Kayıt Defteri (Tiered Inference)</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Her ürün için LLM çağrılmaz; deterministik ve semantik katmanlar vakaların büyük çoğunluğunu sıfır maliyetle çözer.</p>
+      </div>
+      <span class="font-mono text-xs text-teal-800 font-semibold">{{ pi.runtimeStatusLabel() }}</span>
+    </div>
+
+    <div class="overflow-x-auto">
+      <table class="w-full text-left text-xs">
+        <thead>
+          <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-semibold text-slate-500 uppercase">
+            <th class="py-2 px-3">Model / Motor</th>
+            <th class="py-2 px-3">Kademe</th>
+            <th class="py-2 px-3">Sağlayıcı</th>
+            <th class="py-2 px-3 text-right">Ort. Gecikme</th>
+            <th class="py-2 px-3 text-right">İşlenen Pay</th>
+            <th class="py-2 px-3">Durum</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (m of pi.models(); track m.id) {
+            <tr>
+              <td class="py-2.5 px-3">
+                <div class="font-semibold text-slate-900">{{ m.name }}</div>
+                <div class="font-mono text-[11px] text-slate-400">{{ m.version }}</div>
+              </td>
+              <td class="py-2.5 px-3 font-mono text-slate-700">{{ m.tier }}</td>
+              <td class="py-2.5 px-3 text-slate-600">{{ m.provider }}</td>
+              <td class="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700">{{ m.latencyMs }} ms</td>
+              <td class="py-2.5 px-3 text-right font-mono tabular-nums text-slate-900">%{{ m.handledSharePct }}</td>
+              <td class="py-2.5 px-3">
+                <span class="font-mono text-[10.5px] font-semibold px-2 py-0.5 rounded"
+                      [class]="m.status === 'ACTIVE' ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-50 text-amber-700'">
+                  {{ m.status }}
+                </span>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5">
+    <h4 class="text-sm font-semibold text-slate-900">Öz-Barındırılan Rust Axum API Bağlantısı</h4>
+    <p class="text-xs text-slate-500">Sunucu çevrimdışıyken motor otomatik olarak tarayıcı içi Hibrit Rust/Deterministik çekirdekle kesintisiz çalışır.</p>
+    <div class="flex flex-wrap gap-2">
+      <input #apiUrlInput type="text" [value]="pi.apiEndpointUrl()" aria-label="Axum API URL"
+             class="flex-1 min-w-64 px-3 py-1.5 rounded-lg border border-slate-200 font-mono text-xs text-slate-800">
+      <button type="button" (click)="saveEndpoint(apiUrlInput.value)"
+              class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold cursor-pointer">
+        Uç Noktayı Kaydet
+      </button>
+    </div>
+  </section>
+</div>

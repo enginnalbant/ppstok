@@ -1,0 +1,144 @@
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
+  <app-mal-kabul-serbest-item-form class="xl:col-span-5" />
+
+  <div class="xl:col-span-7 bg-white p-5 rounded-2xl border border-slate-200/80 shadow-2xs flex flex-col gap-4">
+    <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 rounded-lg bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center">
+          <mat-icon class="text-[16px]">assignment</mat-icon>
+        </div>
+        <span class="text-xs font-semibold text-slate-800">Serbest Giriş Bilgileri ve Liste</span>
+      </div>
+      <span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200/70 font-mono font-semibold text-[11px] rounded-md tabular-nums">
+        {{ mk.serbestKabulItems().length }} Kalem
+      </span>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+      <div class="flex flex-col gap-1.5">
+        <label class="text-[11px] font-semibold text-slate-600">Tedarikçi Firma (Cari)</label>
+        <select [value]="mk.serbestKabulCariId()"
+                (change)="mk.serbestKabulCariId.set($any($event.target).value)"
+                class="w-full px-3 py-2 bg-slate-50/70 focus:bg-white text-slate-900 font-medium text-xs border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 rounded-xl outline-none transition-all">
+          <option value="" disabled selected>Cari kart seçin...</option>
+          @for (cari of store.cariler(); track cari.id) {
+            <option [value]="cari.id">{{ cari.name }}</option>
+          }
+        </select>
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-[11px] font-semibold text-slate-600">Kabul Tarihi</label>
+        <input type="date"
+               [value]="mk.serbestKabulDate()"
+               (input)="mk.serbestKabulDate.set($any($event.target).value)"
+               class="w-full px-3 py-2 bg-slate-50/70 focus:bg-white text-slate-900 font-mono text-xs border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 rounded-xl outline-none transition-all" />
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-[11px] font-semibold text-slate-600">Depo Konumu</label>
+        <input type="text"
+               [value]="mk.serbestKabulLocation()"
+               (input)="mk.serbestKabulLocation.set($any($event.target).value)"
+               placeholder="Örn: Merkez Depo"
+               class="w-full px-3 py-2 bg-slate-50/70 focus:bg-white text-slate-900 text-xs border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 rounded-xl outline-none transition-all" />
+      </div>
+
+      <div class="flex flex-col gap-1.5">
+        <label class="text-[11px] font-semibold text-slate-600">Kabulü Yapan Personel</label>
+        <input type="text"
+               [value]="mk.serbestKabulPersonel()"
+               (input)="mk.serbestKabulPersonel.set($any($event.target).value)"
+               placeholder="Örn: Mal Kabul Görevlisi"
+               class="w-full px-3 py-2 bg-slate-50/70 focus:bg-white text-slate-900 text-xs border border-slate-200 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/15 rounded-xl outline-none transition-all" />
+      </div>
+    </div>
+
+    <div class="border border-slate-200/80 rounded-xl overflow-hidden bg-white">
+      <div class="px-3.5 py-2.5 bg-slate-50/80 border-b border-slate-200/80 flex justify-between items-center text-[11px]">
+        <span class="font-semibold text-slate-600">Kabul Edilecek Ürün Listesi</span>
+        <span class="text-slate-400">Birimler stok kartından alınır</span>
+      </div>
+
+      @if (mk.serbestKabulItems().length === 0) {
+        <div class="py-10 text-center text-slate-400 text-xs">
+          Kabul listesi boş. Soldaki formdan ürün kalemi ekleyin.
+        </div>
+      } @else {
+        <div class="max-h-[220px] overflow-auto">
+          <table class="w-full text-left text-xs border-collapse min-w-[480px]">
+            <thead>
+              <tr class="bg-slate-50/60 border-b border-slate-200/70 font-semibold text-slate-500 text-[11px]">
+                <th class="px-3.5 py-2">Stok Kartı</th>
+                <th class="px-3 py-2 text-right">Miktar</th>
+                <th class="px-3 py-2 text-right">Birim Fiyat</th>
+                <th class="px-3 py-2 text-right">Toplam</th>
+                <th class="px-3 py-2 text-center w-12">Sil</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100">
+              @for (item of mk.serbestKabulItems(); track item.id) {
+                <tr class="hover:bg-slate-50/60">
+                  <td class="px-3.5 py-2.5">
+                    <div class="font-semibold text-slate-900">{{ item.productName }}</div>
+                    <div class="text-[10px] font-mono text-slate-400 mt-0.5">{{ item.productCode }} @if(item.notes) { — {{ item.notes }} }</div>
+                  </td>
+                  <td class="px-3 py-2.5 text-right font-mono font-semibold text-slate-700 tabular-nums">
+                    {{ item.quantity }} {{ store.getProductUnit(item.productCode, item.productName) }}
+                  </td>
+                  <td class="px-3 py-2.5 text-right font-mono text-slate-600 tabular-nums">
+                    {{ item.unitPrice ? item.unitPrice.toLocaleString('tr-TR') + ' ₺' : '-' }}
+                  </td>
+                  <td class="px-3 py-2.5 text-right font-mono font-bold text-slate-900 tabular-nums">
+                    {{ item.unitPrice ? (item.quantity * item.unitPrice).toLocaleString('tr-TR') + ' ₺' : '-' }}
+                  </td>
+                  <td class="px-3 py-2.5 text-center">
+                    <button type="button" (click)="mk.removeSerbestKabulItem(item.id)" aria-label="Kalemi çıkar"
+                            class="w-7 h-7 text-rose-500 hover:bg-rose-50 rounded-lg transition-colors cursor-pointer inline-flex items-center justify-center">
+                      <mat-icon class="text-[16px]">delete_outline</mat-icon>
+                    </button>
+                  </td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      }
+    </div>
+
+    <div class="p-4 bg-emerald-50/50 border border-emerald-200/70 rounded-xl flex flex-col gap-2.5">
+      <div class="flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+          <mat-icon class="text-emerald-700 text-[18px]">receipt_long</mat-icon>
+          <span class="text-xs font-semibold text-slate-900">Cari Bakiye Hareketi Entegrasyonu</span>
+        </div>
+        <label class="relative inline-flex items-center cursor-pointer">
+          <input type="checkbox"
+                 [checked]="mk.serbestKabulCreateCariMovement()"
+                 (change)="mk.serbestKabulCreateCariMovement.set($any($event.target).checked)"
+                 class="sr-only peer">
+          <div class="w-9 h-5 bg-slate-200 rounded-full peer peer-focus:ring-2 peer-focus:ring-emerald-300 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-0.5 after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+        </label>
+      </div>
+      <p class="text-[11px] text-slate-600 leading-relaxed">Aktif edildiğinde, listedeki kalemlerin toplam tutarı seçili tedarikçinin cari hesabına otomatik olarak alış faturası olarak işlenir.</p>
+      @if (mk.serbestKabulCreateCariMovement()) {
+        <div class="p-3 bg-white border border-emerald-200/70 rounded-xl flex items-center justify-between gap-3">
+          <div>
+            <p class="text-[10px] font-semibold text-slate-400 uppercase">Fatura Edilecek Cari</p>
+            <p class="text-xs font-semibold text-slate-900 mt-0.5">{{ store.getCariName(mk.serbestKabulCariId()) || 'Cari tedarikçi seçilmedi' }}</p>
+          </div>
+          <div class="text-right">
+            <p class="text-[10px] font-semibold text-emerald-700 uppercase">Toplam Tutar</p>
+            <p class="text-sm font-bold text-emerald-700 mt-0.5 font-mono tabular-nums">{{ mk.serbestKabulTotalBill().toLocaleString('tr-TR') }} ₺</p>
+          </div>
+        </div>
+      }
+    </div>
+
+    <button type="button" (click)="mk.submitSerbestMalKabul()"
+            class="w-full py-2.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shadow-xs transition-all">
+      <mat-icon class="text-[16px]">check_circle</mat-icon>
+      <span>Serbest Girişi Onayla ve Stoğa İşle</span>
+    </button>
+  </div>
+</div>

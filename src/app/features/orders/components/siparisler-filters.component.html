@@ -1,0 +1,129 @@
+<div class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-4 flex flex-col gap-4">
+  <div class="flex items-center gap-2 flex-wrap">
+    <span class="text-xs font-semibold text-slate-500 mr-1 inline-flex items-center gap-1">
+      <mat-icon class="text-[15px]">filter_list</mat-icon>
+      <span>Hızlı Filtreler:</span>
+    </span>
+
+    <button type="button" (click)="orders.showOnlyLate.set(!orders.showOnlyLate())"
+            [class]="orders.showOnlyLate() ? 'bg-rose-50 text-rose-700 border-rose-300 font-semibold' : 'bg-slate-50/70 hover:bg-slate-100 text-slate-600 border-slate-200/80'"
+            class="px-3 py-1.5 rounded-xl text-xs border flex items-center gap-1.5 cursor-pointer transition-colors">
+      <span class="w-2 h-2 rounded-full bg-rose-500"></span>
+      <span>Gecikenler ({{ orders.siparisDefteriStats().lateOrdersCount }})</span>
+      @if (orders.showOnlyLate()) {
+        <mat-icon class="text-[14px]">close</mat-icon>
+      }
+    </button>
+
+    <button type="button" (click)="orders.showHighValue.set(!orders.showHighValue())"
+            [class]="orders.showHighValue() ? 'bg-amber-50 text-amber-800 border-amber-300 font-semibold' : 'bg-slate-50/70 hover:bg-slate-100 text-slate-600 border-slate-200/80'"
+            class="px-3 py-1.5 rounded-xl text-xs border flex items-center gap-1.5 cursor-pointer transition-colors">
+      <mat-icon class="text-[15px] text-amber-600">payments</mat-icon>
+      <span>Büyük Bütçeliler (&gt;50k ₺)</span>
+      @if (orders.showHighValue()) {
+        <mat-icon class="text-[14px]">close</mat-icon>
+      }
+    </button>
+
+    <button type="button" (click)="orders.showOnlyForeignCurrency.set(!orders.showOnlyForeignCurrency())"
+            [class]="orders.showOnlyForeignCurrency() ? 'bg-indigo-50 text-indigo-800 border-indigo-300 font-semibold' : 'bg-slate-50/70 hover:bg-slate-100 text-slate-600 border-slate-200/80'"
+            class="px-3 py-1.5 rounded-xl text-xs border flex items-center gap-1.5 cursor-pointer transition-colors">
+      <mat-icon class="text-[15px] text-indigo-600">language</mat-icon>
+      <span>Dövizli Sözleşmeler</span>
+      @if (orders.showOnlyForeignCurrency()) {
+        <mat-icon class="text-[14px]">close</mat-icon>
+      }
+    </button>
+
+    @if (orders.showOnlyLate() || orders.showHighValue() || orders.showOnlyForeignCurrency()) {
+      <button type="button" (click)="orders.clearSmartFilters()"
+              class="px-3 py-1.5 rounded-xl text-xs bg-slate-900 hover:bg-slate-800 text-white font-semibold flex items-center gap-1 cursor-pointer transition-colors">
+        <mat-icon class="text-[14px]">filter_alt_off</mat-icon>
+        <span>Temizle</span>
+      </button>
+    }
+  </div>
+
+  <div class="flex flex-col xl:flex-row gap-3 items-stretch xl:items-center justify-between pt-3 border-t border-slate-100">
+    <div class="flex-1 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+      <div class="relative flex items-center">
+        <mat-icon class="absolute left-3 text-slate-400 text-[18px]">search</mat-icon>
+        <input [value]="orders.searchQuery()" (input)="orders.searchQuery.set($any($event.target).value)"
+               type="text" placeholder="Sipariş no, tedarikçi, ürün veya kod ara..."
+               class="w-full pl-9 pr-3.5 py-2 rounded-xl border border-slate-200 bg-slate-50/70 text-slate-800 text-xs focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15 transition-all">
+      </div>
+
+      <div class="relative min-w-0">
+        <input type="text"
+               [value]="orders.showHomeCariDropdown() ? orders.homeCariSearchQuery() : (orders.selectedCariFilter() === 'ALL' ? 'Tüm Tedarikçiler' : store.getCariName(orders.selectedCariFilter()))"
+               (input)="orders.homeCariSearchQuery.set($any($event.target).value); orders.showHomeCariDropdown.set(true)"
+               (focus)="orders.showHomeCariDropdown.set(true); orders.homeCariSearchQuery.set('')"
+               placeholder="Tedarikçi ara..."
+               class="w-full px-3 py-2 pr-8 rounded-xl border border-slate-200 bg-slate-50/70 text-slate-800 text-xs focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
+
+        <button type="button" (click)="orders.showHomeCariDropdown.set(!orders.showHomeCariDropdown())" aria-label="Tedarikçi listesi"
+                class="absolute right-2 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 flex items-center justify-center cursor-pointer">
+          <mat-icon class="text-[16px] transition-transform duration-200" [class.rotate-180]="orders.showHomeCariDropdown()">keyboard_arrow_down</mat-icon>
+        </button>
+
+        @if (orders.showHomeCariDropdown()) {
+          <div class="fixed inset-0 z-10" (click)="orders.showHomeCariDropdown.set(false)"></div>
+          <ul class="absolute z-25 left-0 right-0 top-full mt-1.5 max-h-56 overflow-y-auto bg-white border border-slate-200 rounded-xl shadow-lg divide-y divide-slate-100 w-full min-w-[220px]">
+            <li (mousedown)="orders.setHomeCariFilter('ALL')"
+                class="px-3 py-2 text-xs hover:bg-slate-50 cursor-pointer transition-colors flex items-center justify-between"
+                [class.bg-emerald-50/60]="orders.selectedCariFilter() === 'ALL'"
+                [class.font-semibold]="orders.selectedCariFilter() === 'ALL'">
+              <span>Tüm Tedarikçiler</span>
+              @if (orders.selectedCariFilter() === 'ALL') {
+                <mat-icon class="text-[15px] text-emerald-600">check</mat-icon>
+              }
+            </li>
+            @if (orders.homeFilteredCaris().length === 0) {
+              <li class="px-3 py-2 text-xs text-slate-400">Sonuç bulunamadı.</li>
+            } @else {
+              @for (c of orders.homeFilteredCaris(); track c.id) {
+                <li (mousedown)="orders.setHomeCariFilter(c.id)"
+                    class="px-3 py-2 text-xs hover:bg-slate-50 cursor-pointer text-slate-800 transition-colors flex items-center justify-between"
+                    [class.bg-emerald-50/60]="orders.selectedCariFilter() === c.id"
+                    [class.font-semibold]="orders.selectedCariFilter() === c.id">
+                  <span>{{ c.name }}</span>
+                  @if (orders.selectedCariFilter() === c.id) {
+                    <mat-icon class="text-[15px] text-emerald-600">check</mat-icon>
+                  }
+                </li>
+              }
+            }
+          </ul>
+        }
+      </div>
+
+      <select [value]="orders.selectedStatusFilter()" (change)="orders.selectedStatusFilter.set($any($event.target).value)"
+              class="w-full px-3 py-2 rounded-xl border border-slate-200 bg-slate-50/70 text-slate-800 text-xs focus:border-emerald-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-emerald-500/15">
+        <option value="ALL">Tüm Sevk Durumları</option>
+        <option value="Açık">Kabul Bekliyor / Açık</option>
+        <option value="Kısmi Teslim">Kısmi Sevk Edildi</option>
+        <option value="Tamamlandı">Kabul Tamamlandı</option>
+        <option value="İptal">İptal Edilmiş</option>
+      </select>
+    </div>
+
+    <div class="flex items-center justify-between sm:justify-end gap-2.5 shrink-0 flex-wrap">
+      <span class="text-xs text-slate-500 font-medium">
+        Aktif Sipariş: <strong class="text-emerald-700 font-mono font-bold tabular-nums">{{ orders.activeFilteredSiparisler().length }}</strong>
+      </span>
+
+      <button type="button" (click)="orders.exportPendingOrdersReport()"
+              class="py-2 px-3.5 bg-white hover:bg-slate-50 border border-slate-200 text-slate-700 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors"
+              title="Sevk bekleyen sipariş kalemlerini PDF raporu olarak indir">
+        <mat-icon class="text-[16px] text-rose-600">picture_as_pdf</mat-icon>
+        <span>Rapor Al (PDF)</span>
+      </button>
+
+      <button type="button" (click)="orderForm.openNewOrderModal()"
+              class="py-2 px-4 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-all shadow-xs">
+        <mat-icon class="text-[16px]">add</mat-icon>
+        <span>Yeni Sipariş</span>
+      </button>
+    </div>
+  </div>
+</div>

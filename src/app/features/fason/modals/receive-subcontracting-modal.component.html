@@ -1,0 +1,64 @@
+@if (fason.isReceiveModalOpen()) {
+  <div class="fixed inset-0 z-[110] bg-slate-950/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xl max-w-xl w-full flex flex-col max-h-[85vh] overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0">
+            <mat-icon class="text-[20px]">move_to_inbox</mat-icon>
+          </div>
+          <div class="text-left">
+            <h2 class="font-display font-bold text-base text-slate-900">Fason Teslim Alma</h2>
+            <p class="text-xs text-slate-500">Malzeme girişi ve kalite kontrol kaydı</p>
+          </div>
+        </div>
+        <button type="button" (click)="fason.isReceiveModalOpen.set(false)" aria-label="Kapat"
+                class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer">
+          <mat-icon class="text-[18px]">close</mat-icon>
+        </button>
+      </div>
+
+      <div class="p-6 flex flex-col gap-4 overflow-y-auto flex-1 bg-[#F8FAFC]" [formGroup]="fason.receiveSubcontractingForm">
+        <div class="flex flex-col gap-1.5 p-4 bg-emerald-50/60 border border-emerald-200/70 rounded-xl text-left">
+          <div class="text-[10px] font-semibold text-emerald-700 uppercase">İşlem Yapılan Malzeme</div>
+          <div class="text-sm font-bold text-slate-900">{{ fason.receivingWorkName() }}</div>
+          <div class="flex items-center justify-between mt-1.5 pt-2 border-t border-emerald-200/60 text-xs text-slate-600 font-mono tabular-nums">
+            <span>Kod: <strong class="text-slate-800">{{ fason.receivingWorkCode() }}</strong></span>
+            <span>Gönderilen: <strong class="text-slate-900">{{ fason.receivingWorkTotalQty() }} Adet</strong></span>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 text-left">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-[11px] font-semibold text-slate-600">Geliş Tarihi <span class="text-rose-500">*</span></label>
+            <input formControlName="receivedDate" type="date"
+                   class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono text-slate-900 focus:ring-2 focus:ring-emerald-500/15 focus:border-emerald-500 outline-none">
+          </div>
+
+          <div class="flex flex-col gap-1.5">
+            <label class="text-[11px] font-semibold text-slate-600">Gelen Miktar <span class="text-rose-500">*</span></label>
+            <input formControlName="receivedQty" type="number" min="1"
+                   class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono font-bold tabular-nums text-slate-900 focus:ring-2 focus:ring-emerald-500/15 focus:border-emerald-500 outline-none">
+            @if (fason.receiveSubcontractingForm.get('receivedQty')?.value && fason.receiveSubcontractingForm.get('receivedQty')?.value !== fason.receivingWorkTotalQty()) {
+              <span class="text-[11px] text-amber-700 font-medium">Uyarı: Gelen miktar gönderilenden farklı.</span>
+            }
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5 text-left">
+          <label class="text-[11px] font-semibold text-slate-600">Teslim Notları / Kalite Detayları</label>
+          <textarea formControlName="notes" rows="3" placeholder="Yüzey kalitesi, parça sağlamlığı, kaplama kontrolleri..."
+                    class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 outline-none focus:ring-2 focus:ring-emerald-500/15 focus:border-emerald-500 resize-none"></textarea>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/80 flex items-center justify-between gap-3 shrink-0">
+        <span class="text-xs text-slate-500">İlgili stoklar otomatik güncellenir.</span>
+        <button type="button" (click)="fason.confirmReceiveSubcontractingWork()"
+                class="px-5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold rounded-xl shadow-xs transition-all flex items-center gap-1.5 text-xs cursor-pointer shrink-0">
+          <mat-icon class="text-[16px]">done_all</mat-icon>
+          <span>Teslim Almayı Onayla</span>
+        </button>
+      </div>
+    </div>
+  </div>
+}

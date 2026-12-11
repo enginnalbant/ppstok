@@ -1,0 +1,86 @@
+<div class="space-y-4">
+  <!-- 5-LAYER MEMORY SUMMARY -->
+  <div class="grid grid-cols-2 md:grid-cols-5 gap-3">
+    <div class="bg-white border border-slate-200 rounded-xl p-3">
+      <div class="text-[11px] text-slate-500">Katman 1 · Terminoloji</div>
+      <div class="mt-1 text-xl font-bold font-mono tabular-nums text-slate-900">{{ pi.terminology().length }}</div>
+      <div class="text-[10.5px] text-emerald-700">Doğrulanmış kural</div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-xl p-3">
+      <div class="text-[11px] text-slate-500">Katman 2 · Ürün Bilgisi</div>
+      <div class="mt-1 text-xl font-bold font-mono tabular-nums text-slate-900">{{ pi.discoveredFamilies().length }}</div>
+      <div class="text-[10.5px] text-slate-500">Kimlik &amp; aile kalıbı</div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-xl p-3">
+      <div class="text-[11px] text-slate-500">Katman 3 · Sınıflandırma</div>
+      <div class="mt-1 text-xl font-bold font-mono tabular-nums text-emerald-700">{{ pi.verifiedExamples().length }}</div>
+      <div class="text-[10.5px] text-slate-500">VERIFIED örnek</div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-xl p-3">
+      <div class="text-[11px] text-slate-500">Katman 4 · İlişki Hafızası</div>
+      <div class="mt-1 text-xl font-bold font-mono tabular-nums text-slate-900">{{ pi.knowledgeEdges().length }}</div>
+      <div class="text-[10.5px] text-slate-500">Semantik bağ</div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-xl p-3">
+      <div class="text-[11px] text-slate-500">Reddedilen AI Önerileri</div>
+      <div class="mt-1 text-xl font-bold font-mono tabular-nums text-rose-600">{{ pi.rejectedKeys().length }}</div>
+      <div class="text-[10.5px] text-slate-500">Eğitimden izole</div>
+    </div>
+  </div>
+
+  <!-- ADD VERIFIED TERMINOLOGY -->
+  <section class="bg-white border border-slate-200 rounded-xl p-4 space-y-2.5">
+    <h3 class="text-sm font-semibold text-slate-900">Doğrulanmış Teknik Terminoloji Ekle (Katman 1)</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-6 gap-2">
+      <input type="text" [value]="newAlias()" (input)="newAlias.set($any($event.target).value)"
+             placeholder="İfade / kısaltma (örn: mercimek bas)" aria-label="Terminoloji ifadesi"
+             class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs">
+      <input type="text" [value]="newCanonical()" (input)="newCanonical.set($any($event.target).value)"
+             placeholder="Kanonik kavram (örn: Pan Head Screw)" aria-label="Kanonik kavram"
+             class="sm:col-span-2 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs">
+      <select [value]="newType()" (change)="newType.set($any($event.target).value)" aria-label="Semantik tip"
+              class="px-2 py-1.5 rounded-lg border border-slate-200 text-xs bg-white">
+        <option value="SUBTYPE">SUBTYPE</option>
+        <option value="IDENTITY">IDENTITY</option>
+        <option value="MATERIAL">MATERIAL</option>
+        <option value="SURFACE">SURFACE</option>
+      </select>
+      <button type="button" (click)="saveTerm()"
+              class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold cursor-pointer">
+        Doğrula &amp; Ekle
+      </button>
+    </div>
+  </section>
+
+  <!-- VERIFIED FEEDBACK LOG -->
+  <section class="bg-white border border-slate-200 rounded-xl p-4">
+    <h4 class="text-sm font-semibold text-slate-900 mb-2.5">Geri Bildirim Geçmişi (Doğrulanmış vs Reddedilen)</h4>
+    @if (pi.feedbackLog().length === 0) {
+      <p class="text-xs text-slate-500 py-4 text-center">Henüz kullanıcı geri bildirimi yok. Sınıflandırma Kuyruğu üzerinden onay veya düzeltme verdiğinizde burada görünür.</p>
+    } @else {
+      <table class="w-full text-left text-xs">
+        <thead>
+          <tr class="border-b border-slate-200 text-[11px] text-slate-500 uppercase">
+            <th class="py-2">Ürün</th>
+            <th class="py-2">Karar</th>
+            <th class="py-2">Önceki → Sonuç</th>
+            <th class="py-2">Gerekçe</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (fb of pi.feedbackLog(); track fb.id) {
+            <tr>
+              <td class="py-2 font-medium text-slate-900">{{ fb.productName }}</td>
+              <td class="py-2 font-mono text-[11px] font-semibold"
+                  [class]="fb.userDecision === 'REJECTED' ? 'text-rose-600' : 'text-emerald-700'">
+                {{ fb.userDecision }}
+              </td>
+              <td class="py-2 text-slate-600">{{ fb.originalCategory || '—' }} → {{ fb.correctedCategory || '—' }}</td>
+              <td class="py-2 text-slate-500">{{ fb.reason }}</td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    }
+  </section>
+</div>

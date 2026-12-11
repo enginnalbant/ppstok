@@ -1,0 +1,67 @@
+@if (planned.isPlannedModalOpen()) {
+  <div class="fixed inset-0 z-[110] bg-slate-950/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xl max-w-md w-full overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 bg-white flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 border border-indigo-200/70 text-indigo-600 flex items-center justify-center shrink-0">
+            <mat-icon class="!text-[19px] !w-5 !h-5">schedule</mat-icon>
+          </div>
+          <div class="min-w-0">
+            <h3 class="text-sm font-bold text-slate-900 truncate">
+              @if (planned.plannedModalMode() === 'Wizard') {
+                Talep Gruplama Sihirbazı · Adım {{ planned.wizardStep() }}
+              } @else {
+                {{ planned.editingPlanned() ? 'Sipariş Planını Düzenle' : 'Yeni Sipariş Planı' }}
+              }
+            </h3>
+            <p class="text-[11px] text-slate-500 truncate">Dönemsel satınalma projeksiyon kaydı</p>
+          </div>
+        </div>
+        <button type="button" (click)="planned.isPlannedModalOpen.set(false)" aria-label="Kapat"
+                class="w-8 h-8 rounded-xl border border-slate-200/80 bg-slate-50 hover:bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center cursor-pointer transition-colors">
+          <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">close</mat-icon>
+        </button>
+      </div>
+
+      <div class="p-6">
+        @if (planned.plannedModalMode() === 'Wizard') {
+          <app-planned-modal-wizard />
+        } @else {
+          <app-planned-modal-form />
+        }
+      </div>
+
+      <div class="px-6 py-3.5 border-t border-slate-100 flex justify-end gap-2.5 bg-slate-50/80">
+        @if (planned.plannedModalMode() === 'Wizard') {
+          @if (planned.wizardStep() > 1) {
+            <button type="button" (click)="planned.wizardStep.set(1)"
+                    class="px-4 py-2 border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 font-semibold rounded-xl text-xs cursor-pointer transition-colors">
+              Geri Dön
+            </button>
+          }
+          @if (planned.wizardStep() === 1) {
+            <button type="button" (click)="planned.wizardStep.set(2)"
+                    [disabled]="reqs.selectedRequisitionIds().length === 0"
+                    class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 disabled:opacity-45 text-white text-xs font-semibold shadow-sm cursor-pointer transition-all">
+              Seçilileri Grupla ve İlerle
+            </button>
+          } @else {
+            <button type="button" (click)="planned.createRequisitionList(planned.wizardListName())"
+                    class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-semibold shadow-sm cursor-pointer transition-all">
+              Planlama Kaydını Oluştur
+            </button>
+          }
+        } @else {
+          <button type="button" (click)="planned.isPlannedModalOpen.set(false)"
+                  class="px-4 py-2 border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 font-semibold rounded-xl text-xs cursor-pointer transition-colors">
+            Vazgeç
+          </button>
+          <button type="button" (click)="planned.savePlannedOrder()"
+                  class="px-5 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white text-xs font-semibold shadow-sm cursor-pointer transition-all">
+            Planı Kaydet
+          </button>
+        }
+      </div>
+    </div>
+  </div>
+}

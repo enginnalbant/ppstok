@@ -1,0 +1,134 @@
+<div class="flex flex-col gap-4">
+  <app-inv-products-top
+    [totalIn]="movementSummary().totalIn"
+    [totalOut]="movementSummary().totalOut"
+    [totalMovements]="movementSummary().totalMovements" />
+
+  <!-- PASTEL ACTION PILLS, COLUMN CUSTOMIZER & VIEW BAR -->
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex flex-wrap items-center gap-1.5">
+      <button type="button" (click)="movements.openStokHareketiModal('Giriş')"
+              class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white shadow-xs transition-all cursor-pointer flex items-center gap-1.5 whitespace-nowrap">
+        <mat-icon class="text-[15px]">add_circle_outline</mat-icon>
+        <span>Yeni Stok Hareketi</span>
+      </button>
+      <button type="button" (click)="bulkCount.openBulkCountModal()"
+              class="px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-amber-200 bg-amber-50/90 hover:bg-amber-100/80 text-amber-900 transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap">
+        <mat-icon class="text-[15px] text-amber-600">fact_check</mat-icon>
+        <span>Toplu Sayım</span>
+      </button>
+      <button type="button" (click)="host()?.openBulkImportModal?.('stok')"
+              class="px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-violet-200 bg-violet-50/90 hover:bg-violet-100/80 text-violet-900 transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap">
+        <mat-icon class="text-[15px] text-violet-600">cloud_upload</mat-icon>
+        <span>Toplu Yükle</span>
+      </button>
+      <button type="button" (click)="dash.setSubView('stock')"
+              class="px-2.5 py-1.5 text-xs font-semibold rounded-xl border border-sky-200 bg-sky-50/90 hover:bg-sky-100/80 text-sky-900 transition-colors cursor-pointer flex items-center gap-1 whitespace-nowrap">
+        <mat-icon class="text-[15px] text-sky-600">qr_code_scanner</mat-icon>
+        <span>Barkod Okut</span>
+      </button>
+    </div>
+
+    <div class="flex flex-wrap items-center gap-1.5 relative">
+      @if (inv.selectedStockIds().length > 0) {
+        <button type="button" (click)="inv.isBulkTaggingModalOpen.set(true)"
+                class="px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-indigo-600 text-white cursor-pointer whitespace-nowrap">
+          Toplu Etiketle ({{ inv.selectedStockIds().length }})
+        </button>
+      }
+      <button type="button" (click)="showMovementsStrip.set(!showMovementsStrip())"
+              [class.bg-emerald-50]="showMovementsStrip()" [class.border-emerald-200]="showMovementsStrip()" [class.text-emerald-800]="showMovementsStrip()"
+              [class.bg-white]="!showMovementsStrip()" [class.border-slate-200]="!showMovementsStrip()" [class.text-slate-600]="!showMovementsStrip()"
+              class="px-2.5 py-1.5 text-xs font-medium rounded-xl border hover:bg-slate-50 cursor-pointer flex items-center gap-1 whitespace-nowrap">
+        <mat-icon class="text-[14px]">{{ showMovementsStrip() ? 'visibility_off' : 'visibility' }}</mat-icon>
+        <span>{{ showMovementsStrip() ? 'Hareketi Gizle' : 'Hareketi Göster' }}</span>
+      </button>
+      <button type="button" (click)="showColumnsMenu.set(!showColumnsMenu())"
+              class="px-2.5 py-1.5 text-xs font-medium rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer flex items-center gap-1 whitespace-nowrap">
+        <mat-icon class="text-[15px]">view_column</mat-icon>
+        <span>Sütunlar</span>
+      </button>
+      @if (showColumnsMenu()) {
+        <div class="absolute right-0 top-10 z-30 w-48 rounded-2xl border border-slate-200 bg-white shadow-lg p-3 flex flex-col gap-2 text-xs">
+          <div class="text-[10px] font-semibold uppercase tracking-wide text-slate-400">Görünür Sütunlar</div>
+          <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" [checked]="visibleCols().barcode" (change)="toggleCol('barcode')"><span>Barkod</span></label>
+          <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" [checked]="visibleCols().category" (change)="toggleCol('category')"><span>Kategori</span></label>
+          <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" [checked]="visibleCols().flow" (change)="toggleCol('flow')"><span>Gelen / Giden</span></label>
+          <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" [checked]="visibleCols().safety" (change)="toggleCol('safety')"><span>Emniyet Stoğu</span></label>
+          <label class="flex items-center gap-2 cursor-pointer"><input type="checkbox" [checked]="visibleCols().value" (change)="toggleCol('value')"><span>Birim Değer</span></label>
+        </div>
+      }
+      <div class="flex items-center p-0.5 rounded-xl border border-slate-200 bg-slate-100/80">
+        <button type="button" (click)="dash.productsViewMode.set('table')"
+                [class.bg-white]="dash.productsViewMode() === 'table'" [class.text-slate-950]="dash.productsViewMode() === 'table'"
+                [class.shadow-xs]="dash.productsViewMode() === 'table'" [class.text-slate-500]="dash.productsViewMode() !== 'table'"
+                class="px-2.5 py-1 text-xs font-semibold rounded-lg cursor-pointer flex items-center gap-1">
+          <mat-icon class="text-[15px]">table_rows</mat-icon><span>Tablo</span>
+        </button>
+        <button type="button" (click)="dash.productsViewMode.set('cards')"
+                [class.bg-white]="dash.productsViewMode() === 'cards'" [class.text-slate-950]="dash.productsViewMode() === 'cards'"
+                [class.shadow-xs]="dash.productsViewMode() === 'cards'" [class.text-slate-500]="dash.productsViewMode() !== 'cards'"
+                class="px-2.5 py-1 text-xs font-semibold rounded-lg cursor-pointer flex items-center gap-1">
+          <mat-icon class="text-[15px]">grid_view</mat-icon><span>Kartlar</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMPACT INLINE FILTER BAR -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 p-3.5 rounded-2xl border border-slate-200/80 bg-white shadow-2xs">
+    <div class="lg:col-span-3">
+      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Kategori</label>
+      <select [ngModel]="dash.selectedCategoryFilter()" (ngModelChange)="dash.selectedCategoryFilter.set($event)"
+              class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+        <option value="all">Tüm Kategoriler</option>
+        @for (cat of engine.categories(); track cat.id) { <option [value]="cat.name">{{ cat.pathString }}</option> }
+      </select>
+    </div>
+    <div class="lg:col-span-3">
+      <label class="block text-[11px] font-semibold text-slate-500 mb-1">Stok Durumu</label>
+      <select [ngModel]="dash.selectedStatusFilter()" (ngModelChange)="dash.selectedStatusFilter.set($event)"
+              class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+        <option value="all">Tüm Durumlar</option>
+        <option value="out">Tükendi</option>
+        <option value="critical">Kritik</option>
+        <option value="warning">Uyarı</option>
+        <option value="healthy">Sağlıklı</option>
+        <option value="excess">Fazla Stok</option>
+      </select>
+    </div>
+    <div class="lg:col-span-4 flex items-end gap-2">
+      <div class="flex-1">
+        <label class="block text-[11px] font-semibold text-slate-500 mb-1">Sıralama</label>
+        <select [ngModel]="dash.productSortBy()" (ngModelChange)="dash.productSortBy.set($event)"
+                class="w-full px-2.5 py-2 text-xs rounded-xl border border-slate-200 bg-slate-50/50 text-slate-900">
+          <option value="name">Ürün Adı</option>
+          <option value="code">Stok Kodu</option>
+          <option value="stock">Mevcut Stok</option>
+          <option value="safety">Emniyet Stoğu</option>
+        </select>
+      </div>
+      <button type="button" (click)="toggleSortDir()" class="px-3 py-2 text-xs font-medium rounded-xl border border-slate-200 bg-slate-50 hover:bg-slate-100 cursor-pointer whitespace-nowrap">
+        {{ dash.productSortDir() === 'asc' ? '↑ Artan' : '↓ Azalan' }}
+      </button>
+    </div>
+    <div class="lg:col-span-2 flex items-end justify-between lg:justify-end gap-2.5 py-1 text-xs text-slate-600">
+      <label class="flex items-center gap-1.5 cursor-pointer select-none">
+        <input type="checkbox" [checked]="dash.includeArchived()" (change)="dash.includeArchived.set($any($event.target).checked)"><span>Arşiv</span>
+      </label>
+      <span class="px-2.5 py-1 rounded-full bg-slate-100 border border-slate-200 font-mono tabular-nums font-semibold text-slate-800 whitespace-nowrap">
+        {{ dash.filteredProducts().length }} ürün
+      </span>
+    </div>
+  </div>
+
+  @if (dash.productsViewMode() === 'cards') {
+    <app-inv-product-cards [host]="host()" />
+  } @else {
+    <app-stoklar-table [host]="host()" [cols]="visibleCols()" />
+  }
+
+  @if (showMovementsStrip()) {
+    <app-inv-unified-movements-strip />
+  }
+</div>

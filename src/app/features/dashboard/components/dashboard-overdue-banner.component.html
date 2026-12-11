@@ -1,0 +1,86 @@
+<!-- TAKİP HATIRLATICILARI -->
+<section class="rounded-2xl border border-amber-200/80 bg-gradient-to-r from-amber-50/90 via-orange-50/40 to-amber-50/80 px-4 py-3 flex flex-col gap-3">
+  <div class="flex flex-wrap items-center justify-between gap-2.5">
+    <div class="flex flex-wrap items-center gap-2">
+      <div class="flex items-center gap-1.5 text-amber-900 font-bold text-xs">
+        <mat-icon class="text-[17px] text-amber-600">warning_amber</mat-icon>
+        <span>Takip Hatırlatıcıları</span>
+      </div>
+
+      @if (allReminders().length > 0) {
+        <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-100 text-amber-800 border border-amber-200/80">
+          {{ allReminders().length }} Bekleyen
+        </span>
+        @if (criticalReminderCount() > 0) {
+          <span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-rose-50 text-rose-700 border border-rose-200">
+            {{ criticalReminderCount() }} Kritik Gecikme
+          </span>
+        }
+
+        <div class="inline-flex items-center gap-1 ml-1">
+          <button type="button" (click)="reminderFilter.set('all')"
+                  [class.bg-white]="reminderFilter() === 'all'"
+                  [class.shadow-2xs]="reminderFilter() === 'all'"
+                  class="px-2 py-0.5 rounded-lg text-[10px] font-medium text-amber-900 hover:bg-white/70 cursor-pointer">Tümü ({{ allReminders().length }})</button>
+          <button type="button" (click)="reminderFilter.set('critical')"
+                  [class.bg-white]="reminderFilter() === 'critical'"
+                  [class.shadow-2xs]="reminderFilter() === 'critical'"
+                  class="px-2 py-0.5 rounded-lg text-[10px] font-medium text-amber-900 hover:bg-white/70 cursor-pointer">Kritik ({{ criticalReminderCount() }})</button>
+          <button type="button" (click)="reminderFilter.set('shipment')"
+                  [class.bg-white]="reminderFilter() === 'shipment'"
+                  [class.shadow-2xs]="reminderFilter() === 'shipment'"
+                  class="px-2 py-0.5 rounded-lg text-[10px] font-medium text-amber-900 hover:bg-white/70 cursor-pointer">Yolda ({{ shipments.overdueShipments().length }})</button>
+          <button type="button" (click)="reminderFilter.set('fason')"
+                  [class.bg-white]="reminderFilter() === 'fason'"
+                  [class.shadow-2xs]="reminderFilter() === 'fason'"
+                  class="px-2 py-0.5 rounded-lg text-[10px] font-medium text-amber-900 hover:bg-white/70 cursor-pointer">Fason ({{ dashboard.overdueSubcontractingWorks().length }})</button>
+        </div>
+      } @else {
+        <span class="text-[11px] text-amber-800/80">Gecikmiş sevkiyat veya atölye takibi bulunmuyor.</span>
+      }
+    </div>
+
+    <div class="flex items-center gap-2 ml-auto">
+      @if (visibleReminders().length > 0) {
+        <button type="button" (click)="markAllRemindersDelivered()"
+                class="px-2.5 py-1 rounded-lg bg-white/90 border border-amber-200 text-amber-900 text-[11px] font-semibold hover:bg-amber-100 cursor-pointer flex items-center gap-1">
+          <mat-icon class="text-[13px]">done_all</mat-icon>
+          <span>Tümünü Onayla</span>
+        </button>
+      }
+      <button type="button" (click)="openAllShipments()"
+              class="text-[11px] font-semibold text-amber-900 hover:underline cursor-pointer flex items-center gap-0.5">
+        <span>Tümü Gör ({{ allReminders().length }})</span>
+        <mat-icon class="text-[14px]">arrow_forward</mat-icon>
+      </button>
+    </div>
+  </div>
+
+  @if (visibleReminders().length > 0) {
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5">
+      @for (card of visibleReminders().slice(0, 6); track card.id) {
+        <div class="bg-white/95 rounded-xl border border-amber-200/80 px-3 py-2.5 flex items-center justify-between gap-2.5 shadow-2xs">
+          <div class="flex items-center gap-2.5 min-w-0">
+            <span class="w-7 h-7 rounded-lg bg-amber-50 border border-amber-200/70 text-amber-700 flex items-center justify-center shrink-0">
+              <mat-icon class="text-[15px]">{{ card.kind === 'shipment' ? 'local_shipping' : 'precision_manufacturing' }}</mat-icon>
+            </span>
+            <div class="min-w-0">
+              <div class="text-[11px] font-semibold text-slate-900 truncate">{{ card.title }}</div>
+              <div class="text-[10px] text-slate-500 truncate">
+                {{ card.subtitle }}
+                <span [class.text-rose-600]="card.isCritical" [class.text-amber-700]="!card.isCritical" class="font-semibold ml-1">[{{ card.severityLabel }}]</span>
+              </div>
+            </div>
+          </div>
+          <button type="button" (click)="markReminderDelivered(card)"
+                  class="px-2.5 py-1 rounded-lg bg-amber-100/80 hover:bg-amber-200/80 text-amber-900 text-[10px] font-semibold whitespace-nowrap shrink-0 cursor-pointer flex items-center gap-1">
+            <mat-icon class="text-[12px]">check</mat-icon>
+            <span>Teslim Edildi</span>
+          </button>
+        </div>
+      }
+    </div>
+  }
+</section>
+
+<app-dashboard-kpi-strip />

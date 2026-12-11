@@ -1,0 +1,78 @@
+<div class="overflow-x-auto rounded-xl border border-slate-200/80 bg-white custom-scrollbar">
+  <table class="w-full text-xs text-left border-collapse">
+    <thead>
+      <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] text-slate-500 font-semibold whitespace-nowrap">
+        <th class="py-2.5 px-3 w-8"><input type="checkbox" (change)="inv.toggleAllStocks($event)" aria-label="Tümünü seç"></th>
+        <th class="py-2.5 px-3">Kod / SKU</th>
+        <th class="py-2.5 px-3">Ürün Tanımı</th>
+        @if (cols().barcode) { <th class="py-2.5 px-2.5">Barkod</th> }
+        @if (cols().category) { <th class="py-2.5 px-2.5">Kategori</th> }
+        <th class="py-2.5 px-2.5 text-right">Mevcut</th>
+        <th class="py-2.5 px-2.5 text-right">Kullanılabilir</th>
+        @if (cols().flow) { <th class="py-2.5 px-2.5 text-right">Gelen / Giden</th> }
+        @if (cols().safety) { <th class="py-2.5 px-2.5 text-right">Emniyet</th> }
+        @if (cols().value) { <th class="py-2.5 px-2.5 text-right">Birim Maliyet</th> }
+        <th class="py-2.5 px-2.5">Durum</th>
+        <th class="py-2.5 px-3 text-right">İşlemler</th>
+      </tr>
+    </thead>
+    <tbody class="divide-y divide-slate-100">
+      @for (st of pagedStoklar(); track st.id) {
+        @let sum = summaryFor(st);
+        @let flow = flowFor(st.productCode);
+        @let hm = healthMeta(st);
+        <tr (click)="dash.openInspect(st.id)"
+            class="hover:bg-slate-50/80 transition-colors cursor-pointer">
+          <td class="py-2.5 px-3" (click)="$event.stopPropagation()">
+            <input type="checkbox" [checked]="inv.selectedStockIds().includes(st.id)" (change)="inv.toggleStockSelection(st.id)" [attr.aria-label]="st.productName">
+          </td>
+          <td class="py-2.5 px-3 font-mono font-semibold text-slate-700 whitespace-nowrap">
+            <div>{{ st.productCode || '-' }}</div>
+            @if (st.sku) { <div class="text-[10px] text-slate-400">{{ st.sku }}</div> }
+          </td>
+          <td class="py-2.5 px-3 max-w-[230px]">
+            <div class="font-semibold text-slate-900 truncate" [title]="st.productName">{{ st.productName }}</div>
+            @if (st.notes) { <div class="text-[11px] text-slate-400 truncate" [title]="st.notes">{{ st.notes }}</div> }
+          </td>
+          @if (cols().barcode) { <td class="py-2.5 px-2.5 font-mono text-[11px] text-slate-500 whitespace-nowrap">{{ st.barcode || '-' }}</td> }
+          @if (cols().category) { <td class="py-2.5 px-2.5 text-slate-600 whitespace-nowrap">{{ st.category || 'Genel' }}</td> }
+          <td class="py-2.5 px-2.5 text-right font-mono tabular-nums font-bold text-slate-900 whitespace-nowrap">{{ (sum?.onHand ?? st.initialQty) | number }} {{ st.unit }}</td>
+          <td class="py-2.5 px-2.5 text-right font-mono tabular-nums text-slate-700 whitespace-nowrap">{{ (sum?.available ?? st.initialQty) | number }} {{ st.unit }}</td>
+          @if (cols().flow) {
+            <td class="py-2.5 px-2.5 text-right font-mono tabular-nums whitespace-nowrap">
+              <span class="text-emerald-600 font-semibold">+{{ flow.incomingQty | number }}</span>
+              <span class="text-slate-300 mx-1">/</span>
+              <span class="text-rose-600 font-semibold">-{{ flow.outgoingQty | number }}</span>
+            </td>
+          }
+          @if (cols().safety) { <td class="py-2.5 px-2.5 text-right font-mono tabular-nums text-slate-600 whitespace-nowrap">{{ st.safetyStock | number }}</td> }
+          @if (cols().value) { <td class="py-2.5 px-2.5 text-right font-mono tabular-nums text-slate-600 whitespace-nowrap">{{ st.purchasePrice ? ((st.purchasePrice | number:'1.0-2') + ' ₺') : '-' }}</td> }
+          <td class="py-2.5 px-2.5 whitespace-nowrap">
+            <span [class]="'inline-flex px-2 py-0.5 rounded-full text-[10.5px] font-semibold ' + hm.pillClass">{{ hm.label }}</span>
+          </td>
+          <td class="py-2.5 px-3 text-right whitespace-nowrap" (click)="$event.stopPropagation()">
+            <div class="inline-flex items-center justify-end gap-1">
+              <button type="button" (click)="startMovement(st, $event)" title="Bu ürün için yeni fiş / hareket başlat"
+                      class="px-2.5 py-0.5 text-[11px] font-semibold text-slate-700 border border-slate-200 bg-white hover:bg-emerald-50 hover:border-emerald-200 hover:text-emerald-700 rounded-lg cursor-pointer">+ Fiş</button>
+              <button type="button" (click)="movements.viewStokHareketleri(st, $event)" title="Hareket Geçmişi"
+                      class="p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-800 rounded-lg cursor-pointer"><mat-icon class="text-[16px]">trending_up</mat-icon></button>
+              <button type="button" (click)="inv.openEditStokModal(st, $event)" title="Kartı Düzenle"
+                      class="p-1 text-slate-500 hover:bg-slate-100 hover:text-slate-800 rounded-lg cursor-pointer"><mat-icon class="text-[16px]">edit</mat-icon></button>
+              <button type="button" (click)="inv.deleteStok(st.id, $event)" title="Kartı Sil"
+                      class="p-1 text-rose-500 hover:bg-rose-50 hover:text-rose-700 rounded-lg cursor-pointer"><mat-icon class="text-[16px]">delete</mat-icon></button>
+            </div>
+          </td>
+        </tr>
+      }
+      @if (dash.filteredProducts().length === 0) {
+        <tr><td colspan="12" class="py-12 text-center text-slate-400">Eşleşen envanter ürünü bulunmuyor.</td></tr>
+      }
+    </tbody>
+  </table>
+  @if (pagedStoklar().length < dash.filteredProducts().length) {
+    <div class="px-4 py-2.5 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+      <span class="font-mono tabular-nums">{{ pagedStoklar().length }} / {{ dash.filteredProducts().length }} ürün gösteriliyor</span>
+      <button type="button" (click)="showMore()" class="px-3 py-1 font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-800 cursor-pointer">Daha Fazla Göster (+48)</button>
+    </div>
+  }
+</div>

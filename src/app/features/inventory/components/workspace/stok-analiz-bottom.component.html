@@ -1,0 +1,63 @@
+<div [class.ring-2]="activeTemplate() === 'eoq' || activeTemplate() === 'rop' || activeTemplate() === 'lead_time'"
+     [class.ring-emerald-400]="activeTemplate() === 'eoq' || activeTemplate() === 'rop' || activeTemplate() === 'lead_time'"
+     class="rounded-2xl border border-slate-200/80 bg-white p-4 md:p-5 shadow-xs flex flex-col gap-3 h-full">
+  <div class="flex items-center justify-between gap-2">
+    <h3 class="text-sm md:text-base font-bold text-slate-900">Öngörülen Tedarik & Sipariş Önerileri (EOQ & ROP)</h3>
+    <button type="button" (click)="openPlanning()" class="text-xs font-semibold text-emerald-700 hover:underline cursor-pointer shrink-0">
+      Planlamaya Geç →
+    </button>
+  </div>
+
+  @if (rows().length === 0) {
+    <div class="rounded-xl border border-dashed border-slate-200 bg-slate-50/60 py-10 text-center text-xs text-slate-500">
+      Seçili filtre veya şablon için bekleyen acil sipariş önerisi bulunmuyor.
+    </div>
+  } @else {
+    <div class="overflow-x-auto">
+      <table class="w-full min-w-[540px] sm:min-w-0 text-left border-collapse">
+        <thead>
+          <tr class="border-b border-slate-200 text-[10px] font-semibold text-slate-500 uppercase tracking-wide">
+            <th class="py-2 pr-2">Ürün / Kod</th>
+            <th class="py-2 px-1.5">Analiz</th>
+            <th class="py-2 px-1">Mevcut</th>
+            <th class="py-2 px-1">ROP</th>
+            <th class="py-2 px-1.5">EOQ</th>
+            <th class="py-2 px-1.5">Risk</th>
+            <th class="py-2 px-1 hidden xl:table-cell">Trend</th>
+            <th class="py-2 pl-1.5 text-right">Aksiyon</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100 text-[11px]">
+          @for (row of rows(); track row.partId) {
+            <tr class="hover:bg-slate-50/80 transition-colors">
+              <td class="py-2.5 pr-2">
+                <button type="button" (click)="dash.openInspect(row.partId)"
+                        class="text-left hover:text-emerald-700 cursor-pointer block max-w-[130px] truncate font-semibold text-slate-900">
+                  <span class="font-mono text-slate-500">{{ row.productCode }}</span> · {{ row.productName }}
+                </button>
+              </td>
+              <td class="py-2.5 px-1.5 text-slate-600 max-w-[85px] truncate">{{ row.analysisType }}</td>
+              <td class="py-2.5 px-1 font-mono tabular-nums text-slate-800 whitespace-nowrap">{{ row.available | number }}</td>
+              <td class="py-2.5 px-1 font-mono tabular-nums text-slate-600 whitespace-nowrap">{{ row.safetyStock | number }}</td>
+              <td class="py-2.5 px-1.5 font-mono font-bold tabular-nums text-emerald-700 whitespace-nowrap">{{ row.recommendedEoq | number }} {{ row.unit }}</td>
+              <td class="py-2.5 px-1.5 whitespace-nowrap">
+                <span class="font-semibold" [class.text-rose-700]="row.isUrgent" [class.text-slate-700]="!row.isUrgent">{{ row.riskLabel }}</span>
+              </td>
+              <td class="py-2.5 px-1 hidden xl:table-cell">
+                <svg viewBox="0 0 60 20" class="w-10 h-4 shrink-0" fill="none" aria-hidden="true">
+                  <path [attr.d]="row.sparkPath" [attr.stroke]="row.sparkTone === 'indigo' ? '#6366f1' : '#f43f5e'" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </td>
+              <td class="py-2.5 pl-1.5 text-right">
+                <button type="button" (click)="dash.openInspect(row.partId)"
+                        class="px-2 py-1 rounded-lg border border-emerald-200 bg-emerald-50/70 hover:bg-emerald-100 text-[10px] font-semibold text-emerald-800 cursor-pointer whitespace-nowrap">
+                  Otomatize Et
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</div>

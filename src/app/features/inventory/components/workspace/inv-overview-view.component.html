@@ -1,0 +1,78 @@
+<div class="flex flex-col gap-5">
+  <!-- COMPACT LIVE WORKSPACE TOOLBAR -->
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
+      <span class="font-semibold text-slate-800">Canlı Envanter Özeti</span>
+      <span aria-hidden="true">·</span>
+      <span class="font-mono tabular-nums">{{ dash.lastRefreshedAt().slice(11, 19) }}</span>
+      <span aria-hidden="true">·</span>
+      <span>{{ dash.visibleWidgets().length }}/{{ dash.orderedWidgets().length }} aktif bileşen</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      @if (engine.isUsingDefaultStructure()) {
+        <button type="button" (click)="engine.initializeStarterStructure()" [disabled]="engine.busy()"
+                class="px-3 py-1.5 text-xs font-semibold rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white transition-colors cursor-pointer whitespace-nowrap shrink-0">
+          Başlangıç Depolarını Kaydet
+        </button>
+      }
+      <button type="button" (click)="dash.refreshDashboard()"
+              class="px-3 py-1.5 text-xs font-medium rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0">
+        <mat-icon class="text-sm">refresh</mat-icon>
+        <span>Yenile</span>
+      </button>
+      <button type="button" (click)="dash.isWidgetCustomizerOpen.set(!dash.isWidgetCustomizerOpen())"
+              [class.bg-slate-900]="dash.isWidgetCustomizerOpen()"
+              [class.text-white]="dash.isWidgetCustomizerOpen()"
+              [class.border-slate-900]="dash.isWidgetCustomizerOpen()"
+              class="px-3 py-1.5 text-xs font-medium rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 transition-colors cursor-pointer flex items-center gap-1.5 whitespace-nowrap shrink-0">
+        <mat-icon class="text-sm">widgets</mat-icon>
+        <span>Paneli Düzenle</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- MODULAR WIDGET CUSTOMIZER DRAWER -->
+  @if (dash.isWidgetCustomizerOpen()) {
+    <div class="rounded-2xl border border-slate-200 bg-slate-50/90 p-4 flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <span class="text-xs font-bold text-slate-900">Bileşen Görünürlüğü & Sıralaması (Anlık Uygulanır)</span>
+        <button type="button" (click)="dash.isWidgetCustomizerOpen.set(false)" class="text-xs text-slate-500 hover:text-slate-900 cursor-pointer">Kapat</button>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2">
+        @for (w of dash.orderedWidgets(); track w.id) {
+          <div class="px-3 py-2 rounded-xl border border-slate-200 bg-white flex items-center justify-between gap-2 text-xs">
+            <label class="flex items-center gap-2 cursor-pointer min-w-0">
+              <input type="checkbox" [checked]="w.visible" (change)="dash.toggleWidget(w.id)">
+              <span class="truncate font-medium text-slate-800">{{ w.title }}</span>
+            </label>
+            <div class="flex items-center gap-1 shrink-0">
+              <button type="button" (click)="dash.moveWidget(w.id, -1)" aria-label="Yukarı taşı" class="px-1.5 py-0.5 rounded border border-slate-200 hover:bg-slate-100 cursor-pointer">↑</button>
+              <button type="button" (click)="dash.moveWidget(w.id, 1)" aria-label="Aşağı taşı" class="px-1.5 py-0.5 rounded border border-slate-200 hover:bg-slate-100 cursor-pointer">↓</button>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  }
+
+  <!-- 1. 5-CARD EXECUTIVE KPI STRIP -->
+  @if (isWidgetVisible('overview_kpis')) {
+    <app-inv-overview-kpis />
+  }
+
+  <!-- 2. MIDDLE ASYMMETRIC BAND: HEALTH & 30-DAY VOLUME (8) + AI INSIGHTS (4) -->
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+    <div [class.lg:col-span-8]="isWidgetVisible('intelligence_alerts')"
+         [class.lg:col-span-12]="!isWidgetVisible('intelligence_alerts')">
+      <app-inv-overview-charts />
+    </div>
+    @if (isWidgetVisible('intelligence_alerts')) {
+      <div class="lg:col-span-4">
+        <app-inv-overview-insights />
+      </div>
+    }
+  </div>
+
+  <!-- 3. BOTTOM ASYMMETRIC BAND: CRITICAL FORECASTS & LIVE EVENT STREAM + SECONDARY CARDS -->
+  <app-inv-overview-panels />
+</div>

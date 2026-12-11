@@ -1,0 +1,52 @@
+<div class="p-3 rounded-lg border border-indigo-200 bg-white flex flex-col gap-2">
+  <div class="flex items-center justify-between">
+    <span class="text-xs font-semibold text-zinc-900">Toplu Markdown / Satır Listesi Yapıştır</span>
+    <span class="text-[11px] text-zinc-500 font-mono">Örn: - ST-101 x 5 · 8690001 | 12</span>
+  </div>
+  <textarea rows="3" [ngModel]="markdownInput()" (ngModelChange)="markdownInput.set($event)"
+            placeholder="- ST-101 x 5&#10;* 8690001 | 10&#10;1. Çelik Profil: 4"
+            class="w-full p-2 text-xs font-mono rounded-lg border border-zinc-200 focus:outline-none focus:border-indigo-500"></textarea>
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <button type="button" (click)="parseMarkdown()"
+            class="px-3 py-1.5 text-xs font-semibold rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white cursor-pointer">
+      Listeyi Çözümle
+    </button>
+    @if (stats(); as mr) {
+      <div class="flex flex-wrap items-center gap-2 text-[11px]">
+        <span class="text-emerald-700 font-semibold">Eşleşen: {{ mr.matchedCount }}</span>
+        @if (mr.ambiguousCount > 0) { <span class="text-amber-700 font-semibold">Belirsiz: {{ mr.ambiguousCount }}</span> }
+        @if (mr.unmatchedCount > 0) { <span class="text-rose-700 font-semibold">Bulunamadı: {{ mr.unmatchedCount }}</span> }
+        @if (mr.duplicateCount > 0) { <span class="text-zinc-600">Yinelenen: {{ mr.duplicateCount }}</span> }
+        @if (mr.invalidQtyCount > 0) { <span class="text-rose-700">Geçersiz Miktar: {{ mr.invalidQtyCount }}</span> }
+        @if (mr.matchedCount > 0) {
+          <button type="button" (click)="applyMatched()"
+                  class="px-2.5 py-1 rounded bg-emerald-600 hover:bg-emerald-700 text-white font-semibold cursor-pointer">
+            Eşleşenleri Ekle ({{ mr.matchedCount }})
+          </button>
+        }
+      </div>
+    }
+  </div>
+  @if (stats(); as mr) {
+    @if (mr.unmatchedCount + mr.ambiguousCount + mr.invalidQtyCount + mr.duplicateCount > 0) {
+      <div class="max-h-28 overflow-y-auto divide-y divide-zinc-100 border border-zinc-100 rounded text-[11px]">
+        @for (row of mr.rows; track $index) {
+          @if (row.status !== 'matched') {
+            <div class="px-2 py-1.5 flex flex-wrap items-center justify-between gap-2">
+              <span class="font-mono text-zinc-700">{{ row.rawLine }}</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="text-amber-700 font-medium">{{ row.message }}</span>
+                @for (cand of row.candidates || []; track cand.id) {
+                  <button type="button" (click)="resolveAmbiguous(cand, row.quantity)"
+                          class="px-1.5 py-0.5 rounded border border-indigo-200 bg-indigo-50 text-indigo-700 hover:bg-indigo-100 cursor-pointer">
+                    + {{ cand.productCode }}
+                  </button>
+                }
+              </div>
+            </div>
+          }
+        }
+      </div>
+    }
+  }
+</div>

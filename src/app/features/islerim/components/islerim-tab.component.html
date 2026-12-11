@@ -1,0 +1,60 @@
+<div class="flex flex-col gap-6 animate-in slide-in-from-bottom-2 duration-300">
+  <!-- SUB-NAVIGATION BAR (TABS) -->
+  <div class="flex items-center gap-2 border-b border-zinc-200 pb-4">
+    <button (click)="planning.islerimSubTab.set('dashboard')"
+            [class.bg-zinc-900]="planning.islerimSubTab() === 'dashboard'"
+            [class.text-white]="planning.islerimSubTab() === 'dashboard'"
+            [class.bg-zinc-100]="planning.islerimSubTab() !== 'dashboard'"
+            [class.text-zinc-700]="planning.islerimSubTab() !== 'dashboard'"
+            class="px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-xs">
+      <mat-icon class="text-sm">dashboard</mat-icon>
+      <span>Dashboard</span>
+    </button>
+
+    <button (click)="planning.islerimSubTab.set('planlama')"
+            [class.bg-zinc-900]="planning.islerimSubTab() === 'planlama'"
+            [class.text-white]="planning.islerimSubTab() === 'planlama'"
+            [class.bg-zinc-100]="planning.islerimSubTab() !== 'planlama'"
+            [class.text-zinc-700]="planning.islerimSubTab() !== 'planlama'"
+            class="px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-xs">
+      <mat-icon class="text-sm">next_plan</mat-icon>
+      <span>Planlama</span>
+    </button>
+
+    <button (click)="planning.islerimSubTab.set('sablonlar')"
+            [class.bg-zinc-900]="planning.islerimSubTab() === 'sablonlar'"
+            [class.text-white]="planning.islerimSubTab() === 'sablonlar'"
+            [class.bg-zinc-100]="planning.islerimSubTab() !== 'sablonlar'"
+            [class.text-zinc-700]="planning.islerimSubTab() !== 'sablonlar'"
+            class="px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-xs">
+      <mat-icon class="text-sm">assignment</mat-icon>
+      <span>Şablonlar</span>
+    </button>
+
+    <button (click)="planning.islerimSubTab.set('sevkiyatlar')"
+            [class.bg-zinc-900]="planning.islerimSubTab() === 'sevkiyatlar'"
+            [class.text-white]="planning.islerimSubTab() === 'sevkiyatlar'"
+            [class.bg-zinc-100]="planning.islerimSubTab() !== 'sevkiyatlar'"
+            [class.text-zinc-700]="planning.islerimSubTab() !== 'sevkiyatlar'"
+            class="px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer flex items-center gap-1.5 shadow-xs">
+      <mat-icon class="text-sm">local_shipping</mat-icon>
+      <span>Sevkiyatlar</span>
+    </button>
+  </div>
+
+  @if (planning.islerimSubTab() === 'dashboard') {
+    <app-islerim-dashboard />
+  }
+
+  @if (planning.islerimSubTab() === 'planlama') {
+    <app-islerim-planlama />
+  }
+
+  @if (planning.islerimSubTab() === 'sablonlar') {
+    <app-islerim-sablonlar />
+  }
+
+  @if (planning.islerimSubTab() === 'sevkiyatlar') {
+    <app-islerim-sevkiyatlar />
+  }
+</div>

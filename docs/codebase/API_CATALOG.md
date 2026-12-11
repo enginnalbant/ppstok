@@ -1,0 +1,129 @@
+# API & Integration Catalog
+
+> **Architecture Note:** This application is a client-side Angular SPA backed directly by Firebase Cloud Firestore and a local Rust/WASM compute engine. There is no custom HTTP backend server.
+
+## Rust / WASM FFI Exports (41)
+| Export Symbol | File | Lines | Signature |
+|---|---|---|---|
+| `wasm_compute_batch_financials` | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | L8-L25 | `pub unsafe extern "C" fn wasm_compute_batch_financials( packed_ptr: *const f64, item_count: usize, out_ptr: *mut f64, ) -> u32` |
+| `wasm_compute_fulfillment_pct` | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | L30-L42 | `pub unsafe extern "C" fn wasm_compute_fulfillment_pct( ordered_ptr: *const f64, received_ptr: *const f64, len: usize, ) -> u32` |
+| `wasm_classify_order_status` | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | L47-L70 | `pub unsafe extern "C" fn wasm_classify_order_status( cancelled: u32, is_closed: u32, marked_completed: u32, ordered_ptr: *const f64, received_ptr: *const f64, len: usize, ) -> u32` |
+| `wasm_compute_aggregate_fulfillment_ratio` | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | L75-L87 | `pub unsafe extern "C" fn wasm_compute_aggregate_fulfillment_ratio( ordered_ptr: *const f64, received_ptr: *const f64, len: usize, ) -> u32` |
+| `wasm_compute_trend_heights` | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | L92-L104 | `pub unsafe extern "C" fn wasm_compute_trend_heights( quantities_ptr: *const f64, out_ptr: *mut u32, len: usize, ) -> usize` |
+| `wasm_compute_recommended_reorder_qty` | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | L107-L112 | `pub extern "C" fn wasm_compute_recommended_reorder_qty( current_stock: f64, safety_stock: f64, ) -> f64` |
+| `wasm_compute_auto_reorder_batch` | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | L117-L129 | `pub unsafe extern "C" fn wasm_compute_auto_reorder_batch( packed_ptr: *const f64, sku_count: usize, out_ptr: *mut f64, ) -> usize` |
+| `wasm_compute_cari_reporting_summary` | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | L134-L158 | `pub unsafe extern "C" fn wasm_compute_cari_reporting_summary( debits_ptr: *const f64, credits_ptr: *const f64, flags_ptr: *const u8, len: usize, out_ptr: *mut f64, ) -> u32` |
+| `wasm_compute_vendor_summary` | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | L163-L191 | `pub unsafe extern "C" fn wasm_compute_vendor_summary( otifs_ptr: *const f64, delays_ptr: *const f64, spends_ptr: *const f64, len: usize, out_ptr: *mut f64, ) -> u32` |
+| `wasm_select_best_single_supplier` | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | L196-L220 | `pub unsafe extern "C" fn wasm_select_best_single_supplier( qtys_ptr: *const f64, fallbacks_ptr: *const f64, matrix_ptr: *const f64, item_count: usize, supplier_count: usize, ) -> i` |
+| `wasm_pi_result_ptr` | `rust/crates/siparis-wasm/src/ffi_intelligence.rs` | L26-L28 | `pub extern "C" fn wasm_pi_result_ptr() -> *const u8` |
+| `wasm_pi_result_len` | `rust/crates/siparis-wasm/src/ffi_intelligence.rs` | L31-L33 | `pub extern "C" fn wasm_pi_result_len() -> usize` |
+| `wasm_pi_analyze_product` | `rust/crates/siparis-wasm/src/ffi_intelligence.rs` | L45-L51 | `pub unsafe extern "C" fn wasm_pi_analyze_product(ptr: *const u8, len: usize) -> usize` |
+| `wasm_pi_classify_product` | `rust/crates/siparis-wasm/src/ffi_intelligence.rs` | L56-L66 | `pub unsafe extern "C" fn wasm_pi_classify_product(ptr: *const u8, len: usize) -> usize` |
+| `wasm_pi_run_evaluation` | `rust/crates/siparis-wasm/src/ffi_intelligence.rs` | L69-L72 | `pub extern "C" fn wasm_pi_run_evaluation() -> usize` |
+| `wasm_result_ptr` | `rust/crates/siparis-wasm/src/ffi_text.rs` | L22-L24 | `pub extern "C" fn wasm_result_ptr() -> *const u8` |
+| `wasm_result_len` | `rust/crates/siparis-wasm/src/ffi_text.rs` | L27-L29 | `pub extern "C" fn wasm_result_len() -> usize` |
+| `wasm_clean_turkish_mojibake` | `rust/crates/siparis-wasm/src/ffi_text.rs` | L41-L45 | `pub unsafe extern "C" fn wasm_clean_turkish_mojibake(ptr: *const u8, len: usize) -> usize` |
+| `wasm_normalize_turkish` | `rust/crates/siparis-wasm/src/ffi_text.rs` | L50-L54 | `pub unsafe extern "C" fn wasm_normalize_turkish(ptr: *const u8, len: usize) -> usize` |
+| `wasm_turkish_text_transform` | `rust/crates/siparis-wasm/src/ffi_text.rs` | L59-L68 | `pub unsafe extern "C" fn wasm_turkish_text_transform( ptr: *const u8, len: usize, mode: u32, ) -> usize` |
+| `wasm_compute_text_stats` | `rust/crates/siparis-wasm/src/ffi_text.rs` | L73-L82 | `pub unsafe extern "C" fn wasm_compute_text_stats(ptr: *const u8, len: usize, out_ptr: *mut u32)` |
+| `wasm_cari_abbreviation` | `rust/crates/siparis-wasm/src/ffi_text.rs` | L87-L91 | `pub unsafe extern "C" fn wasm_cari_abbreviation(ptr: *const u8, len: usize) -> usize` |
+| `wasm_classify_shipment_status` | `rust/crates/siparis-wasm/src/ffi_text.rs` | L96-L98 | `pub unsafe extern "C" fn wasm_classify_shipment_status(ptr: *const u8, len: usize) -> u32` |
+| `wasm_is_international_address` | `rust/crates/siparis-wasm/src/ffi_text.rs` | L103-L107 | `pub unsafe extern "C" fn wasm_is_international_address(ptr: *const u8, len: usize) -> u32` |
+| `wasm_detect_csv_delimiter` | `rust/crates/siparis-wasm/src/ffi_text.rs` | L112-L117 | `pub unsafe extern "C" fn wasm_detect_csv_delimiter(ptr: *const u8, len: usize) -> u32` |
+| `wasm_count_csv_fields` | `rust/crates/siparis-wasm/src/ffi_text.rs` | L122-L130 | `pub unsafe extern "C" fn wasm_count_csv_fields(ptr: *const u8, len: usize, delimiter: u32) -> u32` |
+| `wasm_alloc` | `rust/crates/siparis-wasm/src/lib.rs` | L19-L26 | `pub extern "C" fn wasm_alloc(len: usize) -> *mut u8` |
+| `wasm_dealloc` | `rust/crates/siparis-wasm/src/lib.rs` | L33-L41 | `pub unsafe extern "C" fn wasm_dealloc(ptr: *mut u8, len: usize)` |
+| `wasm_convert_to_try` | `rust/crates/siparis-wasm/src/lib.rs` | L44-L46 | `pub extern "C" fn wasm_convert_to_try(amount: f64, currency_code: u32) -> f64` |
+| `wasm_parse_safe_number` | `rust/crates/siparis-wasm/src/lib.rs` | L51-L60 | `pub unsafe extern "C" fn wasm_parse_safe_number(ptr: *const u8, len: usize, fallback: f64) -> f64` |
+| `wasm_compute_item_net_payable` | `rust/crates/siparis-wasm/src/lib.rs` | L63-L82 | `pub extern "C" fn wasm_compute_item_net_payable( quantity: f64, unit_price: f64, discount_rate: f64, vat_rate: f64, vat_including: u32, tevkifat_num: f64, tevkifat_den: f64, ) -> f` |
+| `wasm_compute_item_total_with_vat` | `rust/crates/siparis-wasm/src/lib.rs` | L85-L102 | `pub extern "C" fn wasm_compute_item_total_with_vat( quantity: f64, unit_price: f64, discount_rate: f64, vat_rate: f64, vat_including: u32, ) -> f64` |
+| `wasm_inventory_valuation` | `rust/crates/siparis-wasm/src/lib.rs` | L107-L118 | `pub unsafe extern "C" fn wasm_inventory_valuation( qty_ptr: *const f64, price_ptr: *const f64, len: usize, ) -> f64` |
+| `wasm_forecast_month` | `rust/crates/siparis-wasm/src/lib.rs` | L121-L133 | `pub extern "C" fn wasm_forecast_month(m0: f64, m1: f64, m2: f64, step: u32) -> f64` |
+| `wasm_compute_otif_score` | `rust/crates/siparis-wasm/src/lib.rs` | L136-L143 | `pub extern "C" fn wasm_compute_otif_score( on_time: u32, in_full: u32, total_deliveries: u32, total_items: u32, ) -> u32` |
+| `wasm_compute_avg_delay` | `rust/crates/siparis-wasm/src/lib.rs` | L146-L156 | `pub extern "C" fn wasm_compute_avg_delay( delayed_days_sum: i32, total_deliveries: u32, on_time_deliveries: u32, ) -> i32` |
+| `wasm_compute_vendor_grade` | `rust/crates/siparis-wasm/src/lib.rs` | L159-L161 | `pub extern "C" fn wasm_compute_vendor_grade(otif_score: u32) -> u32` |
+| `wasm_score_turkish_match` | `rust/crates/siparis-wasm/src/lib.rs` | L166-L181 | `pub unsafe extern "C" fn wasm_score_turkish_match( haystack_ptr: *const u8, haystack_len: usize, query_ptr: *const u8, query_len: usize, ) -> u32` |
+| `wasm_compute_running_balances` | `rust/crates/siparis-wasm/src/lib.rs` | L186-L209 | `pub unsafe extern "C" fn wasm_compute_running_balances( amounts_ptr: *const f64, dirs_ptr: *const u8, out_balances_ptr: *mut f64, out_summary_ptr: *mut f64, len: usize, ) -> u32` |
+| `wasm_mutabakat_diff` | `rust/crates/siparis-wasm/src/lib.rs` | L212-L214 | `pub extern "C" fn wasm_mutabakat_diff(our_balance: f64, supplier_balance: f64) -> f64` |
+| `wasm_is_mutabakat_matched` | `rust/crates/siparis-wasm/src/lib.rs` | L217-L222 | `pub extern "C" fn wasm_is_mutabakat_matched(our_balance: f64, supplier_balance: f64) -> u32` |
+
+## Firestore Data Streams & Mutations (72 methods on `Db`)
+- `Db.initData` (`src/app/core/database/db.service.ts`:L65)
+- `Db.destroyListeners` (`src/app/core/database/db.service.ts`:L74)
+- `Db.clearCollection` (`src/app/core/database/db.service.ts`:L80)
+- `Db.clearAllData` (`src/app/core/database/db.service.ts`:L84)
+- `Db.getCariler` (`src/app/core/database/db.service.ts`:L91)
+- `Db.getSiparisler` (`src/app/core/database/db.service.ts`:L92)
+- `Db.getStoklar` (`src/app/core/database/db.service.ts`:L93)
+- `Db.getPlannedOrders` (`src/app/core/database/db.service.ts`:L94)
+- `Db.getTalepler` (`src/app/core/database/db.service.ts`:L95)
+- `Db.getCariHareketleri` (`src/app/core/database/db.service.ts`:L96)
+- `Db.getFasonIsler` (`src/app/core/database/db.service.ts`:L97)
+- `Db.getMutabakatlar` (`src/app/core/database/db.service.ts`:L98)
+- `Db.getStokHareketleri` (`src/app/core/database/db.service.ts`:L99)
+- `Db.getStokSayimRaporlar` (`src/app/core/database/db.service.ts`:L100)
+- `Db.getCariFasonFiyatlar` (`src/app/core/database/db.service.ts`:L101)
+- `Db.getJobShipments` (`src/app/core/database/db.service.ts`:L102)
+- `Db.getSablonlar` (`src/app/core/database/db.service.ts`:L103)
+- `Db.getNotebooks` (`src/app/core/database/db.service.ts`:L104)
+- `Db.getNotes` (`src/app/core/database/db.service.ts`:L105)
+- `Db.getTodos` (`src/app/core/database/db.service.ts`:L106)
+- `Db.getEvents` (`src/app/core/database/db.service.ts`:L107)
+- `Db.getReminders` (`src/app/core/database/db.service.ts`:L108)
+- `Db.getBookmarks` (`src/app/core/database/db.service.ts`:L109)
+- `Db.saveCari` (`src/app/core/database/db.service.ts`:L112)
+- `Db.saveSiparis` (`src/app/core/database/db.service.ts`:L113)
+- `Db.saveStok` (`src/app/core/database/db.service.ts`:L114)
+- `Db.savePlannedOrder` (`src/app/core/database/db.service.ts`:L115)
+- `Db.saveTalep` (`src/app/core/database/db.service.ts`:L116)
+- `Db.saveCariHareketi` (`src/app/core/database/db.service.ts`:L117)
+- `Db.saveFasonIs` (`src/app/core/database/db.service.ts`:L118)
+- `Db.saveMutabakat` (`src/app/core/database/db.service.ts`:L119)
+- `Db.saveStokHareketi` (`src/app/core/database/db.service.ts`:L120)
+- `Db.saveStokSayimRapor` (`src/app/core/database/db.service.ts`:L121)
+- `Db.saveCariFasonFiyat` (`src/app/core/database/db.service.ts`:L122)
+- `Db.saveJobShipment` (`src/app/core/database/db.service.ts`:L123)
+- `Db.saveSablon` (`src/app/core/database/db.service.ts`:L124)
+- `Db.saveNotebook` (`src/app/core/database/db.service.ts`:L125)
+- `Db.saveNote` (`src/app/core/database/db.service.ts`:L126)
+- `Db.saveTodo` (`src/app/core/database/db.service.ts`:L127)
+- `Db.saveEvent` (`src/app/core/database/db.service.ts`:L128)
+- `Db.saveReminder` (`src/app/core/database/db.service.ts`:L129)
+- `Db.saveBookmark` (`src/app/core/database/db.service.ts`:L130)
+- `Db.saveCariler` (`src/app/core/database/db.service.ts`:L133)
+- `Db.saveSiparisler` (`src/app/core/database/db.service.ts`:L134)
+- `Db.saveStoklar` (`src/app/core/database/db.service.ts`:L135)
+- `Db.savePlannedOrders` (`src/app/core/database/db.service.ts`:L136)
+- `Db.saveTalepler` (`src/app/core/database/db.service.ts`:L137)
+- `Db.saveFasonIsler` (`src/app/core/database/db.service.ts`:L138)
+- `Db.saveCariHareketleri` (`src/app/core/database/db.service.ts`:L139)
+- `Db.saveMutabakatlar` (`src/app/core/database/db.service.ts`:L140)
+- `Db.saveStokHareketleri` (`src/app/core/database/db.service.ts`:L141)
+- `Db.saveCariFasonFiyatlar` (`src/app/core/database/db.service.ts`:L142)
+- `Db.saveJobShipments` (`src/app/core/database/db.service.ts`:L143)
+- `Db.deleteCari` (`src/app/core/database/db.service.ts`:L146)
+- `Db.deleteSiparis` (`src/app/core/database/db.service.ts`:L147)
+- `Db.deleteStok` (`src/app/core/database/db.service.ts`:L148)
+- `Db.deletePlannedOrder` (`src/app/core/database/db.service.ts`:L149)
+- `Db.deleteTalep` (`src/app/core/database/db.service.ts`:L150)
+- `Db.deleteTalepler` (`src/app/core/database/db.service.ts`:L151)
+- `Db.deleteCariHareketi` (`src/app/core/database/db.service.ts`:L152)
+- `Db.deleteFasonIs` (`src/app/core/database/db.service.ts`:L153)
+- `Db.deleteMutabakat` (`src/app/core/database/db.service.ts`:L154)
+- `Db.deleteStokHareketi` (`src/app/core/database/db.service.ts`:L155)
+- `Db.deleteCariFasonFiyat` (`src/app/core/database/db.service.ts`:L156)
+- `Db.deleteJobShipment` (`src/app/core/database/db.service.ts`:L157)
+- `Db.deleteSablon` (`src/app/core/database/db.service.ts`:L158)
+- `Db.deleteNotebook` (`src/app/core/database/db.service.ts`:L159)
+- `Db.deleteNote` (`src/app/core/database/db.service.ts`:L160)
+- `Db.deleteTodo` (`src/app/core/database/db.service.ts`:L161)
+- `Db.deleteEvent` (`src/app/core/database/db.service.ts`:L162)
+- `Db.deleteReminder` (`src/app/core/database/db.service.ts`:L163)
+- `Db.deleteBookmark` (`src/app/core/database/db.service.ts`:L164)
+
+## External HTTP / Fetch Calls (5)
+- `src/app/core/pdf/pdf-font.utils.ts`:L28 — `fetch(url)`
+- `src/app/core/wasm/wasm-engine.ts`:L35 — `fetch(wasmUrl)`
+- `src/app/features/ai-assistant/engines/ai-sse-client.utils.ts`:L28 — `fetch(url)`
+- `src/app/features/ai-assistant/engines/ai-sse-client.utils.ts`:L67 — `fetch(url)`
+- `src/app/features/tools/logic/text-transform.utils.ts`:L129 — `fetch(url)`

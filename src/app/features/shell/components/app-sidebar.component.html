@@ -1,0 +1,154 @@
+<aside [class]="'layer-sidebar flex flex-col justify-between shrink-0 transition-all duration-300 ease-out transform-gpu select-none ' +
+                 (ui.isMobileMenuOpen() ? 'fixed inset-0 z-[60] translate-y-0 opacity-100 overflow-y-auto' : (ui.isSidebarCollapsed() ? 'hidden lg:flex lg:sticky lg:top-0 lg:h-screen lg:w-[76px] lg:border-r lg:z-30' : 'hidden lg:flex lg:sticky lg:top-0 lg:h-screen lg:w-[262px] lg:border-r lg:z-30'))"
+       id="sidebar_container">
+
+  <div class="flex-1 flex flex-col min-h-0 overflow-y-auto custom-scrollbar p-3 gap-2.5">
+    <div class="lg:hidden flex items-center justify-between pb-1">
+      <span class="text-xs font-bold text-slate-500 uppercase tracking-wider px-1">Modül Menüsü</span>
+      <button type="button" (click)="ui.isMobileMenuOpen.set(false)" aria-label="Menüyü Kapat"
+              class="w-9 h-9 rounded-xl bg-white border border-slate-200 flex items-center justify-center text-slate-600 cursor-pointer">
+        <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">close</mat-icon>
+      </button>
+    </div>
+
+    <!-- BRAND CARD -->
+    <div [class]="ui.isSidebarCollapsed() ? 'p-2 flex flex-col items-center gap-2' : 'p-3 flex items-start justify-between gap-2'"
+         class="bg-white rounded-2xl border border-slate-200/80 shadow-xs transition-all">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-amber-300 via-orange-400 to-rose-400 p-2 shadow-sm shadow-orange-400/25 flex items-center justify-center shrink-0">
+          <svg viewBox="0 0 24 24" class="w-6 h-6" fill="none" aria-hidden="true">
+            <path d="M12 2.5L20 7v10l-8 4.5L4 17V7l8-4.5z" fill="white" fill-opacity="0.28" stroke="white" stroke-width="1.6" stroke-linejoin="round"/>
+            <path d="M12 2.5V12m0 0l8-5m-8 5L4 7" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        @if (!ui.isSidebarCollapsed()) {
+          <div class="min-w-0">
+            <span class="block text-[9.5px] font-bold tracking-wider text-rose-500 uppercase leading-none">TAKİP SİSTEMİ</span>
+            <div class="flex items-center gap-1 mt-0.5">
+              <h1 class="text-[14.5px] font-bold text-slate-900 tracking-tight truncate">Sipariş Analisti</h1>
+              <mat-icon class="!text-[15px] !w-[15px] !h-[15px] text-slate-400">expand_more</mat-icon>
+            </div>
+            <span class="inline-flex items-center px-2 py-0.5 mt-1 rounded-full border border-slate-200/90 bg-slate-50 text-[10px] font-semibold text-slate-600">v2.6 · Pro</span>
+          </div>
+        }
+      </div>
+      @if (!ui.isSidebarCollapsed()) {
+        <span class="w-2.5 h-2.5 mt-1 rounded-full bg-amber-400 ring-4 ring-amber-100/90 shrink-0" title="Sistem Aktif"></span>
+      }
+    </div>
+
+    <!-- QUICK SEARCH INPUT -->
+    @if (!ui.isSidebarCollapsed()) {
+      <div class="relative">
+        <div class="flex items-center gap-2 rounded-xl border border-slate-200/90 bg-white/90 px-3 py-2 shadow-2xs focus-within:border-emerald-400 focus-within:bg-white transition-all">
+          <mat-icon class="!text-[16px] !w-4 !h-4 text-slate-400 shrink-0">search</mat-icon>
+          <input type="text" [value]="sidebarQuery()" (input)="sidebarQuery.set($any($event.target).value)"
+                 placeholder="Hızlı Ara..." aria-label="Menüde hızlı ara"
+                 class="w-full bg-transparent text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none">
+          <kbd class="px-1.5 py-0.5 rounded-md border border-slate-200 bg-slate-100/90 text-[10px] font-mono text-slate-500 shrink-0">⌘K</kbd>
+        </div>
+        @if (quickResults().length > 0) {
+          <div class="absolute left-0 right-0 mt-1.5 rounded-xl border border-slate-200 bg-white shadow-lg p-1.5 z-40 flex flex-col gap-0.5 max-h-64 overflow-y-auto">
+            @for (item of quickResults(); track item.id) {
+              <button type="button" (click)="selectCommand(item)"
+                      class="w-full text-left px-2.5 py-1.5 rounded-lg hover:bg-slate-50 flex items-center justify-between gap-2 text-xs cursor-pointer">
+                <span class="flex items-center gap-2 min-w-0">
+                  <mat-icon class="!text-[15px] !w-4 !h-4 text-slate-400 shrink-0">{{ item.icon }}</mat-icon>
+                  <span class="font-medium text-slate-800 truncate">{{ item.label }}</span>
+                </span>
+                <span class="text-[10px] text-slate-400 shrink-0">{{ item.category }}</span>
+              </button>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    <!-- TOP LEVEL NAVIGATION CARDS -->
+    <nav class="flex flex-col gap-2" aria-label="Ana menü">
+      <button type="button" (click)="ui.activeTab.set('dashboard'); ui.isMobileMenuOpen.set(false)"
+              [title]="ui.isSidebarCollapsed() ? 'Gösterge Paneli' : ''"
+              [class]="ui.activeTab() === 'dashboard' ? 'bg-white border-emerald-200/90 text-slate-900 shadow-xs ring-1 ring-emerald-500/15' : 'bg-white/90 border-slate-200/80 text-slate-700 hover:bg-white hover:border-slate-300'"
+              [class.justify-center]="ui.isSidebarCollapsed()"
+              class="w-full px-2.5 py-2.5 rounded-xl border flex items-center justify-between gap-1.5 text-[11px] font-bold transition-all cursor-pointer">
+        <span class="flex items-center gap-2 min-w-0">
+          <mat-icon class="!text-[17px] !w-[17px] !h-[17px] shrink-0" [class.text-emerald-600]="ui.activeTab() === 'dashboard'" [class.text-slate-500]="ui.activeTab() !== 'dashboard'">grid_view</mat-icon>
+          @if (!ui.isSidebarCollapsed()) { <span class="whitespace-nowrap">GÖSTERGE PANELİ</span> }
+        </span>
+        @if (!ui.isSidebarCollapsed()) {
+          <span class="px-1.5 py-0.5 rounded-full text-[9.5px] font-semibold border border-sky-200/80 bg-gradient-to-r from-sky-50 to-indigo-50 text-sky-700 shrink-0">Canlı</span>
+        }
+      </button>
+
+      <button type="button" (click)="ui.activeTab.set('ai_asistan'); ui.isMobileMenuOpen.set(false)"
+              [title]="ui.isSidebarCollapsed() ? 'AI İş Zekası Asistanı' : ''"
+              [class]="ui.activeTab() === 'ai_asistan' ? 'bg-white border-teal-200/90 text-slate-900 shadow-xs ring-1 ring-teal-500/15' : 'bg-white/90 border-slate-200/80 text-slate-700 hover:bg-white hover:border-slate-300'"
+              [class.justify-center]="ui.isSidebarCollapsed()"
+              class="w-full px-2.5 py-2.5 rounded-xl border flex items-center justify-between gap-1.5 text-[11px] font-bold transition-all cursor-pointer">
+        <span class="flex items-center gap-2 min-w-0">
+          <mat-icon class="!text-[17px] !w-[17px] !h-[17px] text-teal-500 shrink-0">auto_awesome</mat-icon>
+          @if (!ui.isSidebarCollapsed()) { <span class="whitespace-nowrap">AI İŞ ZEKASI ASİSTANI</span> }
+        </span>
+        @if (!ui.isSidebarCollapsed()) {
+          <span class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full text-[9.5px] font-semibold border border-teal-200/80 bg-gradient-to-r from-cyan-50 to-teal-50 text-teal-700 shrink-0"><span class="w-1.5 h-1.5 rounded-full bg-teal-500"></span>AI Aktif</span>
+        }
+      </button>
+
+      <button type="button" (click)="ui.activeTab.set('ai_kategorizasyon'); ui.isMobileMenuOpen.set(false)" [title]="ui.isSidebarCollapsed() ? 'AI Kategorizasyon Merkezi' : ''" [class]="ui.activeTab() === 'ai_kategorizasyon' ? 'bg-white border-teal-300 text-slate-900 shadow-xs ring-1 ring-teal-500/15' : 'bg-white/90 border-slate-200/80 text-slate-700 hover:bg-white hover:border-slate-300'" [class.justify-center]="ui.isSidebarCollapsed()" class="w-full px-2.5 py-2.5 rounded-xl border flex items-center justify-between gap-1.5 text-[11px] font-bold transition-all cursor-pointer">
+        <span class="flex items-center gap-2 min-w-0"><mat-icon class="!text-[17px] !w-[17px] !h-[17px] text-teal-600 shrink-0">category</mat-icon>@if (!ui.isSidebarCollapsed()) { <span class="whitespace-nowrap truncate">AI KATEGORİZASYON</span> }</span>
+        @if (!ui.isSidebarCollapsed()) { <span class="text-[9.5px] font-mono font-semibold text-teal-700 shrink-0">11 Modül</span> }
+      </button>
+
+      @if (!ui.isSidebarCollapsed()) {
+        <app-sidebar-satinalma-menu />
+        <app-sidebar-other-menus />
+      }
+    </nav>
+
+    <!-- SÜREÇ YÖNETİMİ ACTION BOX -->
+    @if (!ui.isSidebarCollapsed()) {
+      <div class="mt-1 p-3 rounded-2xl border border-slate-200/80 bg-white/80 shadow-2xs flex flex-col gap-2">
+        <span class="text-[10px] font-bold tracking-wider text-slate-500 uppercase px-0.5">SÜREÇ YÖNETİMİ</span>
+        <button type="button" (click)="orderForm.openNewOrderModal(); ui.isMobileMenuOpen.set(false)"
+                class="w-full py-2.5 px-3 bg-gradient-to-r from-emerald-500 via-emerald-600 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-semibold text-xs rounded-xl flex items-center justify-center gap-1.5 cursor-pointer shadow-sm shadow-emerald-600/20 transition-all">
+          <mat-icon class="!text-[16px] !w-4 !h-4">add</mat-icon>
+          <span>Yeni Sipariş Girişi</span>
+        </button>
+        <button type="button" (click)="cari.openNewCariModal(); ui.isMobileMenuOpen.set(false)"
+                class="w-full py-2.5 px-3 bg-white hover:bg-slate-50 text-slate-800 font-semibold text-xs border border-slate-200/90 rounded-xl flex items-center justify-center gap-1.5 cursor-pointer transition-all shadow-2xs">
+          <mat-icon class="!text-[16px] !w-4 !h-4 text-slate-500">domain_add</mat-icon>
+          <span>Tedarikçi Firma Tanımla</span>
+        </button>
+      </div>
+    }
+  </div>
+
+  <!-- BOTTOM USER PROFILE BAR -->
+  <div class="p-3 pt-2 border-t border-slate-200/70 bg-[#F4F7FA]">
+    <div [class]="ui.isSidebarCollapsed() ? 'p-1.5 flex flex-col items-center gap-2' : 'p-2.5 flex items-center justify-between gap-2'"
+         class="rounded-2xl border border-slate-200/80 bg-white shadow-2xs">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="relative shrink-0">
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-slate-700 via-slate-800 to-emerald-700 text-white text-xs font-bold flex items-center justify-center shadow-xs">EN</div>
+          <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span>
+        </div>
+        @if (!ui.isSidebarCollapsed()) {
+          <div class="min-w-0">
+            <div class="text-xs font-bold text-slate-900 truncate leading-tight">Engin Nalbant</div>
+            <div class="text-[10.5px] text-slate-500 truncate">Yönetici</div>
+          </div>
+        }
+      </div>
+      <div [class]="ui.isSidebarCollapsed() ? 'flex flex-col items-center gap-1' : 'flex items-center gap-1 shrink-0'">
+        <button type="button" (click)="localDb.isLocalDbModalOpen.set(true); ui.isMobileMenuOpen.set(false)" title="Ayarlar ve Veri Yönetimi" aria-label="Ayarlar"
+                class="w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-800 flex items-center justify-center cursor-pointer transition-colors">
+          <mat-icon class="!text-[16px] !w-4 !h-4">settings</mat-icon>
+        </button>
+        <button type="button" (click)="toggleCollapse()" [title]="ui.isSidebarCollapsed() ? 'Menüyü Genişlet' : 'Menüyü Daralt'" aria-label="Kenar çubuğunu daralt"
+                class="hidden lg:flex w-7 h-7 rounded-lg hover:bg-slate-100 text-slate-500 hover:text-slate-800 items-center justify-center cursor-pointer transition-colors">
+          <mat-icon class="!text-[17px] !w-[17px] !h-[17px]">{{ ui.isSidebarCollapsed() ? 'keyboard_double_arrow_right' : 'keyboard_double_arrow_left' }}</mat-icon>
+        </button>
+      </div>
+    </div>
+  </div>
+</aside>

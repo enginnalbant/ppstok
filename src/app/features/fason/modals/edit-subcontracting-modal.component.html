@@ -1,0 +1,65 @@
+@if (fason.isEditSubcontractingModalOpen()) {
+  <div class="fixed inset-0 z-[110] bg-slate-950/45 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200/90 shadow-2xl max-w-xl w-full flex flex-col max-h-[85vh] overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-100 flex items-center justify-between bg-white shrink-0">
+        <div class="flex items-center gap-3">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-700 flex items-center justify-center shrink-0">
+            <mat-icon class="text-[20px]">edit</mat-icon>
+          </div>
+          <div class="text-left">
+            <h2 class="font-display font-bold text-base text-slate-900">Fason Kaydını Düzenle</h2>
+            <p class="text-xs text-slate-500">Miktar, teslim tarihi ve durum bilgilerini güncelleyin</p>
+          </div>
+        </div>
+        <button type="button" (click)="fason.isEditSubcontractingModalOpen.set(false)" aria-label="Kapat"
+                class="w-8 h-8 rounded-xl bg-slate-50 hover:bg-slate-100 border border-slate-200/80 text-slate-500 hover:text-slate-800 flex items-center justify-center transition-colors cursor-pointer">
+          <mat-icon class="text-[18px]">close</mat-icon>
+        </button>
+      </div>
+
+      <div class="p-6 flex flex-col gap-4 overflow-y-auto flex-1 bg-[#F8FAFC]" [formGroup]="fason.editSubcontractingForm">
+        <div class="grid grid-cols-2 gap-4 text-left">
+          <div class="flex flex-col gap-1.5">
+            <label class="text-[11px] font-semibold text-slate-600">Miktar</label>
+            <input formControlName="quantity" type="number"
+                   class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono font-bold tabular-nums text-slate-900 focus:ring-2 focus:ring-emerald-500/15 focus:border-emerald-500 outline-none">
+          </div>
+          <div class="flex flex-col gap-1.5">
+            <label class="text-[11px] font-semibold text-slate-600">Beklenen Tarih</label>
+            <input formControlName="expectedDate" type="date"
+                   class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-mono text-slate-900 focus:ring-2 focus:ring-emerald-500/15 focus:border-emerald-500 outline-none">
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-1.5 text-left">
+          <label class="text-[11px] font-semibold text-slate-600">Durum</label>
+          <select formControlName="status"
+                  class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs font-semibold text-slate-900 outline-none focus:ring-2 focus:ring-emerald-500/15 focus:border-emerald-500">
+            <option value="GÖNDERİLDİ">GÖNDERİLDİ</option>
+            <option value="İŞLEMEDE">İŞLEMEDE</option>
+            <option value="TESLİM ALINDI">TESLİM ALINDI</option>
+            <option value="İPTAL">İPTAL</option>
+          </select>
+        </div>
+
+        <div class="flex flex-col gap-1.5 text-left">
+          <label class="text-[11px] font-semibold text-slate-600">Notlar</label>
+          <textarea formControlName="notes" rows="3"
+                    class="w-full px-3 py-2 bg-white border border-slate-200 rounded-xl text-xs text-slate-900 outline-none focus:ring-2 focus:ring-emerald-500/15 focus:border-emerald-500 resize-none"></textarea>
+        </div>
+      </div>
+
+      <div class="px-6 py-4 border-t border-slate-100 bg-slate-50/80 flex items-center justify-end gap-2.5 shrink-0">
+        <button type="button" (click)="fason.isEditSubcontractingModalOpen.set(false)"
+                class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-200 text-slate-700 font-semibold rounded-xl text-xs cursor-pointer transition-colors">
+          İptal
+        </button>
+        <button type="button" (click)="fason.confirmEditSubcontractingWork()"
+                class="px-5 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold rounded-xl shadow-xs transition-all flex items-center gap-1.5 text-xs cursor-pointer">
+          <mat-icon class="text-[16px]">save</mat-icon>
+          <span>Düzenlemeyi Kaydet</span>
+        </button>
+      </div>
+    </div>
+  </div>
+}

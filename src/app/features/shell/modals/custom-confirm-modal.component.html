@@ -1,0 +1,34 @@
+@if (ui.customConfirmState().isOpen) {
+  <div class="fixed inset-0 z-[150] bg-zinc-950/55 flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl border border-zinc-200 shadow-2xl max-w-sm w-full overflow-hidden animate-in duration-200">
+
+      <!-- HEADER -->
+      <div class="bg-zinc-950 text-white px-6 py-4.5 flex items-center gap-2.5">
+        <mat-icon class="text-rose-500 animate-pulse">warning</mat-icon>
+        <span class="font-display font-medium uppercase text-xs tracking-wider">
+          {{ ui.customConfirmState().title }}
+        </span>
+      </div>
+
+      <!-- BODY -->
+      <div class="p-6">
+        <p class="text-xs text-zinc-600 leading-relaxed font-sans">
+          {{ ui.customConfirmState().message }}
+        </p>
+      </div>
+
+      <!-- ACTIONS FOOTER -->
+      <div class="bg-zinc-50 px-6 py-4.5 border-t border-zinc-200 flex justify-end gap-2 text-xs font-bold">
+        <button (click)="ui.closeCustomConfirm()"
+                class="px-4 py-2 border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-700 rounded-xl cursor-pointer transition-colors">
+          {{ ui.customConfirmState().cancelText }}
+        </button>
+        <button (click)="ui.handleCustomConfirm()"
+                class="px-5 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-xl cursor-pointer shadow-md shadow-rose-600/15 transition-colors">
+          {{ ui.customConfirmState().confirmText }}
+        </button>
+      </div>
+
+    </div>
+  </div>
+}

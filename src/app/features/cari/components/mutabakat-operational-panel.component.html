@@ -1,0 +1,68 @@
+<table class="w-full text-left text-xs border-collapse whitespace-nowrap">
+  <thead>
+    <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] text-slate-500 font-semibold">
+      <th class="py-2.5 px-4">Tür / Tarih</th>
+      <th class="py-2.5 px-3">Ürün / Sipariş No</th>
+      <th class="py-2.5 px-3 text-right">Sipariş</th>
+      <th class="py-2.5 px-3 text-right">Teslim</th>
+      <th class="py-2.5 px-3 text-right">Kalan</th>
+      <th class="py-2.5 px-4 text-right">Durum</th>
+    </tr>
+  </thead>
+  <tbody class="divide-y divide-slate-100">
+    @for (order of statement().allOrders; track order.id) {
+      @for (item of order.items; track item.id) {
+        @let deliveredQty = getDeliveredQty(item);
+        <tr class="hover:bg-slate-50/80 transition-colors">
+          <td class="py-2.5 px-4">
+            <span class="text-[10px] font-semibold text-sky-700 block">Satınalma</span>
+            <span class="font-mono tabular-nums text-slate-700">{{ order.date }}</span>
+          </td>
+          <td class="py-2.5 px-3">
+            <div class="font-semibold text-slate-900">{{ item.productName }}</div>
+            <div class="text-[10px] font-mono text-slate-400">{{ order.orderNo }}</div>
+          </td>
+          <td class="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700">{{ item.quantity }}</td>
+          <td class="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-emerald-700">{{ deliveredQty }}</td>
+          <td class="py-2.5 px-3 text-right font-mono tabular-nums font-semibold" [class.text-rose-600]="item.quantity - deliveredQty > 0" [class.text-slate-400]="item.quantity - deliveredQty <= 0">
+            {{ item.quantity - deliveredQty }}
+          </td>
+          <td class="py-2.5 px-4 text-right">
+            @if (deliveredQty >= item.quantity) {
+              <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-emerald-50 text-emerald-700 border border-emerald-200">Tamamlandı</span>
+            } @else if (deliveredQty > 0) {
+              <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sky-50 text-sky-700 border border-sky-200">Kısmi Sevk</span>
+            } @else {
+              <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold bg-amber-50 text-amber-800 border border-amber-200">Beklemede</span>
+            }
+          </td>
+        </tr>
+      }
+    }
+    @for (work of statement().subworks; track work.id) {
+      <tr class="hover:bg-slate-50/80 transition-colors">
+        <td class="py-2.5 px-4">
+          <span class="text-[10px] font-semibold text-indigo-700 block">Fason İşlem</span>
+          <span class="font-mono tabular-nums text-slate-700">{{ work.sentDate }}</span>
+        </td>
+        <td class="py-2.5 px-3">
+          <div class="font-semibold text-slate-900">{{ work.productName }}</div>
+          <div class="text-[10px] font-mono text-slate-400">FASON-{{ work.id.substring(0, 6).toUpperCase() }}</div>
+        </td>
+        <td class="py-2.5 px-3 text-right font-mono tabular-nums text-slate-700">{{ work.quantity }}</td>
+        <td class="py-2.5 px-3 text-right font-mono tabular-nums font-semibold text-emerald-700">{{ work.status === 'TESLİM ALINDI' ? work.quantity : 0 }}</td>
+        <td class="py-2.5 px-3 text-right font-mono tabular-nums font-semibold" [class.text-rose-600]="work.status !== 'TESLİM ALINDI'" [class.text-slate-400]="work.status === 'TESLİM ALINDI'">
+          {{ work.status === 'TESLİM ALINDI' ? 0 : work.quantity }}
+        </td>
+        <td class="py-2.5 px-4 text-right">
+          <span class="inline-flex px-2 py-0.5 rounded-full text-[10px] font-semibold border"
+                [class.bg-emerald-50]="work.status === 'TESLİM ALINDI'" [class.text-emerald-700]="work.status === 'TESLİM ALINDI'" [class.border-emerald-200]="work.status === 'TESLİM ALINDI'"
+                [class.bg-indigo-50]="work.status === 'İŞLEMEDE'" [class.text-indigo-700]="work.status === 'İŞLEMEDE'" [class.border-indigo-200]="work.status === 'İŞLEMEDE'"
+                [class.bg-amber-50]="work.status === 'GÖNDERİLDİ'" [class.text-amber-800]="work.status === 'GÖNDERİLDİ'" [class.border-amber-200]="work.status === 'GÖNDERİLDİ'">
+            {{ work.status }}
+          </span>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>

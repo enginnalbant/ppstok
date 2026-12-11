@@ -1,0 +1,697 @@
+{
+  "meta": {
+    "schema_version": "1.0.0",
+    "indexer_version": "1.0.0",
+    "generated_at": "2026-12-11T10:19:30.135Z",
+    "git_commit": "unknown",
+    "mode": "incremental",
+    "duration_ms": 160,
+    "cache_hits": 807,
+    "reparsed_files": 3,
+    "analysis_status": "complete"
+  },
+  "architecture_note": "Client-side Angular SPA with Firebase Cloud Firestore and local Rust/WASM engine; no custom HTTP backend server.",
+  "wasm_exports": [
+    {
+      "symbol": "wasm_compute_batch_financials",
+      "file": "rust/crates/siparis-wasm/src/ffi_analytics.rs",
+      "start_line": 8,
+      "end_line": 25,
+      "signature": "pub unsafe extern \"C\" fn wasm_compute_batch_financials( packed_ptr: *const f64, item_count: usize, out_ptr: *mut f64, ) -> u32"
+    },
+    {
+      "symbol": "wasm_compute_fulfillment_pct",
+      "file": "rust/crates/siparis-wasm/src/ffi_analytics.rs",
+      "start_line": 30,
+      "end_line": 42,
+      "signature": "pub unsafe extern \"C\" fn wasm_compute_fulfillment_pct( ordered_ptr: *const f64, received_ptr: *const f64, len: usize, ) -> u32"
+    },
+    {
+      "symbol": "wasm_classify_order_status",
+      "file": "rust/crates/siparis-wasm/src/ffi_analytics.rs",
+      "start_line": 47,
+      "end_line": 70,
+      "signature": "pub unsafe extern \"C\" fn wasm_classify_order_status( cancelled: u32, is_closed: u32, marked_completed: u32, ordered_ptr: *const f64, received_ptr: *const f64, len: usize, ) -> u32"
+    },
+    {
+      "symbol": "wasm_compute_aggregate_fulfillment_ratio",
+      "file": "rust/crates/siparis-wasm/src/ffi_analytics.rs",
+      "start_line": 75,
+      "end_line": 87,
+      "signature": "pub unsafe extern \"C\" fn wasm_compute_aggregate_fulfillment_ratio( ordered_ptr: *const f64, received_ptr: *const f64, len: usize, ) -> u32"
+    },
+    {
+      "symbol": "wasm_compute_trend_heights",
+      "file": "rust/crates/siparis-wasm/src/ffi_analytics.rs",
+      "start_line": 92,
+      "end_line": 104,
+      "signature": "pub unsafe extern \"C\" fn wasm_compute_trend_heights( quantities_ptr: *const f64, out_ptr: *mut u32, len: usize, ) -> usize"
+    },
+    {
+      "symbol": "wasm_compute_recommended_reorder_qty",
+      "file": "rust/crates/siparis-wasm/src/ffi_analytics.rs",
+      "start_line": 107,
+      "end_line": 112,
+      "signature": "pub extern \"C\" fn wasm_compute_recommended_reorder_qty( current_stock: f64, safety_stock: f64, ) -> f64"
+    },
+    {
+      "symbol": "wasm_compute_auto_reorder_batch",
+      "file": "rust/crates/siparis-wasm/src/ffi_analytics.rs",
+      "start_line": 117,
+      "end_line": 129,
+      "signature": "pub unsafe extern \"C\" fn wasm_compute_auto_reorder_batch( packed_ptr: *const f64, sku_count: usize, out_ptr: *mut f64, ) -> usize"
+    },
+    {
+      "symbol": "wasm_compute_cari_reporting_summary",
+      "file": "rust/crates/siparis-wasm/src/ffi_analytics.rs",
+      "start_line": 134,
+      "end_line": 158,
+      "signature": "pub unsafe extern \"C\" fn wasm_compute_cari_reporting_summary( debits_ptr: *const f64, credits_ptr: *const f64, flags_ptr: *const u8, len: usize, out_ptr: *mut f64, ) -> u32"
+    },
+    {
+      "symbol": "wasm_compute_vendor_summary",
+      "file": "rust/crates/siparis-wasm/src/ffi_analytics.rs",
+      "start_line": 163,
+      "end_line": 191,
+      "signature": "pub unsafe extern \"C\" fn wasm_compute_vendor_summary( otifs_ptr: *const f64, delays_ptr: *const f64, spends_ptr: *const f64, len: usize, out_ptr: *mut f64, ) -> u32"
+    },
+    {
+      "symbol": "wasm_select_best_single_supplier",
+      "file": "rust/crates/siparis-wasm/src/ffi_analytics.rs",
+      "start_line": 196,
+      "end_line": 220,
+      "signature": "pub unsafe extern \"C\" fn wasm_select_best_single_supplier( qtys_ptr: *const f64, fallbacks_ptr: *const f64, matrix_ptr: *const f64, item_count: usize, supplier_count: usize, ) -> i"
+    },
+    {
+      "symbol": "wasm_pi_result_ptr",
+      "file": "rust/crates/siparis-wasm/src/ffi_intelligence.rs",
+      "start_line": 26,
+      "end_line": 28,
+      "signature": "pub extern \"C\" fn wasm_pi_result_ptr() -> *const u8"
+    },
+    {
+      "symbol": "wasm_pi_result_len",
+      "file": "rust/crates/siparis-wasm/src/ffi_intelligence.rs",
+      "start_line": 31,
+      "end_line": 33,
+      "signature": "pub extern \"C\" fn wasm_pi_result_len() -> usize"
+    },
+    {
+      "symbol": "wasm_pi_analyze_product",
+      "file": "rust/crates/siparis-wasm/src/ffi_intelligence.rs",
+      "start_line": 45,
+      "end_line": 51,
+      "signature": "pub unsafe extern \"C\" fn wasm_pi_analyze_product(ptr: *const u8, len: usize) -> usize"
+    },
+    {
+      "symbol": "wasm_pi_classify_product",
+      "file": "rust/crates/siparis-wasm/src/ffi_intelligence.rs",
+      "start_line": 56,
+      "end_line": 66,
+      "signature": "pub unsafe extern \"C\" fn wasm_pi_classify_product(ptr: *const u8, len: usize) -> usize"
+    },
+    {
+      "symbol": "wasm_pi_run_evaluation",
+      "file": "rust/crates/siparis-wasm/src/ffi_intelligence.rs",
+      "start_line": 69,
+      "end_line": 72,
+      "signature": "pub extern \"C\" fn wasm_pi_run_evaluation() -> usize"
+    },
+    {
+      "symbol": "wasm_result_ptr",
+      "file": "rust/crates/siparis-wasm/src/ffi_text.rs",
+      "start_line": 22,
+      "end_line": 24,
+      "signature": "pub extern \"C\" fn wasm_result_ptr() -> *const u8"
+    },
+    {
+      "symbol": "wasm_result_len",
+      "file": "rust/crates/siparis-wasm/src/ffi_text.rs",
+      "start_line": 27,
+      "end_line": 29,
+      "signature": "pub extern \"C\" fn wasm_result_len() -> usize"
+    },
+    {
+      "symbol": "wasm_clean_turkish_mojibake",
+      "file": "rust/crates/siparis-wasm/src/ffi_text.rs",
+      "start_line": 41,
+      "end_line": 45,
+      "signature": "pub unsafe extern \"C\" fn wasm_clean_turkish_mojibake(ptr: *const u8, len: usize) -> usize"
+    },
+    {
+      "symbol": "wasm_normalize_turkish",
+      "file": "rust/crates/siparis-wasm/src/ffi_text.rs",
+      "start_line": 50,
+      "end_line": 54,
+      "signature": "pub unsafe extern \"C\" fn wasm_normalize_turkish(ptr: *const u8, len: usize) -> usize"
+    },
+    {
+      "symbol": "wasm_turkish_text_transform",
+      "file": "rust/crates/siparis-wasm/src/ffi_text.rs",
+      "start_line": 59,
+      "end_line": 68,
+      "signature": "pub unsafe extern \"C\" fn wasm_turkish_text_transform( ptr: *const u8, len: usize, mode: u32, ) -> usize"
+    },
+    {
+      "symbol": "wasm_compute_text_stats",
+      "file": "rust/crates/siparis-wasm/src/ffi_text.rs",
+      "start_line": 73,
+      "end_line": 82,
+      "signature": "pub unsafe extern \"C\" fn wasm_compute_text_stats(ptr: *const u8, len: usize, out_ptr: *mut u32)"
+    },
+    {
+      "symbol": "wasm_cari_abbreviation",
+      "file": "rust/crates/siparis-wasm/src/ffi_text.rs",
+      "start_line": 87,
+      "end_line": 91,
+      "signature": "pub unsafe extern \"C\" fn wasm_cari_abbreviation(ptr: *const u8, len: usize) -> usize"
+    },
+    {
+      "symbol": "wasm_classify_shipment_status",
+      "file": "rust/crates/siparis-wasm/src/ffi_text.rs",
+      "start_line": 96,
+      "end_line": 98,
+      "signature": "pub unsafe extern \"C\" fn wasm_classify_shipment_status(ptr: *const u8, len: usize) -> u32"
+    },
+    {
+      "symbol": "wasm_is_international_address",
+      "file": "rust/crates/siparis-wasm/src/ffi_text.rs",
+      "start_line": 103,
+      "end_line": 107,
+      "signature": "pub unsafe extern \"C\" fn wasm_is_international_address(ptr: *const u8, len: usize) -> u32"
+    },
+    {
+      "symbol": "wasm_detect_csv_delimiter",
+      "file": "rust/crates/siparis-wasm/src/ffi_text.rs",
+      "start_line": 112,
+      "end_line": 117,
+      "signature": "pub unsafe extern \"C\" fn wasm_detect_csv_delimiter(ptr: *const u8, len: usize) -> u32"
+    },
+    {
+      "symbol": "wasm_count_csv_fields",
+      "file": "rust/crates/siparis-wasm/src/ffi_text.rs",
+      "start_line": 122,
+      "end_line": 130,
+      "signature": "pub unsafe extern \"C\" fn wasm_count_csv_fields(ptr: *const u8, len: usize, delimiter: u32) -> u32"
+    },
+    {
+      "symbol": "wasm_alloc",
+      "file": "rust/crates/siparis-wasm/src/lib.rs",
+      "start_line": 19,
+      "end_line": 26,
+      "signature": "pub extern \"C\" fn wasm_alloc(len: usize) -> *mut u8"
+    },
+    {
+      "symbol": "wasm_dealloc",
+      "file": "rust/crates/siparis-wasm/src/lib.rs",
+      "start_line": 33,
+      "end_line": 41,
+      "signature": "pub unsafe extern \"C\" fn wasm_dealloc(ptr: *mut u8, len: usize)"
+    },
+    {
+      "symbol": "wasm_convert_to_try",
+      "file": "rust/crates/siparis-wasm/src/lib.rs",
+      "start_line": 44,
+      "end_line": 46,
+      "signature": "pub extern \"C\" fn wasm_convert_to_try(amount: f64, currency_code: u32) -> f64"
+    },
+    {
+      "symbol": "wasm_parse_safe_number",
+      "file": "rust/crates/siparis-wasm/src/lib.rs",
+      "start_line": 51,
+      "end_line": 60,
+      "signature": "pub unsafe extern \"C\" fn wasm_parse_safe_number(ptr: *const u8, len: usize, fallback: f64) -> f64"
+    },
+    {
+      "symbol": "wasm_compute_item_net_payable",
+      "file": "rust/crates/siparis-wasm/src/lib.rs",
+      "start_line": 63,
+      "end_line": 82,
+      "signature": "pub extern \"C\" fn wasm_compute_item_net_payable( quantity: f64, unit_price: f64, discount_rate: f64, vat_rate: f64, vat_including: u32, tevkifat_num: f64, tevkifat_den: f64, ) -> f"
+    },
+    {
+      "symbol": "wasm_compute_item_total_with_vat",
+      "file": "rust/crates/siparis-wasm/src/lib.rs",
+      "start_line": 85,
+      "end_line": 102,
+      "signature": "pub extern \"C\" fn wasm_compute_item_total_with_vat( quantity: f64, unit_price: f64, discount_rate: f64, vat_rate: f64, vat_including: u32, ) -> f64"
+    },
+    {
+      "symbol": "wasm_inventory_valuation",
+      "file": "rust/crates/siparis-wasm/src/lib.rs",
+      "start_line": 107,
+      "end_line": 118,
+      "signature": "pub unsafe extern \"C\" fn wasm_inventory_valuation( qty_ptr: *const f64, price_ptr: *const f64, len: usize, ) -> f64"
+    },
+    {
+      "symbol": "wasm_forecast_month",
+      "file": "rust/crates/siparis-wasm/src/lib.rs",
+      "start_line": 121,
+      "end_line": 133,
+      "signature": "pub extern \"C\" fn wasm_forecast_month(m0: f64, m1: f64, m2: f64, step: u32) -> f64"
+    },
+    {
+      "symbol": "wasm_compute_otif_score",
+      "file": "rust/crates/siparis-wasm/src/lib.rs",
+      "start_line": 136,
+      "end_line": 143,
+      "signature": "pub extern \"C\" fn wasm_compute_otif_score( on_time: u32, in_full: u32, total_deliveries: u32, total_items: u32, ) -> u32"
+    },
+    {
+      "symbol": "wasm_compute_avg_delay",
+      "file": "rust/crates/siparis-wasm/src/lib.rs",
+      "start_line": 146,
+      "end_line": 156,
+      "signature": "pub extern \"C\" fn wasm_compute_avg_delay( delayed_days_sum: i32, total_deliveries: u32, on_time_deliveries: u32, ) -> i32"
+    },
+    {
+      "symbol": "wasm_compute_vendor_grade",
+      "file": "rust/crates/siparis-wasm/src/lib.rs",
+      "start_line": 159,
+      "end_line": 161,
+      "signature": "pub extern \"C\" fn wasm_compute_vendor_grade(otif_score: u32) -> u32"
+    },
+    {
+      "symbol": "wasm_score_turkish_match",
+      "file": "rust/crates/siparis-wasm/src/lib.rs",
+      "start_line": 166,
+      "end_line": 181,
+      "signature": "pub unsafe extern \"C\" fn wasm_score_turkish_match( haystack_ptr: *const u8, haystack_len: usize, query_ptr: *const u8, query_len: usize, ) -> u32"
+    },
+    {
+      "symbol": "wasm_compute_running_balances",
+      "file": "rust/crates/siparis-wasm/src/lib.rs",
+      "start_line": 186,
+      "end_line": 209,
+      "signature": "pub unsafe extern \"C\" fn wasm_compute_running_balances( amounts_ptr: *const f64, dirs_ptr: *const u8, out_balances_ptr: *mut f64, out_summary_ptr: *mut f64, len: usize, ) -> u32"
+    },
+    {
+      "symbol": "wasm_mutabakat_diff",
+      "file": "rust/crates/siparis-wasm/src/lib.rs",
+      "start_line": 212,
+      "end_line": 214,
+      "signature": "pub extern \"C\" fn wasm_mutabakat_diff(our_balance: f64, supplier_balance: f64) -> f64"
+    },
+    {
+      "symbol": "wasm_is_mutabakat_matched",
+      "file": "rust/crates/siparis-wasm/src/lib.rs",
+      "start_line": 217,
+      "end_line": 222,
+      "signature": "pub extern \"C\" fn wasm_is_mutabakat_matched(our_balance: f64, supplier_balance: f64) -> u32"
+    }
+  ],
+  "firestore_methods": [
+    {
+      "symbol": "initData",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 65
+    },
+    {
+      "symbol": "destroyListeners",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 74
+    },
+    {
+      "symbol": "clearCollection",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 80
+    },
+    {
+      "symbol": "clearAllData",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 84
+    },
+    {
+      "symbol": "getCariler",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 91
+    },
+    {
+      "symbol": "getSiparisler",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 92
+    },
+    {
+      "symbol": "getStoklar",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 93
+    },
+    {
+      "symbol": "getPlannedOrders",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 94
+    },
+    {
+      "symbol": "getTalepler",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 95
+    },
+    {
+      "symbol": "getCariHareketleri",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 96
+    },
+    {
+      "symbol": "getFasonIsler",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 97
+    },
+    {
+      "symbol": "getMutabakatlar",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 98
+    },
+    {
+      "symbol": "getStokHareketleri",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 99
+    },
+    {
+      "symbol": "getStokSayimRaporlar",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 100
+    },
+    {
+      "symbol": "getCariFasonFiyatlar",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 101
+    },
+    {
+      "symbol": "getJobShipments",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 102
+    },
+    {
+      "symbol": "getSablonlar",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 103
+    },
+    {
+      "symbol": "getNotebooks",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 104
+    },
+    {
+      "symbol": "getNotes",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 105
+    },
+    {
+      "symbol": "getTodos",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 106
+    },
+    {
+      "symbol": "getEvents",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 107
+    },
+    {
+      "symbol": "getReminders",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 108
+    },
+    {
+      "symbol": "getBookmarks",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 109
+    },
+    {
+      "symbol": "saveCari",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 112
+    },
+    {
+      "symbol": "saveSiparis",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 113
+    },
+    {
+      "symbol": "saveStok",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 114
+    },
+    {
+      "symbol": "savePlannedOrder",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 115
+    },
+    {
+      "symbol": "saveTalep",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 116
+    },
+    {
+      "symbol": "saveCariHareketi",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 117
+    },
+    {
+      "symbol": "saveFasonIs",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 118
+    },
+    {
+      "symbol": "saveMutabakat",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 119
+    },
+    {
+      "symbol": "saveStokHareketi",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 120
+    },
+    {
+      "symbol": "saveStokSayimRapor",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 121
+    },
+    {
+      "symbol": "saveCariFasonFiyat",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 122
+    },
+    {
+      "symbol": "saveJobShipment",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 123
+    },
+    {
+      "symbol": "saveSablon",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 124
+    },
+    {
+      "symbol": "saveNotebook",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 125
+    },
+    {
+      "symbol": "saveNote",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 126
+    },
+    {
+      "symbol": "saveTodo",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 127
+    },
+    {
+      "symbol": "saveEvent",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 128
+    },
+    {
+      "symbol": "saveReminder",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 129
+    },
+    {
+      "symbol": "saveBookmark",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 130
+    },
+    {
+      "symbol": "saveCariler",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 133
+    },
+    {
+      "symbol": "saveSiparisler",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 134
+    },
+    {
+      "symbol": "saveStoklar",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 135
+    },
+    {
+      "symbol": "savePlannedOrders",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 136
+    },
+    {
+      "symbol": "saveTalepler",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 137
+    },
+    {
+      "symbol": "saveFasonIsler",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 138
+    },
+    {
+      "symbol": "saveCariHareketleri",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 139
+    },
+    {
+      "symbol": "saveMutabakatlar",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 140
+    },
+    {
+      "symbol": "saveStokHareketleri",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 141
+    },
+    {
+      "symbol": "saveCariFasonFiyatlar",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 142
+    },
+    {
+      "symbol": "saveJobShipments",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 143
+    },
+    {
+      "symbol": "deleteCari",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 146
+    },
+    {
+      "symbol": "deleteSiparis",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 147
+    },
+    {
+      "symbol": "deleteStok",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 148
+    },
+    {
+      "symbol": "deletePlannedOrder",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 149
+    },
+    {
+      "symbol": "deleteTalep",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 150
+    },
+    {
+      "symbol": "deleteTalepler",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 151
+    },
+    {
+      "symbol": "deleteCariHareketi",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 152
+    },
+    {
+      "symbol": "deleteFasonIs",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 153
+    },
+    {
+      "symbol": "deleteMutabakat",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 154
+    },
+    {
+      "symbol": "deleteStokHareketi",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 155
+    },
+    {
+      "symbol": "deleteCariFasonFiyat",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 156
+    },
+    {
+      "symbol": "deleteJobShipment",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 157
+    },
+    {
+      "symbol": "deleteSablon",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 158
+    },
+    {
+      "symbol": "deleteNotebook",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 159
+    },
+    {
+      "symbol": "deleteNote",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 160
+    },
+    {
+      "symbol": "deleteTodo",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 161
+    },
+    {
+      "symbol": "deleteEvent",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 162
+    },
+    {
+      "symbol": "deleteReminder",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 163
+    },
+    {
+      "symbol": "deleteBookmark",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 164
+    }
+  ],
+  "external_calls": [
+    {
+      "file": "src/app/core/pdf/pdf-font.utils.ts",
+      "call": "fetch",
+      "target": "url",
+      "line": 28
+    },
+    {
+      "file": "src/app/core/wasm/wasm-engine.ts",
+      "call": "fetch",
+      "target": "wasmUrl",
+      "line": 35
+    },
+    {
+      "file": "src/app/features/ai-assistant/engines/ai-sse-client.utils.ts",
+      "call": "fetch",
+      "target": "url",
+      "line": 28
+    },
+    {
+      "file": "src/app/features/ai-assistant/engines/ai-sse-client.utils.ts",
+      "call": "fetch",
+      "target": "url",
+      "line": 67
+    },
+    {
+      "file": "src/app/features/tools/logic/text-transform.utils.ts",
+      "call": "fetch",
+      "target": "url",
+      "line": 129
+    }
+  ]
+}

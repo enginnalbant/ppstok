@@ -1,0 +1,80 @@
+<div class="rounded-xl border border-zinc-200 bg-white overflow-hidden">
+  <div class="px-4 py-3 border-b border-zinc-200 bg-zinc-50/70 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2">
+      <mat-icon class="text-base text-zinc-700">swap_horiz</mat-icon>
+      <h3 class="text-xs font-bold text-zinc-900">Son Stok Hareketleri & Fiş Bağlantıları</h3>
+      <span class="text-[11px] font-mono text-zinc-500">({{ recentMovements().length }} kayıt)</span>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <select [ngModel]="localType()" (ngModelChange)="localType.set($event)" aria-label="Hareket türü filtresi"
+              class="px-2 py-1 text-xs rounded-lg border border-zinc-200 bg-white text-zinc-800">
+        <option value="">Tüm Türler</option>
+        <option value="Giriş">Giriş</option>
+        <option value="Çıkış">Çıkış</option>
+        <option value="Düzeltme">Düzeltme</option>
+        <option value="İade">İade</option>
+        <option value="Fire/Hurda">Fire / Hurda</option>
+      </select>
+      <input type="date" [ngModel]="dateFrom()" (ngModelChange)="dateFrom.set($event)" aria-label="Başlangıç tarihi"
+             class="px-2 py-1 text-xs font-mono rounded-lg border border-zinc-200 bg-white text-zinc-800">
+      <input type="date" [ngModel]="dateTo()" (ngModelChange)="dateTo.set($event)" aria-label="Bitiş tarihi"
+             class="px-2 py-1 text-xs font-mono rounded-lg border border-zinc-200 bg-white text-zinc-800">
+      <button type="button" (click)="dash.setSubView('movements')" class="text-xs font-medium text-zinc-700 hover:text-zinc-950 underline cursor-pointer">
+        Tüm Hareketler →
+      </button>
+      <button type="button" (click)="dash.setSubView('receipts')" class="text-xs font-medium text-zinc-700 hover:text-zinc-950 underline cursor-pointer">
+        Fişler →
+      </button>
+    </div>
+  </div>
+
+  <div class="overflow-x-auto">
+    <table class="w-full text-xs text-left border-collapse whitespace-nowrap">
+      <thead>
+        <tr class="bg-zinc-50/50 border-b border-zinc-200 text-[11px] text-zinc-500 font-semibold">
+          <th class="py-2 px-3">Tarih</th>
+          <th class="py-2 px-3">Fiş No</th>
+          <th class="py-2 px-3">İşlem</th>
+          <th class="py-2 px-3">Ürün</th>
+          <th class="py-2 px-3 text-right">Miktar</th>
+          <th class="py-2 px-3 text-right">Bakiye Değişimi</th>
+          <th class="py-2 px-3">Durum</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-zinc-100">
+        @for (m of recentMovements(); track m.id) {
+          @let meta = tone(m.type);
+          <tr class="hover:bg-zinc-50 transition-colors">
+            <td class="py-2 px-3 font-mono tabular-nums text-zinc-600">{{ m.date }}</td>
+            <td class="py-2 px-3">
+              <button type="button" (click)="movements.openReceiptByNumber(m.fisNo, $event)"
+                      class="font-mono font-bold text-indigo-700 hover:underline cursor-pointer">
+                {{ m.fisNo }}
+              </button>
+            </td>
+            <td class="py-2 px-3 font-semibold" [class]="meta.textClass">{{ meta.label }}</td>
+            <td class="py-2 px-3">
+              <button type="button" (click)="inspectByCode(m.productCode, $event)" class="text-left hover:underline cursor-pointer">
+                <span class="font-mono font-semibold text-zinc-800">{{ m.productCode }}</span>
+                <span class="text-zinc-600 ml-1.5">{{ m.productName }}</span>
+              </button>
+            </td>
+            <td class="py-2 px-3 text-right font-mono tabular-nums font-bold text-zinc-950">{{ m.quantity | number }} {{ m.unit || '' }}</td>
+            <td class="py-2 px-3 text-right font-mono tabular-nums text-zinc-600">
+              @if (m.previousQty !== undefined && m.resultingQty !== undefined) {
+                {{ m.previousQty | number }} → <strong class="text-zinc-900">{{ m.resultingQty | number }}</strong>
+              } @else {
+                <span class="text-zinc-400">-</span>
+              }
+            </td>
+            <td class="py-2 px-3 text-[11px] font-medium text-emerald-700">{{ m.status === 'REVERSED' ? 'İptal' : 'Tamamlandı' }}</td>
+          </tr>
+        } @empty {
+          <tr>
+            <td colspan="7" class="py-8 text-center text-zinc-400">Eşleşen stok hareketi bulunmuyor.</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</div>

@@ -1,0 +1,66 @@
+<div class="flex flex-col gap-3">
+  <div class="bg-white border border-slate-200/80 rounded-2xl p-3.5 shadow-2xs flex flex-col gap-1.5">
+    <div class="text-[11px] font-semibold text-slate-400 uppercase tracking-wider px-2.5 pt-1 pb-1.5">İstasyon Modları</div>
+
+    <button type="button" (click)="fason.fasonSubTab.set('open')"
+            [class]="fason.fasonSubTab() === 'open' ? 'bg-emerald-50 text-emerald-800 border-emerald-200/80 font-semibold' : 'bg-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900 border-transparent font-medium'"
+            class="flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs transition-colors cursor-pointer">
+      <div class="flex items-center gap-2 min-w-0">
+        <mat-icon class="text-[17px] shrink-0">pending_actions</mat-icon>
+        <span class="truncate">Açık Fason İşleri</span>
+      </div>
+      <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold tabular-nums shrink-0"
+            [class]="fason.fasonSubTab() === 'open' ? 'bg-white text-emerald-700 border border-emerald-200/70' : 'bg-slate-100 text-slate-600'">
+        {{ fason.fasonStats().openCount }}
+      </span>
+    </button>
+
+    <button type="button" (click)="fason.fasonSubTab.set('completed')"
+            [class]="fason.fasonSubTab() === 'completed' ? 'bg-emerald-50 text-emerald-800 border-emerald-200/80 font-semibold' : 'bg-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900 border-transparent font-medium'"
+            class="flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs transition-colors cursor-pointer">
+      <div class="flex items-center gap-2 min-w-0">
+        <mat-icon class="text-[17px] shrink-0">task_alt</mat-icon>
+        <span class="truncate">Tamamlanan İşler</span>
+      </div>
+      <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold tabular-nums shrink-0"
+            [class]="fason.fasonSubTab() === 'completed' ? 'bg-white text-emerald-700 border border-emerald-200/70' : 'bg-slate-100 text-slate-600'">
+        {{ fason.fasonStats().completedCount }}
+      </span>
+    </button>
+
+    <button type="button" (click)="fason.fasonSubTab.set('cari')"
+            [class]="fason.fasonSubTab() === 'cari' ? 'bg-emerald-50 text-emerald-800 border-emerald-200/80 font-semibold' : 'bg-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900 border-transparent font-medium'"
+            class="flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs transition-colors cursor-pointer">
+      <div class="flex items-center gap-2 min-w-0">
+        <mat-icon class="text-[17px] shrink-0">assessment</mat-icon>
+        <span class="truncate">Fasoncu Analizi</span>
+      </div>
+    </button>
+
+    <button type="button" (click)="fason.fasonSubTab.set('priceList')"
+            [class]="fason.fasonSubTab() === 'priceList' ? 'bg-emerald-50 text-emerald-800 border-emerald-200/80 font-semibold' : 'bg-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900 border-transparent font-medium'"
+            class="flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs transition-colors cursor-pointer">
+      <div class="flex items-center gap-2 min-w-0">
+        <mat-icon class="text-[17px] shrink-0">payments</mat-icon>
+        <span class="truncate">Fason Fiyat Listesi</span>
+      </div>
+      <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold tabular-nums shrink-0"
+            [class]="fason.fasonSubTab() === 'priceList' ? 'bg-white text-emerald-700 border border-emerald-200/70' : 'bg-slate-100 text-slate-600'">
+        {{ store.cariFasonFiyatlar().length }}
+      </span>
+    </button>
+
+    <button type="button" (click)="fason.fasonSubTab.set('all')"
+            [class]="fason.fasonSubTab() === 'all' ? 'bg-emerald-50 text-emerald-800 border-emerald-200/80 font-semibold' : 'bg-transparent text-slate-600 hover:bg-slate-50 hover:text-slate-900 border-transparent font-medium'"
+            class="flex items-center justify-between px-3 py-2.5 rounded-xl border text-xs transition-colors cursor-pointer">
+      <div class="flex items-center gap-2 min-w-0">
+        <mat-icon class="text-[17px] shrink-0">list</mat-icon>
+        <span class="truncate">Tüm Kayıtlar</span>
+      </div>
+      <span class="px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold tabular-nums shrink-0"
+            [class]="fason.fasonSubTab() === 'all' ? 'bg-white text-emerald-700 border border-emerald-200/70' : 'bg-slate-100 text-slate-600'">
+        {{ store.subcontractingWorks().length }}
+      </span>
+    </button>
+  </div>
+</div>

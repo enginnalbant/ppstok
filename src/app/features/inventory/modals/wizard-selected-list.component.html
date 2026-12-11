@@ -1,0 +1,82 @@
+@let evalRes = wizard.evaluation();
+
+<div class="flex flex-col gap-3">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2 text-xs sm:text-sm">
+      <span class="font-bold text-slate-900">Seçili Ürünler</span>
+      <span class="px-2 py-0.5 rounded-full bg-slate-100 border border-slate-200 font-mono text-[11px] font-semibold text-slate-600 tabular-nums">
+        ({{ evalRes.itemCount }})
+      </span>
+      @if (evalRes.itemCount > 0) {
+        <span class="text-slate-300">·</span>
+        <span class="font-mono tabular-nums text-xs text-slate-500">Toplam Miktar: {{ evalRes.totalMovementQty | number }}</span>
+      }
+      @if (evalRes.errorCount > 0) {
+        <span class="text-xs text-rose-700 font-semibold">· {{ evalRes.errorCount }} hata</span>
+      }
+    </div>
+    @if (evalRes.itemCount > 0) {
+      <button type="button" (click)="clearAll()" class="text-xs font-medium text-slate-500 hover:text-rose-700 cursor-pointer">
+        Listeyi Temizle
+      </button>
+    }
+  </div>
+
+  @if (evalRes.lines.length === 0) {
+    <div class="rounded-xl border border-slate-200/90 bg-slate-50/70 px-4 py-6 flex items-center justify-center gap-3 text-left">
+      <mat-icon class="text-3xl text-slate-300 shrink-0">move_to_inbox</mat-icon>
+      <div>
+        <div class="text-xs sm:text-sm font-semibold text-slate-700">Henüz ürün eklenmedi.</div>
+        <div class="text-xs text-slate-500">Yukarıdaki yöntemlerden biriyle bir veya daha fazla ürün seçin.</div>
+      </div>
+    </div>
+  } @else {
+    <div class="rounded-xl border border-slate-200 bg-white divide-y divide-slate-100 max-h-[210px] overflow-y-auto">
+      @for (line of evalRes.lines; track line.part.id) {
+        <div class="px-3.5 py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3">
+          <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="font-mono text-xs font-semibold text-slate-600">{{ line.part.productCode }}</span>
+              <span class="text-xs sm:text-sm font-semibold text-slate-900 truncate">{{ line.part.productName }}</span>
+              @if (line.part.barcode) {
+                <span class="font-mono text-[11px] text-slate-400">#{{ line.part.barcode }}</span>
+              }
+            </div>
+            <div class="flex flex-wrap items-center gap-2 mt-1 text-[11px] font-mono tabular-nums">
+              <span class="text-slate-500">Mevcut: {{ line.currentStock | number }} {{ line.part.unit }}</span>
+              <span class="text-slate-400">→</span>
+              <span [class]="line.status === 'error' ? 'text-rose-700 font-semibold' : 'text-slate-900 font-semibold'">
+                Sonraki: {{ line.expectedStock | number }} {{ line.part.unit }}
+              </span>
+              <span [class]="line.status === 'error' ? 'text-rose-700 font-sans font-semibold' : line.status === 'warning' ? 'text-amber-700 font-sans' : 'text-emerald-700 font-sans'">
+                · {{ line.message }}
+              </span>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-2 shrink-0">
+            <div class="flex items-center border border-slate-200 rounded-lg bg-white overflow-hidden">
+              <button type="button" (click)="adjustQty(line.part.id, line.inputQty, -1)"
+                      aria-label="Miktar azalt"
+                      class="px-2.5 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">-</button>
+              <input type="number"
+                     [min]="wizard.movementType() === 'Düzeltme' ? 0 : 1"
+                     [ngModel]="line.inputQty"
+                     (ngModelChange)="onQtyInput(line.part.id, $event)"
+                     aria-label="Ürün miktarı"
+                     class="w-14 px-1 py-1 text-center text-xs font-mono tabular-nums text-slate-900 border-x border-slate-200 focus:outline-none">
+              <button type="button" (click)="adjustQty(line.part.id, line.inputQty, 1)"
+                      aria-label="Miktar artır"
+                      class="px-2.5 py-1 text-xs font-bold text-slate-600 hover:bg-slate-100 cursor-pointer">+</button>
+            </div>
+            <button type="button" (click)="wizard.removeProduct(line.part.id)"
+                    title="Ürünü listeden çıkar"
+                    class="p-1.5 rounded-lg text-slate-400 hover:text-rose-700 hover:bg-rose-50 cursor-pointer">
+              <mat-icon class="text-base">delete_outline</mat-icon>
+            </button>
+          </div>
+        </div>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,126 @@
+<!-- ONAY BEKLEYEN SİPARİŞLER -->
+<section class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-5 flex flex-col gap-4">
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200/70 text-amber-600 flex items-center justify-center shrink-0">
+        <mat-icon class="!text-[20px] !w-5 !h-5">gavel</mat-icon>
+      </div>
+      <div class="min-w-0">
+        <h3 class="text-sm font-bold text-slate-900 tracking-tight truncate">Satınalma Masası: Teklif Karşılaştırma &amp; Onay</h3>
+        <p class="text-xs text-slate-500 mt-0.5 truncate">Toplanan teklifleri karşılaştırın ve en uygun tedarikçiyi seçerek onaylayın.</p>
+      </div>
+    </div>
+    <span class="px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200/80 text-xs font-mono tabular-nums font-semibold shrink-0">
+      {{ pendingApprovalOrders().length }} Bekleyen
+    </span>
+  </div>
+
+  @if (pendingApprovalOrders().length === 0) {
+    <div class="py-10 text-center border border-dashed border-slate-200 rounded-xl bg-slate-50/40">
+      <mat-icon class="text-slate-300 !text-[36px] !w-9 !h-9 mb-1.5">fact_check</mat-icon>
+      <p class="text-xs text-slate-500">Onay bekleyen teklifli planlama bulunmuyor.</p>
+    </div>
+  } @else {
+    <div class="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white">
+      <table class="w-full text-xs text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-semibold text-slate-500">
+            <th class="py-3 pl-4 pr-3">Plan Başlığı</th>
+            <th class="py-3 px-3 text-center">Kalem Sayısı</th>
+            <th class="py-3 px-3 text-right">Tahmini Tutar</th>
+            <th class="py-3 px-3 text-center">Durum</th>
+            <th class="py-3 pl-3 pr-4 text-right">İşlemler</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (pl of pendingApprovalOrders(); track pl.id) {
+            <tr class="hover:bg-slate-50/70 transition-colors">
+              <td class="py-3 pl-4 pr-3">
+                <div class="font-semibold text-slate-900">{{ pl.title }}</div>
+                <div class="text-[11px] text-slate-500 font-mono tabular-nums">{{ pl.items.length }} kalem ürün</div>
+              </td>
+              <td class="py-3 px-3 text-center font-medium text-indigo-700">{{ pl.items.length }} kalem · Teklifler hazır</td>
+              <td class="py-3 px-3 text-right font-mono tabular-nums font-bold text-slate-900 whitespace-nowrap">{{ planned.getPlannedOrderTotal(pl) | number:'1.0-2' }} {{ pl.currency }}</td>
+              <td class="py-3 px-3 text-center whitespace-nowrap">
+                <span class="inline-flex px-2 py-0.5 rounded-lg bg-sky-50 text-sky-700 text-[10.5px] font-semibold border border-sky-200/80">Teklif Analizi</span>
+              </td>
+              <td class="py-3 pl-3 pr-4 text-right whitespace-nowrap">
+                <div class="flex justify-end items-center gap-1.5">
+                  <button type="button" (click)="approval.openApprovalWizard(pl)"
+                          class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-[11px] flex items-center gap-1 cursor-pointer transition-all">
+                    <mat-icon class="!text-[14px] !w-3.5 !h-3.5">gavel</mat-icon><span>İncele &amp; Onayla</span>
+                  </button>
+                  <button type="button" (click)="planned.setPlannedStage(pl, 'Draft')" title="Taslağa Geri Çek" aria-label="Taslağa geri çek"
+                          class="w-7.5 h-7.5 rounded-lg bg-slate-50 hover:bg-slate-100 text-slate-600 border border-slate-200 flex items-center justify-center cursor-pointer transition-colors">
+                    <mat-icon class="!text-[15px] !w-4 !h-4">undo</mat-icon>
+                  </button>
+                  <button type="button" (click)="planned.deletePlannedOrder(pl.id, $event)" title="Planı Sil" aria-label="Planı sil"
+                          class="w-7.5 h-7.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200/70 flex items-center justify-center cursor-pointer transition-colors">
+                    <mat-icon class="!text-[15px] !w-4 !h-4">delete_outline</mat-icon>
+                  </button>
+                </div>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>
+
+<!-- ONAYLANAN PLANLAMALAR -->
+<section class="bg-white rounded-2xl border border-slate-200/80 shadow-2xs p-5 flex flex-col gap-4">
+  <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+    <div class="flex items-center gap-3 min-w-0">
+      <div class="w-10 h-10 rounded-xl bg-emerald-50 border border-emerald-200/70 text-emerald-700 flex items-center justify-center shrink-0">
+        <mat-icon class="!text-[20px] !w-5 !h-5">verified</mat-icon>
+      </div>
+      <div class="min-w-0">
+        <h3 class="text-sm font-bold text-slate-900 tracking-tight truncate">Onaylanan Planlamalar</h3>
+        <p class="text-xs text-slate-500 mt-0.5 truncate">Teklifleri onaylanmış ve kesin siparişe dönüştürülmeye hazır gruplar.</p>
+      </div>
+    </div>
+    <span class="px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-xs font-mono tabular-nums font-semibold shrink-0">
+      {{ approvedOrders().length }} Onaylı
+    </span>
+  </div>
+
+  @if (approvedOrders().length === 0) {
+    <div class="py-10 text-center border border-dashed border-slate-200 rounded-xl bg-slate-50/40">
+      <mat-icon class="text-slate-300 !text-[36px] !w-9 !h-9 mb-1.5">verified</mat-icon>
+      <p class="text-xs text-slate-500">Henüz onaylanmış planlama bulunmuyor.</p>
+    </div>
+  } @else {
+    <div class="overflow-x-auto rounded-2xl border border-slate-200/80 bg-white">
+      <table class="w-full text-xs text-left border-collapse">
+        <thead>
+          <tr class="bg-slate-50/80 border-b border-slate-200/80 text-[11px] font-semibold text-slate-500">
+            <th class="py-3 pl-4 pr-3">Plan Başlığı</th>
+            <th class="py-3 px-3">Kalem Adedi</th>
+            <th class="py-3 px-3 text-right">Toplam Tutar</th>
+            <th class="py-3 px-3 text-center">Durum</th>
+            <th class="py-3 pl-3 pr-4 text-right">Aksiyon</th>
+          </tr>
+        </thead>
+        <tbody class="divide-y divide-slate-100">
+          @for (pl of approvedOrders(); track pl.id) {
+            <tr class="hover:bg-slate-50/70 transition-colors">
+              <td class="py-3 pl-4 pr-3 font-semibold text-slate-900">{{ pl.title }}</td>
+              <td class="py-3 px-3 font-mono tabular-nums text-slate-600">{{ pl.items.length }} Kalem</td>
+              <td class="py-3 px-3 text-right font-mono tabular-nums font-bold text-emerald-700 whitespace-nowrap">{{ planned.getPlannedOrderTotal(pl) | number:'1.0-2' }} {{ pl.currency }}</td>
+              <td class="py-3 px-3 text-center whitespace-nowrap">
+                <span class="inline-flex px-2 py-0.5 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200/80 text-[10.5px] font-semibold">Onaylandı</span>
+              </td>
+              <td class="py-3 pl-3 pr-4 text-right whitespace-nowrap">
+                <button type="button" (click)="planned.placeOrderFromApprovedPlan(pl)"
+                        class="px-3 py-1.5 rounded-lg bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-semibold text-[11px] inline-flex items-center gap-1 cursor-pointer transition-all">
+                  <mat-icon class="!text-[14px] !w-3.5 !h-3.5">shopping_cart_checkout</mat-icon><span>Siparişe Dönüştür</span>
+                </button>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+</section>

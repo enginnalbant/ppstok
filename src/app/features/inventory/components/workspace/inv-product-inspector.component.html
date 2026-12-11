@@ -1,0 +1,113 @@
+@if (dash.inspectedModel(); as model) {
+  <div class="fixed inset-0 z-[90] bg-zinc-950/35 flex justify-end" (click)="dash.closeInspect()">
+    <aside class="w-full max-w-md bg-white h-full border-l border-zinc-200 shadow-xl flex flex-col overflow-hidden"
+           (click)="$event.stopPropagation()" aria-label="Ürün Hızlı İnceleme">
+      <div class="px-5 py-4 border-b border-zinc-200 flex items-start justify-between gap-3 bg-zinc-50/70">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2 text-xs font-mono text-zinc-500">
+            <span class="font-bold text-zinc-900">{{ model.part.productCode }}</span>
+            <span aria-hidden="true">·</span>
+            <span>{{ model.part.category || 'Genel' }}</span>
+            @if (healthMeta(); as hm) {
+              <span aria-hidden="true">·</span>
+              <span class="font-sans font-bold" [class]="hm.textClass">{{ hm.label }}</span>
+            }
+          </div>
+          <h3 class="text-base font-bold text-zinc-950 mt-1 truncate">{{ model.part.productName }}</h3>
+        </div>
+        <button type="button" (click)="dash.closeInspect()" aria-label="İncelemeyi kapat"
+                class="p-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-100 text-zinc-600 cursor-pointer shrink-0">
+          <mat-icon class="text-base">close</mat-icon>
+        </button>
+      </div>
+
+      <div class="flex-1 overflow-y-auto p-5 flex flex-col gap-5 custom-scrollbar">
+        <div class="grid grid-cols-2 gap-2.5 text-xs">
+          <div class="p-3 rounded-xl border border-zinc-200 bg-zinc-50/60">
+            <div class="text-zinc-500">Fiili / Kullanılabilir</div>
+            <div class="mt-1 text-lg font-bold font-mono tabular-nums text-zinc-950">
+              {{ model.summary.onHand | number }} / {{ model.summary.available | number }} <span class="text-xs font-normal text-zinc-500">{{ model.part.unit }}</span>
+            </div>
+          </div>
+          <div class="p-3 rounded-xl border border-zinc-200 bg-zinc-50/60">
+            <div class="text-zinc-500">Emniyet / Toplam Giriş-Çıkış</div>
+            <div class="mt-1 text-sm font-bold font-mono tabular-nums text-zinc-950">
+              {{ model.summary.safetyStock | number }}
+              <span class="text-emerald-700 ml-1">+{{ flowStats().incomingQty | number }}</span>
+              <span class="text-rose-700 ml-1">-{{ flowStats().outgoingQty | number }}</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button type="button" (click)="startMovement('Giriş')"
+                  class="flex-1 px-3 py-2 text-xs font-semibold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer">
+            + Stok Girişi
+          </button>
+          <button type="button" (click)="startMovement('Çıkış')"
+                  class="flex-1 px-3 py-2 text-xs font-semibold rounded-lg bg-rose-600 hover:bg-rose-700 text-white cursor-pointer">
+            - Stok Çıkışı
+          </button>
+          <button type="button" (click)="openEdit()"
+                  class="px-3 py-2 text-xs font-medium rounded-lg border border-zinc-200 hover:bg-zinc-50 text-zinc-800 cursor-pointer">
+            Düzenle
+          </button>
+          <button type="button" (click)="toggleArchive()"
+                  class="px-3 py-2 text-xs font-medium rounded-lg border border-zinc-200 hover:bg-zinc-50 text-zinc-800 cursor-pointer">
+            {{ model.part.archived ? 'Aktifleştir' : 'Arşivle' }}
+          </button>
+        </div>
+
+        <div class="rounded-xl border border-zinc-200 p-3 flex flex-col items-center gap-1 bg-zinc-50/40">
+          <svg [attr.viewBox]="'0 0 ' + barcodeSvg().totalWidth + ' 40'" class="w-full max-w-[220px] h-10" role="img" [attr.aria-label]="barcodeText()">
+            @for (bar of barcodeSvg().bars; track $index) { <rect [attr.x]="bar.x" y="2" [attr.width]="bar.width" height="36" fill="#18181b"></rect> }
+          </svg>
+          <span class="text-[11px] font-mono text-zinc-600">{{ barcodeText() }}</span>
+        </div>
+
+        <div>
+          <div class="text-xs font-bold text-zinc-900 mb-2">Depo & Raf Dağılımı ({{ model.locations.length }})</div>
+          @if (model.locations.length === 0) {
+            <div class="text-xs text-zinc-400 py-2">Tanımlı raf dağılımı yok; ana stok bakiyesinden izleniyor.</div>
+          } @else {
+            <div class="divide-y divide-zinc-100 rounded-xl border border-zinc-200">
+              @for (loc of model.locations; track loc.locationId) {
+                <div class="px-3 py-2 flex items-center justify-between text-xs">
+                  <span class="text-zinc-700 truncate pr-2">{{ loc.locationPath }}</span>
+                  <span class="font-mono tabular-nums font-semibold text-zinc-950 shrink-0">{{ loc.quantity | number }} ({{ loc.availableQty | number }} boş)</span>
+                </div>
+              }
+            </div>
+          }
+        </div>
+
+        <div>
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-bold text-zinc-900">Son Hareketler</span>
+            <button type="button" (click)="openMovements(model.part.productCode)" class="text-xs font-medium text-zinc-700 hover:text-zinc-950 underline cursor-pointer">
+              Tümünü Aç →
+            </button>
+          </div>
+          @if (model.recentSlips.length === 0 && model.recentLedger.length === 0) {
+            <div class="text-xs text-zinc-400 py-2">Henüz kayıtlı hareket yok.</div>
+          } @else {
+            <div class="divide-y divide-zinc-100 rounded-xl border border-zinc-200">
+              @for (s of model.recentSlips; track s.id) {
+                <div class="px-3 py-2 flex items-center justify-between text-xs">
+                  <div class="min-w-0">
+                    <button type="button" (click)="openReceipt(s.fisNo)" class="font-mono font-semibold text-indigo-700 hover:underline cursor-pointer">
+                      {{ s.fisNo }}
+                    </button>
+                    <span class="font-mono text-zinc-600 ml-1">· {{ s.type }}</span>
+                    <div class="text-[11px] text-zinc-500">{{ s.date }}</div>
+                  </div>
+                  <span class="font-mono tabular-nums font-bold text-zinc-950">{{ s.quantity }} {{ model.part.unit }}</span>
+                </div>
+              }
+            </div>
+          }
+        </div>
+      </div>
+    </aside>
+  </div>
+}
