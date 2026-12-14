@@ -22,6 +22,7 @@ export const DEFAULT_DASHBOARD_WIDGETS: DashboardWidgetConfig[] = [
 export const DEFAULT_INVENTORY_SETTINGS: InventorySettings = {
   id: 'default',
   allowNegativeStock: false,
+  allowBulkStockDelete: true,
   defaultSafetyStock: 10,
   lowStockWarningRatio: 1.25,
   warehouseCapacityWarningPct: 85,

@@ -59,6 +59,7 @@ export interface DashboardWidgetConfig {
 export interface InventorySettings {
   id: string;
   allowNegativeStock: boolean;
+  allowBulkStockDelete?: boolean;
   defaultSafetyStock: number;
   lowStockWarningRatio: number; // e.g. 1.25 => warn when <= 125% of safetyStock
   warehouseCapacityWarningPct: number; // e.g. 85%

@@ -2,7 +2,7 @@
   <table class="w-full text-xs text-left border-collapse">
     <thead>
       <tr class="bg-slate-50/90 border-b border-slate-200 text-[11px] text-slate-500 font-semibold whitespace-nowrap">
-        <th class="py-2.5 px-3 w-8"><input type="checkbox" (change)="inv.toggleAllStocks($event)" aria-label="Tümünü seç"></th>
+        <th class="py-2.5 px-3 w-8"><input type="checkbox" [checked]="allFilteredSelected()" (change)="toggleAllFiltered()" aria-label="Tümünü seç"></th>
         <th class="py-2.5 px-3">Kod / SKU</th>
         <th class="py-2.5 px-3">Ürün Tanımı</th>
         @if (cols().barcode) { <th class="py-2.5 px-2.5">Barkod</th> }

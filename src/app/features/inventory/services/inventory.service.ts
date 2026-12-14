@@ -21,6 +21,16 @@ import {
   type StockIndicatorTarget
 } from '../logic/stock-indicators.utils';
 
+import {
+  buildBulkStockDeleteConfirmMessage,
+  pruneDeletedStockSelection,
+  resolveBulkStockDeleteTargets,
+  resolveRelatedStockItemIds,
+  resolveZeroStockIds,
+  toggleFilteredStockSelection,
+  toggleStockSelectionId
+} from '../logic/stock-selection.utils';
+
 @Injectable({ providedIn: 'root' })
 export class InventoryService {
   readonly store = inject(AppStoreService);
@@ -28,6 +38,7 @@ export class InventoryService {
 
   readonly stockSearchQuery = signal<string>('');
   readonly selectedStockIds = signal<string[]>([]);
+  readonly isBulkDeleting = signal<boolean>(false);
   readonly isStokModalOpen = signal<boolean>(false);
   readonly editingStok = signal<StokKarti | null>(null);
   readonly isBulkTaggingModalOpen = signal<boolean>(false);
@@ -36,6 +47,11 @@ export class InventoryService {
 
   readonly stokForm = createStokForm();
   readonly bulkTaggingForm = createBulkTaggingForm();
+
+  readonly selectedExistingStockIds = computed(() =>
+    resolveBulkStockDeleteTargets(this.selectedStockIds(), this.store.stokKartlari())
+  );
+  readonly zeroStockIds = computed(() => resolveZeroStockIds(this.store.stokKartlari()));
 
   readonly filteredStoklar = computed<EnrichedStock[]>(() => {
     const list = this.store.stoklar();
@@ -122,22 +138,49 @@ export class InventoryService {
 
   deleteStok(id: string, event?: Event): void {
     event?.stopPropagation();
-    this.ui.showConfirm(
-      'Stok Kartını Sil',
-      'Bu stok kartını silmek istediğinize emin misiniz?',
-      async () => {
-        await this.store.db.deleteStok(id);
-      }
-    );
+    this.ui.showConfirm('Stok Kartını Sil', 'Bu stok kartını silmek istediğinize emin misiniz?', async () => {
+      await this.store.db.deleteStok(id);
+      this.selectedStockIds.update(ids => pruneDeletedStockSelection(ids, [id]));
+    });
   }
 
   toggleStockSelection(id: string): void {
-    this.selectedStockIds.update(ids => (ids.includes(id) ? ids.filter(i => i !== id) : [...ids, id]));
+    this.selectedStockIds.update(ids => toggleStockSelectionId(ids, id));
+  }
+
+  toggleVisibleStocks(visibleIds: string[]): void {
+    this.selectedStockIds.update(ids => toggleFilteredStockSelection(ids, visibleIds));
   }
 
   toggleAllStocks(event: Event): void {
     const isChecked = (event.target as HTMLInputElement).checked;
     this.selectedStockIds.set(isChecked ? this.filteredStoklar().map(s => s.id) : []);
+  }
+
+  deleteSelectedStocks(): void {
+    this.confirmBulkDelete(this.selectedExistingStockIds(), 'Seçili Stokları Toplu Sil', 'Seçilen');
+  }
+
+  deleteZeroStocks(): void {
+    this.confirmBulkDelete(this.zeroStockIds(), 'Stoğu 0 Olanları Toplu Sil', 'Stoğu 0 olan');
+  }
+
+  deleteAllStocks(): void {
+    this.confirmBulkDelete(this.store.stokKartlari().map(s => s.id), 'Tüm Stok Kartlarını Sil', 'Tüm');
+  }
+
+  private confirmBulkDelete(ids: string[], title: string, scopeLabel: string): void {
+    const targets = resolveBulkStockDeleteTargets(ids, this.store.stokKartlari());
+    if (targets.length === 0 || this.isBulkDeleting()) return;
+    this.ui.showConfirm(title, buildBulkStockDeleteConfirmMessage(targets.length, scopeLabel), async () => {
+      this.isBulkDeleting.set(true);
+      try {
+        const relatedItems = resolveRelatedStockItemIds(targets, this.store.invDb.stockItems());
+        await this.store.db.deleteStoklar(targets);
+        if (relatedItems.length > 0) await this.store.invDb.deleteStockItems(relatedItems);
+        this.selectedStockIds.update(prev => pruneDeletedStockSelection(prev, targets));
+      } finally { this.isBulkDeleting.set(false); }
+    });
   }
 
   applyBulkTags(): void {

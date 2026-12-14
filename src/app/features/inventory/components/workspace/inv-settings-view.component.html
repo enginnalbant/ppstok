@@ -35,12 +35,51 @@
                min="0" class="w-full px-2.5 py-1.5 font-mono rounded border border-zinc-200">
       </div>
 
+      <label class="flex items-center justify-between p-3 rounded-lg border border-zinc-200 cursor-pointer">
+        <div>
+          <div class="font-semibold text-zinc-900">Toplu Stok Silmeye İzin Ver</div>
+          <div class="text-[11px] text-zinc-500">Açıkken ürün listesi ve ayarlardan toplu stok silme yapılabilir.</div>
+        </div>
+        <input type="checkbox" [checked]="s.allowBulkStockDelete !== false" (change)="updateField('allowBulkStockDelete', $any($event.target).checked)">
+      </label>
+
       <div class="p-3 rounded-lg border border-zinc-200">
         <label class="block font-semibold text-zinc-900 mb-1">Varsayılan İşlem Sorumlusu</label>
         <input type="text" [ngModel]="s.defaultActor" (ngModelChange)="updateField('defaultActor', $event)"
                class="w-full px-2.5 py-1.5 rounded border border-zinc-200">
       </div>
     </div>
+  </div>
+
+  <!-- BULK STOCK DELETION ACTIONS -->
+  <div class="rounded-xl border border-rose-200 bg-rose-50/40 p-4 flex flex-col gap-3">
+    <div>
+      <h3 class="text-sm font-bold text-rose-900">Toplu Stok Silme İşlemleri</h3>
+      <p class="text-xs text-rose-700/80">
+        Toplu silme kalıcıdır ve ilişkili stok kalemlerini de temizler. İşlem öncesi onay istenir.
+      </p>
+    </div>
+    @if (s.allowBulkStockDelete === false) {
+      <p class="text-xs text-zinc-500">Toplu stok silme kapalı. İşlem yapmak için yukarıdaki "Toplu Stok Silmeye İzin Ver" ayarını açın.</p>
+    } @else {
+      <div class="flex flex-wrap items-center gap-2 text-xs">
+        <button type="button" (click)="inv.deleteSelectedStocks()"
+                [disabled]="inv.selectedExistingStockIds().length === 0 || inv.isBulkDeleting()"
+                class="px-3 py-1.5 font-semibold rounded-lg border border-rose-300 bg-white hover:bg-rose-50 text-rose-700 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          Seçili Stokları Sil ({{ inv.selectedExistingStockIds().length }})
+        </button>
+        <button type="button" (click)="inv.deleteZeroStocks()"
+                [disabled]="inv.zeroStockIds().length === 0 || inv.isBulkDeleting()"
+                class="px-3 py-1.5 font-semibold rounded-lg border border-amber-300 bg-white hover:bg-amber-50 text-amber-800 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          Stoğu 0 Olanları Sil ({{ inv.zeroStockIds().length }})
+        </button>
+        <button type="button" (click)="inv.deleteAllStocks()"
+                [disabled]="inv.store.stokKartlari().length === 0 || inv.isBulkDeleting()"
+                class="px-3 py-1.5 font-semibold rounded-lg bg-rose-600 hover:bg-rose-700 text-white cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed">
+          {{ inv.isBulkDeleting() ? 'Siliniyor...' : 'Tüm Stok Kartlarını Sil (' + inv.store.stokKartlari().length + ')' }}
+        </button>
+      </div>
+    }
   </div>
 
   <!-- DASHBOARD WIDGET CONFIGURATION -->

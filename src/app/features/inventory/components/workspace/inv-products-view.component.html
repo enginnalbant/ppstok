@@ -30,11 +30,18 @@
     </div>
 
     <div class="flex flex-wrap items-center gap-1.5 relative">
-      @if (inv.selectedStockIds().length > 0) {
-        <button type="button" (click)="inv.isBulkTaggingModalOpen.set(true)"
-                class="px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-indigo-600 text-white cursor-pointer whitespace-nowrap">
-          Toplu Etiketle ({{ inv.selectedStockIds().length }})
+      @if (inv.selectedExistingStockIds().length > 0) {
+        <button type="button" (click)="inv.isBulkTaggingModalOpen.set(true)" [disabled]="inv.isBulkDeleting()"
+                class="px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-indigo-600 text-white cursor-pointer whitespace-nowrap disabled:opacity-50">
+          Toplu Etiketle ({{ inv.selectedExistingStockIds().length }})
         </button>
+        @if (engine.settings().allowBulkStockDelete !== false) {
+          <button type="button" (click)="inv.deleteSelectedStocks()" [disabled]="inv.isBulkDeleting()"
+                  class="px-2.5 py-1.5 text-xs font-semibold rounded-xl bg-rose-600 hover:bg-rose-700 text-white cursor-pointer flex items-center gap-1 whitespace-nowrap disabled:opacity-50">
+            <mat-icon class="text-[15px]">delete_sweep</mat-icon>
+            <span>{{ inv.isBulkDeleting() ? 'Siliniyor...' : 'Toplu Sil (' + inv.selectedExistingStockIds().length + ')' }}</span>
+          </button>
+        }
       }
       <button type="button" (click)="showMovementsStrip.set(!showMovementsStrip())"
               [class.bg-emerald-50]="showMovementsStrip()" [class.border-emerald-200]="showMovementsStrip()" [class.text-emerald-800]="showMovementsStrip()"

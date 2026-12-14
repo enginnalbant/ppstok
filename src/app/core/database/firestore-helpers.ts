@@ -114,9 +114,10 @@ export function cleanUndefined<T>(obj: T): T {
 export function subscribeFirestoreCollection<T>(
   colName: AnyCollectionName,
   subject: BehaviorSubject<T[]>,
-  maxDocs = 1000
+  maxDocs?: number
 ): () => void {
-  const q = query(collection(firestore, colName), limit(maxDocs));
+  const colRef = collection(firestore, colName);
+  const q = maxDocs !== undefined && maxDocs > 0 ? query(colRef, limit(maxDocs)) : query(colRef);
   return onSnapshot(
     q,
     snapshot => subject.next(snapshot.docs.map(d => d.data() as T)),

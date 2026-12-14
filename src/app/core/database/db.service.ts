@@ -146,6 +146,7 @@ export class Db {
   deleteCari(id: string) { return deleteDocument('cariler', id); }
   deleteSiparis(id: string) { return deleteDocument('siparisler', id); }
   deleteStok(id: string) { return deleteDocument('stoklar', id); }
+  deleteStoklar(ids: string[]) { return batchDeleteChunks('stoklar', ids); }
   deletePlannedOrder(id: string) { return deleteDocument('plannedOrders', id); }
   deleteTalep(id: string) { return deleteDocument('talepler', id); }
   deleteTalepler(ids: string[]) { return batchDeleteChunks('talepler', ids); }

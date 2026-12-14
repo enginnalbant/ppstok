@@ -15,6 +15,7 @@ import type {
 } from '../../models';
 import {
   type AtomicWriteOperation,
+  batchDeleteChunks,
   commitAtomicOperations,
   deleteDocument,
   INVENTORY_ENGINE_COLLECTIONS,
@@ -102,6 +103,7 @@ export class InventoryDbService {
   deleteLocation(id: string): Promise<void> { return deleteDocument('stockLocations', id); }
   saveStockItem(item: StockItem): Promise<void> { return saveDocument('stockItems', item); }
   deleteStockItem(id: string): Promise<void> { return deleteDocument('stockItems', id); }
+  deleteStockItems(ids: string[]): Promise<void> { return batchDeleteChunks('stockItems', ids); }
   saveSupplierPart(item: SupplierPart): Promise<void> { return saveDocument('supplierParts', item); }
   deleteSupplierPart(id: string): Promise<void> { return deleteDocument('supplierParts', id); }
   saveQuotation(item: PurchaseQuotationComparison): Promise<void> { return saveDocument('purchaseQuotations', item); }

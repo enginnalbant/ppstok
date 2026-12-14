@@ -29,9 +29,18 @@ export class StoklarTableComponent {
   readonly cols = input<ProductTableColumns>({ barcode: true, category: true, flow: true, safety: true, value: false });
   readonly visibleLimit = signal<number>(48);
   readonly pagedStoklar = computed(() => this.dash.filteredProducts().slice(0, this.visibleLimit()));
+  readonly allFilteredSelected = computed(() => {
+    const visible = this.dash.filteredProducts();
+    const selected = this.inv.selectedStockIds();
+    return visible.length > 0 && visible.every(st => selected.includes(st.id));
+  });
 
   showMore(): void {
     this.visibleLimit.update(n => n + 48);
+  }
+
+  toggleAllFiltered(): void {
+    this.inv.toggleVisibleStocks(this.dash.filteredProducts().map(s => s.id));
   }
 
   summaryFor(part: StokKarti) {
