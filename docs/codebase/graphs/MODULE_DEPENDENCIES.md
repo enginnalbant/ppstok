@@ -4,7 +4,7 @@ Generated from confirmed static TypeScript & Rust imports (`dependencies.json`).
 
 ```mermaid
 flowchart LR
-  features_inventory["features/inventory"] -->|67| models["models"]
+  features_inventory["features/inventory"] -->|68| models["models"]
   features_inventory["features/inventory"] -->|31| core_state["core/state"]
   features_ai_assistant["features/ai-assistant"] -->|28| models["models"]
   core_domain["core/domain"] -->|21| models["models"]

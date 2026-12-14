@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-11T10:19:30.135Z",
-    "git_commit": "unknown",
+    "generated_at": "2026-12-14T12:47:59.352Z",
+    "git_commit": "0ea37d4",
     "mode": "incremental",
-    "duration_ms": 160,
-    "cache_hits": 807,
-    "reparsed_files": 3,
+    "duration_ms": 289,
+    "cache_hits": 799,
+    "reparsed_files": 13,
     "analysis_status": "complete"
   },
   "modules": [
@@ -691,7 +691,7 @@
     },
     {
       "name": "features/inventory",
-      "file_count": 180,
+      "file_count": 182,
       "files": [
         "src/app/features/inventory/AGENTS.md",
         "src/app/features/inventory/components/stok-analiz-insights.component.html",
@@ -820,6 +820,7 @@
         "src/app/features/inventory/logic/inventory-form.utils.ts",
         "src/app/features/inventory/logic/stock-indicators.utils.ts",
         "src/app/features/inventory/logic/stock-movement-filter.utils.ts",
+        "src/app/features/inventory/logic/stock-selection.utils.ts",
         "src/app/features/inventory/logic/stock-wizard-ops.utils.ts",
         "src/app/features/inventory/modals/bulk-count-modal.component.html",
         "src/app/features/inventory/modals/bulk-count-modal.component.ts",
@@ -871,6 +872,7 @@
         "src/app/features/inventory/tests/inventory-ops-view.spec.ts",
         "src/app/features/inventory/tests/inventory-view-helpers.spec.ts",
         "src/app/features/inventory/tests/stock-movement-wizard.spec.ts",
+        "src/app/features/inventory/tests/stock-selection.spec.ts",
         "src/app/features/inventory/tests/stock-wizard-grouping.spec.ts",
         "src/app/features/inventory/tests/stock-wizard-view.spec.ts"
       ],
@@ -1047,6 +1049,7 @@
         "src/app/features/inventory/logic/inventory-form.utils.ts",
         "src/app/features/inventory/logic/stock-indicators.utils.ts",
         "src/app/features/inventory/logic/stock-movement-filter.utils.ts",
+        "src/app/features/inventory/logic/stock-selection.utils.ts",
         "src/app/features/inventory/logic/stock-wizard-ops.utils.ts"
       ],
       "test_files": [
@@ -1057,6 +1060,7 @@
         "src/app/features/inventory/tests/inventory-ops-view.spec.ts",
         "src/app/features/inventory/tests/inventory-view-helpers.spec.ts",
         "src/app/features/inventory/tests/stock-movement-wizard.spec.ts",
+        "src/app/features/inventory/tests/stock-selection.spec.ts",
         "src/app/features/inventory/tests/stock-wizard-grouping.spec.ts",
         "src/app/features/inventory/tests/stock-wizard-view.spec.ts"
       ]

@@ -2,19 +2,19 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-11T10:19:30.135Z",
-    "git_commit": "unknown",
+    "generated_at": "2026-12-14T12:47:59.352Z",
+    "git_commit": "0ea37d4",
     "mode": "incremental",
-    "duration_ms": 160,
-    "cache_hits": 807,
-    "reparsed_files": 3,
+    "duration_ms": 289,
+    "cache_hits": 799,
+    "reparsed_files": 13,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1038,
-    "total_indexed": 810,
+    "total_discovered": 1039,
+    "total_indexed": 812,
     "total_excluded": 165,
-    "total_unindexed": 66,
+    "total_unindexed": 64,
     "by_language": {
       "markdown": 26,
       "json": 9,
@@ -25,7 +25,7 @@
       "javascript": 13,
       "css": 2,
       "html": 234,
-      "typescript": 473
+      "typescript": 475
     }
   },
   "files": [
@@ -1792,13 +1792,13 @@
       "language": "typescript",
       "module": "core/database",
       "layer": "database",
-      "lines": 166,
-      "size_bytes": 8578,
-      "hash": "251e639c2c004b56",
+      "lines": 167,
+      "size_bytes": 8655,
+      "hash": "2843264c3068dfbb",
       "exports": [
         "Db"
       ],
-      "symbol_count": 73,
+      "symbol_count": 74,
       "dependencies": [
         "src/app/models/index.ts",
         "src/app/core/database/firestore-helpers.ts"
@@ -1828,9 +1828,9 @@
       "language": "typescript",
       "module": "core/database",
       "layer": "database",
-      "lines": 214,
-      "size_bytes": 5913,
-      "hash": "d5fda37a291e8b7f",
+      "lines": 215,
+      "size_bytes": 5995,
+      "hash": "81d34d11160b1467",
       "exports": [
         "ALL_COLLECTIONS",
         "INVENTORY_ENGINE_COLLECTIONS",
@@ -1884,13 +1884,13 @@
       "language": "typescript",
       "module": "core/database",
       "layer": "database",
-      "lines": 135,
-      "size_bytes": 6016,
-      "hash": "a217bb1d8c087826",
+      "lines": 137,
+      "size_bytes": 6135,
+      "hash": "671e4f6728034770",
       "exports": [
         "InventoryDbService"
       ],
-      "symbol_count": 33,
+      "symbol_count": 34,
       "dependencies": [
         "src/app/models/index.ts",
         "src/app/core/database/firestore-helpers.ts",
@@ -6603,8 +6603,8 @@
       "module": "features/inventory",
       "layer": "ui-component",
       "lines": 79,
-      "size_bytes": 6050,
-      "hash": "1799db4221ba5133",
+      "size_bytes": 6076,
+      "hash": "a618408365925e90",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -6616,14 +6616,14 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "ui-component",
-      "lines": 55,
-      "size_bytes": 2045,
-      "hash": "7c18c8c872b3d5a7",
+      "lines": 64,
+      "size_bytes": 2395,
+      "hash": "06ed41c3b800442f",
       "exports": [
         "ProductTableColumns",
         "StoklarTableComponent"
       ],
-      "symbol_count": 11,
+      "symbol_count": 13,
       "dependencies": [
         "src/app/models/index.ts",
         "src/app/features/inventory/engines/inventory-view-helpers.utils.ts",
@@ -7111,9 +7111,9 @@
       "language": "html",
       "module": "features/inventory",
       "layer": "ui-component",
-      "lines": 135,
-      "size_bytes": 9265,
-      "hash": "feefdb393e4cdeb1",
+      "lines": 142,
+      "size_bytes": 9922,
+      "hash": "3836ac074d9fac56",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -7299,9 +7299,9 @@
       "language": "html",
       "module": "features/inventory",
       "layer": "ui-component",
-      "lines": 87,
-      "size_bytes": 4951,
-      "hash": "696ad3060735dff9",
+      "lines": 126,
+      "size_bytes": 7498,
+      "hash": "4a3bc454908cd941",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -7313,16 +7313,17 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "ui-component",
-      "lines": 24,
-      "size_bytes": 918,
-      "hash": "1694851e76227dc4",
+      "lines": 26,
+      "size_bytes": 1030,
+      "hash": "442f64047d960b8c",
       "exports": [
         "InvSettingsViewComponent"
       ],
       "symbol_count": 2,
       "dependencies": [
         "src/app/features/inventory/services/inventory-dashboard.service.ts",
-        "src/app/features/inventory/services/inventory-engine.service.ts"
+        "src/app/features/inventory/services/inventory-engine.service.ts",
+        "src/app/features/inventory/services/inventory.service.ts"
       ]
     },
     {
@@ -7999,9 +8000,9 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "utility",
-      "lines": 110,
-      "size_bytes": 3765,
-      "hash": "01f70a20c969012f",
+      "lines": 111,
+      "size_bytes": 3795,
+      "hash": "0f9bbf3de34bd5f9",
       "exports": [
         "DEFAULT_DASHBOARD_WIDGETS",
         "DEFAULT_INVENTORY_SETTINGS",
@@ -8655,6 +8656,30 @@
         "applyMovementQuantityDelta",
         "revertMovementQuantityDelta",
         "createFallbackStockCard"
+      ],
+      "symbol_count": 7,
+      "dependencies": [
+        "src/app/models/index.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/inventory/logic/stock-selection.utils.ts",
+      "name": "stock-selection.utils.ts",
+      "directory": "src/app/features/inventory/logic",
+      "language": "typescript",
+      "module": "features/inventory",
+      "layer": "business-logic",
+      "lines": 61,
+      "size_bytes": 2242,
+      "hash": "f34b308fe1f5cf48",
+      "exports": [
+        "toggleStockSelectionId",
+        "toggleFilteredStockSelection",
+        "resolveBulkStockDeleteTargets",
+        "resolveZeroStockIds",
+        "resolveRelatedStockItemIds",
+        "pruneDeletedStockSelection",
+        "buildBulkStockDeleteConfirmMessage"
       ],
       "symbol_count": 7,
       "dependencies": [
@@ -9378,13 +9403,13 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "service",
-      "lines": 172,
-      "size_bytes": 5651,
-      "hash": "2ffe92abdb78b823",
+      "lines": 215,
+      "size_bytes": 7569,
+      "hash": "74fb2699ba3ac715",
       "exports": [
         "InventoryService"
       ],
-      "symbol_count": 26,
+      "symbol_count": 34,
       "dependencies": [
         "src/app/core/domain/stock-analytics.utils.ts",
         "src/app/core/domain/stock-enrichment.utils.ts",
@@ -9393,7 +9418,8 @@
         "src/app/core/state/app-ui.service.ts",
         "src/app/models/index.ts",
         "src/app/features/inventory/logic/inventory-form.utils.ts",
-        "src/app/features/inventory/logic/stock-indicators.utils.ts"
+        "src/app/features/inventory/logic/stock-indicators.utils.ts",
+        "src/app/features/inventory/logic/stock-selection.utils.ts"
       ]
     },
     {
@@ -9610,6 +9636,22 @@
         "src/app/features/inventory/engines/stock-receipt-planner.utils.ts",
         "src/app/features/inventory/engines/wizard-markdown-parser.utils.ts",
         "src/app/features/inventory/logic/stock-movement-filter.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/inventory/tests/stock-selection.spec.ts",
+      "name": "stock-selection.spec.ts",
+      "directory": "src/app/features/inventory/tests",
+      "language": "typescript",
+      "module": "features/inventory",
+      "layer": "test",
+      "lines": 67,
+      "size_bytes": 2726,
+      "hash": "b5ed47aed2dc07f3",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/features/inventory/logic/stock-selection.utils.ts"
       ]
     },
     {
@@ -14786,9 +14828,9 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 103,
-      "size_bytes": 2583,
-      "hash": "3f4c0e390407c52b",
+      "lines": 104,
+      "size_bytes": 2617,
+      "hash": "e80c55a87d0121d7",
       "exports": [
         "InventorySubView",
         "InventoryEventType",
@@ -15218,6 +15260,10 @@
     },
     {
       "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/r1-desktop-pi-overview.png",
+      "reason": "binary-asset"
+    },
+    {
+      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/step3-1366-fixed.png",
       "reason": "binary-asset"
     },
     {
@@ -15725,12 +15771,12 @@
       "reason": "binary-asset"
     },
     {
-      "path": ".angular/",
-      "reason": "excluded-directory"
-    },
-    {
       "path": ".env.example",
       "reason": "sensitive-security-policy"
+    },
+    {
+      "path": ".git/",
+      "reason": "excluded-directory"
     },
     {
       "path": "Cargo.lock",
@@ -15811,13 +15857,13 @@
     {
       "path": "src/assets/wasm/siparis_engine.wasm",
       "reason": "binary-asset"
-    },
-    {
-      "path": "target/",
-      "reason": "excluded-directory"
     }
   ],
   "unindexed": [
+    {
+      "path": " (2).gitignore",
+      "reason": "unsupported-extension:.gitignore"
+    },
     {
       "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.system_generated/logs/media/step_499_media_0.csv",
       "reason": "unsupported-extension:.csv"
@@ -15927,10 +15973,6 @@
       "reason": "unsupported-extension:.csv"
     },
     {
-      "path": "services/ai-service/Dockerfile",
-      "reason": "unsupported-extension:none"
-    },
-    {
       "path": "services/ai-service/agents/__init__.py",
       "reason": "unsupported-extension:.py"
     },
@@ -16011,10 +16053,6 @@
       "reason": "unsupported-extension:.py"
     },
     {
-      "path": "services/event-worker/Dockerfile",
-      "reason": "unsupported-extension:none"
-    },
-    {
       "path": "services/event-worker/config.py",
       "reason": "unsupported-extension:.py"
     },
@@ -16033,10 +16071,6 @@
     {
       "path": "services/event-worker/worker.py",
       "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/graph-service/Dockerfile",
-      "reason": "unsupported-extension:none"
     },
     {
       "path": "services/graph-service/api/__init__.py",

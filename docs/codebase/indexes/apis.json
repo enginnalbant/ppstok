@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-11T10:19:30.135Z",
-    "git_commit": "unknown",
+    "generated_at": "2026-12-14T12:47:59.352Z",
+    "git_commit": "0ea37d4",
     "mode": "incremental",
-    "duration_ms": 160,
-    "cache_hits": 807,
-    "reparsed_files": 3,
+    "duration_ms": 289,
+    "cache_hits": 799,
+    "reparsed_files": 13,
     "analysis_status": "complete"
   },
   "architecture_note": "Client-side Angular SPA with Firebase Cloud Firestore and local Rust/WASM engine; no custom HTTP backend server.",
@@ -582,84 +582,89 @@
       "start_line": 148
     },
     {
-      "symbol": "deletePlannedOrder",
+      "symbol": "deleteStoklar",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 149
     },
     {
-      "symbol": "deleteTalep",
+      "symbol": "deletePlannedOrder",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 150
     },
     {
-      "symbol": "deleteTalepler",
+      "symbol": "deleteTalep",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 151
     },
     {
-      "symbol": "deleteCariHareketi",
+      "symbol": "deleteTalepler",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 152
     },
     {
-      "symbol": "deleteFasonIs",
+      "symbol": "deleteCariHareketi",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 153
     },
     {
-      "symbol": "deleteMutabakat",
+      "symbol": "deleteFasonIs",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 154
     },
     {
-      "symbol": "deleteStokHareketi",
+      "symbol": "deleteMutabakat",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 155
     },
     {
-      "symbol": "deleteCariFasonFiyat",
+      "symbol": "deleteStokHareketi",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 156
     },
     {
-      "symbol": "deleteJobShipment",
+      "symbol": "deleteCariFasonFiyat",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 157
     },
     {
-      "symbol": "deleteSablon",
+      "symbol": "deleteJobShipment",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 158
     },
     {
-      "symbol": "deleteNotebook",
+      "symbol": "deleteSablon",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 159
     },
     {
-      "symbol": "deleteNote",
+      "symbol": "deleteNotebook",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 160
     },
     {
-      "symbol": "deleteTodo",
+      "symbol": "deleteNote",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 161
     },
     {
-      "symbol": "deleteEvent",
+      "symbol": "deleteTodo",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 162
     },
     {
-      "symbol": "deleteReminder",
+      "symbol": "deleteEvent",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 163
     },
     {
-      "symbol": "deleteBookmark",
+      "symbol": "deleteReminder",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 164
+    },
+    {
+      "symbol": "deleteBookmark",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 165
     }
   ],
   "external_calls": [

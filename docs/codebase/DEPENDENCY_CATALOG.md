@@ -1,6 +1,6 @@
 # Dependency Catalog
 
-- **Confirmed Static File Edges:** 1542
+- **Confirmed Static File Edges:** 1546
 - **Runtime Dynamic Edges:** 5
 - **Circular Dependencies:** 0
 - **Layer Boundary Violations:** 0
@@ -8,13 +8,13 @@
 ## Most Depended-On Internal Files (Fan-In)
 | File | Incoming Static Imports |
 |---|---:|
-| `src/app/models/index.ts` | 196 |
+| `src/app/models/index.ts` | 197 |
 | `src/app/core/state/app-store.service.ts` | 75 |
 | `src/app/core/state/app-ui.service.ts` | 57 |
 | `src/app/features/inventory/services/inventory-dashboard.service.ts` | 39 |
 | `src/app/core/domain/order-math.utils.ts` | 24 |
 | `src/app/core/wasm/wasm-engine.ts` | 18 |
-| `src/app/features/inventory/services/inventory.service.ts` | 17 |
+| `src/app/features/inventory/services/inventory.service.ts` | 18 |
 | `src/app/features/purchasing/services/requisitions.service.ts` | 17 |
 | `src/app/features/inventory/services/stock-movements.service.ts` | 16 |
 | `src/app/features/inventory/engines/stock-engine.utils.ts` | 16 |

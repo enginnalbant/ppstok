@@ -1,7 +1,7 @@
 # Module Graph: `features/inventory`
 
 - **Services (10):** `inventory-event-bus.service.ts`, `barcode-scanner.service.ts`, `bulk-count.service.ts`, `inventory-catalog.service.ts`, `inventory-dashboard.service.ts`, `inventory-engine.service.ts`, `inventory.service.ts`, `stock-movement-wizard.service.ts`, `stock-movements.service.ts`, `stock-wizard.service.ts`
-- **Logic / Utils (31):** `analytics-engine.utils.ts`, `barcode-engine.utils.ts`, `barcode-image-reader.utils.ts`, `barcode-label-ocr.utils.ts`, `intelligence-engine.utils.ts`, `inventory-defaults.utils.ts`, `inventory-ledger-view.utils.ts`, `inventory-ops-view.utils.ts`, `inventory-view-helpers.utils.ts`, `ledger-engine.utils.ts`, `overview-metrics.utils.ts`, `product-engine.utils.ts`, `purchasing-engine.utils.ts`, `stock-analysis-view.utils.ts`, `stock-engine.utils.ts`, `stock-receipt-eval.utils.ts`, `stock-receipt-feed.utils.ts`, `stock-receipt-planner.utils.ts`, `stock-report-view.utils.ts`, `stock-tx-planner.utils.ts`, `stock-tx-records.utils.ts`, `stock-wizard-grouping.utils.ts`, `stock-wizard-view.utils.ts`, `supplier-engine.utils.ts`, `warehouse-engine.utils.ts`, `wizard-markdown-parser.utils.ts`, `bulk-count-ops.utils.ts`, `inventory-form.utils.ts`, `stock-indicators.utils.ts`, `stock-movement-filter.utils.ts`, `stock-wizard-ops.utils.ts`
+- **Logic / Utils (32):** `analytics-engine.utils.ts`, `barcode-engine.utils.ts`, `barcode-image-reader.utils.ts`, `barcode-label-ocr.utils.ts`, `intelligence-engine.utils.ts`, `inventory-defaults.utils.ts`, `inventory-ledger-view.utils.ts`, `inventory-ops-view.utils.ts`, `inventory-view-helpers.utils.ts`, `ledger-engine.utils.ts`, `overview-metrics.utils.ts`, `product-engine.utils.ts`, `purchasing-engine.utils.ts`, `stock-analysis-view.utils.ts`, `stock-engine.utils.ts`, `stock-receipt-eval.utils.ts`, `stock-receipt-feed.utils.ts`, `stock-receipt-planner.utils.ts`, `stock-report-view.utils.ts`, `stock-tx-planner.utils.ts`, `stock-tx-records.utils.ts`, `stock-wizard-grouping.utils.ts`, `stock-wizard-view.utils.ts`, `supplier-engine.utils.ts`, `warehouse-engine.utils.ts`, `wizard-markdown-parser.utils.ts`, `bulk-count-ops.utils.ts`, `inventory-form.utils.ts`, `stock-indicators.utils.ts`, `stock-movement-filter.utils.ts`, `stock-selection.utils.ts`, `stock-wizard-ops.utils.ts`
 - **UI Components & Modals (64):** 64 TypeScript components
 
 ```mermaid
@@ -47,9 +47,10 @@ flowchart LR
     inventory_form_utils_ts["inventory-form.utils.ts"]
     stock_indicators_utils_ts["stock-indicators.utils.ts"]
     stock_movement_filter_utils_ts["stock-movement-filter.utils.ts"]
+    stock_selection_utils_ts["stock-selection.utils.ts"]
     stock_wizard_ops_utils_ts["stock-wizard-ops.utils.ts"]
   end
-  features_inventory -->|67| models["models"]
+  features_inventory -->|68| models["models"]
   features_inventory -->|31| core_state["core/state"]
   features_inventory -->|12| core_domain["core/domain"]
   features_inventory -->|10| core_import_export["core/import-export"]

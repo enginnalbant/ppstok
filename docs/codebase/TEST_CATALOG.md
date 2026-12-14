@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 33
-- **Total Test Cases:** 141
+- **Test Files:** 34
+- **Total Test Cases:** 148
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -36,6 +36,7 @@
 | `src/app/features/inventory/tests/inventory-ops-view.spec.ts` | node:test | 3 | models, features/inventory |
 | `src/app/features/inventory/tests/inventory-view-helpers.spec.ts` | node:test | 5 | models, features/inventory |
 | `src/app/features/inventory/tests/stock-movement-wizard.spec.ts` | node:test | 6 | models, features/inventory |
+| `src/app/features/inventory/tests/stock-selection.spec.ts` | node:test | 7 | features/inventory |
 | `src/app/features/inventory/tests/stock-wizard-grouping.spec.ts` | node:test | 2 | core/import-export, features/inventory |
 | `src/app/features/inventory/tests/stock-wizard-view.spec.ts` | node:test | 6 | models, core/import-export, features/inventory |
 | `src/app/features/purchasing/tests/requisition-selection.spec.ts` | node:test | 5 | features/purchasing |

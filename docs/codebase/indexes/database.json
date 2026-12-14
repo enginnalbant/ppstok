@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-11T10:19:30.135Z",
-    "git_commit": "unknown",
+    "generated_at": "2026-12-14T12:47:59.352Z",
+    "git_commit": "0ea37d4",
     "mode": "incremental",
-    "duration_ms": 160,
-    "cache_hits": 807,
-    "reparsed_files": 3,
+    "duration_ms": 289,
+    "cache_hits": 799,
+    "reparsed_files": 13,
     "analysis_status": "complete"
   },
   "database_technology": "Firebase Cloud Firestore (NoSQL document store)",
@@ -355,43 +355,43 @@
       "symbol": "InventorySettings",
       "file": "src/app/models/inventory-dashboard.models.ts",
       "start_line": 59,
-      "end_line": 68
+      "end_line": 69
     },
     {
       "symbol": "IntelligenceCategory",
-      "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 70,
-      "end_line": 70
-    },
-    {
-      "symbol": "IntelligenceSeverity",
       "file": "src/app/models/inventory-dashboard.models.ts",
       "start_line": 71,
       "end_line": 71
     },
     {
+      "symbol": "IntelligenceSeverity",
+      "file": "src/app/models/inventory-dashboard.models.ts",
+      "start_line": 72,
+      "end_line": 72
+    },
+    {
       "symbol": "IntelligenceInsight",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 73,
-      "end_line": 84
+      "start_line": 74,
+      "end_line": 85
     },
     {
       "symbol": "BarcodeEntityType",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 86,
-      "end_line": 86
+      "start_line": 87,
+      "end_line": 87
     },
     {
       "symbol": "InventoryBarcodePayload",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 88,
-      "end_line": 94
+      "start_line": 89,
+      "end_line": 95
     },
     {
       "symbol": "InventoryIntelligenceExtensionPoint",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 96,
-      "end_line": 102
+      "start_line": 97,
+      "end_line": 103
     },
     {
       "symbol": "PartCategory",

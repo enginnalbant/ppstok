@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-11T10:19:30.135Z",
-    "git_commit": "unknown",
+    "generated_at": "2026-12-14T12:47:59.352Z",
+    "git_commit": "0ea37d4",
     "mode": "incremental",
-    "duration_ms": 160,
-    "cache_hits": 807,
-    "reparsed_files": 3,
+    "duration_ms": 289,
+    "cache_hits": 799,
+    "reparsed_files": 13,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 1542,
+    "confirmed_static_edges": 1546,
     "runtime_dynamic_edges": 5,
     "circular_dependencies": 0,
     "boundary_violations": 0
@@ -20,7 +20,7 @@
     {
       "from": "features/inventory",
       "to": "features/inventory",
-      "count": 332
+      "count": 335
     },
     {
       "from": "features/purchasing",
@@ -35,7 +35,7 @@
     {
       "from": "features/inventory",
       "to": "models",
-      "count": 67
+      "count": 68
     },
     {
       "from": "features/ai-assistant",
@@ -5204,6 +5204,12 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/features/inventory/components/workspace/inv-settings-view.component.ts",
+      "to": "src/app/features/inventory/services/inventory.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/features/inventory/components/workspace/inv-stock-top.component.ts",
       "to": "src/app/features/inventory/engines/inventory-ops-view.utils.ts",
       "kind": "confirmed_static",
@@ -6092,6 +6098,12 @@
       "is_type_only": true
     },
     {
+      "from": "src/app/features/inventory/logic/stock-selection.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
       "from": "src/app/features/inventory/logic/stock-wizard-ops.utils.ts",
       "to": "src/app/models/index.ts",
       "kind": "confirmed_static",
@@ -6572,6 +6584,12 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/features/inventory/services/inventory.service.ts",
+      "to": "src/app/features/inventory/logic/stock-selection.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/features/inventory/services/stock-movement-wizard.service.ts",
       "to": "src/app/core/state/app-store.service.ts",
       "kind": "confirmed_static",
@@ -6922,6 +6940,12 @@
     {
       "from": "src/app/features/inventory/tests/stock-movement-wizard.spec.ts",
       "to": "src/app/features/inventory/logic/stock-movement-filter.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/tests/stock-selection.spec.ts",
+      "to": "src/app/features/inventory/logic/stock-selection.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -10024,7 +10048,7 @@
   "high_coupling": [
     {
       "file": "src/app/models/index.ts",
-      "fan_in": 196
+      "fan_in": 197
     },
     {
       "file": "src/app/core/state/app-store.service.ts",
@@ -10048,7 +10072,7 @@
     },
     {
       "file": "src/app/features/inventory/services/inventory.service.ts",
-      "fan_in": 17
+      "fan_in": 18
     },
     {
       "file": "src/app/features/purchasing/services/requisitions.service.ts",

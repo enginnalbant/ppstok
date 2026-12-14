@@ -64,10 +64,10 @@
 | `src/app/features/inventory/components/workspace` | 70 |
 | `src/app/features/inventory/engines` | 26 |
 | `src/app/features/inventory/events` | 1 |
-| `src/app/features/inventory/logic` | 5 |
+| `src/app/features/inventory/logic` | 6 |
 | `src/app/features/inventory/modals` | 34 |
 | `src/app/features/inventory/services` | 9 |
-| `src/app/features/inventory/tests` | 9 |
+| `src/app/features/inventory/tests` | 10 |
 | `src/app/features/islerim` | 1 |
 | `src/app/features/islerim/components` | 36 |
 | `src/app/features/islerim/logic` | 2 |

@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-11T10:19:30.135Z",
-    "git_commit": "unknown",
+    "generated_at": "2026-12-14T12:47:59.352Z",
+    "git_commit": "0ea37d4",
     "mode": "incremental",
-    "duration_ms": 160,
-    "cache_hits": 807,
-    "reparsed_files": 3,
+    "duration_ms": 289,
+    "cache_hits": 799,
+    "reparsed_files": 13,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 33,
-    "total_test_cases": 141
+    "total_test_files": 34,
+    "total_test_cases": 148
   },
   "tested_modules": [
     "core/domain",
@@ -1025,6 +1025,47 @@
       ],
       "tested_modules": [
         "models",
+        "features/inventory"
+      ]
+    },
+    {
+      "file": "src/app/features/inventory/tests/stock-selection.spec.ts",
+      "framework": "node:test",
+      "suites": [],
+      "cases": [
+        {
+          "name": "toggleStockSelectionId adds and removes single stock id cleanly",
+          "line": 13
+        },
+        {
+          "name": "toggleFilteredStockSelection toggles only visible stock ids while preserving others",
+          "line": 19
+        },
+        {
+          "name": "resolveBulkStockDeleteTargets deduplicates and filters out missing stock ids",
+          "line": 29
+        },
+        {
+          "name": "resolveZeroStockIds selects zero and negative initialQty stock cards",
+          "line": 36
+        },
+        {
+          "name": "resolveRelatedStockItemIds returns only stockItems matching deleted part ids",
+          "line": 46
+        },
+        {
+          "name": "pruneDeletedStockSelection removes deleted ids and preserves others",
+          "line": 56
+        },
+        {
+          "name": "buildBulkStockDeleteConfirmMessage includes scope label and exact count",
+          "line": 61
+        }
+      ],
+      "tested_files": [
+        "src/app/features/inventory/logic/stock-selection.utils.ts"
+      ],
+      "tested_modules": [
         "features/inventory"
       ]
     },

@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-11T10:19:30.135Z",
-    "git_commit": "unknown",
+    "generated_at": "2026-12-14T12:47:59.352Z",
+    "git_commit": "0ea37d4",
     "mode": "incremental",
-    "duration_ms": 160,
-    "cache_hits": 807,
-    "reparsed_files": 3,
+    "duration_ms": 289,
+    "cache_hits": 799,
+    "reparsed_files": 13,
     "analysis_status": "complete"
   },
   "nodes": [
@@ -117,7 +117,7 @@
     },
     {
       "id": "features/inventory",
-      "file_count": 180
+      "file_count": 182
     },
     {
       "id": "features/islerim",
@@ -172,7 +172,7 @@
     {
       "from": "features/inventory",
       "to": "features/inventory",
-      "count": 332
+      "count": 335
     },
     {
       "from": "features/purchasing",
@@ -187,7 +187,7 @@
     {
       "from": "features/inventory",
       "to": "models",
-      "count": 67
+      "count": 68
     },
     {
       "from": "features/ai-assistant",
