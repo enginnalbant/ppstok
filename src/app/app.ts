@@ -14,6 +14,7 @@ import { PURCHASING_FEATURE_COMPONENTS, RequisitionsService } from './features/p
 import { SHELL_MODAL_COMPONENTS, SHELL_NAV_COMPONENTS } from './features/shell/shell.barrel';
 import { TOOLS_FEATURE_COMPONENTS } from './features/tools/tools.barrel';
 import { AI_ASSISTANT_FEATURE_COMPONENTS } from './features/ai-assistant/ai-assistant.barrel';
+import { AISRP_FEATURE_COMPONENTS } from './features/aisrp/aisrp.barrel';
 import { PRODUCT_INTELLIGENCE_FEATURE_COMPONENTS } from './features/product-intelligence/product-intelligence.barrel';
 
 @Component({
@@ -33,7 +34,8 @@ import { PRODUCT_INTELLIGENCE_FEATURE_COMPONENTS } from './features/product-inte
     ...TOOLS_FEATURE_COMPONENTS,
     ...LOCAL_DB_FEATURE_COMPONENTS,
     ...AI_ASSISTANT_FEATURE_COMPONENTS,
-    ...PRODUCT_INTELLIGENCE_FEATURE_COMPONENTS
+    ...PRODUCT_INTELLIGENCE_FEATURE_COMPONENTS,
+    ...AISRP_FEATURE_COMPONENTS
   ],
   templateUrl: './app.html',
   styleUrls: ['./app.css'],

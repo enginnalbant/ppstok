@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-14T12:47:59.352Z",
-    "git_commit": "0ea37d4",
+    "generated_at": "2026-12-14T14:12:11.630Z",
+    "git_commit": "d9b9c5d",
     "mode": "incremental",
-    "duration_ms": 289,
-    "cache_hits": 799,
-    "reparsed_files": 13,
+    "duration_ms": 597,
+    "cache_hits": 804,
+    "reparsed_files": 64,
     "analysis_status": "complete"
   },
   "modules": [
@@ -65,6 +65,68 @@
       "components": [],
       "logic_files": [],
       "test_files": []
+    },
+    {
+      "name": "core/aisrp",
+      "file_count": 25,
+      "files": [
+        "src/app/core/aisrp/aisrp.barrel.ts",
+        "src/app/core/aisrp/capture/camera-controller.utils.ts",
+        "src/app/core/aisrp/capture/hid-scanner.utils.ts",
+        "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
+        "src/app/core/aisrp/identity/identifier-registry.utils.ts",
+        "src/app/core/aisrp/identity/normalizer.utils.ts",
+        "src/app/core/aisrp/identity/stock-resolver.utils.ts",
+        "src/app/core/aisrp/indexing/local-indexeddb.utils.ts",
+        "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+        "src/app/core/aisrp/intelligence/ai-gateway.utils.ts",
+        "src/app/core/aisrp/intelligence/learning-engine.utils.ts",
+        "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
+        "src/app/core/aisrp/recognition/decoder-adapter.utils.ts",
+        "src/app/core/aisrp/recognition/gs1-parser.utils.ts",
+        "src/app/core/aisrp/recognition/label-understanding.utils.ts",
+        "src/app/core/aisrp/recognition/qr-intelligence.utils.ts",
+        "src/app/core/aisrp/services/aisrp-camera.service.ts",
+        "src/app/core/aisrp/services/aisrp-platform.service.ts",
+        "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
+        "src/app/core/aisrp/sessions/session-engine.utils.ts",
+        "src/app/core/aisrp/sessions/telemetry.utils.ts",
+        "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
+        "src/app/core/aisrp/tests/recognition.spec.ts",
+        "src/app/core/aisrp/tests/session-engine.spec.ts",
+        "src/app/core/aisrp/vision/image-quality.utils.ts"
+      ],
+      "services": [
+        "src/app/core/aisrp/services/aisrp-camera.service.ts",
+        "src/app/core/aisrp/services/aisrp-platform.service.ts"
+      ],
+      "components": [],
+      "logic_files": [
+        "src/app/core/aisrp/capture/camera-controller.utils.ts",
+        "src/app/core/aisrp/capture/hid-scanner.utils.ts",
+        "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
+        "src/app/core/aisrp/identity/identifier-registry.utils.ts",
+        "src/app/core/aisrp/identity/normalizer.utils.ts",
+        "src/app/core/aisrp/identity/stock-resolver.utils.ts",
+        "src/app/core/aisrp/indexing/local-indexeddb.utils.ts",
+        "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+        "src/app/core/aisrp/intelligence/ai-gateway.utils.ts",
+        "src/app/core/aisrp/intelligence/learning-engine.utils.ts",
+        "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
+        "src/app/core/aisrp/recognition/decoder-adapter.utils.ts",
+        "src/app/core/aisrp/recognition/gs1-parser.utils.ts",
+        "src/app/core/aisrp/recognition/label-understanding.utils.ts",
+        "src/app/core/aisrp/recognition/qr-intelligence.utils.ts",
+        "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
+        "src/app/core/aisrp/sessions/session-engine.utils.ts",
+        "src/app/core/aisrp/sessions/telemetry.utils.ts",
+        "src/app/core/aisrp/vision/image-quality.utils.ts"
+      ],
+      "test_files": [
+        "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
+        "src/app/core/aisrp/tests/recognition.spec.ts",
+        "src/app/core/aisrp/tests/session-engine.spec.ts"
+      ]
     },
     {
       "name": "core/charts",
@@ -306,9 +368,11 @@
     },
     {
       "name": "docs",
-      "file_count": 13,
+      "file_count": 15,
       "files": [
         "docs/ai-bi/DATA_OWNERSHIP_MATRIX.md",
+        "docs/aisrp/AISRP_ARCHITECTURE.md",
+        "docs/aisrp/PHASE0_AUDIT_REPORT.md",
         "docs/INVENTREE_ARCHITECTURE.md",
         "docs/product-intelligence/API_CONTRACTS.md",
         "docs/product-intelligence/ARCHITECTURAL_DECISIONS.md",
@@ -430,6 +494,38 @@
         "src/app/features/ai-assistant/engines/phase6-7-graph-outbox.spec.ts",
         "src/app/features/ai-assistant/engines/phase8-9-gateway-rag.spec.ts"
       ]
+    },
+    {
+      "name": "features/aisrp",
+      "file_count": 11,
+      "files": [
+        "src/app/features/aisrp/aisrp.barrel.ts",
+        "src/app/features/aisrp/components/aisrp-camera-stage.component.html",
+        "src/app/features/aisrp/components/aisrp-camera-stage.component.ts",
+        "src/app/features/aisrp/components/aisrp-result-card.component.html",
+        "src/app/features/aisrp/components/aisrp-result-card.component.ts",
+        "src/app/features/aisrp/components/aisrp-search-graph.component.html",
+        "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
+        "src/app/features/aisrp/components/aisrp-session-list.component.html",
+        "src/app/features/aisrp/components/aisrp-session-list.component.ts",
+        "src/app/features/aisrp/components/aisrp-tab.component.html",
+        "src/app/features/aisrp/components/aisrp-tab.component.ts"
+      ],
+      "services": [],
+      "components": [
+        "src/app/features/aisrp/components/aisrp-camera-stage.component.html",
+        "src/app/features/aisrp/components/aisrp-camera-stage.component.ts",
+        "src/app/features/aisrp/components/aisrp-result-card.component.html",
+        "src/app/features/aisrp/components/aisrp-result-card.component.ts",
+        "src/app/features/aisrp/components/aisrp-search-graph.component.html",
+        "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
+        "src/app/features/aisrp/components/aisrp-session-list.component.html",
+        "src/app/features/aisrp/components/aisrp-session-list.component.ts",
+        "src/app/features/aisrp/components/aisrp-tab.component.html",
+        "src/app/features/aisrp/components/aisrp-tab.component.ts"
+      ],
+      "logic_files": [],
+      "test_files": []
     },
     {
       "name": "features/cari",
@@ -1731,11 +1827,14 @@
     },
     {
       "name": "models",
-      "file_count": 17,
+      "file_count": 20,
       "files": [
         "src/app/models/ai-analytics-learning.models.ts",
         "src/app/models/ai-assistant.models.ts",
         "src/app/models/ai-governance-rag.models.ts",
+        "src/app/models/aisrp-identity.models.ts",
+        "src/app/models/aisrp-recognition.models.ts",
+        "src/app/models/aisrp-session.models.ts",
         "src/app/models/cari.models.ts",
         "src/app/models/data-ownership.models.ts",
         "src/app/models/index.ts",
@@ -1798,6 +1897,45 @@
       "components": [],
       "logic_files": [],
       "test_files": []
+    },
+    {
+      "name": "rust/aisrp-api",
+      "file_count": 6,
+      "files": [
+        "rust/crates/aisrp-api/Cargo.toml",
+        "rust/crates/aisrp-api/src/handlers_intel.rs",
+        "rust/crates/aisrp-api/src/handlers_session.rs",
+        "rust/crates/aisrp-api/src/main.rs",
+        "rust/crates/aisrp-api/src/state.rs",
+        "rust/crates/aisrp-api/src/tests.rs"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": [
+        "rust/crates/aisrp-api/src/tests.rs"
+      ]
+    },
+    {
+      "name": "rust/aisrp-core",
+      "file_count": 9,
+      "files": [
+        "rust/crates/aisrp-core/Cargo.toml",
+        "rust/crates/aisrp-core/src/barcode_gs1.rs",
+        "rust/crates/aisrp-core/src/graph.rs",
+        "rust/crates/aisrp-core/src/learning.rs",
+        "rust/crates/aisrp-core/src/lib.rs",
+        "rust/crates/aisrp-core/src/models.rs",
+        "rust/crates/aisrp-core/src/resolver.rs",
+        "rust/crates/aisrp-core/src/session.rs",
+        "rust/crates/aisrp-core/src/tests.rs"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": [
+        "rust/crates/aisrp-core/src/tests.rs"
+      ]
     },
     {
       "name": "rust/product-intelligence-api",

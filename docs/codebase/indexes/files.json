@@ -2,30 +2,30 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-14T12:47:59.352Z",
-    "git_commit": "0ea37d4",
+    "generated_at": "2026-12-14T14:12:11.630Z",
+    "git_commit": "d9b9c5d",
     "mode": "incremental",
-    "duration_ms": 289,
-    "cache_hits": 799,
-    "reparsed_files": 13,
+    "duration_ms": 597,
+    "cache_hits": 804,
+    "reparsed_files": 64,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1039,
-    "total_indexed": 812,
-    "total_excluded": 165,
-    "total_unindexed": 64,
+    "total_discovered": 1096,
+    "total_indexed": 868,
+    "total_excluded": 168,
+    "total_unindexed": 65,
     "by_language": {
-      "markdown": 26,
+      "markdown": 28,
       "json": 9,
       "yaml": 2,
-      "toml": 7,
+      "toml": 9,
       "firestore-rules": 1,
-      "rust": 43,
+      "rust": 56,
       "javascript": 13,
       "css": 2,
-      "html": 234,
-      "typescript": 475
+      "html": 239,
+      "typescript": 509
     }
   },
   "files": [
@@ -190,9 +190,9 @@
       "language": "toml",
       "module": "root-config",
       "layer": "config",
-      "lines": 17,
-      "size_bytes": 310,
-      "hash": "4a70dee4888ab40e",
+      "lines": 19,
+      "size_bytes": 365,
+      "hash": "6b97b29b713013ec",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -235,6 +235,34 @@
       "lines": 73,
       "size_bytes": 6634,
       "hash": "bc62cf7b9a5a2afa",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/aisrp/AISRP_ARCHITECTURE.md",
+      "name": "AISRP_ARCHITECTURE.md",
+      "directory": "docs/aisrp",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 357,
+      "size_bytes": 31972,
+      "hash": "9c917ba46e34e7f2",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/aisrp/PHASE0_AUDIT_REPORT.md",
+      "name": "PHASE0_AUDIT_REPORT.md",
+      "directory": "docs/aisrp",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 271,
+      "size_bytes": 30220,
+      "hash": "6b54efea93af64e1",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -517,6 +545,319 @@
       "hash": "3172e7939c99af38",
       "exports": [],
       "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/aisrp-api/Cargo.toml",
+      "name": "Cargo.toml",
+      "directory": "rust/crates/aisrp-api",
+      "language": "toml",
+      "module": "rust/aisrp-api",
+      "layer": "config",
+      "lines": 13,
+      "size_bytes": 331,
+      "hash": "1769384aab76a4f7",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/aisrp-api/src/handlers_intel.rs",
+      "name": "handlers_intel.rs",
+      "directory": "rust/crates/aisrp-api/src",
+      "language": "rust",
+      "module": "rust/aisrp-api",
+      "layer": "rust-wasm-engine",
+      "lines": 179,
+      "size_bytes": 5318,
+      "hash": "53b8420758f7947f",
+      "exports": [
+        "ResolveRequest",
+        "ResolveBatchRequest",
+        "ResolveBatchResponse",
+        "LabelAnalyzeRequest",
+        "SemanticSearchRequest",
+        "SemanticSearchResponse",
+        "IndexDeltaQuery",
+        "IndexDeltaResponse",
+        "ModelsStatusResponse"
+      ],
+      "symbol_count": 9,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/aisrp-api/src/handlers_session.rs",
+      "name": "handlers_session.rs",
+      "directory": "rust/crates/aisrp-api/src",
+      "language": "rust",
+      "module": "rust/aisrp-api",
+      "layer": "rust-wasm-engine",
+      "lines": 173,
+      "size_bytes": 5700,
+      "hash": "1d1ce1476f68900b",
+      "exports": [
+        "CreateSessionRequest",
+        "EventIngestResponse",
+        "CompleteSessionRequest",
+        "ApiErrorBody"
+      ],
+      "symbol_count": 4,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/aisrp-api/src/main.rs",
+      "name": "main.rs",
+      "directory": "rust/crates/aisrp-api/src",
+      "language": "rust",
+      "module": "rust/aisrp-api",
+      "layer": "rust-wasm-engine",
+      "lines": 77,
+      "size_bytes": 2235,
+      "hash": "e50adb269f46579c",
+      "exports": [
+        "build_router"
+      ],
+      "symbol_count": 1,
+      "dependencies": [
+        "rust/crates/aisrp-api/src/handlers_intel.rs",
+        "rust/crates/aisrp-api/src/handlers_session.rs",
+        "rust/crates/aisrp-api/src/state.rs",
+        "rust/crates/aisrp-api/src/tests.rs"
+      ]
+    },
+    {
+      "path": "rust/crates/aisrp-api/src/state.rs",
+      "name": "state.rs",
+      "directory": "rust/crates/aisrp-api/src",
+      "language": "rust",
+      "module": "rust/aisrp-api",
+      "layer": "rust-wasm-engine",
+      "lines": 167,
+      "size_bytes": 6139,
+      "hash": "54b4ff75f1031feb",
+      "exports": [
+        "IndexDeltaEntry",
+        "AisrpState",
+        "bootstrap",
+        "record_delta"
+      ],
+      "symbol_count": 4,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/aisrp-api/src/tests.rs",
+      "name": "tests.rs",
+      "directory": "rust/crates/aisrp-api/src",
+      "language": "rust",
+      "module": "rust/aisrp-api",
+      "layer": "test",
+      "lines": 240,
+      "size_bytes": 8280,
+      "hash": "9a71b1e8837acb1e",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/aisrp-core/Cargo.toml",
+      "name": "Cargo.toml",
+      "directory": "rust/crates/aisrp-core",
+      "language": "toml",
+      "module": "rust/aisrp-core",
+      "layer": "config",
+      "lines": 10,
+      "size_bytes": 297,
+      "hash": "df86c237cb7ea12f",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/aisrp-core/src/barcode_gs1.rs",
+      "name": "barcode_gs1.rs",
+      "directory": "rust/crates/aisrp-core/src",
+      "language": "rust",
+      "module": "rust/aisrp-core",
+      "layer": "rust-wasm-engine",
+      "lines": 210,
+      "size_bytes": 7583,
+      "hash": "a9611018fe3fc1ea",
+      "exports": [
+        "QrPayloadKind",
+        "QrClassification",
+        "verify_mod10_gtin",
+        "parse_gs1_128",
+        "parse_gs1_digital_link",
+        "validate_barcode",
+        "classify_qr"
+      ],
+      "symbol_count": 11,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/aisrp-core/src/graph.rs",
+      "name": "graph.rs",
+      "directory": "rust/crates/aisrp-core/src",
+      "language": "rust",
+      "module": "rust/aisrp-core",
+      "layer": "rust-wasm-engine",
+      "lines": 166,
+      "size_bytes": 6185,
+      "hash": "0b5badf30273afc8",
+      "exports": [
+        "GraphTraversalHit",
+        "KnowledgeGraphStore",
+        "upsert_node",
+        "add_edge",
+        "promote_similarity_to_substitute",
+        "outgoing_edges",
+        "incoming_edges",
+        "traverse_bfs"
+      ],
+      "symbol_count": 8,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/aisrp-core/src/learning.rs",
+      "name": "learning.rs",
+      "directory": "rust/crates/aisrp-core/src",
+      "language": "rust",
+      "module": "rust/aisrp-core",
+      "layer": "rust-wasm-engine",
+      "lines": 194,
+      "size_bytes": 6264,
+      "hash": "9e5767df6381aa12",
+      "exports": [
+        "FeedbackIngestResult",
+        "OutboxBatchSummary",
+        "LearningEngine",
+        "bootstrap_default_models",
+        "record_feedback",
+        "register_model",
+        "rollback_model",
+        "SyncOutboxWorker",
+        "new",
+        "enqueue"
+      ],
+      "symbol_count": 10,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/aisrp-core/src/lib.rs",
+      "name": "lib.rs",
+      "directory": "rust/crates/aisrp-core/src",
+      "language": "rust",
+      "module": "rust/aisrp-core",
+      "layer": "rust-wasm-engine",
+      "lines": 216,
+      "size_bytes": 7236,
+      "hash": "e2774400ddf03b09",
+      "exports": [
+        "Gs1ParsedData",
+        "BarcodeValidation",
+        "CatalogProduct",
+        "LabelAnalysis",
+        "normalize_text",
+        "extract_technical_attributes",
+        "trigram_similarity",
+        "cosine_similarity",
+        "analyze_label"
+      ],
+      "symbol_count": 10,
+      "dependencies": [
+        "rust/crates/aisrp-core/src/barcode_gs1.rs",
+        "rust/crates/aisrp-core/src/graph.rs",
+        "rust/crates/aisrp-core/src/learning.rs",
+        "rust/crates/aisrp-core/src/models.rs",
+        "rust/crates/aisrp-core/src/resolver.rs",
+        "rust/crates/aisrp-core/src/session.rs",
+        "rust/crates/aisrp-core/src/tests.rs"
+      ]
+    },
+    {
+      "path": "rust/crates/aisrp-core/src/models.rs",
+      "name": "models.rs",
+      "directory": "rust/crates/aisrp-core/src",
+      "language": "rust",
+      "module": "rust/aisrp-core",
+      "layer": "rust-wasm-engine",
+      "lines": 217,
+      "size_bytes": 5768,
+      "hash": "b3129e0abd9bd919",
+      "exports": [
+        "ResolutionStatus",
+        "MatchStage",
+        "DuplicatePolicy",
+        "ScanSessionMode",
+        "ScanSessionState",
+        "VerificationStatus",
+        "RecognitionEvent",
+        "ProductIdentifier",
+        "ResolutionCandidate",
+        "ProductResolutionResult",
+        "ScanSessionItem",
+        "ScanSession",
+        "KnowledgeNode",
+        "KnowledgeEdge",
+        "FeedbackRecord",
+        "ModelRegistryEntry",
+        "OutboxJob"
+      ],
+      "symbol_count": 17,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/aisrp-core/src/resolver.rs",
+      "name": "resolver.rs",
+      "directory": "rust/crates/aisrp-core/src",
+      "language": "rust",
+      "module": "rust/aisrp-core",
+      "layer": "rust-wasm-engine",
+      "lines": 210,
+      "size_bytes": 7719,
+      "hash": "4414bf3d60d40195",
+      "exports": [
+        "ResolverIndex",
+        "resolve",
+        "semantic_search"
+      ],
+      "symbol_count": 6,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/aisrp-core/src/session.rs",
+      "name": "session.rs",
+      "directory": "rust/crates/aisrp-core/src",
+      "language": "rust",
+      "module": "rust/aisrp-core",
+      "layer": "rust-wasm-engine",
+      "lines": 214,
+      "size_bytes": 7062,
+      "hash": "cdfd3e9212bd3d8d",
+      "exports": [
+        "EventOutcome",
+        "SessionProcessResult",
+        "ScanSessionEngine",
+        "create_session",
+        "apply_event",
+        "upsert_item",
+        "complete_session"
+      ],
+      "symbol_count": 9,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/aisrp-core/src/tests.rs",
+      "name": "tests.rs",
+      "directory": "rust/crates/aisrp-core/src",
+      "language": "rust",
+      "module": "rust/aisrp-core",
+      "layer": "test",
+      "lines": 259,
+      "size_bytes": 8552,
+      "hash": "c2064dae15516c07",
+      "exports": [],
+      "symbol_count": 8,
       "dependencies": []
     },
     {
@@ -1689,9 +2030,9 @@
       "language": "html",
       "module": "app-root",
       "layer": "ui-component",
-      "lines": 148,
-      "size_bytes": 3843,
-      "hash": "877e12dcfe88042d",
+      "lines": 153,
+      "size_bytes": 3991,
+      "hash": "25a2795422459a0e",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -1703,9 +2044,9 @@
       "language": "typescript",
       "module": "app-root",
       "layer": "ui-component",
-      "lines": 97,
-      "size_bytes": 4246,
-      "hash": "b6ca0881553cc393",
+      "lines": 99,
+      "size_bytes": 4353,
+      "hash": "58243fd4327144aa",
       "exports": [
         "App"
       ],
@@ -1726,6 +2067,7 @@
         "src/app/features/shell/shell.barrel.ts",
         "src/app/features/tools/tools.barrel.ts",
         "src/app/features/ai-assistant/ai-assistant.barrel.ts",
+        "src/app/features/aisrp/aisrp.barrel.ts",
         "src/app/features/product-intelligence/product-intelligence.barrel.ts"
       ]
     },
@@ -1742,6 +2084,652 @@
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
+    },
+    {
+      "path": "src/app/core/aisrp/aisrp.barrel.ts",
+      "name": "aisrp.barrel.ts",
+      "directory": "src/app/core/aisrp",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "barrel",
+      "lines": 22,
+      "size_bytes": 1048,
+      "hash": "d88c285afc32a2d1",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/core/aisrp/capture/camera-controller.utils.ts",
+        "src/app/core/aisrp/capture/hid-scanner.utils.ts",
+        "src/app/core/aisrp/vision/image-quality.utils.ts",
+        "src/app/core/aisrp/recognition/gs1-parser.utils.ts",
+        "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
+        "src/app/core/aisrp/recognition/qr-intelligence.utils.ts",
+        "src/app/core/aisrp/recognition/decoder-adapter.utils.ts",
+        "src/app/core/aisrp/recognition/label-understanding.utils.ts",
+        "src/app/core/aisrp/identity/normalizer.utils.ts",
+        "src/app/core/aisrp/identity/identifier-registry.utils.ts",
+        "src/app/core/aisrp/identity/stock-resolver.utils.ts",
+        "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+        "src/app/core/aisrp/indexing/local-indexeddb.utils.ts",
+        "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
+        "src/app/core/aisrp/intelligence/ai-gateway.utils.ts",
+        "src/app/core/aisrp/intelligence/learning-engine.utils.ts",
+        "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
+        "src/app/core/aisrp/sessions/session-engine.utils.ts",
+        "src/app/core/aisrp/sessions/telemetry.utils.ts",
+        "src/app/core/aisrp/services/aisrp-camera.service.ts",
+        "src/app/core/aisrp/services/aisrp-platform.service.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/capture/camera-controller.utils.ts",
+      "name": "camera-controller.utils.ts",
+      "directory": "src/app/core/aisrp/capture",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 159,
+      "size_bytes": 7221,
+      "hash": "d7ea8781739ef813",
+      "exports": [
+        "CameraLease",
+        "CameraLeaseAcquireResult",
+        "CameraConstraintOptions",
+        "CameraTrackCapabilities",
+        "AdaptiveFrameSchedulerOptions",
+        "AdaptiveFrameScheduler",
+        "CameraLeaseManager",
+        "globalCameraLeaseManager",
+        "buildCameraConstraints",
+        "probeCameraCapabilities",
+        "applyCameraTrackControl",
+        "createAdaptiveFrameScheduler",
+        "attachStreamInterruptionRecovery"
+      ],
+      "symbol_count": 20,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/core/aisrp/capture/hid-scanner.utils.ts",
+      "name": "hid-scanner.utils.ts",
+      "directory": "src/app/core/aisrp/capture",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 110,
+      "size_bytes": 4082,
+      "hash": "d74182986043e186",
+      "exports": [
+        "HidScannerConfig",
+        "HidKeyEvent",
+        "HidScanPayload",
+        "HidScannerState",
+        "DEFAULT_HID_SCANNER_CONFIG",
+        "createHidScannerState",
+        "normalizeHidPayload",
+        "processHidKeystroke",
+        "HidScannerBuffer"
+      ],
+      "symbol_count": 13,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
+      "name": "knowledge-graph.utils.ts",
+      "directory": "src/app/core/aisrp/graph",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 147,
+      "size_bytes": 9371,
+      "hash": "c7e3fa9c534cae82",
+      "exports": [
+        "ProductKnowledgeGraph",
+        "KnowledgeGraphBuildInput",
+        "GraphTraversalOptions",
+        "GraphTraversalResult",
+        "makeGraphNodeId",
+        "addGraphEdgeSafe",
+        "buildProductKnowledgeGraph",
+        "traverseProductRelations",
+        "getRelatedProductContext"
+      ],
+      "symbol_count": 9,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/identity/normalizer.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/identity/identifier-registry.utils.ts",
+      "name": "identifier-registry.utils.ts",
+      "directory": "src/app/core/aisrp/identity",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 148,
+      "size_bytes": 5794,
+      "hash": "7b27fab9abb3ca2f",
+      "exports": [
+        "IdentifierSeedEntry",
+        "IdentifierRegistryOptions",
+        "IdentifierUniquenessConflict",
+        "IdentifierRegistryBuildResult",
+        "canonicalizeForScheme",
+        "detectBarcodeScheme",
+        "createPendingIdentifierAssociation",
+        "validateActiveIdentifierUniqueness",
+        "buildIdentifierRegistry",
+        "getProductIdentifiers"
+      ],
+      "symbol_count": 10,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/identity/normalizer.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/identity/normalizer.utils.ts",
+      "name": "normalizer.utils.ts",
+      "directory": "src/app/core/aisrp/identity",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 151,
+      "size_bytes": 6072,
+      "hash": "4145a13d41246eb5",
+      "exports": [
+        "TechnicalQueryAttributes",
+        "BarcodeCheckDigitResult",
+        "normalizeBarcodeCanonical",
+        "normalizeSkuCanonical",
+        "normalizeProductName",
+        "generateOcrCorrectionCandidates",
+        "validateBarcodeCheckDigit",
+        "parseTechnicalQueryAttributes",
+        "extractAttributesRecord"
+      ],
+      "symbol_count": 9,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/core/aisrp/identity/stock-resolver.utils.ts",
+      "name": "stock-resolver.utils.ts",
+      "directory": "src/app/core/aisrp/identity",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 153,
+      "size_bytes": 8455,
+      "hash": "4625e34c83f0d372",
+      "exports": [
+        "StockResolutionContext",
+        "resolveStockIdentity"
+      ],
+      "symbol_count": 4,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/identity/normalizer.utils.ts",
+        "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+        "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
+        "src/app/core/aisrp/intelligence/ai-gateway.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/indexing/local-indexeddb.utils.ts",
+      "name": "local-indexeddb.utils.ts",
+      "directory": "src/app/core/aisrp/indexing",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 161,
+      "size_bytes": 5847,
+      "hash": "d67a1d8655d30047",
+      "exports": [
+        "CatalogDeltaPayload",
+        "OfflineQueuedOp",
+        "LocalSyncMeta",
+        "toLocalCatalogEntry",
+        "applyCatalogDelta",
+        "isLocalCatalogStale",
+        "AisrpLocalIndexStore"
+      ],
+      "symbol_count": 20,
+      "dependencies": [
+        "src/app/models/index.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+      "name": "multi-layer-index.utils.ts",
+      "directory": "src/app/core/aisrp/indexing",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 159,
+      "size_bytes": 8290,
+      "hash": "cdddccce9d46d940",
+      "exports": [
+        "IndexedProductMeta",
+        "IndexedMatchHit",
+        "AisrpIndexFabric",
+        "extractTrigrams",
+        "computeSemanticVector",
+        "cosineSimilarity",
+        "buildAisrpIndexFabric",
+        "queryExact",
+        "queryPrefixTokens",
+        "queryTrigramFuzzy",
+        "querySemanticVector"
+      ],
+      "symbol_count": 13,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/identity/normalizer.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/intelligence/ai-gateway.utils.ts",
+      "name": "ai-gateway.utils.ts",
+      "directory": "src/app/core/aisrp/intelligence",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 156,
+      "size_bytes": 7895,
+      "hash": "b0aba88d77205404",
+      "exports": [
+        "AiRerankRequest",
+        "AiRerankProvider",
+        "UniversalSearchOptions",
+        "UniversalSearchResult",
+        "rerankCandidatesWithEvidence",
+        "universalSemanticStockSearch"
+      ],
+      "symbol_count": 8,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/identity/normalizer.utils.ts",
+        "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+        "src/app/core/aisrp/graph/knowledge-graph.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/intelligence/learning-engine.utils.ts",
+      "name": "learning-engine.utils.ts",
+      "directory": "src/app/core/aisrp/intelligence",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 129,
+      "size_bytes": 6402,
+      "hash": "7a62f3b4b4672ed0",
+      "exports": [
+        "FeedbackInput",
+        "DEFAULT_AISRP_MODELS",
+        "recordRecognitionFeedback",
+        "partitionFeedbackByVerification",
+        "approveFeedbackRecord",
+        "promoteApprovedFeedbackToAlias",
+        "rollbackModelVersion"
+      ],
+      "symbol_count": 8,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/identity/normalizer.utils.ts",
+        "src/app/core/aisrp/identity/identifier-registry.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
+      "name": "barcode-validator.utils.ts",
+      "directory": "src/app/core/aisrp/recognition",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 110,
+      "size_bytes": 5611,
+      "hash": "10e457e68e70ca15",
+      "exports": [
+        "computeGtinCheckDigit",
+        "validateGtinCheckDigit",
+        "expandUpcEToUpcA",
+        "normalizeSymbologyHint",
+        "detectBarcodeSymbology",
+        "validateBarcode"
+      ],
+      "symbol_count": 6,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/recognition/gs1-parser.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/recognition/decoder-adapter.utils.ts",
+      "name": "decoder-adapter.utils.ts",
+      "directory": "src/app/core/aisrp/recognition",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 146,
+      "size_bytes": 6036,
+      "hash": "5f41e9636ec1a419",
+      "exports": [
+        "DecoderBackend",
+        "DecodedBarcodeFrame",
+        "NativeDetectedBarcode",
+        "NativeBarcodeDetectorLike",
+        "DecoderAdapterOptions",
+        "SUPPORTED_NATIVE_FORMATS",
+        "mapNativeFormatToSymbology",
+        "mapZxingFormatToSymbology",
+        "isNativeBarcodeDetectorSupported",
+        "UnifiedBarcodeDecoderAdapter"
+      ],
+      "symbol_count": 17,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/recognition/barcode-validator.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/recognition/gs1-parser.utils.ts",
+      "name": "gs1-parser.utils.ts",
+      "directory": "src/app/core/aisrp/recognition",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 115,
+      "size_bytes": 4847,
+      "hash": "c32ade010d18f3ff",
+      "exports": [
+        "parseGs1Date",
+        "isGs1DigitalLink",
+        "parseGs1DigitalLink",
+        "isGs1ElementString",
+        "parseGs1ElementString",
+        "parseGs1Payload"
+      ],
+      "symbol_count": 7,
+      "dependencies": [
+        "src/app/models/index.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/recognition/label-understanding.utils.ts",
+      "name": "label-understanding.utils.ts",
+      "directory": "src/app/core/aisrp/recognition",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 157,
+      "size_bytes": 8541,
+      "hash": "79b5e479fcf654c5",
+      "exports": [
+        "LabelUnderstandingOptions",
+        "understandProductLabel"
+      ],
+      "symbol_count": 3,
+      "dependencies": [
+        "src/app/models/index.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/recognition/qr-intelligence.utils.ts",
+      "name": "qr-intelligence.utils.ts",
+      "directory": "src/app/core/aisrp/recognition",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 132,
+      "size_bytes": 4537,
+      "hash": "1f683899a267895b",
+      "exports": [
+        "classifyQrPayload"
+      ],
+      "symbol_count": 5,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/recognition/gs1-parser.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/services/aisrp-camera.service.ts",
+      "name": "aisrp-camera.service.ts",
+      "directory": "src/app/core/aisrp/services",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "service",
+      "lines": 220,
+      "size_bytes": 13046,
+      "hash": "94e3516d04f7bf73",
+      "exports": [
+        "CameraDetectionEvent",
+        "CameraZoomRange",
+        "ImageFileReadResult",
+        "AisrpCameraService"
+      ],
+      "symbol_count": 35,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/capture/camera-controller.utils.ts",
+        "src/app/core/aisrp/capture/hid-scanner.utils.ts",
+        "src/app/core/aisrp/recognition/decoder-adapter.utils.ts",
+        "src/app/core/aisrp/vision/image-quality.utils.ts",
+        "src/app/core/aisrp/sessions/presence-fsm.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "name": "aisrp-platform.service.ts",
+      "directory": "src/app/core/aisrp/services",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "service",
+      "lines": 223,
+      "size_bytes": 14141,
+      "hash": "578317dbc42c25d3",
+      "exports": [
+        "AisrpOperationType",
+        "AisrpProcessInputExtra",
+        "AisrpOperationDraft",
+        "AisrpProductGraphContext",
+        "AisrpPlatformService"
+      ],
+      "symbol_count": 40,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/state/app-store.service.ts",
+        "src/app/core/aisrp/services/aisrp-camera.service.ts",
+        "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
+        "src/app/core/aisrp/recognition/gs1-parser.utils.ts",
+        "src/app/core/aisrp/recognition/qr-intelligence.utils.ts",
+        "src/app/core/aisrp/recognition/label-understanding.utils.ts",
+        "src/app/core/aisrp/identity/identifier-registry.utils.ts",
+        "src/app/core/aisrp/identity/stock-resolver.utils.ts",
+        "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+        "src/app/core/aisrp/indexing/local-indexeddb.utils.ts",
+        "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
+        "src/app/core/aisrp/intelligence/ai-gateway.utils.ts",
+        "src/app/core/aisrp/intelligence/learning-engine.utils.ts",
+        "src/app/core/aisrp/sessions/session-engine.utils.ts",
+        "src/app/core/aisrp/sessions/telemetry.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
+      "name": "presence-fsm.utils.ts",
+      "directory": "src/app/core/aisrp/sessions",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 131,
+      "size_bytes": 3591,
+      "hash": "9b2c2a62c43868e3",
+      "exports": [
+        "PresenceConfig",
+        "PresenceTransitionReason",
+        "PresenceDecision",
+        "DEFAULT_ABSENT_FRAMES_TO_REARM",
+        "normalizePresenceSignature",
+        "createPresenceState",
+        "resetPresenceState",
+        "observeFrameDetection",
+        "observeEmptyFrame"
+      ],
+      "symbol_count": 9,
+      "dependencies": [
+        "src/app/models/index.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/sessions/session-engine.utils.ts",
+      "name": "session-engine.utils.ts",
+      "directory": "src/app/core/aisrp/sessions",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 160,
+      "size_bytes": 10890,
+      "hash": "64d205f3ee29cac2",
+      "exports": [
+        "CreateScanSessionOptions",
+        "SessionRejectionReason",
+        "ApplyRecognitionOutcome",
+        "ResolveItemPayload",
+        "isValidSessionTransition",
+        "createScanSession",
+        "transitionSessionState",
+        "applyRecognitionResult",
+        "updateSessionItemQuantity",
+        "removeSessionItem",
+        "undoLastScan",
+        "mergeDuplicateSessionItems",
+        "resolveUnresolvedItem",
+        "exportSessionAsJson",
+        "restoreSessionFromJson"
+      ],
+      "symbol_count": 16,
+      "dependencies": [
+        "src/app/models/index.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/sessions/telemetry.utils.ts",
+      "name": "telemetry.utils.ts",
+      "directory": "src/app/core/aisrp/sessions",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 144,
+      "size_bytes": 4741,
+      "hash": "fd07b81f2fdb448e",
+      "exports": [
+        "createTelemetrySnapshot",
+        "recordSpan",
+        "recordResolutionMetric",
+        "recordDuplicateSuppressed",
+        "recordStaleRejected",
+        "recordCameraInitMetric",
+        "recordFeedbackMetric",
+        "setOfflinePendingOps"
+      ],
+      "symbol_count": 10,
+      "dependencies": [
+        "src/app/models/index.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
+      "name": "identity-and-graph.spec.ts",
+      "directory": "src/app/core/aisrp/tests",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "test",
+      "lines": 245,
+      "size_bytes": 12925,
+      "hash": "da5107efd752b429",
+      "exports": [],
+      "symbol_count": 2,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/identity/normalizer.utils.ts",
+        "src/app/core/aisrp/identity/identifier-registry.utils.ts",
+        "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+        "src/app/core/aisrp/indexing/local-indexeddb.utils.ts",
+        "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
+        "src/app/core/aisrp/intelligence/ai-gateway.utils.ts",
+        "src/app/core/aisrp/intelligence/learning-engine.utils.ts",
+        "src/app/core/aisrp/identity/stock-resolver.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/tests/recognition.spec.ts",
+      "name": "recognition.spec.ts",
+      "directory": "src/app/core/aisrp/tests",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "test",
+      "lines": 269,
+      "size_bytes": 11803,
+      "hash": "b7db77e2526fc3ca",
+      "exports": [],
+      "symbol_count": 1,
+      "dependencies": [
+        "src/app/core/aisrp/capture/hid-scanner.utils.ts",
+        "src/app/core/aisrp/capture/camera-controller.utils.ts",
+        "src/app/core/aisrp/vision/image-quality.utils.ts",
+        "src/app/core/aisrp/recognition/gs1-parser.utils.ts",
+        "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
+        "src/app/core/aisrp/recognition/qr-intelligence.utils.ts",
+        "src/app/core/aisrp/recognition/decoder-adapter.utils.ts",
+        "src/app/core/aisrp/recognition/label-understanding.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/tests/session-engine.spec.ts",
+      "name": "session-engine.spec.ts",
+      "directory": "src/app/core/aisrp/tests",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "test",
+      "lines": 256,
+      "size_bytes": 11320,
+      "hash": "af42f0e8c473923d",
+      "exports": [],
+      "symbol_count": 2,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
+        "src/app/core/aisrp/sessions/session-engine.utils.ts",
+        "src/app/core/aisrp/sessions/telemetry.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/vision/image-quality.utils.ts",
+      "name": "image-quality.utils.ts",
+      "directory": "src/app/core/aisrp/vision",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 139,
+      "size_bytes": 5731,
+      "hash": "7ed802c66d5eda04",
+      "exports": [
+        "RgbaFrame",
+        "ImageQualityThresholds",
+        "SafeRoiResult",
+        "DEFAULT_IMAGE_QUALITY_THRESHOLDS",
+        "toGrayscaleBuffer",
+        "computeLaplacianVariance",
+        "analyzeImageQuality",
+        "calculateSafeRoiAndScale",
+        "enhanceImageDataForDecode"
+      ],
+      "symbol_count": 9,
+      "dependencies": [
+        "src/app/models/index.ts"
+      ]
     },
     {
       "path": "src/app/core/charts/dashboard-charts.utils.ts",
@@ -3085,9 +4073,9 @@
       "language": "typescript",
       "module": "core/state",
       "layer": "state",
-      "lines": 161,
-      "size_bytes": 4805,
-      "hash": "c690ecc940560423",
+      "lines": 162,
+      "size_bytes": 4825,
+      "hash": "7070cdf2b834a8c9",
       "exports": [
         "AppTab",
         "CustomConfirmState",
@@ -4140,6 +5128,204 @@
         "src/app/models/index.ts",
         "src/app/features/ai-assistant/engines/knowledge-graph.engine.ts",
         "src/app/features/ai-assistant/engines/outbox-sync.engine.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/aisrp/aisrp.barrel.ts",
+      "name": "aisrp.barrel.ts",
+      "directory": "src/app/features/aisrp",
+      "language": "typescript",
+      "module": "features/aisrp",
+      "layer": "barrel",
+      "lines": 22,
+      "size_bytes": 754,
+      "hash": "f5e54059c10caeae",
+      "exports": [
+        "AISRP_FEATURE_COMPONENTS"
+      ],
+      "symbol_count": 1,
+      "dependencies": [
+        "src/app/features/aisrp/components/aisrp-camera-stage.component.ts",
+        "src/app/features/aisrp/components/aisrp-result-card.component.ts",
+        "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
+        "src/app/features/aisrp/components/aisrp-session-list.component.ts",
+        "src/app/features/aisrp/components/aisrp-tab.component.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/aisrp/components/aisrp-camera-stage.component.html",
+      "name": "aisrp-camera-stage.component.html",
+      "directory": "src/app/features/aisrp/components",
+      "language": "html",
+      "module": "features/aisrp",
+      "layer": "ui-component",
+      "lines": 133,
+      "size_bytes": 9377,
+      "hash": "a906151a91848712",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/aisrp/components/aisrp-camera-stage.component.ts",
+      "name": "aisrp-camera-stage.component.ts",
+      "directory": "src/app/features/aisrp/components",
+      "language": "typescript",
+      "module": "features/aisrp",
+      "layer": "ui-component",
+      "lines": 147,
+      "size_bytes": 5342,
+      "hash": "460af11a01c5c70a",
+      "exports": [
+        "AisrpCameraStageComponent"
+      ],
+      "symbol_count": 19,
+      "dependencies": [
+        "src/app/core/aisrp/aisrp.barrel.ts",
+        "src/app/models/index.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/aisrp/components/aisrp-result-card.component.html",
+      "name": "aisrp-result-card.component.html",
+      "directory": "src/app/features/aisrp/components",
+      "language": "html",
+      "module": "features/aisrp",
+      "layer": "ui-component",
+      "lines": 132,
+      "size_bytes": 7592,
+      "hash": "8853899e8f53334e",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/aisrp/components/aisrp-result-card.component.ts",
+      "name": "aisrp-result-card.component.ts",
+      "directory": "src/app/features/aisrp/components",
+      "language": "typescript",
+      "module": "features/aisrp",
+      "layer": "ui-component",
+      "lines": 103,
+      "size_bytes": 4481,
+      "hash": "3eed55460d30499d",
+      "exports": [
+        "AisrpResultCardComponent"
+      ],
+      "symbol_count": 11,
+      "dependencies": [
+        "src/app/core/aisrp/aisrp.barrel.ts",
+        "src/app/core/state/app-store.service.ts",
+        "src/app/core/state/app-ui.service.ts",
+        "src/app/models/index.ts",
+        "src/app/features/inventory/inventory.barrel.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/aisrp/components/aisrp-search-graph.component.html",
+      "name": "aisrp-search-graph.component.html",
+      "directory": "src/app/features/aisrp/components",
+      "language": "html",
+      "module": "features/aisrp",
+      "layer": "ui-component",
+      "lines": 149,
+      "size_bytes": 9605,
+      "hash": "3ac49e207a27b1e0",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
+      "name": "aisrp-search-graph.component.ts",
+      "directory": "src/app/features/aisrp/components",
+      "language": "typescript",
+      "module": "features/aisrp",
+      "layer": "ui-component",
+      "lines": 106,
+      "size_bytes": 3877,
+      "hash": "a94092782a08b332",
+      "exports": [
+        "GraphEdgeRow",
+        "AisrpSearchGraphComponent"
+      ],
+      "symbol_count": 14,
+      "dependencies": [
+        "src/app/core/aisrp/aisrp.barrel.ts",
+        "src/app/core/state/app-store.service.ts",
+        "src/app/models/index.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/aisrp/components/aisrp-session-list.component.html",
+      "name": "aisrp-session-list.component.html",
+      "directory": "src/app/features/aisrp/components",
+      "language": "html",
+      "module": "features/aisrp",
+      "layer": "ui-component",
+      "lines": 130,
+      "size_bytes": 8214,
+      "hash": "4c2c2cd2b0f89bcb",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/aisrp/components/aisrp-session-list.component.ts",
+      "name": "aisrp-session-list.component.ts",
+      "directory": "src/app/features/aisrp/components",
+      "language": "typescript",
+      "module": "features/aisrp",
+      "layer": "ui-component",
+      "lines": 126,
+      "size_bytes": 5342,
+      "hash": "75c46a006634eb1a",
+      "exports": [
+        "AisrpSessionListComponent"
+      ],
+      "symbol_count": 15,
+      "dependencies": [
+        "src/app/core/aisrp/aisrp.barrel.ts",
+        "src/app/core/state/app-store.service.ts",
+        "src/app/models/index.ts",
+        "src/app/features/inventory/inventory.barrel.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/aisrp/components/aisrp-tab.component.html",
+      "name": "aisrp-tab.component.html",
+      "directory": "src/app/features/aisrp/components",
+      "language": "html",
+      "module": "features/aisrp",
+      "layer": "ui-component",
+      "lines": 86,
+      "size_bytes": 5588,
+      "hash": "f944bf2c7a8fa9c2",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/aisrp/components/aisrp-tab.component.ts",
+      "name": "aisrp-tab.component.ts",
+      "directory": "src/app/features/aisrp/components",
+      "language": "typescript",
+      "module": "features/aisrp",
+      "layer": "ui-component",
+      "lines": 81,
+      "size_bytes": 2942,
+      "hash": "7fef41e9240e56c6",
+      "exports": [
+        "AisrpTabComponent"
+      ],
+      "symbol_count": 11,
+      "dependencies": [
+        "src/app/core/aisrp/aisrp.barrel.ts",
+        "src/app/models/index.ts",
+        "src/app/features/aisrp/components/aisrp-camera-stage.component.ts",
+        "src/app/features/aisrp/components/aisrp-result-card.component.ts",
+        "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
+        "src/app/features/aisrp/components/aisrp-session-list.component.ts"
       ]
     },
     {
@@ -13548,14 +14734,15 @@
       "language": "typescript",
       "module": "features/purchasing",
       "layer": "ui-modal",
-      "lines": 81,
-      "size_bytes": 2884,
-      "hash": "72b5ee7ab8066af9",
+      "lines": 67,
+      "size_bytes": 2408,
+      "hash": "d75350859e55c39c",
       "exports": [
         "RequisitionModalLeftComponent"
       ],
-      "symbol_count": 10,
+      "symbol_count": 9,
       "dependencies": [
+        "src/app/core/aisrp/aisrp.barrel.ts",
         "src/app/core/state/app-store.service.ts",
         "src/app/features/purchasing/services/requisitions.service.ts"
       ]
@@ -13848,9 +15035,9 @@
       "language": "html",
       "module": "features/shell",
       "layer": "ui-component",
-      "lines": 155,
-      "size_bytes": 11840,
-      "hash": "685c1f5b041d74be",
+      "lines": 160,
+      "size_bytes": 12841,
+      "hash": "9f623572b0dd1a5d",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -14100,9 +15287,9 @@
       "language": "typescript",
       "module": "features/shell",
       "layer": "business-logic",
-      "lines": 88,
-      "size_bytes": 7629,
-      "hash": "d0186882405a4572",
+      "lines": 90,
+      "size_bytes": 7987,
+      "hash": "fb3300adac9ef39f",
       "exports": [
         "ShellQuickNavId",
         "ShellQuickNavItem",
@@ -14751,6 +15938,92 @@
       "dependencies": []
     },
     {
+      "path": "src/app/models/aisrp-identity.models.ts",
+      "name": "aisrp-identity.models.ts",
+      "directory": "src/app/models",
+      "language": "typescript",
+      "module": "models",
+      "layer": "model",
+      "lines": 148,
+      "size_bytes": 3153,
+      "hash": "01e4b131a220a39d",
+      "exports": [
+        "IdentifierScheme",
+        "VerificationStatus",
+        "ProductIdentifierRecord",
+        "ResolutionStatus",
+        "MatchStage",
+        "ResolutionEvidence",
+        "ResolutionCandidate",
+        "ProductResolutionResult",
+        "AisrpGraphNodeType",
+        "AisrpGraphRelationType",
+        "AisrpGraphNode",
+        "AisrpGraphEdge",
+        "AisrpFeedbackRecord"
+      ],
+      "symbol_count": 13,
+      "dependencies": [
+        "src/app/models/aisrp-recognition.models.ts"
+      ]
+    },
+    {
+      "path": "src/app/models/aisrp-recognition.models.ts",
+      "name": "aisrp-recognition.models.ts",
+      "directory": "src/app/models",
+      "language": "typescript",
+      "module": "models",
+      "layer": "model",
+      "lines": 154,
+      "size_bytes": 3166,
+      "hash": "8664a999245ede07",
+      "exports": [
+        "AisrpInputChannel",
+        "BarcodeSymbology",
+        "QrPayloadKind",
+        "Gs1ParsedData",
+        "QrIntelligenceResult",
+        "BarcodeValidationResult",
+        "BoundingBox",
+        "LabelFieldKey",
+        "ExtractedLabelField",
+        "LabelUnderstandingResult",
+        "ImageQualityReport",
+        "RecognitionEvent"
+      ],
+      "symbol_count": 12,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/models/aisrp-session.models.ts",
+      "name": "aisrp-session.models.ts",
+      "directory": "src/app/models",
+      "language": "typescript",
+      "module": "models",
+      "layer": "model",
+      "lines": 116,
+      "size_bytes": 2910,
+      "hash": "a1fd83d201f439b6",
+      "exports": [
+        "ScanSessionMode",
+        "ScanSessionState",
+        "DuplicatePolicy",
+        "ScanPresencePhase",
+        "ScanPresenceState",
+        "ScanSessionItem",
+        "ScanSessionRecord",
+        "AisrpTelemetrySpan",
+        "AisrpTelemetrySnapshot",
+        "AisrpModelRegistryEntry",
+        "AisrpLocalCatalogEntry"
+      ],
+      "symbol_count": 11,
+      "dependencies": [
+        "src/app/models/aisrp-identity.models.ts",
+        "src/app/models/aisrp-recognition.models.ts"
+      ]
+    },
+    {
       "path": "src/app/models/cari.models.ts",
       "name": "cari.models.ts",
       "directory": "src/app/models",
@@ -14797,9 +16070,9 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 17,
-      "size_bytes": 673,
-      "hash": "b0399e26979a660f",
+      "lines": 20,
+      "size_bytes": 798,
+      "hash": "1de6ac21f3b96422",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
@@ -14818,7 +16091,10 @@
         "src/app/models/ai-analytics-learning.models.ts",
         "src/app/models/product-intelligence.models.ts",
         "src/app/models/product-intelligence-governance.models.ts",
-        "src/app/models/product-intelligence-taxonomy.models.ts"
+        "src/app/models/product-intelligence-taxonomy.models.ts",
+        "src/app/models/aisrp-recognition.models.ts",
+        "src/app/models/aisrp-identity.models.ts",
+        "src/app/models/aisrp-session.models.ts"
       ]
     },
     {
@@ -15771,6 +17047,10 @@
       "reason": "binary-asset"
     },
     {
+      "path": ".angular/",
+      "reason": "excluded-directory"
+    },
+    {
       "path": ".env.example",
       "reason": "sensitive-security-policy"
     },
@@ -15781,6 +17061,10 @@
     {
       "path": "Cargo.lock",
       "reason": "excluded-file"
+    },
+    {
+      "path": "dist/",
+      "reason": "excluded-directory"
     },
     {
       "path": "firebase-applet-config.json",
@@ -15857,6 +17141,10 @@
     {
       "path": "src/assets/wasm/siparis_engine.wasm",
       "reason": "binary-asset"
+    },
+    {
+      "path": "target/",
+      "reason": "excluded-directory"
     }
   ],
   "unindexed": [
@@ -15950,6 +17238,10 @@
     },
     {
       "path": "infrastructure/postgres/core-init.sql",
+      "reason": "unsupported-extension:.sql"
+    },
+    {
+      "path": "migrations/20261214_001_aisrp_schema.sql",
       "reason": "unsupported-extension:.sql"
     },
     {

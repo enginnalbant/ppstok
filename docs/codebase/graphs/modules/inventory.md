@@ -60,6 +60,7 @@ flowchart LR
   features_inventory -->|2| core_wasm["core/wasm"]
   features_shell["features/shell"] -->|5| features_inventory
   features_dashboard["features/dashboard"] -->|3| features_inventory
+  features_aisrp["features/aisrp"] -->|2| features_inventory
   app_root["app-root"] -->|1| features_inventory
   features_tools["features/tools"] -->|1| features_inventory
 ```

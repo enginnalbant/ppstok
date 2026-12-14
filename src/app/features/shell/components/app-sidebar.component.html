@@ -99,6 +99,11 @@
         @if (!ui.isSidebarCollapsed()) { <span class="text-[9.5px] font-mono font-semibold text-teal-700 shrink-0">11 Modül</span> }
       </button>
 
+      <button type="button" (click)="ui.activeTab.set('aisrp_scanner'); ui.isMobileMenuOpen.set(false)" [title]="ui.isSidebarCollapsed() ? 'AISRP Akıllı Stok Tarayıcı' : ''" [class]="ui.activeTab() === 'aisrp_scanner' ? 'bg-white border-emerald-300 text-slate-900 shadow-xs ring-1 ring-emerald-500/15' : 'bg-white/90 border-slate-200/80 text-slate-700 hover:bg-white hover:border-slate-300'" [class.justify-center]="ui.isSidebarCollapsed()" class="w-full px-2.5 py-2.5 rounded-xl border flex items-center justify-between gap-1.5 text-[11px] font-bold transition-all cursor-pointer">
+        <span class="flex items-center gap-2 min-w-0"><mat-icon class="!text-[17px] !w-[17px] !h-[17px] text-emerald-600 shrink-0">qr_code_scanner</mat-icon>@if (!ui.isSidebarCollapsed()) { <span class="whitespace-nowrap truncate">AISRP TARAYICI</span> }</span>
+        @if (!ui.isSidebarCollapsed()) { <span class="text-[9.5px] font-mono font-semibold text-emerald-700 shrink-0">6 Kanal</span> }
+      </button>
+
       @if (!ui.isSidebarCollapsed()) {
         <app-sidebar-satinalma-menu />
         <app-sidebar-other-menus />

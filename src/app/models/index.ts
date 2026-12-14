@@ -14,3 +14,6 @@ export * from './ai-analytics-learning.models';
 export * from './product-intelligence.models';
 export * from './product-intelligence-governance.models';
 export * from './product-intelligence-taxonomy.models';
+export * from './aisrp-recognition.models';
+export * from './aisrp-identity.models';
+export * from './aisrp-session.models';

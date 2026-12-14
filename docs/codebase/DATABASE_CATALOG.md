@@ -11,7 +11,7 @@
 | `stockReceipts` | `src/app/core/database/firestore-receipt-tx.utils.ts` |
 | `stoklar` | `src/app/core/database/firestore-receipt-tx.utils.ts` |
 
-## Domain Models (141)
+## Domain Models (177)
 | Model | File | Lines |
 |---|---|---|
 | `ReportTemplateId` | `src/app/models/ai-analytics-learning.models.ts` | L1-L5 |
@@ -52,6 +52,42 @@
 | `RagDocumentChunk` | `src/app/models/ai-governance-rag.models.ts` | L66-L75 |
 | `RagDocumentRecord` | `src/app/models/ai-governance-rag.models.ts` | L77-L92 |
 | `RagSearchHit` | `src/app/models/ai-governance-rag.models.ts` | L94-L103 |
+| `IdentifierScheme` | `src/app/models/aisrp-identity.models.ts` | L3-L13 |
+| `VerificationStatus` | `src/app/models/aisrp-identity.models.ts` | L15-L15 |
+| `ProductIdentifierRecord` | `src/app/models/aisrp-identity.models.ts` | L17-L29 |
+| `ResolutionStatus` | `src/app/models/aisrp-identity.models.ts` | L31-L36 |
+| `MatchStage` | `src/app/models/aisrp-identity.models.ts` | L38-L46 |
+| `ResolutionEvidence` | `src/app/models/aisrp-identity.models.ts` | L48-L54 |
+| `ResolutionCandidate` | `src/app/models/aisrp-identity.models.ts` | L56-L67 |
+| `ProductResolutionResult` | `src/app/models/aisrp-identity.models.ts` | L69-L84 |
+| `AisrpGraphNodeType` | `src/app/models/aisrp-identity.models.ts` | L86-L96 |
+| `AisrpGraphRelationType` | `src/app/models/aisrp-identity.models.ts` | L98-L109 |
+| `AisrpGraphNode` | `src/app/models/aisrp-identity.models.ts` | L111-L119 |
+| `AisrpGraphEdge` | `src/app/models/aisrp-identity.models.ts` | L121-L131 |
+| `AisrpFeedbackRecord` | `src/app/models/aisrp-identity.models.ts` | L133-L147 |
+| `AisrpInputChannel` | `src/app/models/aisrp-recognition.models.ts` | L1-L9 |
+| `BarcodeSymbology` | `src/app/models/aisrp-recognition.models.ts` | L11-L26 |
+| `QrPayloadKind` | `src/app/models/aisrp-recognition.models.ts` | L28-L35 |
+| `Gs1ParsedData` | `src/app/models/aisrp-recognition.models.ts` | L37-L45 |
+| `QrIntelligenceResult` | `src/app/models/aisrp-recognition.models.ts` | L47-L58 |
+| `BarcodeValidationResult` | `src/app/models/aisrp-recognition.models.ts` | L60-L68 |
+| `BoundingBox` | `src/app/models/aisrp-recognition.models.ts` | L70-L75 |
+| `LabelFieldKey` | `src/app/models/aisrp-recognition.models.ts` | L77-L93 |
+| `ExtractedLabelField` | `src/app/models/aisrp-recognition.models.ts` | L95-L103 |
+| `LabelUnderstandingResult` | `src/app/models/aisrp-recognition.models.ts` | L105-L126 |
+| `ImageQualityReport` | `src/app/models/aisrp-recognition.models.ts` | L128-L137 |
+| `RecognitionEvent` | `src/app/models/aisrp-recognition.models.ts` | L139-L153 |
+| `ScanSessionMode` | `src/app/models/aisrp-session.models.ts` | L4-L4 |
+| `ScanSessionState` | `src/app/models/aisrp-session.models.ts` | L6-L17 |
+| `DuplicatePolicy` | `src/app/models/aisrp-session.models.ts` | L19-L19 |
+| `ScanPresencePhase` | `src/app/models/aisrp-session.models.ts` | L21-L21 |
+| `ScanPresenceState` | `src/app/models/aisrp-session.models.ts` | L23-L29 |
+| `ScanSessionItem` | `src/app/models/aisrp-session.models.ts` | L31-L47 |
+| `ScanSessionRecord` | `src/app/models/aisrp-session.models.ts` | L49-L64 |
+| `AisrpTelemetrySpan` | `src/app/models/aisrp-session.models.ts` | L66-L71 |
+| `AisrpTelemetrySnapshot` | `src/app/models/aisrp-session.models.ts` | L73-L89 |
+| `AisrpModelRegistryEntry` | `src/app/models/aisrp-session.models.ts` | L91-L101 |
+| `AisrpLocalCatalogEntry` | `src/app/models/aisrp-session.models.ts` | L103-L115 |
 | `Cari` | `src/app/models/cari.models.ts` | L1-L8 |
 | `CariMovement` | `src/app/models/cari.models.ts` | L10-L34 |
 | `MutabakatRecord` | `src/app/models/cari.models.ts` | L36-L45 |

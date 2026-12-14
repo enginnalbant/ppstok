@@ -7,6 +7,19 @@
 ## Rust Source Modules
 | File | Lines | Public Exports |
 |---|---:|---|
+| `rust/crates/aisrp-api/src/handlers_intel.rs` | 179 | `ResolveRequest`, `ResolveBatchRequest`, `ResolveBatchResponse`, `LabelAnalyzeRequest`, `SemanticSearchRequest`, `SemanticSearchResponse`, `IndexDeltaQuery`, `IndexDeltaResponse` |
+| `rust/crates/aisrp-api/src/handlers_session.rs` | 173 | `CreateSessionRequest`, `EventIngestResponse`, `CompleteSessionRequest`, `ApiErrorBody` |
+| `rust/crates/aisrp-api/src/main.rs` | 77 | `build_router` |
+| `rust/crates/aisrp-api/src/state.rs` | 167 | `IndexDeltaEntry`, `AisrpState`, `bootstrap`, `record_delta` |
+| `rust/crates/aisrp-api/src/tests.rs` | 240 |  |
+| `rust/crates/aisrp-core/src/barcode_gs1.rs` | 210 | `QrPayloadKind`, `QrClassification`, `verify_mod10_gtin`, `parse_gs1_128`, `parse_gs1_digital_link`, `validate_barcode`, `classify_qr` |
+| `rust/crates/aisrp-core/src/graph.rs` | 166 | `GraphTraversalHit`, `KnowledgeGraphStore`, `upsert_node`, `add_edge`, `promote_similarity_to_substitute`, `outgoing_edges`, `incoming_edges`, `traverse_bfs` |
+| `rust/crates/aisrp-core/src/learning.rs` | 194 | `FeedbackIngestResult`, `OutboxBatchSummary`, `LearningEngine`, `bootstrap_default_models`, `record_feedback`, `register_model`, `rollback_model`, `SyncOutboxWorker` |
+| `rust/crates/aisrp-core/src/lib.rs` | 216 | `Gs1ParsedData`, `BarcodeValidation`, `CatalogProduct`, `LabelAnalysis`, `normalize_text`, `extract_technical_attributes`, `trigram_similarity`, `cosine_similarity` |
+| `rust/crates/aisrp-core/src/models.rs` | 217 | `ResolutionStatus`, `MatchStage`, `DuplicatePolicy`, `ScanSessionMode`, `ScanSessionState`, `VerificationStatus`, `RecognitionEvent`, `ProductIdentifier` |
+| `rust/crates/aisrp-core/src/resolver.rs` | 210 | `ResolverIndex`, `resolve`, `semantic_search` |
+| `rust/crates/aisrp-core/src/session.rs` | 214 | `EventOutcome`, `SessionProcessResult`, `ScanSessionEngine`, `create_session`, `apply_event`, `upsert_item`, `complete_session` |
+| `rust/crates/aisrp-core/src/tests.rs` | 259 |  |
 | `rust/crates/product-intelligence-api/src/handlers_gov.rs` | 158 | `CategoryProposalRequest`, `RollbackRequest`, `LearningStatusResponse`, `extract_role` |
 | `rust/crates/product-intelligence-api/src/handlers.rs` | 90 | `BatchClassifyRequest` |
 | `rust/crates/product-intelligence-api/src/main.rs` | 40 | `build_router` |

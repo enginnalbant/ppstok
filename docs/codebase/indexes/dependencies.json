@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-14T12:47:59.352Z",
-    "git_commit": "0ea37d4",
+    "generated_at": "2026-12-14T14:12:11.630Z",
+    "git_commit": "d9b9c5d",
     "mode": "incremental",
-    "duration_ms": 289,
-    "cache_hits": 799,
-    "reparsed_files": 13,
+    "duration_ms": 597,
+    "cache_hits": 804,
+    "reparsed_files": 64,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 1546,
-    "runtime_dynamic_edges": 5,
+    "confirmed_static_edges": 1685,
+    "runtime_dynamic_edges": 7,
     "circular_dependencies": 0,
     "boundary_violations": 0
   },
@@ -31,6 +31,11 @@
       "from": "features/cari",
       "to": "features/cari",
       "count": 78
+    },
+    {
+      "from": "core/aisrp",
+      "to": "core/aisrp",
+      "count": 74
     },
     {
       "from": "features/inventory",
@@ -83,6 +88,11 @@
       "count": 28
     },
     {
+      "from": "models",
+      "to": "models",
+      "count": 25
+    },
+    {
       "from": "features/local-db",
       "to": "features/local-db",
       "count": 24
@@ -93,6 +103,11 @@
       "count": 21
     },
     {
+      "from": "core/aisrp",
+      "to": "models",
+      "count": 20
+    },
+    {
       "from": "features/tools",
       "to": "features/tools",
       "count": 20
@@ -100,11 +115,6 @@
     {
       "from": "core/pdf",
       "to": "core/pdf",
-      "count": 19
-    },
-    {
-      "from": "models",
-      "to": "models",
       "count": 19
     },
     {
@@ -193,6 +203,11 @@
       "count": 9
     },
     {
+      "from": "features/aisrp",
+      "to": "features/aisrp",
+      "count": 9
+    },
+    {
       "from": "features/cari",
       "to": "models",
       "count": 9
@@ -216,6 +231,11 @@
       "from": "features/fason",
       "to": "core/state",
       "count": 8
+    },
+    {
+      "from": "rust/aisrp-core",
+      "to": "rust/aisrp-core",
+      "count": 7
     },
     {
       "from": "core/database",
@@ -258,6 +278,16 @@
       "count": 5
     },
     {
+      "from": "features/aisrp",
+      "to": "core/aisrp",
+      "count": 5
+    },
+    {
+      "from": "features/aisrp",
+      "to": "models",
+      "count": 5
+    },
+    {
       "from": "features/dashboard",
       "to": "core/domain",
       "count": 5
@@ -286,6 +316,11 @@
       "from": "features/shell",
       "to": "models",
       "count": 5
+    },
+    {
+      "from": "rust/aisrp-api",
+      "to": "rust/aisrp-api",
+      "count": 4
     },
     {
       "from": "rust/siparis-wasm",
@@ -319,6 +354,11 @@
     },
     {
       "from": "features/ai-assistant",
+      "to": "core/state",
+      "count": 4
+    },
+    {
+      "from": "features/aisrp",
       "to": "core/state",
       "count": 4
     },
@@ -445,6 +485,11 @@
     {
       "from": "core/wasm",
       "to": "core/domain",
+      "count": 2
+    },
+    {
+      "from": "features/aisrp",
+      "to": "features/inventory",
       "count": 2
     },
     {
@@ -599,7 +644,17 @@
     },
     {
       "from": "app-root",
+      "to": "features/aisrp",
+      "count": 1
+    },
+    {
+      "from": "app-root",
       "to": "features/product-intelligence",
+      "count": 1
+    },
+    {
+      "from": "core/aisrp",
+      "to": "core/state",
       "count": 1
     },
     {
@@ -688,6 +743,11 @@
       "count": 1
     },
     {
+      "from": "features/purchasing",
+      "to": "core/aisrp",
+      "count": 1
+    },
+    {
       "from": "features/shell",
       "to": "features/fason",
       "count": 1
@@ -739,6 +799,72 @@
     }
   ],
   "static_edges": [
+    {
+      "from": "rust/crates/aisrp-api/src/main.rs",
+      "to": "rust/crates/aisrp-api/src/handlers_intel.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/aisrp-api/src/main.rs",
+      "to": "rust/crates/aisrp-api/src/handlers_session.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/aisrp-api/src/main.rs",
+      "to": "rust/crates/aisrp-api/src/state.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/aisrp-api/src/main.rs",
+      "to": "rust/crates/aisrp-api/src/tests.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/aisrp-core/src/lib.rs",
+      "to": "rust/crates/aisrp-core/src/barcode_gs1.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/aisrp-core/src/lib.rs",
+      "to": "rust/crates/aisrp-core/src/graph.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/aisrp-core/src/lib.rs",
+      "to": "rust/crates/aisrp-core/src/learning.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/aisrp-core/src/lib.rs",
+      "to": "rust/crates/aisrp-core/src/models.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/aisrp-core/src/lib.rs",
+      "to": "rust/crates/aisrp-core/src/resolver.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/aisrp-core/src/lib.rs",
+      "to": "rust/crates/aisrp-core/src/session.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/aisrp-core/src/lib.rs",
+      "to": "rust/crates/aisrp-core/src/tests.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
     {
       "from": "rust/crates/product-intelligence-api/src/main.rs",
       "to": "rust/crates/product-intelligence-api/src/handlers.rs",
@@ -1095,9 +1221,585 @@
     },
     {
       "from": "src/app/app.ts",
+      "to": "src/app/features/aisrp/aisrp.barrel.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/app.ts",
       "to": "src/app/features/product-intelligence/product-intelligence.barrel.ts",
       "kind": "confirmed_static",
       "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/capture/camera-controller.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/capture/hid-scanner.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/vision/image-quality.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/recognition/gs1-parser.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/recognition/qr-intelligence.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/recognition/decoder-adapter.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/recognition/label-understanding.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/identity/normalizer.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/identity/identifier-registry.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/identity/stock-resolver.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/indexing/local-indexeddb.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/intelligence/ai-gateway.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/intelligence/learning-engine.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/sessions/session-engine.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/sessions/telemetry.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/services/aisrp-camera.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
+      "to": "src/app/core/aisrp/identity/normalizer.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/identity/identifier-registry.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/identity/identifier-registry.utils.ts",
+      "to": "src/app/core/aisrp/identity/normalizer.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/identity/stock-resolver.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/identity/stock-resolver.utils.ts",
+      "to": "src/app/core/aisrp/identity/normalizer.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/identity/stock-resolver.utils.ts",
+      "to": "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/identity/stock-resolver.utils.ts",
+      "to": "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/identity/stock-resolver.utils.ts",
+      "to": "src/app/core/aisrp/intelligence/ai-gateway.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/indexing/local-indexeddb.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+      "to": "src/app/core/aisrp/identity/normalizer.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/intelligence/ai-gateway.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/intelligence/ai-gateway.utils.ts",
+      "to": "src/app/core/aisrp/identity/normalizer.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/intelligence/ai-gateway.utils.ts",
+      "to": "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/intelligence/ai-gateway.utils.ts",
+      "to": "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/intelligence/learning-engine.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/intelligence/learning-engine.utils.ts",
+      "to": "src/app/core/aisrp/identity/normalizer.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/intelligence/learning-engine.utils.ts",
+      "to": "src/app/core/aisrp/identity/identifier-registry.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
+      "to": "src/app/core/aisrp/recognition/gs1-parser.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/recognition/decoder-adapter.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/recognition/decoder-adapter.utils.ts",
+      "to": "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/recognition/gs1-parser.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/recognition/label-understanding.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/recognition/qr-intelligence.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/recognition/qr-intelligence.utils.ts",
+      "to": "src/app/core/aisrp/recognition/gs1-parser.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-camera.service.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-camera.service.ts",
+      "to": "src/app/core/aisrp/capture/camera-controller.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-camera.service.ts",
+      "to": "src/app/core/aisrp/capture/hid-scanner.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-camera.service.ts",
+      "to": "src/app/core/aisrp/recognition/decoder-adapter.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-camera.service.ts",
+      "to": "src/app/core/aisrp/vision/image-quality.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-camera.service.ts",
+      "to": "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "to": "src/app/core/state/app-store.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "to": "src/app/core/aisrp/services/aisrp-camera.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "to": "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "to": "src/app/core/aisrp/recognition/gs1-parser.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "to": "src/app/core/aisrp/recognition/qr-intelligence.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "to": "src/app/core/aisrp/recognition/label-understanding.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "to": "src/app/core/aisrp/identity/identifier-registry.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "to": "src/app/core/aisrp/identity/stock-resolver.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "to": "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "to": "src/app/core/aisrp/indexing/local-indexeddb.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "to": "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "to": "src/app/core/aisrp/intelligence/ai-gateway.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "to": "src/app/core/aisrp/intelligence/learning-engine.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "to": "src/app/core/aisrp/sessions/session-engine.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "to": "src/app/core/aisrp/sessions/telemetry.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/sessions/session-engine.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/sessions/telemetry.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
+      "to": "src/app/core/aisrp/identity/normalizer.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
+      "to": "src/app/core/aisrp/identity/identifier-registry.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
+      "to": "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
+      "to": "src/app/core/aisrp/indexing/local-indexeddb.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
+      "to": "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
+      "to": "src/app/core/aisrp/intelligence/ai-gateway.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
+      "to": "src/app/core/aisrp/intelligence/learning-engine.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
+      "to": "src/app/core/aisrp/identity/stock-resolver.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/recognition.spec.ts",
+      "to": "src/app/core/aisrp/capture/hid-scanner.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/recognition.spec.ts",
+      "to": "src/app/core/aisrp/capture/camera-controller.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/recognition.spec.ts",
+      "to": "src/app/core/aisrp/vision/image-quality.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/recognition.spec.ts",
+      "to": "src/app/core/aisrp/recognition/gs1-parser.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/recognition.spec.ts",
+      "to": "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/recognition.spec.ts",
+      "to": "src/app/core/aisrp/recognition/qr-intelligence.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/recognition.spec.ts",
+      "to": "src/app/core/aisrp/recognition/decoder-adapter.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/recognition.spec.ts",
+      "to": "src/app/core/aisrp/recognition/label-understanding.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/session-engine.spec.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/tests/session-engine.spec.ts",
+      "to": "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/session-engine.spec.ts",
+      "to": "src/app/core/aisrp/sessions/session-engine.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/session-engine.spec.ts",
+      "to": "src/app/core/aisrp/sessions/telemetry.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/vision/image-quality.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
     },
     {
       "from": "src/app/core/database/db-audit.utils.ts",
@@ -2770,6 +3472,156 @@
     {
       "from": "src/app/features/ai-assistant/services/ai-graph-outbox.service.ts",
       "to": "src/app/features/ai-assistant/engines/outbox-sync.engine.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/aisrp.barrel.ts",
+      "to": "src/app/features/aisrp/components/aisrp-camera-stage.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/aisrp.barrel.ts",
+      "to": "src/app/features/aisrp/components/aisrp-result-card.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/aisrp.barrel.ts",
+      "to": "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/aisrp.barrel.ts",
+      "to": "src/app/features/aisrp/components/aisrp-session-list.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/aisrp.barrel.ts",
+      "to": "src/app/features/aisrp/components/aisrp-tab.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-camera-stage.component.ts",
+      "to": "src/app/core/aisrp/aisrp.barrel.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-camera-stage.component.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-result-card.component.ts",
+      "to": "src/app/core/aisrp/aisrp.barrel.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-result-card.component.ts",
+      "to": "src/app/core/state/app-store.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-result-card.component.ts",
+      "to": "src/app/core/state/app-ui.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-result-card.component.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-result-card.component.ts",
+      "to": "src/app/features/inventory/inventory.barrel.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
+      "to": "src/app/core/aisrp/aisrp.barrel.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
+      "to": "src/app/core/state/app-store.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-session-list.component.ts",
+      "to": "src/app/core/aisrp/aisrp.barrel.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-session-list.component.ts",
+      "to": "src/app/core/state/app-store.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-session-list.component.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-session-list.component.ts",
+      "to": "src/app/features/inventory/inventory.barrel.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-tab.component.ts",
+      "to": "src/app/core/aisrp/aisrp.barrel.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-tab.component.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-tab.component.ts",
+      "to": "src/app/features/aisrp/components/aisrp-camera-stage.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-tab.component.ts",
+      "to": "src/app/features/aisrp/components/aisrp-result-card.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-tab.component.ts",
+      "to": "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-tab.component.ts",
+      "to": "src/app/features/aisrp/components/aisrp-session-list.component.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -8955,6 +9807,12 @@
     },
     {
       "from": "src/app/features/purchasing/modals/requisition-modal-left.component.ts",
+      "to": "src/app/core/aisrp/aisrp.barrel.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/purchasing/modals/requisition-modal-left.component.ts",
       "to": "src/app/core/state/app-store.service.ts",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -9884,6 +10742,24 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/models/aisrp-identity.models.ts",
+      "to": "src/app/models/aisrp-recognition.models.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/models/aisrp-session.models.ts",
+      "to": "src/app/models/aisrp-identity.models.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/models/aisrp-session.models.ts",
+      "to": "src/app/models/aisrp-recognition.models.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
       "from": "src/app/models/index.ts",
       "to": "src/app/models/cari.models.ts",
       "kind": "confirmed_static",
@@ -9980,6 +10856,24 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/models/index.ts",
+      "to": "src/app/models/aisrp-recognition.models.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/models/index.ts",
+      "to": "src/app/models/aisrp-identity.models.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/models/index.ts",
+      "to": "src/app/models/aisrp-session.models.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/models/inventory.models.ts",
       "to": "src/app/models/inventory-engine.models.ts",
       "kind": "confirmed_static",
@@ -10018,6 +10912,16 @@
   ],
   "dynamic_edges": [
     {
+      "from": "src/app/core/aisrp/recognition/decoder-adapter.utils.ts",
+      "to": "@zxing/browser",
+      "kind": "runtime_dynamic"
+    },
+    {
+      "from": "src/app/core/aisrp/recognition/decoder-adapter.utils.ts",
+      "to": "@zxing/library",
+      "kind": "runtime_dynamic"
+    },
+    {
       "from": "src/app/features/inventory/engines/barcode-image-reader.utils.ts",
       "to": "tesseract.js",
       "kind": "runtime_dynamic"
@@ -10048,15 +10952,15 @@
   "high_coupling": [
     {
       "file": "src/app/models/index.ts",
-      "fan_in": 197
+      "fan_in": 222
     },
     {
       "file": "src/app/core/state/app-store.service.ts",
-      "fan_in": 75
+      "fan_in": 79
     },
     {
       "file": "src/app/core/state/app-ui.service.ts",
-      "fan_in": 57
+      "fan_in": 58
     },
     {
       "file": "src/app/features/inventory/services/inventory-dashboard.service.ts",
@@ -10131,6 +11035,10 @@
       "fan_in": 12
     },
     {
+      "file": "src/app/features/inventory/inventory.barrel.ts",
+      "fan_in": 11
+    },
+    {
       "file": "src/app/features/cari/services/cari.service.ts",
       "fan_in": 11
     },
@@ -10153,10 +11061,6 @@
     {
       "file": "src/app/features/islerim/services/shipments.service.ts",
       "fan_in": 10
-    },
-    {
-      "file": "src/app/features/inventory/inventory.barrel.ts",
-      "fan_in": 9
     },
     {
       "file": "src/app/core/domain/order-status.utils.ts",

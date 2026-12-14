@@ -6,6 +6,8 @@ members = [
   "rust/crates/siparis-cli",
   "rust/crates/product-intelligence-core",
   "rust/crates/product-intelligence-api",
+  "rust/crates/aisrp-core",
+  "rust/crates/aisrp-api",
 ]
 
 [profile.release]

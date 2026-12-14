@@ -1,8 +1,10 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, inject, signal, viewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { BrowserMultiFormatReader, type IScannerControls } from '@zxing/browser';
+import { AisrpCameraService } from '../../../core/aisrp/aisrp.barrel';
 import { AppStoreService } from '../../../core/state/app-store.service';
 import { RequisitionsService } from '../services/requisitions.service';
+
+const CAMERA_OWNER_ID = 'purchasing-requisition-modal';
 
 @Component({
   selector: 'app-requisition-modal-left',
@@ -13,12 +15,12 @@ import { RequisitionsService } from '../services/requisitions.service';
 })
 export class RequisitionModalLeftComponent implements OnDestroy {
   private readonly store = inject(AppStoreService);
+  private readonly camera = inject(AisrpCameraService);
   readonly reqs = inject(RequisitionsService);
   private readonly readerVideo = viewChild<ElementRef<HTMLVideoElement>>('readerVideo');
 
   readonly isScannerVisible = signal<boolean>(false);
   readonly scannerError = signal<string>('');
-  private controls: IScannerControls | null = null;
 
   startScanner(): void {
     this.stopScanner();
@@ -29,39 +31,23 @@ export class RequisitionModalLeftComponent implements OnDestroy {
 
   private async initCamera(): Promise<void> {
     const videoEl = this.readerVideo()?.nativeElement;
-    if (!videoEl || !navigator.mediaDevices?.getUserMedia) {
-      this.scannerError.set('Tarayıcı kamera erişimi desteklenmiyor.');
+    if (!videoEl) {
+      this.scannerError.set('Kamera görüntü alanı hazırlanamadı.');
       return;
     }
-    try {
-      const reader = new BrowserMultiFormatReader();
-      this.controls = await reader.decodeFromConstraints(
-        { video: { facingMode: { ideal: 'environment' } } },
-        videoEl,
-        result => {
-          const decodedText = result?.getText().trim();
-          if (decodedText) this.onScanSuccess(decodedText);
-        }
-      );
-    } catch {
-      this.scannerError.set('Kamera başlatılamadı veya izin verilmedi.');
-      this.releaseStream();
+    const started = await this.camera.start(CAMERA_OWNER_ID, videoEl, ev => {
+      const decodedText = ev.rawValue.trim();
+      if (decodedText) this.onScanSuccess(decodedText);
+    });
+    if (!started) {
+      this.scannerError.set(this.camera.errorMessage() || 'Kamera başlatılamadı veya izin verilmedi.');
     }
   }
 
   stopScanner(): void {
-    this.releaseStream();
+    this.camera.stop(CAMERA_OWNER_ID);
     this.isScannerVisible.set(false);
     this.scannerError.set('');
-  }
-
-  private releaseStream(): void {
-    try { this.controls?.stop(); } catch { /* ignore teardown */ }
-    this.controls = null;
-    const videoEl = this.readerVideo()?.nativeElement;
-    const stream = videoEl?.srcObject as MediaStream | null;
-    stream?.getTracks().forEach(t => t.stop());
-    if (videoEl) videoEl.srcObject = null;
   }
 
   private onScanSuccess(decodedText: string): void {

@@ -1,18 +1,23 @@
 # Test & Validation Catalog
 
-- **Test Files:** 34
-- **Total Test Cases:** 148
+- **Test Files:** 39
+- **Total Test Cases:** 181
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
 ## Test Files
 | File | Framework | Cases | Tested Modules |
 |---|---|---:|---|
+| `rust/crates/aisrp-api/src/tests.rs` | cargo test | 0 | rust/aisrp-api |
+| `rust/crates/aisrp-core/src/tests.rs` | cargo test | 5 | rust/aisrp-core |
 | `rust/crates/product-intelligence-core/src/tests.rs` | cargo test | 4 | rust/product-intelligence-core |
 | `rust/crates/siparis-cli/src/tests.rs` | cargo test | 3 | rust/siparis-cli |
 | `rust/crates/siparis-domain/src/tests_core.rs` | cargo test | 5 | rust/siparis-domain |
 | `rust/crates/siparis-domain/src/tests_extended.rs` | cargo test | 5 | rust/siparis-domain |
 | `rust/crates/siparis-wasm/src/tests.rs` | cargo test | 3 | rust/siparis-wasm |
+| `src/app/core/aisrp/tests/identity-and-graph.spec.ts` | node:test | 9 | models, core/aisrp |
+| `src/app/core/aisrp/tests/recognition.spec.ts` | node:test | 13 | core/aisrp |
+| `src/app/core/aisrp/tests/session-engine.spec.ts` | node:test | 6 | models, core/aisrp |
 | `src/app/core/domain/product-intelligence/pi-port-classifier.spec.ts` | node:test | 3 | core/domain |
 | `src/app/core/domain/product-intelligence/product-intelligence.spec.ts` | node:test | 5 | core/domain |
 | `src/app/core/domain/tests/analytics-kpi.spec.ts` | node:test | 4 | core/domain, models |
@@ -51,6 +56,7 @@
 - `core/product-intelligence`
 - `core/seed`
 - `core/state`
+- `features/aisrp`
 - `features/fason`
 - `features/islerim`
 - `features/local-db`

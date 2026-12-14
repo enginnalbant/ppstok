@@ -2,19 +2,20 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-14T12:47:59.352Z",
-    "git_commit": "0ea37d4",
+    "generated_at": "2026-12-14T14:12:11.630Z",
+    "git_commit": "d9b9c5d",
     "mode": "incremental",
-    "duration_ms": 289,
-    "cache_hits": 799,
-    "reparsed_files": 13,
+    "duration_ms": 597,
+    "cache_hits": 804,
+    "reparsed_files": 64,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 34,
-    "total_test_cases": 148
+    "total_test_files": 39,
+    "total_test_cases": 181
   },
   "tested_modules": [
+    "core/aisrp",
     "core/domain",
     "core/import-export",
     "core/outbox",
@@ -27,6 +28,8 @@
     "features/shell",
     "features/tools",
     "models",
+    "rust/aisrp-api",
+    "rust/aisrp-core",
     "rust/product-intelligence-core",
     "rust/siparis-cli",
     "rust/siparis-domain",
@@ -40,6 +43,7 @@
     "core/product-intelligence",
     "core/seed",
     "core/state",
+    "features/aisrp",
     "features/fason",
     "features/islerim",
     "features/local-db",
@@ -50,6 +54,49 @@
     "rust/product-intelligence-api"
   ],
   "test_files": [
+    {
+      "file": "rust/crates/aisrp-api/src/tests.rs",
+      "framework": "cargo test",
+      "suites": [],
+      "cases": [],
+      "tested_files": [],
+      "tested_modules": [
+        "rust/aisrp-api"
+      ]
+    },
+    {
+      "file": "rust/crates/aisrp-core/src/tests.rs",
+      "framework": "cargo test",
+      "suites": [
+        "cargo test"
+      ],
+      "cases": [
+        {
+          "name": "test_mod10_and_gs1_and_qr_safety",
+          "line": 68
+        },
+        {
+          "name": "test_multistage_resolver_and_tenant_isolation",
+          "line": 90
+        },
+        {
+          "name": "test_knowledge_graph_governance_and_bfs",
+          "line": 121
+        },
+        {
+          "name": "test_session_sequence_idempotency_and_duplicate_policies",
+          "line": 165
+        },
+        {
+          "name": "test_learning_feedback_outbox_and_model_rollback",
+          "line": 218
+        }
+      ],
+      "tested_files": [],
+      "tested_modules": [
+        "rust/aisrp-core"
+      ]
+    },
     {
       "file": "rust/crates/product-intelligence-core/src/tests.rs",
       "framework": "cargo test",
@@ -193,6 +240,193 @@
       "tested_files": [],
       "tested_modules": [
         "rust/siparis-wasm"
+      ]
+    },
+    {
+      "file": "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "AISRP Normalizer & Attribute Parsing",
+        "AISRP Multi-Identifier Registry & Tenant Isolation",
+        "AISRP Stock Resolver, Semantic Search & Stock-Qty Invariance",
+        "AISRP Knowledge Graph, Learning Engine & Local IndexedDB Store"
+      ],
+      "cases": [
+        {
+          "name": "preserves leading zeros in barcodes, SKU punctuation, Turkish chars, and OCR candidates",
+          "line": 57
+        },
+        {
+          "name": "extracts normalized technical attributes from Turkish & abbreviated queries",
+          "line": 69
+        },
+        {
+          "name": "supports multiple identifiers per product, tenant isolation, uniqueness conflicts, and pending AI links",
+          "line": 84
+        },
+        {
+          "name": "bypasses AI on exact verified identifier (aiUsed=false) and rejects invalid checksum",
+          "line": 118
+        },
+        {
+          "name": "resolves attribute-aware semantic queries accurately",
+          "line": 143
+        },
+        {
+          "name": "returns ambiguous_match when top-2 candidates compete closely and ignores initialQty",
+          "line": 153
+        },
+        {
+          "name": "traverses graph relations and never promotes inferred SIMILAR_TO to SUBSTITUTE_FOR",
+          "line": 175
+        },
+        {
+          "name": "records deduplicated feedback, promotes only verified aliases, and rolls back models",
+          "line": 193
+        },
+        {
+          "name": "supports local catalog delta sync, staleness detection, and offline queue in Node fallback",
+          "line": 219
+        }
+      ],
+      "tested_files": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/identity/normalizer.utils.ts",
+        "src/app/core/aisrp/identity/identifier-registry.utils.ts",
+        "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+        "src/app/core/aisrp/indexing/local-indexeddb.utils.ts",
+        "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
+        "src/app/core/aisrp/intelligence/ai-gateway.utils.ts",
+        "src/app/core/aisrp/intelligence/learning-engine.utils.ts",
+        "src/app/core/aisrp/identity/stock-resolver.utils.ts"
+      ],
+      "tested_modules": [
+        "models",
+        "core/aisrp"
+      ]
+    },
+    {
+      "file": "src/app/core/aisrp/tests/recognition.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "AISRP Barcode Validator & Mod-10 Checksums",
+        "AISRP GS1-128 & GS1 Digital Link Parser",
+        "AISRP QR Intelligence & Security Invariant",
+        "AISRP HID Scanner Wedge Buffer",
+        "AISRP Camera Lease Guard, Scheduler & Decoder Adapter",
+        "AISRP Image Quality & Industrial Label Understanding"
+      ],
+      "cases": [
+        {
+          "name": "validates valid EAN-13, EAN-8, UPC-A, UPC-E and ITF-14 check digits",
+          "line": 35
+        },
+        {
+          "name": "rejects invalid EAN-13, EAN-8, and UPC-A check digits cleanly",
+          "line": 45
+        },
+        {
+          "name": "preserves significant leading zeros and rawValue verbatim",
+          "line": 59
+        },
+        {
+          "name": "validates 1D/2D industrial symbologies including Code128, Code39, DataMatrix, PDF417, Aztec",
+          "line": 68
+        },
+        {
+          "name": "parses GS1-128 element strings with FNC1 separators for AI 01/10/11/17/21/30",
+          "line": 78
+        },
+        {
+          "name": "rejects GS1-128 when AI 01 GTIN Mod-10 check digit is corrupt",
+          "line": 95
+        },
+        {
+          "name": "parses GS1 Digital Link URLs extracting AI 01, 10, 17, 21 and 37",
+          "line": 103
+        },
+        {
+          "name": "classifies all QR payload types and enforces allowAutoNavigate=false always",
+          "line": 116
+        },
+        {
+          "name": "captures rapid <60ms bursts with leading zeros and ignores slow human typing",
+          "line": 153
+        },
+        {
+          "name": "enforces single camera lease ownership and supports preemption & release",
+          "line": 176
+        },
+        {
+          "name": "prevents overlapping decode jobs via processing lock and runs only one decoder backend per frame",
+          "line": 194
+        },
+        {
+          "name": "distinguishes sharp vs blurry frames, computes safe ROI, and enhances contrast",
+          "line": 223
+        },
+        {
+          "name": "extracts structured fields from bearing, Siemens, and Turkish fastener labels",
+          "line": 241
+        }
+      ],
+      "tested_files": [
+        "src/app/core/aisrp/capture/hid-scanner.utils.ts",
+        "src/app/core/aisrp/capture/camera-controller.utils.ts",
+        "src/app/core/aisrp/vision/image-quality.utils.ts",
+        "src/app/core/aisrp/recognition/gs1-parser.utils.ts",
+        "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
+        "src/app/core/aisrp/recognition/qr-intelligence.utils.ts",
+        "src/app/core/aisrp/recognition/decoder-adapter.utils.ts",
+        "src/app/core/aisrp/recognition/label-understanding.utils.ts"
+      ],
+      "tested_modules": [
+        "core/aisrp"
+      ]
+    },
+    {
+      "file": "src/app/core/aisrp/tests/session-engine.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "AISRP Presence FSM",
+        "AISRP Scan Session State Machine",
+        "AISRP Telemetry Collector"
+      ],
+      "cases": [
+        {
+          "name": "emits Product A once, suppresses continuous frames, and switches immediately to Product B",
+          "line": 66
+        },
+        {
+          "name": "rearms after N absent frames and emits fresh presentation when Product A returns",
+          "line": 90
+        },
+        {
+          "name": "supports full 11-state lifecycle and enforces monotonic sequence & eventId idempotency",
+          "line": 126
+        },
+        {
+          "name": "implements quantity_accumulation, unique_product, and serialized_item duplicate policies",
+          "line": 167
+        },
+        {
+          "name": "supports undo, edit quantity, remove, resolve unresolved, merge, export, and restore",
+          "line": 198
+        },
+        {
+          "name": "accumulates spans, rolling averages, duplicate/stale/camera/feedback counters",
+          "line": 233
+        }
+      ],
+      "tested_files": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
+        "src/app/core/aisrp/sessions/session-engine.utils.ts",
+        "src/app/core/aisrp/sessions/telemetry.utils.ts"
+      ],
+      "tested_modules": [
+        "models",
+        "core/aisrp"
       ]
     },
     {

@@ -22,7 +22,8 @@ export type AppTab =
   | 'araclar'
   | 'islerim'
   | 'ai_asistan'
-  | 'ai_kategorizasyon';
+  | 'ai_kategorizasyon'
+  | 'aisrp_scanner';
 
 export interface CustomConfirmState {
   isOpen: boolean;

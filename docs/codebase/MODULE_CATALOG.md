@@ -6,6 +6,7 @@
 | `app-root` | 6 | 0 | 2 | 0 | 0 |
 | `ci-cd` | 2 | 0 | 0 | 0 | 0 |
 | `core/AGENTS.md` | 1 | 0 | 0 | 0 | 0 |
+| `core/aisrp` | 25 | 2 | 0 | 19 | 3 |
 | `core/charts` | 1 | 0 | 0 | 1 | 0 |
 | `core/database` | 7 | 0 | 0 | 0 | 0 |
 | `core/domain` | 25 | 0 | 0 | 20 | 5 |
@@ -16,9 +17,10 @@
 | `core/seed` | 2 | 0 | 0 | 2 | 0 |
 | `core/state` | 2 | 0 | 0 | 0 | 0 |
 | `core/wasm` | 8 | 0 | 0 | 0 | 3 |
-| `docs` | 13 | 0 | 0 | 0 | 0 |
+| `docs` | 15 | 0 | 0 | 0 | 0 |
 | `features` | 1 | 0 | 0 | 0 | 0 |
 | `features/ai-assistant` | 43 | 4 | 19 | 9 | 4 |
+| `features/aisrp` | 11 | 0 | 10 | 0 | 0 |
 | `features/cari` | 50 | 3 | 40 | 5 | 1 |
 | `features/dashboard` | 23 | 1 | 16 | 4 | 1 |
 | `features/fason` | 37 | 2 | 30 | 4 | 0 |
@@ -32,9 +34,11 @@
 | `features/purchasing` | 73 | 4 | 60 | 7 | 1 |
 | `features/shell` | 31 | 0 | 26 | 2 | 1 |
 | `features/tools` | 16 | 1 | 12 | 1 | 1 |
-| `models` | 17 | 0 | 0 | 0 | 0 |
+| `models` | 20 | 0 | 0 | 0 | 0 |
 | `root-config` | 22 | 0 | 0 | 0 | 0 |
 | `rust-workspace` | 1 | 0 | 0 | 0 | 0 |
+| `rust/aisrp-api` | 6 | 0 | 0 | 0 | 1 |
+| `rust/aisrp-core` | 9 | 0 | 0 | 0 | 1 |
 | `rust/product-intelligence-api` | 5 | 0 | 0 | 0 | 0 |
 | `rust/product-intelligence-core` | 12 | 0 | 0 | 0 | 1 |
 | `rust/siparis-cli` | 11 | 0 | 0 | 0 | 1 |

@@ -39,6 +39,7 @@ export const SHELL_COMMAND_CATALOG: readonly ShellCommandItem[] = [
   { id: 'dashboard', label: 'Genel Gösterge Paneli', category: 'Genel', icon: 'dashboard', tab: 'dashboard', keywords: 'panel özet kontrol istasyonu dashboard' },
   { id: 'ai', label: 'AI İş Zekası Asistanı', category: 'Yapay Zeka', icon: 'auto_awesome', tab: 'ai_asistan', keywords: 'ai asistan zeka sohbet analiz' },
   { id: 'ai_kat', label: 'AI Kategorizasyon Merkezi', category: 'Yapay Zeka', icon: 'category', tab: 'ai_kategorizasyon', keywords: 'urun zekasi kategori siniflandirma bilgi grafigi aile kesfi' },
+  { id: 'aisrp', label: 'AISRP Akıllı Stok Tarayıcı', category: 'Yapay Zeka', icon: 'qr_code_scanner', tab: 'aisrp_scanner', keywords: 'aisrp barkod qr gs1 ocr etiket kamera tarayici semantik arama' },
   { id: 'talepler', label: 'Talepler', category: 'Satınalma', icon: 'ballot', tab: 'talep_listesi', keywords: 'talep istek satınalma' },
   { id: 'planlama', label: 'Sipariş Planlama', category: 'Satınalma', icon: 'event_note', tab: 'planlama', keywords: 'planlama projeksiyon teklif' },
   { id: 'siparisler', label: 'Sipariş Defteri', category: 'Satınalma', icon: 'shopping_cart', tab: 'siparisler', keywords: 'sipariş aktif sözleşme' },
@@ -83,5 +84,6 @@ export const SHELL_TAB_META_MAP: Record<AppTab, ShellPageMeta> = {
   araclar: { title: 'Araçlar Modülü', subtitle: 'Metin düzenleyici, çevirmen ve yer imleri' },
   islerim: { title: 'İşlerim', subtitle: 'Görevler, notlar, şablonlar ve sevkiyat takibi' },
   ai_asistan: { title: 'AI İş Zekası Asistanı', subtitle: 'Operasyonel karar destek ve yerel BI sohbet alanı' },
-  ai_kategorizasyon: { title: 'AI Kategorizasyon Merkezi', subtitle: 'Semantik ürün anlama, aile keşfi, bilgi grafiği ve yönetişimli kategori evrimi' }
+  ai_kategorizasyon: { title: 'AI Kategorizasyon Merkezi', subtitle: 'Semantik ürün anlama, aile keşfi, bilgi grafiği ve yönetişimli kategori evrimi' },
+  aisrp_scanner: { title: 'AISRP Akıllı Stok Tarayıcı', subtitle: 'Barkod, QR, GS1, Etiket OCR, Bilgi Grafiği ve Semantik Stok Tanıma Merkezi' }
 };

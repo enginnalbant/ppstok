@@ -3,6 +3,9 @@
 ## `core/AGENTS.md`
 - **Files (1):** `src/app/core/AGENTS.md`
 
+## `core/aisrp`
+- **Files (25):** `src/app/core/aisrp/aisrp.barrel.ts`, `src/app/core/aisrp/capture/camera-controller.utils.ts`, `src/app/core/aisrp/capture/hid-scanner.utils.ts`, `src/app/core/aisrp/graph/knowledge-graph.utils.ts`, `src/app/core/aisrp/identity/identifier-registry.utils.ts`, `src/app/core/aisrp/identity/normalizer.utils.ts`, `src/app/core/aisrp/identity/stock-resolver.utils.ts`, `src/app/core/aisrp/indexing/local-indexeddb.utils.ts`, `src/app/core/aisrp/indexing/multi-layer-index.utils.ts`, `src/app/core/aisrp/intelligence/ai-gateway.utils.ts`, `src/app/core/aisrp/intelligence/learning-engine.utils.ts`, `src/app/core/aisrp/recognition/barcode-validator.utils.ts` (+13 more)
+
 ## `core/charts`
 - **Files (1):** `src/app/core/charts/dashboard-charts.utils.ts`
 
@@ -32,6 +35,12 @@
 
 ## `core/wasm`
 - **Files (8):** `src/app/core/wasm/wasm-analytics.ts`, `src/app/core/wasm/wasm-cari-purchasing.ts`, `src/app/core/wasm/wasm-engine.spec.ts`, `src/app/core/wasm/wasm-engine.ts`, `src/app/core/wasm/wasm-extended.spec.ts`, `src/app/core/wasm/wasm-reconciliation.spec.ts`, `src/app/core/wasm/wasm-text.ts`, `src/app/core/wasm/wasm-types.ts`
+
+## `rust/aisrp-api`
+- **Files (6):** `rust/crates/aisrp-api/Cargo.toml`, `rust/crates/aisrp-api/src/handlers_intel.rs`, `rust/crates/aisrp-api/src/handlers_session.rs`, `rust/crates/aisrp-api/src/main.rs`, `rust/crates/aisrp-api/src/state.rs`, `rust/crates/aisrp-api/src/tests.rs`
+
+## `rust/aisrp-core`
+- **Files (9):** `rust/crates/aisrp-core/Cargo.toml`, `rust/crates/aisrp-core/src/barcode_gs1.rs`, `rust/crates/aisrp-core/src/graph.rs`, `rust/crates/aisrp-core/src/learning.rs`, `rust/crates/aisrp-core/src/lib.rs`, `rust/crates/aisrp-core/src/models.rs`, `rust/crates/aisrp-core/src/resolver.rs`, `rust/crates/aisrp-core/src/session.rs`, `rust/crates/aisrp-core/src/tests.rs`
 
 ## `rust/product-intelligence-api`
 - **Files (5):** `rust/crates/product-intelligence-api/Cargo.toml`, `rust/crates/product-intelligence-api/src/handlers_gov.rs`, `rust/crates/product-intelligence-api/src/handlers.rs`, `rust/crates/product-intelligence-api/src/main.rs`, `rust/crates/product-intelligence-api/src/state.rs`
