@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 39
-- **Total Test Cases:** 181
+- **Test Files:** 40
+- **Total Test Cases:** 187
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -15,6 +15,7 @@
 | `rust/crates/siparis-domain/src/tests_core.rs` | cargo test | 5 | rust/siparis-domain |
 | `rust/crates/siparis-domain/src/tests_extended.rs` | cargo test | 5 | rust/siparis-domain |
 | `rust/crates/siparis-wasm/src/tests.rs` | cargo test | 3 | rust/siparis-wasm |
+| `src/app/core/aisrp/catalog-knowledge/tests/catalog-codes.spec.ts` | node:test | 6 | core/aisrp |
 | `src/app/core/aisrp/tests/identity-and-graph.spec.ts` | node:test | 9 | models, core/aisrp |
 | `src/app/core/aisrp/tests/recognition.spec.ts` | node:test | 13 | core/aisrp |
 | `src/app/core/aisrp/tests/session-engine.spec.ts` | node:test | 6 | models, core/aisrp |

@@ -4,7 +4,7 @@
 - **Files (1):** `src/app/core/AGENTS.md`
 
 ## `core/aisrp`
-- **Files (25):** `src/app/core/aisrp/aisrp.barrel.ts`, `src/app/core/aisrp/capture/camera-controller.utils.ts`, `src/app/core/aisrp/capture/hid-scanner.utils.ts`, `src/app/core/aisrp/graph/knowledge-graph.utils.ts`, `src/app/core/aisrp/identity/identifier-registry.utils.ts`, `src/app/core/aisrp/identity/normalizer.utils.ts`, `src/app/core/aisrp/identity/stock-resolver.utils.ts`, `src/app/core/aisrp/indexing/local-indexeddb.utils.ts`, `src/app/core/aisrp/indexing/multi-layer-index.utils.ts`, `src/app/core/aisrp/intelligence/ai-gateway.utils.ts`, `src/app/core/aisrp/intelligence/learning-engine.utils.ts`, `src/app/core/aisrp/recognition/barcode-validator.utils.ts` (+13 more)
+- **Files (29):** `src/app/core/aisrp/aisrp.barrel.ts`, `src/app/core/aisrp/capture/camera-controller.utils.ts`, `src/app/core/aisrp/capture/hid-scanner.utils.ts`, `src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts`, `src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts`, `src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts`, `src/app/core/aisrp/catalog-knowledge/tests/catalog-codes.spec.ts`, `src/app/core/aisrp/graph/knowledge-graph.utils.ts`, `src/app/core/aisrp/identity/identifier-registry.utils.ts`, `src/app/core/aisrp/identity/normalizer.utils.ts`, `src/app/core/aisrp/identity/stock-resolver.utils.ts`, `src/app/core/aisrp/indexing/local-indexeddb.utils.ts` (+17 more)
 
 ## `core/charts`
 - **Files (1):** `src/app/core/charts/dashboard-charts.utils.ts`

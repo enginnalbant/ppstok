@@ -10,6 +10,7 @@
 | `docs` | 1 |
 | `docs/ai-bi` | 1 |
 | `docs/aisrp` | 2 |
+| `docs/aisrp/catalog` | 1 |
 | `docs/product-intelligence` | 11 |
 | `rust` | 1 |
 | `rust/crates/aisrp-api` | 1 |
@@ -26,13 +27,16 @@
 | `rust/crates/siparis-domain/src` | 13 |
 | `rust/crates/siparis-wasm` | 1 |
 | `rust/crates/siparis-wasm/src` | 5 |
-| `scripts` | 4 |
+| `scripts` | 5 |
 | `scripts/indexer` | 9 |
 | `src` | 3 |
 | `src/app` | 6 |
 | `src/app/core` | 1 |
 | `src/app/core/aisrp` | 1 |
 | `src/app/core/aisrp/capture` | 2 |
+| `src/app/core/aisrp/catalog-knowledge/code-intelligence` | 2 |
+| `src/app/core/aisrp/catalog-knowledge/ingestion` | 1 |
+| `src/app/core/aisrp/catalog-knowledge/tests` | 1 |
 | `src/app/core/aisrp/graph` | 1 |
 | `src/app/core/aisrp/identity` | 3 |
 | `src/app/core/aisrp/indexing` | 2 |

@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-14T14:12:11.630Z",
-    "git_commit": "d9b9c5d",
+    "generated_at": "2026-12-14T14:41:40.652Z",
+    "git_commit": "446d1bb",
     "mode": "incremental",
-    "duration_ms": 597,
-    "cache_hits": 804,
-    "reparsed_files": 64,
+    "duration_ms": 249,
+    "cache_hits": 868,
+    "reparsed_files": 6,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_symbols": 3759
+    "total_symbols": 3777
   },
   "symbols": [
     {
@@ -4956,6 +4956,204 @@
       "parent": "HidScannerBuffer",
       "visibility": "internal",
       "signature": "isCapturing(now: number = Date.now()): boolean",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "CodeProfile",
+      "type": "interface",
+      "file": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts",
+      "start_line": 4,
+      "end_line": 10,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface CodeProfile",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "CodePattern",
+      "type": "interface",
+      "file": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts",
+      "start_line": 12,
+      "end_line": 18,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface CodePattern",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "OBSERVED_FAMILIES",
+      "type": "constant",
+      "file": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts",
+      "start_line": 21,
+      "end_line": 25,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "const OBSERVED_FAMILIES",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "shapeOf",
+      "type": "function",
+      "file": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts",
+      "start_line": 27,
+      "end_line": 29,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function shapeOf(code: string): string",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "profileOf",
+      "type": "function",
+      "file": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts",
+      "start_line": 31,
+      "end_line": 35,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function profileOf(canonical: string): CodeProfile",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "discoverPatterns",
+      "type": "function",
+      "file": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts",
+      "start_line": 37,
+      "end_line": 54,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function discoverPatterns(records: readonly CatalogSourceRecord[]): CodePattern[]",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "familyFor",
+      "type": "function",
+      "file": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts",
+      "start_line": 57,
+      "end_line": 60,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function familyFor(p: CodeProfile): string | null",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "CodeMatchStatus",
+      "type": "type",
+      "file": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts",
+      "start_line": 5,
+      "end_line": 5,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type CodeMatchStatus",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "CodeMatch",
+      "type": "interface",
+      "file": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts",
+      "start_line": 7,
+      "end_line": 13,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface CodeMatch",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "CatalogCodeResolver",
+      "type": "class",
+      "file": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts",
+      "start_line": 18,
+      "end_line": 69,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export class CatalogCodeResolver { private readonly byCode = new Map<string, CatalogSourceRecord>(); private readonly shapes = new Map<s",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "resolve",
+      "type": "method",
+      "file": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts",
+      "start_line": 34,
+      "end_line": 39,
+      "parent": "CatalogCodeResolver",
+      "visibility": "internal",
+      "signature": "resolve(input: string): CodeMatch",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "resolveWithOcrCorrection",
+      "type": "method",
+      "file": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts",
+      "start_line": 41,
+      "end_line": 51,
+      "parent": "CatalogCodeResolver",
+      "visibility": "private",
+      "signature": "private resolveWithOcrCorrection(canon: string): CodeMatch",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "applyShape",
+      "type": "method",
+      "file": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts",
+      "start_line": 54,
+      "end_line": 68,
+      "parent": "CatalogCodeResolver",
+      "visibility": "private",
+      "signature": "private applyShape(canon: string, shape: string)",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "CatalogSourceRecord",
+      "type": "interface",
+      "file": "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
+      "start_line": 2,
+      "end_line": 9,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface CatalogSourceRecord",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "CatalogQualityReport",
+      "type": "interface",
+      "file": "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
+      "start_line": 11,
+      "end_line": 20,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface CatalogQualityReport",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "canonicalizeCode",
+      "type": "function",
+      "file": "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
+      "start_line": 23,
+      "end_line": 25,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function canonicalizeCode(raw: string): string",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "ingestCatalog",
+      "type": "function",
+      "file": "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
+      "start_line": 27,
+      "end_line": 35,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function ingestCatalog(rows: { row: number; code: string; name: string; value: number | null }[]): CatalogSourceRecord[]",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "analyzeQuality",
+      "type": "function",
+      "file": "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
+      "start_line": 37,
+      "end_line": 54,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function analyzeQuality(records: readonly CatalogSourceRecord[]): CatalogQualityReport",
       "module": "core/aisrp"
     },
     {

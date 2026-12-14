@@ -2,30 +2,30 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-14T14:12:11.630Z",
-    "git_commit": "d9b9c5d",
+    "generated_at": "2026-12-14T14:41:40.652Z",
+    "git_commit": "446d1bb",
     "mode": "incremental",
-    "duration_ms": 597,
-    "cache_hits": 804,
-    "reparsed_files": 64,
+    "duration_ms": 249,
+    "cache_hits": 868,
+    "reparsed_files": 6,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1096,
-    "total_indexed": 868,
+    "total_discovered": 1102,
+    "total_indexed": 874,
     "total_excluded": 168,
     "total_unindexed": 65,
     "by_language": {
       "markdown": 28,
-      "json": 9,
+      "json": 10,
       "yaml": 2,
       "toml": 9,
       "firestore-rules": 1,
       "rust": 56,
-      "javascript": 13,
+      "javascript": 14,
       "css": 2,
       "html": 239,
-      "typescript": 509
+      "typescript": 513
     }
   },
   "files": [
@@ -249,6 +249,20 @@
       "lines": 357,
       "size_bytes": 31972,
       "hash": "9c917ba46e34e7f2",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/aisrp/catalog/catalog-snapshot.json",
+      "name": "catalog-snapshot.json",
+      "directory": "docs/aisrp/catalog",
+      "language": "json",
+      "module": "docs",
+      "layer": "config",
+      "lines": 1,
+      "size_bytes": 257579,
+      "hash": "7c65aebb293ce5f2",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -1812,6 +1826,20 @@
       "dependencies": []
     },
     {
+      "path": "scripts/build-catalog-snapshot.mjs",
+      "name": "build-catalog-snapshot.mjs",
+      "directory": "scripts",
+      "language": "javascript",
+      "module": "tooling",
+      "layer": "infrastructure",
+      "lines": 12,
+      "size_bytes": 738,
+      "hash": "0d422061921fd35f",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
       "path": "scripts/check-architecture.mjs",
       "name": "check-architecture.mjs",
       "directory": "scripts",
@@ -2172,6 +2200,89 @@
       ],
       "symbol_count": 13,
       "dependencies": []
+    },
+    {
+      "path": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts",
+      "name": "code-grammar.utils.ts",
+      "directory": "src/app/core/aisrp/catalog-knowledge/code-intelligence",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 61,
+      "size_bytes": 2314,
+      "hash": "b06c61003b966ca3",
+      "exports": [
+        "CodeProfile",
+        "CodePattern",
+        "OBSERVED_FAMILIES",
+        "shapeOf",
+        "profileOf",
+        "discoverPatterns",
+        "familyFor"
+      ],
+      "symbol_count": 7,
+      "dependencies": [
+        "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts",
+      "name": "code-resolver.utils.ts",
+      "directory": "src/app/core/aisrp/catalog-knowledge/code-intelligence",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 70,
+      "size_bytes": 3065,
+      "hash": "c6ae2f4a1c864724",
+      "exports": [
+        "CodeMatchStatus",
+        "CodeMatch",
+        "CatalogCodeResolver"
+      ],
+      "symbol_count": 6,
+      "dependencies": [
+        "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
+      "name": "catalog-ingest.utils.ts",
+      "directory": "src/app/core/aisrp/catalog-knowledge/ingestion",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 55,
+      "size_bytes": 2130,
+      "hash": "9f8df9d7b0645950",
+      "exports": [
+        "CatalogSourceRecord",
+        "CatalogQualityReport",
+        "canonicalizeCode",
+        "ingestCatalog",
+        "analyzeQuality"
+      ],
+      "symbol_count": 5,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/core/aisrp/catalog-knowledge/tests/catalog-codes.spec.ts",
+      "name": "catalog-codes.spec.ts",
+      "directory": "src/app/core/aisrp/catalog-knowledge/tests",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "test",
+      "lines": 65,
+      "size_bytes": 2837,
+      "hash": "0820847ded505657",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts"
+      ]
     },
     {
       "path": "src/app/core/aisrp/graph/knowledge-graph.utils.ts",

@@ -6,7 +6,7 @@
 | `app-root` | 6 | 0 | 2 | 0 | 0 |
 | `ci-cd` | 2 | 0 | 0 | 0 | 0 |
 | `core/AGENTS.md` | 1 | 0 | 0 | 0 | 0 |
-| `core/aisrp` | 25 | 2 | 0 | 19 | 3 |
+| `core/aisrp` | 29 | 2 | 0 | 22 | 4 |
 | `core/charts` | 1 | 0 | 0 | 1 | 0 |
 | `core/database` | 7 | 0 | 0 | 0 | 0 |
 | `core/domain` | 25 | 0 | 0 | 20 | 5 |
@@ -17,7 +17,7 @@
 | `core/seed` | 2 | 0 | 0 | 2 | 0 |
 | `core/state` | 2 | 0 | 0 | 0 | 0 |
 | `core/wasm` | 8 | 0 | 0 | 0 | 3 |
-| `docs` | 15 | 0 | 0 | 0 | 0 |
+| `docs` | 16 | 0 | 0 | 0 | 0 |
 | `features` | 1 | 0 | 0 | 0 | 0 |
 | `features/ai-assistant` | 43 | 4 | 19 | 9 | 4 |
 | `features/aisrp` | 11 | 0 | 10 | 0 | 0 |
@@ -44,4 +44,4 @@
 | `rust/siparis-cli` | 11 | 0 | 0 | 0 | 1 |
 | `rust/siparis-domain` | 14 | 0 | 0 | 0 | 2 |
 | `rust/siparis-wasm` | 6 | 0 | 0 | 0 | 1 |
-| `tooling` | 13 | 0 | 0 | 0 | 0 |
+| `tooling` | 14 | 0 | 0 | 0 | 0 |
