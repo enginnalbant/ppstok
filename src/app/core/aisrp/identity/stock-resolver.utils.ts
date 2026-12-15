@@ -129,7 +129,7 @@ export function resolveStockIdentity(event: RecognitionEvent, ctx: StockResoluti
     }
   }
   // Camera-origin identifiers must never fall through to fuzzy product selection.
-  if (['camera', 'barcode', 'qr', 'hid'].includes(event.source)) {
+  if (['camera', 'barcode', 'qr', 'hid'].includes(event.source) || (event.source === 'image' && Boolean(event.format))) {
     return buildResult(event.eventId, 'unmatched', 0, startedAt, {
       aiUsed: false, indexPath: 'none', explanation: 'No exact verified stock code or barcode match; no product was selected.'
     });
