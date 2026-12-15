@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T07:23:40.002Z",
-    "git_commit": "fd7387c",
+    "generated_at": "2026-12-15T07:43:14.686Z",
+    "git_commit": "104ce3d",
     "mode": "incremental",
-    "duration_ms": 306,
-    "cache_hits": 902,
+    "duration_ms": 226,
+    "cache_hits": 904,
     "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1134,
-    "total_indexed": 903,
+    "total_discovered": 1136,
+    "total_indexed": 905,
     "total_excluded": 170,
     "total_unindexed": 66,
     "by_language": {
@@ -23,9 +23,9 @@
       "firestore-rules": 1,
       "rust": 56,
       "javascript": 15,
-      "css": 2,
+      "css": 3,
       "html": 241,
-      "typescript": 539
+      "typescript": 540
     }
   },
   "files": [
@@ -470,9 +470,9 @@
       "language": "firestore-rules",
       "module": "root-config",
       "layer": "config",
-      "lines": 400,
-      "size_bytes": 17456,
-      "hash": "ba3c3dad5f5abb90",
+      "lines": 426,
+      "size_bytes": 18748,
+      "hash": "55deff395927a64b",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -3266,15 +3266,31 @@
       "language": "typescript",
       "module": "core/auth",
       "layer": "service",
-      "lines": 94,
-      "size_bytes": 3217,
-      "hash": "b3dd691f3b315043",
+      "lines": 209,
+      "size_bytes": 8655,
+      "hash": "08b4b65576868d1c",
       "exports": [
         "AuthService"
       ],
-      "symbol_count": 12,
+      "symbol_count": 22,
       "dependencies": [
         "src/app/core/database/firebase.config.ts",
+        "src/app/models/auth.models.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/auth/auth.spec.ts",
+      "name": "auth.spec.ts",
+      "directory": "src/app/core/auth",
+      "language": "typescript",
+      "module": "core/auth",
+      "layer": "test",
+      "lines": 31,
+      "size_bytes": 1600,
+      "hash": "b1856b794079a2a9",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
         "src/app/models/auth.models.ts"
       ]
     },
@@ -5973,15 +5989,29 @@
       ]
     },
     {
+      "path": "src/app/features/auth/auth-gate.component.css",
+      "name": "auth-gate.component.css",
+      "directory": "src/app/features/auth",
+      "language": "css",
+      "module": "features/auth",
+      "layer": "config",
+      "lines": 41,
+      "size_bytes": 1757,
+      "hash": "2e86b62bf155461f",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
       "path": "src/app/features/auth/auth-gate.component.html",
       "name": "auth-gate.component.html",
       "directory": "src/app/features/auth",
       "language": "html",
       "module": "features/auth",
       "layer": "ui-component",
-      "lines": 47,
-      "size_bytes": 2489,
-      "hash": "77de61b2811056fd",
+      "lines": 131,
+      "size_bytes": 9122,
+      "hash": "b633820eb1f37e47",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -5993,13 +6023,13 @@
       "language": "typescript",
       "module": "features/auth",
       "layer": "ui-component",
-      "lines": 29,
-      "size_bytes": 875,
-      "hash": "76935b808e8caf7a",
+      "lines": 98,
+      "size_bytes": 3161,
+      "hash": "97b04746eb074bfb",
       "exports": [
         "AuthGateComponent"
       ],
-      "symbol_count": 5,
+      "symbol_count": 20,
       "dependencies": [
         "src/app/core/auth/auth.service.ts"
       ]
@@ -16729,16 +16759,19 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 35,
-      "size_bytes": 1178,
-      "hash": "f770156244cbc519",
+      "lines": 84,
+      "size_bytes": 3002,
+      "hash": "73927a26e05876ec",
       "exports": [
         "AppUserRole",
+        "AuthProviderKind",
         "AppUserProfile",
         "PermissionAction",
-        "hasRolePermission"
+        "hasRolePermission",
+        "normalizePhoneE164",
+        "buildUserDbRecord"
       ],
-      "symbol_count": 4,
+      "symbol_count": 7,
       "dependencies": []
     },
     {

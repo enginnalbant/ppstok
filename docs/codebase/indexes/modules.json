@@ -2,11 +2,11 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T07:23:40.002Z",
-    "git_commit": "fd7387c",
+    "generated_at": "2026-12-15T07:43:14.686Z",
+    "git_commit": "104ce3d",
     "mode": "incremental",
-    "duration_ms": 306,
-    "cache_hits": 902,
+    "duration_ms": 226,
+    "cache_hits": 904,
     "reparsed_files": 1,
     "analysis_status": "complete"
   },
@@ -174,16 +174,19 @@
     },
     {
       "name": "core/auth",
-      "file_count": 1,
+      "file_count": 2,
       "files": [
-        "src/app/core/auth/auth.service.ts"
+        "src/app/core/auth/auth.service.ts",
+        "src/app/core/auth/auth.spec.ts"
       ],
       "services": [
         "src/app/core/auth/auth.service.ts"
       ],
       "components": [],
       "logic_files": [],
-      "test_files": []
+      "test_files": [
+        "src/app/core/auth/auth.spec.ts"
+      ]
     },
     {
       "name": "core/charts",
@@ -597,8 +600,9 @@
     },
     {
       "name": "features/auth",
-      "file_count": 2,
+      "file_count": 3,
       "files": [
+        "src/app/features/auth/auth-gate.component.css",
         "src/app/features/auth/auth-gate.component.html",
         "src/app/features/auth/auth-gate.component.ts"
       ],

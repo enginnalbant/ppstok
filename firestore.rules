@@ -10,13 +10,22 @@ service cloud.firestore {
     // Authentication & RBAC Helper Functions
     // -------------------------------------------------------------------------
     // Roles: 'admin', 'inventory_manager', 'operator', 'viewer', 'restricted'
-    // Anonymous users (unauthenticated or Firebase anonymous provider) are denied everywhere.
+    // Non-anonymous authenticated users are required for all write operations and identity/audit access.
+    // Anonymous (guest) users are permitted read-only access to application collections via isViewer().
     function isSignedIn() {
       return request.auth != null
         && request.auth.uid != null
         && (!('firebase' in request.auth.token)
             || !('sign_in_provider' in request.auth.token.firebase)
             || request.auth.token.firebase.sign_in_provider != 'anonymous');
+    }
+
+    function isAnonymousGuest() {
+      return request.auth != null
+        && request.auth.uid != null
+        && 'firebase' in request.auth.token
+        && 'sign_in_provider' in request.auth.token.firebase
+        && request.auth.token.firebase.sign_in_provider == 'anonymous';
     }
 
     function userRole() {
@@ -42,7 +51,8 @@ service cloud.firestore {
     }
 
     function isViewer() {
-      return isSignedIn() && userRole() in ['admin', 'inventory_manager', 'operator', 'viewer'];
+      return isAnonymousGuest()
+        || (isSignedIn() && userRole() in ['admin', 'inventory_manager', 'operator', 'viewer']);
     }
 
     // -------------------------------------------------------------------------
@@ -60,7 +70,10 @@ service cloud.firestore {
       return d.keys().hasAll(['role'])
         && d.role in ['admin', 'inventory_manager', 'operator', 'viewer', 'restricted']
         && (!('email' in d) || d.email == null || isStr(d.email, 254))
-        && (!('displayName' in d) || d.displayName == null || isStr(d.displayName, 160));
+        && (!('displayName' in d) || d.displayName == null || isStr(d.displayName, 160))
+        && (!('photoURL' in d) || d.photoURL == null || isStr(d.photoURL, 512))
+        && (!('phoneNumber' in d) || d.phoneNumber == null || isStr(d.phoneNumber, 40))
+        && (!('lastLoginAt' in d) || d.lastLoginAt == null || isStr(d.lastLoginAt, 64) || d.lastLoginAt is timestamp);
     }
 
     function isValidPartCategory(d) {
@@ -202,7 +215,20 @@ service cloud.firestore {
     // -------------------------------------------------------------------------
     match /users/{uid} {
       allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
-      allow create, update: if isAdmin() && isValidId(uid) && isValidUserProfile(request.resource.data);
+      allow create: if isValidId(uid)
+        && isValidUserProfile(request.resource.data)
+        && (isAdmin()
+            || (isSignedIn()
+                && request.auth.uid == uid
+                && request.resource.data.role == 'viewer'));
+      allow update: if isValidId(uid)
+        && isValidUserProfile(request.resource.data)
+        && (isAdmin()
+            || (isSignedIn()
+                && request.auth.uid == uid
+                && request.resource.data.role == resource.data.role
+                && request.resource.data.diff(resource.data).affectedKeys()
+                    .hasOnly(['displayName', 'photoURL', 'lastLoginAt', 'email', 'phoneNumber'])));
       allow delete: if isAdmin() && isValidId(uid);
     }
 

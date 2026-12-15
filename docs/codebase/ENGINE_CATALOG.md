@@ -7,7 +7,7 @@
 - **Files (47):** `src/app/core/aisrp/aisrp.barrel.ts`, `src/app/core/aisrp/capture/camera-controller.utils.ts`, `src/app/core/aisrp/capture/frame-consensus.utils.ts`, `src/app/core/aisrp/capture/hid-scanner.utils.ts`, `src/app/core/aisrp/catalog-knowledge/ai/knowledge-gateway.utils.ts`, `src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts`, `src/app/core/aisrp/catalog-knowledge/camera-integration/recognition-adapter.utils.ts`, `src/app/core/aisrp/catalog-knowledge/catalog-knowledge.barrel.ts`, `src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts`, `src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts`, `src/app/core/aisrp/catalog-knowledge/graph/catalog-graph.utils.ts`, `src/app/core/aisrp/catalog-knowledge/indexing/hybrid-index.utils.ts` (+35 more)
 
 ## `core/auth`
-- **Files (1):** `src/app/core/auth/auth.service.ts`
+- **Files (2):** `src/app/core/auth/auth.service.ts`, `src/app/core/auth/auth.spec.ts`
 
 ## `core/charts`
 - **Files (1):** `src/app/core/charts/dashboard-charts.utils.ts`
