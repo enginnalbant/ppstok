@@ -12,7 +12,9 @@ export class AisrpOcrEngine implements OnDestroy {
     const template = getPortPilatesLabelTemplate(templateId);
     const crop = this.calculateCaptureCrop(video.videoWidth, video.videoHeight, template);
     const canvas = document.createElement('canvas');
-    canvas.width = crop.width; canvas.height = crop.height;
+    const captureScale = Math.min(1, 1280 / crop.width);
+    canvas.width = Math.max(1, Math.round(crop.width * captureScale));
+    canvas.height = Math.max(1, Math.round(crop.height * captureScale));
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return '';
     ctx.drawImage(video, crop.x, crop.y, crop.width, crop.height, 0, 0, canvas.width, canvas.height);
