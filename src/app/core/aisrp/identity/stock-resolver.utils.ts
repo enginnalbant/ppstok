@@ -4,7 +4,7 @@ import type {
 } from '../../../models';
 import { validateBarcodeCheckDigit } from './normalizer.utils';
 import type { AisrpIndexFabric } from '../indexing/multi-layer-index.utils';
-import { collectExactIdentifierEvidence } from './exact-identifier-evidence.utils';
+import { resolveExactIdentifierConsensus } from './exact-identifier-evidence.utils';
 import type { ProductKnowledgeGraph } from '../graph/knowledge-graph.utils';
 import { universalSemanticStockSearch, type AiRerankProvider } from '../intelligence/ai-gateway.utils';
 
