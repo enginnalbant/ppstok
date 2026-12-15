@@ -52,6 +52,9 @@ export class AisrpLiveVisionService implements OnDestroy {
         this.emitted = signature;
         this.callback?.(text);
       }
+    } catch {
+      this.candidate = '';
+      this.stableCount = 0;
     } finally {
       this.busy = false;
     }
