@@ -103,10 +103,10 @@ def _safe_vision_confidence(value: Any) -> float:
 
 def _vision_json_payload(content: Any) -> dict[str, Any]:
     if isinstance(content, list):
-        content = "\\n".join(str(part.get("text", "")) for part in content if isinstance(part, dict))
+        content = "\n".join(str(part.get("text", "")) for part in content if isinstance(part, dict))
     if not isinstance(content, str):
         raise ValueError("Vision model returned an unsupported response format.")
-    cleaned = re.sub(r"^\\s*```(?:json)?|\\s*```\\s*$", "", content.strip(), flags=re.I)
+    cleaned = re.sub(r"^\s*```(?:json)?|\s*```\s*$", "", content.strip(), flags=re.I)
     parsed = json.loads(cleaned)
     if not isinstance(parsed, dict):
         raise ValueError("Vision model response must be a JSON object.")
