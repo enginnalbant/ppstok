@@ -119,7 +119,14 @@ export function resolveStockIdentity(event: RecognitionEvent, ctx: StockResoluti
   if (aliasHits.length > 0) {
     const hasVerified = aliasHits.some((r) => r.verificationStatus === 'verified');
     const res = resolveFromRecords(event.eventId, ctx.fabric, aliasHits, 'alias_historical', hasVerified ? 0.94 : 0.78, hasVerified ? 'exact' : 'lexical', startedAt, hasVerified);
-    if (res) return res;
+    if (res) {
+      if (hasVerified || !['camera', 'barcode', 'qr', 'hid', 'ocr', 'label', 'image'].includes(event.source)) return res;
+      return buildResult(event.eventId, 'ambiguous_match', res.confidence, startedAt, {
+        competingCandidates: res.candidate ? [res.candidate] : res.competingCandidates,
+        evidences: res.evidences, aiUsed: false, indexPath: 'lexical',
+        explanation: 'Unverified alias candidate. Operator confirmation is required before selection.'
+      });
+    }
   }
   // Camera-origin identifiers must never fall through to fuzzy product selection.
   if (['camera', 'barcode', 'qr', 'hid'].includes(event.source)) {
