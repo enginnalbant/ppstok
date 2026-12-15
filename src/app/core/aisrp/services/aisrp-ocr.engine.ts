@@ -39,7 +39,7 @@ export class AisrpOcrEngine implements OnDestroy {
       code ? `PRODUCT NO (URUN KODU): ${code}` : '',
       name ? `MODEL: ${name}` : '',
       barcode ? `BARCODE (BARKOD): ${barcode}` : ''
-    ].filter(Boolean).join('\\n');
+    ].filter(Boolean).join('\n');
     return { text, imageDataUrl };
   }
 
