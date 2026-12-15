@@ -30,7 +30,7 @@ export function canonicalizeCode(raw: string): string {
 }
 
 export function canonicalizeBarcode(raw: string): string {
-  return raw.normalize('NFKC').replace(/\\s+/g, '').toLocaleUpperCase('en-US');
+  return raw.normalize('NFKC').replace(/\s+/g, '').toLocaleUpperCase('en-US');
 }
 
 export function ingestCatalog(rows: { row: number; code: string; name: string; value: number | null; barcode?: string | null }[]): CatalogSourceRecord[] {
