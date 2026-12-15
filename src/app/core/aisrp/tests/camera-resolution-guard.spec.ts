@@ -5,6 +5,7 @@ import { buildIdentifierRegistry } from '../identity/identifier-registry.utils';
 import { buildAisrpIndexFabric } from '../indexing/multi-layer-index.utils';
 import { resolveStockIdentity } from '../identity/stock-resolver.utils';
 import { understandProductLabel } from '../recognition/label-understanding.utils';
+import { UnifiedBarcodeDecoderAdapter } from '../recognition/decoder-adapter.utils';
 
 function product(id: string, code: string, name: string, barcode?: string): StokKarti {
   return { id, productCode: code, productName: name, barcode, unit: 'Adet', safetyStock: 0, initialQty: 0 };
@@ -73,4 +74,27 @@ describe('AISRP deterministic camera identity guard', () => {
     assert.equal(result.status, 'ambiguous_match');
     assert.equal(result.matchedProductId, undefined);
   });
+  it('rejects frames containing multiple different barcodes instead of taking the first', async () => {
+    const decoder = new UnifiedBarcodeDecoderAdapter({
+      nativeDetectorFactory: () => ({
+        detect: async () => [
+          { rawValue: 'PP-BAR-001', format: 'code_128' },
+          { rawValue: 'PP-BAR-009', format: 'code_128' }
+        ]
+      })
+    });
+    assert.equal(await decoder.decode({}), null);
+    decoder.dispose();
+  });
+
+  it('rejects an invalid EAN check digit before stock resolution', async () => {
+    const decoder = new UnifiedBarcodeDecoderAdapter({
+      nativeDetectorFactory: () => ({
+        detect: async () => [{ rawValue: '4006381333932', format: 'ean_13' }]
+      })
+    });
+    assert.equal(await decoder.decode({}), null);
+    decoder.dispose();
+  });
+
 });
