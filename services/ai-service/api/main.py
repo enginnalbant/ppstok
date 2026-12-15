@@ -94,6 +94,13 @@ class VisionRecognitionRequest(BaseModel):
     base_url: str | None = Field(default=None, max_length=512)
 
 
+def _safe_vision_confidence(value: Any) -> float:
+    try:
+        return max(0.0, min(1.0, float(value)))
+    except (TypeError, ValueError):
+        return 0.0
+
+
 def _vision_json_payload(content: Any) -> dict[str, Any]:
     if isinstance(content, list):
         content = "\\n".join(str(part.get("text", "")) for part in content if isinstance(part, dict))
@@ -110,8 +117,6 @@ def _vision_json_payload(content: Any) -> dict[str, Any]:
 async def recognize_stock_label(req: VisionRecognitionRequest) -> dict[str, Any]:
     if not re.match(r"^data:image/(?:jpeg|png|webp);base64,", req.image_data_url, flags=re.I):
         raise HTTPException(status_code=400, detail="Image must be a base64 JPEG, PNG, or WebP data URL.")
-    if not req.candidates:
-        raise HTTPException(status_code=422, detail="At least one catalogue candidate is required.")
     runtime = create_model_provider(provider_id=req.provider, model_name=req.model_name, base_url=req.base_url)
     conn = runtime.get_openai_connection()
     candidate_payload = [
@@ -126,6 +131,7 @@ async def recognize_stock_label(req: VisionRecognitionRequest) -> dict[str, Any]
         "confidence (object with stock_code, stock_name, barcode each 0..1), candidate_product_ids (array), "
         "notes (array). Use null for unreadable fields. Never guess a code or barcode. "
         "candidate_product_ids must contain only exact product_id values from the supplied list. "
+        "If the list is empty, return no candidate_product_ids and still extract visible fields. "
         "Do not choose a product solely because its name is semantically similar. "
         f"\nOCR_TEXT:\n{req.ocr_text[:3000]}\nCATALOGUE_CANDIDATES:\n"
         f"{json.dumps(candidate_payload, ensure_ascii=False)}"
@@ -169,7 +175,7 @@ async def recognize_stock_label(req: VisionRecognitionRequest) -> dict[str, Any]
         "barcode": str(parsed["barcode"]).strip() if parsed.get("barcode") else None,
         "barcode_symbology": str(parsed["barcode_symbology"]).strip() if parsed.get("barcode_symbology") else None,
         "confidence": {
-            key: max(0.0, min(1.0, float(confidence.get(key, 0.0))))
+            key: _safe_vision_confidence(confidence.get(key, 0.0))
             for key in ("stock_code", "stock_name", "barcode")
         }
     }
