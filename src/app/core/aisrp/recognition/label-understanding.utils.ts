@@ -149,9 +149,9 @@ export function understandProductLabel(rawText: string, options: LabelUnderstand
   const modelLines = lines.filter(line => line.length >= 4 && !excludedTemplateLine(line));
   const explicitProductName = /(?:MODEL|PRODUCT\s*NAME|STOK\s*ADI|URUN\s*ADI)\s*[:#-]\s*(.+)/.exec(ascii)?.[1]?.trim();
   const templateProductName = explicitProductName || (modelLines.length > 0 ? modelLines.join(' ') : undefined);
-  const productName = trTokens.length > 0
+  const productName = explicitProductName ?? (trTokens.length > 0
     ? [trTokens.join(' '), dimensions, surface].filter(Boolean).join(' ')
-    : templateProductName ?? lines.find(l => l.length >= 3);
+    : templateProductName ?? lines.find(l => l.length >= 3));
   if (productName) addField(fields, 'productName', productName, productName, templateProductName ? 0.92 : 0.78, 'heuristic');
 
   if (options.barcodeData?.canonicalValue) {
