@@ -2,7 +2,7 @@ import type {
   AisrpFeedbackRecord, IdentifierScheme, MatchStage, ProductIdentifierRecord,
   ProductResolutionResult, RecognitionEvent, ResolutionCandidate, ResolutionEvidence, ResolutionStatus
 } from '../../../models';
-import { generateOcrCorrectionCandidates, validateBarcodeCheckDigit } from './normalizer.utils';
+import { validateBarcodeCheckDigit } from './normalizer.utils';
 import { queryExact, type AisrpIndexFabric } from '../indexing/multi-layer-index.utils';
 import type { ProductKnowledgeGraph } from '../graph/knowledge-graph.utils';
 import { universalSemanticStockSearch, type AiRerankProvider } from '../intelligence/ai-gateway.utils';
