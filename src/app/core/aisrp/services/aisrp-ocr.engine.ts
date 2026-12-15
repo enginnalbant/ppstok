@@ -3,39 +3,44 @@ import { analyzeImageQuality, calculateSafeRoiAndScale, enhanceImageDataForDecod
 import { getPortPilatesLabelTemplate, type AisrpLabelTemplateId, type AisrpLabelTemplateProfile, type NormalizedLabelRegion } from '../recognition/label-template-profiles';
 
 @Injectable({ providedIn: 'root' })
+export interface AisrpOcrFrameEvidence { readonly text: string; readonly imageDataUrl: string; }
+
 export class AisrpOcrEngine implements OnDestroy {
   readonly isProcessing = signal(false);
   private worker: Awaited<ReturnType<typeof import('tesseract.js').createWorker>> | null = null;
 
   async readVideo(video: HTMLVideoElement, templateId: AisrpLabelTemplateId = 'auto'): Promise<string> {
-    return (await this.readVideoWithImage(video, templateId)).text;
+    return (await this.readVideoEvidence(video, templateId)).text;
   }
 
-  async readVideoWithImage(video: HTMLVideoElement, templateId: AisrpLabelTemplateId = 'auto'): Promise<{ text: string; imageDataUrl: string }> {
-    if (video.readyState < 2 || !video.videoWidth || !video.videoHeight || typeof document === 'undefined') return { text: '', imageDataUrl: '' };
+  async readVideoEvidence(video: HTMLVideoElement, templateId: AisrpLabelTemplateId = 'auto'): Promise<AisrpOcrFrameEvidence> {
+    if (video.readyState < 2 || !video.videoWidth || !video.videoHeight || typeof document === 'undefined') {
+      return { text: '', imageDataUrl: '' };
+    }
     const template = getPortPilatesLabelTemplate(templateId);
     const crop = this.calculateCaptureCrop(video.videoWidth, video.videoHeight, template);
     const canvas = document.createElement('canvas');
-    canvas.width = crop.width; canvas.height = crop.height;
+    const captureScale = Math.min(1, 1280 / crop.width);
+    canvas.width = Math.max(1, Math.round(crop.width * captureScale));
+    canvas.height = Math.max(1, Math.round(crop.height * captureScale));
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return { text: '', imageDataUrl: '' };
     ctx.drawImage(video, crop.x, crop.y, crop.width, crop.height, 0, 0, canvas.width, canvas.height);
-    const imageDataUrl = canvas.toDataURL('image/jpeg', 0.82);
-    const text = template
-      ? await this.readTemplateRegions(canvas, template)
-      : await this.readCanvas(canvas, ctx, ctx.getImageData(0, 0, canvas.width, canvas.height));
-    return { text, imageDataUrl };
-  }
+    const imageDataUrl = canvas.toDataURL('image/jpeg', 0.76);
+    if (!template) {
+      const text = await this.readCanvas(canvas, ctx, ctx.getImageData(0, 0, canvas.width, canvas.height));
+      return { text, imageDataUrl };
+    }
 
-  private async readTemplateRegions(canvas: HTMLCanvasElement, template: AisrpLabelTemplateProfile): Promise<string> {
     const name = await this.readRegion(canvas, template.productNameRegion);
     const code = await this.readRegion(canvas, template.productCodeRegion);
     const barcode = await this.readRegion(canvas, template.barcodeTextRegion);
-    return [
+    const text = [
       code ? `PRODUCT NO (URUN KODU): ${code}` : '',
       name ? `MODEL: ${name}` : '',
       barcode ? `BARCODE (BARKOD): ${barcode}` : ''
-    ].filter(Boolean).join('\n');
+    ].filter(Boolean).join('\\n');
+    return { text, imageDataUrl };
   }
 
   private calculateCaptureCrop(width: number, height: number, template: AisrpLabelTemplateProfile | null): { x: number; y: number; width: number; height: number } {
