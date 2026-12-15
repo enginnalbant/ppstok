@@ -166,7 +166,11 @@ export class AisrpCameraService implements OnDestroy {
     finally { this.isProcessingOcr.set(false); }
   }
 
-  setFrameFrozen(frozen: boolean): void { if (this.videoEl) { if (frozen) this.videoEl.pause(); else void this.videoEl.play().catch(() => undefined); } }
+  setFrameFrozen(frozen: boolean): void { this.setScanningPaused(frozen); }
+  setScanningPaused(paused: boolean): void {
+    if (paused) { this.scheduler?.stop(); this.recognitionFps.set(0); this.videoEl?.pause(); return; }
+    this.presence = resetPresenceState(); this.consensus.reset(); if (this.videoEl) void this.videoEl.play().catch(() => undefined); if (this.isActive()) this.scheduler?.start();
+  }
   async captureCurrentFrameForOcr(): Promise<string> { return (await this.captureLabelObservation())?.rawFrameText ?? ''; }
   readImageFile(file: File): Promise<ImageFileReadResult> { return readBarcodeOrLabelFromImageFile(file, this.decoder, (w, h) => this.ensureCanvas(w, h)); }
 
@@ -201,9 +205,7 @@ export class AisrpCameraService implements OnDestroy {
 
   private ensureCanvas(w: number, h: number): HTMLCanvasElement {
     if (!this.canvas) this.canvas = document.createElement('canvas');
-    if (this.canvas.width !== w) this.canvas.width = w;
-    if (this.canvas.height !== h) this.canvas.height = h;
-    return this.canvas;
+    if (this.canvas.width !== w) this.canvas.width = w; if (this.canvas.height !== h) this.canvas.height = h; return this.canvas;
   }
 
   private async refreshVideoDevices(): Promise<void> { this.devices.set(await listVideoInputDevices()); }

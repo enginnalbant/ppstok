@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T13:17:10.359Z",
-    "git_commit": "004124d",
+    "generated_at": "2026-12-15T13:55:27.747Z",
+    "git_commit": "66a7863",
     "mode": "incremental",
-    "duration_ms": 572,
-    "cache_hits": 913,
-    "reparsed_files": 23,
+    "duration_ms": 420,
+    "cache_hits": 929,
+    "reparsed_files": 14,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 47,
-    "total_test_cases": 234
+    "total_test_files": 48,
+    "total_test_cases": 238
   },
   "tested_modules": [
     "core/aisrp",
@@ -543,6 +543,39 @@
         "src/app/core/aisrp/recognition/label-understanding.utils.ts"
       ],
       "tested_modules": [
+        "core/aisrp"
+      ]
+    },
+    {
+      "file": "src/app/core/aisrp/tests/scan-popup-multiscan.spec.ts",
+      "framework": "node:test",
+      "suites": [],
+      "cases": [
+        {
+          "name": "getRecentMovementsForProduct returns newest 3 non-reversed movements with dates and quantities",
+          "line": 33
+        },
+        {
+          "name": "buildQuickScanMovement handles Stock In, Stock Out, negative-stock guard, and Card Edit adjustments",
+          "line": 50
+        },
+        {
+          "name": "addUniqueMultiScanItem blocks clone scans and allows rescan after explicit removal",
+          "line": 73
+        },
+        {
+          "name": "buildLivePipelineStages stops all running/pulsing indicators when single scan pauses or locks on a product",
+          "line": 97
+        }
+      ],
+      "tested_files": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/sessions/scan-action-helpers.utils.ts",
+        "src/app/core/aisrp/intelligence/ai-evidence-comparator.utils.ts",
+        "src/app/core/aisrp/sessions/lock-state-machine.utils.ts"
+      ],
+      "tested_modules": [
+        "models",
         "core/aisrp"
       ]
     },

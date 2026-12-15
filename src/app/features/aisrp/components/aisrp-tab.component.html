@@ -79,6 +79,7 @@
     <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
       <div class="xl:col-span-7 flex flex-col gap-4 min-w-0">
         <app-aisrp-camera-stage [selectedChannel]="platform.activeChannel()" />
+        <app-aisrp-multi-scan-list />
         <app-aisrp-pipeline-workflow />
         <app-aisrp-result-card (openGraph)="openProductGraph($event)" />
       </div>
@@ -91,4 +92,6 @@
   } @else {
     <app-aisrp-catalog-manager />
   }
+
+  <app-aisrp-product-popup />
 </section>

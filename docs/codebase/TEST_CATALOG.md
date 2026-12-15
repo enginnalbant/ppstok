@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 47
-- **Total Test Cases:** 234
+- **Test Files:** 48
+- **Total Test Cases:** 238
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -21,6 +21,7 @@
 | `src/app/core/aisrp/tests/aisrp-stabilization.spec.ts` | node:test | 6 | models, core/aisrp |
 | `src/app/core/aisrp/tests/identity-and-graph.spec.ts` | node:test | 9 | models, core/aisrp |
 | `src/app/core/aisrp/tests/recognition.spec.ts` | node:test | 13 | core/aisrp |
+| `src/app/core/aisrp/tests/scan-popup-multiscan.spec.ts` | node:test | 4 | models, core/aisrp |
 | `src/app/core/aisrp/tests/session-engine.spec.ts` | node:test | 6 | models, core/aisrp |
 | `src/app/core/aisrp/tests/visual-recognition.spec.ts` | node:test | 5 | models, core/aisrp |
 | `src/app/core/domain/product-intelligence/pi-port-classifier.spec.ts` | node:test | 3 | core/domain |

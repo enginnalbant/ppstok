@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { AisrpCameraService, AisrpPlatformService } from '../../../core/aisrp/aisrp.barrel';
+import { AisrpCameraService, AisrpPlatformService, AisrpVisualOrchestratorService } from '../../../core/aisrp/aisrp.barrel';
 import type { AisrpInputChannel, ScanSessionMode } from '../../../models';
 import { AisrpCameraStageComponent } from './aisrp-camera-stage.component';
 import { AisrpResultCardComponent } from './aisrp-result-card.component';
@@ -8,6 +8,8 @@ import { AisrpSearchGraphComponent } from './aisrp-search-graph.component';
 import { AisrpSessionListComponent } from './aisrp-session-list.component';
 import { AisrpCatalogManagerComponent } from './aisrp-catalog-manager.component';
 import { AisrpPipelineWorkflowComponent } from './aisrp-pipeline-workflow.component';
+import { AisrpProductPopupComponent } from './aisrp-product-popup.component';
+import { AisrpMultiScanListComponent } from './aisrp-multi-scan-list.component';
 
 interface ChannelOption {
   id: AisrpInputChannel;
@@ -20,6 +22,8 @@ interface ChannelOption {
   imports: [
     MatIconModule,
     AisrpCameraStageComponent,
+    AisrpMultiScanListComponent,
+    AisrpProductPopupComponent,
     AisrpResultCardComponent,
     AisrpSessionListComponent,
     AisrpSearchGraphComponent,
@@ -32,6 +36,7 @@ interface ChannelOption {
 export class AisrpTabComponent {
   readonly platform = inject(AisrpPlatformService);
   readonly camera = inject(AisrpCameraService);
+  private readonly orchestrator = inject(AisrpVisualOrchestratorService);
 
   readonly activeSubPanel = signal<'center' | 'intel' | 'knowledge'>('center');
   readonly selectedGraphProductId = signal<string | null>(null);
@@ -58,7 +63,7 @@ export class AisrpTabComponent {
   };
 
   setMode(mode: ScanSessionMode): void {
-    this.platform.setMode(mode);
+    this.orchestrator.setSessionModeWithRoi(mode);
   }
 
   selectChannel(channel: AisrpInputChannel): void {

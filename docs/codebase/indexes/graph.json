@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T13:17:10.359Z",
-    "git_commit": "004124d",
+    "generated_at": "2026-12-15T13:55:27.747Z",
+    "git_commit": "66a7863",
     "mode": "incremental",
-    "duration_ms": 572,
-    "cache_hits": 913,
-    "reparsed_files": 23,
+    "duration_ms": 420,
+    "cache_hits": 929,
+    "reparsed_files": 14,
     "analysis_status": "complete"
   },
   "nodes": [
@@ -69,7 +69,7 @@
     },
     {
       "id": "core/aisrp",
-      "file_count": 59
+      "file_count": 62
     },
     {
       "id": "core/charts",
@@ -121,7 +121,7 @@
     },
     {
       "id": "features/aisrp",
-      "file_count": 17
+      "file_count": 21
     },
     {
       "id": "features/cari",
@@ -197,7 +197,7 @@
     {
       "from": "core/aisrp",
       "to": "core/aisrp",
-      "count": 202
+      "count": 210
     },
     {
       "from": "features/purchasing",
@@ -252,7 +252,7 @@
     {
       "from": "core/aisrp",
       "to": "models",
-      "count": 29
+      "count": 32
     },
     {
       "from": "features/ai-assistant",
@@ -315,6 +315,11 @@
       "count": 15
     },
     {
+      "from": "features/aisrp",
+      "to": "features/aisrp",
+      "count": 14
+    },
+    {
       "from": "features/product-intelligence",
       "to": "core/product-intelligence",
       "count": 14
@@ -346,7 +351,7 @@
     },
     {
       "from": "features/aisrp",
-      "to": "features/aisrp",
+      "to": "core/aisrp",
       "count": 12
     },
     {
@@ -372,11 +377,6 @@
     {
       "from": "rust/product-intelligence-core",
       "to": "rust/product-intelligence-core",
-      "count": 10
-    },
-    {
-      "from": "features/aisrp",
-      "to": "core/aisrp",
       "count": 10
     },
     {
@@ -580,6 +580,11 @@
       "count": 3
     },
     {
+      "from": "core/aisrp",
+      "to": "core/state",
+      "count": 3
+    },
+    {
       "from": "core/import-export",
       "to": "core/import-export",
       "count": 3
@@ -651,11 +656,6 @@
     },
     {
       "from": "app-root",
-      "to": "core/state",
-      "count": 2
-    },
-    {
-      "from": "core/aisrp",
       "to": "core/state",
       "count": 2
     },

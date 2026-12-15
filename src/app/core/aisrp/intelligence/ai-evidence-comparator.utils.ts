@@ -83,11 +83,13 @@ export function buildLivePipelineStages(ctx: {
   match: VisualMatchResult | null;
   sessionMode: 'single' | 'sequential';
   lockState?: LockMachineSnapshot | null;
+  scanPaused?: boolean;
 }): PipelineStageStatus[] {
-  const { cameraActive, isBlurry, isObserving, obs, match, sessionMode, lockState } = ctx;
+  const { cameraActive, isBlurry, obs, match, sessionMode, lockState, scanPaused } = ctx;
   const barcodeFastWin = match?.matchedStage === 'barcode' && Boolean(match.selected);
   const codeWin = match?.matchedStage === 'code' && Boolean(match.selected);
   const isLocked = lockState?.state === 'LOCKED' && Boolean(lockState.lockedProduct);
+  const isObserving = ctx.isObserving && !isLocked && !scanPaused;
   const hasOcrErr = Boolean(obs?.ocrError);
   const hasAnySignal = Boolean(obs?.barcodeValue || obs?.codeText || obs?.nameText);
 

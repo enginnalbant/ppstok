@@ -47,7 +47,10 @@
           <div class="font-bold truncate">{{ locked.productCode }} · {{ locked.productName }}</div>
           <div class="text-[10.5px] text-emerald-100 truncate">{{ orchestrator.lastVisualMatch()?.explanation }}</div>
         </div>
-        <button type="button" (click)="orchestrator.unlockSingleScan()" class="px-3 py-1.5 rounded-lg bg-white text-emerald-800 font-bold text-xs shrink-0 cursor-pointer">Yeni Tarama</button>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" (click)="orchestrator.openProductPopup(locked.id)" class="px-2.5 py-1.5 rounded-lg bg-emerald-800/80 text-white font-bold text-xs cursor-pointer">Detay</button>
+          <button type="button" (click)="orchestrator.unlockSingleScan()" class="px-3 py-1.5 rounded-lg bg-white text-emerald-800 font-bold text-xs cursor-pointer">Yeni Tarama</button>
+        </div>
       </div>
     } @else if (orchestrator.sequentialToast(); as toast) {
       <div (click)="$event.stopPropagation()" class="absolute bottom-14 inset-x-3 z-20 rounded-xl bg-indigo-600/95 backdrop-blur-md text-white px-3.5 py-2 flex items-center justify-between gap-2 shadow-xl text-xs">
@@ -59,19 +62,14 @@
     @if (!camera.isActive()) {
       <div (click)="$event.stopPropagation()" class="absolute inset-0 flex flex-col items-center justify-center gap-3.5 bg-gradient-to-b from-slate-900 to-slate-950 text-center px-5">
         <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-sky-500/25 border border-emerald-400/40 text-emerald-300 flex items-center justify-center shadow-lg"><mat-icon class="!text-[32px] !w-8 !h-8">center_focus_strong</mat-icon></div>
-        <div>
-          <p class="text-sm font-bold text-white">Akıllı 30/60 FPS Etiket & Barkod Kamerası</p>
-          <p class="text-xs text-slate-400 mt-1 max-w-sm">Tekli (10×3 cm) veya Çoklu geniş alan. Barkod → Stok Kodu → Ürün Adı sırasıyla tek geçerli sinyal yeterlidir.</p>
-        </div>
-        <button type="button" (click)="toggleCamera()" [disabled]="camera.isInitializing()" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-lg">
-          <mat-icon class="!text-[18px] !w-[18px] !h-[18px]">videocam</mat-icon><span>{{ camera.isInitializing() ? 'Kamera Açılıyor...' : 'Kamerayı Başlat (60 FPS)' }}</span>
-        </button>
+        <div><p class="text-sm font-bold text-white">Akıllı 30/60 FPS Etiket & Barkod Kamerası</p><p class="text-xs text-slate-400 mt-1 max-w-sm">Tekli (10×3 cm) veya Çoklu geniş alan. Barkod → Stok Kodu → Ürün Adı sırasıyla tek geçerli sinyal yeterlidir.</p></div>
+        <button type="button" (click)="toggleCamera()" [disabled]="camera.isInitializing()" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-lg"><mat-icon class="!text-[18px] !w-[18px] !h-[18px]">videocam</mat-icon><span>{{ camera.isInitializing() ? 'Kamera Açılıyor...' : 'Kamerayı Başlat (60 FPS)' }}</span></button>
       </div>
     }
 
     @if (camera.isActive()) {
       <div (click)="$event.stopPropagation()" class="absolute bottom-2.5 inset-x-3 z-10 flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-950/80 backdrop-blur-md border border-white/10 text-[11px] text-slate-100">
-        <span class="truncate">{{ orchestrator.isObservingFrame() ? 'Etiket okunuyor (1.Barkod → 2.Kod → 3.Ad)...' : 'Dokun-odakla · Otomatik algılama açık' }}</span>
+        <span class="truncate">{{ orchestrator.isScanPaused() ? 'Ürün algılandı — okuma durduruldu' : orchestrator.isObservingFrame() ? 'Etiket okunuyor (1.Barkod → 2.Kod → 3.Ad)...' : 'Dokun-odakla · Otomatik algılama açık' }}</span>
         <div class="flex items-center gap-1.5 shrink-0 font-mono text-[10px]">
           @if (qualityBadge(); as qb) { <span class="px-1.5 py-0.5 rounded bg-white/10 text-emerald-300">{{ qb }}</span> }
           <button type="button" (click)="camera.setResolutionPreset(camera.resolutionPreset() === '1080p' ? '720p' : '1080p')" class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 cursor-pointer">{{ camera.resolutionPreset() }}</button>
