@@ -1,6 +1,7 @@
 import { Injectable, OnDestroy } from '@angular/core';
 import { AisrpCameraService } from './aisrp-camera.service';
 import { normalizeProductName } from '../identity/normalizer.utils';
+import type { AisrpLabelTemplateId } from '../recognition/label-template-profiles';
 
 @Injectable({ providedIn: 'root' })
 export class AisrpLiveVisionService implements OnDestroy {
@@ -11,12 +12,14 @@ export class AisrpLiveVisionService implements OnDestroy {
   private stableCount = 0;
   private emitted = '';
   private emptyCount = 0;
+  private templateProvider: (() => AisrpLabelTemplateId) | null = null;
 
   constructor(private readonly camera: AisrpCameraService) {}
 
-  start(onText: (text: string) => void): void {
+  start(onText: (text: string) => void, templateProvider: () => AisrpLabelTemplateId = () => 'auto'): void {
     this.stop();
     this.callback = onText;
+    this.templateProvider = templateProvider;
     if (typeof window === 'undefined') return;
     void this.sample();
     this.timer = window.setInterval(() => void this.sample(), 1500);
@@ -26,6 +29,7 @@ export class AisrpLiveVisionService implements OnDestroy {
     if (this.timer !== null) clearInterval(this.timer);
     this.timer = null;
     this.callback = null;
+    this.templateProvider = null;
     this.candidate = '';
     this.stableCount = 0;
     this.emitted = '';
@@ -38,7 +42,7 @@ export class AisrpLiveVisionService implements OnDestroy {
     if (this.busy || !this.camera.isActive() || this.camera.isProcessingOcr() || this.camera.hasRecentCatalogMatch()) return;
     this.busy = true;
     try {
-      const text = await this.camera.captureCurrentFrameForOcr();
+      const text = await this.camera.captureCurrentFrameForOcr(this.templateProvider?.() ?? 'auto');
       const signature = normalizeProductName(text);
       if (!signature) {
         this.emptyCount++;
