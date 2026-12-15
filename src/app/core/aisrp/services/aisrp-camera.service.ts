@@ -111,6 +111,7 @@ export class AisrpCameraService implements OnDestroy {
   }
 
   captureCurrentFrameForOcr(templateId: AisrpLabelTemplateId = 'auto'): Promise<string> { return this.videoEl ? this.ocr.readVideo(this.videoEl, templateId) : Promise.resolve(''); }
+  captureFrameForVision(templateId: AisrpLabelTemplateId = 'auto'): Promise<{ text: string; imageDataUrl: string }> { return this.videoEl ? this.ocr.readVideoWithImage(this.videoEl, templateId) : Promise.resolve({ text: '', imageDataUrl: '' }); }
 
   markCatalogMatch(rawValue: string, symbology: BarcodeSymbology): void {
     this.resolvedBarcodeSignature = normalizePresenceSignature(rawValue, symbology);
