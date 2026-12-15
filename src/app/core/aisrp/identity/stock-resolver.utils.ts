@@ -7,11 +7,6 @@ import { collectExactIdentifierEvidence } from './exact-identifier-evidence.util
 import { buildResolutionResult, resolveExactRecords } from './resolution-result.utils';
 import type { ProductKnowledgeGraph } from '../graph/knowledge-graph.utils';
 import { universalSemanticStockSearch, type AiRerankProvider } from '../intelligence/ai-gateway.utils';
-import { validateBarcodeCheckDigit } from './normalizer.utils';
-import type { AisrpIndexFabric } from '../indexing/multi-layer-index.utils';
-import { resolveExactIdentifierConsensus } from './exact-identifier-evidence.utils';
-import type { ProductKnowledgeGraph } from '../graph/knowledge-graph.utils';
-import { universalSemanticStockSearch, type AiRerankProvider } from '../intelligence/ai-gateway.utils';
 
 export interface StockResolutionContext {
   tenantId?: string;
