@@ -9,6 +9,7 @@ export * from './recognition/label-understanding.utils';
 export * from './recognition/label-template-profiles';
 export * from './identity/normalizer.utils';
 export * from './identity/identifier-registry.utils';
+export * from './identity/exact-identifier-evidence.utils';
 export * from './identity/stock-resolver.utils';
 export * from './indexing/multi-layer-index.utils';
 export * from './indexing/local-indexeddb.utils';
