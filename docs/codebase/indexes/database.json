@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T10:04:02.933Z",
-    "git_commit": "2dae4de",
+    "generated_at": "2026-12-15T10:26:23.822Z",
+    "git_commit": "481ea55",
     "mode": "incremental",
-    "duration_ms": 419,
-    "cache_hits": 897,
-    "reparsed_files": 15,
+    "duration_ms": 320,
+    "cache_hits": 908,
+    "reparsed_files": 8,
     "analysis_status": "complete"
   },
   "database_technology": "Firebase Cloud Firestore (NoSQL document store)",
@@ -568,46 +568,52 @@
       "end_line": 57
     },
     {
-      "symbol": "InventorySettings",
+      "symbol": "DuplicateScanPolicy",
       "file": "src/app/models/inventory-dashboard.models.ts",
       "start_line": 59,
-      "end_line": 69
+      "end_line": 59
+    },
+    {
+      "symbol": "InventorySettings",
+      "file": "src/app/models/inventory-dashboard.models.ts",
+      "start_line": 61,
+      "end_line": 73
     },
     {
       "symbol": "IntelligenceCategory",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 71,
-      "end_line": 71
+      "start_line": 75,
+      "end_line": 75
     },
     {
       "symbol": "IntelligenceSeverity",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 72,
-      "end_line": 72
+      "start_line": 76,
+      "end_line": 76
     },
     {
       "symbol": "IntelligenceInsight",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 74,
-      "end_line": 85
+      "start_line": 78,
+      "end_line": 89
     },
     {
       "symbol": "BarcodeEntityType",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 87,
-      "end_line": 87
+      "start_line": 91,
+      "end_line": 91
     },
     {
       "symbol": "InventoryBarcodePayload",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 89,
-      "end_line": 95
+      "start_line": 93,
+      "end_line": 99
     },
     {
       "symbol": "InventoryIntelligenceExtensionPoint",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 97,
-      "end_line": 103
+      "start_line": 101,
+      "end_line": 107
     },
     {
       "symbol": "PartCategory",

@@ -11,7 +11,7 @@
 | `stockReceipts` | `src/app/core/database/firestore-receipt-tx.utils.ts` |
 | `stoklar` | `src/app/core/database/firestore-receipt-tx.utils.ts` |
 
-## Domain Models (177)
+## Domain Models (178)
 | Model | File | Lines |
 |---|---|---|
 | `ReportTemplateId` | `src/app/models/ai-analytics-learning.models.ts` | L1-L5 |
@@ -101,13 +101,14 @@
 | `InventoryDomainEvent` | `src/app/models/inventory-dashboard.models.ts` | L24-L35 |
 | `DashboardWidgetId` | `src/app/models/inventory-dashboard.models.ts` | L37-L49 |
 | `DashboardWidgetConfig` | `src/app/models/inventory-dashboard.models.ts` | L51-L57 |
-| `InventorySettings` | `src/app/models/inventory-dashboard.models.ts` | L59-L69 |
-| `IntelligenceCategory` | `src/app/models/inventory-dashboard.models.ts` | L71-L71 |
-| `IntelligenceSeverity` | `src/app/models/inventory-dashboard.models.ts` | L72-L72 |
-| `IntelligenceInsight` | `src/app/models/inventory-dashboard.models.ts` | L74-L85 |
-| `BarcodeEntityType` | `src/app/models/inventory-dashboard.models.ts` | L87-L87 |
-| `InventoryBarcodePayload` | `src/app/models/inventory-dashboard.models.ts` | L89-L95 |
-| `InventoryIntelligenceExtensionPoint` | `src/app/models/inventory-dashboard.models.ts` | L97-L103 |
+| `DuplicateScanPolicy` | `src/app/models/inventory-dashboard.models.ts` | L59-L59 |
+| `InventorySettings` | `src/app/models/inventory-dashboard.models.ts` | L61-L73 |
+| `IntelligenceCategory` | `src/app/models/inventory-dashboard.models.ts` | L75-L75 |
+| `IntelligenceSeverity` | `src/app/models/inventory-dashboard.models.ts` | L76-L76 |
+| `IntelligenceInsight` | `src/app/models/inventory-dashboard.models.ts` | L78-L89 |
+| `BarcodeEntityType` | `src/app/models/inventory-dashboard.models.ts` | L91-L91 |
+| `InventoryBarcodePayload` | `src/app/models/inventory-dashboard.models.ts` | L93-L99 |
+| `InventoryIntelligenceExtensionPoint` | `src/app/models/inventory-dashboard.models.ts` | L101-L107 |
 | `PartCategory` | `src/app/models/inventory-engine.models.ts` | L1-L7 |
 | `PartAttribute` | `src/app/models/inventory-engine.models.ts` | L9-L13 |
 | `PartAttachment` | `src/app/models/inventory-engine.models.ts` | L15-L21 |

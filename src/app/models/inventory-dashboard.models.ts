@@ -56,6 +56,8 @@ export interface DashboardWidgetConfig {
   span: 'full' | 'half' | 'third';
 }
 
+export type DuplicateScanPolicy = 'ignore' | 'warn' | 'confirm';
+
 export interface InventorySettings {
   id: string;
   allowNegativeStock: boolean;
@@ -65,6 +67,8 @@ export interface InventorySettings {
   warehouseCapacityWarningPct: number; // e.g. 85%
   barcodePrefix: string; // InvenTree short prefix default 'INV-'
   defaultActor: string;
+  duplicateWindowMs?: number; // Default 1500ms, range 0..10000
+  duplicatePolicy?: DuplicateScanPolicy; // Default 'ignore'
   dashboardWidgets: DashboardWidgetConfig[];
 }
 

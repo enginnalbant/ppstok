@@ -93,12 +93,12 @@
 | `src/app/features/inventory` | 2 |
 | `src/app/features/inventory/components` | 24 |
 | `src/app/features/inventory/components/workspace` | 70 |
-| `src/app/features/inventory/engines` | 30 |
+| `src/app/features/inventory/engines` | 31 |
 | `src/app/features/inventory/events` | 1 |
 | `src/app/features/inventory/logic` | 6 |
-| `src/app/features/inventory/modals` | 34 |
+| `src/app/features/inventory/modals` | 36 |
 | `src/app/features/inventory/services` | 9 |
-| `src/app/features/inventory/tests` | 11 |
+| `src/app/features/inventory/tests` | 12 |
 | `src/app/features/islerim` | 1 |
 | `src/app/features/islerim/components` | 36 |
 | `src/app/features/islerim/logic` | 2 |

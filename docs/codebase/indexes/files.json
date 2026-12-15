@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T10:04:02.933Z",
-    "git_commit": "2dae4de",
+    "generated_at": "2026-12-15T10:26:23.822Z",
+    "git_commit": "481ea55",
     "mode": "incremental",
-    "duration_ms": 419,
-    "cache_hits": 897,
-    "reparsed_files": 15,
+    "duration_ms": 320,
+    "cache_hits": 908,
+    "reparsed_files": 8,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1143,
-    "total_indexed": 912,
+    "total_discovered": 1147,
+    "total_indexed": 916,
     "total_excluded": 170,
     "total_unindexed": 66,
     "by_language": {
@@ -25,7 +25,7 @@
       "javascript": 15,
       "css": 2,
       "html": 242,
-      "typescript": 546
+      "typescript": 550
     }
   },
   "files": [
@@ -10036,6 +10036,34 @@
       ]
     },
     {
+      "path": "src/app/features/inventory/engines/duplicate-scan-guard.utils.ts",
+      "name": "duplicate-scan-guard.utils.ts",
+      "directory": "src/app/features/inventory/engines",
+      "language": "typescript",
+      "module": "features/inventory",
+      "layer": "utility",
+      "lines": 86,
+      "size_bytes": 2761,
+      "hash": "4bcd4e565758ab60",
+      "exports": [
+        "DEFAULT_DUPLICATE_WINDOW_MS",
+        "MIN_DUPLICATE_WINDOW_MS",
+        "MAX_DUPLICATE_WINDOW_MS",
+        "DuplicateGuardState",
+        "DuplicateGuardSettings",
+        "DuplicateGuardAction",
+        "DuplicateEvaluationResult",
+        "createInitialDuplicateState",
+        "clampDuplicateWindowMs",
+        "normalizeDuplicatePolicy",
+        "evaluateDuplicate"
+      ],
+      "symbol_count": 11,
+      "dependencies": [
+        "src/app/models/index.ts"
+      ]
+    },
+    {
       "path": "src/app/features/inventory/engines/intelligence-engine.utils.ts",
       "name": "intelligence-engine.utils.ts",
       "directory": "src/app/features/inventory/engines",
@@ -10066,9 +10094,9 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "utility",
-      "lines": 111,
-      "size_bytes": 3795,
-      "hash": "0f9bbf3de34bd5f9",
+      "lines": 113,
+      "size_bytes": 3851,
+      "hash": "2235746ef6fb1888",
       "exports": [
         "DEFAULT_DASHBOARD_WIDGETS",
         "DEFAULT_INVENTORY_SETTINGS",
@@ -11136,9 +11164,9 @@
       "language": "html",
       "module": "features/inventory",
       "layer": "ui-modal",
-      "lines": 152,
-      "size_bytes": 11072,
-      "hash": "edf0eebc52dffd7d",
+      "lines": 156,
+      "size_bytes": 11492,
+      "hash": "dca282558850fba7",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -11150,18 +11178,39 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "ui-modal",
-      "lines": 110,
-      "size_bytes": 4123,
-      "hash": "6be29f57245108c7",
+      "lines": 151,
+      "size_bytes": 7099,
+      "hash": "09b90d4911f70118",
       "exports": [
         "WizardBarcodeScannerComponent"
       ],
-      "symbol_count": 14,
+      "symbol_count": 20,
       "dependencies": [
         "src/app/core/state/app-store.service.ts",
+        "src/app/features/inventory/engines/duplicate-scan-guard.utils.ts",
         "src/app/features/inventory/engines/wizard-live-scan.utils.ts",
-        "src/app/features/inventory/services/stock-movement-wizard.service.ts"
+        "src/app/features/inventory/services/inventory-engine.service.ts",
+        "src/app/features/inventory/services/stock-movement-wizard.service.ts",
+        "src/app/features/inventory/modals/wizard-duplicate-banner.component.ts",
+        "src/app/features/inventory/modals/wizard-scanner-settings-popover.component.ts"
       ]
+    },
+    {
+      "path": "src/app/features/inventory/modals/wizard-duplicate-banner.component.ts",
+      "name": "wizard-duplicate-banner.component.ts",
+      "directory": "src/app/features/inventory/modals",
+      "language": "typescript",
+      "module": "features/inventory",
+      "layer": "ui-modal",
+      "lines": 53,
+      "size_bytes": 2183,
+      "hash": "a4fbc6c7a0fb9a2e",
+      "exports": [
+        "DuplicateBannerState",
+        "WizardDuplicateBannerComponent"
+      ],
+      "symbol_count": 2,
+      "dependencies": []
     },
     {
       "path": "src/app/features/inventory/modals/wizard-markdown-batch.component.html",
@@ -11196,6 +11245,26 @@
         "src/app/features/inventory/engines/wizard-markdown-parser.utils.ts",
         "src/app/features/inventory/services/inventory-dashboard.service.ts",
         "src/app/features/inventory/services/stock-movement-wizard.service.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/inventory/modals/wizard-scanner-settings-popover.component.ts",
+      "name": "wizard-scanner-settings-popover.component.ts",
+      "directory": "src/app/features/inventory/modals",
+      "language": "typescript",
+      "module": "features/inventory",
+      "layer": "ui-modal",
+      "lines": 82,
+      "size_bytes": 4293,
+      "hash": "450c988bff43efd5",
+      "exports": [
+        "WizardScannerSettingsPopoverComponent"
+      ],
+      "symbol_count": 6,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/features/inventory/engines/duplicate-scan-guard.utils.ts",
+        "src/app/features/inventory/services/inventory-engine.service.ts"
       ]
     },
     {
@@ -11608,6 +11677,22 @@
         "src/app/features/inventory/engines/barcode-label-ocr.utils.ts",
         "src/app/features/inventory/engines/barcode-normalize.utils.ts",
         "src/app/features/inventory/engines/wizard-live-scan.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/inventory/tests/duplicate-scan-guard.spec.ts",
+      "name": "duplicate-scan-guard.spec.ts",
+      "directory": "src/app/features/inventory/tests",
+      "language": "typescript",
+      "module": "features/inventory",
+      "layer": "test",
+      "lines": 88,
+      "size_bytes": 4183,
+      "hash": "6652fdd5ff40204d",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/features/inventory/engines/duplicate-scan-guard.utils.ts"
       ]
     },
     {
@@ -17032,15 +17117,16 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 104,
-      "size_bytes": 2617,
-      "hash": "e80c55a87d0121d7",
+      "lines": 108,
+      "size_bytes": 2808,
+      "hash": "e5dcb72e07e41037",
       "exports": [
         "InventorySubView",
         "InventoryEventType",
         "InventoryDomainEvent",
         "DashboardWidgetId",
         "DashboardWidgetConfig",
+        "DuplicateScanPolicy",
         "InventorySettings",
         "IntelligenceCategory",
         "IntelligenceSeverity",
@@ -17049,7 +17135,7 @@
         "InventoryBarcodePayload",
         "InventoryIntelligenceExtensionPoint"
       ],
-      "symbol_count": 12,
+      "symbol_count": 13,
       "dependencies": []
     },
     {

@@ -28,6 +28,8 @@ export const DEFAULT_INVENTORY_SETTINGS: InventorySettings = {
   warehouseCapacityWarningPct: 85,
   barcodePrefix: 'INV-',
   defaultActor: 'Envanter Yöneticisi',
+  duplicateWindowMs: 1500,
+  duplicatePolicy: 'ignore',
   dashboardWidgets: DEFAULT_DASHBOARD_WIDGETS
 };
 

@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T10:04:02.933Z",
-    "git_commit": "2dae4de",
+    "generated_at": "2026-12-15T10:26:23.822Z",
+    "git_commit": "481ea55",
     "mode": "incremental",
-    "duration_ms": 419,
-    "cache_hits": 897,
-    "reparsed_files": 15,
+    "duration_ms": 320,
+    "cache_hits": 908,
+    "reparsed_files": 8,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 44,
-    "total_test_cases": 210
+    "total_test_files": 45,
+    "total_test_cases": 217
   },
   "tested_modules": [
     "core/aisrp",
@@ -1189,6 +1189,49 @@
       ],
       "tested_modules": [
         "models",
+        "features/inventory"
+      ]
+    },
+    {
+      "file": "src/app/features/inventory/tests/duplicate-scan-guard.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "Duplicate Scan Guard Engine (Phase A)"
+      ],
+      "cases": [
+        {
+          "name": "clamps duplicateWindowMs to [0, 10000] and defaults invalid values to 1500",
+          "line": 11
+        },
+        {
+          "name": "normalizes duplicatePolicy to ignore by default",
+          "line": 20
+        },
+        {
+          "name": "enforces exact window edges: < windowMs triggers policy, === windowMs accepts",
+          "line": 26
+        },
+        {
+          "name": "accepts immediately when duplicateWindowMs is 0",
+          "line": 44
+        },
+        {
+          "name": "resets counter and accepts when a different code is scanned inside the window",
+          "line": 52
+        },
+        {
+          "name": "handles ignore, warn, and confirm policy variants and increments repeat counter",
+          "line": 65
+        },
+        {
+          "name": "ignores empty or whitespace-only codes without mutating state",
+          "line": 81
+        }
+      ],
+      "tested_files": [
+        "src/app/features/inventory/engines/duplicate-scan-guard.utils.ts"
+      ],
+      "tested_modules": [
         "features/inventory"
       ]
     },

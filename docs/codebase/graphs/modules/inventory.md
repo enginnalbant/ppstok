@@ -1,8 +1,8 @@
 # Module Graph: `features/inventory`
 
 - **Services (10):** `inventory-event-bus.service.ts`, `barcode-scanner.service.ts`, `bulk-count.service.ts`, `inventory-catalog.service.ts`, `inventory-dashboard.service.ts`, `inventory-engine.service.ts`, `inventory.service.ts`, `stock-movement-wizard.service.ts`, `stock-movements.service.ts`, `stock-wizard.service.ts`
-- **Logic / Utils (36):** `analytics-engine.utils.ts`, `barcode-camera-helpers.utils.ts`, `barcode-engine.utils.ts`, `barcode-image-reader.utils.ts`, `barcode-image-sizing.utils.ts`, `barcode-label-ocr.utils.ts`, `barcode-normalize.utils.ts`, `intelligence-engine.utils.ts`, `inventory-defaults.utils.ts`, `inventory-ledger-view.utils.ts`, `inventory-ops-view.utils.ts`, `inventory-view-helpers.utils.ts`, `ledger-engine.utils.ts`, `overview-metrics.utils.ts`, `product-engine.utils.ts`, `purchasing-engine.utils.ts`, `stock-analysis-view.utils.ts`, `stock-engine.utils.ts`, `stock-receipt-eval.utils.ts`, `stock-receipt-feed.utils.ts`, `stock-receipt-planner.utils.ts`, `stock-report-view.utils.ts`, `stock-tx-planner.utils.ts`, `stock-tx-records.utils.ts`, `stock-wizard-grouping.utils.ts`, `stock-wizard-view.utils.ts`, `supplier-engine.utils.ts`, `warehouse-engine.utils.ts`, `wizard-live-scan.utils.ts`, `wizard-markdown-parser.utils.ts`, `bulk-count-ops.utils.ts`, `inventory-form.utils.ts`, `stock-indicators.utils.ts`, `stock-movement-filter.utils.ts`, `stock-selection.utils.ts`, `stock-wizard-ops.utils.ts`
-- **UI Components & Modals (64):** 64 TypeScript components
+- **Logic / Utils (37):** `analytics-engine.utils.ts`, `barcode-camera-helpers.utils.ts`, `barcode-engine.utils.ts`, `barcode-image-reader.utils.ts`, `barcode-image-sizing.utils.ts`, `barcode-label-ocr.utils.ts`, `barcode-normalize.utils.ts`, `duplicate-scan-guard.utils.ts`, `intelligence-engine.utils.ts`, `inventory-defaults.utils.ts`, `inventory-ledger-view.utils.ts`, `inventory-ops-view.utils.ts`, `inventory-view-helpers.utils.ts`, `ledger-engine.utils.ts`, `overview-metrics.utils.ts`, `product-engine.utils.ts`, `purchasing-engine.utils.ts`, `stock-analysis-view.utils.ts`, `stock-engine.utils.ts`, `stock-receipt-eval.utils.ts`, `stock-receipt-feed.utils.ts`, `stock-receipt-planner.utils.ts`, `stock-report-view.utils.ts`, `stock-tx-planner.utils.ts`, `stock-tx-records.utils.ts`, `stock-wizard-grouping.utils.ts`, `stock-wizard-view.utils.ts`, `supplier-engine.utils.ts`, `warehouse-engine.utils.ts`, `wizard-live-scan.utils.ts`, `wizard-markdown-parser.utils.ts`, `bulk-count-ops.utils.ts`, `inventory-form.utils.ts`, `stock-indicators.utils.ts`, `stock-movement-filter.utils.ts`, `stock-selection.utils.ts`, `stock-wizard-ops.utils.ts`
+- **UI Components & Modals (66):** 66 TypeScript components
 
 ```mermaid
 flowchart LR
@@ -24,6 +24,7 @@ flowchart LR
     barcode_image_sizing_utils_ts["barcode-image-sizing.utils.ts"]
     barcode_label_ocr_utils_ts["barcode-label-ocr.utils.ts"]
     barcode_normalize_utils_ts["barcode-normalize.utils.ts"]
+    duplicate_scan_guard_utils_ts["duplicate-scan-guard.utils.ts"]
     intelligence_engine_utils_ts["intelligence-engine.utils.ts"]
     inventory_defaults_utils_ts["inventory-defaults.utils.ts"]
     inventory_ledger_view_utils_ts["inventory-ledger-view.utils.ts"]
@@ -54,7 +55,7 @@ flowchart LR
     stock_selection_utils_ts["stock-selection.utils.ts"]
     stock_wizard_ops_utils_ts["stock-wizard-ops.utils.ts"]
   end
-  features_inventory -->|69| models["models"]
+  features_inventory -->|71| models["models"]
   features_inventory -->|33| core_state["core/state"]
   features_inventory -->|15| core_domain["core/domain"]
   features_inventory -->|10| core_import_export["core/import-export"]

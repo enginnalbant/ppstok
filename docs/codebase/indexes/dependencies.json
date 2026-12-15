@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T10:04:02.933Z",
-    "git_commit": "2dae4de",
+    "generated_at": "2026-12-15T10:26:23.822Z",
+    "git_commit": "481ea55",
     "mode": "incremental",
-    "duration_ms": 419,
-    "cache_hits": 897,
-    "reparsed_files": 15,
+    "duration_ms": 320,
+    "cache_hits": 908,
+    "reparsed_files": 8,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 1818,
+    "confirmed_static_edges": 1827,
     "runtime_dynamic_edges": 10,
     "circular_dependencies": 0,
     "boundary_violations": 0
@@ -20,7 +20,7 @@
     {
       "from": "features/inventory",
       "to": "features/inventory",
-      "count": 349
+      "count": 356
     },
     {
       "from": "core/aisrp",
@@ -40,7 +40,7 @@
     {
       "from": "features/inventory",
       "to": "models",
-      "count": 69
+      "count": 71
     },
     {
       "from": "features/ai-assistant",
@@ -7153,6 +7153,12 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/features/inventory/engines/duplicate-scan-guard.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
       "from": "src/app/features/inventory/engines/intelligence-engine.utils.ts",
       "to": "src/app/models/index.ts",
       "kind": "confirmed_static",
@@ -7814,13 +7820,37 @@
     },
     {
       "from": "src/app/features/inventory/modals/wizard-barcode-scanner.component.ts",
+      "to": "src/app/features/inventory/engines/duplicate-scan-guard.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/modals/wizard-barcode-scanner.component.ts",
       "to": "src/app/features/inventory/engines/wizard-live-scan.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
     {
       "from": "src/app/features/inventory/modals/wizard-barcode-scanner.component.ts",
+      "to": "src/app/features/inventory/services/inventory-engine.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/modals/wizard-barcode-scanner.component.ts",
       "to": "src/app/features/inventory/services/stock-movement-wizard.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/modals/wizard-barcode-scanner.component.ts",
+      "to": "src/app/features/inventory/modals/wizard-duplicate-banner.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/modals/wizard-barcode-scanner.component.ts",
+      "to": "src/app/features/inventory/modals/wizard-scanner-settings-popover.component.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -7845,6 +7875,24 @@
     {
       "from": "src/app/features/inventory/modals/wizard-markdown-batch.component.ts",
       "to": "src/app/features/inventory/services/stock-movement-wizard.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/modals/wizard-scanner-settings-popover.component.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/inventory/modals/wizard-scanner-settings-popover.component.ts",
+      "to": "src/app/features/inventory/engines/duplicate-scan-guard.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/modals/wizard-scanner-settings-popover.component.ts",
+      "to": "src/app/features/inventory/services/inventory-engine.service.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -8373,6 +8421,12 @@
     {
       "from": "src/app/features/inventory/tests/barcode-label-ocr.spec.ts",
       "to": "src/app/features/inventory/engines/wizard-live-scan.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/tests/duplicate-scan-guard.spec.ts",
+      "to": "src/app/features/inventory/engines/duplicate-scan-guard.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -11770,7 +11824,7 @@
   "high_coupling": [
     {
       "file": "src/app/models/index.ts",
-      "fan_in": 235
+      "fan_in": 237
     },
     {
       "file": "src/app/core/state/app-store.service.ts",
@@ -11809,6 +11863,10 @@
       "fan_in": 16
     },
     {
+      "file": "src/app/features/inventory/services/inventory-engine.service.ts",
+      "fan_in": 16
+    },
+    {
       "file": "src/app/core/domain/order-summary.utils.ts",
       "fan_in": 15
     },
@@ -11818,10 +11876,6 @@
     },
     {
       "file": "src/app/core/pdf/pdf-font.utils.ts",
-      "fan_in": 14
-    },
-    {
-      "file": "src/app/features/inventory/services/inventory-engine.service.ts",
       "fan_in": 14
     },
     {
