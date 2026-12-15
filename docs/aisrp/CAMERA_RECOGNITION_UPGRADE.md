@@ -1,69 +1,87 @@
 # AISRP Camera Recognition Upgrade
 
-**Status:** Deterministic camera hardening and live OCR path implemented on the feature branch. Physical-device validation, the supplied label-template profile, and a real multimodal vision provider remain pending external inputs.
+**Status:** Deterministic camera hardening, live OCR, live catalogue indexing, and two measured Port Pilates label profiles are implemented on the preview branch. Physical Android-camera validation and a true multimodal vision provider remain outstanding.
 
-## 1. Identity data audit
+## 1. Source-data audit
 
-The repository snapshot `docs/aisrp/catalog/catalog-snapshot.json` identifies its source as `products_2026-12-10.xlsx` and contains:
+The original `products_2026-12-10.xlsx` has one worksheet and 2,439 product rows. Its columns are stock code, stock name, and an unlabeled numeric value. There is **no barcode column**. The numeric third column is intentionally not assigned a stock-balance meaning until its owner confirms that meaning.
 
-- 2,439 records and 2,439 unique stock codes.
-- No empty stock codes or stock names.
-- Two duplicated normalized stock names: `METAL KATLANIR BAĞLANTI KISA` and `ZEMİN AYAĞI SEHPASI`.
-- No barcode property in the snapshot records.
+- 2,439 rows and 2,439 unique stock codes.
+- No blank stock codes or product names.
+- One exact raw-name duplicate group: `METAL KATLANIR BAĞLANTI KISA` (PP001377 and PP001376).
+- Additional Turkish-normalized name collisions include `ZEMİN AYAĞI SEHPASI` (PP001551 / PP002610) and `PUF MİNDER BASKISIZ` (PP900310 / PP900303). Normalized-name matching is therefore not assumed unique.
+- Existing live `StokKarti` records may carry an optional `barcode`. The new knowledge service rebuilds from `AppStoreService.stokKartlari()`, including barcode values where present, rather than its former nine-row sample baseline.
 
-The live application catalogue is `AppStoreService.stokKartlari()`. Its `StokKarti` model has `productCode`, `productName`, and optional `barcode`. The camera identity index is built from this live catalogue, not from the nine-row demonstration baseline in `AisrpCatalogKnowledgeService`.
+**Label evidence:** all four supplied PDFs show the human-readable value beneath the barcode matching the printed product code. The actual barcode symbology cannot be established reliably from these low-resolution raster PDF exports. No barcode values were invented for other catalogue entries.
 
-**Data rule:** stock code, stock name, and barcode are separate identity observations. Stock name is not assumed unique. Conflicting observations must produce an ambiguity result.
+## 2. Supplied label-template profiles
 
-## 2. Recognition contract
+Two physical templates were measured from the supplied PDFs:
 
-| Observed signal | Automatic acceptance | Fallback |
+| Template | Physical size | Aspect ratio | OCR treatment |
+|---|---:|---:|---|
+| Narrow label | 90 × 25 mm | 3.6:1 | Separate crops for product name, stock code, and human-readable barcode value |
+| Large label | 150 × 100 mm | 1.5:1 | Separate crops for product name, stock code, and human-readable barcode value |
+
+The narrow template places the product name in the left region, product code in the middle region, and barcode plus human-readable digits in the right region. The large template places brand/address above, product name and class in the middle, then stock-code/barcode/year columns and weight/origin fields below. Versioned normalized field regions are stored in `recognition/label-template-profiles.ts`.
+
+The camera UI has a template selector. Choose the matching 90 × 25 mm or 150 × 100 mm profile for field-specific image crops. `Genel OCR` uses a general central crop and does not imply that the physical template was auto-classified.
+
+## 3. Recognition contract: no random stock selection
+
+| Observed data | Automatic acceptance | When it cannot be proven |
 |---|---|---|
-| Barcode / QR payload | Exact, unique, verified catalogue identifier only | Unmatched; never semantic-pick a stock |
-| Stock code read by OCR | Exact, unique verified code | OCR suggestions require confirmation |
-| Stock name read by OCR | Exact, unique normalized name | AI-ranked suggestions require confirmation |
-| Learned alias | Only after verification/promotion | Pending alias is a confirmation-only candidate |
+| Barcode payload | Exact, unique identifier in live catalogue | Unmatched; no nearest-product fallback |
+| Printed stock code | Exact, unique stock-code identifier | OCR correction is confirmation-only |
+| Printed stock name | Exact, unique normalized name | Duplicate or fuzzy name stays ambiguous |
+| Human-readable value under barcode | Cross-checked as a separate observed identifier | Conflict with code/name stops selection |
+| Learned alias | Only after explicit verification | Pending alias asks for confirmation |
 
-No stock quantity, popularity, or nearby catalogue row may influence identity. A barcode absent from the catalogue is not a product suggestion query.
+AI ranking is allowed to generate candidates; it cannot turn an unobserved or conflicting value into an automatically selected stock. Quantity, popularity, neighbouring rows, or semantic similarity never determine identity.
 
-## 3. Edge camera pipeline
+## 4. Live camera pipeline
 
-1. Camera lease and continuous autofocus remain owned by `AisrpCameraService`.
-2. Native `BarcodeDetector` / ZXing decodes the central reticle region.
-3. A frame with more than one distinct native barcode is rejected instead of selecting the first result.
-4. Invalid EAN/UPC/GTIN checksum results are rejected before identity lookup.
-5. Exact barcode, stock-code, and stock-name identifiers are resolved against the live indexed catalogue.
-6. If no exact barcode/code match is found, camera barcode/QR/HID events fail closed.
-7. Live OCR samples the central label image every 1.5 seconds, uses two consecutive stable observations, and reuses a Tesseract worker.
-8. A continuously visible barcode that already resolved to a catalogue item suppresses redundant OCR while that barcode remains in view.
-9. OCR fuzzy/semantic results are displayed as confirmation-only candidates. They do not create scan-session items automatically.
-10. The scan session and stock movement engine remain downstream of the verified/confirmed resolution state.
+1. `AisrpCameraService` owns the camera lease, stream, autofocus, frame scheduling, and barcode decoder.
+2. Native `BarcodeDetector` / ZXing results are checked before catalogue resolution.
+3. Multiple distinct barcodes in one native frame are rejected instead of selecting the first result.
+4. Invalid EAN/UPC check digits are rejected before identity matching. Formats without a check digit are not subjected to an EAN checksum rule.
+5. Exact verified code, barcode, and normalized-name identifiers are resolved from the live stock-card index.
+6. Camera/barcode/QR/HID/image-barcode reads with no exact unique identifier fail closed.
+7. Live OCR samples the central label at 1.5-second intervals. A normalized reading must remain stable over two consecutive samples before it is sent to the identity resolver.
+8. A barcode already matched to a live stock card suppresses redundant OCR while it remains in view.
+9. OCR and semantic candidates remain confirmation-only. They cannot create scan-session items automatically.
+10. OCR uses a reusable Turkish/English Tesseract worker, image-quality enhancement, dedicated field crops for the supplied profiles, and its own canvas. OCR and HID capture are separated from the camera service.
 
-The OCR capture uses its own canvas to avoid racing the live barcode decoder's frame canvas.
+The barcode value printed under the bars is parsed separately from the stock-code field, so the resolver can detect disagreement among the three observed values.
 
-## 4. Catalog learning and feedback
+## 5. Learning and identity engines
 
-At runtime, the identifier registry now includes the exact normalized stock name as an `ALIAS` identifier in addition to product code, barcode, SKU, and MPN. Names are indexed with Turkish-aware normalization. Duplicate names resolve to multiple candidates and therefore remain ambiguous.
+- Exact stock code, optional barcode, and normalized product name are indexed separately.
+- Turkish-aware product-name normalization is used for exact lookup, but duplicate names remain ambiguous.
+- Barcode values are indexed separately from codes and names. The source spreadsheet provides no barcode values; existing live `StokKarti.barcode` values are used when present.
+- Camera/OCR aliases remain pending until a user verifies them. Only verified feedback becomes a trusted identifier.
+- The dedicated catalogue knowledge service now derives its records, code patterns, hybrid search index, and graph from the same live `AppStoreService` stock cards used by the camera resolver.
 
-Camera/OCR-derived aliases stay pending until a user verifies them. Only verified feedback is promoted into the exact identifier registry. AI suggestions, typo corrections, and inferred relationships do not become trusted identifiers by themselves.
+## 6. Multimodal AI boundary
 
-## 5. Multimodal vision boundary
+The implemented live path is **on-device OCR + catalogue identity resolution + bounded candidate ranking**. It is not yet a vision-language model directly interpreting raw video frames.
 
-The live path now performs on-device OCR and then passes the recognized text through catalogue identity resolution and the existing bounded candidate ranker. This is an OCR-plus-catalogue pipeline; it is **not** a general-purpose vision-language model interpreting raw camera frames.
+A true multimodal provider should sit behind an authenticated same-origin server endpoint. Provider credentials must remain server-side. The model may return structured observations (text, field type, bounding box, and confidence), but all observations must still pass the same deterministic catalogue checks. No model provider, credentials, endpoint, or retention policy is configured in this repository, so camera frames are not silently uploaded to a third party.
 
-A true multimodal model must be added behind a server-side provider boundary. The browser should send a sampled, cropped label frame to an authenticated same-origin API; the server should hold provider credentials, redact/limit images, and return structured observations with field-level confidence and bounding boxes. The model may identify regions and propose code/name/barcode text, but it must never select a stock outside the catalogue or bypass deterministic checks. Provider choice, API credentials, data-retention policy, and network endpoint are not configured in this repository, so no external model is silently called and no camera frames are uploaded to a third party.
+## 7. Validation and remaining work
 
-## 6. Label-template profile
+Validated in the repository workspace:
+- TypeScript typecheck passed.
+- Unit/regression tests passed: 184 tests, 0 failures.
+- Architecture check passed: 0 modular size violations, 0 circular dependencies, 0 layer-boundary violations.
+- Code index rebuilt and synchronisation check passed.
+- Angular production build passed.
 
-A versioned label profile should be created from the actual PDF, recording page size, label dimensions, margins, rotation, field bounding boxes, barcode symbology/quiet zone, text hierarchy, and alternate print variants. The vision pipeline can then use the profile to crop expected code, name, and barcode regions and cross-check them.
+Not validated:
+- Rust `cargo` checks: unavailable in the validation environment because Cargo is not installed.
+- Real Android/iOS hardware, physical print quality, glare, rotation, low-light, focus distance, and multi-label scenes.
+- End-to-end OCR quality on a representative image set. Synthetic label-text tests are regression checks, not a production accuracy score.
+- Any stock whose barcode differs from its product code unless a corresponding live `StokKarti.barcode` is populated.
+- Actual barcode symbology from the PDF source art; raster exports do not provide sufficient certainty.
 
-The requested label PDF was not present in the accessible conversation files during this implementation. Exact design, layout, coordinates, fonts, and barcode placement have therefore **not** been learned or hard-coded. Do not invent a template from an example label.
-
-## 7. Validation still required
-
-- Run the new camera identity tests and the repository's full typecheck, unit tests, architecture checks, Rust checks, and production build.
-- Validate on a physical Android phone with the real printed labels, different distances, rotations, glare, blur, low light, and more than one label in frame.
-- Import/verify the live barcode values. The 2026-12-10 snapshot contains no barcode column.
-- Attach the exact label PDF and build the measured template profile from its pages.
-- Configure and security-review a multimodal provider before enabling raw-frame model inference.
-- Compare false-accept, false-reject, ambiguous, and no-read rates using a representative, labelled test set. Do not report OCR accuracy from synthetic examples as production accuracy.
+Before production promotion, test the preview on a real phone against the four supplied physical labels and a labelled test set. Track false-accept, false-reject, ambiguity, and no-read rates separately. Keep automatic stock actions disabled for unverified or conflicting observations.
