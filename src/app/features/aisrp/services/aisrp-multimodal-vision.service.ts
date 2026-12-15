@@ -106,7 +106,12 @@ export class AisrpMultimodalVisionService {
         if (matches) ids.add(productId);
       }
       if (ids.size === 0) return null;
-      intersection = intersection === null ? ids : new Set([...intersection].filter(id => ids.has(id)));
+      if (intersection === null) intersection = new Set<string>(ids);
+      else {
+        const shared = new Set<string>();
+        for (const id of intersection) if (ids.has(id)) shared.add(id);
+        intersection = shared;
+      }
       if (intersection.size === 0) return null;
     }
 
