@@ -1,5 +1,5 @@
 import type { IdentifierScheme, ProductIdentifierRecord, StokKarti, VerificationStatus } from '../../../models';
-import { normalizeBarcodeCanonical, normalizeSkuCanonical } from './normalizer.utils';
+import { normalizeBarcodeCanonical, normalizeProductName, normalizeSkuCanonical } from './normalizer.utils';
 
 export interface IdentifierSeedEntry {
   productId: string;
@@ -37,6 +37,7 @@ const AI_SOURCES = new Set<ProductIdentifierRecord['source']>(['ocr', 'label', '
 export function canonicalizeForScheme(scheme: IdentifierScheme, raw: string): string {
   const trimmed = raw.trim();
   if (!trimmed) return '';
+  if (scheme === 'ALIAS') return normalizeProductName(trimmed);
   return BARCODE_SCHEMES.has(scheme) || /^\d+$/.test(trimmed)
     ? normalizeBarcodeCanonical(trimmed)
     : normalizeSkuCanonical(trimmed);
@@ -123,6 +124,7 @@ export function buildIdentifierRegistry(
   for (const p of products) {
     if (p.barcode) push(p.id, detectBarcodeScheme(p.barcode), p.barcode, 'import', 'verified', true);
     if (p.productCode) push(p.id, 'INTERNAL', p.productCode, 'import', 'verified', true);
+    if (p.productName) push(p.id, 'ALIAS', p.productName, 'import', 'verified', false);
     if (p.sku) push(p.id, 'SKU', p.sku, 'import', 'verified', true);
     if (p.mpn) push(p.id, 'MPN', p.mpn, 'import', 'verified', false);
   }
