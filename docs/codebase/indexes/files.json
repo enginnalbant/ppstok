@@ -2,19 +2,19 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T05:21:40.123Z",
-    "git_commit": "e57ffbf",
+    "generated_at": "2026-12-15T05:55:29.579Z",
+    "git_commit": "c511239",
     "mode": "incremental",
-    "duration_ms": 325,
-    "cache_hits": 881,
-    "reparsed_files": 6,
+    "duration_ms": 228,
+    "cache_hits": 895,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1115,
-    "total_indexed": 887,
-    "total_excluded": 168,
-    "total_unindexed": 65,
+    "total_discovered": 1127,
+    "total_indexed": 896,
+    "total_excluded": 170,
+    "total_unindexed": 66,
     "by_language": {
       "markdown": 28,
       "json": 10,
@@ -22,10 +22,10 @@
       "toml": 9,
       "firestore-rules": 1,
       "rust": 56,
-      "javascript": 14,
+      "javascript": 15,
       "css": 2,
-      "html": 240,
-      "typescript": 525
+      "html": 241,
+      "typescript": 532
     }
   },
   "files": [
@@ -176,9 +176,9 @@
       "language": "json",
       "module": "root-config",
       "layer": "config",
-      "lines": 83,
-      "size_bytes": 2231,
-      "hash": "fcc96562b9b50789",
+      "lines": 85,
+      "size_bytes": 2300,
+      "hash": "f9ae18123845cf77",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -470,9 +470,9 @@
       "language": "firestore-rules",
       "module": "root-config",
       "layer": "config",
-      "lines": 248,
-      "size_bytes": 12103,
-      "hash": "5132c2ac6690c518",
+      "lines": 400,
+      "size_bytes": 17456,
+      "hash": "ba3c3dad5f5abb90",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -2058,9 +2058,9 @@
       "language": "html",
       "module": "app-root",
       "layer": "ui-component",
-      "lines": 153,
-      "size_bytes": 3991,
-      "hash": "25a2795422459a0e",
+      "lines": 159,
+      "size_bytes": 4532,
+      "hash": "a650e01d8f0a95e2",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -2072,9 +2072,9 @@
       "language": "typescript",
       "module": "app-root",
       "layer": "ui-component",
-      "lines": 99,
-      "size_bytes": 4353,
-      "hash": "58243fd4327144aa",
+      "lines": 107,
+      "size_bytes": 4650,
+      "hash": "01d271c374848bfc",
       "exports": [
         "App"
       ],
@@ -2096,7 +2096,9 @@
         "src/app/features/tools/tools.barrel.ts",
         "src/app/features/ai-assistant/ai-assistant.barrel.ts",
         "src/app/features/aisrp/aisrp.barrel.ts",
-        "src/app/features/product-intelligence/product-intelligence.barrel.ts"
+        "src/app/features/product-intelligence/product-intelligence.barrel.ts",
+        "src/app/core/auth/auth.service.ts",
+        "src/app/features/auth/auth-gate.component.ts"
       ]
     },
     {
@@ -3088,6 +3090,25 @@
       ]
     },
     {
+      "path": "src/app/core/auth/auth.service.ts",
+      "name": "auth.service.ts",
+      "directory": "src/app/core/auth",
+      "language": "typescript",
+      "module": "core/auth",
+      "layer": "service",
+      "lines": 94,
+      "size_bytes": 3217,
+      "hash": "b3dd691f3b315043",
+      "exports": [
+        "AuthService"
+      ],
+      "symbol_count": 12,
+      "dependencies": [
+        "src/app/core/database/firebase.config.ts",
+        "src/app/models/auth.models.ts"
+      ]
+    },
+    {
       "path": "src/app/core/charts/dashboard-charts.utils.ts",
       "name": "dashboard-charts.utils.ts",
       "directory": "src/app/core/charts",
@@ -3156,13 +3177,14 @@
       "module": "core/database",
       "layer": "database",
       "lines": 16,
-      "size_bytes": 717,
-      "hash": "f32f8df254c833c3",
+      "size_bytes": 724,
+      "hash": "7dc32681c7143288",
       "exports": [
         "FIREBASE_CONFIG",
+        "firebaseApp",
         "firestore"
       ],
-      "symbol_count": 2,
+      "symbol_count": 3,
       "dependencies": []
     },
     {
@@ -3284,6 +3306,27 @@
       ]
     },
     {
+      "path": "src/app/core/domain/data-quality.utils.ts",
+      "name": "data-quality.utils.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 66,
+      "size_bytes": 3056,
+      "hash": "4ddd3b186b2dfb40",
+      "exports": [
+        "DataQualityIssueKind",
+        "DataQualityFinding",
+        "auditSupplierDataQuality",
+        "auditProductDataQuality"
+      ],
+      "symbol_count": 4,
+      "dependencies": [
+        "src/app/models/index.ts"
+      ]
+    },
+    {
       "path": "src/app/core/domain/index.ts",
       "name": "index.ts",
       "directory": "src/app/core/domain",
@@ -3301,6 +3344,46 @@
         "src/app/core/domain/order-status.utils.ts",
         "src/app/core/domain/stock-analytics.utils.ts",
         "src/app/core/domain/vendor-kpi.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/inventory-reconciliation.utils.ts",
+      "name": "inventory-reconciliation.utils.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 81,
+      "size_bytes": 3244,
+      "hash": "6c972a7a3acc6e17",
+      "exports": [
+        "ReconciliationStatus",
+        "ReconciliationFinding",
+        "ReconciliationReport",
+        "buildInventoryReconciliationReport"
+      ],
+      "symbol_count": 4,
+      "dependencies": [
+        "src/app/models/index.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/inventory-stats.utils.ts",
+      "name": "inventory-stats.utils.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 67,
+      "size_bytes": 2389,
+      "hash": "645242eabbab0fcd",
+      "exports": [
+        "CanonicalInventoryStats",
+        "computeCanonicalInventoryStats"
+      ],
+      "symbol_count": 2,
+      "dependencies": [
+        "src/app/models/index.ts"
       ]
     },
     {
@@ -5717,6 +5800,38 @@
         "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
         "src/app/features/aisrp/components/aisrp-session-list.component.ts",
         "src/app/features/aisrp/components/aisrp-catalog-manager.component.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/auth/auth-gate.component.html",
+      "name": "auth-gate.component.html",
+      "directory": "src/app/features/auth",
+      "language": "html",
+      "module": "features/auth",
+      "layer": "ui-component",
+      "lines": 47,
+      "size_bytes": 2489,
+      "hash": "77de61b2811056fd",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/auth/auth-gate.component.ts",
+      "name": "auth-gate.component.ts",
+      "directory": "src/app/features/auth",
+      "language": "typescript",
+      "module": "features/auth",
+      "layer": "ui-component",
+      "lines": 29,
+      "size_bytes": 875,
+      "hash": "76935b808e8caf7a",
+      "exports": [
+        "AuthGateComponent"
+      ],
+      "symbol_count": 5,
+      "dependencies": [
+        "src/app/core/auth/auth.service.ts"
       ]
     },
     {
@@ -8689,8 +8804,8 @@
       "module": "features/inventory",
       "layer": "ui-component",
       "lines": 142,
-      "size_bytes": 9922,
-      "hash": "3836ac074d9fac56",
+      "size_bytes": 9918,
+      "hash": "454c6b795ad6d471",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -8702,14 +8817,15 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "ui-component",
-      "lines": 72,
-      "size_bytes": 2971,
-      "hash": "08c464fb87f62e24",
+      "lines": 78,
+      "size_bytes": 3159,
+      "hash": "dbb11815be7a8361",
       "exports": [
         "InvProductsViewComponent"
       ],
-      "symbol_count": 11,
+      "symbol_count": 12,
       "dependencies": [
+        "src/app/core/state/app-ui.service.ts",
         "src/app/features/inventory/services/bulk-count.service.ts",
         "src/app/features/inventory/services/inventory-catalog.service.ts",
         "src/app/features/inventory/services/inventory-dashboard.service.ts",
@@ -9818,8 +9934,8 @@
       "module": "features/inventory",
       "layer": "utility",
       "lines": 75,
-      "size_bytes": 2461,
-      "hash": "a9e2a74797b68c54",
+      "size_bytes": 2448,
+      "hash": "f0f92be4c3812464",
       "exports": [
         "StockHealthLevel",
         "PartStockSummary",
@@ -10050,9 +10166,9 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "utility",
-      "lines": 139,
-      "size_bytes": 4516,
-      "hash": "86071b8b02aed194",
+      "lines": 146,
+      "size_bytes": 4764,
+      "hash": "5ec03c4159c95d3a",
       "exports": [
         "LocationTreeNode",
         "WarehouseUtilizationSummary",
@@ -11191,6 +11307,28 @@
         "src/app/models/index.ts",
         "src/app/features/inventory/engines/inventory-view-helpers.utils.ts",
         "src/app/features/inventory/engines/stock-engine.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/inventory/tests/remediation.spec.ts",
+      "name": "remediation.spec.ts",
+      "directory": "src/app/features/inventory/tests",
+      "language": "typescript",
+      "module": "features/inventory",
+      "layer": "test",
+      "lines": 107,
+      "size_bytes": 6639,
+      "hash": "67ba006f75344428",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/models/auth.models.ts",
+        "src/app/core/domain/inventory-stats.utils.ts",
+        "src/app/core/domain/inventory-reconciliation.utils.ts",
+        "src/app/core/domain/data-quality.utils.ts",
+        "src/app/features/inventory/engines/stock-engine.utils.ts",
+        "src/app/features/inventory/engines/warehouse-engine.utils.ts",
+        "src/app/models/index.ts"
       ]
     },
     {
@@ -16415,6 +16553,25 @@
       ]
     },
     {
+      "path": "src/app/models/auth.models.ts",
+      "name": "auth.models.ts",
+      "directory": "src/app/models",
+      "language": "typescript",
+      "module": "models",
+      "layer": "model",
+      "lines": 35,
+      "size_bytes": 1178,
+      "hash": "f770156244cbc519",
+      "exports": [
+        "AppUserRole",
+        "AppUserProfile",
+        "PermissionAction",
+        "hasRolePermission"
+      ],
+      "symbol_count": 4,
+      "dependencies": []
+    },
+    {
       "path": "src/app/models/cari.models.ts",
       "name": "cari.models.ts",
       "directory": "src/app/models",
@@ -16783,9 +16940,9 @@
       "language": "html",
       "module": "app-entry",
       "layer": "config",
-      "lines": 19,
-      "size_bytes": 1249,
-      "hash": "5cb202f8008c3ad7",
+      "lines": 22,
+      "size_bytes": 1186,
+      "hash": "e496f796cc67e60b",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -16797,9 +16954,9 @@
       "language": "typescript",
       "module": "app-entry",
       "layer": "config",
-      "lines": 11,
-      "size_bytes": 363,
-      "hash": "8536247f0de9455d",
+      "lines": 17,
+      "size_bytes": 579,
+      "hash": "89bb314cbbf62a94",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
@@ -16817,6 +16974,20 @@
       "lines": 87,
       "size_bytes": 1861,
       "hash": "7c2d117ae9c418b5",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "src/sw.js",
+      "name": "sw.js",
+      "directory": "src",
+      "language": "javascript",
+      "module": "app-entry",
+      "layer": "config",
+      "lines": 45,
+      "size_bytes": 1480,
+      "hash": "fb6a06845ce2fab4",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -16856,9 +17027,9 @@
       "language": "json",
       "module": "root-config",
       "layer": "config",
-      "lines": 22,
-      "size_bytes": 299,
-      "hash": "e109278205ea8f34",
+      "lines": 42,
+      "size_bytes": 1895,
+      "hash": "e7ea0a26db2bc2c8",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -17530,6 +17701,14 @@
       "reason": "binary-asset"
     },
     {
+      "path": "src/assets/icons/icon-192.svg",
+      "reason": "binary-asset"
+    },
+    {
+      "path": "src/assets/icons/icon-512.svg",
+      "reason": "binary-asset"
+    },
+    {
       "path": "src/assets/wasm/siparis_engine.wasm",
       "reason": "binary-asset"
     },
@@ -17794,6 +17973,10 @@
     {
       "path": "src/llms.txt",
       "reason": "unsupported-extension:.txt"
+    },
+    {
+      "path": "src/manifest.webmanifest",
+      "reason": "unsupported-extension:.webmanifest"
     },
     {
       "path": "src/robots.txt",

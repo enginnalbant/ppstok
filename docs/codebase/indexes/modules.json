@@ -2,22 +2,23 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T05:21:40.123Z",
-    "git_commit": "e57ffbf",
+    "generated_at": "2026-12-15T05:55:29.579Z",
+    "git_commit": "c511239",
     "mode": "incremental",
-    "duration_ms": 325,
-    "cache_hits": 881,
-    "reparsed_files": 6,
+    "duration_ms": 228,
+    "cache_hits": 895,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "modules": [
     {
       "name": "app-entry",
-      "file_count": 3,
+      "file_count": 4,
       "files": [
         "src/index.html",
         "src/main.ts",
-        "src/styles.css"
+        "src/styles.css",
+        "src/sw.js"
       ],
       "services": [],
       "components": [],
@@ -158,6 +159,19 @@
       ]
     },
     {
+      "name": "core/auth",
+      "file_count": 1,
+      "files": [
+        "src/app/core/auth/auth.service.ts"
+      ],
+      "services": [
+        "src/app/core/auth/auth.service.ts"
+      ],
+      "components": [],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
       "name": "core/charts",
       "file_count": 1,
       "files": [
@@ -189,10 +203,13 @@
     },
     {
       "name": "core/domain",
-      "file_count": 25,
+      "file_count": 28,
       "files": [
         "src/app/core/domain/currency.utils.ts",
+        "src/app/core/domain/data-quality.utils.ts",
         "src/app/core/domain/index.ts",
+        "src/app/core/domain/inventory-reconciliation.utils.ts",
+        "src/app/core/domain/inventory-stats.utils.ts",
         "src/app/core/domain/order-math.utils.ts",
         "src/app/core/domain/order-status.utils.ts",
         "src/app/core/domain/order-summary.utils.ts",
@@ -221,7 +238,10 @@
       "components": [],
       "logic_files": [
         "src/app/core/domain/currency.utils.ts",
+        "src/app/core/domain/data-quality.utils.ts",
         "src/app/core/domain/index.ts",
+        "src/app/core/domain/inventory-reconciliation.utils.ts",
+        "src/app/core/domain/inventory-stats.utils.ts",
         "src/app/core/domain/order-math.utils.ts",
         "src/app/core/domain/order-status.utils.ts",
         "src/app/core/domain/order-summary.utils.ts",
@@ -562,6 +582,21 @@
       "test_files": []
     },
     {
+      "name": "features/auth",
+      "file_count": 2,
+      "files": [
+        "src/app/features/auth/auth-gate.component.html",
+        "src/app/features/auth/auth-gate.component.ts"
+      ],
+      "services": [],
+      "components": [
+        "src/app/features/auth/auth-gate.component.html",
+        "src/app/features/auth/auth-gate.component.ts"
+      ],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
       "name": "features/cari",
       "file_count": 50,
       "files": [
@@ -821,7 +856,7 @@
     },
     {
       "name": "features/inventory",
-      "file_count": 182,
+      "file_count": 183,
       "files": [
         "src/app/features/inventory/AGENTS.md",
         "src/app/features/inventory/components/stok-analiz-insights.component.html",
@@ -1001,6 +1036,7 @@
         "src/app/features/inventory/tests/inventory-ledger-view.spec.ts",
         "src/app/features/inventory/tests/inventory-ops-view.spec.ts",
         "src/app/features/inventory/tests/inventory-view-helpers.spec.ts",
+        "src/app/features/inventory/tests/remediation.spec.ts",
         "src/app/features/inventory/tests/stock-movement-wizard.spec.ts",
         "src/app/features/inventory/tests/stock-selection.spec.ts",
         "src/app/features/inventory/tests/stock-wizard-grouping.spec.ts",
@@ -1189,6 +1225,7 @@
         "src/app/features/inventory/tests/inventory-ledger-view.spec.ts",
         "src/app/features/inventory/tests/inventory-ops-view.spec.ts",
         "src/app/features/inventory/tests/inventory-view-helpers.spec.ts",
+        "src/app/features/inventory/tests/remediation.spec.ts",
         "src/app/features/inventory/tests/stock-movement-wizard.spec.ts",
         "src/app/features/inventory/tests/stock-selection.spec.ts",
         "src/app/features/inventory/tests/stock-wizard-grouping.spec.ts",
@@ -1861,7 +1898,7 @@
     },
     {
       "name": "models",
-      "file_count": 20,
+      "file_count": 21,
       "files": [
         "src/app/models/ai-analytics-learning.models.ts",
         "src/app/models/ai-assistant.models.ts",
@@ -1869,6 +1906,7 @@
         "src/app/models/aisrp-identity.models.ts",
         "src/app/models/aisrp-recognition.models.ts",
         "src/app/models/aisrp-session.models.ts",
+        "src/app/models/auth.models.ts",
         "src/app/models/cari.models.ts",
         "src/app/models/data-ownership.models.ts",
         "src/app/models/index.ts",

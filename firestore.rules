@@ -1,16 +1,66 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
+    // Default deny-all fallback
     match /{document=**} {
       allow read, write: if false;
     }
 
+    // -------------------------------------------------------------------------
+    // Authentication & RBAC Helper Functions
+    // -------------------------------------------------------------------------
+    // Roles: 'admin', 'inventory_manager', 'operator', 'viewer', 'restricted'
+    // Anonymous users (unauthenticated or Firebase anonymous provider) are denied everywhere.
+    function isSignedIn() {
+      return request.auth != null
+        && request.auth.uid != null
+        && (!('firebase' in request.auth.token)
+            || !('sign_in_provider' in request.auth.token.firebase)
+            || request.auth.token.firebase.sign_in_provider != 'anonymous');
+    }
+
+    function userRole() {
+      return ('role' in request.auth.token
+              && request.auth.token.role is string
+              && request.auth.token.role.size() > 0)
+        ? request.auth.token.role
+        : (exists(/databases/$(database)/documents/users/$(request.auth.uid))
+            ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', 'viewer')
+            : 'viewer');
+    }
+
+    function isAdmin() {
+      return isSignedIn() && userRole() == 'admin';
+    }
+
+    function isManager() {
+      return isSignedIn() && userRole() in ['admin', 'inventory_manager'];
+    }
+
+    function isOperator() {
+      return isSignedIn() && userRole() in ['admin', 'inventory_manager', 'operator'];
+    }
+
+    function isViewer() {
+      return isSignedIn() && userRole() in ['admin', 'inventory_manager', 'operator', 'viewer'];
+    }
+
+    // -------------------------------------------------------------------------
+    // Schema & Field Validators
+    // -------------------------------------------------------------------------
     function isValidId(id) {
       return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-\\.]+$');
     }
 
     function isStr(v, maxLen) {
       return v is string && v.size() <= maxLen;
+    }
+
+    function isValidUserProfile(d) {
+      return d.keys().hasAll(['role'])
+        && d.role in ['admin', 'inventory_manager', 'operator', 'viewer', 'restricted']
+        && (!('email' in d) || d.email == null || isStr(d.email, 254))
+        && (!('displayName' in d) || d.displayName == null || isStr(d.displayName, 160));
     }
 
     function isValidPartCategory(d) {
@@ -83,6 +133,31 @@ service cloud.firestore {
         && isStr(d.barcodePrefix, 16);
     }
 
+    function isValidStockReceipt(d) {
+      return d.keys().hasAll([
+          'id', 'receiptNumber', 'movementType', 'transactionDate', 'status',
+          'itemCount', 'totalQuantity', 'idempotencyKey', 'lines', 'createdAt', 'createdBy'
+        ])
+        && isValidId(d.id)
+        && isStr(d.receiptNumber, 64) && d.receiptNumber.size() > 0
+        && d.movementType in ['Giriş', 'Çıkış', 'Transfer', 'Fire/Hurda', 'İade', 'Düzeltme']
+        && isStr(d.transactionDate, 64)
+        && d.status in ['COMPLETED', 'REVERSED']
+        && d.itemCount is number && d.itemCount > 0 && d.itemCount <= 200
+        && d.totalQuantity is number && d.totalQuantity >= 0
+        && isStr(d.idempotencyKey, 160)
+        && d.lines is list && d.lines.size() > 0 && d.lines.size() <= 200
+        && isStr(d.createdAt, 64) && isStr(d.createdBy, 120);
+    }
+
+    function isValidInventoryCounter(d) {
+      return d.keys().hasAll(['id', 'year', 'lastSeq', 'updatedAt'])
+        && isValidId(d.id)
+        && d.year is number && d.year >= 2020 && d.year <= 2100
+        && d.lastSeq is number && d.lastSeq >= 0
+        && isStr(d.updatedAt, 64);
+    }
+
     function isValidIntegrationOutboxEvent(d) {
       return d.keys().hasAll([
           'id', 'eventId', 'eventType', 'aggregateType', 'aggregateId',
@@ -122,122 +197,199 @@ service cloud.firestore {
         && (!('lastError' in d) || d.lastError == null || isStr(d.lastError, 500));
     }
 
-    // Existing application collections (preserved for full backward compatibility)
-    match /cariler/{id} { allow read, write: if true; }
-    match /siparisler/{id} { allow read, write: if true; }
-    match /stoklar/{id} { allow read, write: if true; }
-    match /plannedOrders/{id} { allow read, write: if true; }
-    match /talepler/{id} { allow read, write: if true; }
-    match /cariHareketleri/{id} { allow read, write: if true; }
-    match /fasonIsler/{id} { allow read, write: if true; }
-    match /mutabakatlar/{id} { allow read, write: if true; }
-    match /stokHareketleri/{id} { allow read, write: if true; }
-    match /stokSayimRaporlar/{id} { allow read, write: if true; }
-    match /cariFasonFiyatlar/{id} { allow read, write: if true; }
-    match /jobShipments/{id} { allow read, write: if true; }
-    match /sablonlar/{id} { allow read, write: if true; }
-    match /notebooks/{id} { allow read, write: if true; }
-    match /notes/{id} { allow read, write: if true; }
-    match /todos/{id} { allow read, write: if true; }
-    match /events/{id} { allow read, write: if true; }
-    match /reminders/{id} { allow read, write: if true; }
-    match /bookmarks/{id} { allow read, write: if true; }
+    // -------------------------------------------------------------------------
+    // Identity & Audit Collections
+    // -------------------------------------------------------------------------
+    match /users/{uid} {
+      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if isAdmin() && isValidId(uid) && isValidUserProfile(request.resource.data);
+      allow delete: if isAdmin() && isValidId(uid);
+    }
 
-    // InvenTree-powered Inventory Engine collections with schema validation & immutable audit ledger
+    match /auditLogs/{id} {
+      allow read: if isManager();
+      allow create: if isOperator() && isValidId(id);
+      allow update, delete: if false; // Immutable audit log
+    }
+
+    // -------------------------------------------------------------------------
+    // Existing Application Collections (RBAC-enforced)
+    // -------------------------------------------------------------------------
+    match /cariler/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /siparisler/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /stoklar/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /plannedOrders/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /talepler/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /cariHareketleri/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /fasonIsler/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /mutabakatlar/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /stokHareketleri/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /stokSayimRaporlar/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /cariFasonFiyatlar/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /jobShipments/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /sablonlar/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /notebooks/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /notes/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /todos/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /events/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /reminders/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+    match /bookmarks/{id} {
+      allow read: if isViewer();
+      allow create, update: if isOperator();
+      allow delete: if isManager();
+    }
+
+    // -------------------------------------------------------------------------
+    // InvenTree-powered Inventory Engine Collections (RBAC + Schema Validation)
+    // -------------------------------------------------------------------------
     match /partCategories/{id} {
-      allow read: if true;
-      allow create, update: if isValidId(id) && isValidPartCategory(request.resource.data);
-      allow delete: if isValidId(id);
+      allow read: if isViewer();
+      allow create, update: if isOperator() && isValidId(id) && isValidPartCategory(request.resource.data);
+      allow delete: if isManager() && isValidId(id);
     }
     match /warehouses/{id} {
-      allow read: if true;
-      allow create, update: if isValidId(id) && isValidWarehouse(request.resource.data);
-      allow delete: if isValidId(id);
+      allow read: if isViewer();
+      allow create, update: if isOperator() && isValidId(id) && isValidWarehouse(request.resource.data);
+      allow delete: if isManager() && isValidId(id);
     }
     match /stockLocations/{id} {
-      allow read: if true;
-      allow create, update: if isValidId(id) && isValidStockLocation(request.resource.data);
-      allow delete: if isValidId(id);
+      allow read: if isViewer();
+      allow create, update: if isOperator() && isValidId(id) && isValidStockLocation(request.resource.data);
+      allow delete: if isManager() && isValidId(id);
     }
     match /stockItems/{id} {
-      allow read: if true;
-      allow create, update: if isValidId(id) && isValidStockItem(request.resource.data);
-      allow delete: if isValidId(id);
+      allow read: if isViewer();
+      allow create, update: if isOperator() && isValidId(id) && isValidStockItem(request.resource.data);
+      allow delete: if isManager() && isValidId(id);
     }
     match /supplierParts/{id} {
-      allow read: if true;
-      allow create, update: if isValidId(id) && isValidSupplierPart(request.resource.data);
-      allow delete: if isValidId(id);
+      allow read: if isViewer();
+      allow create, update: if isOperator() && isValidId(id) && isValidSupplierPart(request.resource.data);
+      allow delete: if isManager() && isValidId(id);
     }
     match /purchaseQuotations/{id} {
-      allow read: if true;
-      allow create, update: if isValidId(id) && isValidPurchaseQuotation(request.resource.data);
-      allow delete: if isValidId(id);
+      allow read: if isViewer();
+      allow create, update: if isOperator() && isValidId(id) && isValidPurchaseQuotation(request.resource.data);
+      allow delete: if isManager() && isValidId(id);
     }
-    match /inventoryLedger/{id} {
-      allow read: if true;
-      allow create: if isValidId(id) && isValidLedgerEntry(request.resource.data);
-      allow update, delete: if false; // Immutable audit trail
-    }
-    match /inventoryEvents/{id} {
-      allow read: if true;
-      allow create: if isValidId(id) && isValidInventoryEvent(request.resource.data);
-      allow update, delete: if false; // Immutable event log
-    }
+
     match /inventorySettings/{id} {
-      allow read: if true;
-      allow create, update: if isValidId(id) && isValidInventorySettings(request.resource.data);
+      allow read: if isViewer();
+      allow create, update: if isAdmin() && isValidId(id) && isValidInventorySettings(request.resource.data);
       allow delete: if false;
     }
 
-    function isValidStockReceipt(d) {
-      return d.keys().hasAll([
-          'id', 'receiptNumber', 'movementType', 'transactionDate', 'status',
-          'itemCount', 'totalQuantity', 'idempotencyKey', 'lines', 'createdAt', 'createdBy'
-        ])
-        && isValidId(d.id)
-        && isStr(d.receiptNumber, 64) && d.receiptNumber.size() > 0
-        && d.movementType in ['Giriş', 'Çıkış', 'Transfer', 'Fire/Hurda', 'İade', 'Düzeltme']
-        && isStr(d.transactionDate, 64)
-        && d.status in ['COMPLETED', 'REVERSED']
-        && d.itemCount is number && d.itemCount > 0 && d.itemCount <= 200
-        && d.totalQuantity is number && d.totalQuantity >= 0
-        && isStr(d.idempotencyKey, 160)
-        && d.lines is list && d.lines.size() > 0 && d.lines.size() <= 200
-        && isStr(d.createdAt, 64) && isStr(d.createdBy, 120);
+    // -------------------------------------------------------------------------
+    // Immutable / Append-Only Collections
+    // -------------------------------------------------------------------------
+    match /inventoryLedger/{id} {
+      allow read: if isViewer();
+      allow create: if isOperator() && isValidId(id) && isValidLedgerEntry(request.resource.data);
+      allow update, delete: if false; // Immutable audit trail
     }
-
-    function isValidInventoryCounter(d) {
-      return d.keys().hasAll(['id', 'year', 'lastSeq', 'updatedAt'])
-        && isValidId(d.id)
-        && d.year is number && d.year >= 2020 && d.year <= 2100
-        && d.lastSeq is number && d.lastSeq >= 0
-        && isStr(d.updatedAt, 64);
+    match /inventoryEvents/{id} {
+      allow read: if isViewer();
+      allow create: if isOperator() && isValidId(id) && isValidInventoryEvent(request.resource.data);
+      allow update, delete: if false; // Immutable event log
     }
-
     match /stockReceipts/{id} {
-      allow read: if true;
-      allow create: if isValidId(id) && isValidStockReceipt(request.resource.data);
-      allow update: if isValidId(id)
+      allow read: if isViewer();
+      allow create: if isOperator() && isValidId(id) && isValidStockReceipt(request.resource.data);
+      allow update: if isOperator()
+        && isValidId(id)
         && isValidStockReceipt(request.resource.data)
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
       allow delete: if false;
     }
     match /inventoryCounters/{id} {
-      allow read: if true;
-      allow create, update: if isValidId(id) && isValidInventoryCounter(request.resource.data);
+      allow read: if isViewer();
+      allow create, update: if isOperator() && isValidId(id) && isValidInventoryCounter(request.resource.data);
       allow delete: if false;
     }
 
     // Transactional Outbox Bridge (Phase 2 — AI DB & LadybugDB sync; append-only, terminal-state locked)
     match /integrationOutbox/{id} {
-      allow read: if true;
-      allow create: if isValidId(id)
+      allow read: if isViewer();
+      allow create: if isOperator()
+        && isValidId(id)
         && isValidIntegrationOutboxEvent(request.resource.data)
         && request.resource.data.id == id
         && request.resource.data.processingStatus == 'PENDING'
         && request.resource.data.attemptCount == 0;
-      allow update: if isValidId(id)
+      allow update: if isOperator()
+        && isValidId(id)
         && isValidIntegrationOutboxEvent(request.resource.data)
         && resource.data.processingStatus != 'PUBLISHED'
         && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['processingStatus', 'attemptCount', 'publishedAt', 'lastError']);

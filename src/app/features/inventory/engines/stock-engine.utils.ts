@@ -30,7 +30,7 @@ export function computePartStockSummary(
   const reserved = items.length > 0
     ? items.reduce((s, i) => s + (i.reservedQty || 0), 0)
     : part.reservedQty || 0;
-  const available = Math.max(0, onHand - reserved);
+  const available = onHand - reserved;
 
   let incoming = 0;
   for (const ord of orders) {

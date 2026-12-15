@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T05:21:40.123Z",
-    "git_commit": "e57ffbf",
+    "generated_at": "2026-12-15T05:55:29.579Z",
+    "git_commit": "c511239",
     "mode": "incremental",
-    "duration_ms": 325,
-    "cache_hits": 881,
-    "reparsed_files": 6,
+    "duration_ms": 228,
+    "cache_hits": 895,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "database_technology": "Firebase Cloud Firestore (NoSQL document store)",
@@ -488,6 +488,24 @@
       "file": "src/app/models/aisrp-session.models.ts",
       "start_line": 103,
       "end_line": 115
+    },
+    {
+      "symbol": "AppUserRole",
+      "file": "src/app/models/auth.models.ts",
+      "start_line": 1,
+      "end_line": 1
+    },
+    {
+      "symbol": "AppUserProfile",
+      "file": "src/app/models/auth.models.ts",
+      "start_line": 3,
+      "end_line": 9
+    },
+    {
+      "symbol": "PermissionAction",
+      "file": "src/app/models/auth.models.ts",
+      "start_line": 11,
+      "end_line": 17
     },
     {
       "symbol": "Cari",

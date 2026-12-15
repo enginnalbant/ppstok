@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T05:21:40.123Z",
-    "git_commit": "e57ffbf",
+    "generated_at": "2026-12-15T05:55:29.579Z",
+    "git_commit": "c511239",
     "mode": "incremental",
-    "duration_ms": 325,
-    "cache_hits": 881,
-    "reparsed_files": 6,
+    "duration_ms": 228,
+    "cache_hits": 895,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 41,
-    "total_test_cases": 192
+    "total_test_files": 42,
+    "total_test_cases": 199
   },
   "tested_modules": [
     "core/aisrp",
@@ -37,6 +37,7 @@
   ],
   "untested_modules": [
     "core/AGENTS.md",
+    "core/auth",
     "core/charts",
     "core/database",
     "core/pdf",
@@ -44,6 +45,7 @@
     "core/seed",
     "core/state",
     "features/aisrp",
+    "features/auth",
     "features/fason",
     "features/islerim",
     "features/local-db",
@@ -1284,6 +1286,55 @@
       ],
       "tested_modules": [
         "models",
+        "features/inventory"
+      ]
+    },
+    {
+      "file": "src/app/features/inventory/tests/remediation.spec.ts",
+      "framework": "node:test",
+      "suites": [],
+      "cases": [
+        {
+          "name": "P0 Auth RBAC: least-privilege permission matrix enforced",
+          "line": 12
+        },
+        {
+          "name": "P0 Security Rules: zero open-access (if true) rules in firestore.rules",
+          "line": 24
+        },
+        {
+          "name": "P0 Inventory Integrity: Available = Physical - Reserved never exceeds Physical even with negative balances",
+          "line": 30
+        },
+        {
+          "name": "P0 Reconciliation: detects negative stock, duplicates, and orphans without mutating source records",
+          "line": 48
+        },
+        {
+          "name": "P1 Warehouse Occupancy: accurate over-capacity percentage (no 150% cap) & no sublocation double-counting",
+          "line": 63
+        },
+        {
+          "name": "P1/P2 PWA & Security Config: valid manifest, robots.txt disallow, and vercel security headers",
+          "line": 79
+        },
+        {
+          "name": "P2 Data Quality: detects corrupted supplier names like ÖÖÖÖÖdendiii while preserving Turkish UTF-8",
+          "line": 95
+        }
+      ],
+      "tested_files": [
+        "src/app/models/auth.models.ts",
+        "src/app/core/domain/inventory-stats.utils.ts",
+        "src/app/core/domain/inventory-reconciliation.utils.ts",
+        "src/app/core/domain/data-quality.utils.ts",
+        "src/app/features/inventory/engines/stock-engine.utils.ts",
+        "src/app/features/inventory/engines/warehouse-engine.utils.ts",
+        "src/app/models/index.ts"
+      ],
+      "tested_modules": [
+        "models",
+        "core/domain",
         "features/inventory"
       ]
     },

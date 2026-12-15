@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 41
-- **Total Test Cases:** 192
+- **Test Files:** 42
+- **Total Test Cases:** 199
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -42,6 +42,7 @@
 | `src/app/features/inventory/tests/inventory-ledger-view.spec.ts` | node:test | 4 | models, features/inventory |
 | `src/app/features/inventory/tests/inventory-ops-view.spec.ts` | node:test | 3 | models, features/inventory |
 | `src/app/features/inventory/tests/inventory-view-helpers.spec.ts` | node:test | 5 | models, features/inventory |
+| `src/app/features/inventory/tests/remediation.spec.ts` | node:test | 7 | models, core/domain, features/inventory |
 | `src/app/features/inventory/tests/stock-movement-wizard.spec.ts` | node:test | 6 | models, features/inventory |
 | `src/app/features/inventory/tests/stock-selection.spec.ts` | node:test | 7 | features/inventory |
 | `src/app/features/inventory/tests/stock-wizard-grouping.spec.ts` | node:test | 2 | core/import-export, features/inventory |
@@ -52,6 +53,7 @@
 
 ## Modules Without Direct Unit Tests
 - `core/AGENTS.md`
+- `core/auth`
 - `core/charts`
 - `core/database`
 - `core/pdf`
@@ -59,6 +61,7 @@
 - `core/seed`
 - `core/state`
 - `features/aisrp`
+- `features/auth`
 - `features/fason`
 - `features/islerim`
 - `features/local-db`

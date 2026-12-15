@@ -6,6 +6,9 @@
 ## `core/aisrp`
 - **Files (40):** `src/app/core/aisrp/aisrp.barrel.ts`, `src/app/core/aisrp/capture/camera-controller.utils.ts`, `src/app/core/aisrp/capture/hid-scanner.utils.ts`, `src/app/core/aisrp/catalog-knowledge/ai/knowledge-gateway.utils.ts`, `src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts`, `src/app/core/aisrp/catalog-knowledge/camera-integration/recognition-adapter.utils.ts`, `src/app/core/aisrp/catalog-knowledge/catalog-knowledge.barrel.ts`, `src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts`, `src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts`, `src/app/core/aisrp/catalog-knowledge/graph/catalog-graph.utils.ts`, `src/app/core/aisrp/catalog-knowledge/indexing/hybrid-index.utils.ts`, `src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts` (+28 more)
 
+## `core/auth`
+- **Files (1):** `src/app/core/auth/auth.service.ts`
+
 ## `core/charts`
 - **Files (1):** `src/app/core/charts/dashboard-charts.utils.ts`
 
@@ -13,7 +16,7 @@
 - **Files (7):** `src/app/core/database/db-audit.utils.ts`, `src/app/core/database/db.service.ts`, `src/app/core/database/firebase.config.ts`, `src/app/core/database/firestore-helpers.ts`, `src/app/core/database/firestore-receipt-tx.utils.ts`, `src/app/core/database/inventory-db.service.ts`, `src/app/core/database/local-migration.utils.ts`
 
 ## `core/domain`
-- **Files (25):** `src/app/core/domain/currency.utils.ts`, `src/app/core/domain/index.ts`, `src/app/core/domain/order-math.utils.ts`, `src/app/core/domain/order-status.utils.ts`, `src/app/core/domain/order-summary.utils.ts`, `src/app/core/domain/product-intelligence/index.ts`, `src/app/core/domain/product-intelligence/pi-classification.ts`, `src/app/core/domain/product-intelligence/pi-discovery-graph.ts`, `src/app/core/domain/product-intelligence/pi-evaluation.ts`, `src/app/core/domain/product-intelligence/pi-port-audit.ts`, `src/app/core/domain/product-intelligence/pi-port-classifier.spec.ts`, `src/app/core/domain/product-intelligence/pi-port-classifier.ts` (+13 more)
+- **Files (28):** `src/app/core/domain/currency.utils.ts`, `src/app/core/domain/data-quality.utils.ts`, `src/app/core/domain/index.ts`, `src/app/core/domain/inventory-reconciliation.utils.ts`, `src/app/core/domain/inventory-stats.utils.ts`, `src/app/core/domain/order-math.utils.ts`, `src/app/core/domain/order-status.utils.ts`, `src/app/core/domain/order-summary.utils.ts`, `src/app/core/domain/product-intelligence/index.ts`, `src/app/core/domain/product-intelligence/pi-classification.ts`, `src/app/core/domain/product-intelligence/pi-discovery-graph.ts`, `src/app/core/domain/product-intelligence/pi-evaluation.ts` (+16 more)
 
 ## `core/import-export`
 - **Files (6):** `src/app/core/import-export/bulk-import-helpers.utils.ts`, `src/app/core/import-export/bulk-import.utils.ts`, `src/app/core/import-export/csv-shipment-parser.utils.ts`, `src/app/core/import-export/stock-wizard-analyzer.utils.ts`, `src/app/core/import-export/stock-wizard-xlsx.utils.ts`, `src/app/core/import-export/turkish-text.utils.ts`

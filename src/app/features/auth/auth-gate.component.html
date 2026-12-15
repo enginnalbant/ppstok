@@ -1,0 +1,46 @@
+<div class="min-h-screen flex items-center justify-center bg-slate-950 px-4 py-12">
+  <div class="w-full max-w-md rounded-2xl border border-slate-800 bg-slate-900/90 p-8 shadow-2xl space-y-6">
+    <div class="flex items-center gap-3">
+      <div class="w-11 h-11 rounded-xl bg-orange-500/15 border border-orange-500/30 text-orange-400 flex items-center justify-center">
+        <mat-icon>lock</mat-icon>
+      </div>
+      <div>
+        <h1 class="text-lg font-bold text-white tracking-tight">PPSTOK Yetkili Girişi</h1>
+        <p class="text-xs text-slate-400">Envanter ve operasyon verilerine erişim için oturum açın.</p>
+      </div>
+    </div>
+
+    @if (auth.error(); as err) {
+      <div class="rounded-xl border border-rose-500/40 bg-rose-500/10 px-3.5 py-2.5 text-xs text-rose-300" role="alert">
+        {{ err }}
+      </div>
+    }
+
+    <form (submit)="onSubmit($event)" class="space-y-4">
+      <div class="space-y-1.5">
+        <label class="block text-xs font-medium text-slate-300" for="ppstok-email">E-posta</label>
+        <input id="ppstok-email" type="email" autocomplete="username" required
+               [ngModel]="email()" (ngModelChange)="email.set($event)" name="email"
+               class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-orange-500 focus:outline-none"
+               placeholder="kullanici@firma.com" />
+      </div>
+
+      <div class="space-y-1.5">
+        <label class="block text-xs font-medium text-slate-300" for="ppstok-password">Şifre</label>
+        <input id="ppstok-password" type="password" autocomplete="current-password" required
+               [ngModel]="password()" (ngModelChange)="password.set($event)" name="password"
+               class="w-full rounded-xl border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-orange-500 focus:outline-none"
+               placeholder="••••••••" />
+      </div>
+
+      <button type="submit" [disabled]="submitting()"
+              class="w-full rounded-xl bg-orange-500 hover:bg-orange-600 disabled:opacity-50 px-4 py-2.5 text-sm font-semibold text-white transition-colors cursor-pointer">
+        {{ submitting() ? 'Doğrulanıyor...' : 'Oturum Aç' }}
+      </button>
+    </form>
+
+    <p class="text-[11px] text-slate-500 text-center">
+      Rol tabanlı yetkilendirme (RBAC) ve Firestore güvenlik kuralları aktiftir.
+    </p>
+  </div>
+</div>

@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T05:21:40.123Z",
-    "git_commit": "e57ffbf",
+    "generated_at": "2026-12-15T05:55:29.579Z",
+    "git_commit": "c511239",
     "mode": "incremental",
-    "duration_ms": 325,
-    "cache_hits": 881,
-    "reparsed_files": 6,
+    "duration_ms": 228,
+    "cache_hits": 895,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "nodes": [
@@ -72,6 +72,10 @@
       "file_count": 40
     },
     {
+      "id": "core/auth",
+      "file_count": 1
+    },
+    {
       "id": "core/charts",
       "file_count": 1
     },
@@ -81,7 +85,7 @@
     },
     {
       "id": "core/domain",
-      "file_count": 25
+      "file_count": 28
     },
     {
       "id": "core/import-export",
@@ -120,6 +124,10 @@
       "file_count": 13
     },
     {
+      "id": "features/auth",
+      "file_count": 2
+    },
+    {
       "id": "features/cari",
       "file_count": 50
     },
@@ -133,7 +141,7 @@
     },
     {
       "id": "features/inventory",
-      "file_count": 182
+      "file_count": 183
     },
     {
       "id": "features/islerim",
@@ -177,18 +185,18 @@
     },
     {
       "id": "models",
-      "file_count": 20
+      "file_count": 21
     },
     {
       "id": "app-entry",
-      "file_count": 3
+      "file_count": 4
     }
   ],
   "edges": [
     {
       "from": "features/inventory",
       "to": "features/inventory",
-      "count": 335
+      "count": 337
     },
     {
       "from": "core/aisrp",
@@ -208,7 +216,7 @@
     {
       "from": "features/inventory",
       "to": "models",
-      "count": 68
+      "count": 70
     },
     {
       "from": "features/ai-assistant",
@@ -243,7 +251,7 @@
     {
       "from": "features/inventory",
       "to": "core/state",
-      "count": 31
+      "count": 32
     },
     {
       "from": "features/ai-assistant",
@@ -261,14 +269,14 @@
       "count": 25
     },
     {
-      "from": "features/local-db",
-      "to": "features/local-db",
+      "from": "core/domain",
+      "to": "models",
       "count": 24
     },
     {
-      "from": "core/domain",
-      "to": "models",
-      "count": 21
+      "from": "features/local-db",
+      "to": "features/local-db",
+      "count": 24
     },
     {
       "from": "core/aisrp",
@@ -294,6 +302,11 @@
       "from": "features/shell",
       "to": "core/state",
       "count": 18
+    },
+    {
+      "from": "features/inventory",
+      "to": "core/domain",
+      "count": 15
     },
     {
       "from": "features/mal-kabul",
@@ -328,11 +341,6 @@
     {
       "from": "core/wasm",
       "to": "core/wasm",
-      "count": 12
-    },
-    {
-      "from": "features/inventory",
-      "to": "core/domain",
       "count": 12
     },
     {
@@ -821,8 +829,28 @@
       "count": 1
     },
     {
+      "from": "app-root",
+      "to": "core/auth",
+      "count": 1
+    },
+    {
+      "from": "app-root",
+      "to": "features/auth",
+      "count": 1
+    },
+    {
       "from": "core/aisrp",
       "to": "core/state",
+      "count": 1
+    },
+    {
+      "from": "core/auth",
+      "to": "core/database",
+      "count": 1
+    },
+    {
+      "from": "core/auth",
+      "to": "models",
       "count": 1
     },
     {
@@ -868,6 +896,11 @@
     {
       "from": "features/ai-assistant",
       "to": "core/pdf",
+      "count": 1
+    },
+    {
+      "from": "features/auth",
+      "to": "core/auth",
       "count": 1
     },
     {

@@ -17,6 +17,8 @@ export interface WarehouseUtilizationSummary {
   distinctSkuCount: number;
   totalValue: number;
   utilizationPct: number;
+  capacityAvailable?: boolean;
+  overCapacity?: boolean;
   status: 'normal' | 'warning' | 'critical';
 }
 
@@ -79,7 +81,7 @@ export function buildLocationTree(
     const directQty = directItems.reduce((s, i) => s + i.quantity, 0);
     const recursiveQty = directQty + kids.reduce((s, k) => s + k.recursiveQty, 0);
     const skuCount = new Set(directItems.map(i => i.productCode)).size;
-    const utilizationPct = loc.capacity > 0 ? Math.min(150, Math.round((recursiveQty / loc.capacity) * 100)) : 0;
+    const utilizationPct = loc.capacity > 0 ? Math.round((recursiveQty / loc.capacity) * 100) : 0;
 
     return { location: loc, depth, directQty, recursiveQty, skuCount, utilizationPct, children: kids };
   };
@@ -112,6 +114,7 @@ export function computeWarehouseUtilization(
 
   return warehouses.map(warehouse => {
     const whLocs = locations.filter(l => l.warehouseId === warehouse.id);
+    const rootLocs = whLocs.filter(l => !l.parentId);
     const whItems = stockItems.filter(si => si.warehouseId === warehouse.id && si.quantity > 0);
     const totalQty = whItems.reduce((s, i) => s + i.quantity, 0);
     const distinctSkuCount = new Set(whItems.map(i => i.productCode)).size;
@@ -121,8 +124,10 @@ export function computeWarehouseUtilization(
     );
     const effectiveCap = warehouse.totalCapacity > 0
       ? warehouse.totalCapacity
-      : whLocs.reduce((s, l) => s + l.capacity, 0);
-    const utilizationPct = effectiveCap > 0 ? Math.min(150, Math.round((totalQty / effectiveCap) * 100)) : 0;
+      : rootLocs.reduce((s, l) => s + l.capacity, 0);
+    const capacityAvailable = effectiveCap > 0;
+    const utilizationPct = capacityAvailable ? Math.round((totalQty / effectiveCap) * 100) : 0;
+    const overCapacity = capacityAvailable && totalQty > effectiveCap;
     const status = utilizationPct >= 95 ? 'critical' : utilizationPct >= warnPct ? 'warning' : 'normal';
 
     return {
@@ -132,6 +137,8 @@ export function computeWarehouseUtilization(
       distinctSkuCount,
       totalValue,
       utilizationPct,
+      capacityAvailable,
+      overCapacity,
       status
     };
   });

@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, input, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
+import { AppUiService } from '../../../../core/state/app-ui.service';
 import { BulkCountService } from '../../services/bulk-count.service';
 import { InventoryCatalogService } from '../../services/inventory-catalog.service';
 import { InventoryDashboardService } from '../../services/inventory-dashboard.service';
@@ -23,6 +24,7 @@ import { InvUnifiedMovementsStripComponent } from './inv-unified-movements-strip
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class InvProductsViewComponent {
+  readonly ui = inject(AppUiService);
   readonly inv = inject(InventoryService);
   readonly wizard = inject(StockWizardService);
   readonly bulkCount = inject(BulkCountService);
@@ -31,6 +33,10 @@ export class InvProductsViewComponent {
   readonly dash = inject(InventoryDashboardService);
   readonly movements = inject(StockMovementsService);
   readonly host = input<any>();
+
+  openBarcodeScanner(): void {
+    this.ui.activeTab.set('aisrp_scanner');
+  }
 
   readonly newCatName = signal<string>('');
   readonly newCatParentId = signal<string>('');

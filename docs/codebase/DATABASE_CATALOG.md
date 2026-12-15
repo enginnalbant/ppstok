@@ -11,7 +11,7 @@
 | `stockReceipts` | `src/app/core/database/firestore-receipt-tx.utils.ts` |
 | `stoklar` | `src/app/core/database/firestore-receipt-tx.utils.ts` |
 
-## Domain Models (177)
+## Domain Models (180)
 | Model | File | Lines |
 |---|---|---|
 | `ReportTemplateId` | `src/app/models/ai-analytics-learning.models.ts` | L1-L5 |
@@ -88,6 +88,9 @@
 | `AisrpTelemetrySnapshot` | `src/app/models/aisrp-session.models.ts` | L73-L89 |
 | `AisrpModelRegistryEntry` | `src/app/models/aisrp-session.models.ts` | L91-L101 |
 | `AisrpLocalCatalogEntry` | `src/app/models/aisrp-session.models.ts` | L103-L115 |
+| `AppUserRole` | `src/app/models/auth.models.ts` | L1-L1 |
+| `AppUserProfile` | `src/app/models/auth.models.ts` | L3-L9 |
+| `PermissionAction` | `src/app/models/auth.models.ts` | L11-L17 |
 | `Cari` | `src/app/models/cari.models.ts` | L1-L8 |
 | `CariMovement` | `src/app/models/cari.models.ts` | L10-L34 |
 | `MutabakatRecord` | `src/app/models/cari.models.ts` | L36-L45 |

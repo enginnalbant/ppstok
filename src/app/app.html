@@ -1,3 +1,8 @@
+@if (auth.loading()) {
+  <div class="min-h-screen flex items-center justify-center bg-slate-950 text-slate-300 text-sm">Oturum doğrulanıyor...</div>
+} @else if (!auth.isAuthenticated()) {
+  <app-auth-gate />
+} @else {
 <div class="min-h-screen flex flex-col lg:flex-row layer-bg text-slate-900 antialiased font-sans pb-20 lg:pb-0 relative overflow-x-clip">
   <!-- GLOBAL SHELL NAVIGATION -->
   <app-mobile-dock />
@@ -75,17 +80,17 @@
 
     <!-- LOCAL AI BUSINESS INTELLIGENCE ASSISTANT -->
     @if (ui.activeTab() === 'ai_asistan') {
-      <app-ai-assistant-tab />
+      @defer { <app-ai-assistant-tab /> } @placeholder { <div class="p-6 text-xs text-slate-500">AI Asistan yükleniyor...</div> }
     }
 
     <!-- PRODUCT INTELLIGENCE / AI CATEGORIZATION CENTER -->
     @if (ui.activeTab() === 'ai_kategorizasyon') {
-      <app-product-intelligence-tab />
+      @defer { <app-product-intelligence-tab /> } @placeholder { <div class="p-6 text-xs text-slate-500">Kategorizasyon modülü yükleniyor...</div> }
     }
 
     <!-- AISRP — AUROLIS INTELLIGENT STOCK RECOGNITION PLATFORM -->
     @if (ui.activeTab() === 'aisrp_scanner') {
-      <app-aisrp-tab />
+      @defer { <app-aisrp-tab /> } @placeholder { <div class="p-6 text-xs text-slate-500">AISRP Tarayıcı yükleniyor...</div> }
     }
   </main>
 
@@ -150,3 +155,4 @@
     }
   </datalist>
 </div>
+}

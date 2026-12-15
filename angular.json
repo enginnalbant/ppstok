@@ -22,6 +22,8 @@
             "assets": [
               "src/robots.txt",
               "src/llms.txt",
+              "src/manifest.webmanifest",
+              "src/sw.js",
               {
                 "glob": "**/*",
                 "input": "src/assets",

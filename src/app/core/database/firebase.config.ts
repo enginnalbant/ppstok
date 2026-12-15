@@ -11,5 +11,5 @@ export const FIREBASE_CONFIG = {
   messagingSenderId: '1047118049529'
 } as const;
 
-const firebaseApp = getApps().length === 0 ? initializeApp(FIREBASE_CONFIG) : getApp();
+export const firebaseApp = getApps().length === 0 ? initializeApp(FIREBASE_CONFIG) : getApp();
 export const firestore = getFirestore(firebaseApp, FIREBASE_CONFIG.firestoreDatabaseId);
