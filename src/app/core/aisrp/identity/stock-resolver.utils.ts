@@ -96,7 +96,7 @@ export function resolveStockIdentity(event: RecognitionEvent, ctx: StockResoluti
 
   // A label carrying both a code/barcode and a name must not silently mix two products.
   const observedIds = new Set(exactHits.filter(r => r.verificationStatus === 'verified').map(r => r.productId));
-  if (event.label && observedIds.size > 1) {
+  if (observedIds.size > 1) {
     return resolveFromRecords(event.eventId, ctx.fabric, exactHits.filter(r => r.verificationStatus === 'verified'), 'exact_identifier', 0.9, 'exact', startedAt, false)!;
   }
 
