@@ -1,0 +1,76 @@
+import { describe, it } from 'node:test';
+import assert from 'node:assert/strict';
+import type { RecognitionEvent, StokKarti } from '../../../models';
+import { buildIdentifierRegistry } from '../identity/identifier-registry.utils';
+import { buildAisrpIndexFabric } from '../indexing/multi-layer-index.utils';
+import { resolveStockIdentity } from '../identity/stock-resolver.utils';
+import { understandProductLabel } from '../recognition/label-understanding.utils';
+
+function product(id: string, code: string, name: string, barcode?: string): StokKarti {
+  return { id, productCode: code, productName: name, barcode, unit: 'Adet', safetyStock: 0, initialQty: 0 };
+}
+
+function resolve(
+  products: StokKarti[], rawValue: string, source: RecognitionEvent['source'],
+  options: { format?: RecognitionEvent['format']; label?: RecognitionEvent['label']; aliases?: { productId: string; value: string; scheme: 'ALIAS'; source: 'camera'; verificationStatus: 'pending' }[] } = {}
+) {
+  const registry = buildIdentifierRegistry(products, { tenantId: 'test', aliases: options.aliases });
+  const fabric = buildAisrpIndexFabric(products, registry.records, 'test');
+  const event: RecognitionEvent = {
+    eventId: 'camera-test', sessionId: 'session-test', sequence: 1, source, rawValue,
+    format: options.format, label: options.label, timestamp: Date.now()
+  };
+  return resolveStockIdentity(event, { tenantId: 'test', fabric });
+}
+
+const screw = product('p-1', 'PP001234', 'Bombe Başlı Vida M8x30 Galvanizli', 'PP-BAR-001');
+
+describe('AISRP deterministic camera identity guard', () => {
+  it('resolves a barcode only when it exactly exists in the live identifier index', () => {
+    const result = resolve([screw], 'PP-BAR-001', 'barcode', { format: 'CODE_128' });
+    assert.equal(result.status, 'exact_match');
+    assert.equal(result.matchedProductId, 'p-1');
+    assert.equal(result.aiUsed, false);
+  });
+
+  it('never selects a semantically similar stock for an unknown camera barcode', () => {
+    const result = resolve([screw], 'PP-BAR-009', 'barcode', { format: 'CODE_128' });
+    assert.equal(result.status, 'unmatched');
+    assert.equal(result.matchedProductId, undefined);
+    assert.equal(result.aiUsed, false);
+    assert.equal(result.competingCandidates.length, 0);
+  });
+
+  it('resolves a complete exact stock name through the catalog name index', () => {
+    const label = understandProductLabel(screw.productName);
+    const result = resolve([screw], screw.productName, 'label', { label });
+    assert.equal(result.status, 'exact_match');
+    assert.equal(result.matchedProductId, 'p-1');
+  });
+
+  it('does not guess when two stock cards share the same exact name', () => {
+    const duplicate = product('p-2', 'PP009999', screw.productName);
+    const result = resolve([screw, duplicate], screw.productName, 'label', { label: understandProductLabel(screw.productName) });
+    assert.equal(result.status, 'ambiguous_match');
+    assert.equal(result.matchedProductId, undefined);
+    assert.equal(result.competingCandidates.length, 2);
+  });
+
+  it('blocks a label whose observed stock code and name point to different products', () => {
+    const other = product('p-2', 'PP009999', 'Altıköşe Civata M8x30');
+    const label = { ...understandProductLabel(screw.productName), stockCode: screw.productCode, productName: other.productName };
+    const result = resolve([screw, other], screw.productCode, 'label', { label });
+    assert.equal(result.status, 'ambiguous_match');
+    assert.equal(result.matchedProductId, undefined);
+    assert.equal(result.competingCandidates.length, 2);
+  });
+
+  it('requires human confirmation for an unverified learned camera alias', () => {
+    const result = resolve([screw], 'OLD-PP-CODE', 'barcode', {
+      format: 'CODE_128',
+      aliases: [{ productId: 'p-1', value: 'OLD-PP-CODE', scheme: 'ALIAS', source: 'camera', verificationStatus: 'pending' }]
+    });
+    assert.equal(result.status, 'ambiguous_match');
+    assert.equal(result.matchedProductId, undefined);
+  });
+});
