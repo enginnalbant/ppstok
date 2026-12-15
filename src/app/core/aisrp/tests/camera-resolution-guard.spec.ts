@@ -126,4 +126,30 @@ describe('AISRP deterministic camera identity guard', () => {
     assert.equal(result.checked, true);
   });
 
+  it('uses the exact stock code to disambiguate a duplicated product name', () => {
+    const duplicate = product('p-2', 'PP009999', screw.productName);
+    const label = understandProductLabel(['PRODUCT NO: ' + screw.productCode, 'MODEL: ' + screw.productName].join('\\n'));
+    const result = resolve([screw, duplicate], screw.productCode, 'label', { label });
+    assert.equal(result.status, 'exact_match');
+    assert.equal(result.matchedProductId, 'p-1');
+  });
+
+  it('extracts the printed barcode value from the label field', () => {
+    const label = understandProductLabel([
+      'PRODUCT NO: ' + screw.productCode,
+      'MODEL: ' + screw.productName,
+      'BARCODE (BARKOD): PP-BAR-001'
+    ].join('\\n'));
+    assert.equal(label.barcodeValue, 'PP-BAR-001');
+    const result = resolve([screw], screw.productCode, 'label', { label });
+    assert.equal(result.status, 'exact_match');
+    assert.equal(result.matchedProductId, 'p-1');
+  });
+
+  it('preserves an explicit MODEL field before applying semantic name heuristics', () => {
+    const name = 'Bombe Başlı Vida M8x30 Galvanizli';
+    const label = understandProductLabel(['PRODUCT NO: PP001234', 'MODEL: ' + name].join('\\n'));
+    assert.equal(label.productName, name);
+  });
+
 });
