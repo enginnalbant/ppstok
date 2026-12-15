@@ -94,6 +94,12 @@ export function resolveStockIdentity(event: RecognitionEvent, ctx: StockResoluti
   const exactHits: ProductIdentifierRecord[] = [];
   for (const probe of probes) exactHits.push(...queryExact(ctx.fabric, probe));
 
+  // A label carrying both a code/barcode and a name must not silently mix two products.
+  const observedIds = new Set(exactHits.filter(r => r.verificationStatus === 'verified').map(r => r.productId));
+  if (event.label && observedIds.size > 1) {
+    return resolveFromRecords(event.eventId, ctx.fabric, exactHits.filter(r => r.verificationStatus === 'verified'), 'exact_identifier', 0.9, 'exact', startedAt, false)!;
+  }
+
   // Stage 2: Exact verified identifier -> immediate exact_match (AI NEVER overrides)
   const verifiedPrimary = exactHits.filter((r) => r.verificationStatus === 'verified' && EXACT_SCHEMES.has(r.scheme));
   if (verifiedPrimary.length > 0) {
@@ -115,14 +121,11 @@ export function resolveStockIdentity(event: RecognitionEvent, ctx: StockResoluti
     const res = resolveFromRecords(event.eventId, ctx.fabric, aliasHits, 'alias_historical', hasVerified ? 0.94 : 0.78, hasVerified ? 'exact' : 'lexical', startedAt, hasVerified);
     if (res) return res;
   }
-  if (event.source === 'ocr' || event.source === 'label') {
-    for (const alt of generateOcrCorrectionCandidates(raw, 8).slice(1)) {
-      const ocrHits = queryExact(ctx.fabric, alt);
-      if (ocrHits.length > 0) {
-        const res = resolveFromRecords(event.eventId, ctx.fabric, ocrHits, 'alias_historical', 0.84, 'lexical', startedAt, false);
-        if (res) return res;
-      }
-    }
+  // Camera-origin identifiers must never fall through to fuzzy product selection.
+  if (['camera', 'barcode', 'qr', 'hid'].includes(event.source)) {
+    return buildResult(event.eventId, 'unmatched', 0, startedAt, {
+      aiUsed: false, indexPath: 'none', explanation: 'No exact verified stock code or barcode match; no product was selected.'
+    });
   }
 
   // Stages 5-8: Prefix/Token + Trigram Fuzzy + Semantic Vector + Graph + Bounded AI Reranker
@@ -131,6 +134,17 @@ export function resolveStockIdentity(event: RecognitionEvent, ctx: StockResoluti
     tenantId: ctx.tenantId ?? ctx.fabric.tenantId, graph: ctx.graph, feedbackRecords: ctx.feedbackRecords, provider: ctx.aiProvider
   });
   const [top1, top2] = search.candidates;
+  if (event.source === 'ocr' || event.source === 'label' || (event.source === 'image' && !event.format)) {
+    if (!top1 || top1.score < 0.38) {
+      return buildResult(event.eventId, 'unmatched', top1?.score ?? 0, startedAt, {
+        competingCandidates: search.candidates.slice(0, 5), aiUsed: true, indexPath: 'hybrid_ai', explanation: search.summaryEn
+      });
+    }
+    return buildResult(event.eventId, 'ambiguous_match', top1.score, startedAt, {
+      competingCandidates: search.candidates.slice(0, 5), evidences: top1.evidences, aiUsed: true, indexPath: 'hybrid_ai',
+      explanation: 'OCR candidates are suggestions only. Confirm the observed stock name before adding any item.'
+    });
+  }
   const probableThreshold = ctx.probableThreshold ?? 0.62;
   const ambiguityMargin = ctx.ambiguityMargin ?? 0.08;
   if (!top1 || top1.score < 0.38) {
