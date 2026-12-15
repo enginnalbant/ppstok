@@ -6,6 +6,7 @@ import { buildAisrpIndexFabric } from '../indexing/multi-layer-index.utils';
 import { resolveStockIdentity } from '../identity/stock-resolver.utils';
 import { understandProductLabel } from '../recognition/label-understanding.utils';
 import { UnifiedBarcodeDecoderAdapter } from '../recognition/decoder-adapter.utils';
+import { validateBarcodeCheckDigit } from '../identity/normalizer.utils';
 
 function product(id: string, code: string, name: string, barcode?: string): StokKarti {
   return { id, productCode: code, productName: name, barcode, unit: 'Adet', safetyStock: 0, initialQty: 0 };
@@ -110,6 +111,18 @@ describe('AISRP deterministic camera identity guard', () => {
     const result = resolve([screw], text, 'ocr', { label: understandProductLabel(text) });
     assert.notEqual(result.status, 'probable_match');
     assert.equal(result.matchedProductId, undefined);
+  });
+
+  it('does not apply EAN/UPC check digits to numeric Code 128 stock barcodes', () => {
+    const result = validateBarcodeCheckDigit('123456789011', 'CODE_128');
+    assert.equal(result.valid, true);
+    assert.equal(result.checked, false);
+  });
+
+  it('still rejects an invalid EAN check digit', () => {
+    const result = validateBarcodeCheckDigit('4006381333932', 'EAN_13');
+    assert.equal(result.valid, false);
+    assert.equal(result.checked, true);
   });
 
 });
