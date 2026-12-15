@@ -10,6 +10,7 @@ import { analyzeImageQuality, calculateSafeRoiAndScale, enhanceImageDataForDecod
 import { createPresenceState, normalizePresenceSignature, observeEmptyFrame, observeFrameDetection, resetPresenceState } from '../sessions/presence-fsm.utils';
 import { AisrpOcrEngine } from './aisrp-ocr.engine';
 import { AisrpHidInputService } from './aisrp-hid-input.service';
+import type { AisrpLabelTemplateId } from '../recognition/label-template-profiles';
 
 export interface CameraDetectionEvent { rawValue: string; symbology: BarcodeSymbology; decodeDurationMs: number; backend: string; enhanced: boolean; }
 export interface CameraZoomRange { min: number; max: number; step: number; }
@@ -109,7 +110,7 @@ export class AisrpCameraService implements OnDestroy {
     return this.isActive() && owner && this.videoEl && this.onEventCb ? this.start(owner, this.videoEl, this.onEventCb, deviceId) : true;
   }
 
-  captureCurrentFrameForOcr(): Promise<string> { return this.videoEl ? this.ocr.readVideo(this.videoEl) : Promise.resolve(''); }
+  captureCurrentFrameForOcr(templateId: AisrpLabelTemplateId = 'auto'): Promise<string> { return this.videoEl ? this.ocr.readVideo(this.videoEl, templateId) : Promise.resolve(''); }
 
   markCatalogMatch(rawValue: string, symbology: BarcodeSymbology): void {
     this.resolvedBarcodeSignature = normalizePresenceSignature(rawValue, symbology);
