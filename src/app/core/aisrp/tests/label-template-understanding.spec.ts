@@ -18,7 +18,7 @@ test('150x100 Port Pilates label extracts code and complete model variant', () =
     'YEAR (YIL) 2026',
     'GROSS WEIGHT 120 KG NET WEIGHT 110 KG',
     'MADE IN (ÜRETİM YERİ) Türkiye'
-  ].join('\\n');
+  ].join('\n');
   const label = understandProductLabel(raw);
   assert.equal(label.stockCode, 'PP020101010000');
   assert.equal(normalizeProductName(label.productName ?? ''), normalizeProductName('PILATES SPOR ALETİ - TOWER REFORMER SOLID BLACK CHROME'));
@@ -33,7 +33,7 @@ test('90x25 Port Pilates label extracts code and complete model variant', () => 
     'PP200701000000',
     'BARCODE (BARKOD)',
     'PP200701000000'
-  ].join('\\n');
+  ].join('\n');
   const label = understandProductLabel(raw);
   assert.equal(label.stockCode, 'PP200701000000');
   assert.equal(normalizeProductName(label.productName ?? ''), normalizeProductName('PILATES SPOR ALETİ - LADDER BARREL METAL BLACK'));
