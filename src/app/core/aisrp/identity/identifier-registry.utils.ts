@@ -37,7 +37,6 @@ const AI_SOURCES = new Set<ProductIdentifierRecord['source']>(['ocr', 'label', '
 export function canonicalizeForScheme(scheme: IdentifierScheme, raw: string): string {
   const trimmed = raw.trim();
   if (!trimmed) return '';
-  if (scheme === 'ALIAS') return normalizeProductName(trimmed);
   return BARCODE_SCHEMES.has(scheme) || /^\d+$/.test(trimmed)
     ? normalizeBarcodeCanonical(trimmed)
     : normalizeSkuCanonical(trimmed);
@@ -106,10 +105,10 @@ export function buildIdentifierRegistry(
 
   const push = (
     productId: string, scheme: IdentifierScheme, rawValue: string | undefined,
-    source: ProductIdentifierRecord['source'], status: VerificationStatus, isPrimary: boolean
+    source: ProductIdentifierRecord['source'], status: VerificationStatus, isPrimary: boolean, canonicalOverride?: string
   ): void => {
     if (!rawValue?.trim()) return;
-    const canonicalValue = canonicalizeForScheme(scheme, rawValue);
+    const canonicalValue = canonicalOverride ?? canonicalizeForScheme(scheme, rawValue);
     const dedupeKey = `${tenantId}::${productId}::${scheme}::${canonicalValue}`;
     if (!canonicalValue || seen.has(dedupeKey)) return;
     seen.add(dedupeKey);
@@ -124,7 +123,7 @@ export function buildIdentifierRegistry(
   for (const p of products) {
     if (p.barcode) push(p.id, detectBarcodeScheme(p.barcode), p.barcode, 'import', 'verified', true);
     if (p.productCode) push(p.id, 'INTERNAL', p.productCode, 'import', 'verified', true);
-    if (p.productName) push(p.id, 'ALIAS', p.productName, 'import', 'verified', false);
+    if (p.productName) push(p.id, 'ALIAS', p.productName, 'import', 'verified', false, normalizeProductName(p.productName));
     if (p.sku) push(p.id, 'SKU', p.sku, 'import', 'verified', true);
     if (p.mpn) push(p.id, 'MPN', p.mpn, 'import', 'verified', false);
   }
