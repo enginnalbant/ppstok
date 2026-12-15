@@ -7,18 +7,17 @@ import type { AisrpLabelTemplateId } from '../recognition/label-template-profile
 export class AisrpLiveVisionService implements OnDestroy {
   private timer: ReturnType<typeof setInterval> | null = null;
   private busy = false;
-  private callback: ((text: string, imageDataUrl: string) => void) | null = null;
+  private callback: ((text: string, imageDataUrl: string) => void | Promise<void>) | null = null;
   private candidate = '';
   private stableCount = 0;
   private emitted = '';
   private emptyCount = 0;
-  private emptyFrameCount = 0;
   private templateProvider: (() => AisrpLabelTemplateId) | null = null;
 
   constructor(private readonly camera: AisrpCameraService) {}
 
   start(
-    onObservation: (text: string, imageDataUrl: string) => void,
+    onObservation: (text: string, imageDataUrl: string) => void | Promise<void>,
     templateProvider: () => AisrpLabelTemplateId = () => 'auto'
   ): void {
     this.stop();
@@ -38,7 +37,6 @@ export class AisrpLiveVisionService implements OnDestroy {
     this.stableCount = 0;
     this.emitted = '';
     this.emptyCount = 0;
-    this.emptyFrameCount = 0;
   }
 
   ngOnDestroy(): void { this.stop(); }
