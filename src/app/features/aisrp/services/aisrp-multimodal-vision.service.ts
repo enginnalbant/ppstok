@@ -101,7 +101,8 @@ export class AisrpMultimodalVisionService {
           : field.key === 'stock_name'
             ? normalizeProductName(product.productName) === value
             : normalizeBarcodeCanonical(product.barcode ?? '') === value
-              || normalizeSkuCanonical(product.productCode) === value;
+              || Boolean(observed.stock_code && normalizeBarcodeCanonical(observed.stock_code) === value
+                && normalizeBarcodeCanonical(product.productCode) === value);
         if (matches) ids.add(productId);
       }
       if (ids.size === 0) return null;
