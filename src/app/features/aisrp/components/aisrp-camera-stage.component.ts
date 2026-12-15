@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, inject, input, signal, viewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { AisrpCameraService, AisrpPlatformService, type CameraDetectionEvent, recordCameraInitMetric } from '../../../core/aisrp/aisrp.barrel';
+import { AisrpCameraService, AisrpLiveVisionService, AisrpPlatformService, type CameraDetectionEvent, recordCameraInitMetric } from '../../../core/aisrp/aisrp.barrel';
 import type { AisrpInputChannel } from '../../../models';
 
 const CAMERA_OWNER_ID = 'aisrp-center';
@@ -14,6 +14,7 @@ const CAMERA_OWNER_ID = 'aisrp-center';
 export class AisrpCameraStageComponent implements OnDestroy {
   readonly platform = inject(AisrpPlatformService);
   readonly camera = inject(AisrpCameraService);
+  readonly liveVision = inject(AisrpLiveVisionService);
   readonly selectedChannel = input<AisrpInputChannel>('camera');
 
   private readonly videoRef = viewChild<ElementRef<HTMLVideoElement>>('scannerVideo');
@@ -38,6 +39,7 @@ export class AisrpCameraStageComponent implements OnDestroy {
 
   async toggleCamera(): Promise<void> {
     if (this.camera.isActive()) {
+      this.liveVision.stop();
       this.camera.stop(CAMERA_OWNER_ID);
       return;
     }
@@ -49,13 +51,15 @@ export class AisrpCameraStageComponent implements OnDestroy {
     this.stageMessage.set(null);
     const ok = await this.camera.start(CAMERA_OWNER_ID, videoEl, ev => this.handleDetection(ev));
     if (ok) {
+      this.liveVision.start(text => this.platform.analyzeLabelText(text, 'ocr'));
       this.platform.telemetry.update(t => recordCameraInitMetric(t, this.camera.lastInitDurationMs(), 'aisrp-camera'));
     }
   }
 
   private handleDetection(ev: CameraDetectionEvent): void {
     const channel: AisrpInputChannel = ev.symbology === 'QR_CODE' ? 'qr' : 'barcode';
-    this.platform.processInput(channel, ev.rawValue, { format: ev.symbology, decodeDurationMs: ev.decodeDurationMs });
+    const result = this.platform.processInput(channel, ev.rawValue, { format: ev.symbology, decodeDurationMs: ev.decodeDurationMs });
+    if (result.status === 'exact_match') this.camera.markCatalogMatch(ev.rawValue, ev.symbology);
   }
 
   async onDeviceChange(deviceId: string): Promise<void> {
@@ -140,6 +144,7 @@ export class AisrpCameraStageComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.liveVision.stop();
     this.camera.stop(CAMERA_OWNER_ID);
     this.camera.detachHidListener();
   }
