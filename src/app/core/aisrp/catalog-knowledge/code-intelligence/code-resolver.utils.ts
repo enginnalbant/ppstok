@@ -42,13 +42,13 @@ export class CatalogCodeResolver {
     const hit = this.byCode.get(canon);
     if (hit) return { status: 'exact', records: [hit], family: familyFor(profileOf(canon)), corrections: [] };
 
-    const barcodeHits = this.byBarcode.get(input.normalize('NFKC').replace(/\\s+/g, '').toLocaleUpperCase('en-US')) ?? [];
+    const barcodeHits = this.byBarcode.get(input.normalize('NFKC').replace(/\s+/g, '').toLocaleUpperCase('en-US')) ?? [];
     if (barcodeHits.length > 0) return this.exactOrAmbiguous(barcodeHits);
 
     const nameHits = this.byName.get(normalizeProductName(input)) ?? [];
     if (nameHits.length > 0) return this.exactOrAmbiguous(nameHits);
 
-    if (!/^[A-Z0-9._/-]{3,28}$/i.test(input.trim()) || !/\\d/.test(input)) {
+    if (!/^[A-Z0-9._/-]{3,28}$/i.test(input.trim()) || !/\d/.test(input)) {
       return { status: 'unresolved', records: [], family: null, corrections: [] };
     }
     return this.resolveWithOcrCorrection(canon);
