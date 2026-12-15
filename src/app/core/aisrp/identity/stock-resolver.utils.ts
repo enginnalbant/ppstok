@@ -99,7 +99,12 @@ export function resolveStockIdentity(event: RecognitionEvent, ctx: StockResoluti
     .filter(ids => ids.size > 0);
   let commonIds: Set<string> | null = null;
   for (const ids of observedSets) {
-    commonIds = commonIds === null ? new Set(ids) : new Set([...commonIds].filter(id => ids.has(id)));
+    if (commonIds === null) commonIds = new Set<string>(ids);
+    else {
+      const intersection = new Set<string>();
+      for (const id of commonIds) if (ids.has(id)) intersection.add(id);
+      commonIds = intersection;
+    }
   }
   if (observedSets.length > 1 && commonIds?.size === 0) {
     return resolveFromRecords(event.eventId, ctx.fabric, exactHitsAll, 'exact_identifier', 0.9, 'exact', startedAt, false)!;
