@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, inject, input, signal, viewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { AisrpCameraService, AisrpLiveVisionService, AisrpPlatformService, type CameraDetectionEvent, recordCameraInitMetric } from '../../../core/aisrp/aisrp.barrel';
+import { AisrpCameraService, AisrpLiveVisionService, AisrpPlatformService, type AisrpLabelTemplateId, type CameraDetectionEvent, recordCameraInitMetric } from '../../../core/aisrp/aisrp.barrel';
 import type { AisrpInputChannel } from '../../../models';
 
 const CAMERA_OWNER_ID = 'aisrp-center';
@@ -23,6 +23,7 @@ export class AisrpCameraStageComponent implements OnDestroy {
   readonly manualMode = signal<'manual' | 'label' | 'qr'>('manual');
   readonly stageMessage = signal<string | null>(null);
   readonly isBatchReading = signal(false);
+  readonly labelTemplate = signal<AisrpLabelTemplateId>('auto');
 
   readonly hasZoom = computed(() => {
     const r = this.camera.zoomRange();
@@ -51,7 +52,7 @@ export class AisrpCameraStageComponent implements OnDestroy {
     this.stageMessage.set(null);
     const ok = await this.camera.start(CAMERA_OWNER_ID, videoEl, ev => this.handleDetection(ev));
     if (ok) {
-      this.liveVision.start(text => this.platform.analyzeLabelText(text, 'ocr'));
+      this.liveVision.start(text => this.platform.analyzeLabelText(text, 'ocr'), () => this.labelTemplate());
       this.platform.telemetry.update(t => recordCameraInitMetric(t, this.camera.lastInitDurationMs(), 'aisrp-camera'));
     }
   }
@@ -77,13 +78,17 @@ export class AisrpCameraStageComponent implements OnDestroy {
       this.stageMessage.set('Etiket OCR için önce kamerayı başlatın.');
       return;
     }
-    const text = await this.camera.captureCurrentFrameForOcr();
+    const text = await this.camera.captureCurrentFrameForOcr(this.labelTemplate());
     if (!text) {
       this.stageMessage.set('Karede okunabilir etiket metni tespit edilemedi.');
       return;
     }
-    this.platform.analyzeLabelText(text, 'label');
-    this.stageMessage.set('Etiket OCR metni çözümlendi.');
+    const result = this.platform.analyzeLabelText(text, 'label').resolution;
+    this.stageMessage.set(result.status === 'exact_match'
+      ? `Etiket doğrulandı: ${result.candidate?.productCode ?? result.matchedProductId ?? 'stok eşleşmesi'}`
+      : result.status === 'ambiguous_match'
+        ? 'Etiket okundu ancak eşleşme belirsiz. Stok otomatik eklenmedi; onay gerekiyor.'
+        : 'Etiketten güvenilir stok eşleşmesi bulunamadı. Hiçbir stok eklenmedi.');
   }
 
   async onImageFilesSelected(event: Event): Promise<void> {
