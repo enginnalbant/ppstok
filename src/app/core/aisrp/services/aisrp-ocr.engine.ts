@@ -27,7 +27,7 @@ export class AisrpOcrEngine implements OnDestroy {
       code ? `PRODUCT NO (URUN KODU): ${code}` : '',
       name ? `MODEL: ${name}` : '',
       barcode ? `BARCODE (BARKOD): ${barcode}` : ''
-    ].filter(Boolean).join('\\n');
+    ].filter(Boolean).join('\n');
   }
 
   private calculateCaptureCrop(width: number, height: number, template: AisrpLabelTemplateProfile | null): { x: number; y: number; width: number; height: number } {
