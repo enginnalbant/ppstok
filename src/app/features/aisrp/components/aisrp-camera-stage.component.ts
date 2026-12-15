@@ -1,6 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, inject, input, signal, viewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { AisrpMultimodalVisionService } from '../services/aisrp-multimodal-vision.service';
+import { AisrpCameraObservationService } from '../services/aisrp-camera-observation.service';
 import { AisrpCameraService, AisrpLiveVisionService, AisrpPlatformService, type AisrpLabelTemplateId, type CameraDetectionEvent, recordCameraInitMetric } from '../../../core/aisrp/aisrp.barrel';
 import type { AisrpInputChannel } from '../../../models';
 
@@ -16,7 +16,7 @@ export class AisrpCameraStageComponent implements OnDestroy {
   readonly platform = inject(AisrpPlatformService);
   readonly camera = inject(AisrpCameraService);
   readonly liveVision = inject(AisrpLiveVisionService);
-  readonly multimodalVision = inject(AisrpMultimodalVisionService);
+  readonly cameraObservation = inject(AisrpCameraObservationService);
   readonly selectedChannel = input<AisrpInputChannel>('camera');
 
   private readonly videoRef = viewChild<ElementRef<HTMLVideoElement>>('scannerVideo');
@@ -55,7 +55,7 @@ export class AisrpCameraStageComponent implements OnDestroy {
     const ok = await this.camera.start(CAMERA_OWNER_ID, videoEl, ev => this.handleDetection(ev));
     if (ok) {
       this.liveVision.start(async (text, imageDataUrl) => {
-        await this.processCameraObservation(text, imageDataUrl);
+        await this.cameraObservation.resolve(text, imageDataUrl);
       }, () => this.labelTemplate());
       this.platform.telemetry.update(t => recordCameraInitMetric(t, this.camera.lastInitDurationMs(), 'aisrp-camera'));
     }
@@ -65,15 +65,6 @@ export class AisrpCameraStageComponent implements OnDestroy {
     const channel: AisrpInputChannel = ev.symbology === 'QR_CODE' ? 'qr' : 'barcode';
     const result = this.platform.processInput(channel, ev.rawValue, { format: ev.symbology, decodeDurationMs: ev.decodeDurationMs });
     if (result.status === 'exact_match') this.camera.markCatalogMatch(ev.rawValue, ev.symbology);
-  }
-
-  async onDeviceChange(deviceId: string): Promise<void> {
-    await this.camera.switchCamera(deviceId);
-  }
-
-  async onZoomChange(rawValue: string): Promise<void> {
-    const val = Number(rawValue);
-    if (Number.isFinite(val)) await this.camera.setZoom(val);
   }
 
   async captureLabelOcr(): Promise<void> {
@@ -87,21 +78,12 @@ export class AisrpCameraStageComponent implements OnDestroy {
       this.stageMessage.set('Karede okunabilir etiket veya görüntü tespit edilemedi.');
       return;
     }
-    const result = await this.processCameraObservation(evidence.text, evidence.imageDataUrl);
+    const result = await this.cameraObservation.resolve(evidence.text, evidence.imageDataUrl);
     this.stageMessage.set(result?.status === 'exact_match'
       ? `Etiket doğrulandı: ${result.candidate?.productCode ?? result.matchedProductId ?? 'stok eşleşmesi'}`
       : result?.status === 'ambiguous_match'
         ? 'Etiket okundu ancak eşleşme belirsiz. Stok otomatik eklenmedi; onay gerekiyor.'
         : 'Etiketten güvenilir stok eşleşmesi bulunamadı. Hiçbir stok eklenmedi.');
-  }
-
-  private async processCameraObservation(text: string, imageDataUrl: string) {
-    if (imageDataUrl) {
-      const aiLabel = await this.multimodalVision.readAndVerify({ text, imageDataUrl });
-      if (aiLabel) return this.platform.analyzeLabelText(aiLabel, 'label').resolution;
-    }
-    if (text.trim()) return this.platform.analyzeLabelText(text, 'ocr').resolution;
-    return null;
   }
 
   async onImageFilesSelected(event: Event): Promise<void> {
