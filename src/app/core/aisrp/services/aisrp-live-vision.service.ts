@@ -12,7 +12,7 @@ export class AisrpLiveVisionService implements OnDestroy {
   private stableCount = 0;
   private emitted = '';
   private emptyCount = 0;
-  private emptyFrameEmitted = false;
+  private emptyFrameCount = 0;
   private templateProvider: (() => AisrpLabelTemplateId) | null = null;
 
   constructor(private readonly camera: AisrpCameraService) {}
@@ -38,7 +38,7 @@ export class AisrpLiveVisionService implements OnDestroy {
     this.stableCount = 0;
     this.emitted = '';
     this.emptyCount = 0;
-    this.emptyFrameEmitted = false;
+    this.emptyFrameCount = 0;
   }
 
   ngOnDestroy(): void { this.stop(); }
@@ -55,20 +55,19 @@ export class AisrpLiveVisionService implements OnDestroy {
           this.candidate = '';
           this.stableCount = 0;
           this.emitted = '';
-          if (!this.emptyFrameEmitted && evidence.imageDataUrl) {
-            this.emptyFrameEmitted = true;
-            this.callback?.('', evidence.imageDataUrl);
+          if (evidence.imageDataUrl && (this.emptyCount === 2 || this.emptyCount % 6 === 0)) {
+            await this.callback?.('', evidence.imageDataUrl);
           }
         }
         return;
       }
       this.emptyCount = 0;
-      this.emptyFrameEmitted = false;
+      this.emptyFrameCount = 0;
       if (signature === this.candidate) this.stableCount++;
       else { this.candidate = signature; this.stableCount = 1; }
       if (this.stableCount >= 2 && signature !== this.emitted) {
         this.emitted = signature;
-        this.callback?.(evidence.text, evidence.imageDataUrl);
+        await this.callback?.(evidence.text, evidence.imageDataUrl);
       }
     } catch {
       this.candidate = '';
