@@ -1,6 +1,6 @@
 # Dependency Catalog
 
-- **Confirmed Static File Edges:** 1779
+- **Confirmed Static File Edges:** 1782
 - **Runtime Dynamic Edges:** 9
 - **Circular Dependencies:** 0
 - **Layer Boundary Violations:** 0

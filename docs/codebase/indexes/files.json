@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T07:43:14.686Z",
-    "git_commit": "104ce3d",
+    "generated_at": "2026-12-15T08:28:24.090Z",
+    "git_commit": "576a72c",
     "mode": "incremental",
-    "duration_ms": 226,
+    "duration_ms": 276,
     "cache_hits": 904,
-    "reparsed_files": 1,
+    "reparsed_files": 2,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1136,
-    "total_indexed": 905,
+    "total_discovered": 1137,
+    "total_indexed": 906,
     "total_excluded": 170,
     "total_unindexed": 66,
     "by_language": {
@@ -25,7 +25,7 @@
       "javascript": 15,
       "css": 3,
       "html": 241,
-      "typescript": 540
+      "typescript": 541
     }
   },
   "files": [
@@ -3260,22 +3260,48 @@
       ]
     },
     {
+      "path": "src/app/core/auth/auth-db.utils.ts",
+      "name": "auth-db.utils.ts",
+      "directory": "src/app/core/auth",
+      "language": "typescript",
+      "module": "core/auth",
+      "layer": "utility",
+      "lines": 114,
+      "size_bytes": 5662,
+      "hash": "649da13886f5d596",
+      "exports": [
+        "LOCAL_SESSION_KEY",
+        "authenticateWithFirestoreDb",
+        "FirebaseAuthErrorLike",
+        "mapFirebaseAuthError",
+        "phoneToAccountEmail",
+        "hashSecretSha256",
+        "savePersistedSession",
+        "loadPersistedSession"
+      ],
+      "symbol_count": 8,
+      "dependencies": [
+        "src/app/models/auth.models.ts"
+      ]
+    },
+    {
       "path": "src/app/core/auth/auth.service.ts",
       "name": "auth.service.ts",
       "directory": "src/app/core/auth",
       "language": "typescript",
       "module": "core/auth",
       "layer": "service",
-      "lines": 209,
-      "size_bytes": 8655,
-      "hash": "08b4b65576868d1c",
+      "lines": 215,
+      "size_bytes": 11259,
+      "hash": "babe8aa5fa8cf625",
       "exports": [
         "AuthService"
       ],
-      "symbol_count": 22,
+      "symbol_count": 24,
       "dependencies": [
         "src/app/core/database/firebase.config.ts",
-        "src/app/models/auth.models.ts"
+        "src/app/models/auth.models.ts",
+        "src/app/core/auth/auth-db.utils.ts"
       ]
     },
     {
@@ -3285,13 +3311,14 @@
       "language": "typescript",
       "module": "core/auth",
       "layer": "test",
-      "lines": 31,
-      "size_bytes": 1600,
-      "hash": "b1856b794079a2a9",
+      "lines": 44,
+      "size_bytes": 2398,
+      "hash": "ca8e0281e95ca985",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
-        "src/app/models/auth.models.ts"
+        "src/app/models/auth.models.ts",
+        "src/app/core/auth/auth-db.utils.ts"
       ]
     },
     {
@@ -6009,9 +6036,9 @@
       "language": "html",
       "module": "features/auth",
       "layer": "ui-component",
-      "lines": 131,
-      "size_bytes": 9122,
-      "hash": "b633820eb1f37e47",
+      "lines": 145,
+      "size_bytes": 10687,
+      "hash": "27f44a4469ff2ae1",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -6023,13 +6050,13 @@
       "language": "typescript",
       "module": "features/auth",
       "layer": "ui-component",
-      "lines": 98,
-      "size_bytes": 3161,
-      "hash": "97b04746eb074bfb",
+      "lines": 100,
+      "size_bytes": 3503,
+      "hash": "e1c9d78768259317",
       "exports": [
         "AuthGateComponent"
       ],
-      "symbol_count": 20,
+      "symbol_count": 21,
       "dependencies": [
         "src/app/core/auth/auth.service.ts"
       ]
@@ -17230,9 +17257,9 @@
       "language": "json",
       "module": "root-config",
       "layer": "config",
-      "lines": 42,
-      "size_bytes": 1895,
-      "hash": "e7ea0a26db2bc2c8",
+      "lines": 43,
+      "size_bytes": 2248,
+      "hash": "f085bab9857151ed",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []

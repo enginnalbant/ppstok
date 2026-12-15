@@ -14,7 +14,7 @@ export class AuthGateComponent {
   readonly auth = inject(AuthService);
 
   readonly mode = signal<'login' | 'signup'>('login');
-  readonly method = signal<'phone' | 'email'>('phone');
+  readonly method = signal<'phone_pass' | 'phone_sms' | 'email'>('phone_pass');
   readonly displayName = signal('');
   readonly email = signal('');
   readonly password = signal('');
@@ -39,26 +39,28 @@ export class AuthGateComponent {
     this.tiltX.set(Number((-ny * 10).toFixed(2)));
   }
 
-  resetTilt(): void {
-    this.tiltX.set(0);
-    this.tiltY.set(0);
-  }
+  resetTilt(): void { this.tiltX.set(0); this.tiltY.set(0); }
 
-  setMode(m: 'login' | 'signup'): void {
-    this.mode.set(m);
-    this.auth.error.set(null);
-  }
+  setMode(m: 'login' | 'signup'): void { this.mode.set(m); this.auth.error.set(null); }
 
-  setMethod(m: 'phone' | 'email'): void {
+  setMethod(m: 'phone_pass' | 'phone_sms' | 'email'): void {
     this.method.set(m);
     this.auth.error.set(null);
-    if (m === 'email') this.auth.resetPhoneFlow();
+    if (m !== 'phone_sms') this.auth.resetPhoneFlow();
   }
 
   async onGoogleAuth(): Promise<void> {
     if (this.submitting()) return;
     this.submitting.set(true);
     try { await this.auth.signInWithGoogle(this.mode() === 'signup' ? this.displayName() : undefined); }
+    finally { this.submitting.set(false); }
+  }
+
+  async onPhonePassSubmit(ev: Event): Promise<void> {
+    ev.preventDefault();
+    if (this.submitting()) return;
+    this.submitting.set(true);
+    try { await this.auth.signInOrUpWithPhonePassword(this.phone(), this.password(), this.mode(), this.displayName()); }
     finally { this.submitting.set(false); }
   }
 

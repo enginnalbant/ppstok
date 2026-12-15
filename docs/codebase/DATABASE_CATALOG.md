@@ -2,7 +2,7 @@
 
 > **Provenance Note:** Uses Firebase Cloud Firestore (`src/app/core/database/db.service.ts`) and TypeScript domain models (`src/app/models/`). No InvenTree database tables or upstream InvenTree components exist in this repository.
 
-## Firestore Collections (5)
+## Firestore Collections (6)
 | Collection | Referenced In |
 |---|---|
 | `inventoryCounters` | `src/app/core/database/firestore-receipt-tx.utils.ts` |
@@ -10,6 +10,7 @@
 | `stockItems` | `src/app/core/database/firestore-receipt-tx.utils.ts` |
 | `stockReceipts` | `src/app/core/database/firestore-receipt-tx.utils.ts` |
 | `stoklar` | `src/app/core/database/firestore-receipt-tx.utils.ts` |
+| `users` | `src/app/core/auth/auth-db.utils.ts` |
 
 ## Domain Models (181)
 | Model | File | Lines |

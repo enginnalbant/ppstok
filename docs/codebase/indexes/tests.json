@@ -2,20 +2,21 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T07:43:14.686Z",
-    "git_commit": "104ce3d",
+    "generated_at": "2026-12-15T08:28:24.090Z",
+    "git_commit": "576a72c",
     "mode": "incremental",
-    "duration_ms": 226,
+    "duration_ms": 276,
     "cache_hits": 904,
-    "reparsed_files": 1,
+    "reparsed_files": 2,
     "analysis_status": "complete"
   },
   "summary": {
     "total_test_files": 44,
-    "total_test_cases": 205
+    "total_test_cases": 206
   },
   "tested_modules": [
     "core/aisrp",
+    "core/auth",
     "core/domain",
     "core/import-export",
     "core/outbox",
@@ -37,7 +38,6 @@
   ],
   "untested_modules": [
     "core/AGENTS.md",
-    "core/auth",
     "core/charts",
     "core/database",
     "core/pdf",
@@ -548,18 +548,24 @@
       "cases": [
         {
           "name": "normalizePhoneE164 normalizes Turkish and international phone numbers",
-          "line": 5
+          "line": 6
         },
         {
           "name": "buildUserDbRecord builds least-privilege user DB records for Google, Phone, and Guest",
-          "line": 13
+          "line": 14
+        },
+        {
+          "name": "auth-db.utils maps Firebase errors, generates phone account email, and hashes secrets deterministically",
+          "line": 33
         }
       ],
       "tested_files": [
-        "src/app/models/auth.models.ts"
+        "src/app/models/auth.models.ts",
+        "src/app/core/auth/auth-db.utils.ts"
       ],
       "tested_modules": [
-        "models"
+        "models",
+        "core/auth"
       ]
     },
     {

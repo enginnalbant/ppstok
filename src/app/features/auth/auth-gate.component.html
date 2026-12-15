@@ -59,21 +59,35 @@
         <span>{{ mode() === 'signup' ? 'Google ile Hesap Oluştur' : 'Google ile Giriş Yap' }}</span>
       </button>
 
-      <!-- Method Switcher: Phone / Email -->
+      <!-- Method Switcher: Phone+Password / Phone SMS / Email -->
       <div class="flex items-center gap-2 text-[11px] text-slate-400">
         <div class="h-px flex-1 bg-white/10"></div>
-        <button type="button" (click)="setMethod('phone')" [class]="method() === 'phone' ? 'text-orange-400 font-semibold' : 'hover:text-slate-200'" class="cursor-pointer">Telefon (SMS)</button>
+        <button type="button" (click)="setMethod('phone_pass')" [class]="method() === 'phone_pass' ? 'text-orange-400 font-semibold' : 'hover:text-slate-200'" class="cursor-pointer">Telefon + Şifre</button>
+        <span>·</span>
+        <button type="button" (click)="setMethod('phone_sms')" [class]="method() === 'phone_sms' ? 'text-orange-400 font-semibold' : 'hover:text-slate-200'" class="cursor-pointer">SMS Kodu</button>
         <span>·</span>
         <button type="button" (click)="setMethod('email')" [class]="method() === 'email' ? 'text-orange-400 font-semibold' : 'hover:text-slate-200'" class="cursor-pointer">E-posta</button>
         <div class="h-px flex-1 bg-white/10"></div>
       </div>
 
-      <!-- Phone OTP Form -->
-      @if (method() === 'phone') {
+      @if (method() === 'phone_pass') {
+        <form (submit)="onPhonePassSubmit($event)" class="space-y-3">
+          <input type="tel" autocomplete="tel" required [ngModel]="phone()" (ngModelChange)="phone.set($event)" name="phonePass"
+                 class="w-full rounded-xl border border-white/15 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-orange-400 focus:outline-none"
+                 placeholder="Telefon: 05XX XXX XX XX" />
+          <input type="password" autocomplete="current-password" required [ngModel]="password()" (ngModelChange)="password.set($event)" name="phoneSecret"
+                 class="w-full rounded-xl border border-white/15 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-orange-400 focus:outline-none"
+                 placeholder="Şifre (en az 6 karakter)" />
+          <button type="submit" [disabled]="submitting()"
+                  class="w-full rounded-xl bg-gradient-to-r from-orange-500 to-rose-500 hover:from-orange-400 hover:to-rose-400 disabled:opacity-50 px-4 py-2.5 text-sm font-semibold text-white shadow-lg cursor-pointer">
+            {{ submitting() ? 'İşleniyor...' : (mode() === 'signup' ? 'Telefon ile Hesap Oluştur' : 'Telefon ile Giriş Yap') }}
+          </button>
+        </form>
+      } @else if (method() === 'phone_sms') {
         <form (submit)="onPhoneSubmit($event)" class="space-y-3.5">
           @if (auth.phoneStep() === 'input') {
             <div class="space-y-1">
-              <label class="block text-[11px] font-medium text-slate-300" for="auth-phone">Telefon Numarası</label>
+              <label class="block text-[11px] font-medium text-slate-300" for="auth-phone">Telefon Numarası (SMS OTP)</label>
               <input id="auth-phone" type="tel" autocomplete="tel" required
                      [ngModel]="phone()" (ngModelChange)="phone.set($event)" name="phone"
                      class="w-full rounded-xl border border-white/15 bg-slate-950/70 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-orange-400 focus:outline-none"

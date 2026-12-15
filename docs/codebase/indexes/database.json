@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T07:43:14.686Z",
-    "git_commit": "104ce3d",
+    "generated_at": "2026-12-15T08:28:24.090Z",
+    "git_commit": "576a72c",
     "mode": "incremental",
-    "duration_ms": 226,
+    "duration_ms": 276,
     "cache_hits": 904,
-    "reparsed_files": 1,
+    "reparsed_files": 2,
     "analysis_status": "complete"
   },
   "database_technology": "Firebase Cloud Firestore (NoSQL document store)",
@@ -41,6 +41,12 @@
       "name": "stoklar",
       "referenced_in": [
         "src/app/core/database/firestore-receipt-tx.utils.ts"
+      ]
+    },
+    {
+      "name": "users",
+      "referenced_in": [
+        "src/app/core/auth/auth-db.utils.ts"
       ]
     }
   ],

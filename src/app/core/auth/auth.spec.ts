@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { buildUserDbRecord, hasRolePermission, normalizePhoneE164 } from '../../models/auth.models';
+import { hashSecretSha256, mapFirebaseAuthError, phoneToAccountEmail } from './auth-db.utils';
 
 test('normalizePhoneE164 normalizes Turkish and international phone numbers', () => {
   assert.equal(normalizePhoneE164('0532 123 45 67'), '+905321234567');
@@ -27,4 +28,16 @@ test('buildUserDbRecord builds least-privilege user DB records for Google, Phone
   assert.equal(guest.role, 'viewer');
   assert.equal(hasRolePermission(guest.role, 'inventory:read'), true);
   assert.equal(hasRolePermission(guest.role, 'inventory:write'), false);
+});
+
+test('auth-db.utils maps Firebase errors, generates phone account email, and hashes secrets deterministically', async () => {
+  assert.equal(phoneToAccountEmail('0532 123 45 67'), 'tel_905321234567@phone.ppstok.local');
+  assert.ok(mapFirebaseAuthError({ code: 'auth/unauthorized-domain' }, 'google').includes('Authorized domains'));
+  assert.ok(mapFirebaseAuthError({ code: 'auth/billing-not-enabled' }, 'phone').includes('Telefon + Şifre'));
+  const h1 = await hashSecretSha256('sifre123', 'uid-1');
+  const h2 = await hashSecretSha256('sifre123', 'uid-1');
+  const h3 = await hashSecretSha256('baska', 'uid-1');
+  assert.equal(h1.length, 64);
+  assert.equal(h1, h2);
+  assert.notEqual(h1, h3);
 });

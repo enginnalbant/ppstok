@@ -7,7 +7,7 @@
 | `ci-cd` | 2 | 0 | 0 | 0 | 0 |
 | `core/AGENTS.md` | 1 | 0 | 0 | 0 | 0 |
 | `core/aisrp` | 47 | 4 | 0 | 35 | 6 |
-| `core/auth` | 2 | 1 | 0 | 0 | 1 |
+| `core/auth` | 3 | 1 | 0 | 1 | 1 |
 | `core/charts` | 1 | 0 | 0 | 1 | 0 |
 | `core/database` | 7 | 0 | 0 | 0 | 0 |
 | `core/domain` | 28 | 0 | 0 | 23 | 5 |
