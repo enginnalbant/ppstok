@@ -1,50 +1,74 @@
-<div class="rounded-2xl border border-slate-200/80 bg-white shadow-2xs overflow-hidden flex flex-col">
-  <div class="relative bg-slate-950 aspect-[16/9] max-h-[300px] w-full overflow-hidden flex items-center justify-center">
+<div class="rounded-2xl border border-slate-200/80 bg-white shadow-sm overflow-hidden flex flex-col">
+  <div class="relative bg-slate-950 aspect-[16/10] max-h-[340px] w-full overflow-hidden flex items-center justify-center">
     <video #scannerVideo playsinline muted autoplay
            [class.opacity-100]="camera.isActive()" [class.opacity-0]="!camera.isActive()"
            class="w-full h-full object-cover transition-opacity duration-200"></video>
 
-    <div class="pointer-events-none absolute inset-0 flex items-center justify-center p-5">
-      <div class="relative w-[86%] max-w-md h-[78%] rounded-xl border border-white/25 flex flex-col justify-between p-1.5">
-        <span class="absolute -top-0.5 -left-0.5 w-5 h-5 border-t-2 border-l-2 border-emerald-400 rounded-tl-lg"></span>
-        <span class="absolute -top-0.5 -right-0.5 w-5 h-5 border-t-2 border-r-2 border-emerald-400 rounded-tr-lg"></span>
-        <span class="absolute -bottom-0.5 -left-0.5 w-5 h-5 border-b-2 border-l-2 border-emerald-400 rounded-bl-lg"></span>
-        <span class="absolute -bottom-0.5 -right-0.5 w-5 h-5 border-b-2 border-r-2 border-emerald-400 rounded-br-lg"></span>
-        <div class="h-[20%] border border-dashed border-sky-300/60 rounded flex items-center justify-center text-[9px] font-mono uppercase tracking-wider text-sky-200/80">1. STOK KODU</div>
-        <div class="h-[28%] border border-dashed border-amber-300/60 rounded flex items-center justify-center text-[9px] font-mono uppercase tracking-wider text-amber-200/80">2. ÜRÜN ADI</div>
-        <div class="h-[46%] border border-dashed border-emerald-300/60 rounded flex items-center justify-center text-[9px] font-mono uppercase tracking-wider text-emerald-200/80">3. BARKOD</div>
-      </div>
-    </div>
-
-    @if (!camera.isActive()) {
-      <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-950/75 text-center px-4">
-        <div class="w-12 h-12 rounded-2xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 flex items-center justify-center">
-          <mat-icon class="!text-[24px] !w-6 !h-6">qr_code_scanner</mat-icon>
+    <!-- Top Live Scene Understanding & Mode HUD -->
+    @if (camera.isActive()) {
+      <div class="absolute top-2.5 inset-x-3 z-10 flex items-center justify-between gap-2 text-[10.5px]">
+        <div class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-slate-950/80 backdrop-blur-md border border-white/15 text-slate-100">
+          <span class="w-2 h-2 rounded-full" [class]="orchestrator.sceneUnderstanding().readinessScore >= 85 ? 'bg-emerald-400' : orchestrator.sceneUnderstanding().readinessScore >= 60 ? 'bg-amber-400' : 'bg-sky-400 animate-pulse'"></span>
+          <span class="font-semibold">{{ orchestrator.sceneUnderstanding().sceneLabelTr }}</span>
+          <span class="text-slate-400 font-mono">· %{{ orchestrator.sceneUnderstanding().readinessScore }}</span>
         </div>
-        <div>
-          <p class="text-xs font-semibold text-white">BarcoPro Akıllı Kamera & AI Gözlemci</p>
-          <p class="text-[11px] text-slate-400 mt-0.5">Etiketi 3 bölgeye (Stok Kodu · Ürün Adı · Barkod) hizalayın</p>
-        </div>
-        <button type="button" (click)="toggleCamera()" [disabled]="camera.isInitializing()"
-                class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer transition-colors">
-          <mat-icon class="!text-[16px] !w-4 !h-4">videocam</mat-icon>
-          <span>{{ camera.isInitializing() ? 'Başlatılıyor...' : 'Kamerayı Başlat' }}</span>
+        <button type="button" (click)="platform.setMode(platform.session().mode === 'single' ? 'sequential' : 'single')"
+                class="px-2.5 py-1 rounded-full bg-indigo-600/90 hover:bg-indigo-500 text-white font-semibold tracking-wide cursor-pointer shadow">
+          {{ platform.session().mode === 'single' ? 'TEKLİ MOD' : 'SIRALI MOD' }}
         </button>
       </div>
     }
 
-    <div class="absolute bottom-2.5 inset-x-3 flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-950/80 backdrop-blur-xs border border-white/10 text-[11px] text-slate-200">
+    <!-- Interactive 3-Zone Smart Reticle showing live detected values -->
+    <div class="pointer-events-none absolute inset-0 flex items-center justify-center p-6 pt-10 pb-11">
+      <div class="relative w-[88%] max-w-md h-full rounded-xl border flex flex-col justify-between p-1.5 transition-colors"
+           [class]="orchestrator.singleLockedProduct() ? 'border-emerald-400 bg-emerald-500/10' : 'border-white/25'">
+        <span class="absolute -top-0.5 -left-0.5 w-5 h-5 border-t-2 border-l-2 border-emerald-400 rounded-tl-lg"></span><span class="absolute -top-0.5 -right-0.5 w-5 h-5 border-t-2 border-r-2 border-emerald-400 rounded-tr-lg"></span>
+        <span class="absolute -bottom-0.5 -left-0.5 w-5 h-5 border-b-2 border-l-2 border-emerald-400 rounded-bl-lg"></span><span class="absolute -bottom-0.5 -right-0.5 w-5 h-5 border-b-2 border-r-2 border-emerald-400 rounded-br-lg"></span>
+        <div class="h-[22%] border border-dashed border-sky-300/70 rounded px-2 flex items-center justify-between text-[9.5px] font-mono text-sky-200 bg-slate-950/35"><span>1. STOK KODU</span><strong class="text-white truncate max-w-[60%]">{{ orchestrator.sceneUnderstanding().detectedTargets.stockCode ?? 'Aranıyor...' }}</strong></div>
+        <div class="h-[28%] border border-dashed border-amber-300/70 rounded px-2 flex items-center justify-between text-[9.5px] font-mono text-amber-200 bg-slate-950/35"><span>2. ÜRÜN ADI</span><strong class="text-white truncate max-w-[65%]">{{ orchestrator.sceneUnderstanding().detectedTargets.productName ?? 'Aranıyor...' }}</strong></div>
+        <div class="h-[42%] border border-dashed border-emerald-300/70 rounded px-2 flex items-center justify-between text-[9.5px] font-mono text-emerald-200 bg-slate-950/35"><span>3. BARKOD / QR</span><strong class="text-white truncate max-w-[55%]">{{ orchestrator.sceneUnderstanding().detectedTargets.validBarcode ?? 'Hazır' }}</strong></div>
+      </div>
+    </div>
+
+    <!-- Single-Scan Lock Overlay or Sequential Toast -->
+    @if (orchestrator.singleLockedProduct(); as locked) {
+      <div class="absolute bottom-11 inset-x-4 z-20 rounded-xl bg-emerald-600/95 backdrop-blur-md text-white px-3.5 py-2 flex items-center justify-between gap-2 shadow-lg text-xs">
+        <div class="truncate"><strong>Kilitlendi:</strong> {{ locked.productCode }} · {{ locked.productName }}</div>
+        <button type="button" (click)="orchestrator.unlockSingleScan()" class="px-2.5 py-1 rounded-lg bg-white text-emerald-800 font-bold text-[11px] shrink-0 cursor-pointer">Yeni Tarama</button>
+      </div>
+    } @else if (orchestrator.sequentialToast(); as toast) {
+      <div class="absolute bottom-11 inset-x-4 z-20 rounded-xl bg-indigo-600/95 backdrop-blur-md text-white px-3.5 py-1.5 flex items-center justify-between gap-2 shadow-lg text-xs">
+        <span class="truncate font-semibold">{{ toast }}</span>
+        <button type="button" (click)="orchestrator.sequentialToast.set(null)" class="text-white/80 hover:text-white cursor-pointer">✕</button>
+      </div>
+    }
+
+    @if (!camera.isActive()) {
+      <div class="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-slate-950/80 text-center px-4">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-indigo-500/25 border border-emerald-400/40 text-emerald-300 flex items-center justify-center">
+          <mat-icon class="!text-[24px] !w-6 !h-6">center_focus_strong</mat-icon>
+        </div>
+        <div>
+          <p class="text-xs font-bold text-white">AI · OCR · Akıllı Kamera Sahnesi</p>
+          <p class="text-[11px] text-slate-400 mt-0.5">Stok kodu, ürün adı ve barkodu anlık olarak birlikte görür ve çapraz doğrular</p>
+        </div>
+        <button type="button" (click)="toggleCamera()" [disabled]="camera.isInitializing()"
+                class="px-4 py-2 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white text-xs font-semibold flex items-center gap-1.5 cursor-pointer shadow-lg">
+          <mat-icon class="!text-[16px] !w-4 !h-4">videocam</mat-icon>
+          <span>{{ camera.isInitializing() ? 'Başlatılıyor...' : 'Akıllı Kamerayı Başlat' }}</span>
+        </button>
+      </div>
+    }
+
+    <div class="absolute bottom-2 inset-x-3 flex flex-wrap items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-950/85 backdrop-blur-md border border-white/10 text-[11px] text-slate-200">
       <div class="flex items-center gap-1.5 min-w-0">
-        <span class="w-2 h-2 rounded-full shrink-0" [class]="camera.isActive() ? 'bg-emerald-400 animate-pulse' : 'bg-slate-500'"></span>
-        <span class="truncate">{{ orchestrator.isObservingFrame() ? 'AI etiket bölgelerini okuyor...' : 'BarcoPro 3-Bölge · Çapraz Doğrulama Aktif' }}</span>
+        <span class="w-2 h-2 rounded-full shrink-0" [class]="orchestrator.isObservingFrame() ? 'bg-indigo-400 animate-ping' : camera.isActive() ? 'bg-emerald-400' : 'bg-slate-500'"></span>
+        <span class="truncate">{{ orchestrator.isObservingFrame() ? 'AI + OCR görüntüyü analiz ediyor...' : orchestrator.sceneUnderstanding().guidanceTr }}</span>
       </div>
       <div class="flex items-center gap-2 font-mono tabular-nums text-[10.5px] text-emerald-300 shrink-0">
         <span>{{ camera.activeFps() }} FPS</span>
-        <span>·</span>
-        <span>{{ camera.lastInitDurationMs() }} ms</span>
-        @if (qualityBadge(); as qb) {
-          <span class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200">{{ qb }}</span>
-        }
+        @if (qualityBadge(); as qb) { <span class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200">{{ qb }}</span> }
       </div>
     </div>
   </div>

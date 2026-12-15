@@ -1,0 +1,78 @@
+<div class="rounded-2xl border border-slate-200/80 bg-white shadow-2xs overflow-hidden">
+  <div class="px-4 py-2.5 border-b border-slate-100 bg-slate-50/70 flex flex-wrap items-center justify-between gap-2">
+    <div class="flex items-center gap-2">
+      <mat-icon class="!text-[18px] !w-4.5 !h-4.5 text-indigo-600">account_tree</mat-icon>
+      <span class="text-xs font-bold text-slate-800">Canlı AI · OCR · Kamera İş Akışı</span>
+    </div>
+    <div class="inline-flex rounded-xl bg-slate-200/70 p-0.5 text-[11px] font-semibold">
+      <button type="button" (click)="activeTab.set('pipeline')" [class]="activeTab() === 'pipeline' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600'" class="px-2.5 py-1 rounded-lg cursor-pointer">7 Aşama Canlı</button>
+      <button type="button" (click)="activeTab.set('comparison')" [class]="activeTab() === 'comparison' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600'" class="px-2.5 py-1 rounded-lg cursor-pointer">AI Karşılaştırma</button>
+      <button type="button" (click)="activeTab.set('architecture')" [class]="activeTab() === 'architecture' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-600'" class="px-2.5 py-1 rounded-lg cursor-pointer">Çalışma Mantığı</button>
+    </div>
+  </div>
+
+  <div class="p-3.5">
+    @if (activeTab() === 'pipeline') {
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2">
+        @for (st of orchestrator.pipelineStages(); track st.id) {
+          <div class="rounded-xl border p-2.5 text-[11px] transition-all" [class]="stageTone(st.state)">
+            <div class="flex items-center justify-between gap-1 font-bold">
+              <span>{{ st.step }}. {{ st.titleTr }}</span>
+              <span class="text-[9px] uppercase opacity-75">{{ st.state }}</span>
+            </div>
+            <div class="text-[10px] opacity-75 mt-0.5">{{ st.methodTr }}</div>
+            <div class="text-[10.5px] font-medium mt-1 truncate" [title]="st.detailTr">{{ st.detailTr }}</div>
+          </div>
+        }
+      </div>
+    } @else if (activeTab() === 'comparison') {
+      @if (orchestrator.comparisonReport(); as rep) {
+        <div class="space-y-2.5 text-xs">
+          <div class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2">
+            <div class="font-semibold text-slate-800">{{ rep.winnerSummaryTr }}</div>
+            <div class="text-[11px] text-slate-500 mt-0.5">{{ rep.decisionRuleTr }}</div>
+          </div>
+          @if (rep.rows.length > 0) {
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-[11px]">
+                <thead class="text-slate-500 border-b border-slate-200">
+                  <tr><th class="py-1.5 pr-2">Stok</th><th class="px-1.5">Kod</th><th class="px-1.5">Barkod</th><th class="px-1.5">Ad</th><th class="px-1.5">Nitelik</th><th class="px-1.5">Toplam</th><th class="pl-2">İşlem</th></tr>
+                </thead>
+                <tbody>
+                  @for (r of rep.rows; track r.product.id) {
+                    <tr class="border-b border-slate-100">
+                      <td class="py-1.5 pr-2 font-medium text-slate-800">{{ r.product.productCode }} <span class="text-slate-500 font-normal">· {{ r.product.productName }}</span></td>
+                      <td class="px-1.5 font-mono">%{{ r.codeScore }}</td>
+                      <td class="px-1.5 font-mono">%{{ r.barcodeScore }}</td>
+                      <td class="px-1.5 font-mono">%{{ r.nameScore }}</td>
+                      <td class="px-1.5 font-mono">%{{ r.attributeScore }}</td>
+                      <td class="px-1.5 font-mono font-bold text-indigo-700">%{{ r.totalScore }}</td>
+                      <td class="pl-2"><button type="button" (click)="confirm(r.product)" class="px-2 py-0.5 rounded-lg bg-emerald-600 text-white text-[10px] font-semibold cursor-pointer">Seç</button></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            </div>
+          }
+        </div>
+      } @else {
+        <div class="text-xs text-slate-500 py-3 text-center">Kamera veya OCR taraması yapıldığında 5 eksenli AI karşılaştırma tablosu burada görünür.</div>
+      }
+    } @else {
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-2.5 text-[11px] text-slate-700">
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-1">
+          <div class="font-bold text-slate-900">1. Sahne & Etiket Algılama</div>
+          <p>Kamera bulanıklığı (Laplacian) ve ışığı ölçer. BarcoPro çerçevesi yakalanırsa <strong>Üst=Kod, Orta=Ad, Alt=Barkod</strong> olarak ayırır; yoksa tam-kare Otsu + 90° döndürme yedeğine geçer.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-1">
+          <div class="font-bold text-slate-900">2. AI 5-Eksen Çapraz Doğrulama</div>
+          <p>Barkod + OCR Kod + Ürün Adı + Teknik Ölçüler (M8x30, Ø50 vb.) + Katalog Ailesi birlikte puanlanır. Çakışan veya düşük güvenli okumalarda <strong>asla rastgele stok çekilmez</strong>.</p>
+        </div>
+        <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-3 space-y-1">
+          <div class="font-bold text-slate-900">3. Tekli vs Sıralı Akıllı Mod</div>
+          <p><strong>Tekli Mod:</strong> Doğrulanan üründe kareyi otomatik kilitler. <strong>Sıralı Mod:</strong> Aynı üründe 3.5 sn tekrar korumasıyla sürekli tarar, yeni etikette anında +1 ekler.</p>
+        </div>
+      </div>
+    }
+  </div>
+</div>

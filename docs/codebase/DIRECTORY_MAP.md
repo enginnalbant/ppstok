@@ -9,7 +9,7 @@
 | `.kiro/steering` | 1 |
 | `docs` | 1 |
 | `docs/ai-bi` | 1 |
-| `docs/aisrp` | 2 |
+| `docs/aisrp` | 3 |
 | `docs/aisrp/catalog` | 1 |
 | `docs/product-intelligence` | 11 |
 | `rust` | 1 |
@@ -49,12 +49,12 @@
 | `src/app/core/aisrp/graph` | 1 |
 | `src/app/core/aisrp/identity` | 3 |
 | `src/app/core/aisrp/indexing` | 2 |
-| `src/app/core/aisrp/intelligence` | 2 |
+| `src/app/core/aisrp/intelligence` | 3 |
 | `src/app/core/aisrp/recognition` | 7 |
 | `src/app/core/aisrp/services` | 4 |
 | `src/app/core/aisrp/sessions` | 3 |
-| `src/app/core/aisrp/tests` | 4 |
-| `src/app/core/aisrp/vision` | 4 |
+| `src/app/core/aisrp/tests` | 5 |
+| `src/app/core/aisrp/vision` | 5 |
 | `src/app/core/charts` | 1 |
 | `src/app/core/database` | 7 |
 | `src/app/core/domain` | 11 |
@@ -73,7 +73,7 @@
 | `src/app/features/ai-assistant/engines` | 19 |
 | `src/app/features/ai-assistant/services` | 4 |
 | `src/app/features/aisrp` | 1 |
-| `src/app/features/aisrp/components` | 14 |
+| `src/app/features/aisrp/components` | 16 |
 | `src/app/features/cari` | 1 |
 | `src/app/features/cari/components` | 36 |
 | `src/app/features/cari/logic` | 6 |

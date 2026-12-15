@@ -3,7 +3,7 @@
 ```mermaid
 flowchart LR
   features_inventory["features/inventory"] -->|32| core_state["core/state"]
-  core_aisrp["core/aisrp"] -->|24| models["models"]
+  core_aisrp["core/aisrp"] -->|27| models["models"]
   core_domain["core/domain"] -->|24| models["models"]
   features_orders["features/orders"] -->|18| core_domain["core/domain"]
   features_shell["features/shell"] -->|18| core_state["core/state"]
@@ -13,11 +13,11 @@ flowchart LR
   features_purchasing["features/purchasing"] -->|13| core_state["core/state"]
   features_orders["features/orders"] -->|12| core_state["core/state"]
   features_dashboard["features/dashboard"] -->|11| core_state["core/state"]
+  features_aisrp["features/aisrp"] -->|10| core_aisrp["core/aisrp"]
   features_inventory["features/inventory"] -->|10| core_import_export["core/import-export"]
   features_cari["features/cari"] -->|9| core_domain["core/domain"]
   core_database["core/database"] -->|8| models["models"]
   core_domain["core/domain"] -->|8| core_wasm["core/wasm"]
-  features_aisrp["features/aisrp"] -->|8| core_aisrp["core/aisrp"]
   features_fason["features/fason"] -->|8| core_state["core/state"]
   features_islerim["features/islerim"] -->|7| core_state["core/state"]
   features_mal_kabul["features/mal-kabul"] -->|6| core_state["core/state"]

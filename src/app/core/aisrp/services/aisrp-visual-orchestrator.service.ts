@@ -10,6 +10,13 @@ import {
 } from '../recognition/visual-stock-matcher.utils';
 import { BARCOPRO_LABEL_TEMPLATE } from '../vision/barcopro-label-layout.utils';
 import type { OcrPreprocessFilter } from '../vision/ocr-preprocessor.utils';
+import { classifyCameraScene, type SceneUnderstanding } from '../vision/scene-classifier.utils';
+import {
+  buildAiComparisonReport,
+  buildLivePipelineStages,
+  type AiComparisonReport,
+  type PipelineStageStatus,
+} from '../intelligence/ai-evidence-comparator.utils';
 import type { StokKarti } from '../../../models';
 
 export type CameraScanMode = 'auto_smart' | 'barcode_fast' | 'label_ocr' | 'deep_ai_inspect';
@@ -28,6 +35,8 @@ export class AisrpVisualOrchestratorService {
   readonly isObservingFrame = signal(false);
   readonly lastObservation = signal<VisualLabelObservation | null>(null);
   readonly lastVisualMatch = signal<VisualMatchResult | null>(null);
+  readonly singleLockedProduct = signal<StokKarti | null>(null);
+  readonly sequentialToast = signal<string | null>(null);
   readonly activeTemplate = BARCOPRO_LABEL_TEMPLATE;
 
   private observerTimer: ReturnType<typeof setInterval> | null = null;
@@ -46,6 +55,35 @@ export class AisrpVisualOrchestratorService {
     return map;
   });
 
+  readonly sceneUnderstanding = computed<SceneUnderstanding>(() => {
+    const obs = this.lastObservation();
+    return classifyCameraScene({
+      quality: this.camera.lastQualityReport(),
+      layoutDetected: obs?.layoutDetected,
+      codeText: obs?.codeText,
+      nameText: obs?.nameText,
+      barcodeValue: obs?.barcodeValue,
+      rawFrameText: obs?.rawFrameText,
+    });
+  });
+
+  readonly comparisonReport = computed<AiComparisonReport | null>(() => {
+    const obs = this.lastObservation();
+    const match = this.lastVisualMatch();
+    return obs && match ? buildAiComparisonReport(obs, match) : null;
+  });
+
+  readonly pipelineStages = computed<PipelineStageStatus[]>(() =>
+    buildLivePipelineStages({
+      cameraActive: this.camera.isActive(),
+      isBlurry: Boolean(this.camera.lastQualityReport()?.isBlurry),
+      isObserving: this.isObservingFrame(),
+      obs: this.lastObservation(),
+      match: this.lastVisualMatch(),
+      sessionMode: this.platform.session().mode,
+    })
+  );
+
   setScanMode(mode: CameraScanMode): void {
     this.scanMode.set(mode);
     this.aiObserverEnabled.set(mode !== 'barcode_fast');
@@ -58,6 +96,13 @@ export class AisrpVisualOrchestratorService {
     this.camera.setFrameFrozen(next);
   }
 
+  unlockSingleScan(): void {
+    this.singleLockedProduct.set(null);
+    this.lastVisualMatch.set(null);
+    this.lastAutoKey = '';
+    if (this.isFrozen()) this.toggleFreeze();
+  }
+
   cycleRotation(): void {
     const order: readonly (0 | 90 | 180 | 270)[] = [0, 90, 180, 270];
     this.rotationDeg.set(order[(order.indexOf(this.rotationDeg()) + 1) % order.length]);
@@ -67,24 +112,24 @@ export class AisrpVisualOrchestratorService {
     this.stopLiveObserver();
     if (typeof setInterval === 'undefined') return;
     this.observerTimer = setInterval(() => {
-      if (!this.aiObserverEnabled() || this.scanMode() === 'barcode_fast' || !this.camera.isActive() || this.isObservingFrame() || this.isFrozen()) return;
-      const q = this.camera.lastQualityReport();
-      if (q?.isBlurry) return;
+      if (!this.aiObserverEnabled() || this.scanMode() === 'barcode_fast' || !this.camera.isActive() || this.isObservingFrame() || this.isFrozen() || this.singleLockedProduct()) return;
+      if (this.camera.lastQualityReport()?.isBlurry) return;
       void this.observeLiveFrame(undefined, false);
-    }, 1800);
+    }, 1600);
   }
 
   stopLiveObserver(): void {
     if (this.observerTimer) { clearInterval(this.observerTimer); this.observerTimer = null; }
+    this.singleLockedProduct.set(null);
     if (this.isFrozen()) { this.isFrozen.set(false); this.camera.setFrameFrozen(false); }
   }
 
   handleCameraBarcode(ev: CameraDetectionEvent): void {
+    if (this.singleLockedProduct()) return;
     const obs: VisualLabelObservation = { barcodeValue: ev.rawValue, passUsed: 'barcode_only', timestampMs: Date.now() };
     const match = this.evaluateObservation(obs);
     if (match.autoSelectAllowed && match.selected) {
-      const channel = ev.symbology === 'QR_CODE' ? 'qr' : 'barcode';
-      this.platform.processInput(channel, match.selected.productCode, { format: ev.symbology, decodeDurationMs: ev.decodeDurationMs });
+      this.dispatchIfVerified(match, obs, ev.symbology === 'QR_CODE' ? 'qr' : 'barcode', ev.symbology, ev.decodeDurationMs);
     } else if (match.tier === 'no_match' && this.scanMode() !== 'barcode_fast') {
       void this.observeLiveFrame(ev.rawValue, false);
     }
@@ -92,27 +137,23 @@ export class AisrpVisualOrchestratorService {
 
   async observeLiveFrame(barcodeHint?: string, manual = true): Promise<VisualMatchResult | null> {
     if (!this.camera.isActive()) return null;
+    if (manual && this.singleLockedProduct()) this.unlockSingleScan();
     if (this.isObservingFrame()) {
       if (!manual) return null;
-      // Wait briefly for an in-flight background OCR pass instead of failing the manual click
       await new Promise(r => setTimeout(r, 350));
       if (this.isObservingFrame()) return this.lastVisualMatch();
     }
     this.isObservingFrame.set(true);
     try {
       const obs = await this.camera.captureLabelObservation({
-        barcodeValue: barcodeHint,
-        filter: this.ocrFilter(),
-        rotationDeg: this.rotationDeg(),
+        barcodeValue: barcodeHint, filter: this.ocrFilter(), rotationDeg: this.rotationDeg(),
         deepMode: manual || this.scanMode() === 'deep_ai_inspect',
       });
       if (!obs) return null;
       const match = this.evaluateObservation(obs);
-      this.dispatchIfVerified(match, obs);
+      this.dispatchIfVerified(match, obs, 'label');
       return match;
-    } finally {
-      this.isObservingFrame.set(false);
-    }
+    } finally { this.isObservingFrame.set(false); }
   }
 
   evaluateObservation(obs: VisualLabelObservation): VisualMatchResult {
@@ -120,8 +161,7 @@ export class AisrpVisualOrchestratorService {
     if (obs.ocrError) {
       const errRes: VisualMatchResult = {
         tier: 'no_match', selected: null, candidates: [], autoSelectAllowed: false, hasConflict: false,
-        extractedCode: null, extractedName: null, validBarcode: null,
-        explanation: `OCR motor hatası: ${obs.ocrError}`,
+        extractedCode: null, extractedName: null, validBarcode: null, explanation: `OCR motor hatası: ${obs.ocrError}`,
       };
       this.lastVisualMatch.set(errRes);
       return errRes;
@@ -135,6 +175,8 @@ export class AisrpVisualOrchestratorService {
     const obs = this.lastObservation();
     const rawKey = obs?.codeText ?? obs?.barcodeValue ?? obs?.nameText ?? product.productCode;
     this.platform.processInput('label', product.productCode);
+    if (this.platform.session().mode === 'single') this.singleLockedProduct.set(product);
+    else this.sequentialToast.set(`+1 Eklendi: ${product.productCode} · ${product.productName}`);
     if (learnAlias && rawKey && canonicalSku(rawKey) !== canonicalSku(product.productCode)) {
       const fb = this.platform.submitFeedback({
         eventId: `vis-${Date.now()}`, originalInput: rawKey, recognitionOutput: product.productCode,
@@ -145,14 +187,29 @@ export class AisrpVisualOrchestratorService {
     }
   }
 
-  private dispatchIfVerified(match: VisualMatchResult, obs: VisualLabelObservation): void {
+  private dispatchIfVerified(
+    match: VisualMatchResult, obs: VisualLabelObservation, channel: 'label' | 'barcode' | 'qr',
+    format?: CameraDetectionEvent['symbology'], decodeDurationMs?: number
+  ): void {
     if (!match.autoSelectAllowed || !match.selected) return;
     const key = match.selected.id;
     const now = Date.now();
     if (key === this.lastAutoKey && now - this.lastAutoAt < 3500) return;
     this.lastAutoKey = key;
     this.lastAutoAt = now;
-    const text = [match.extractedCode ?? match.selected.productCode, match.extractedName ?? obs.nameText].filter(Boolean).join('\n');
-    this.platform.analyzeLabelText(text, 'label');
+
+    if (channel === 'label') {
+      const text = [match.extractedCode ?? match.selected.productCode, match.extractedName ?? obs.nameText].filter(Boolean).join('\n');
+      this.platform.analyzeLabelText(text, 'label');
+    } else {
+      this.platform.processInput(channel, match.selected.productCode, { format, decodeDurationMs });
+    }
+
+    if (this.platform.session().mode === 'single') {
+      this.singleLockedProduct.set(match.selected);
+      if (!this.isFrozen()) this.toggleFreeze();
+    } else {
+      this.sequentialToast.set(`+1 Eklendi: ${match.selected.productCode} · ${match.selected.productName}`);
+    }
   }
 }

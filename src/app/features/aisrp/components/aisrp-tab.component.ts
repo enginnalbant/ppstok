@@ -7,6 +7,7 @@ import { AisrpResultCardComponent } from './aisrp-result-card.component';
 import { AisrpSearchGraphComponent } from './aisrp-search-graph.component';
 import { AisrpSessionListComponent } from './aisrp-session-list.component';
 import { AisrpCatalogManagerComponent } from './aisrp-catalog-manager.component';
+import { AisrpPipelineWorkflowComponent } from './aisrp-pipeline-workflow.component';
 
 interface ChannelOption {
   id: AisrpInputChannel;
@@ -22,7 +23,8 @@ interface ChannelOption {
     AisrpResultCardComponent,
     AisrpSessionListComponent,
     AisrpSearchGraphComponent,
-    AisrpCatalogManagerComponent
+    AisrpCatalogManagerComponent,
+    AisrpPipelineWorkflowComponent
   ],
   templateUrl: './aisrp-tab.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
