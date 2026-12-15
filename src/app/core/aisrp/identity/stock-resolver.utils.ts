@@ -3,6 +3,7 @@ import type {
   ProductResolutionResult, RecognitionEvent, ResolutionCandidate, ResolutionEvidence, ResolutionStatus
 } from '../../../models';
 import { generateOcrCorrectionCandidates, validateBarcodeCheckDigit } from './normalizer.utils';
+import { isNonIdentifyingBarcode } from '../vision/barcopro-label-layout.utils';
 import { queryExact, type AisrpIndexFabric } from '../indexing/multi-layer-index.utils';
 import type { ProductKnowledgeGraph } from '../graph/knowledge-graph.utils';
 import { universalSemanticStockSearch, type AiRerankProvider } from '../intelligence/ai-gateway.utils';
@@ -81,6 +82,9 @@ export function resolveStockIdentity(event: RecognitionEvent, ctx: StockResoluti
     return buildResult(event.eventId, 'invalid_input', 0, startedAt, { aiUsed: false, indexPath: 'none', explanation: lb.reason ?? 'Invalid barcode check digit.' });
   }
   if (event.source === 'barcode' || event.source === 'hid' || event.format) {
+    if (isNonIdentifyingBarcode(event.gs1?.gtin ?? raw)) {
+      return buildResult(event.eventId, 'invalid_input', 0, startedAt, { aiUsed: false, indexPath: 'none', explanation: `Non-identifying barcode value ("${raw}"); label code/name OCR required.` });
+    }
     const check = validateBarcodeCheckDigit(event.gs1?.gtin ?? raw, event.format);
     if (!check.valid) {
       return buildResult(event.eventId, 'invalid_input', 0, startedAt, { aiUsed: false, indexPath: 'none', explanation: check.reason ?? 'Invalid barcode checksum.' });
@@ -125,20 +129,27 @@ export function resolveStockIdentity(event: RecognitionEvent, ctx: StockResoluti
     }
   }
 
+  // Strict evidence gate: Pure barcode/HID scans that miss exact/alias MUST NOT pull random fuzzy stocks.
+  if ((event.source === 'barcode' || event.source === 'hid') && !event.label?.productName) {
+    return buildResult(event.eventId, 'unmatched', 0, startedAt, {
+      aiUsed: false, indexPath: 'exact', explanation: `No exact barcode/SKU match found for "${raw}".`
+    });
+  }
+
   // Stages 5-8: Prefix/Token + Trigram Fuzzy + Semantic Vector + Graph + Bounded AI Reranker
   const queryText = [raw, event.label?.productName, event.label?.dimensions, event.label?.material, event.label?.surface].filter(Boolean).join(' ');
   const search = universalSemanticStockSearch(queryText, ctx.fabric, {
     tenantId: ctx.tenantId ?? ctx.fabric.tenantId, graph: ctx.graph, feedbackRecords: ctx.feedbackRecords, provider: ctx.aiProvider
   });
   const [top1, top2] = search.candidates;
-  const probableThreshold = ctx.probableThreshold ?? 0.62;
+  const probableThreshold = ctx.probableThreshold ?? 0.72;
   const ambiguityMargin = ctx.ambiguityMargin ?? 0.08;
-  if (!top1 || top1.score < 0.38) {
+  if (!top1 || top1.score < 0.52) {
     return buildResult(event.eventId, 'unmatched', top1?.score ?? 0, startedAt, {
-      competingCandidates: search.candidates.slice(0, 5), evidences: top1?.evidences ?? [], aiUsed: true, indexPath: 'hybrid_ai', explanation: search.summaryEn
+      competingCandidates: [], evidences: top1?.evidences ?? [], aiUsed: true, indexPath: 'hybrid_ai', explanation: search.summaryEn
     });
   }
-  const close = Boolean(top2 && top2.score >= 0.45 && top1.score - top2.score <= ambiguityMargin);
+  const close = Boolean(top2 && top2.score >= 0.48 && top1.score - top2.score <= ambiguityMargin);
   if (close || top1.score < probableThreshold) {
     return buildResult(event.eventId, 'ambiguous_match', top1.score, startedAt, {
       candidate: top1, competingCandidates: search.candidates.slice(0, 5), evidences: top1.evidences,

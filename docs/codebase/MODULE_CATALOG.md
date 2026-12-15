@@ -6,7 +6,7 @@
 | `app-root` | 6 | 0 | 2 | 0 | 0 |
 | `ci-cd` | 2 | 0 | 0 | 0 | 0 |
 | `core/AGENTS.md` | 1 | 0 | 0 | 0 | 0 |
-| `core/aisrp` | 40 | 3 | 0 | 30 | 5 |
+| `core/aisrp` | 47 | 4 | 0 | 35 | 6 |
 | `core/auth` | 1 | 1 | 0 | 0 | 0 |
 | `core/charts` | 1 | 0 | 0 | 1 | 0 |
 | `core/database` | 7 | 0 | 0 | 0 | 0 |

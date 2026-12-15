@@ -39,7 +39,7 @@ export function transitionSessionState(session: ScanSessionRecord, nextState: Sc
 }
 
 function buildItem(event: RecognitionEvent, res: ProductResolutionResult, qty: number, serial: string | undefined, nowIso: string): ScanSessionItem {
-  const matched = (res.status === 'exact_match' || res.status === 'probable_match') && Boolean(res.matchedProductId);
+  const matched = (res.status === 'exact_match' || (res.status === 'probable_match' && res.confidence >= 0.88)) && Boolean(res.matchedProductId);
   return {
     id: `sitem-${event.eventId}`, productId: matched ? res.matchedProductId : undefined,
     productCode: res.matchedProductCode ?? res.candidate?.productCode ?? event.normalizedValue ?? event.rawValue,
@@ -61,7 +61,7 @@ export function applyRecognitionResult(
   }
   const serial = event.gs1?.serialNumber ?? event.label?.serialNumber;
   const addQty = Math.max(1, event.gs1?.quantity ?? 1);
-  const isMatched = (resolution.status === 'exact_match' || resolution.status === 'probable_match') && Boolean(resolution.matchedProductId);
+  const isMatched = (resolution.status === 'exact_match' || (resolution.status === 'probable_match' && resolution.confidence >= 0.88)) && Boolean(resolution.matchedProductId);
   const items = [...session.items];
   let duplicateSuppressed = false;
   let affectedItem: ScanSessionItem | undefined;

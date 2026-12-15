@@ -2,11 +2,11 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T05:55:29.579Z",
-    "git_commit": "c511239",
+    "generated_at": "2026-12-15T07:23:40.002Z",
+    "git_commit": "fd7387c",
     "mode": "incremental",
-    "duration_ms": 228,
-    "cache_hits": 895,
+    "duration_ms": 306,
+    "cache_hits": 902,
     "reparsed_files": 1,
     "analysis_status": "complete"
   },
@@ -69,10 +69,11 @@
     },
     {
       "name": "core/aisrp",
-      "file_count": 40,
+      "file_count": 47,
       "files": [
         "src/app/core/aisrp/aisrp.barrel.ts",
         "src/app/core/aisrp/capture/camera-controller.utils.ts",
+        "src/app/core/aisrp/capture/frame-consensus.utils.ts",
         "src/app/core/aisrp/capture/hid-scanner.utils.ts",
         "src/app/core/aisrp/catalog-knowledge/ai/knowledge-gateway.utils.ts",
         "src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts",
@@ -101,25 +102,33 @@
         "src/app/core/aisrp/recognition/gs1-parser.utils.ts",
         "src/app/core/aisrp/recognition/label-understanding.utils.ts",
         "src/app/core/aisrp/recognition/qr-intelligence.utils.ts",
+        "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+        "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
         "src/app/core/aisrp/services/aisrp-camera.service.ts",
         "src/app/core/aisrp/services/aisrp-catalog-knowledge.service.ts",
         "src/app/core/aisrp/services/aisrp-platform.service.ts",
+        "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
         "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
         "src/app/core/aisrp/sessions/session-engine.utils.ts",
         "src/app/core/aisrp/sessions/telemetry.utils.ts",
         "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
         "src/app/core/aisrp/tests/recognition.spec.ts",
         "src/app/core/aisrp/tests/session-engine.spec.ts",
-        "src/app/core/aisrp/vision/image-quality.utils.ts"
+        "src/app/core/aisrp/tests/visual-recognition.spec.ts",
+        "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+        "src/app/core/aisrp/vision/image-quality.utils.ts",
+        "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts"
       ],
       "services": [
         "src/app/core/aisrp/services/aisrp-camera.service.ts",
         "src/app/core/aisrp/services/aisrp-catalog-knowledge.service.ts",
-        "src/app/core/aisrp/services/aisrp-platform.service.ts"
+        "src/app/core/aisrp/services/aisrp-platform.service.ts",
+        "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts"
       ],
       "components": [],
       "logic_files": [
         "src/app/core/aisrp/capture/camera-controller.utils.ts",
+        "src/app/core/aisrp/capture/frame-consensus.utils.ts",
         "src/app/core/aisrp/capture/hid-scanner.utils.ts",
         "src/app/core/aisrp/catalog-knowledge/ai/knowledge-gateway.utils.ts",
         "src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts",
@@ -145,17 +154,22 @@
         "src/app/core/aisrp/recognition/gs1-parser.utils.ts",
         "src/app/core/aisrp/recognition/label-understanding.utils.ts",
         "src/app/core/aisrp/recognition/qr-intelligence.utils.ts",
+        "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+        "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
         "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
         "src/app/core/aisrp/sessions/session-engine.utils.ts",
         "src/app/core/aisrp/sessions/telemetry.utils.ts",
-        "src/app/core/aisrp/vision/image-quality.utils.ts"
+        "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+        "src/app/core/aisrp/vision/image-quality.utils.ts",
+        "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts"
       ],
       "test_files": [
         "src/app/core/aisrp/catalog-knowledge/tests/catalog-codes.spec.ts",
         "src/app/core/aisrp/catalog-knowledge/tests/catalog-intelligence.spec.ts",
         "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
         "src/app/core/aisrp/tests/recognition.spec.ts",
-        "src/app/core/aisrp/tests/session-engine.spec.ts"
+        "src/app/core/aisrp/tests/session-engine.spec.ts",
+        "src/app/core/aisrp/tests/visual-recognition.spec.ts"
       ]
     },
     {

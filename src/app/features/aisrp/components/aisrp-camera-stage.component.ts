@@ -1,7 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, inject, input, signal, viewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { AisrpCameraService, AisrpPlatformService, type CameraDetectionEvent, recordCameraInitMetric } from '../../../core/aisrp/aisrp.barrel';
-import type { AisrpInputChannel } from '../../../models';
+import { AisrpCameraService, AisrpPlatformService, AisrpVisualOrchestratorService, type CameraDetectionEvent, recordCameraInitMetric } from '../../../core/aisrp/aisrp.barrel';
+import type { AisrpInputChannel, StokKarti } from '../../../models';
 
 const CAMERA_OWNER_ID = 'aisrp-center';
 
@@ -14,6 +14,7 @@ const CAMERA_OWNER_ID = 'aisrp-center';
 export class AisrpCameraStageComponent implements OnDestroy {
   readonly platform = inject(AisrpPlatformService);
   readonly camera = inject(AisrpCameraService);
+  readonly orchestrator = inject(AisrpVisualOrchestratorService);
   readonly selectedChannel = input<AisrpInputChannel>('camera');
 
   private readonly videoRef = viewChild<ElementRef<HTMLVideoElement>>('scannerVideo');
@@ -38,48 +39,42 @@ export class AisrpCameraStageComponent implements OnDestroy {
 
   async toggleCamera(): Promise<void> {
     if (this.camera.isActive()) {
+      this.orchestrator.stopLiveObserver();
       this.camera.stop(CAMERA_OWNER_ID);
       return;
     }
     const videoEl = this.videoRef()?.nativeElement;
-    if (!videoEl) {
-      this.stageMessage.set('Video bileşeni hazırlanamadı.');
-      return;
-    }
+    if (!videoEl) { this.stageMessage.set('Video bileşeni hazırlanamadı.'); return; }
     this.stageMessage.set(null);
     const ok = await this.camera.start(CAMERA_OWNER_ID, videoEl, ev => this.handleDetection(ev));
     if (ok) {
+      this.orchestrator.startLiveObserver();
       this.platform.telemetry.update(t => recordCameraInitMetric(t, this.camera.lastInitDurationMs(), 'aisrp-camera'));
     }
   }
 
   private handleDetection(ev: CameraDetectionEvent): void {
-    const channel: AisrpInputChannel = ev.symbology === 'QR_CODE' ? 'qr' : 'barcode';
-    this.platform.processInput(channel, ev.rawValue, { format: ev.symbology, decodeDurationMs: ev.decodeDurationMs });
+    this.orchestrator.handleCameraBarcode(ev);
   }
 
-  async onDeviceChange(deviceId: string): Promise<void> {
-    await this.camera.switchCamera(deviceId);
+  toggleAiObserver(): void {
+    this.orchestrator.aiObserverEnabled.update(v => !v);
   }
 
-  async onZoomChange(rawValue: string): Promise<void> {
-    const val = Number(rawValue);
-    if (Number.isFinite(val)) await this.camera.setZoom(val);
+  confirmVisualCandidate(product: StokKarti): void {
+    this.orchestrator.confirmVisualCandidate(product, true);
+    this.stageMessage.set(`${product.productCode} doğrulandı ve öğrenildi.`);
   }
+
+  async onDeviceChange(deviceId: string): Promise<void> { await this.camera.switchCamera(deviceId); }
+  async onZoomChange(rawValue: string): Promise<void> { const val = Number(rawValue); if (Number.isFinite(val)) await this.camera.setZoom(val); }
 
   async captureLabelOcr(): Promise<void> {
     this.stageMessage.set(null);
-    if (!this.camera.isActive()) {
-      this.stageMessage.set('Etiket OCR için önce kamerayı başlatın.');
-      return;
-    }
-    const text = await this.camera.captureCurrentFrameForOcr();
-    if (!text) {
-      this.stageMessage.set('Karede okunabilir etiket metni tespit edilemedi.');
-      return;
-    }
-    this.platform.analyzeLabelText(text, 'label');
-    this.stageMessage.set('Etiket OCR metni çözümlendi.');
+    if (!this.camera.isActive()) { this.stageMessage.set('Etiket OCR için önce kamerayı başlatın.'); return; }
+    const res = await this.orchestrator.observeLiveFrame();
+    if (!res) { this.stageMessage.set('Karede okunabilir etiket metni tespit edilemedi.'); return; }
+    this.stageMessage.set(res.explanation);
   }
 
   async onImageFilesSelected(event: Event): Promise<void> {
@@ -93,13 +88,14 @@ export class AisrpCameraStageComponent implements OnDestroy {
       for (const file of files) {
         const res = await this.camera.readImageFile(file);
         if (res.decoded) {
-          this.platform.processInput('image', res.decoded.rawValue, {
-            format: res.decoded.symbology,
-            decodeDurationMs: res.decoded.durationMs
+          this.orchestrator.handleCameraBarcode({
+            rawValue: res.decoded.rawValue, symbology: res.decoded.symbology,
+            decodeDurationMs: res.decoded.durationMs, backend: res.decoded.backend, enhanced: false
           });
           processed++;
-        } else if (res.ocrText) {
-          this.platform.analyzeLabelText(res.ocrText, 'image');
+        } else if (res.observation) {
+          const match = this.orchestrator.evaluateObservation(res.observation);
+          if (match.autoSelectAllowed && match.selected) this.platform.processInput('image', match.selected.productCode);
           processed++;
         }
       }
@@ -140,6 +136,7 @@ export class AisrpCameraStageComponent implements OnDestroy {
   }
 
   ngOnDestroy(): void {
+    this.orchestrator.stopLiveObserver();
     this.camera.stop(CAMERA_OWNER_ID);
     this.camera.detachHidListener();
   }

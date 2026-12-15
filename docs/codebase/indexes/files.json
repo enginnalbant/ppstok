@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T05:55:29.579Z",
-    "git_commit": "c511239",
+    "generated_at": "2026-12-15T07:23:40.002Z",
+    "git_commit": "fd7387c",
     "mode": "incremental",
-    "duration_ms": 228,
-    "cache_hits": 895,
+    "duration_ms": 306,
+    "cache_hits": 902,
     "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1127,
-    "total_indexed": 896,
+    "total_discovered": 1134,
+    "total_indexed": 903,
     "total_excluded": 170,
     "total_unindexed": 66,
     "by_language": {
@@ -25,7 +25,7 @@
       "javascript": 15,
       "css": 2,
       "html": 241,
-      "typescript": 532
+      "typescript": 539
     }
   },
   "files": [
@@ -2122,9 +2122,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "barrel",
-      "lines": 25,
-      "size_bytes": 1171,
-      "hash": "2e4028e590822bbd",
+      "lines": 31,
+      "size_bytes": 1499,
+      "hash": "b5098514ad8be7ad",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
@@ -2148,7 +2148,13 @@
         "src/app/core/aisrp/sessions/session-engine.utils.ts",
         "src/app/core/aisrp/sessions/telemetry.utils.ts",
         "src/app/core/aisrp/services/aisrp-camera.service.ts",
+        "src/app/core/aisrp/capture/frame-consensus.utils.ts",
+        "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+        "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts",
+        "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+        "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
         "src/app/core/aisrp/services/aisrp-platform.service.ts",
+        "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
         "src/app/core/aisrp/services/aisrp-catalog-knowledge.service.ts",
         "src/app/core/aisrp/catalog-knowledge/catalog-knowledge.barrel.ts"
       ]
@@ -2180,6 +2186,27 @@
       ],
       "symbol_count": 20,
       "dependencies": []
+    },
+    {
+      "path": "src/app/core/aisrp/capture/frame-consensus.utils.ts",
+      "name": "frame-consensus.utils.ts",
+      "directory": "src/app/core/aisrp/capture",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 66,
+      "size_bytes": 2659,
+      "hash": "e828e83ff0d20766",
+      "exports": [
+        "ConsensusSample",
+        "ConsensusDecision",
+        "FrameConsensusTracker"
+      ],
+      "symbol_count": 5,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts"
+      ]
     },
     {
       "path": "src/app/core/aisrp/capture/hid-scanner.utils.ts",
@@ -2599,9 +2626,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "utility",
-      "lines": 153,
-      "size_bytes": 8455,
-      "hash": "4625e34c83f0d372",
+      "lines": 164,
+      "size_bytes": 9155,
+      "hash": "8e761b789ce0f112",
       "exports": [
         "StockResolutionContext",
         "resolveStockIdentity"
@@ -2610,6 +2637,7 @@
       "dependencies": [
         "src/app/models/index.ts",
         "src/app/core/aisrp/identity/normalizer.utils.ts",
+        "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
         "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
         "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
         "src/app/core/aisrp/intelligence/ai-gateway.utils.ts"
@@ -2802,9 +2830,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "utility",
-      "lines": 157,
-      "size_bytes": 8541,
-      "hash": "79b5e479fcf654c5",
+      "lines": 158,
+      "size_bytes": 8617,
+      "hash": "9e262d0aabc77e1b",
       "exports": [
         "LabelUnderstandingOptions",
         "understandProductLabel"
@@ -2834,15 +2862,61 @@
       ]
     },
     {
+      "path": "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+      "name": "visual-signal-parser.utils.ts",
+      "directory": "src/app/core/aisrp/recognition",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 55,
+      "size_bytes": 2455,
+      "hash": "3e372da0d39862a0",
+      "exports": [
+        "canonicalSku",
+        "extractAurolisStockCode",
+        "generateOcrCodeCandidates",
+        "scoreNameSimilarity"
+      ],
+      "symbol_count": 4,
+      "dependencies": [
+        "src/app/core/aisrp/catalog-knowledge/language-intelligence/name-intelligence.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
+      "name": "visual-stock-matcher.utils.ts",
+      "directory": "src/app/core/aisrp/recognition",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 145,
+      "size_bytes": 7221,
+      "hash": "535fcd4b1ecf67bf",
+      "exports": [
+        "VisualLabelObservation",
+        "VisualMatchTier",
+        "VisualStockCandidate",
+        "VisualMatchResult",
+        "matchVisualStockObservation"
+      ],
+      "symbol_count": 5,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+        "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/core/aisrp/services/aisrp-camera.service.ts",
       "name": "aisrp-camera.service.ts",
       "directory": "src/app/core/aisrp/services",
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "service",
-      "lines": 220,
-      "size_bytes": 13046,
-      "hash": "94e3516d04f7bf73",
+      "lines": 211,
+      "size_bytes": 13628,
+      "hash": "cbe30313868d2e63",
       "exports": [
         "CameraDetectionEvent",
         "CameraZoomRange",
@@ -2853,9 +2927,13 @@
       "dependencies": [
         "src/app/models/index.ts",
         "src/app/core/aisrp/capture/camera-controller.utils.ts",
+        "src/app/core/aisrp/capture/frame-consensus.utils.ts",
         "src/app/core/aisrp/capture/hid-scanner.utils.ts",
         "src/app/core/aisrp/recognition/decoder-adapter.utils.ts",
+        "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
+        "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
         "src/app/core/aisrp/vision/image-quality.utils.ts",
+        "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts",
         "src/app/core/aisrp/sessions/presence-fsm.utils.ts"
       ]
     },
@@ -2915,6 +2993,30 @@
       ]
     },
     {
+      "path": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
+      "name": "aisrp-visual-orchestrator.service.ts",
+      "directory": "src/app/core/aisrp/services",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "service",
+      "lines": 125,
+      "size_bytes": 5088,
+      "hash": "95dad6d17f1cb47b",
+      "exports": [
+        "AisrpVisualOrchestratorService"
+      ],
+      "symbol_count": 13,
+      "dependencies": [
+        "src/app/core/state/app-store.service.ts",
+        "src/app/core/aisrp/services/aisrp-camera.service.ts",
+        "src/app/core/aisrp/services/aisrp-platform.service.ts",
+        "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+        "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
+        "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+        "src/app/models/index.ts"
+      ]
+    },
+    {
       "path": "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
       "name": "presence-fsm.utils.ts",
       "directory": "src/app/core/aisrp/sessions",
@@ -2948,8 +3050,8 @@
       "module": "core/aisrp",
       "layer": "utility",
       "lines": 160,
-      "size_bytes": 10890,
-      "hash": "64d205f3ee29cac2",
+      "size_bytes": 10953,
+      "hash": "f6c9f9fefefe095b",
       "exports": [
         "CreateScanSessionOptions",
         "SessionRejectionReason",
@@ -3064,6 +3166,53 @@
       ]
     },
     {
+      "path": "src/app/core/aisrp/tests/visual-recognition.spec.ts",
+      "name": "visual-recognition.spec.ts",
+      "directory": "src/app/core/aisrp/tests",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "test",
+      "lines": 136,
+      "size_bytes": 6813,
+      "hash": "c77f0814bbd409ea",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+        "src/app/core/aisrp/capture/frame-consensus.utils.ts",
+        "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
+        "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+        "src/app/core/aisrp/recognition/label-understanding.utils.ts",
+        "src/app/core/aisrp/identity/identifier-registry.utils.ts",
+        "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+        "src/app/core/aisrp/identity/stock-resolver.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "name": "barcopro-label-layout.utils.ts",
+      "directory": "src/app/core/aisrp/vision",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 155,
+      "size_bytes": 5366,
+      "hash": "c376130f4cf957a5",
+      "exports": [
+        "NormalizedBox",
+        "PixelRect",
+        "LabelTemplateSpec",
+        "DetectedLabelRegions",
+        "BARCOPRO_LABEL_TEMPLATE",
+        "AUROLIS_CARD_TEMPLATE",
+        "isNonIdentifyingBarcode",
+        "detectLabelRegionsFromFrame"
+      ],
+      "symbol_count": 9,
+      "dependencies": []
+    },
+    {
       "path": "src/app/core/aisrp/vision/image-quality.utils.ts",
       "name": "image-quality.utils.ts",
       "directory": "src/app/core/aisrp/vision",
@@ -3087,6 +3236,27 @@
       "symbol_count": 9,
       "dependencies": [
         "src/app/models/index.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts",
+      "name": "visual-roi-ocr.utils.ts",
+      "directory": "src/app/core/aisrp/vision",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 90,
+      "size_bytes": 3705,
+      "hash": "d07dab375df897f8",
+      "exports": [
+        "disposeOcrWorker",
+        "observeLabelFrameWithRoiOcr"
+      ],
+      "symbol_count": 6,
+      "dependencies": [
+        "src/app/core/aisrp/vision/image-quality.utils.ts",
+        "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+        "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts"
       ]
     },
     {
@@ -5598,9 +5768,9 @@
       "language": "html",
       "module": "features/aisrp",
       "layer": "ui-component",
-      "lines": 133,
-      "size_bytes": 9377,
-      "hash": "a906151a91848712",
+      "lines": 156,
+      "size_bytes": 11240,
+      "hash": "564bdf609d57c44e",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -5612,13 +5782,13 @@
       "language": "typescript",
       "module": "features/aisrp",
       "layer": "ui-component",
-      "lines": 147,
-      "size_bytes": 5342,
-      "hash": "460af11a01c5c70a",
+      "lines": 144,
+      "size_bytes": 5781,
+      "hash": "ef258a827d3b839b",
       "exports": [
         "AisrpCameraStageComponent"
       ],
-      "symbol_count": 19,
+      "symbol_count": 21,
       "dependencies": [
         "src/app/core/aisrp/aisrp.barrel.ts",
         "src/app/models/index.ts"

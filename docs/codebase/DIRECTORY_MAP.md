@@ -33,7 +33,7 @@
 | `src/app` | 6 |
 | `src/app/core` | 1 |
 | `src/app/core/aisrp` | 1 |
-| `src/app/core/aisrp/capture` | 2 |
+| `src/app/core/aisrp/capture` | 3 |
 | `src/app/core/aisrp/catalog-knowledge` | 1 |
 | `src/app/core/aisrp/catalog-knowledge/ai` | 1 |
 | `src/app/core/aisrp/catalog-knowledge/attributes` | 1 |
@@ -50,11 +50,11 @@
 | `src/app/core/aisrp/identity` | 3 |
 | `src/app/core/aisrp/indexing` | 2 |
 | `src/app/core/aisrp/intelligence` | 2 |
-| `src/app/core/aisrp/recognition` | 5 |
-| `src/app/core/aisrp/services` | 3 |
+| `src/app/core/aisrp/recognition` | 7 |
+| `src/app/core/aisrp/services` | 4 |
 | `src/app/core/aisrp/sessions` | 3 |
-| `src/app/core/aisrp/tests` | 3 |
-| `src/app/core/aisrp/vision` | 1 |
+| `src/app/core/aisrp/tests` | 4 |
+| `src/app/core/aisrp/vision` | 3 |
 | `src/app/core/auth` | 1 |
 | `src/app/core/charts` | 1 |
 | `src/app/core/database` | 7 |

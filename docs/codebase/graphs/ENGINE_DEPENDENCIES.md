@@ -3,8 +3,8 @@
 ```mermaid
 flowchart LR
   features_inventory["features/inventory"] -->|32| core_state["core/state"]
+  core_aisrp["core/aisrp"] -->|24| models["models"]
   core_domain["core/domain"] -->|24| models["models"]
-  core_aisrp["core/aisrp"] -->|20| models["models"]
   features_orders["features/orders"] -->|18| core_domain["core/domain"]
   features_shell["features/shell"] -->|18| core_state["core/state"]
   features_inventory["features/inventory"] -->|15| core_domain["core/domain"]
@@ -42,6 +42,7 @@ flowchart LR
   features_local_db["features/local-db"] -->|3| core_state["core/state"]
   features_purchasing["features/purchasing"] -->|3| core_pdf["core/pdf"]
   app_root["app-root"] -->|2| core_state["core/state"]
+  core_aisrp["core/aisrp"] -->|2| core_state["core/state"]
   core_import_export["core/import-export"] -->|2| core_domain["core/domain"]
   core_pdf["core/pdf"] -->|2| core_domain["core/domain"]
   core_state["core/state"] -->|2| core_domain["core/domain"]
@@ -57,7 +58,6 @@ flowchart LR
   features_tools["features/tools"] -->|2| core_state["core/state"]
   features_tools["features/tools"] -->|2| core_wasm["core/wasm"]
   app_root["app-root"] -->|1| core_auth["core/auth"]
-  core_aisrp["core/aisrp"] -->|1| core_state["core/state"]
   core_auth["core/auth"] -->|1| core_database["core/database"]
   core_auth["core/auth"] -->|1| models["models"]
   core_domain["core/domain"] -->|1| core_import_export["core/import-export"]

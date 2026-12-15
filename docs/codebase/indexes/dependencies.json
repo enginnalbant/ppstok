@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T05:55:29.579Z",
-    "git_commit": "c511239",
+    "generated_at": "2026-12-15T07:23:40.002Z",
+    "git_commit": "fd7387c",
     "mode": "incremental",
-    "duration_ms": 228,
-    "cache_hits": 895,
+    "duration_ms": 306,
+    "cache_hits": 902,
     "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 1741,
-    "runtime_dynamic_edges": 7,
+    "confirmed_static_edges": 1778,
+    "runtime_dynamic_edges": 9,
     "circular_dependencies": 0,
     "boundary_violations": 0
   },
@@ -25,7 +25,7 @@
     {
       "from": "core/aisrp",
       "to": "core/aisrp",
-      "count": 111
+      "count": 143
     },
     {
       "from": "features/purchasing",
@@ -93,6 +93,11 @@
       "count": 25
     },
     {
+      "from": "core/aisrp",
+      "to": "models",
+      "count": 24
+    },
+    {
       "from": "core/domain",
       "to": "models",
       "count": 24
@@ -101,11 +106,6 @@
       "from": "features/local-db",
       "to": "features/local-db",
       "count": 24
-    },
-    {
-      "from": "core/aisrp",
-      "to": "models",
-      "count": 20
     },
     {
       "from": "features/tools",
@@ -458,6 +458,11 @@
       "count": 2
     },
     {
+      "from": "core/aisrp",
+      "to": "core/state",
+      "count": 2
+    },
+    {
       "from": "core/import-export",
       "to": "core/domain",
       "count": 2
@@ -660,11 +665,6 @@
     {
       "from": "app-root",
       "to": "features/auth",
-      "count": 1
-    },
-    {
-      "from": "core/aisrp",
-      "to": "core/state",
       "count": 1
     },
     {
@@ -1390,7 +1390,43 @@
     },
     {
       "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/capture/frame-consensus.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
       "to": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -1403,6 +1439,18 @@
     {
       "from": "src/app/core/aisrp/aisrp.barrel.ts",
       "to": "src/app/core/aisrp/catalog-knowledge/catalog-knowledge.barrel.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/capture/frame-consensus.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/capture/frame-consensus.utils.ts",
+      "to": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -1648,6 +1696,12 @@
     },
     {
       "from": "src/app/core/aisrp/identity/stock-resolver.utils.ts",
+      "to": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/identity/stock-resolver.utils.ts",
       "to": "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -1773,6 +1827,36 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+      "to": "src/app/core/aisrp/catalog-knowledge/language-intelligence/name-intelligence.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+      "to": "src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
+      "to": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
+      "to": "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/core/aisrp/services/aisrp-camera.service.ts",
       "to": "src/app/models/index.ts",
       "kind": "confirmed_static",
@@ -1781,6 +1865,12 @@
     {
       "from": "src/app/core/aisrp/services/aisrp-camera.service.ts",
       "to": "src/app/core/aisrp/capture/camera-controller.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-camera.service.ts",
+      "to": "src/app/core/aisrp/capture/frame-consensus.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -1798,7 +1888,25 @@
     },
     {
       "from": "src/app/core/aisrp/services/aisrp-camera.service.ts",
+      "to": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-camera.service.ts",
+      "to": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-camera.service.ts",
       "to": "src/app/core/aisrp/vision/image-quality.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-camera.service.ts",
+      "to": "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -1909,6 +2017,48 @@
       "to": "src/app/core/aisrp/sessions/telemetry.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
+      "to": "src/app/core/state/app-store.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
+      "to": "src/app/core/aisrp/services/aisrp-camera.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
+      "to": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
+      "to": "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
+      "to": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
+      "to": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
     },
     {
       "from": "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
@@ -2055,8 +2205,80 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/core/aisrp/tests/visual-recognition.spec.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/tests/visual-recognition.spec.ts",
+      "to": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/visual-recognition.spec.ts",
+      "to": "src/app/core/aisrp/capture/frame-consensus.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/visual-recognition.spec.ts",
+      "to": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/visual-recognition.spec.ts",
+      "to": "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/visual-recognition.spec.ts",
+      "to": "src/app/core/aisrp/recognition/label-understanding.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/visual-recognition.spec.ts",
+      "to": "src/app/core/aisrp/identity/identifier-registry.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/visual-recognition.spec.ts",
+      "to": "src/app/core/aisrp/indexing/multi-layer-index.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/visual-recognition.spec.ts",
+      "to": "src/app/core/aisrp/identity/stock-resolver.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/core/aisrp/vision/image-quality.utils.ts",
       "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts",
+      "to": "src/app/core/aisrp/vision/image-quality.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts",
+      "to": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts",
+      "to": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": true
     },
@@ -11283,6 +11505,16 @@
       "kind": "runtime_dynamic"
     },
     {
+      "from": "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts",
+      "to": "tesseract.js",
+      "kind": "runtime_dynamic"
+    },
+    {
+      "from": "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts",
+      "to": "tesseract.js",
+      "kind": "runtime_dynamic"
+    },
+    {
       "from": "src/app/features/inventory/engines/barcode-image-reader.utils.ts",
       "to": "tesseract.js",
       "kind": "runtime_dynamic"
@@ -11313,11 +11545,11 @@
   "high_coupling": [
     {
       "file": "src/app/models/index.ts",
-      "fan_in": 226
+      "fan_in": 230
     },
     {
       "file": "src/app/core/state/app-store.service.ts",
-      "fan_in": 79
+      "fan_in": 80
     },
     {
       "file": "src/app/core/state/app-ui.service.ts",

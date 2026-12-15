@@ -70,9 +70,10 @@ export function understandProductLabel(rawText: string, options: LabelUnderstand
   }
 
   const stockMatch = /(?:STOK\s*KODU|KOD|SKU|CODE)\s*[:#-]?\s*([A-Z0-9][A-Z0-9._/-]{2,28})/.exec(ascii)
+    ?? /\b(PP(?:OFS|A|M)?[0-9A-Z]{2,14}(?:-[0-9A-Z]{1,4})?)\b/.exec(ascii)
     ?? /\b([A-Z]{2,5}-\d{3,6}(?:-[A-Z0-9]{1,6})?)\b/.exec(ascii);
   const stockCode = stockMatch?.[1] ?? options.qrData?.stockCode;
-  if (stockCode) addField(fields, 'stockCode', stockMatch?.[0] ?? stockCode, stockCode, 0.9, stockMatch ? 'regex' : 'qr');
+  if (stockCode) addField(fields, 'stockCode', stockMatch?.[0] ?? stockCode, stockCode, 0.92, stockMatch ? 'regex' : 'qr');
 
   const brandMatch = /(?:MARKA|BRAND)\s*[:#-]\s*([A-Z0-9 .-]{2,24})/.exec(ascii) ?? BRAND_RE.exec(ascii);
   const brand = brandMatch?.[1]?.trim();

@@ -18,7 +18,13 @@ export * from './sessions/presence-fsm.utils';
 export * from './sessions/session-engine.utils';
 export * from './sessions/telemetry.utils';
 export * from './services/aisrp-camera.service';
+export * from './capture/frame-consensus.utils';
+export * from './vision/barcopro-label-layout.utils';
+export * from './vision/visual-roi-ocr.utils';
+export * from './recognition/visual-signal-parser.utils';
+export * from './recognition/visual-stock-matcher.utils';
 export * from './services/aisrp-platform.service';
+export * from './services/aisrp-visual-orchestrator.service';
 export * from './services/aisrp-catalog-knowledge.service';
 export * from './catalog-knowledge/catalog-knowledge.barrel';
 
