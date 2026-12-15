@@ -9,6 +9,7 @@ import { type DecodedBarcodeFrame, UnifiedBarcodeDecoderAdapter } from '../recog
 import { analyzeImageQuality, calculateSafeRoiAndScale, enhanceImageDataForDecode } from '../vision/image-quality.utils';
 import { createPresenceState, normalizePresenceSignature, observeEmptyFrame, observeFrameDetection, resetPresenceState } from '../sessions/presence-fsm.utils';
 import { AisrpOcrEngine, type AisrpOcrFrameEvidence } from './aisrp-ocr.engine';
+import { advanceBarcodeConsensus, createBarcodeConsensusState, type BarcodeConsensusState } from '../recognition/frame-consensus.utils';
 import { AisrpHidInputService } from './aisrp-hid-input.service';
 import type { AisrpLabelTemplateId } from '../recognition/label-template-profiles';
 
@@ -46,6 +47,7 @@ export class AisrpCameraService implements OnDestroy {
   private canvas: HTMLCanvasElement | null = null;
   private resolvedBarcodeSignature: string | null = null;
   private lastResolvedBarcodeAt = 0;
+  private barcodeConsensus: BarcodeConsensusState = createBarcodeConsensusState();
 
   async start(ownerId: string, videoEl: HTMLVideoElement, onEvent: (event: CameraDetectionEvent) => void, deviceId?: string): Promise<boolean> {
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) { this.errorMessage.set('Bu tarayıcıda kamera erişimi desteklenmiyor.'); return false; }
@@ -149,8 +151,15 @@ export class AisrpCameraService implements OnDestroy {
     if (!frame) return;
     if (this.scheduler) this.activeFps.set(Math.round(1000 / Math.max(1, this.scheduler.getIntervalMs())));
     const { decoded, enhanced } = await this.decodeWithSelectiveEnhance(frame.canvas, frame.ctx, frame.imageData);
-    if (!decoded) { this.presence = observeEmptyFrame(this.presence).state; return; }
+    if (!decoded) {
+      this.barcodeConsensus = createBarcodeConsensusState();
+      this.presence = observeEmptyFrame(this.presence).state;
+      return;
+    }
     const signature = normalizePresenceSignature(decoded.rawValue, decoded.symbology);
+    const stable = advanceBarcodeConsensus(this.barcodeConsensus, signature, 2);
+    this.barcodeConsensus = stable.state;
+    if (!stable.confirmed) return;
     if (this.resolvedBarcodeSignature === signature) this.lastResolvedBarcodeAt = Date.now();
     const decision = observeFrameDetection(this.presence, signature);
     this.presence = decision.state;
@@ -200,5 +209,6 @@ export class AisrpCameraService implements OnDestroy {
     this.isActive.set(false); this.isInitializing.set(false); this.torchEnabled.set(false);
     this.activeOwnerId.set(null); this.activeFps.set(0); this.presence = resetPresenceState();
     this.resolvedBarcodeSignature = null; this.lastResolvedBarcodeAt = 0;
+    this.barcodeConsensus = createBarcodeConsensusState();
   }
 }
