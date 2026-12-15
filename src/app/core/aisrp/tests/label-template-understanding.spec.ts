@@ -10,7 +10,6 @@ test('150x100 Port Pilates label extracts code and complete model variant', () =
     'high quality and healthy living',
     'PILATES SPOR ALETİ - TOWER REFORMER',
     'SOLID BLACK CHROME',
-    'MODEL: PILATES SPOR ALETİ - TOWER REFORMER SOLID BLACK CHROME',
     'MODEL (MODEL) CLASS (SINIF)',
     'PRODUCT NO (ÜRÜN KODU)',
     'PP020101010000',
@@ -23,6 +22,8 @@ test('150x100 Port Pilates label extracts code and complete model variant', () =
   assert.equal(label.stockCode, 'PP020101010000');
   assert.equal(label.barcodeValue, 'PP020101010000');
   assert.equal(normalizeProductName(label.productName ?? ''), normalizeProductName('PILATES SPOR ALETİ - TOWER REFORMER SOLID BLACK CHROME'));
+  const liveOcr = understandProductLabel('MODEL: PILATES SPOR ALETİ - TOWER REFORMER SOLID BLACK CHROME\\nPRODUCT NO (URUN KODU): PP020101010000\\nBARCODE (BARKOD): PP020101010000');
+  assert.equal(normalizeProductName(liveOcr.productName ?? ''), normalizeProductName('PILATES SPOR ALETİ - TOWER REFORMER SOLID BLACK CHROME'));
 });
 
 test('90x25 Port Pilates label extracts code and complete model variant', () => {
