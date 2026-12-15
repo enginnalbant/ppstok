@@ -69,7 +69,8 @@ export function understandProductLabel(rawText: string, options: LabelUnderstand
     }
   }
 
-  const stockMatch = /(?:STOK\s*KODU|KOD|SKU|CODE)\s*[:#-]?\s*([A-Z0-9][A-Z0-9._/-]{2,28})/.exec(ascii)
+  const stockMatch = /(?:PRODUCT\s*(?:NO|NUMBER|CODE)(?:\s*\([^)]{1,36}\))?|(?:URUN|STOK)\s*KODU|KOD|SKU|CODE)\s*[:#-]?\s*([A-Z0-9][A-Z0-9._/-]{2,28})/.exec(ascii)
+    ?? /\b(PP\d{3,12})\b/.exec(ascii)
     ?? /\b([A-Z]{2,5}-\d{3,6}(?:-[A-Z0-9]{1,6})?)\b/.exec(ascii);
   const stockCode = stockMatch?.[1] ?? options.qrData?.stockCode;
   if (stockCode) addField(fields, 'stockCode', stockMatch?.[0] ?? stockCode, stockCode, 0.9, stockMatch ? 'regex' : 'qr');
@@ -134,10 +135,19 @@ export function understandProductLabel(rawText: string, options: LabelUnderstand
   const expDate = expMatch?.[1] ?? options.barcodeData?.gs1?.expirationDate;
   if (expDate) addField(fields, 'expDate', expMatch?.[0] ?? expDate, expDate, 0.88, expMatch ? 'regex' : 'gs1');
 
+  const lines = ascii.split('\n').map(line => line.replace(/\s+/g, ' ').trim()).filter(Boolean);
+  const excludedTemplateLine = (line: string): boolean =>
+    /PORT\s*PILATES|HIGH\s*QUALITY|HEALTHY\s*LIVING|KEMALPASA|SANAYI|TURKEY|TURKIYE/.test(line)
+    || /^(?:MODEL|CLASS|SINIF|PRODUCT\s*NO|URUN\s*KODU|BARCODE|BARKOD|YEAR|YIL|GROSS\s*WEIGHT|BRUT\s*AGIRLIK|NET\s*WEIGHT|MADE\s*IN)\b/.test(line)
+    || /^(?:WOOD|STEEL|202\d|\d{1,4}(?:[.,]\d+)?\s*KG)$/.test(line)
+    || /^PP\d{3,12}$/.test(line)
+    || /^(?:HIGH|QUALITY|HEALTHY|LIVING)$/.test(line);
+  const modelLines = lines.filter(line => line.length >= 4 && !excludedTemplateLine(line));
+  const templateProductName = modelLines.length > 0 ? modelLines.join(' ') : undefined;
   const productName = trTokens.length > 0
     ? [trTokens.join(' '), dimensions, surface].filter(Boolean).join(' ')
-    : text.split('\n').map(l => l.trim()).find(l => l.length >= 3);
-  if (productName) addField(fields, 'productName', text.split('\n')[0] ?? text, productName, 0.78, 'heuristic');
+    : templateProductName ?? lines.find(l => l.length >= 3);
+  if (productName) addField(fields, 'productName', productName, productName, templateProductName ? 0.92 : 0.78, 'heuristic');
 
   if (options.barcodeData?.canonicalValue) {
     addField(fields, 'barcode', options.barcodeData.rawValue, options.barcodeData.canonicalValue, options.barcodeData.valid ? 0.98 : 0.3, 'barcode');
