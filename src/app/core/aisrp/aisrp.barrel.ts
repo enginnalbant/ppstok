@@ -19,3 +19,6 @@ export * from './sessions/session-engine.utils';
 export * from './sessions/telemetry.utils';
 export * from './services/aisrp-camera.service';
 export * from './services/aisrp-platform.service';
+export * from './services/aisrp-catalog-knowledge.service';
+export * from './catalog-knowledge/catalog-knowledge.barrel';
+

@@ -6,6 +6,7 @@ import { AisrpCameraStageComponent } from './aisrp-camera-stage.component';
 import { AisrpResultCardComponent } from './aisrp-result-card.component';
 import { AisrpSearchGraphComponent } from './aisrp-search-graph.component';
 import { AisrpSessionListComponent } from './aisrp-session-list.component';
+import { AisrpCatalogManagerComponent } from './aisrp-catalog-manager.component';
 
 interface ChannelOption {
   id: AisrpInputChannel;
@@ -20,7 +21,8 @@ interface ChannelOption {
     AisrpCameraStageComponent,
     AisrpResultCardComponent,
     AisrpSessionListComponent,
-    AisrpSearchGraphComponent
+    AisrpSearchGraphComponent,
+    AisrpCatalogManagerComponent
   ],
   templateUrl: './aisrp-tab.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
@@ -29,7 +31,7 @@ export class AisrpTabComponent {
   readonly platform = inject(AisrpPlatformService);
   readonly camera = inject(AisrpCameraService);
 
-  readonly activeSubPanel = signal<'center' | 'intel'>('center');
+  readonly activeSubPanel = signal<'center' | 'intel' | 'knowledge'>('center');
   readonly selectedGraphProductId = signal<string | null>(null);
   readonly isSyncing = signal(false);
   readonly syncSummary = signal<string | null>(null);

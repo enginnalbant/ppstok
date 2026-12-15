@@ -51,7 +51,7 @@
 | `src/app/core/aisrp/indexing` | 2 |
 | `src/app/core/aisrp/intelligence` | 2 |
 | `src/app/core/aisrp/recognition` | 5 |
-| `src/app/core/aisrp/services` | 2 |
+| `src/app/core/aisrp/services` | 3 |
 | `src/app/core/aisrp/sessions` | 3 |
 | `src/app/core/aisrp/tests` | 3 |
 | `src/app/core/aisrp/vision` | 1 |
@@ -73,7 +73,7 @@
 | `src/app/features/ai-assistant/engines` | 19 |
 | `src/app/features/ai-assistant/services` | 4 |
 | `src/app/features/aisrp` | 1 |
-| `src/app/features/aisrp/components` | 10 |
+| `src/app/features/aisrp/components` | 12 |
 | `src/app/features/cari` | 1 |
 | `src/app/features/cari/components` | 36 |
 | `src/app/features/cari/logic` | 6 |

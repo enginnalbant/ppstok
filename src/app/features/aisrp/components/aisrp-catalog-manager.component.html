@@ -1,0 +1,138 @@
+<div class="rounded-xl border border-slate-200 bg-white p-4 shadow-sm space-y-4">
+  <div class="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 pb-3">
+    <div class="flex items-center gap-2">
+      <mat-icon class="text-indigo-600">psychology</mat-icon>
+      <h3 class="text-sm font-semibold text-slate-800">Catalog Knowledge Manager</h3>
+      @if (svc.activeVersion(); as ver) {
+        <span class="rounded-full bg-indigo-50 px-2.5 py-0.5 text-xs font-medium text-indigo-700">{{ ver.versionId }}</span>
+      }
+    </div>
+    <div class="flex flex-wrap gap-1.5">
+      @for (s of screens; track s.id) {
+        <button
+          type="button"
+          (click)="setScreen(s.id)"
+          [class]="activeScreen() === s.id
+            ? 'rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white'
+            : 'rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-200'">
+          {{ s.label }}
+        </button>
+      }
+    </div>
+  </div>
+
+  @switch (activeScreen()) {
+    @case ('overview') {
+      @if (svc.quality(); as q) {
+        <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+          <div class="rounded-lg bg-slate-50 p-3"><div class="text-xs text-slate-500">Toplam Ürün</div><div class="text-lg font-bold text-slate-800">{{ q.total }}</div></div>
+          <div class="rounded-lg bg-slate-50 p-3"><div class="text-xs text-slate-500">Benzersiz Kod</div><div class="text-lg font-bold text-slate-800">{{ q.uniqueCodes }}</div></div>
+          <div class="rounded-lg bg-slate-50 p-3"><div class="text-xs text-slate-500">Ürün Aileleri</div><div class="text-lg font-bold text-slate-800">{{ svc.graphStats().familyCount }}</div></div>
+          <div class="rounded-lg bg-slate-50 p-3"><div class="text-xs text-slate-500">Çift Ad Grubu</div><div class="text-lg font-bold text-amber-600">{{ q.duplicateNameGroups.length }}</div></div>
+        </div>
+      }
+    }
+
+    @case ('codes') {
+      <div class="space-y-3">
+        <div class="flex gap-2">
+          <input type="text" [value]="testQuery()" (input)="testQuery.set($any($event.target).value)"
+            class="flex-1 rounded-lg border border-slate-300 px-3 py-1.5 text-sm" placeholder="Stok kodu veya OCR metni test et..." />
+          <span class="rounded-lg bg-slate-100 px-3 py-1.5 text-xs font-semibold text-slate-700">{{ testResult().status }}</span>
+        </div>
+        <div class="max-h-48 overflow-auto rounded-lg border border-slate-100">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 text-slate-500"><tr><th class="p-2">Uzunluk</th><th class="p-2">Önek</th><th class="p-2">Aile</th><th class="p-2">Kayıt</th></tr></thead>
+            <tbody>
+              @for (p of svc.patterns(); track p.profile.key) {
+                <tr class="border-t border-slate-100">
+                  <td class="p-2 font-mono">{{ p.profile.length }}</td>
+                  <td class="p-2 font-mono">{{ p.profile.prefix }}</td>
+                  <td class="p-2">{{ p.family ?? '—' }}</td>
+                  <td class="p-2 font-semibold">{{ p.count }}</td>
+                </tr>
+              }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    }
+
+    @case ('language') {
+      <div class="grid gap-3 sm:grid-cols-2">
+        <div class="rounded-lg border border-slate-100 p-3">
+          <div class="mb-2 text-xs font-semibold text-slate-600">Eş Anlamlılar / Takma Adlar</div>
+          @for (a of svc.aliases; track a.vocabularyId) {
+            <div class="flex justify-between border-t border-slate-100 py-1 text-xs">
+              <span class="font-medium text-slate-800">{{ a.term }}</span>
+              <span class="text-slate-500">{{ a.approvedSynonyms.join(', ') }}</span>
+            </div>
+          }
+        </div>
+        <div class="rounded-lg border border-slate-100 p-3">
+          <div class="mb-2 text-xs font-semibold text-slate-600">Sık Terimler</div>
+          <div class="flex flex-wrap gap-1.5">
+            @for (v of svc.topVocabulary(); track v[0]) {
+              <span class="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-700">{{ v[0] }} ({{ v[1] }})</span>
+            }
+          </div>
+        </div>
+      </div>
+    }
+
+    @case ('attributes') {
+      <div class="space-y-3">
+        <input type="text" [value]="attrInput()" (input)="attrInput.set($any($event.target).value)"
+          class="w-full rounded-lg border border-slate-300 px-3 py-1.5 text-sm" placeholder="Örn: BMB BŞL VİDA M8X80 ZN" />
+        <div class="flex flex-wrap gap-2">
+          @for (attr of parsedAttrs(); track attr.key + attr.normalizedValue) {
+            <span class="rounded-lg bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-800">
+              {{ attr.key }}: {{ attr.normalizedValue }}{{ attr.unit ? ' ' + attr.unit : '' }}
+            </span>
+          }
+        </div>
+      </div>
+    }
+
+    @case ('graph') {
+      <div class="grid grid-cols-3 gap-3">
+        <div class="rounded-lg bg-slate-50 p-3"><div class="text-xs text-slate-500">Düğüm (Node)</div><div class="text-lg font-bold">{{ svc.graphStats().nodeCount }}</div></div>
+        <div class="rounded-lg bg-slate-50 p-3"><div class="text-xs text-slate-500">İlişki (Edge)</div><div class="text-lg font-bold">{{ svc.graphStats().edgeCount }}</div></div>
+        <div class="rounded-lg bg-slate-50 p-3"><div class="text-xs text-slate-500">Ürün Ailesi</div><div class="text-lg font-bold">{{ svc.graphStats().familyCount }}</div></div>
+      </div>
+    }
+
+    @case ('learning') {
+      <div class="space-y-3">
+        <div class="flex flex-wrap gap-2">
+          <input type="text" [value]="fbInput()" (input)="fbInput.set($any($event.target).value)" class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs" placeholder="Ham girdi" />
+          <input type="text" [value]="fbCode()" (input)="fbCode.set($any($event.target).value)" class="rounded-lg border border-slate-300 px-2.5 py-1 text-xs" placeholder="Hedef stok kodu" />
+          <button type="button" (click)="submitFeedback()" class="rounded-lg bg-indigo-600 px-3 py-1 text-xs font-medium text-white">Geri Bildirim Ekle</button>
+        </div>
+        @for (fb of svc.feedbackList(); track fb.feedbackId) {
+          <div class="flex items-center justify-between rounded-lg border border-slate-100 p-2 text-xs">
+            <span>{{ fb.rawInput }} → <strong>{{ fb.selectedCode }}</strong> ({{ fb.state }})</span>
+            @if (fb.state === 'pending_review') {
+              <button type="button" (click)="svc.approveFeedback(fb.feedbackId)" class="rounded bg-emerald-600 px-2 py-0.5 text-white">Onayla</button>
+            }
+          </div>
+        }
+      </div>
+    }
+
+    @case ('indexes') {
+      <div class="space-y-3">
+        <div class="flex items-center justify-between rounded-lg bg-slate-50 p-3 text-xs">
+          <span>Bekleyen Outbox Senkronizasyonu: <strong>{{ svc.pendingOutboxCount() }}</strong></span>
+          <button type="button" (click)="svc.rollbackVersion()" class="rounded-lg border border-amber-300 bg-amber-50 px-3 py-1 font-medium text-amber-800">Önceki Doğrulanmış Sürüme Dön</button>
+        </div>
+        @for (v of svc.versions(); track v.versionId) {
+          <div class="flex items-center justify-between rounded-lg border border-slate-100 p-2 text-xs">
+            <span><strong>{{ v.versionId }}</strong> · {{ v.sourceCatalogVersion }} · {{ v.embeddingModelVersion }}</span>
+            <span class="text-slate-500">{{ v.verified ? 'Doğrulanmış' : 'Taslak' }}</span>
+          </div>
+        }
+      </div>
+    }
+  }
+</div>

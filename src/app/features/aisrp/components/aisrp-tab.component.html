@@ -54,6 +54,12 @@
           <mat-icon class="!text-[15px] !w-4 !h-4" [class.text-indigo-600]="activeSubPanel() === 'intel'">hub</mat-icon>
           <span>Semantik Arama, Bilgi Grafiği & Öğrenme</span>
         </button>
+        <button type="button" (click)="activeSubPanel.set('knowledge')"
+                [class]="activeSubPanel() === 'knowledge' ? 'bg-white text-slate-950 font-semibold shadow-xs border-slate-200' : 'border-transparent text-slate-600'"
+                class="px-3 py-1.5 text-xs rounded-xl border flex items-center gap-1.5 cursor-pointer transition-all">
+          <mat-icon class="!text-[15px] !w-4 !h-4" [class.text-indigo-600]="activeSubPanel() === 'knowledge'">psychology</mat-icon>
+          <span>Katalog Bilgi Yöneticisi</span>
+        </button>
       </div>
 
       <div class="flex flex-wrap items-center gap-1.5">
@@ -79,7 +85,9 @@
         <app-aisrp-session-list />
       </div>
     </div>
-  } @else {
+  } @else if (activeSubPanel() === 'intel') {
     <app-aisrp-search-graph [initialProductId]="selectedGraphProductId()" />
+  } @else {
+    <app-aisrp-catalog-manager />
   }
 </section>

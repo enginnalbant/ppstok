@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-14T15:14:24.482Z",
-    "git_commit": "25a4c20",
+    "generated_at": "2026-12-15T05:21:40.123Z",
+    "git_commit": "e57ffbf",
     "mode": "incremental",
-    "duration_ms": 205,
-    "cache_hits": 883,
-    "reparsed_files": 1,
+    "duration_ms": 325,
+    "cache_hits": 881,
+    "reparsed_files": 6,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1112,
-    "total_indexed": 884,
+    "total_discovered": 1115,
+    "total_indexed": 887,
     "total_excluded": 168,
     "total_unindexed": 65,
     "by_language": {
@@ -24,8 +24,8 @@
       "rust": 56,
       "javascript": 14,
       "css": 2,
-      "html": 239,
-      "typescript": 523
+      "html": 240,
+      "typescript": 525
     }
   },
   "files": [
@@ -2120,9 +2120,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "barrel",
-      "lines": 22,
-      "size_bytes": 1048,
-      "hash": "d88c285afc32a2d1",
+      "lines": 25,
+      "size_bytes": 1171,
+      "hash": "2e4028e590822bbd",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
@@ -2146,7 +2146,9 @@
         "src/app/core/aisrp/sessions/session-engine.utils.ts",
         "src/app/core/aisrp/sessions/telemetry.utils.ts",
         "src/app/core/aisrp/services/aisrp-camera.service.ts",
-        "src/app/core/aisrp/services/aisrp-platform.service.ts"
+        "src/app/core/aisrp/services/aisrp-platform.service.ts",
+        "src/app/core/aisrp/services/aisrp-catalog-knowledge.service.ts",
+        "src/app/core/aisrp/catalog-knowledge/catalog-knowledge.barrel.ts"
       ]
     },
     {
@@ -2853,6 +2855,24 @@
         "src/app/core/aisrp/recognition/decoder-adapter.utils.ts",
         "src/app/core/aisrp/vision/image-quality.utils.ts",
         "src/app/core/aisrp/sessions/presence-fsm.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/services/aisrp-catalog-knowledge.service.ts",
+      "name": "aisrp-catalog-knowledge.service.ts",
+      "directory": "src/app/core/aisrp/services",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "service",
+      "lines": 125,
+      "size_bytes": 5017,
+      "hash": "ddcefcb29d8857bb",
+      "exports": [
+        "AisrpCatalogKnowledgeService"
+      ],
+      "symbol_count": 17,
+      "dependencies": [
+        "src/app/core/aisrp/catalog-knowledge/catalog-knowledge.barrel.ts"
       ]
     },
     {
@@ -5522,6 +5542,40 @@
       ]
     },
     {
+      "path": "src/app/features/aisrp/components/aisrp-catalog-manager.component.html",
+      "name": "aisrp-catalog-manager.component.html",
+      "directory": "src/app/features/aisrp/components",
+      "language": "html",
+      "module": "features/aisrp",
+      "layer": "ui-component",
+      "lines": 139,
+      "size_bytes": 7667,
+      "hash": "51019222cbabce19",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/aisrp/components/aisrp-catalog-manager.component.ts",
+      "name": "aisrp-catalog-manager.component.ts",
+      "directory": "src/app/features/aisrp/components",
+      "language": "typescript",
+      "module": "features/aisrp",
+      "layer": "ui-component",
+      "lines": 45,
+      "size_bytes": 2052,
+      "hash": "77b3f753d05be8e8",
+      "exports": [
+        "KnowledgeScreen",
+        "AisrpCatalogManagerComponent"
+      ],
+      "symbol_count": 11,
+      "dependencies": [
+        "src/app/core/aisrp/services/aisrp-catalog-knowledge.service.ts",
+        "src/app/core/aisrp/catalog-knowledge/catalog-knowledge.barrel.ts"
+      ]
+    },
+    {
       "path": "src/app/features/aisrp/components/aisrp-result-card.component.html",
       "name": "aisrp-result-card.component.html",
       "directory": "src/app/features/aisrp/components",
@@ -5634,9 +5688,9 @@
       "language": "html",
       "module": "features/aisrp",
       "layer": "ui-component",
-      "lines": 86,
-      "size_bytes": 5588,
-      "hash": "f944bf2c7a8fa9c2",
+      "lines": 94,
+      "size_bytes": 6224,
+      "hash": "3385d039d63e4d55",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -5648,9 +5702,9 @@
       "language": "typescript",
       "module": "features/aisrp",
       "layer": "ui-component",
-      "lines": 81,
-      "size_bytes": 2942,
-      "hash": "7fef41e9240e56c6",
+      "lines": 83,
+      "size_bytes": 3072,
+      "hash": "bdbc4bf38f87677a",
       "exports": [
         "AisrpTabComponent"
       ],
@@ -5661,7 +5715,8 @@
         "src/app/features/aisrp/components/aisrp-camera-stage.component.ts",
         "src/app/features/aisrp/components/aisrp-result-card.component.ts",
         "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
-        "src/app/features/aisrp/components/aisrp-session-list.component.ts"
+        "src/app/features/aisrp/components/aisrp-session-list.component.ts",
+        "src/app/features/aisrp/components/aisrp-catalog-manager.component.ts"
       ]
     },
     {

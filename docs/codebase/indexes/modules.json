@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-14T15:14:24.482Z",
-    "git_commit": "25a4c20",
+    "generated_at": "2026-12-15T05:21:40.123Z",
+    "git_commit": "e57ffbf",
     "mode": "incremental",
-    "duration_ms": 205,
-    "cache_hits": 883,
-    "reparsed_files": 1,
+    "duration_ms": 325,
+    "cache_hits": 881,
+    "reparsed_files": 6,
     "analysis_status": "complete"
   },
   "modules": [
@@ -68,7 +68,7 @@
     },
     {
       "name": "core/aisrp",
-      "file_count": 39,
+      "file_count": 40,
       "files": [
         "src/app/core/aisrp/aisrp.barrel.ts",
         "src/app/core/aisrp/capture/camera-controller.utils.ts",
@@ -101,6 +101,7 @@
         "src/app/core/aisrp/recognition/label-understanding.utils.ts",
         "src/app/core/aisrp/recognition/qr-intelligence.utils.ts",
         "src/app/core/aisrp/services/aisrp-camera.service.ts",
+        "src/app/core/aisrp/services/aisrp-catalog-knowledge.service.ts",
         "src/app/core/aisrp/services/aisrp-platform.service.ts",
         "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
         "src/app/core/aisrp/sessions/session-engine.utils.ts",
@@ -112,6 +113,7 @@
       ],
       "services": [
         "src/app/core/aisrp/services/aisrp-camera.service.ts",
+        "src/app/core/aisrp/services/aisrp-catalog-knowledge.service.ts",
         "src/app/core/aisrp/services/aisrp-platform.service.ts"
       ],
       "components": [],
@@ -525,11 +527,13 @@
     },
     {
       "name": "features/aisrp",
-      "file_count": 11,
+      "file_count": 13,
       "files": [
         "src/app/features/aisrp/aisrp.barrel.ts",
         "src/app/features/aisrp/components/aisrp-camera-stage.component.html",
         "src/app/features/aisrp/components/aisrp-camera-stage.component.ts",
+        "src/app/features/aisrp/components/aisrp-catalog-manager.component.html",
+        "src/app/features/aisrp/components/aisrp-catalog-manager.component.ts",
         "src/app/features/aisrp/components/aisrp-result-card.component.html",
         "src/app/features/aisrp/components/aisrp-result-card.component.ts",
         "src/app/features/aisrp/components/aisrp-search-graph.component.html",
@@ -543,6 +547,8 @@
       "components": [
         "src/app/features/aisrp/components/aisrp-camera-stage.component.html",
         "src/app/features/aisrp/components/aisrp-camera-stage.component.ts",
+        "src/app/features/aisrp/components/aisrp-catalog-manager.component.html",
+        "src/app/features/aisrp/components/aisrp-catalog-manager.component.ts",
         "src/app/features/aisrp/components/aisrp-result-card.component.html",
         "src/app/features/aisrp/components/aisrp-result-card.component.ts",
         "src/app/features/aisrp/components/aisrp-search-graph.component.html",
