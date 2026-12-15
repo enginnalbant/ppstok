@@ -89,7 +89,7 @@ export function resolveStockIdentity(event: RecognitionEvent, ctx: StockResoluti
 
   const probes = Array.from(new Set([
     event.gs1?.gtin, event.qr?.stockCode, lb?.canonicalValue, event.label?.stockCode,
-    event.label?.mpn, event.normalizedValue, raw
+    event.label?.productName, event.label?.mpn, event.normalizedValue, raw
   ].filter((v): v is string => Boolean(v?.trim()))));
   const exactHits: ProductIdentifierRecord[] = [];
   for (const probe of probes) exactHits.push(...queryExact(ctx.fabric, probe));
