@@ -95,8 +95,8 @@ export function resolveStockIdentity(event: RecognitionEvent, ctx: StockResoluti
     .filter(record => record.verificationStatus === 'verified'));
   const exactHitsAll = probeHits.flat();
   const observedSets = probeHits
-    .map(records => new Set(records.map(record => record.productId)))
-    .filter(ids => ids.size > 0);
+    .map(records => new Set<string>(records.map(record => record.productId)))
+    .filter((ids: Set<string>) => ids.size > 0);
   let commonIds: Set<string> | null = null;
   for (const ids of observedSets) {
     if (commonIds === null) commonIds = new Set<string>(ids);
