@@ -88,15 +88,11 @@ export function resolveStockIdentity(event: RecognitionEvent, ctx: StockResoluti
     }
   }
 
-  const probes = Array.from(new Set([
-    event.gs1?.gtin, event.qr?.stockCode, lb?.canonicalValue, event.label?.stockCode,
-    event.label?.productName, event.label?.barcodeValue, event.label?.mpn, event.normalizedValue, raw
-  ].filter((v): v is string => Boolean(v?.trim()))));
-  const evidence = collectExactIdentifierEvidence(ctx.fabric, probes);
-  if (evidence.conflictingRecords.length > 0) {
-    return resolveFromRecords(event.eventId, ctx.fabric, evidence.conflictingRecords, 'exact_identifier', 0.9, 'exact', startedAt, false)!;
+  const consensus = resolveExactIdentifierConsensus(event, ctx.fabric);
+  if (consensus.conflicting) {
+    return resolveFromRecords(event.eventId, ctx.fabric, consensus.records, 'exact_identifier', 0.9, 'exact', startedAt, false)!;
   }
-  const exactHits = evidence.records;
+  const exactHits = consensus.records;
 
   // Stage 2: Exact verified identifier -> immediate exact_match (AI NEVER overrides)
   const verifiedPrimary = exactHits.filter((r) => r.verificationStatus === 'verified' && EXACT_SCHEMES.has(r.scheme));
