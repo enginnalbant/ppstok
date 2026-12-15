@@ -91,14 +91,22 @@ export function resolveStockIdentity(event: RecognitionEvent, ctx: StockResoluti
     event.gs1?.gtin, event.qr?.stockCode, lb?.canonicalValue, event.label?.stockCode,
     event.label?.productName, event.label?.barcodeValue, event.label?.mpn, event.normalizedValue, raw
   ].filter((v): v is string => Boolean(v?.trim()))));
-  const exactHits: ProductIdentifierRecord[] = [];
-  for (const probe of probes) exactHits.push(...queryExact(ctx.fabric, probe));
-
-  // A label carrying both a code/barcode and a name must not silently mix two products.
-  const observedIds = new Set(exactHits.filter(r => r.verificationStatus === 'verified').map(r => r.productId));
-  if (observedIds.size > 1) {
-    return resolveFromRecords(event.eventId, ctx.fabric, exactHits.filter(r => r.verificationStatus === 'verified'), 'exact_identifier', 0.9, 'exact', startedAt, false)!;
+  const probeHits = probes.map(probe => queryExact(ctx.fabric, probe)
+    .filter(record => record.verificationStatus === 'verified'));
+  const exactHitsAll = probeHits.flat();
+  const observedSets = probeHits
+    .map(records => new Set(records.map(record => record.productId)))
+    .filter(ids => ids.size > 0);
+  let commonIds: Set<string> | null = null;
+  for (const ids of observedSets) {
+    commonIds = commonIds === null ? new Set(ids) : new Set([...commonIds].filter(id => ids.has(id)));
   }
+  if (observedSets.length > 1 && commonIds?.size === 0) {
+    return resolveFromRecords(event.eventId, ctx.fabric, exactHitsAll, 'exact_identifier', 0.9, 'exact', startedAt, false)!;
+  }
+  const exactHits: ProductIdentifierRecord[] = commonIds
+    ? exactHitsAll.filter(record => commonIds!.has(record.productId))
+    : exactHitsAll;
 
   // Stage 2: Exact verified identifier -> immediate exact_match (AI NEVER overrides)
   const verifiedPrimary = exactHits.filter((r) => r.verificationStatus === 'verified' && EXACT_SCHEMES.has(r.scheme));
