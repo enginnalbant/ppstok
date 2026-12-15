@@ -2,12 +2,14 @@
 from __future__ import annotations
 
 import json
+import re
 import uuid
 from typing import Any, AsyncIterator
 
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
+import httpx
 from pydantic import BaseModel, Field
 
 from agents.bi_agent import build_bi_agent
@@ -24,7 +26,7 @@ app = FastAPI(title="Local AI Business Intelligence Service", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:4200", "http://127.0.0.1:3000", "http://127.0.0.1:4200"],
+    allow_origins=settings.resolve_allowed_origins(),
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -76,6 +78,121 @@ class DocumentVerifyRequest(BaseModel):
     status: str
 
 
+class VisionCatalogCandidate(BaseModel):
+    product_id: str = Field(min_length=1, max_length=128)
+    product_code: str = Field(min_length=1, max_length=64)
+    product_name: str = Field(min_length=1, max_length=240)
+    barcode: str | None = Field(default=None, max_length=128)
+
+
+class VisionRecognitionRequest(BaseModel):
+    image_data_url: str = Field(min_length=30, max_length=5_500_000)
+    ocr_text: str = Field(default="", max_length=3000)
+    candidates: list[VisionCatalogCandidate] = Field(default_factory=list, max_length=20)
+    provider: ProviderKind | None = None
+    model_name: str | None = Field(default=None, max_length=128)
+
+
+def _safe_vision_confidence(value: Any) -> float:
+    try:
+        return max(0.0, min(1.0, float(value)))
+    except (TypeError, ValueError):
+        return 0.0
+
+
+def _vision_json_payload(content: Any) -> dict[str, Any]:
+    if isinstance(content, list):
+        content = "\n".join(str(part.get("text", "")) for part in content if isinstance(part, dict))
+    if not isinstance(content, str):
+        raise ValueError("Vision model returned an unsupported response format.")
+    cleaned = re.sub(r"^\s*```(?:json)?|\s*```\s*$", "", content.strip(), flags=re.I)
+    parsed = json.loads(cleaned)
+    if not isinstance(parsed, dict):
+        raise ValueError("Vision model response must be a JSON object.")
+    return parsed
+
+
+@app.post("/api/ai/vision/recognize")
+async def recognize_stock_label(req: VisionRecognitionRequest) -> dict[str, Any]:
+    if not settings.ai_vision_enabled:
+        raise HTTPException(status_code=503, detail="Multimodal vision is disabled. Set AI_VISION_ENABLED=true after configuring a vision-capable model.")
+    if not re.match(r"^data:image/(?:jpeg|png|webp);base64,", req.image_data_url, flags=re.I):
+        raise HTTPException(status_code=400, detail="Image must be a base64 JPEG, PNG, or WebP data URL.")
+    runtime = create_model_provider(provider_id=req.provider, model_name=req.model_name)
+    conn = runtime.get_openai_connection()
+    candidate_payload = [
+        {"product_id": c.product_id, "stock_code": c.product_code, "stock_name": c.product_name, "barcode": c.barcode}
+        for c in req.candidates
+    ]
+    prompt = (
+        "Inspect this live inventory label image. Read only text and barcode values actually visible in the image. "
+        "Use the OCR text as secondary evidence, not as permission to invent missing characters. "
+        "Compare the observed values with the supplied catalogue candidates. "
+        "Return strict JSON only with keys stock_code, stock_name, barcode, barcode_symbology, "
+        "confidence (object with stock_code, stock_name, barcode each 0..1), candidate_product_ids (array), "
+        "notes (array). Use null for unreadable fields. Never guess a code or barcode. "
+        "candidate_product_ids must contain only exact product_id values from the supplied list. "
+        "If the list is empty, return no candidate_product_ids and still extract visible fields. "
+        "Do not choose a product solely because its name is semantically similar. "
+        f"\nOCR_TEXT:\n{req.ocr_text[:3000]}\nCATALOGUE_CANDIDATES:\n"
+        f"{json.dumps(candidate_payload, ensure_ascii=False)}"
+    )
+    payload = {
+        "model": conn["model_name"],
+        "temperature": 0,
+        "messages": [
+            {"role": "system", "content": "You are a visual inventory-label reader. Be conservative. Never invent identifiers. Respond with JSON only."},
+            {"role": "user", "content": [
+                {"type": "text", "text": prompt},
+                {"type": "image_url", "image_url": {"url": req.image_data_url}}
+            ]}
+        ]
+    }
+    try:
+        async with httpx.AsyncClient(timeout=25.0) as client:
+            response = await client.post(
+                f"{conn['base_url'].rstrip('/')}/chat/completions",
+                headers={"Authorization": f"Bearer {conn['api_key']}"},
+                json=payload,
+            )
+            response.raise_for_status()
+            provider_result = response.json()
+        message = provider_result["choices"][0]["message"]
+        parsed = _vision_json_payload(message.get("content"))
+    except httpx.HTTPStatusError as exc:
+        raise HTTPException(status_code=502, detail=f"Vision model request failed: HTTP {exc.response.status_code}") from exc
+    except (httpx.HTTPError, KeyError, IndexError, ValueError, json.JSONDecodeError) as exc:
+        raise HTTPException(status_code=502, detail=f"Vision model could not return a valid structured observation: {exc}") from exc
+
+    allowed_ids = {candidate.product_id for candidate in req.candidates}
+    raw_ids = parsed.get("candidate_product_ids", [])
+    accepted_ids = [str(item) for item in raw_ids if str(item) in allowed_ids] if isinstance(raw_ids, list) else []
+    confidence = parsed.get("confidence", {})
+    if not isinstance(confidence, dict):
+        confidence = {}
+    observations = {
+        "stock_code": str(parsed["stock_code"]).strip() if parsed.get("stock_code") else None,
+        "stock_name": str(parsed["stock_name"]).strip() if parsed.get("stock_name") else None,
+        "barcode": str(parsed["barcode"]).strip() if parsed.get("barcode") else None,
+        "barcode_symbology": str(parsed["barcode_symbology"]).strip() if parsed.get("barcode_symbology") else None,
+        "confidence": {
+            key: _safe_vision_confidence(confidence.get(key, 0.0))
+            for key in ("stock_code", "stock_name", "barcode")
+        }
+    }
+    notes = parsed.get("notes", [])
+    return {
+        "observations": observations,
+        "candidate_product_ids": accepted_ids,
+        "notes": [str(note)[:240] for note in notes[:8]] if isinstance(notes, list) else [],
+        "provider": runtime.provider_id,
+        "model": runtime.model_name,
+        "selection_authorized": False
+    }
+
+
+
+
 def _sse(event: str, data: dict[str, Any]) -> str:
     return f"event: {event}\ndata: {json.dumps(data, ensure_ascii=False)}\n\n"
 
@@ -90,6 +207,7 @@ async def health_ai(provider: ProviderKind | None = None, base_url: str | None =
         "baseUrl": status.base_url,
         "defaultModel": runtime.model_name,
         "reachable": status.reachable,
+        "visionEnabled": settings.ai_vision_enabled,
         "availableModels": status.available_models,
         "error": status.error,
     }

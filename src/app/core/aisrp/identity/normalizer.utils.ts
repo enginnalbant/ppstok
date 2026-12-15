@@ -88,6 +88,7 @@ export function validateBarcodeCheckDigit(raw: string, symbology?: string): Barc
   const canonical = normalizeBarcodeCanonical(raw);
   if (!canonical) return { valid: false, checked: true, reason: 'Empty barcode input' };
   const mustCheck = Boolean(symbology && CHECKED_SYMBOLOGIES.has(symbology));
+  if (symbology && !mustCheck) return { valid: true, checked: false };
   if (!/^\d+$/.test(canonical)) {
     return mustCheck ? { valid: false, checked: true, reason: 'Non-numeric GTIN/EAN/UPC barcode' } : { valid: true, checked: false };
   }

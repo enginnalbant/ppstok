@@ -1,5 +1,5 @@
 import type { IdentifierScheme, ProductIdentifierRecord, StokKarti, VerificationStatus } from '../../../models';
-import { normalizeBarcodeCanonical, normalizeSkuCanonical } from './normalizer.utils';
+import { normalizeBarcodeCanonical, normalizeProductName, normalizeSkuCanonical } from './normalizer.utils';
 
 export interface IdentifierSeedEntry {
   productId: string;
@@ -105,10 +105,10 @@ export function buildIdentifierRegistry(
 
   const push = (
     productId: string, scheme: IdentifierScheme, rawValue: string | undefined,
-    source: ProductIdentifierRecord['source'], status: VerificationStatus, isPrimary: boolean
+    source: ProductIdentifierRecord['source'], status: VerificationStatus, isPrimary: boolean, canonicalOverride?: string
   ): void => {
     if (!rawValue?.trim()) return;
-    const canonicalValue = canonicalizeForScheme(scheme, rawValue);
+    const canonicalValue = canonicalOverride ?? canonicalizeForScheme(scheme, rawValue);
     const dedupeKey = `${tenantId}::${productId}::${scheme}::${canonicalValue}`;
     if (!canonicalValue || seen.has(dedupeKey)) return;
     seen.add(dedupeKey);
@@ -123,6 +123,7 @@ export function buildIdentifierRegistry(
   for (const p of products) {
     if (p.barcode) push(p.id, detectBarcodeScheme(p.barcode), p.barcode, 'import', 'verified', true);
     if (p.productCode) push(p.id, 'INTERNAL', p.productCode, 'import', 'verified', true);
+    if (p.productName) push(p.id, 'ALIAS', p.productName, 'import', 'verified', false, normalizeProductName(p.productName));
     if (p.sku) push(p.id, 'SKU', p.sku, 'import', 'verified', true);
     if (p.mpn) push(p.id, 'MPN', p.mpn, 'import', 'verified', false);
   }

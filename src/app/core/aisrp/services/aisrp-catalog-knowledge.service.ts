@@ -1,4 +1,5 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, effect, inject, signal } from '@angular/core';
+import { AppStoreService } from '../../state/app-store.service';
 import {
   analyzeQuality,
   discoverPatterns,
@@ -20,20 +21,10 @@ import {
   type KnowledgeVersionSnapshot,
 } from '../catalog-knowledge/catalog-knowledge.barrel';
 
-const SAMPLE_BASELINE: { row: number; code: string; name: string; value: number | null }[] = [
-  { row: 1, code: 'PP010101010000', name: 'PILATES SPOR ALETİ - COMBO CADILLAC REFORMER (WOOD)', value: 0 },
-  { row: 2, code: 'PP020101010000', name: 'PILATES SPOR ALETİ - TOWER REFORMER (WOOD)', value: 0 },
-  { row: 3, code: 'PP030101000000', name: 'PILATES SPOR ALETİ - REFORMER (SOLID)', value: 0 },
-  { row: 4, code: 'PP190701000000', name: 'PILATES SPOR ALETİ - COMBO CHAIR (WOOD)', value: 0 },
-  { row: 5, code: 'PP200701000000', name: 'PILATES SPOR ALETİ - LADDER BARREL (METAL)', value: 0 },
-  { row: 6, code: 'PP220701000000', name: 'PILATES SPOR ALETİ - SPINE CORRECTOR', value: 0 },
-  { row: 7, code: 'PP000608', name: 'KISA BEYAZ YAY', value: 0 },
-  { row: 8, code: 'PP012210', name: '3*20 SUNTA VİDASI', value: 0 },
-  { row: 9, code: 'PP012211', name: '3*30 SUNTA VİDASI', value: 0 },
-];
-
 @Injectable({ providedIn: 'root' })
 export class AisrpCatalogKnowledgeService {
+  private readonly store = inject(AppStoreService);
+  private lastCatalogFingerprint = '';
   private codeResolver!: CatalogCodeResolver;
   private graph!: CatalogKnowledgeGraph;
   private hybridIndex!: CatalogHybridIndex;
@@ -61,10 +52,19 @@ export class AisrpCatalogKnowledgeService {
   });
 
   constructor() {
-    this.loadRows(SAMPLE_BASELINE, 'baseline-2026-12-10');
+    this.loadRows([], 'live-catalog-initializing');
+    effect(() => {
+      const products = this.store.stokKartlari();
+      const fingerprint = products.map(p => [p.id, p.productCode, p.productName, p.barcode ?? ''].join('~')).join('|');
+      if (fingerprint === this.lastCatalogFingerprint) return;
+      this.lastCatalogFingerprint = fingerprint;
+      this.loadRows(products.map((p, index) => ({
+        row: index + 1, code: p.productCode, name: p.productName, barcode: p.barcode ?? null, value: null
+      })), `live-app-store-${products.length}`);
+    });
   }
 
-  loadRows(rows: { row: number; code: string; name: string; value: number | null }[], sourceVersion: string): void {
+  loadRows(rows: { row: number; code: string; name: string; value: number | null; barcode?: string | null }[], sourceVersion: string): void {
     const recs = ingestCatalog(rows);
     this.codeResolver = new CatalogCodeResolver(recs);
     this.graph = new CatalogKnowledgeGraph();

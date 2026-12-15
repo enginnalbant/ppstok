@@ -5,7 +5,8 @@
            class="w-full h-full object-cover transition-opacity duration-200"></video>
 
     <div class="pointer-events-none absolute inset-0 flex items-center justify-center p-6">
-      <div class="relative w-4/5 max-w-md h-4/5 rounded-2xl border border-white/15">
+      <div class="relative w-4/5 max-w-md rounded-2xl border border-white/15"
+           [style.aspect-ratio]="labelTemplate() === 'port-pilates-90x25' ? '3.6 / 1' : labelTemplate() === 'port-pilates-150x100' ? '3 / 2' : '16 / 9'">
         <span class="absolute -top-0.5 -left-0.5 w-6 h-6 border-t-2 border-l-2 border-emerald-400 rounded-tl-xl"></span>
         <span class="absolute -top-0.5 -right-0.5 w-6 h-6 border-t-2 border-r-2 border-emerald-400 rounded-tr-xl"></span>
         <span class="absolute -bottom-0.5 -left-0.5 w-6 h-6 border-b-2 border-l-2 border-emerald-400 rounded-bl-xl"></span>
@@ -67,7 +68,7 @@
       </button>
 
       @if (camera.devices().length > 1) {
-        <select [value]="camera.selectedDeviceId() ?? ''" (change)="onDeviceChange($any($event.target).value)" aria-label="Kamera seç"
+        <select [value]="camera.selectedDeviceId() ?? ''" (change)="camera.switchCamera($any($event.target).value)" aria-label="Kamera seç"
                 class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-700 max-w-[160px] truncate">
           @for (dev of camera.devices(); track dev.deviceId) {
             <option [value]="dev.deviceId">{{ dev.label || 'Kamera ' + ($index + 1) }}</option>
@@ -88,7 +89,7 @@
         <label class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-slate-200 bg-white text-[11px] text-slate-600">
           <mat-icon class="!text-[15px] !w-4 !h-4">zoom_in</mat-icon>
           <input type="range" [min]="camera.zoomRange().min" [max]="camera.zoomRange().max" [step]="camera.zoomRange().step"
-                 [value]="camera.zoomLevel()" (input)="onZoomChange($any($event.target).value)" class="w-16 accent-emerald-600">
+                 [value]="camera.zoomLevel()" (input)="camera.setZoom(+$any($event.target).value)" class="w-16 accent-emerald-600">
           <span class="font-mono tabular-nums">{{ camera.zoomLevel().toFixed(1) }}x</span>
         </label>
       }
@@ -98,6 +99,16 @@
         <mat-icon class="!text-[15px] !w-4 !h-4">document_scanner</mat-icon>
         <span>{{ camera.isProcessingOcr() ? 'OCR İşleniyor...' : 'Etiket OCR Tara' }}</span>
       </button>
+      <label class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-[11px] text-slate-700">
+        <mat-icon class="!text-[15px] !w-4 !h-4">view_quilt</mat-icon>
+        <span>Etiket</span>
+        <select [value]="labelTemplate()" (change)="labelTemplate.set($any($event.target).value)"
+                aria-label="Etiket şablonu" class="max-w-[145px] bg-transparent text-[11px] outline-none">
+          <option value="auto">Genel OCR</option>
+          <option value="port-pilates-90x25">Dar · 90 × 25 mm</option>
+          <option value="port-pilates-150x100">Büyük · 150 × 100 mm</option>
+        </select>
+      </label>
 
       <label class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:border-emerald-400 text-slate-700 text-xs font-semibold flex items-center gap-1 cursor-pointer">
         <mat-icon class="!text-[15px] !w-4 !h-4">add_photo_alternate</mat-icon>

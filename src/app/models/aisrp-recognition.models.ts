@@ -107,6 +107,7 @@ export interface LabelUnderstandingResult {
   fields: ExtractedLabelField[];
   stockCode?: string;
   productName?: string;
+  barcodeValue?: string;
   brand?: string;
   mpn?: string;
   model?: string;

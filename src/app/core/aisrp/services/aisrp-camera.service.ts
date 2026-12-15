@@ -1,13 +1,16 @@
-import { Injectable, OnDestroy, signal } from '@angular/core';
+import { Injectable, OnDestroy, inject, signal } from '@angular/core';
 import type { BarcodeSymbology, ImageQualityReport, ScanPresenceState } from '../../../models';
 import {
   type AdaptiveFrameScheduler, type CameraLease, applyCameraTrackControl, attachStreamInterruptionRecovery,
   buildCameraConstraints, createAdaptiveFrameScheduler, globalCameraLeaseManager, probeCameraCapabilities
 } from '../capture/camera-controller.utils';
-import { HidScannerBuffer, type HidScanPayload } from '../capture/hid-scanner.utils';
+import type { HidScanPayload } from '../capture/hid-scanner.utils';
 import { type DecodedBarcodeFrame, UnifiedBarcodeDecoderAdapter } from '../recognition/decoder-adapter.utils';
 import { analyzeImageQuality, calculateSafeRoiAndScale, enhanceImageDataForDecode } from '../vision/image-quality.utils';
 import { createPresenceState, normalizePresenceSignature, observeEmptyFrame, observeFrameDetection, resetPresenceState } from '../sessions/presence-fsm.utils';
+import { AisrpOcrEngine, type AisrpOcrFrameEvidence } from './aisrp-ocr.engine';
+import { AisrpHidInputService } from './aisrp-hid-input.service';
+import type { AisrpLabelTemplateId } from '../recognition/label-template-profiles';
 
 export interface CameraDetectionEvent { rawValue: string; symbology: BarcodeSymbology; decodeDurationMs: number; backend: string; enhanced: boolean; }
 export interface CameraZoomRange { min: number; max: number; step: number; }
@@ -15,9 +18,11 @@ export interface ImageFileReadResult { decoded: DecodedBarcodeFrame | null; ocrT
 
 @Injectable({ providedIn: 'root' })
 export class AisrpCameraService implements OnDestroy {
+  private readonly ocr = inject(AisrpOcrEngine);
+  private readonly hid = inject(AisrpHidInputService);
+  readonly isProcessingOcr = this.ocr.isProcessing;
   readonly isActive = signal(false);
   readonly isInitializing = signal(false);
-  readonly isProcessingOcr = signal(false);
   readonly devices = signal<MediaDeviceInfo[]>([]);
   readonly selectedDeviceId = signal<string | null>(null);
   readonly torchSupported = signal(false);
@@ -39,8 +44,8 @@ export class AisrpCameraService implements OnDestroy {
   private readonly decoder = new UnifiedBarcodeDecoderAdapter({ preferNative: true });
   private presence: ScanPresenceState = createPresenceState();
   private canvas: HTMLCanvasElement | null = null;
-  private readonly hidBuffer = new HidScannerBuffer();
-  private hidListener: ((ev: KeyboardEvent) => void) | null = null;
+  private resolvedBarcodeSignature: string | null = null;
+  private lastResolvedBarcodeAt = 0;
 
   async start(ownerId: string, videoEl: HTMLVideoElement, onEvent: (event: CameraDetectionEvent) => void, deviceId?: string): Promise<boolean> {
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) { this.errorMessage.set('Bu tarayıcıda kamera erişimi desteklenmiyor.'); return false; }
@@ -105,10 +110,16 @@ export class AisrpCameraService implements OnDestroy {
     return this.isActive() && owner && this.videoEl && this.onEventCb ? this.start(owner, this.videoEl, this.onEventCb, deviceId) : true;
   }
 
-  async captureCurrentFrameForOcr(): Promise<string> {
-    const frame = this.drawVideoFrame(1280);
-    if (!frame) return '';
-    return this.runOcrWithEnhancement(frame.canvas, frame.ctx, frame.imageData);
+  captureCurrentFrameForOcr(templateId: AisrpLabelTemplateId = 'auto'): Promise<string> { return this.videoEl ? this.ocr.readVideo(this.videoEl, templateId) : Promise.resolve(''); }
+  captureCurrentFrameEvidence(templateId: AisrpLabelTemplateId = 'auto'): Promise<AisrpOcrFrameEvidence> { return this.videoEl ? this.ocr.readVideoEvidence(this.videoEl, templateId) : Promise.resolve({ text: '', imageDataUrl: '' }); }
+
+  markCatalogMatch(rawValue: string, symbology: BarcodeSymbology): void {
+    this.resolvedBarcodeSignature = normalizePresenceSignature(rawValue, symbology);
+    this.lastResolvedBarcodeAt = Date.now();
+  }
+
+  hasRecentCatalogMatch(windowMs = 2400): boolean {
+    return Boolean(this.resolvedBarcodeSignature) && Date.now() - this.lastResolvedBarcodeAt < windowMs;
   }
 
   async readImageFile(file: File): Promise<ImageFileReadResult> {
@@ -125,29 +136,13 @@ export class AisrpCameraService implements OnDestroy {
       const imageData = ctx.getImageData(0, 0, roi.targetWidth, roi.targetHeight);
       const { decoded } = await this.decodeWithSelectiveEnhance(canvas, ctx, imageData);
       if (decoded) return { decoded };
-      return { decoded: null, ocrText: await this.runOcrWithEnhancement(canvas, ctx, imageData) };
+      return { decoded: null, ocrText: await this.ocr.readCanvas(canvas, ctx, imageData) };
     } finally { URL.revokeObjectURL(url); }
   }
 
-  attachHidListener(onHidPayload: (payload: HidScanPayload) => void): void {
-    this.detachHidListener();
-    if (typeof window === 'undefined') return;
-    this.hidBuffer.reset();
-    this.hidListener = (ev: KeyboardEvent) => {
-      const target = ev.target as HTMLElement | null;
-      if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName) && !target.dataset?.['aisrpHid']) return;
-      const payload = this.hidBuffer.feed({ key: ev.key, timestamp: ev.timeStamp || Date.now(), ctrlKey: ev.ctrlKey, altKey: ev.altKey, metaKey: ev.metaKey });
-      if (payload) { ev.preventDefault(); onHidPayload(payload); }
-    };
-    window.addEventListener('keydown', this.hidListener, true);
-  }
-
-  detachHidListener(): void {
-    if (this.hidListener && typeof window !== 'undefined') window.removeEventListener('keydown', this.hidListener, true);
-    this.hidListener = null; this.hidBuffer.reset();
-  }
-
-  ngOnDestroy(): void { this.stopInternal(); this.detachHidListener(); this.decoder.dispose(); }
+  attachHidListener(onHidPayload: (payload: HidScanPayload) => void): void { this.hid.attach(onHidPayload); }
+  detachHidListener(): void { this.hid.detach(); }
+  ngOnDestroy(): void { this.stopInternal(); this.hid.detach(); this.decoder.dispose(); }
 
   private async processVideoFrame(): Promise<void> {
     const frame = this.drawVideoFrame(960);
@@ -155,7 +150,9 @@ export class AisrpCameraService implements OnDestroy {
     if (this.scheduler) this.activeFps.set(Math.round(1000 / Math.max(1, this.scheduler.getIntervalMs())));
     const { decoded, enhanced } = await this.decodeWithSelectiveEnhance(frame.canvas, frame.ctx, frame.imageData);
     if (!decoded) { this.presence = observeEmptyFrame(this.presence).state; return; }
-    const decision = observeFrameDetection(this.presence, normalizePresenceSignature(decoded.rawValue, decoded.symbology));
+    const signature = normalizePresenceSignature(decoded.rawValue, decoded.symbology);
+    if (this.resolvedBarcodeSignature === signature) this.lastResolvedBarcodeAt = Date.now();
+    const decision = observeFrameDetection(this.presence, signature);
     this.presence = decision.state;
     if (decision.shouldEmit) this.onEventCb?.({ rawValue: decoded.rawValue, symbology: decoded.symbology, decodeDurationMs: decoded.durationMs, backend: decoded.backend, enhanced });
   }
@@ -170,19 +167,6 @@ export class AisrpCameraService implements OnDestroy {
     ctx.putImageData(new ImageData(new Uint8ClampedArray(enh.data), enh.width, enh.height), 0, 0);
     const second = await this.decoder.decode(canvas);
     return { decoded: second, enhanced: Boolean(second) };
-  }
-
-  private async runOcrWithEnhancement(canvas: HTMLCanvasElement, ctx: CanvasRenderingContext2D, imageData: ImageData): Promise<string> {
-    this.isProcessingOcr.set(true);
-    try {
-      const report = analyzeImageQuality(imageData);
-      this.lastQualityReport.set(report);
-      if (report.needsEnhancement) {
-        const enh = enhanceImageDataForDecode(imageData, 'contrast');
-        ctx.putImageData(new ImageData(new Uint8ClampedArray(enh.data), enh.width, enh.height), 0, 0);
-      }
-      return (await (await import('tesseract.js')).recognize(canvas, 'tur+eng'))?.data?.text?.trim() ?? '';
-    } catch { return ''; } finally { this.isProcessingOcr.set(false); }
   }
 
   private drawVideoFrame(maxDim: number): { canvas: HTMLCanvasElement; ctx: CanvasRenderingContext2D; imageData: ImageData } | null {
@@ -215,5 +199,6 @@ export class AisrpCameraService implements OnDestroy {
     if (this.lease) { globalCameraLeaseManager.release(this.lease.leaseId); this.lease = null; }
     this.isActive.set(false); this.isInitializing.set(false); this.torchEnabled.set(false);
     this.activeOwnerId.set(null); this.activeFps.set(0); this.presence = resetPresenceState();
+    this.resolvedBarcodeSignature = null; this.lastResolvedBarcodeAt = 0;
   }
 }
