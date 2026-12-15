@@ -5,6 +5,7 @@ export * from './recognition/gs1-parser.utils';
 export * from './recognition/barcode-validator.utils';
 export * from './recognition/qr-intelligence.utils';
 export * from './recognition/decoder-adapter.utils';
+export * from './recognition/frame-consensus.utils';
 export * from './recognition/label-understanding.utils';
 export * from './recognition/label-template-profiles';
 export * from './identity/normalizer.utils';
