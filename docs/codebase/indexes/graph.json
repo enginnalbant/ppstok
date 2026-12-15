@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T11:09:40.965Z",
-    "git_commit": "4c3c5ce",
+    "generated_at": "2026-12-15T12:23:40.597Z",
+    "git_commit": "60d00fe",
     "mode": "incremental",
-    "duration_ms": 257,
-    "cache_hits": 927,
-    "reparsed_files": 1,
+    "duration_ms": 462,
+    "cache_hits": 916,
+    "reparsed_files": 15,
     "analysis_status": "complete"
   },
   "nodes": [
@@ -69,7 +69,7 @@
     },
     {
       "id": "core/aisrp",
-      "file_count": 51
+      "file_count": 54
     },
     {
       "id": "core/charts",
@@ -197,7 +197,7 @@
     {
       "from": "core/aisrp",
       "to": "core/aisrp",
-      "count": 164
+      "count": 178
     },
     {
       "from": "features/purchasing",
@@ -551,6 +551,11 @@
     },
     {
       "from": "features/inventory",
+      "to": "core/aisrp",
+      "count": 4
+    },
+    {
+      "from": "features/inventory",
       "to": "core/recognition",
       "count": 4
     },
@@ -622,11 +627,6 @@
     {
       "from": "features/inventory",
       "to": "core/pdf",
-      "count": 3
-    },
-    {
-      "from": "features/inventory",
-      "to": "core/aisrp",
       "count": 3
     },
     {

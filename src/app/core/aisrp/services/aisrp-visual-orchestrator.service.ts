@@ -27,21 +27,15 @@ export class AisrpVisualOrchestratorService {
   private readonly camera = inject(AisrpCameraService);
   private readonly platform = inject(AisrpPlatformService);
 
-  readonly scanMode = signal<CameraScanMode>('auto_smart');
-  readonly aiObserverEnabled = signal(true);
-  readonly ocrFilter = signal<OcrPreprocessFilter>('sharpen_contrast');
-  readonly rotationDeg = signal<0 | 90 | 180 | 270>(0);
-  readonly isFrozen = signal(false);
-  readonly isObservingFrame = signal(false);
-  readonly lastObservation = signal<VisualLabelObservation | null>(null);
-  readonly lastVisualMatch = signal<VisualMatchResult | null>(null);
-  readonly singleLockedProduct = signal<StokKarti | null>(null);
-  readonly sequentialToast = signal<string | null>(null);
+  readonly scanMode = signal<CameraScanMode>('auto_smart'); readonly aiObserverEnabled = signal(true);
+  readonly ocrFilter = signal<OcrPreprocessFilter>('sharpen_contrast'); readonly rotationDeg = signal<0 | 90 | 180 | 270>(0);
+  readonly isFrozen = signal(false); readonly isObservingFrame = signal(false);
+  readonly lastObservation = signal<VisualLabelObservation | null>(null); readonly lastVisualMatch = signal<VisualMatchResult | null>(null);
+  readonly singleLockedProduct = signal<StokKarti | null>(null); readonly sequentialToast = signal<string | null>(null);
   readonly activeTemplate = BARCOPRO_LABEL_TEMPLATE;
 
   private observerTimer: ReturnType<typeof setInterval> | null = null;
-  private lastAutoKey = '';
-  private lastAutoAt = 0;
+  private lastAutoKey = ''; private lastAutoAt = 0;
 
   readonly approvedAliasesMap = computed<Map<string, string>>(() => {
     const map = new Map<string, string>();
@@ -108,14 +102,21 @@ export class AisrpVisualOrchestratorService {
     this.rotationDeg.set(order[(order.indexOf(this.rotationDeg()) + 1) % order.length]);
   }
 
+  setSessionModeWithRoi(mode: 'single' | 'sequential'): void {
+    this.platform.setMode(mode);
+    this.camera.scanRegionPreset.set(mode === 'single' ? 'single_10x3' : 'multi_10x6');
+    if (mode === 'sequential' && this.singleLockedProduct()) this.unlockSingleScan();
+  }
+
   startLiveObserver(): void {
     this.stopLiveObserver();
     if (typeof setInterval === 'undefined') return;
+    this.camera.scanRegionPreset.set(this.platform.session().mode === 'single' ? 'single_10x3' : 'multi_10x6');
     this.observerTimer = setInterval(() => {
       if (!this.aiObserverEnabled() || this.scanMode() === 'barcode_fast' || !this.camera.isActive() || this.isObservingFrame() || this.isFrozen() || this.singleLockedProduct()) return;
       if (this.camera.lastQualityReport()?.isBlurry) return;
       void this.observeLiveFrame(undefined, false);
-    }, 1600);
+    }, 950);
   }
 
   stopLiveObserver(): void {
@@ -126,11 +127,13 @@ export class AisrpVisualOrchestratorService {
 
   handleCameraBarcode(ev: CameraDetectionEvent): void {
     if (this.singleLockedProduct()) return;
-    const obs: VisualLabelObservation = { barcodeValue: ev.rawValue, passUsed: 'barcode_only', timestampMs: Date.now() };
+    // Priority 1: Barcode alone is sufficient -> match immediately & skip OCR!
+    const obs: VisualLabelObservation = { barcodeValue: ev.rawValue, layoutDetected: true, passUsed: 'barcode_only', timestampMs: Date.now() };
     const match = this.evaluateObservation(obs);
     if (match.autoSelectAllowed && match.selected) {
       this.dispatchIfVerified(match, obs, ev.symbology === 'QR_CODE' ? 'qr' : 'barcode', ev.symbology, ev.decodeDurationMs);
     } else if (match.tier === 'no_match' && this.scanMode() !== 'barcode_fast') {
+      // Priority 2 & 3 fallback: Stock Code -> Product Name via OCR
       void this.observeLiveFrame(ev.rawValue, false);
     }
   }
@@ -140,7 +143,7 @@ export class AisrpVisualOrchestratorService {
     if (manual && this.singleLockedProduct()) this.unlockSingleScan();
     if (this.isObservingFrame()) {
       if (!manual) return null;
-      await new Promise(r => setTimeout(r, 350));
+      await new Promise(r => setTimeout(r, 300));
       if (this.isObservingFrame()) return this.lastVisualMatch();
     }
     this.isObservingFrame.set(true);
@@ -148,6 +151,7 @@ export class AisrpVisualOrchestratorService {
       const obs = await this.camera.captureLabelObservation({
         barcodeValue: barcodeHint, filter: this.ocrFilter(), rotationDeg: this.rotationDeg(),
         deepMode: manual || this.scanMode() === 'deep_ai_inspect',
+        stopAfterCode: true, roiPreCropped: true,
       });
       if (!obs) return null;
       const match = this.evaluateObservation(obs);
@@ -160,7 +164,7 @@ export class AisrpVisualOrchestratorService {
     this.lastObservation.set(obs);
     if (obs.ocrError) {
       const errRes: VisualMatchResult = {
-        tier: 'no_match', selected: null, candidates: [], autoSelectAllowed: false, hasConflict: false,
+        tier: 'no_match', matchedStage: 'none', selected: null, candidates: [], autoSelectAllowed: false, hasConflict: false,
         extractedCode: null, extractedName: null, validBarcode: null, explanation: `OCR motor hatası: ${obs.ocrError}`,
       };
       this.lastVisualMatch.set(errRes);
@@ -194,7 +198,8 @@ export class AisrpVisualOrchestratorService {
     if (!match.autoSelectAllowed || !match.selected) return;
     const key = match.selected.id;
     const now = Date.now();
-    if (key === this.lastAutoKey && now - this.lastAutoAt < 3500) return;
+    const cooldown = this.platform.session().mode === 'sequential' ? 1800 : 3000;
+    if (key === this.lastAutoKey && now - this.lastAutoAt < cooldown) return;
     this.lastAutoKey = key;
     this.lastAutoAt = now;
 
@@ -209,7 +214,7 @@ export class AisrpVisualOrchestratorService {
       this.singleLockedProduct.set(match.selected);
       if (!this.isFrozen()) this.toggleFreeze();
     } else {
-      this.sequentialToast.set(`+1 Eklendi: ${match.selected.productCode} · ${match.selected.productName}`);
+      this.sequentialToast.set(`+1 Otomatik Eklendi: ${match.selected.productCode} · ${match.selected.productName}`);
     }
   }
 }

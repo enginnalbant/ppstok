@@ -93,51 +93,57 @@ export function detectLabelRegionsFromFrame(
   const stepX = Math.max(1, Math.floor(width / 240));
   const stepY = Math.max(1, Math.floor(height / 160));
 
+  // Compute adaptive ink threshold from frame average luminance so gray paper / varied lighting works
+  let lumSum = 0; let samples = 0;
+  for (let y = 0; y < height; y += stepY * 2) {
+    for (let x = 0; x < width; x += stepX * 2) {
+      const i = (y * width + x) * 4;
+      lumSum += (data[i] * 77 + data[i + 1] * 150 + data[i + 2] * 29) >> 8;
+      samples++;
+    }
+  }
+  const meanLum = samples > 0 ? lumSum / samples : 160;
+  const darkThr = Math.max(85, Math.min(155, Math.round(meanLum * 0.72)));
+
+  let inkRows = 0;
   for (let y = 0; y < height; y += stepY) {
-    let dark = 0;
-    let total = 0;
+    let dark = 0; let total = 0;
     for (let x = 0; x < width; x += stepX) {
       const i = (y * width + x) * 4;
       const lum = (data[i] * 77 + data[i + 1] * 150 + data[i + 2] * 29) >> 8;
-      if (lum < 110) dark++;
+      if (lum < darkThr) dark++;
       total++;
     }
-    darkRowRatio[y] = total > 0 ? dark / total : 0;
+    const ratio = total > 0 ? dark / total : 0;
+    darkRowRatio[y] = ratio;
+    if (ratio >= 0.04 && ratio <= 0.75) inkRows++;
   }
 
   for (let x = 0; x < width; x += stepX) {
-    let dark = 0;
-    let total = 0;
+    let dark = 0; let total = 0;
     for (let y = 0; y < height; y += stepY) {
       const i = (y * width + x) * 4;
       const lum = (data[i] * 77 + data[i + 1] * 150 + data[i + 2] * 29) >> 8;
-      if (lum < 110) dark++;
+      if (lum < darkThr) dark++;
       total++;
     }
     darkColRatio[x] = total > 0 ? dark / total : 0;
   }
 
-  let top = -1;
-  let bottom = -1;
+  let top = -1; let bottom = -1;
   for (let y = 0; y < height; y += stepY) {
-    if (darkRowRatio[y] > 0.55) {
-      if (top < 0) top = y;
-      bottom = y;
-    }
+    if (darkRowRatio[y] > 0.42) { if (top < 0) top = y; bottom = y; }
   }
-
-  let left = -1;
-  let right = -1;
+  let left = -1; let right = -1;
   for (let x = 0; x < width; x += stepX) {
-    if (darkColRatio[x] > 0.45) {
-      if (left < 0) left = x;
-      right = x;
-    }
+    if (darkColRatio[x] > 0.35) { if (left < 0) left = x; right = x; }
   }
 
   const validBorder =
     top >= 0 && bottom - top >= Math.max(40, height * 0.25) &&
     left >= 0 && right - left >= Math.max(100, width * 0.35);
+  const sampledRows = Math.max(1, Math.ceil(height / stepY));
+  const hasPrintedContent = inkRows / sampledRows >= 0.14;
 
   const labelBounds: PixelRect = validBorder
     ? { x: left, y: top, width: right - left, height: bottom - top }
@@ -145,7 +151,7 @@ export function detectLabelRegionsFromFrame(
 
   return {
     templateId: template.id,
-    detectedBorder: validBorder,
+    detectedBorder: validBorder || hasPrintedContent,
     labelBounds,
     stockCodeRect: projectSubRect(labelBounds, template.stockCodeRegion, width, height),
     productNameRect: projectSubRect(labelBounds, template.productNameRegion, width, height),

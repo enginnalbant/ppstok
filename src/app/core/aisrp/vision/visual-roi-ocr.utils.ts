@@ -1,10 +1,16 @@
 /**
- * Multi-Pass Layout-Aware + Full-Frame Fallback OCR Engine for BarcoPro & Industrial Labels.
- * Fixes concurrent Tesseract worker race conditions by executing sequentially on a cached worker,
- * applies Otsu/unsharp preprocessing, and automatically falls back from ROI to Full-Frame & Rotation.
+ * Sequential Priority ROI-Aware OCR Engine for BarcoPro & Industrial Labels.
+ * Uses the resilient Tesseract worker factory (esbuild CJS/ESM safe) and applies
+ * progressive early-exit: Stock Code first -> Product Name fallback only when needed.
  */
 import { BARCOPRO_LABEL_TEMPLATE, detectLabelRegionsFromFrame, type PixelRect } from './barcopro-label-layout.utils';
 import { preprocessFrameForOcr, rotateCanvas, type OcrPreprocessFilter } from './ocr-preprocessor.utils';
+import {
+  acquireSmartOcrWorker,
+  disposeSmartOcrWorker,
+  runSerializedOcrPass,
+  warmSmartOcrWorker,
+} from './tesseract-worker-factory.utils';
 import { extractAurolisStockCode } from '../recognition/visual-signal-parser.utils';
 import type { VisualLabelObservation } from '../recognition/visual-stock-matcher.utils';
 
@@ -13,41 +19,16 @@ export interface RoiOcrOptions {
   readonly filter?: OcrPreprocessFilter;
   readonly rotationDeg?: 0 | 90 | 180 | 270;
   readonly deepMode?: boolean;
+  /** When true, stops after Stock Code is confidently read without wasting time on Name pass. */
+  readonly stopAfterCode?: boolean;
+  /** True when the input canvas is already tightly cropped to the 10x3cm viewfinder ROI. */
+  readonly roiPreCropped?: boolean;
 }
 
-interface OcrWorkerLike {
-  recognize(image: unknown): Promise<{ data?: { text?: string; confidence?: number } }>;
-  terminate(): Promise<unknown>;
-}
-
-let cachedWorker: OcrWorkerLike | null = null;
-let workerInitPromise: Promise<{ worker: OcrWorkerLike | null; error?: string }> | null = null;
-
-async function getOcrWorker(): Promise<{ worker: OcrWorkerLike | null; error?: string }> {
-  if (cachedWorker) return { worker: cachedWorker };
-  if (!workerInitPromise) {
-    workerInitPromise = import('tesseract.js')
-      .then(async mod => {
-        if (typeof mod.createWorker === 'function') {
-          const worker = await mod.createWorker('tur+eng');
-          cachedWorker = worker as unknown as OcrWorkerLike;
-          return { worker: cachedWorker };
-        }
-        return { worker: null, error: 'Tesseract createWorker bulunamadı.' };
-      })
-      .catch(err => {
-        workerInitPromise = null;
-        return { worker: null, error: err instanceof Error ? err.message : 'OCR motoru yüklenemedi (ağ/CSP kontrol edin).' };
-      });
-  }
-  return workerInitPromise;
-}
+export { warmSmartOcrWorker };
 
 export async function disposeOcrWorker(): Promise<void> {
-  const w = cachedWorker;
-  cachedWorker = null;
-  workerInitPromise = null;
-  if (w) await w.terminate().catch(() => undefined);
+  await disposeSmartOcrWorker();
 }
 
 /** Splits raw multi-line OCR text into best Stock Code candidate and Product Name line. */
@@ -72,8 +53,9 @@ export function parseOcrLinesToLabelFields(rawText: string): { codeText?: string
 function buildProcessedCanvas(source: HTMLCanvasElement, rect: PixelRect, scale: number, filter: OcrPreprocessFilter): HTMLCanvasElement | null {
   if (typeof document === 'undefined' || rect.width < 8 || rect.height < 8) return null;
   const out = document.createElement('canvas');
-  out.width = Math.min(1400, Math.round(rect.width * scale));
-  out.height = Math.min(900, Math.round(rect.height * scale));
+  const uniform = Math.min(scale, 1400 / rect.width, 900 / rect.height);
+  out.width = Math.max(8, Math.round(rect.width * uniform));
+  out.height = Math.max(8, Math.round(rect.height * uniform));
   const ctx = out.getContext('2d', { willReadFrequently: true });
   if (!ctx) return null;
   ctx.imageSmoothingEnabled = true;
@@ -81,14 +63,6 @@ function buildProcessedCanvas(source: HTMLCanvasElement, rect: PixelRect, scale:
   const proc = preprocessFrameForOcr(ctx.getImageData(0, 0, out.width, out.height), filter);
   ctx.putImageData(new ImageData(new Uint8ClampedArray(proc.data), proc.width, proc.height), 0, 0);
   return out;
-}
-
-async function runSinglePass(worker: OcrWorkerLike, canvas: HTMLCanvasElement): Promise<{ text: string; confidence: number }> {
-  const res = await worker.recognize(canvas);
-  return {
-    text: res?.data?.text?.trim() ?? '',
-    confidence: Math.round(res?.data?.confidence ?? 0),
-  };
 }
 
 export async function observeLabelFrameWithRoiOcr(
@@ -100,55 +74,80 @@ export async function observeLabelFrameWithRoiOcr(
   const opts: RoiOcrOptions = typeof optionsOrBarcode === 'string' ? { barcodeValue: optionsOrBarcode } : (optionsOrBarcode ?? {});
   const filter = opts.filter ?? 'sharpen_contrast';
   const workCanvas = opts.rotationDeg ? rotateCanvas(canvas, opts.rotationDeg) : canvas;
-  const { worker, error } = await getOcrWorker();
+
+  const { worker, error } = await acquireSmartOcrWorker();
   if (!worker) {
-    return { barcodeValue: opts.barcodeValue, ocrError: error ?? 'OCR motoru başlatılamadı.', durationMs: Date.now() - startedAt, timestampMs: Date.now() };
+    return {
+      barcodeValue: opts.barcodeValue,
+      ocrError: error ?? 'OCR motoru başlatılamadı.',
+      durationMs: Date.now() - startedAt,
+      timestampMs: Date.now(),
+    };
   }
 
   const regions = detectLabelRegionsFromFrame(imageData.data, imageData.width, imageData.height, BARCOPRO_LABEL_TEMPLATE);
-  let codeText = ''; let nameText = ''; let conf = 0;
+  const layoutLocked = regions.detectedBorder || Boolean(opts.roiPreCropped);
+  let codeText = '';
+  let nameText = '';
+  let conf = 0;
   let passUsed: VisualLabelObservation['passUsed'] = 'roi';
 
-  // Pass 1: BarcoPro 2-Band ROI (executed SEQUENTIALLY to avoid Tesseract worker race conditions)
-  if (regions.detectedBorder && !opts.rotationDeg) {
-    const c1 = buildProcessedCanvas(workCanvas, regions.stockCodeRect, 2.2, filter);
-    const c2 = buildProcessedCanvas(workCanvas, regions.productNameRect, 1.8, filter);
-    if (c1) { const r1 = await runSinglePass(worker, c1); codeText = r1.text.replace(/\s+/g, ' '); conf = Math.max(conf, r1.confidence); }
-    if (c2) { const r2 = await runSinglePass(worker, c2); nameText = r2.text.replace(/\s+/g, ' '); conf = Math.max(conf, r2.confidence); }
+  // Pass 1: Fast unified ROI pass (reads code + name in 1 crisp pass on pre-cropped 10x3cm label!)
+  const fullRect: PixelRect = layoutLocked && regions.detectedBorder
+    ? regions.labelBounds
+    : { x: 0, y: 0, width: workCanvas.width, height: workCanvas.height };
+  const primaryCanvas = buildProcessedCanvas(workCanvas, fullRect, 1.8, filter);
+  let rawFrameText = '';
+  if (primaryCanvas) {
+    const r1 = await runSerializedOcrPass(worker, primaryCanvas);
+    rawFrameText = r1.text;
+    conf = Math.max(conf, r1.confidence);
+    const parsed = parseOcrLinesToLabelFields(r1.text);
+    codeText = parsed.codeText ?? '';
+    nameText = parsed.nameText ?? '';
   }
 
-  // Pass 2: Full-Frame Otsu/Contrast fallback whenever ROI did not capture a stock code or product name
-  let rawFrameText = [codeText, nameText].filter(Boolean).join('\n');
-  if (!extractAurolisStockCode(codeText) && nameText.length < 4) {
+  // Pass 2: High-zoom Otsu binarized fallback ONLY if Pass 1 found neither Stock Code nor Product Name
+  const hasUsableCode = Boolean(extractAurolisStockCode(codeText));
+  if (!hasUsableCode && (!opts.stopAfterCode || nameText.length < 4)) {
     passUsed = 'full_frame';
-    const fullRect: PixelRect = { x: 0, y: 0, width: workCanvas.width, height: workCanvas.height };
-    const fullCanvas = buildProcessedCanvas(workCanvas, fullRect, 1.35, opts.filter ?? 'auto_otsu');
-    if (fullCanvas) {
-      const rFull = await runSinglePass(worker, fullCanvas);
-      if (rFull.text.length > rawFrameText.length) {
-        rawFrameText = rFull.text; conf = Math.max(conf, rFull.confidence);
-        const parsed = parseOcrLinesToLabelFields(rFull.text);
-        codeText = parsed.codeText ?? codeText; nameText = parsed.nameText ?? nameText;
+    const targetRect = regions.detectedBorder ? regions.stockCodeRect : fullRect;
+    const otsuCanvas = buildProcessedCanvas(workCanvas, targetRect, 2.2, 'auto_otsu');
+    if (otsuCanvas) {
+      const r2 = await runSerializedOcrPass(worker, otsuCanvas);
+      if (r2.text.length > 0) {
+        rawFrameText = [rawFrameText, r2.text].filter(Boolean).join('\n');
+        conf = Math.max(conf, r2.confidence);
+        const parsed = parseOcrLinesToLabelFields(r2.text);
+        codeText = parsed.codeText ?? codeText;
+        nameText = parsed.nameText ?? nameText;
       }
     }
   }
 
-  // Pass 3: Deep mode 90-degree rotation recovery for sideways labels
+  // Pass 3: Deep mode 90-degree rotation recovery only when still empty
   if (opts.deepMode && !extractAurolisStockCode(rawFrameText) && nameText.length < 4) {
     passUsed = 'rotated';
     const rot = rotateCanvas(workCanvas, 90);
-    const rRot = await runSinglePass(worker, rot);
+    const rRot = await runSerializedOcrPass(worker, rot);
     if (rRot.text.length > rawFrameText.length) {
-      rawFrameText = rRot.text; conf = Math.max(conf, rRot.confidence);
+      rawFrameText = rRot.text;
+      conf = Math.max(conf, rRot.confidence);
       const parsed = parseOcrLinesToLabelFields(rRot.text);
-      codeText = parsed.codeText ?? codeText; nameText = parsed.nameText ?? nameText;
+      codeText = parsed.codeText ?? codeText;
+      nameText = parsed.nameText ?? nameText;
     }
   }
 
   return {
-    codeText: codeText || undefined, nameText: nameText || undefined,
-    barcodeValue: opts.barcodeValue || undefined, rawFrameText: rawFrameText || undefined,
-    layoutDetected: regions.detectedBorder, passUsed, ocrConfidence: conf,
-    durationMs: Date.now() - startedAt, timestampMs: Date.now(),
+    codeText: codeText || undefined,
+    nameText: nameText || undefined,
+    barcodeValue: opts.barcodeValue || undefined,
+    rawFrameText: rawFrameText || undefined,
+    layoutDetected: layoutLocked,
+    passUsed,
+    ocrConfidence: conf,
+    durationMs: Date.now() - startedAt,
+    timestampMs: Date.now(),
   };
 }

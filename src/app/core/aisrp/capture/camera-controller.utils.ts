@@ -60,13 +60,13 @@ export class CameraLeaseManager {
 export const globalCameraLeaseManager = new CameraLeaseManager();
 
 export function buildCameraConstraints(options: CameraConstraintOptions = {}): MediaStreamConstraints {
-  const maxFps = options.maxFps ?? 30;
+  const maxFps = options.maxFps ?? 60;
   return {
     audio: false,
     video: {
-      width: { ideal: options.highRes ? 1920 : 1280, min: 640 },
-      height: { ideal: options.highRes ? 1080 : 720, min: 480 },
-      frameRate: { ideal: Math.min(30, maxFps), max: maxFps },
+      width: { ideal: options.highRes === false ? 1280 : 1920, min: 640 },
+      height: { ideal: options.highRes === false ? 720 : 1080, min: 480 },
+      frameRate: { ideal: maxFps, min: Math.min(30, maxFps) },
       ...(options.deviceId ? { deviceId: { exact: options.deviceId } } : { facingMode: { ideal: options.facingMode ?? 'environment' } })
     }
   };
@@ -82,23 +82,23 @@ export function probeCameraCapabilities(track: MediaStreamTrack | null | undefin
   return {
     torch: Boolean(caps.torch),
     zoom: { supported: Boolean(z && typeof z.max === 'number' && z.max > (z.min ?? 1)), min: z?.min ?? 1, max: z?.max ?? 1, step: z?.step ?? 0.1, current: settings.zoom ?? z?.min ?? 1 },
-    autofocus: Array.isArray(caps.focusMode) && caps.focusMode.includes('continuous'),
+    autofocus: Array.isArray(caps.focusMode) && (caps.focusMode.includes('continuous') || caps.focusMode.includes('single-shot')),
     exposure: Array.isArray(caps.exposureMode) && caps.exposureMode.length > 0
   };
 }
 
 export async function applyCameraTrackControl(
   track: MediaStreamTrack | null | undefined,
-  control: { torch?: boolean; zoom?: number; focusMode?: string; exposureMode?: string }
+  control: { torch?: boolean; zoom?: number; focusMode?: string; exposureMode?: string; pointsOfInterest?: Array<{ x: number; y: number }> }
 ): Promise<boolean> {
   if (!track || typeof track.applyConstraints !== 'function') return false;
   try { await track.applyConstraints({ advanced: [control as MediaTrackConstraintSet] }); return true; } catch { return false; }
 }
 
 export function createAdaptiveFrameScheduler(video: VideoWithRvfc | null | undefined, options: AdaptiveFrameSchedulerOptions): AdaptiveFrameScheduler {
-  const minInterval = Math.max(100, options.minIntervalMs ?? 100);
-  const maxInterval = Math.max(minInterval, options.maxIntervalMs ?? 200);
-  let intervalMs = Math.min(maxInterval, Math.max(minInterval, options.initialIntervalMs ?? 140));
+  const minInterval = Math.max(33, options.minIntervalMs ?? 50);
+  const maxInterval = Math.max(minInterval, options.maxIntervalMs ?? 160);
+  let intervalMs = Math.min(maxInterval, Math.max(minInterval, options.initialIntervalMs ?? 66));
   let running = false;
   let processing = false;
   let droppedFrames = 0;
@@ -125,7 +125,7 @@ export function createAdaptiveFrameScheduler(video: VideoWithRvfc | null | undef
     processing = true;
     lastRunAt = Date.now();
     try { await options.onFrame(); } finally {
-      intervalMs = Math.min(maxInterval, Math.max(minInterval, Math.round((Date.now() - lastRunAt) * 2.2)));
+      intervalMs = Math.min(maxInterval, Math.max(minInterval, Math.round((Date.now() - lastRunAt) * 1.8)));
       processing = false;
     }
     return true;

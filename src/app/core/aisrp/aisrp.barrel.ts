@@ -22,6 +22,8 @@ export * from './capture/frame-consensus.utils';
 export * from './vision/barcopro-label-layout.utils';
 export * from './vision/ocr-preprocessor.utils';
 export * from './vision/scene-classifier.utils';
+export * from './vision/tesseract-worker-factory.utils';
+export * from './vision/scan-region-preset.utils';
 export * from './vision/visual-roi-ocr.utils';
 export * from './intelligence/ai-evidence-comparator.utils';
 export * from './recognition/visual-signal-parser.utils';

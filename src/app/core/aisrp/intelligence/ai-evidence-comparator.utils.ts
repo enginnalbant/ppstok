@@ -107,12 +107,21 @@ export function buildLivePipelineStages(ctx: {
 }): PipelineStageStatus[] {
   const { cameraActive, isBlurry, isObserving, obs, match, sessionMode } = ctx;
   const hasOcrErr = Boolean(obs?.ocrError);
-  const hasText = Boolean(obs?.codeText || obs?.nameText || obs?.barcodeValue);
+  const hasAnySignal = Boolean(obs?.barcodeValue || obs?.codeText || obs?.nameText);
+  const hasIdentifier = Boolean(match?.validBarcode || match?.extractedCode || match?.extractedName || match?.selected);
+  const grammarDetail = match?.validBarcode
+    ? `1. Barkod tanımlayıcı: ${match.validBarcode}`
+    : match?.extractedCode
+      ? `2. Stok kodu profili: ${match.extractedCode}`
+      : match?.extractedName
+        ? `3. Ürün adı + nitelik ayrıştırıldı`
+        : isObserving ? 'Tanımlayıcı aranıyor...' : 'Barkod, kod veya ürün adı bekleniyor';
+
   return [
     {
-      step: 1, id: 'capture', titleTr: 'Kamera & Kare Seçimi', methodTr: 'Adaptif FPS + Odak',
+      step: 1, id: 'capture', titleTr: 'Kamera & Kare Seçimi', methodTr: '30/60 FPS + Odak',
       state: !cameraActive ? 'idle' : isBlurry ? 'warning' : 'passed',
-      detailTr: !cameraActive ? 'Kamera kapalı' : isBlurry ? 'Bulanık kare atlandı' : 'Net kare yakalandı',
+      detailTr: !cameraActive ? 'Kamera kapalı' : isBlurry ? 'Bulanık kare atlandı — dokunarak odaklayın' : 'Net akış aktif',
     },
     {
       step: 2, id: 'preprocess', titleTr: 'Görüntü Ön İşleme', methodTr: 'Unsharp + Otsu S/B',
@@ -120,29 +129,31 @@ export function buildLivePipelineStages(ctx: {
       detailTr: obs ? `Geçiş: ${obs.passUsed ?? 'roi'} (${obs.durationMs ?? 0}ms)` : 'Hazır',
     },
     {
-      step: 3, id: 'layout', titleTr: 'Etiket Bölge Tespiti', methodTr: 'BarcoPro 3-Bölge ROI',
-      state: !obs ? 'idle' : obs.layoutDetected ? 'passed' : 'warning',
-      detailTr: !obs ? 'Bekleniyor' : obs.layoutDetected ? 'Çerçeve + 3 bant kilitlendi' : 'Tam kare yedeği kullanıldı',
+      step: 3, id: 'layout', titleTr: 'Etiket Bölge Tespiti', methodTr: '10×3 cm ROI Kilit',
+      state: !cameraActive ? 'idle' : isObserving ? 'running' : obs ? (obs.layoutDetected || hasAnySignal ? 'passed' : 'idle') : 'idle',
+      detailTr: !obs ? 'Etiket hizalama bekleniyor' : obs.passUsed === 'barcode_only' ? 'Barkod ROI üzerinden anında kilitlendi' : obs.layoutDetected ? 'Etiket bölgesi (ROI) kilitlendi' : 'Aktif odak çerçevesi taranıyor',
     },
     {
-      step: 4, id: 'ocr_bc', titleTr: 'OCR & Barkod Motoru', methodTr: 'ZXing/Native + Tesseract v7',
-      state: hasOcrErr ? 'blocked' : isObserving ? 'running' : hasText ? 'passed' : 'idle',
-      detailTr: hasOcrErr ? (obs?.ocrError ?? 'Hata') : hasText ? `Kod:${obs?.codeText ?? '—'} · Güven:%${obs?.ocrConfidence ?? 0}` : 'Metin aranıyor',
+      step: 4, id: 'ocr_bc', titleTr: 'Barkod & OCR Motoru', methodTr: '1.Barkod → 2.Kod → 3.Ad',
+      state: hasOcrErr ? 'blocked' : isObserving ? 'running' : hasAnySignal ? 'passed' : 'idle',
+      detailTr: hasOcrErr ? (obs?.ocrError ?? 'Hata') : obs?.barcodeValue ? `Barkod: ${obs.barcodeValue}` : hasAnySignal ? `Kod: ${obs?.codeText ?? '—'} · Güven: %${obs?.ocrConfidence ?? 0}` : 'Barkod veya metin aranıyor',
     },
     {
-      step: 5, id: 'grammar', titleTr: 'Katalog Grameri & Nitelik', methodTr: 'PP Profil + Ölçü/Malzeme',
-      state: !match ? 'idle' : (match.extractedCode || match.extractedName) ? 'passed' : 'warning',
-      detailTr: match?.extractedCode ? `Kod profili: ${match.extractedCode}` : match?.extractedName ? 'Ürün adı + nitelik ayrıştırıldı' : 'Tanımlayıcı yok',
+      step: 5, id: 'grammar', titleTr: 'Katalog Grameri & Nitelik', methodTr: 'GTIN · PP Profil · Ölçü',
+      state: !cameraActive ? 'idle' : isObserving ? 'running' : hasIdentifier ? 'passed' : 'idle',
+      detailTr: grammarDetail,
     },
     {
-      step: 6, id: 'ai_compare', titleTr: 'AI 5-Eksen Karşılaştırma', methodTr: 'Kod·Barkod·Ad·Nitelik·Aile',
+      step: 6, id: 'ai_compare', titleTr: 'Akıllı Sıralı Eşleştirme', methodTr: 'Barkod → Kod → Ürün Adı',
       state: !match ? 'idle' : match.hasConflict ? 'blocked' : match.autoSelectAllowed ? 'passed' : match.candidates.length > 0 ? 'warning' : 'idle',
-      detailTr: match ? match.explanation : 'Karşılaştırma bekliyor',
+      detailTr: match ? match.explanation : 'Eşleştirme bekleniyor',
     },
     {
-      step: 7, id: 'dispatch', titleTr: sessionMode === 'single' ? 'Tekli Ürün Kilidi' : 'Sıralı Oturum Ekleme', methodTr: 'Güven Kapısı + Tekrar Koruması',
-      state: !match ? 'idle' : match.autoSelectAllowed ? 'passed' : match.hasConflict ? 'blocked' : 'warning',
-      detailTr: match?.autoSelectAllowed ? `${match.selected?.productCode} oturuma aktarıldı` : 'Onay veya yeni tarama bekleniyor',
+      step: 7, id: 'dispatch', titleTr: sessionMode === 'single' ? 'Tekli Ürün Kilidi' : 'Çoklu Otomatik Ekleme', methodTr: 'Tek Sinyal Yeterli + Korumalı',
+      state: !match ? 'idle' : match.autoSelectAllowed ? 'passed' : match.hasConflict ? 'blocked' : match.candidates.length > 0 ? 'warning' : 'idle',
+      detailTr: match?.autoSelectAllowed
+        ? `${match.selected?.productCode} otomatik eşleşti`
+        : match?.candidates.length ? 'Birden fazla aday — seçim bekleniyor' : 'Yeni taramaya hazır',
     },
   ];
 }

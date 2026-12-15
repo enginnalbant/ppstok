@@ -54,7 +54,7 @@
 | `src/app/core/aisrp/services` | 4 |
 | `src/app/core/aisrp/sessions` | 3 |
 | `src/app/core/aisrp/tests` | 5 |
-| `src/app/core/aisrp/vision` | 5 |
+| `src/app/core/aisrp/vision` | 8 |
 | `src/app/core/charts` | 1 |
 | `src/app/core/database` | 7 |
 | `src/app/core/domain` | 11 |

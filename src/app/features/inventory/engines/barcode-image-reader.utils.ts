@@ -1,5 +1,10 @@
 import type { BrowserMultiFormatReader } from '@zxing/browser';
 import { preprocessFrameForOcr } from '../../../core/aisrp/vision/ocr-preprocessor.utils';
+import {
+  acquireSmartOcrWorker,
+  runSerializedOcrPass,
+  warmSmartOcrWorker
+} from '../../../core/aisrp/vision/tesseract-worker-factory.utils';
 import { computeUniformCanvasSize } from './barcode-image-sizing.utils';
 
 export interface DualZoneImageReadResult {
@@ -9,31 +14,9 @@ export interface DualZoneImageReadResult {
   previewDataUrl?: string;
 }
 
-interface TesseractWorkerLike {
-  recognize(image: HTMLCanvasElement | string): Promise<{ data?: { text?: string } }>;
-}
-
-let ocrWorkerPromise: Promise<TesseractWorkerLike> | null = null;
-
-async function getOcrWorker(): Promise<TesseractWorkerLike> {
-  if (!ocrWorkerPromise) {
-    ocrWorkerPromise = (async () => {
-      const mod = await import('tesseract.js');
-      const createWorker = mod.createWorker ?? (mod as unknown as { default?: { createWorker?: typeof mod.createWorker } }).default?.createWorker;
-      if (!createWorker) throw new Error('OCR motoru yüklenemedi.');
-      const worker = await createWorker('tur+eng');
-      return worker as unknown as TesseractWorkerLike;
-    })().catch(err => {
-      ocrWorkerPromise = null;
-      throw err;
-    });
-  }
-  return ocrWorkerPromise;
-}
-
 /** Lazily warms the shared OCR worker in the background; never throws. */
 export function warmOcrWorker(): void {
-  void getOcrWorker().catch(() => undefined);
+  warmSmartOcrWorker();
 }
 
 function buildPreprocessedCanvas(
@@ -106,14 +89,15 @@ export async function readLabelFromVideoFrame(
     ? Promise.resolve(knownBarcode)
     : decodeBarcodeFromSource(buildPreprocessedCanvas(videoEl, vw, vh, { x: boxX, y: boxY, w: boxW, h: boxH }, 'barcode'), reader);
 
-  const worker = await getOcrWorker();
-  const codeRes = await worker.recognize(codeCanvas).catch(() => ({ data: { text: '' } }));
-  const fullRes = await worker.recognize(fullOcrCanvas).catch(() => ({ data: { text: '' } }));
+  const { worker, error } = await acquireSmartOcrWorker();
+  if (!worker) throw new Error(error || 'OCR motoru yüklenemedi.');
+  const codeRes = await runSerializedOcrPass(worker, codeCanvas).catch(() => ({ text: '', confidence: 0 }));
+  const fullRes = await runSerializedOcrPass(worker, fullOcrCanvas).catch(() => ({ text: '', confidence: 0 }));
   const barcodeValue = await barcodePromise;
 
   return {
-    productCodeZoneText: (codeRes.data?.text || '').trim(),
-    ocrText: (fullRes.data?.text || '').trim(),
+    productCodeZoneText: codeRes.text.trim(),
+    ocrText: fullRes.text.trim(),
     barcodeValue: barcodeValue.trim()
   };
 }
@@ -142,14 +126,15 @@ export async function readLabelFromImageFile(
   const fullCanvas = buildPreprocessedCanvas(img, w, h, undefined, 'ocr');
   const barcodePromise = decodeBarcodeFromSource(dataUrl, reader);
 
-  const worker = await getOcrWorker();
-  const topRes = await worker.recognize(topCanvas).catch(() => ({ data: { text: '' } }));
-  const fullRes = await worker.recognize(fullCanvas).catch(() => ({ data: { text: '' } }));
+  const { worker, error } = await acquireSmartOcrWorker();
+  if (!worker) throw new Error(error || 'OCR motoru yüklenemedi.');
+  const topRes = await runSerializedOcrPass(worker, topCanvas).catch(() => ({ text: '', confidence: 0 }));
+  const fullRes = await runSerializedOcrPass(worker, fullCanvas).catch(() => ({ text: '', confidence: 0 }));
   const barcodeValue = await barcodePromise;
 
   return {
-    productCodeZoneText: (topRes.data?.text || '').trim(),
-    ocrText: (fullRes.data?.text || '').trim(),
+    productCodeZoneText: topRes.text.trim(),
+    ocrText: fullRes.text.trim(),
     barcodeValue: barcodeValue.trim(),
     previewDataUrl: dataUrl
   };

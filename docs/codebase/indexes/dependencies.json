@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T11:09:40.965Z",
-    "git_commit": "4c3c5ce",
+    "generated_at": "2026-12-15T12:23:40.597Z",
+    "git_commit": "60d00fe",
     "mode": "incremental",
-    "duration_ms": 257,
-    "cache_hits": 927,
-    "reparsed_files": 1,
+    "duration_ms": 462,
+    "cache_hits": 916,
+    "reparsed_files": 15,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 1875,
-    "runtime_dynamic_edges": 10,
+    "confirmed_static_edges": 1890,
+    "runtime_dynamic_edges": 9,
     "circular_dependencies": 0,
     "boundary_violations": 0
   },
@@ -25,7 +25,7 @@
     {
       "from": "core/aisrp",
       "to": "core/aisrp",
-      "count": 164
+      "count": 178
     },
     {
       "from": "features/purchasing",
@@ -379,6 +379,11 @@
     },
     {
       "from": "features/inventory",
+      "to": "core/aisrp",
+      "count": 4
+    },
+    {
+      "from": "features/inventory",
       "to": "core/recognition",
       "count": 4
     },
@@ -450,11 +455,6 @@
     {
       "from": "features/inventory",
       "to": "core/pdf",
-      "count": 3
-    },
-    {
-      "from": "features/inventory",
-      "to": "core/aisrp",
       "count": 3
     },
     {
@@ -1402,6 +1402,18 @@
     },
     {
       "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/vision/tesseract-worker-factory.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/vision/scan-region-preset.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
       "to": "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -1936,7 +1948,7 @@
     },
     {
       "from": "src/app/core/aisrp/services/aisrp-camera.service.ts",
-      "to": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "to": "src/app/core/aisrp/vision/aisrp-camera-io.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -1945,6 +1957,12 @@
       "to": "src/app/core/aisrp/vision/image-quality.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-camera.service.ts",
+      "to": "src/app/core/aisrp/vision/scan-region-preset.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
     },
     {
       "from": "src/app/core/aisrp/services/aisrp-camera.service.ts",
@@ -2152,6 +2170,18 @@
     },
     {
       "from": "src/app/core/aisrp/tests/ai-camera-intelligence.spec.ts",
+      "to": "src/app/core/aisrp/vision/tesseract-worker-factory.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/ai-camera-intelligence.spec.ts",
+      "to": "src/app/core/aisrp/vision/scan-region-preset.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/ai-camera-intelligence.spec.ts",
       "to": "src/app/core/aisrp/intelligence/ai-evidence-comparator.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -2343,6 +2373,48 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/core/aisrp/vision/aisrp-camera-io.utils.ts",
+      "to": "src/app/core/aisrp/recognition/decoder-adapter.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/vision/aisrp-camera-io.utils.ts",
+      "to": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/vision/aisrp-camera-io.utils.ts",
+      "to": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/vision/aisrp-camera-io.utils.ts",
+      "to": "src/app/core/aisrp/vision/image-quality.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/vision/aisrp-camera-io.utils.ts",
+      "to": "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/vision/aisrp-camera-io.utils.ts",
+      "to": "src/app/core/aisrp/capture/camera-controller.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/vision/aisrp-camera-io.utils.ts",
+      "to": "src/app/core/aisrp/vision/scan-region-preset.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/core/aisrp/vision/image-quality.utils.ts",
       "to": "src/app/models/index.ts",
       "kind": "confirmed_static",
@@ -2353,6 +2425,12 @@
       "to": "src/app/core/aisrp/vision/image-quality.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/vision/scan-region-preset.utils.ts",
+      "to": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
     },
     {
       "from": "src/app/core/aisrp/vision/scene-classifier.utils.ts",
@@ -2399,6 +2477,12 @@
     {
       "from": "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts",
       "to": "src/app/core/aisrp/vision/ocr-preprocessor.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts",
+      "to": "src/app/core/aisrp/vision/tesseract-worker-factory.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -7348,6 +7432,12 @@
     },
     {
       "from": "src/app/features/inventory/engines/barcode-image-reader.utils.ts",
+      "to": "src/app/core/aisrp/vision/tesseract-worker-factory.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/engines/barcode-image-reader.utils.ts",
       "to": "src/app/features/inventory/engines/barcode-image-sizing.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -12097,12 +12187,7 @@
       "kind": "runtime_dynamic"
     },
     {
-      "from": "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts",
-      "to": "tesseract.js",
-      "kind": "runtime_dynamic"
-    },
-    {
-      "from": "src/app/features/inventory/engines/barcode-image-reader.utils.ts",
+      "from": "src/app/core/aisrp/vision/tesseract-worker-factory.utils.ts",
       "to": "tesseract.js",
       "kind": "runtime_dynamic"
     },
@@ -12235,6 +12320,10 @@
       "fan_in": 11
     },
     {
+      "file": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "fan_in": 10
+    },
+    {
       "file": "src/app/features/cari/logic/cari-view-helpers.utils.ts",
       "fan_in": 10
     },
@@ -12244,10 +12333,6 @@
     },
     {
       "file": "src/app/features/inventory/services/stock-movement-wizard.service.ts",
-      "fan_in": 10
-    },
-    {
-      "file": "src/app/features/islerim/services/shipments.service.ts",
       "fan_in": 10
     }
   ]
