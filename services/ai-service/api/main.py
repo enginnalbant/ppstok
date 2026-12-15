@@ -91,7 +91,6 @@ class VisionRecognitionRequest(BaseModel):
     candidates: list[VisionCatalogCandidate] = Field(default_factory=list, max_length=20)
     provider: ProviderKind | None = None
     model_name: str | None = Field(default=None, max_length=128)
-    base_url: str | None = Field(default=None, max_length=512)
 
 
 def _safe_vision_confidence(value: Any) -> float:
@@ -115,9 +114,11 @@ def _vision_json_payload(content: Any) -> dict[str, Any]:
 
 @app.post("/api/ai/vision/recognize")
 async def recognize_stock_label(req: VisionRecognitionRequest) -> dict[str, Any]:
+    if not settings.ai_vision_enabled:
+        raise HTTPException(status_code=503, detail="Multimodal vision is disabled. Set AI_VISION_ENABLED=true after configuring a vision-capable model.")
     if not re.match(r"^data:image/(?:jpeg|png|webp);base64,", req.image_data_url, flags=re.I):
         raise HTTPException(status_code=400, detail="Image must be a base64 JPEG, PNG, or WebP data URL.")
-    runtime = create_model_provider(provider_id=req.provider, model_name=req.model_name, base_url=req.base_url)
+    runtime = create_model_provider(provider_id=req.provider, model_name=req.model_name)
     conn = runtime.get_openai_connection()
     candidate_payload = [
         {"product_id": c.product_id, "stock_code": c.product_code, "stock_name": c.product_name, "barcode": c.barcode}
@@ -206,6 +207,7 @@ async def health_ai(provider: ProviderKind | None = None, base_url: str | None =
         "baseUrl": status.base_url,
         "defaultModel": runtime.model_name,
         "reachable": status.reachable,
+        "visionEnabled": settings.ai_vision_enabled,
         "availableModels": status.available_models,
         "error": status.error,
     }
