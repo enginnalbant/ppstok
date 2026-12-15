@@ -28,6 +28,7 @@ class AiServiceSettings(BaseSettings):
     graph_service_url: str = "http://graph-service:8020"
     ai_tool_approval_required: bool = True
     ai_audit_enabled: bool = True
+    ai_vision_enabled: bool = False
     ai_allowed_origins: str = "http://localhost:3000,http://localhost:4200,http://127.0.0.1:3000,http://127.0.0.1:4200"
 
     def resolve_allowed_origins(self) -> list[str]:
