@@ -166,11 +166,12 @@ export class AisrpCameraService implements OnDestroy {
     finally { this.isProcessingOcr.set(false); }
   }
 
-  setFrameFrozen(frozen: boolean): void { this.setScanningPaused(frozen); }
-  setScanningPaused(paused: boolean): void {
-    if (paused) { this.scheduler?.stop(); this.recognitionFps.set(0); this.videoEl?.pause(); return; }
-    this.presence = resetPresenceState(); this.consensus.reset(); if (this.videoEl) void this.videoEl.play().catch(() => undefined); if (this.isActive()) this.scheduler?.start();
-  }
+  readonly isRecognitionPaused = signal(false);
+  setFrameFrozen(frozen: boolean): void { if (frozen) this.pauseRecognition(true); else this.resumeRecognition(); }
+  setScanningPaused(paused: boolean): void { if (paused) this.pauseRecognition(true); else this.resumeRecognition(); }
+  pauseRecognition(freezeVideo = true): void { if (this.isRecognitionPaused() && !this.scheduler?.isRunning()) return; this.isRecognitionPaused.set(true); this.scheduler?.stop(); this.recognitionFps.set(0); if (freezeVideo) this.videoEl?.pause(); }
+  resumeRecognition(): void { this.isRecognitionPaused.set(false); this.presence = resetPresenceState(); this.consensus.reset(); if (this.videoEl) void this.videoEl.play().catch(() => undefined); if (this.isActive()) this.scheduler?.start(); }
+  stopRecognition(): void { this.isRecognitionPaused.set(true); this.scheduler?.stop(); this.scheduler = null; this.recognitionFps.set(0); }
   async captureCurrentFrameForOcr(): Promise<string> { return (await this.captureLabelObservation())?.rawFrameText ?? ''; }
   readImageFile(file: File): Promise<ImageFileReadResult> { return readBarcodeOrLabelFromImageFile(file, this.decoder, (w, h) => this.ensureCanvas(w, h)); }
 
@@ -185,13 +186,13 @@ export class AisrpCameraService implements OnDestroy {
     };
     window.addEventListener('keydown', this.hidListener, true);
   }
-
   detachHidListener(): void { if (this.hidListener && typeof window !== 'undefined') window.removeEventListener('keydown', this.hidListener, true); this.hidListener = null; this.hidBuffer.reset(); }
   ngOnDestroy(): void { this.stopInternal(); this.detachHidListener(); this.decoder.dispose(); void disposeOcrWorker(); }
 
   private async restartIfActive(): Promise<void> { const o = this.activeOwnerId(); if (this.isActive() && o && this.videoEl && this.onEventCb) await this.start(o, this.videoEl, this.onEventCb, this.selectedDeviceId() ?? undefined, true); }
 
   private async processVideoFrame(): Promise<void> {
+    if (this.isRecognitionPaused()) return;
     const frame = drawVideoFrameToCanvas(this.videoEl, this.scanRegionPreset(), 960, (w, h) => this.ensureCanvas(w, h));
     if (!frame) return;
     this.recognitionFps.set(this.decodeFpsMeter.record());
@@ -203,11 +204,7 @@ export class AisrpCameraService implements OnDestroy {
     if (d.shouldEmit) this.onEventCb?.({ rawValue: decoded.rawValue, symbology: decoded.symbology, decodeDurationMs: decoded.durationMs, backend: decoded.backend, enhanced });
   }
 
-  private ensureCanvas(w: number, h: number): HTMLCanvasElement {
-    if (!this.canvas) this.canvas = document.createElement('canvas');
-    if (this.canvas.width !== w) this.canvas.width = w; if (this.canvas.height !== h) this.canvas.height = h; return this.canvas;
-  }
-
+  private ensureCanvas(w: number, h: number): HTMLCanvasElement { if (!this.canvas) this.canvas = document.createElement('canvas'); if (this.canvas.width !== w) this.canvas.width = w; if (this.canvas.height !== h) this.canvas.height = h; return this.canvas; }
   private async refreshVideoDevices(): Promise<void> { this.devices.set(await listVideoInputDevices()); }
 
   private stopInternal(): void {
@@ -215,7 +212,7 @@ export class AisrpCameraService implements OnDestroy {
     this.stream?.getTracks().forEach(t => t.stop()); this.stream = null;
     if (this.videoEl) this.videoEl.srcObject = null;
     if (this.lease) { globalCameraLeaseManager.release(this.lease.leaseId); this.lease = null; }
-    this.isActive.set(false); this.isInitializing.set(false); this.torchEnabled.set(false); this.activeOwnerId.set(null);
+    this.isActive.set(false); this.isInitializing.set(false); this.isRecognitionPaused.set(false); this.torchEnabled.set(false); this.activeOwnerId.set(null);
     this.activeFps.set(0); this.recognitionFps.set(0); this.capabilities.set({ ...EMPTY_CAMERA_CAPABILITIES }); this.focusStatus.set('unsupported');
     this.presence = resetPresenceState(); this.consensus.reset();
   }

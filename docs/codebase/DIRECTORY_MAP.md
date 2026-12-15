@@ -50,9 +50,9 @@
 | `src/app/core/aisrp/identity` | 3 |
 | `src/app/core/aisrp/indexing` | 2 |
 | `src/app/core/aisrp/intelligence` | 4 |
-| `src/app/core/aisrp/recognition` | 7 |
+| `src/app/core/aisrp/recognition` | 8 |
 | `src/app/core/aisrp/services` | 5 |
-| `src/app/core/aisrp/sessions` | 5 |
+| `src/app/core/aisrp/sessions` | 6 |
 | `src/app/core/aisrp/tests` | 7 |
 | `src/app/core/aisrp/vision` | 9 |
 | `src/app/core/charts` | 1 |

@@ -2,11 +2,11 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T13:55:27.747Z",
-    "git_commit": "66a7863",
+    "generated_at": "2026-12-15T14:25:13.979Z",
+    "git_commit": "ee9bbd2",
     "mode": "incremental",
-    "duration_ms": 420,
-    "cache_hits": 929,
+    "duration_ms": 446,
+    "cache_hits": 931,
     "reparsed_files": 14,
     "analysis_status": "complete"
   },

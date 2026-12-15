@@ -1,63 +1,99 @@
 @if (visible()) {
   <div class="rounded-2xl border border-emerald-200/80 bg-white shadow-sm overflow-hidden">
+    <!-- HEADER -->
     <div class="px-4 py-2.5 bg-gradient-to-r from-emerald-50/90 to-slate-50 border-b border-emerald-100 flex flex-wrap items-center justify-between gap-2">
       <div class="flex items-center gap-2">
         <mat-icon class="!text-[18px] !w-4.5 !h-4.5 text-emerald-600">playlist_add_check</mat-icon>
         <span class="text-xs font-bold text-slate-900">Çoklu Okunan Stoklar</span>
-        <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-mono font-bold">{{ enrichedItems().length }}</span>
-        <span class="hidden sm:inline px-2 py-0.5 rounded-full bg-white border border-emerald-200 text-emerald-700 text-[10px] font-semibold">Klon Koruması Aktif</span>
+        <span class="px-2 py-0.5 rounded-full bg-emerald-600 text-white text-[10px] font-mono font-bold">{{ stats().uniqueCount }}</span>
       </div>
-      @if (enrichedItems().length > 0) {
-        <button type="button" (click)="clearAll()" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-rose-50 hover:text-rose-700 hover:border-rose-200 text-[11px] font-semibold text-slate-600 cursor-pointer">Listeyi Temizle</button>
-      }
+      <div class="flex flex-wrap items-center gap-1.5 text-[10.5px]">
+        <div class="inline-flex rounded-lg border border-slate-200 bg-white p-0.5">
+          <button type="button" (click)="setPolicy('unique_product')" [class]="platform.session().duplicatePolicy === 'unique_product' ? 'bg-slate-900 text-white' : 'text-slate-600'" class="px-2 py-0.5 rounded-md font-semibold cursor-pointer">Klon Engelle</button>
+          <button type="button" (click)="setPolicy('quantity_accumulation')" [class]="platform.session().duplicatePolicy === 'quantity_accumulation' ? 'bg-indigo-600 text-white' : 'text-slate-600'" class="px-2 py-0.5 rounded-md font-semibold cursor-pointer">Adet Artır</button>
+        </div>
+        @if (stats().uniqueCount > 0) {
+          <button type="button" (click)="undoLast()" class="px-2 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-slate-700 font-semibold cursor-pointer">Geri Al</button>
+          <button type="button" (click)="clearCollection()" [class]="confirmClear() ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-200 hover:text-rose-700'" class="px-2 py-1 rounded-lg border font-semibold cursor-pointer">{{ confirmClear() ? 'Temizlemeyi Onayla' : 'Temizle' }}</button>
+        }
+      </div>
     </div>
 
-    @if (actionFeedback(); as fb) {
-      <div class="px-4 py-2 text-[11px] font-semibold flex items-center justify-between border-b" [class]="fb.ok ? 'bg-emerald-50 text-emerald-800 border-emerald-100' : 'bg-rose-50 text-rose-800 border-rose-100'">
-        <span>{{ fb.text }}</span>
-        <button type="button" (click)="actionFeedback.set(null)" class="opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+    <!-- SEARCH & FILTER -->
+    @if (stats().uniqueCount > 0) {
+      <div class="px-3.5 py-2 border-b border-slate-100 bg-slate-50/50 flex flex-wrap items-center gap-2">
+        <input type="text" [value]="searchQuery()" (input)="searchQuery.set($any($event.target).value)" placeholder="Kod, ad veya barkod ara..." class="flex-1 min-w-[150px] px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 focus:border-emerald-500 focus:outline-none">
+        <div class="inline-flex rounded-xl border border-slate-200 bg-white p-0.5 text-[10.5px] font-semibold">
+          <button type="button" (click)="statusFilter.set('all')" [class]="statusFilter() === 'all' ? 'bg-slate-900 text-white' : 'text-slate-600'" class="px-2 py-0.5 rounded-lg cursor-pointer">Tümü ({{ stats().uniqueCount }})</button>
+          <button type="button" (click)="statusFilter.set('verified')" [class]="statusFilter() === 'verified' ? 'bg-emerald-600 text-white' : 'text-slate-600'" class="px-2 py-0.5 rounded-lg cursor-pointer">Doğrulandı ({{ stats().verifiedCount }})</button>
+          @if (stats().unresolvedCount > 0) {
+            <button type="button" (click)="statusFilter.set('unresolved')" [class]="statusFilter() === 'unresolved' ? 'bg-amber-500 text-white' : 'text-amber-700'" class="px-2 py-0.5 rounded-lg cursor-pointer">İnceleme ({{ stats().unresolvedCount }})</button>
+          }
+        </div>
       </div>
     }
 
-    @if (enrichedItems().length > 0) {
+    @if (actionFeedback(); as fb) {
+      <div class="px-4 py-2 text-[11px] font-semibold flex items-center justify-between border-b" [class]="fb.ok ? 'bg-emerald-50 text-emerald-800 border-emerald-100' : 'bg-rose-50 text-rose-800 border-rose-100'">
+        <span>{{ fb.text }}</span><button type="button" (click)="actionFeedback.set(null)" class="opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+      </div>
+    }
+
+    <!-- ROWS -->
+    @if (filteredRows().length > 0) {
       <div class="divide-y divide-slate-100 max-h-[420px] overflow-y-auto">
-        @for (item of enrichedItems(); track item.productId) {
-          <div class="px-3.5 py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 hover:bg-slate-50/70 transition-colors">
+        @for (row of filteredRows(); track row.item.id) {
+          <div class="px-3.5 py-2.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-2.5 hover:bg-slate-50/70">
             <div class="flex items-center gap-2.5 min-w-0 flex-1">
-              @if (item.image) {
-                <img [src]="item.image" [alt]="item.productName" class="w-10 h-10 rounded-xl object-cover border border-slate-200 shrink-0 bg-white">
-              } @else {
-                <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-500 flex items-center justify-center shrink-0"><mat-icon class="!text-[18px] !w-4.5 !h-4.5">inventory_2</mat-icon></div>
-              }
+              @if (row.image) { <img [src]="row.image" [alt]="row.item.productName" class="w-10 h-10 rounded-xl object-cover border border-slate-200 shrink-0 bg-white"> }
+              @else { <div class="w-10 h-10 rounded-xl bg-slate-100 border border-slate-200 text-slate-500 flex items-center justify-center shrink-0"><mat-icon class="!text-[18px] !w-4.5 !h-4.5">inventory_2</mat-icon></div> }
               <div class="min-w-0 flex-1">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <span class="font-mono text-xs font-bold text-slate-900">{{ item.productCode }}</span>
-                  <span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 text-[9.5px] font-semibold">{{ stageLabel(item.matchedStage) }}</span>
-                  @if (item.barcode) { <span class="font-mono text-[10px] text-slate-400 truncate max-w-[120px]">{{ item.barcode }}</span> }
+                  <span class="font-mono text-xs font-bold text-slate-900">{{ row.item.productCode }}</span>
+                  <span class="px-1.5 py-0.5 rounded text-[9.5px] font-bold" [class]="row.isVerified ? 'bg-emerald-50 text-emerald-700' : 'bg-amber-100 text-amber-800'">{{ row.isVerified ? 'Doğrulandı' : 'İnceleme' }}</span>
+                  @if (row.barcode) { <span class="font-mono text-[10px] text-slate-400 truncate max-w-[115px]">{{ row.barcode }}</span> }
                 </div>
-                <div class="text-xs text-slate-600 truncate">{{ item.productName }}</div>
+                <div class="text-xs text-slate-600 truncate">{{ row.item.productName }}</div>
               </div>
             </div>
 
             <div class="flex items-center gap-1.5 shrink-0 ml-auto">
-              <div class="px-2.5 py-1 rounded-xl border text-right min-w-[76px]" [class]="item.currentQty <= 0 ? 'bg-rose-50 border-rose-200 text-rose-700' : item.isCritical ? 'bg-amber-50 border-amber-200 text-amber-800' : 'bg-emerald-50 border-emerald-200 text-emerald-800'">
-                <div class="text-[9px] uppercase font-semibold opacity-75 leading-none">Mevcut</div>
-                <div class="font-mono text-xs font-extrabold leading-tight">{{ item.currentQty }} <span class="font-normal text-[10px]">{{ item.unit }}</span></div>
+              <!-- Live Current & Available Stock -->
+              <div class="px-2 py-1 rounded-xl border text-right min-w-[74px]" [class]="row.totalStock <= 0 ? 'bg-rose-50 border-rose-200 text-rose-700' : row.isCritical ? 'bg-amber-50 border-amber-200 text-amber-800' : 'bg-emerald-50 border-emerald-200 text-emerald-800'">
+                <div class="text-[8.5px] uppercase font-semibold opacity-75 leading-none">Mevcut / Kull.</div>
+                <div class="font-mono text-[11px] font-extrabold leading-tight">{{ row.totalStock }} / {{ row.availableStock }}</div>
               </div>
-              <button type="button" (click)="quickAdjust(item.productId, 'Giriş', 1)" [disabled]="busyProductId() === item.productId" title="Hızlı +1 Stok Ekle" class="h-8 px-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer disabled:opacity-50">+1</button>
-              <button type="button" (click)="quickAdjust(item.productId, 'Çıkış', 1)" [disabled]="busyProductId() === item.productId || item.currentQty <= 0" title="Hızlı -1 Stok Çıkar" class="h-8 px-2.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer disabled:opacity-40">-1</button>
-              <button type="button" (click)="openDetails(item.productId)" title="Detay, Son 3 İşlem ve Düzenle" class="h-8 px-2.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-semibold flex items-center gap-1 cursor-pointer">
-                <mat-icon class="!text-[14px] !w-3.5 !h-3.5">tune</mat-icon><span class="hidden sm:inline">İşlem</span>
-              </button>
-              <button type="button" (click)="removeItem(item.productId)" aria-label="Listeden kaldır" class="h-8 w-8 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center cursor-pointer">✕</button>
+              <!-- Session Scanned Quantity -->
+              <div class="inline-flex items-center rounded-xl border border-slate-200 bg-white text-xs font-mono">
+                <button type="button" (click)="stepSessionQty(row.item.id, row.item.quantity, -1)" aria-label="Tarama adedini azalt" class="px-1.5 py-1 hover:bg-slate-100 cursor-pointer">−</button>
+                <span class="px-1.5 font-bold text-slate-900" title="Oturum tarama adedi">{{ row.item.quantity }}</span>
+                <button type="button" (click)="stepSessionQty(row.item.id, row.item.quantity, 1)" aria-label="Tarama adedini artır" class="px-1.5 py-1 hover:bg-slate-100 cursor-pointer">+</button>
+              </div>
+              @if (row.isVerified) {
+                <button type="button" (click)="quickRowOp(row.item.productId, 'Giriş', 1)" [disabled]="busyId() === row.item.productId" title="Atomik +1 Stok Girişi" class="h-8 px-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer disabled:opacity-50">+1</button>
+                <button type="button" (click)="quickRowOp(row.item.productId, 'Çıkış', 1)" [disabled]="busyId() === row.item.productId || row.availableStock <= 0" title="Atomik -1 Stok Çıkışı" class="h-8 px-2 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-xs font-bold cursor-pointer disabled:opacity-40">-1</button>
+                <button type="button" (click)="openDetails(row.item.productId)" title="Detay, Son 3 İşlem & Düzenle" class="h-8 px-2 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-[11px] font-semibold flex items-center cursor-pointer"><mat-icon class="!text-[14px] !w-3.5 !h-3.5">tune</mat-icon></button>
+              }
+              <button type="button" (click)="removeRow(row.item.id)" aria-label="Satırı kaldır" class="h-8 w-7 rounded-xl border border-slate-200 bg-white hover:bg-slate-100 text-slate-400 hover:text-slate-700 flex items-center justify-center cursor-pointer">✕</button>
             </div>
           </div>
         }
       </div>
-    } @else {
-      <div class="px-4 py-5 text-center text-xs text-slate-400">
-        Çoklu okuma aktif — kameranın algıladığı tüm benzersiz stoklar klonlanmadan burada listelenir.
+
+      <!-- COLLECTION-LEVEL SUMMARY & BATCH OPERATION COMMIT -->
+      <div class="px-4 py-2.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-xs">
+        <div class="flex flex-wrap items-center gap-3 font-mono text-[11px] text-slate-600">
+          <span>Benzersiz: <strong class="text-slate-900">{{ stats().uniqueCount }}</strong></span>
+          <span>Toplam Tarama: <strong class="text-slate-900">{{ stats().totalScannedQty }}</strong></span>
+          @if (stats().unresolvedCount > 0) { <span class="text-amber-700">İnceleme: <strong>{{ stats().unresolvedCount }}</strong></span> }
+        </div>
+        <div class="flex items-center gap-1.5">
+          <button type="button" (click)="commitBatchOperation('Giriş')" [disabled]="isBatchSaving() || stats().unresolvedCount > 0" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-[11px] font-bold cursor-pointer disabled:opacity-40">{{ isBatchSaving() ? 'İşleniyor...' : 'Toplu Giriş Fişi' }}</button>
+          <button type="button" (click)="commitBatchOperation('Çıkış')" [disabled]="isBatchSaving() || stats().unresolvedCount > 0" class="px-3 py-1.5 rounded-xl bg-rose-600 hover:bg-rose-700 text-white text-[11px] font-bold cursor-pointer disabled:opacity-40">Toplu Çıkış Fişi</button>
+        </div>
       </div>
+    } @else {
+      <div class="px-4 py-5 text-center text-xs text-slate-400">Çoklu okuma aktif — kameranın algıladığı tüm stoklar klonlanmadan burada listelenir.</div>
     }
   </div>
 }

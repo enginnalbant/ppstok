@@ -2,8 +2,8 @@
 
 ```mermaid
 flowchart LR
+  core_aisrp["core/aisrp"] -->|34| models["models"]
   features_inventory["features/inventory"] -->|34| core_state["core/state"]
-  core_aisrp["core/aisrp"] -->|32| models["models"]
   core_domain["core/domain"] -->|24| models["models"]
   features_orders["features/orders"] -->|18| core_domain["core/domain"]
   features_shell["features/shell"] -->|18| core_state["core/state"]
@@ -61,6 +61,8 @@ flowchart LR
   features_mal_kabul["features/mal-kabul"] -->|2| core_domain["core/domain"]
   features_tools["features/tools"] -->|2| core_state["core/state"]
   features_tools["features/tools"] -->|2| core_wasm["core/wasm"]
+  core_aisrp["core/aisrp"] -->|1| core_database["core/database"]
+  core_aisrp["core/aisrp"] -->|1| core_outbox["core/outbox"]
   core_domain["core/domain"] -->|1| core_import_export["core/import-export"]
   core_product_intelligence["core/product-intelligence"] -->|1| core_state["core/state"]
   core_product_intelligence["core/product-intelligence"] -->|1| core_wasm["core/wasm"]

@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T13:55:27.747Z",
-    "git_commit": "66a7863",
+    "generated_at": "2026-12-15T14:25:13.979Z",
+    "git_commit": "ee9bbd2",
     "mode": "incremental",
-    "duration_ms": 420,
-    "cache_hits": 929,
+    "duration_ms": 446,
+    "cache_hits": 931,
     "reparsed_files": 14,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 1932,
+    "confirmed_static_edges": 1946,
     "runtime_dynamic_edges": 9,
     "circular_dependencies": 0,
     "boundary_violations": 0
@@ -25,7 +25,7 @@
     {
       "from": "core/aisrp",
       "to": "core/aisrp",
-      "count": 210
+      "count": 219
     },
     {
       "from": "features/purchasing",
@@ -73,14 +73,14 @@
       "count": 36
     },
     {
-      "from": "features/inventory",
-      "to": "core/state",
+      "from": "core/aisrp",
+      "to": "models",
       "count": 34
     },
     {
-      "from": "core/aisrp",
-      "to": "models",
-      "count": 32
+      "from": "features/inventory",
+      "to": "core/state",
+      "count": 34
     },
     {
       "from": "features/ai-assistant",
@@ -243,6 +243,11 @@
       "count": 8
     },
     {
+      "from": "features/aisrp",
+      "to": "models",
+      "count": 8
+    },
+    {
       "from": "features/fason",
       "to": "core/state",
       "count": 8
@@ -255,11 +260,6 @@
     {
       "from": "core/database",
       "to": "core/database",
-      "count": 7
-    },
-    {
-      "from": "features/aisrp",
-      "to": "models",
       "count": 7
     },
     {
@@ -680,6 +680,16 @@
     {
       "from": "app-root",
       "to": "features/product-intelligence",
+      "count": 1
+    },
+    {
+      "from": "core/aisrp",
+      "to": "core/database",
+      "count": 1
+    },
+    {
+      "from": "core/aisrp",
+      "to": "core/outbox",
       "count": 1
     },
     {
@@ -1372,6 +1382,12 @@
     },
     {
       "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/sessions/atomic-quick-receipt.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
       "to": "src/app/core/aisrp/sessions/session-engine.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -1457,6 +1473,12 @@
     {
       "from": "src/app/core/aisrp/aisrp.barrel.ts",
       "to": "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/recognition/visual-catalog-index.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -1929,6 +1951,24 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/core/aisrp/recognition/visual-catalog-index.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/recognition/visual-catalog-index.utils.ts",
+      "to": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/recognition/visual-catalog-index.utils.ts",
+      "to": "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
       "to": "src/app/core/aisrp/catalog-knowledge/language-intelligence/name-intelligence.utils.ts",
       "kind": "confirmed_static",
@@ -1955,6 +1995,12 @@
     {
       "from": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
       "to": "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
+      "to": "src/app/core/aisrp/recognition/visual-catalog-index.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -2145,6 +2191,12 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/core/aisrp/services/aisrp-quick-stock.service.ts",
+      "to": "src/app/core/aisrp/sessions/atomic-quick-receipt.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
       "to": "src/app/core/state/app-store.service.ts",
       "kind": "confirmed_static",
@@ -2212,12 +2264,30 @@
     },
     {
       "from": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
-      "to": "src/app/core/aisrp/sessions/scan-action-helpers.utils.ts",
+      "to": "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
     {
       "from": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/sessions/atomic-quick-receipt.utils.ts",
+      "to": "src/app/core/database/firestore-helpers.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/sessions/atomic-quick-receipt.utils.ts",
+      "to": "src/app/core/outbox/outbox-event.builder.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/sessions/atomic-quick-receipt.utils.ts",
       "to": "src/app/models/index.ts",
       "kind": "confirmed_static",
       "is_type_only": true
@@ -2495,6 +2565,24 @@
     {
       "from": "src/app/core/aisrp/tests/scan-popup-multiscan.spec.ts",
       "to": "src/app/core/aisrp/sessions/scan-action-helpers.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/scan-popup-multiscan.spec.ts",
+      "to": "src/app/core/aisrp/sessions/atomic-quick-receipt.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/scan-popup-multiscan.spec.ts",
+      "to": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/scan-popup-multiscan.spec.ts",
+      "to": "src/app/core/aisrp/recognition/visual-catalog-index.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -4687,6 +4775,12 @@
       "to": "src/app/core/aisrp/aisrp.barrel.ts",
       "kind": "confirmed_static",
       "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-multi-scan-list.component.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
     },
     {
       "from": "src/app/features/aisrp/components/aisrp-pipeline-workflow.component.ts",
@@ -12469,7 +12563,7 @@
   "high_coupling": [
     {
       "file": "src/app/models/index.ts",
-      "fan_in": 254
+      "fan_in": 257
     },
     {
       "file": "src/app/core/state/app-store.service.ts",
@@ -12536,6 +12630,14 @@
       "fan_in": 13
     },
     {
+      "file": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "fan_in": 12
+    },
+    {
+      "file": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
+      "fan_in": 12
+    },
+    {
       "file": "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
       "fan_in": 12
     },
@@ -12561,14 +12663,6 @@
     },
     {
       "file": "src/app/core/aisrp/identity/normalizer.utils.ts",
-      "fan_in": 11
-    },
-    {
-      "file": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
-      "fan_in": 11
-    },
-    {
-      "file": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
       "fan_in": 11
     },
     {

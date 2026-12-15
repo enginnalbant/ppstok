@@ -5,8 +5,8 @@ Generated from confirmed static TypeScript & Rust imports (`dependencies.json`).
 ```mermaid
 flowchart LR
   features_inventory["features/inventory"] -->|74| models["models"]
+  core_aisrp["core/aisrp"] -->|34| models["models"]
   features_inventory["features/inventory"] -->|34| core_state["core/state"]
-  core_aisrp["core/aisrp"] -->|32| models["models"]
   features_ai_assistant["features/ai-assistant"] -->|28| models["models"]
   core_domain["core/domain"] -->|24| models["models"]
   features_orders["features/orders"] -->|18| core_domain["core/domain"]
@@ -26,8 +26,8 @@ flowchart LR
   features_cari["features/cari"] -->|9| core_domain["core/domain"]
   core_database["core/database"] -->|8| models["models"]
   core_domain["core/domain"] -->|8| core_wasm["core/wasm"]
+  features_aisrp["features/aisrp"] -->|8| models["models"]
   features_fason["features/fason"] -->|8| core_state["core/state"]
-  features_aisrp["features/aisrp"] -->|7| models["models"]
   features_fason["features/fason"] -->|7| models["models"]
   features_islerim["features/islerim"] -->|7| models["models"]
   features_islerim["features/islerim"] -->|7| core_state["core/state"]
@@ -105,6 +105,8 @@ flowchart LR
   app_root["app-root"] -->|1| features_ai_assistant["features/ai-assistant"]
   app_root["app-root"] -->|1| features_aisrp["features/aisrp"]
   app_root["app-root"] -->|1| features_product_intelligence["features/product-intelligence"]
+  core_aisrp["core/aisrp"] -->|1| core_database["core/database"]
+  core_aisrp["core/aisrp"] -->|1| core_outbox["core/outbox"]
   core_domain["core/domain"] -->|1| core_import_export["core/import-export"]
   core_product_intelligence["core/product-intelligence"] -->|1| core_state["core/state"]
   core_product_intelligence["core/product-intelligence"] -->|1| core_wasm["core/wasm"]

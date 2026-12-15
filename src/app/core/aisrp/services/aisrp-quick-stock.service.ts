@@ -2,22 +2,24 @@ import { Injectable, inject } from '@angular/core';
 import { AppStoreService } from '../../state/app-store.service';
 import type { StokHareketi, StokKarti } from '../../../models';
 import {
-  buildQuickCardEditPlan,
-  buildQuickScanMovement,
-  getRecentMovementsForProduct,
-  type QuickCardEditPatch,
+  buildQuickCardEditPlan, computeAuthoritativeStockSummary, getRecentMovementsForProduct,
+  getReconciledLastTransactions, type AuthoritativeStockSummary, type QuickCardEditPatch, type ReconciledTransactionItem,
 } from '../sessions/scan-action-helpers.utils';
+import {
+  buildAtomicQuickReceiptOps, formatAisrpReceiptNumber, type QuickReceiptDraftLine,
+} from '../sessions/atomic-quick-receipt.utils';
 
 export interface QuickStockActionResult {
   readonly ok: boolean;
   readonly message: string;
+  readonly receiptNumber?: string;
   readonly resultingQty?: number;
 }
 
 /**
- * Authoritative quick stock action service used by the Single-Scan Product Popup
- * and the Multi-Scan Live List to query real-time balances, last 3 movements,
- * and persist Stock In / Stock Out / Card Edit operations to Firestore.
+ * Authoritative Inventory Summary, Reconciled Ledger Query & Atomic Receipt Service for AISRP.
+ * Uses InventoryDbService.executeReceiptTx so all quick & batch camera operations update
+ * stoklar, stockItems, inventoryLedger, stokHareketleri, stockReceipts, and outbox atomically.
  */
 @Injectable({ providedIn: 'root' })
 export class AisrpQuickStockService {
@@ -28,9 +30,21 @@ export class AisrpQuickStockService {
     return this.store.stokKartlari().find(p => p.id === productId) ?? null;
   }
 
+  getProductInventorySummary(productId: string | null): AuthoritativeStockSummary | null {
+    const card = this.getLiveProduct(productId);
+    if (!card) return null;
+    return computeAuthoritativeStockSummary(
+      card, this.store.invDb.stockItems(), this.store.invDb.warehouses(), this.store.invDb.stockLocations()
+    );
+  }
+
   getLiveStockQty(productId: string): number {
-    const card = this.store.stokKartlari().find(p => p.id === productId);
-    return card ? Number(card.initialQty) || 0 : 0;
+    return this.getProductInventorySummary(productId)?.totalStock ?? 0;
+  }
+
+  getLastThreeTransactions(product: StokKarti | null): ReconciledTransactionItem[] {
+    if (!product) return [];
+    return getReconciledLastTransactions(product, this.store.invDb.inventoryLedger(), this.store.stokHareketleri(), 3);
   }
 
   getLastThreeMovements(product: StokKarti | null): StokHareketi[] {
@@ -38,43 +52,73 @@ export class AisrpQuickStockService {
     return getRecentMovementsForProduct(product, this.store.stokHareketleri(), 3);
   }
 
-  async executeQuickMovement(
-    productId: string,
-    type: 'Giriş' | 'Çıkış',
-    quantity: number,
+  async executeAtomicReceipt(
+    drafts: readonly QuickReceiptDraftLine[],
+    type: 'Giriş' | 'Çıkış' | 'Düzeltme',
     notes?: string
   ): Promise<QuickStockActionResult> {
-    const card = this.getLiveProduct(productId);
-    if (!card) return { ok: false, message: 'Stok kartı bulunamadı.' };
-    const plan = buildQuickScanMovement(card, type, quantity, { notes });
-    if (!plan.ok || !plan.updatedCard || !plan.movement) {
-      return { ok: false, message: plan.error ?? 'İşlem hazırlanamadı.' };
-    }
+    if (drafts.length === 0) return { ok: false, message: 'İşlem yapılacak doğrulanmış ürün bulunamadı.' };
+    const nowIso = new Date().toISOString();
+    const year = new Date().getFullYear();
+    const uid = `${Date.now()}_${Math.floor(1000 + Math.random() * 9000)}`;
+    const receiptId = `rc_cam_${uid}`;
+    const idempotencyKey = `idem_${receiptId}`;
+    const settings = this.store.invDb.inventorySettingsList()[0];
+    const defLoc = this.store.invDb.stockLocations()[0]?.id || 'loc_wh1_a1';
+    const defWh = this.store.invDb.warehouses()[0]?.id || 'wh_merkez';
+    const fallbackSeq = this.store.invDb.stockReceipts().length;
+    let receiptNumber = '';
+    let firstResultQty: number | undefined;
+
     try {
-      await this.store.db.saveStok(plan.updatedCard);
-      await this.store.db.saveStokHareketi(plan.movement);
+      await this.store.invDb.executeReceiptTx({
+        receiptId, year, fallbackSeq,
+        partIds: drafts.map(d => d.partId),
+        stockItemIds: drafts.map(d => `si_${d.partId}_${defLoc}`),
+        nowIso,
+        buildOps: (liveParts, liveStockItems, nextSeq) => {
+          receiptNumber = formatAisrpReceiptNumber(year, nextSeq);
+          const built = buildAtomicQuickReceiptOps({
+            receiptId, receiptNumber, type, drafts,
+            description: notes?.trim() || `AISRP ${type} (${drafts.length} kalem)`,
+            idempotencyKey, nowIso,
+            actor: settings?.defaultActor || 'Kamera Operatörü',
+            allowNegativeStock: Boolean(settings?.allowNegativeStock),
+            barcodePrefix: settings?.barcodePrefix || 'INV',
+            defaultWarehouseId: defWh, defaultLocationId: defLoc,
+            liveParts, liveStockItems, existingLedger: this.store.invDb.inventoryLedger(),
+          });
+          firstResultQty = built.updatedParts[0]?.initialQty;
+          return built.ops;
+        },
+      });
       return {
-        ok: true,
-        resultingQty: plan.updatedCard.initialQty,
-        message: `${card.productCode}: ${type === 'Giriş' ? '+' : '-'}${quantity} ${card.unit} işlendi (Yeni stok: ${plan.updatedCard.initialQty})`,
+        ok: true, receiptNumber, resultingQty: firstResultQty,
+        message: `${receiptNumber} fişi atomik olarak kaydedildi (${drafts.length} kalem · ${type}).`,
       };
     } catch (err) {
-      return { ok: false, message: err instanceof Error ? err.message : 'Stok hareketi kaydedilemedi.' };
+      return { ok: false, message: err instanceof Error ? err.message : 'Atomik stok fişi kaydedilemedi.' };
     }
+  }
+
+  executeQuickMovement(productId: string, type: 'Giriş' | 'Çıkış' | 'Düzeltme', quantity: number, notes?: string): Promise<QuickStockActionResult> {
+    return this.executeAtomicReceipt([{ partId: productId, quantity }], type, notes);
   }
 
   async saveQuickCardEdit(productId: string, patch: QuickCardEditPatch): Promise<QuickStockActionResult> {
     const card = this.getLiveProduct(productId);
     if (!card) return { ok: false, message: 'Stok kartı bulunamadı.' };
-    const { updatedCard, movement } = buildQuickCardEditPlan(card, patch);
+    const prevQty = this.getLiveStockQty(productId);
+    const qtyChanged = patch.initialQty !== undefined && Number.isFinite(patch.initialQty) && patch.initialQty !== prevQty;
+    const { updatedCard } = buildQuickCardEditPlan(card, { ...patch, initialQty: prevQty });
     try {
       await this.store.db.saveStok(updatedCard);
-      if (movement) await this.store.db.saveStokHareketi(movement);
-      return {
-        ok: true,
-        resultingQty: updatedCard.initialQty,
-        message: `${updatedCard.productCode} stok kartı güncellendi.`,
-      };
+      if (qtyChanged && patch.initialQty !== undefined) {
+        const tx = await this.executeAtomicReceipt([{ partId: productId, quantity: patch.initialQty }], 'Düzeltme', 'Kamera pop-up sayım/düzeltme');
+        if (!tx.ok) return tx;
+        return { ok: true, receiptNumber: tx.receiptNumber, resultingQty: tx.resultingQty, message: `${updatedCard.productCode} güncellendi ve ${tx.receiptNumber} düzeltme fişi işlendi.` };
+      }
+      return { ok: true, resultingQty: prevQty, message: `${updatedCard.productCode} stok kartı güncellendi.` };
     } catch (err) {
       return { ok: false, message: err instanceof Error ? err.message : 'Stok kartı kaydedilemedi.' };
     }

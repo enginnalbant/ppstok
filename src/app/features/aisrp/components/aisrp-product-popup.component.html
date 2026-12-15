@@ -1,113 +1,129 @@
 @if (product(); as p) {
-  <div (click)="closeAndResume()" class="fixed inset-0 z-50 bg-slate-950/70 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 animate-fade-in">
-    <div (click)="$event.stopPropagation()" class="w-full sm:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl border border-slate-200 flex flex-col">
-      <!-- HEADER: Product Image + Core Identity + Live Stock KPI -->
-      <div class="p-4 sm:p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white relative">
-        <button type="button" (click)="closeAndResume()" aria-label="Kapat" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer">✕</button>
-        <div class="flex items-start gap-3.5 pr-9">
-          @if (p.image) {
-            <img [src]="p.image" [alt]="p.productName" class="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl object-cover border border-white/20 bg-white shrink-0 shadow-lg">
-          } @else {
-            <div class="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-emerald-500/30 to-sky-500/30 border border-emerald-400/40 flex flex-col items-center justify-center shrink-0 text-emerald-200">
-              <mat-icon class="!text-[28px] !w-7 !h-7">inventory_2</mat-icon>
-              <span class="text-[9px] font-mono font-bold mt-0.5">{{ p.productCode.slice(0, 6) }}</span>
-            </div>
-          }
-          <div class="min-w-0 flex-1">
-            <div class="flex flex-wrap items-center gap-1.5">
-              <span class="px-2 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-mono text-xs font-bold">{{ p.productCode }}</span>
-              @if (p.barcode) { <span class="px-2 py-0.5 rounded-md bg-white/10 text-slate-200 font-mono text-[11px]">Barkod: {{ p.barcode }}</span> }
-              @else { <span class="px-2 py-0.5 rounded-md bg-white/10 text-slate-400 text-[10px]">Barkod tanımsız</span> }
-            </div>
-            <h3 class="text-sm sm:text-base font-bold text-white leading-snug mt-1.5">{{ p.productName }}</h3>
-            <div class="flex flex-wrap items-center gap-2 mt-2">
-              <div class="px-2.5 py-1 rounded-xl bg-white/10 border border-white/15 flex items-baseline gap-1.5">
-                <span class="text-[10px] text-slate-300 uppercase">Güncel Stok:</span>
-                <span class="text-lg font-extrabold font-mono" [class]="stockStatus() === 'out' ? 'text-rose-300' : stockStatus() === 'critical' ? 'text-amber-300' : 'text-emerald-300'">{{ p.initialQty }}</span>
-                <span class="text-[11px] text-slate-300">{{ p.unit }}</span>
-              </div>
-              <span class="px-2 py-0.5 rounded-full text-[10px] font-bold" [class]="stockStatus() === 'out' ? 'bg-rose-500/25 text-rose-200' : stockStatus() === 'critical' ? 'bg-amber-500/25 text-amber-200' : 'bg-emerald-500/25 text-emerald-200'">
-                {{ stockStatus() === 'out' ? 'Stok Tükendi' : stockStatus() === 'critical' ? 'Kritik Seviye' : 'Stok Yeterli' }}
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <!-- LAST 3 MOVEMENTS -->
-      <div class="px-4 sm:px-5 py-3 bg-slate-50 border-b border-slate-200/80">
-        <div class="flex items-center justify-between mb-2">
-          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1"><mat-icon class="!text-[14px] !w-3.5 !h-3.5 text-indigo-600">history</mat-icon>Son 3 Stok İşlemi</span>
-          <span class="text-[10px] text-slate-400">Emniyet Stoğu: {{ p.safetyStock }} {{ p.unit }}</span>
-        </div>
-        @if (recentMovements().length > 0) {
-          <div class="space-y-1.5">
-            @for (mv of recentMovements(); track mv.id) {
-              <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200/80 text-xs">
-                <div class="flex items-center gap-2 min-w-0">
-                  <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold shrink-0" [class]="mv.type === 'Giriş' ? 'bg-emerald-100 text-emerald-800' : mv.type === 'Çıkış' ? 'bg-rose-100 text-rose-800' : 'bg-indigo-100 text-indigo-800'">{{ mv.type }}</span>
-                  <span class="font-mono text-[11px] text-slate-500 shrink-0">{{ mv.date }}</span>
-                  <span class="text-[11px] text-slate-600 truncate">{{ mv.notes || mv.fisNo }}</span>
-                </div>
-                <span class="font-mono font-bold shrink-0" [class]="mv.type === 'Giriş' ? 'text-emerald-700' : mv.type === 'Çıkış' ? 'text-rose-700' : 'text-indigo-700'">
-                  {{ mv.type === 'Giriş' ? '+' : mv.type === 'Çıkış' ? '-' : '' }}{{ mv.quantity }} {{ mv.unit || p.unit }}
-                </span>
+  @if (summary(); as s) {
+    <div (click)="closeAndResume()" role="dialog" aria-modal="true" aria-label="Ürün Detayları" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+      <div (click)="$event.stopPropagation()" class="w-full sm:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl border border-slate-200 flex flex-col">
+        <!-- HEADER: Product Identity & Image -->
+        <div class="p-4 sm:p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white relative">
+          <button type="button" (click)="closeAndResume()" [disabled]="isBusy()" aria-label="Kapat" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer disabled:opacity-40">✕</button>
+          <div class="flex items-start gap-3.5 pr-9">
+            @if (p.image) {
+              <button type="button" (click)="imageExpanded.set(!imageExpanded())" aria-label="Ürün resmini büyüt" class="shrink-0 cursor-pointer">
+                <img [src]="p.image" [alt]="p.productName" [class]="imageExpanded() ? 'w-32 h-32' : 'w-18 h-18 sm:w-20 sm:h-20'" class="rounded-2xl object-cover border border-white/20 bg-white shadow-lg transition-all">
+              </button>
+            } @else {
+              <div class="w-18 h-18 sm:w-20 sm:h-20 rounded-2xl bg-gradient-to-br from-emerald-500/30 to-sky-500/30 border border-emerald-400/40 flex flex-col items-center justify-center shrink-0 text-emerald-200">
+                <mat-icon class="!text-[28px] !w-7 !h-7">inventory_2</mat-icon>
+                <span class="text-[9px] font-mono font-bold mt-0.5">{{ p.productCode.slice(0, 6) }}</span>
               </div>
             }
+            <div class="min-w-0 flex-1">
+              <div class="flex flex-wrap items-center gap-1.5">
+                <span class="px-2 py-0.5 rounded-md bg-emerald-500/25 border border-emerald-400/40 text-emerald-200 font-mono text-xs font-bold">{{ p.productCode }}</span>
+                @if (p.barcode) { <span class="px-2 py-0.5 rounded-md bg-white/10 text-slate-200 font-mono text-[11px]">Barkod: {{ p.barcode }}</span> }
+                @if (p.sku && p.sku !== p.productCode) { <span class="px-2 py-0.5 rounded-md bg-white/10 text-sky-200 font-mono text-[10px]">SKU: {{ p.sku }}</span> }
+                @if (p.category) { <span class="px-2 py-0.5 rounded-md bg-white/10 text-slate-300 text-[10px]">{{ p.category }}</span> }
+              </div>
+              <h3 class="text-sm sm:text-base font-bold text-white leading-snug mt-1.5">{{ p.productName }}</h3>
+              @if (p.specs) { <p class="text-[11px] text-slate-300 truncate mt-0.5">{{ p.specs }}</p> }
+            </div>
           </div>
-        } @else {
-          <div class="text-xs text-slate-400 py-1.5 text-center rounded-xl border border-dashed border-slate-200 bg-white">Bu ürün için henüz kayıtlı stok hareketi yok.</div>
-        }
-      </div>
 
-      <!-- INTERACTIVE SHORTCUT TABS: Add / Subtract / Edit -->
-      <div class="p-4 sm:p-5 space-y-3.5">
-        <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200/80 text-xs font-bold">
-          <button type="button" (click)="selectTab('add')" [class]="activeAction() === 'add' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600 hover:bg-white'" class="py-2 rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-all"><mat-icon class="!text-[16px] !w-4 !h-4">add_circle</mat-icon>Stok Ekle</button>
-          <button type="button" (click)="selectTab('sub')" [class]="activeAction() === 'sub' ? 'bg-rose-600 text-white shadow-xs' : 'text-slate-600 hover:bg-white'" class="py-2 rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-all"><mat-icon class="!text-[16px] !w-4 !h-4">remove_circle</mat-icon>Stok Çıkar</button>
-          <button type="button" (click)="selectTab('edit')" [class]="activeAction() === 'edit' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:bg-white'" class="py-2 rounded-xl flex items-center justify-center gap-1 cursor-pointer transition-all"><mat-icon class="!text-[16px] !w-4 !h-4">edit</mat-icon>Stok Düzenle</button>
+          <!-- AUTHORITATIVE INVENTORY BALANCE: Total / Reserved / Available + Locations -->
+          <div class="grid grid-cols-3 gap-2 mt-3.5 text-center">
+            <div class="rounded-xl bg-white/10 border border-white/10 py-1.5 px-2">
+              <div class="text-[9.5px] uppercase text-slate-300">Toplam Stok</div>
+              <div class="text-base font-extrabold font-mono text-white">{{ s.totalStock }} <span class="text-[10px] font-normal text-slate-300">{{ s.unit }}</span></div>
+            </div>
+            <div class="rounded-xl bg-white/10 border border-white/10 py-1.5 px-2">
+              <div class="text-[9.5px] uppercase text-slate-300">Rezerve</div>
+              <div class="text-base font-extrabold font-mono text-amber-300">{{ s.reservedStock }}</div>
+            </div>
+            <div class="rounded-xl bg-white/10 border border-white/10 py-1.5 px-2">
+              <div class="text-[9.5px] uppercase text-slate-300">Kullanılabilir</div>
+              <div class="text-base font-extrabold font-mono" [class]="s.isOutOfStock ? 'text-rose-300' : s.isCritical ? 'text-amber-300' : 'text-emerald-300'">{{ s.availableStock }}</div>
+            </div>
+          </div>
+          @if (s.locations.length > 0) {
+            <div class="flex flex-wrap gap-1.5 mt-2">
+              @for (loc of s.locations; track loc.locationId) {
+                <span class="px-2 py-0.5 rounded-full bg-slate-950/60 border border-white/15 text-[10px] text-slate-200 font-mono">{{ loc.warehouseName }} · {{ loc.locationCode }}: <strong>{{ loc.quantity }}</strong></span>
+              }
+            </div>
+          }
         </div>
 
-        @if (feedback(); as fb) {
-          <div class="px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between" [class]="fb.ok ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : 'bg-rose-50 border border-rose-200 text-rose-800'">
-            <span>{{ fb.text }}</span>
-            <button type="button" (click)="feedback.set(null)" class="opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+        <!-- RECONCILED LAST 3 INVENTORY TRANSACTIONS (Ledger + Legacy Deduplicated) -->
+        <div class="px-4 sm:px-5 py-3 bg-slate-50 border-b border-slate-200/80">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-600 flex items-center gap-1"><mat-icon class="!text-[14px] !w-3.5 !h-3.5 text-indigo-600">history</mat-icon>Son 3 Stok İşlemi</span>
+            <span class="text-[10px] text-slate-500">Emniyet Stoğu: <strong>{{ s.safetyStock }} {{ s.unit }}</strong></span>
           </div>
-        }
-
-        @if (activeAction() === 'add' || activeAction() === 'sub') {
-          <div class="space-y-3">
-            <div class="flex flex-wrap items-center gap-1.5">
-              @for (q of quickQuantities; track q) {
-                <button type="button" (click)="qtyInput.set(q)" [class]="qtyInput() === q ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'" class="px-3 py-1.5 rounded-xl border text-xs font-mono font-bold cursor-pointer">{{ activeAction() === 'add' ? '+' : '-' }}{{ q }}</button>
+          @if (recentTransactions().length > 0) {
+            <div class="space-y-1.5">
+              @for (tx of recentTransactions(); track tx.id) {
+                <div class="flex items-center justify-between gap-2 px-2.5 py-1.5 rounded-xl bg-white border border-slate-200/80 text-xs">
+                  <div class="flex items-center gap-2 min-w-0">
+                    <span class="px-1.5 py-0.5 rounded-md text-[10px] font-bold shrink-0" [class]="tx.direction === 'IN' ? 'bg-emerald-100 text-emerald-800' : tx.direction === 'OUT' ? 'bg-rose-100 text-rose-800' : 'bg-indigo-100 text-indigo-800'">{{ tx.typeTr }}</span>
+                    <span class="font-mono text-[11px] text-slate-500 shrink-0">{{ tx.date }}</span>
+                    <span class="text-[11px] text-slate-600 truncate">{{ tx.notes || tx.reference }}</span>
+                  </div>
+                  <div class="flex items-center gap-1.5 font-mono shrink-0">
+                    <span class="font-bold" [class]="tx.quantityDelta >= 0 ? 'text-emerald-700' : 'text-rose-700'">{{ tx.quantityDelta >= 0 ? '+' : '' }}{{ tx.quantityDelta }}</span>
+                    @if (tx.resultingQty !== null) { <span class="text-[10px] text-slate-400">→ {{ tx.resultingQty }}</span> }
+                  </div>
+                </div>
               }
-              <input type="number" min="1" [value]="qtyInput()" (input)="qtyInput.set(+$any($event.target).value || 1)" aria-label="Miktar" class="w-24 px-3 py-1.5 rounded-xl border border-slate-300 text-sm font-mono font-bold text-slate-900 focus:border-emerald-500 focus:outline-none">
-              <span class="text-xs text-slate-500">{{ p.unit }}</span>
             </div>
-            <input type="text" [value]="noteInput()" (input)="noteInput.set($any($event.target).value)" placeholder="İşlem notu (isteğe bağlı)..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:border-emerald-500 focus:outline-none">
-            <button type="button" (click)="submitMovement(activeAction() === 'add' ? 'Giriş' : 'Çıkış')" [disabled]="isBusy()" [class]="activeAction() === 'add' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-rose-600 hover:bg-rose-700'" class="w-full py-2.5 rounded-xl text-white text-xs font-bold shadow cursor-pointer disabled:opacity-50">
-              {{ isBusy() ? 'Kaydediliyor...' : (activeAction() === 'add' ? '+ ' + qtyInput() + ' ' + p.unit + ' Stoğa Ekle' : '- ' + qtyInput() + ' ' + p.unit + ' Stoktan Çıkar') }}
-            </button>
-          </div>
-        } @else {
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs">
-            <label class="sm:col-span-2 flex flex-col gap-1"><span class="text-[11px] font-semibold text-slate-600">Ürün Adı</span><input type="text" [value]="editName()" (input)="editName.set($any($event.target).value)" class="px-3 py-2 rounded-xl border border-slate-200 text-slate-900 focus:border-indigo-500 focus:outline-none"></label>
-            <label class="flex flex-col gap-1"><span class="text-[11px] font-semibold text-slate-600">Barkod</span><input type="text" [value]="editBarcode()" (input)="editBarcode.set($any($event.target).value)" class="px-3 py-2 rounded-xl border border-slate-200 font-mono text-slate-900 focus:border-indigo-500 focus:outline-none"></label>
-            <label class="flex flex-col gap-1"><span class="text-[11px] font-semibold text-slate-600">Güncel Stok ({{ p.unit }})</span><input type="number" min="0" [value]="editQty()" (input)="editQty.set(+$any($event.target).value)" class="px-3 py-2 rounded-xl border border-slate-200 font-mono font-bold text-slate-900 focus:border-indigo-500 focus:outline-none"></label>
-            <label class="flex flex-col gap-1"><span class="text-[11px] font-semibold text-slate-600">Emniyet Stoğu</span><input type="number" min="0" [value]="editSafety()" (input)="editSafety.set(+$any($event.target).value)" class="px-3 py-2 rounded-xl border border-slate-200 font-mono text-slate-900 focus:border-indigo-500 focus:outline-none"></label>
-            <label class="flex flex-col gap-1"><span class="text-[11px] font-semibold text-slate-600">Not</span><input type="text" [value]="editNotes()" (input)="editNotes.set($any($event.target).value)" class="px-3 py-2 rounded-xl border border-slate-200 text-slate-900 focus:border-indigo-500 focus:outline-none"></label>
-            <button type="button" (click)="submitCardEdit()" [disabled]="isBusy()" class="sm:col-span-2 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow cursor-pointer disabled:opacity-50">{{ isBusy() ? 'Kaydediliyor...' : 'Stok Kartını Güncelle' }}</button>
-          </div>
-        }
-      </div>
+          } @else {
+            <div class="text-xs text-slate-400 py-1.5 text-center rounded-xl border border-dashed border-slate-200 bg-white">Bu ürün için henüz kayıtlı stok hareketi yok.</div>
+          }
+        </div>
 
-      <!-- FOOTER -->
-      <div class="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
-        <button type="button" (click)="closeAndResume()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">Kapat</button>
-        <button type="button" (click)="closeAndResume()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow">
-          <mat-icon class="!text-[16px] !w-4 !h-4">qr_code_scanner</mat-icon><span>Yeni Ürün Tara</span>
-        </button>
+        <!-- ATOMIC QUICK OPERATIONS -->
+        <div class="p-4 sm:p-5 space-y-3">
+          <div class="grid grid-cols-3 gap-1.5 p-1 rounded-2xl bg-slate-100 border border-slate-200/80 text-xs font-bold">
+            <button type="button" (click)="selectTab('add')" [class]="activeAction() === 'add' ? 'bg-emerald-600 text-white shadow-xs' : 'text-slate-600 hover:bg-white'" class="py-2 rounded-xl flex items-center justify-center gap-1 cursor-pointer"><mat-icon class="!text-[16px] !w-4 !h-4">add_circle</mat-icon>Stok Girişi</button>
+            <button type="button" (click)="selectTab('sub')" [class]="activeAction() === 'sub' ? 'bg-rose-600 text-white shadow-xs' : 'text-slate-600 hover:bg-white'" class="py-2 rounded-xl flex items-center justify-center gap-1 cursor-pointer"><mat-icon class="!text-[16px] !w-4 !h-4">remove_circle</mat-icon>Stok Çıkışı</button>
+            <button type="button" (click)="selectTab('edit')" [class]="activeAction() === 'edit' ? 'bg-indigo-600 text-white shadow-xs' : 'text-slate-600 hover:bg-white'" class="py-2 rounded-xl flex items-center justify-center gap-1 cursor-pointer"><mat-icon class="!text-[16px] !w-4 !h-4">edit</mat-icon>Düzelt / Düzenle</button>
+          </div>
+
+          @if (feedback(); as fb) {
+            <div class="px-3 py-2 rounded-xl text-xs font-semibold flex items-center justify-between" [class]="fb.ok ? 'bg-emerald-50 border border-emerald-200 text-emerald-800' : 'bg-rose-50 border border-rose-200 text-rose-800'">
+              <span>{{ fb.text }}</span><button type="button" (click)="feedback.set(null)" class="opacity-70 hover:opacity-100 cursor-pointer">✕</button>
+            </div>
+          }
+
+          @if (activeAction() === 'add' || activeAction() === 'sub') {
+            <div class="space-y-2.5">
+              <div class="flex flex-wrap items-center gap-1.5">
+                @for (q of quickQuantities; track q) {
+                  <button type="button" (click)="qtyInput.set(q)" [class]="qtyInput() === q ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200'" class="px-3 py-1.5 rounded-xl border text-xs font-mono font-bold cursor-pointer">{{ activeAction() === 'add' ? '+' : '-' }}{{ q }}</button>
+                }
+                <input type="number" min="1" [value]="qtyInput()" (input)="qtyInput.set(+$any($event.target).value || 1)" aria-label="Miktar" class="w-24 px-3 py-1.5 rounded-xl border border-slate-300 text-sm font-mono font-bold text-slate-900 focus:border-emerald-500 focus:outline-none">
+                <span class="text-xs text-slate-500 ml-auto font-mono">Sonuç: <strong>{{ previewResultQty() }} {{ s.unit }}</strong></span>
+              </div>
+              <input type="text" [value]="noteInput()" (input)="noteInput.set($any($event.target).value)" placeholder="Fiş / işlem açıklaması (isteğe bağlı)..." class="w-full px-3 py-2 rounded-xl border border-slate-200 text-xs text-slate-800 focus:border-emerald-500 focus:outline-none">
+              <button type="button" (click)="submitMovement(activeAction() === 'add' ? 'Giriş' : 'Çıkış')" [disabled]="isBusy()" [class]="activeAction() === 'add' ? 'bg-emerald-600 hover:bg-emerald-700' : 'bg-rose-600 hover:bg-rose-700'" class="w-full py-2.5 rounded-xl text-white text-xs font-bold shadow cursor-pointer disabled:opacity-50">
+                {{ isBusy() ? 'Atomik Fiş Kaydediliyor...' : (activeAction() === 'add' ? '+ ' + qtyInput() + ' ' + s.unit + ' Atomik Giriş Onayla' : '- ' + qtyInput() + ' ' + s.unit + ' Atomik Çıkış Onayla') }}
+              </button>
+            </div>
+          } @else {
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <label class="sm:col-span-2 flex flex-col gap-1"><span class="text-[11px] font-semibold text-slate-600">Ürün Adı</span><input type="text" [value]="editName()" (input)="editName.set($any($event.target).value)" class="px-3 py-1.5 rounded-xl border border-slate-200 text-slate-900 focus:border-indigo-500 focus:outline-none"></label>
+              <label class="flex flex-col gap-1"><span class="text-[11px] font-semibold text-slate-600">Barkod</span><input type="text" [value]="editBarcode()" (input)="editBarcode.set($any($event.target).value)" class="px-3 py-1.5 rounded-xl border border-slate-200 font-mono text-slate-900"></label>
+              <label class="flex flex-col gap-1"><span class="text-[11px] font-semibold text-slate-600">Yeni Sayım Bakiyesi ({{ s.unit }})</span><input type="number" min="0" [value]="editQty()" (input)="editQty.set(+$any($event.target).value)" class="px-3 py-1.5 rounded-xl border border-slate-200 font-mono font-bold text-slate-900"></label>
+              <label class="flex flex-col gap-1"><span class="text-[11px] font-semibold text-slate-600">Emniyet Stoğu</span><input type="number" min="0" [value]="editSafety()" (input)="editSafety.set(+$any($event.target).value)" class="px-3 py-1.5 rounded-xl border border-slate-200 font-mono text-slate-900"></label>
+              <label class="flex flex-col gap-1"><span class="text-[11px] font-semibold text-slate-600">Not</span><input type="text" [value]="editNotes()" (input)="editNotes.set($any($event.target).value)" class="px-3 py-1.5 rounded-xl border border-slate-200 text-slate-900"></label>
+              <button type="button" (click)="submitCardEdit()" [disabled]="isBusy()" class="sm:col-span-2 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold shadow cursor-pointer disabled:opacity-50">{{ isBusy() ? 'Kaydediliyor...' : 'Kartı & Yeni Bakiyeyi Kaydet' }}</button>
+            </div>
+          }
+        </div>
+
+        <div class="px-4 sm:px-5 py-3 bg-slate-50 border-t border-slate-200 flex items-center justify-between gap-2">
+          <button type="button" (click)="closeAndResume()" [disabled]="isBusy()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer disabled:opacity-40">Kapat</button>
+          <button type="button" (click)="closeAndResume()" [disabled]="isBusy()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow disabled:opacity-40"><mat-icon class="!text-[16px] !w-4 !h-4">qr_code_scanner</mat-icon><span>Yeni Ürün Tara</span></button>
+        </div>
       </div>
     </div>
-  </div>
+  }
 }
