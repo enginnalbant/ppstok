@@ -3,7 +3,8 @@ import type {
   ProductResolutionResult, RecognitionEvent, ResolutionCandidate, ResolutionEvidence, ResolutionStatus
 } from '../../../models';
 import { validateBarcodeCheckDigit } from './normalizer.utils';
-import { queryExact, type AisrpIndexFabric } from '../indexing/multi-layer-index.utils';
+import type { AisrpIndexFabric } from '../indexing/multi-layer-index.utils';
+import { collectExactIdentifierEvidence } from './exact-identifier-evidence.utils';
 import type { ProductKnowledgeGraph } from '../graph/knowledge-graph.utils';
 import { universalSemanticStockSearch, type AiRerankProvider } from '../intelligence/ai-gateway.utils';
 
@@ -91,27 +92,11 @@ export function resolveStockIdentity(event: RecognitionEvent, ctx: StockResoluti
     event.gs1?.gtin, event.qr?.stockCode, lb?.canonicalValue, event.label?.stockCode,
     event.label?.productName, event.label?.barcodeValue, event.label?.mpn, event.normalizedValue, raw
   ].filter((v): v is string => Boolean(v?.trim()))));
-  const probeHits = probes.map(probe => queryExact(ctx.fabric, probe));
-  const exactHitsAll = probeHits.flat();
-  const verifiedProbeHits = probeHits.map(records => records.filter(record => record.verificationStatus === 'verified'));
-  const observedSets = verifiedProbeHits
-    .map(records => new Set<string>(records.map(record => record.productId)))
-    .filter((ids: Set<string>) => ids.size > 0);
-  let commonIds: Set<string> | null = null;
-  for (const ids of observedSets) {
-    if (commonIds === null) commonIds = new Set<string>(ids);
-    else {
-      const intersection = new Set<string>();
-      for (const id of commonIds) if (ids.has(id)) intersection.add(id);
-      commonIds = intersection;
-    }
+  const evidence = collectExactIdentifierEvidence(ctx.fabric, probes);
+  if (evidence.conflictingRecords.length > 0) {
+    return resolveFromRecords(event.eventId, ctx.fabric, evidence.conflictingRecords, 'exact_identifier', 0.9, 'exact', startedAt, false)!;
   }
-  if (observedSets.length > 1 && commonIds?.size === 0) {
-    return resolveFromRecords(event.eventId, ctx.fabric, exactHitsAll, 'exact_identifier', 0.9, 'exact', startedAt, false)!;
-  }
-  const exactHits: ProductIdentifierRecord[] = commonIds
-    ? exactHitsAll.filter(record => commonIds!.has(record.productId))
-    : exactHitsAll;
+  const exactHits = evidence.records;
 
   // Stage 2: Exact verified identifier -> immediate exact_match (AI NEVER overrides)
   const verifiedPrimary = exactHits.filter((r) => r.verificationStatus === 'verified' && EXACT_SCHEMES.has(r.scheme));
