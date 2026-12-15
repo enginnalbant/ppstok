@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, inject, input, signal, viewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import { AisrpMultimodalVisionService } from '../services/aisrp-multimodal-vision.service';
 import { AisrpCameraService, AisrpLiveVisionService, AisrpPlatformService, type AisrpLabelTemplateId, type CameraDetectionEvent, recordCameraInitMetric } from '../../../core/aisrp/aisrp.barrel';
 import type { AisrpInputChannel } from '../../../models';
 import { AisrpMultimodalVisionService } from '../services/aisrp-multimodal-vision.service';
@@ -16,6 +17,7 @@ export class AisrpCameraStageComponent implements OnDestroy {
   readonly platform = inject(AisrpPlatformService);
   readonly camera = inject(AisrpCameraService);
   readonly liveVision = inject(AisrpLiveVisionService);
+  readonly multimodalVision = inject(AisrpMultimodalVisionService);
   readonly multimodalVision = inject(AisrpMultimodalVisionService);
   readonly selectedChannel = input<AisrpInputChannel>('camera');
 
@@ -84,17 +86,26 @@ export class AisrpCameraStageComponent implements OnDestroy {
       this.stageMessage.set('Etiket OCR için önce kamerayı başlatın.');
       return;
     }
-    const text = await this.camera.captureCurrentFrameForOcr(this.labelTemplate());
-    if (!text) {
-      this.stageMessage.set('Karede okunabilir etiket metni tespit edilemedi.');
+    const evidence = await this.camera.captureCurrentFrameEvidence(this.labelTemplate());
+    if (!evidence.text && !evidence.imageDataUrl) {
+      this.stageMessage.set('Karede okunabilir etiket veya görüntü tespit edilemedi.');
       return;
     }
-    const result = this.platform.analyzeLabelText(text, 'label').resolution;
-    this.stageMessage.set(result.status === 'exact_match'
+    const result = await this.processCameraObservation(evidence.text, evidence.imageDataUrl);
+    this.stageMessage.set(result?.status === 'exact_match'
       ? `Etiket doğrulandı: ${result.candidate?.productCode ?? result.matchedProductId ?? 'stok eşleşmesi'}`
-      : result.status === 'ambiguous_match'
+      : result?.status === 'ambiguous_match'
         ? 'Etiket okundu ancak eşleşme belirsiz. Stok otomatik eklenmedi; onay gerekiyor.'
         : 'Etiketten güvenilir stok eşleşmesi bulunamadı. Hiçbir stok eklenmedi.');
+  }
+
+  private async processCameraObservation(text: string, imageDataUrl: string) {
+    if (imageDataUrl) {
+      const aiLabel = await this.multimodalVision.readAndVerify({ text, imageDataUrl });
+      if (aiLabel) return this.platform.analyzeLabelText(aiLabel, 'label').resolution;
+    }
+    if (text.trim()) return this.platform.analyzeLabelText(text, 'ocr').resolution;
+    return null;
   }
 
   async onImageFilesSelected(event: Event): Promise<void> {
