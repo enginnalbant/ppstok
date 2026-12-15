@@ -5,6 +5,7 @@ import { buildIdentifierRegistry } from '../identity/identifier-registry.utils';
 import { buildAisrpIndexFabric } from '../indexing/multi-layer-index.utils';
 import { resolveStockIdentity } from '../identity/stock-resolver.utils';
 import { understandProductLabel } from '../recognition/label-understanding.utils';
+import { detectPortPilatesLabelTemplate } from '../recognition/label-template-profiles';
 import { UnifiedBarcodeDecoderAdapter } from '../recognition/decoder-adapter.utils';
 import { validateBarcodeCheckDigit } from '../identity/normalizer.utils';
 
