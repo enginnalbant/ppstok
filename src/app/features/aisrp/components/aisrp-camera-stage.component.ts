@@ -1,9 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, inject, input, signal, viewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { AisrpMultimodalVisionService } from '../services/aisrp-multimodal-vision.service';
 import { AisrpCameraService, AisrpLiveVisionService, AisrpPlatformService, type AisrpLabelTemplateId, type CameraDetectionEvent, recordCameraInitMetric } from '../../../core/aisrp/aisrp.barrel';
 import type { AisrpInputChannel } from '../../../models';
-import { AisrpMultimodalVisionService } from '../services/aisrp-multimodal-vision.service';
 
 const CAMERA_OWNER_ID = 'aisrp-center';
 
@@ -17,7 +15,6 @@ export class AisrpCameraStageComponent implements OnDestroy {
   readonly platform = inject(AisrpPlatformService);
   readonly camera = inject(AisrpCameraService);
   readonly liveVision = inject(AisrpLiveVisionService);
-  readonly multimodalVision = inject(AisrpMultimodalVisionService);
   readonly multimodalVision = inject(AisrpMultimodalVisionService);
   readonly selectedChannel = input<AisrpInputChannel>('camera');
 
@@ -56,10 +53,8 @@ export class AisrpCameraStageComponent implements OnDestroy {
     this.stageMessage.set(null);
     const ok = await this.camera.start(CAMERA_OWNER_ID, videoEl, ev => this.handleDetection(ev));
     if (ok) {
-      this.liveVision.start(async frame => {
-        const visionText = await this.multimodalVision.readAndVerify(frame);
-        const text = visionText ?? frame.text;
-        if (text.trim()) this.platform.analyzeLabelText(text, 'ocr');
+      this.liveVision.start(async (text, imageDataUrl) => {
+        await this.processCameraObservation(text, imageDataUrl);
       }, () => this.labelTemplate());
       this.platform.telemetry.update(t => recordCameraInitMetric(t, this.camera.lastInitDurationMs(), 'aisrp-camera'));
     }
