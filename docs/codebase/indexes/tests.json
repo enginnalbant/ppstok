@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-14T14:41:40.652Z",
-    "git_commit": "446d1bb",
+    "generated_at": "2026-12-14T15:14:24.482Z",
+    "git_commit": "25a4c20",
     "mode": "incremental",
-    "duration_ms": 249,
-    "cache_hits": 868,
-    "reparsed_files": 6,
+    "duration_ms": 205,
+    "cache_hits": 883,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 40,
-    "total_test_cases": 187
+    "total_test_files": 41,
+    "total_test_cases": 192
   },
   "tested_modules": [
     "core/aisrp",
@@ -276,6 +276,39 @@
         "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
         "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts",
         "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts"
+      ],
+      "tested_modules": [
+        "core/aisrp"
+      ]
+    },
+    {
+      "file": "src/app/core/aisrp/catalog-knowledge/tests/catalog-intelligence.spec.ts",
+      "framework": "node:test",
+      "suites": [],
+      "cases": [
+        {
+          "name": "Phase 3: Turkish-preserving normalization, vocabulary & alias expansion",
+          "line": 31
+        },
+        {
+          "name": "Phase 4: Technical attribute parsing & variant differentiation",
+          "line": 43
+        },
+        {
+          "name": "Phase 5: Knowledge graph builds families and blocks auto-verified AI SUBSTITUTE_FOR",
+          "line": 61
+        },
+        {
+          "name": "Phase 6-8: Hybrid index, AI gateway & camera integration (including image.png 12-digit barcode)",
+          "line": 74
+        },
+        {
+          "name": "Phase 9-10: Feedback approval & knowledge version rollback",
+          "line": 98
+        }
+      ],
+      "tested_files": [
+        "src/app/core/aisrp/catalog-knowledge/catalog-knowledge.barrel.ts"
       ],
       "tested_modules": [
         "core/aisrp"

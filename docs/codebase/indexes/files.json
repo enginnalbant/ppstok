@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-14T14:41:40.652Z",
-    "git_commit": "446d1bb",
+    "generated_at": "2026-12-14T15:14:24.482Z",
+    "git_commit": "25a4c20",
     "mode": "incremental",
-    "duration_ms": 249,
-    "cache_hits": 868,
-    "reparsed_files": 6,
+    "duration_ms": 205,
+    "cache_hits": 883,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1102,
-    "total_indexed": 874,
+    "total_discovered": 1112,
+    "total_indexed": 884,
     "total_excluded": 168,
     "total_unindexed": 65,
     "by_language": {
@@ -25,7 +25,7 @@
       "javascript": 14,
       "css": 2,
       "html": 239,
-      "typescript": 513
+      "typescript": 523
     }
   },
   "files": [
@@ -2202,6 +2202,101 @@
       "dependencies": []
     },
     {
+      "path": "src/app/core/aisrp/catalog-knowledge/ai/knowledge-gateway.utils.ts",
+      "name": "knowledge-gateway.utils.ts",
+      "directory": "src/app/core/aisrp/catalog-knowledge/ai",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 97,
+      "size_bytes": 4616,
+      "hash": "83bc122d6bf0c72b",
+      "exports": [
+        "GatewayStatus",
+        "RankedProductCandidate",
+        "GatewayResolution",
+        "CatalogAiKnowledgeGateway"
+      ],
+      "symbol_count": 5,
+      "dependencies": [
+        "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/indexing/hybrid-index.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/graph/catalog-graph.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts",
+      "name": "attribute-intelligence.utils.ts",
+      "directory": "src/app/core/aisrp/catalog-knowledge/attributes",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 109,
+      "size_bytes": 4912,
+      "hash": "295886d612955d00",
+      "exports": [
+        "AttributeGroup",
+        "ExtractedAttribute",
+        "VariantProfile",
+        "extractTechnicalAttributes",
+        "buildVariantProfile",
+        "areVariantsDistinct"
+      ],
+      "symbol_count": 8,
+      "dependencies": [
+        "src/app/core/aisrp/catalog-knowledge/language-intelligence/name-intelligence.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/catalog-knowledge/camera-integration/recognition-adapter.utils.ts",
+      "name": "recognition-adapter.utils.ts",
+      "directory": "src/app/core/aisrp/catalog-knowledge/camera-integration",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 65,
+      "size_bytes": 2574,
+      "hash": "6328f46f1bb51e94",
+      "exports": [
+        "RecognitionChannel",
+        "CameraRecognitionInput",
+        "CameraRecognitionOutput",
+        "resolveCameraRecognition"
+      ],
+      "symbol_count": 4,
+      "dependencies": [
+        "src/app/core/aisrp/catalog-knowledge/ai/knowledge-gateway.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/catalog-knowledge/catalog-knowledge.barrel.ts",
+      "name": "catalog-knowledge.barrel.ts",
+      "directory": "src/app/core/aisrp/catalog-knowledge",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "barrel",
+      "lines": 12,
+      "size_bytes": 595,
+      "hash": "34ac8d69c5977b00",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/language-intelligence/name-intelligence.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/graph/catalog-graph.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/indexing/hybrid-index.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/ai/knowledge-gateway.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/camera-integration/recognition-adapter.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/learning/feedback-learning.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/management/knowledge-version.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts",
       "name": "code-grammar.utils.ts",
       "directory": "src/app/core/aisrp/catalog-knowledge/code-intelligence",
@@ -2247,6 +2342,54 @@
       ]
     },
     {
+      "path": "src/app/core/aisrp/catalog-knowledge/graph/catalog-graph.utils.ts",
+      "name": "catalog-graph.utils.ts",
+      "directory": "src/app/core/aisrp/catalog-knowledge/graph",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 96,
+      "size_bytes": 4519,
+      "hash": "c852076f5b7fc09f",
+      "exports": [
+        "GraphNodeType",
+        "GraphRelationType",
+        "CatalogGraphNode",
+        "CatalogGraphEdge",
+        "CatalogKnowledgeGraph"
+      ],
+      "symbol_count": 10,
+      "dependencies": [
+        "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/language-intelligence/name-intelligence.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/catalog-knowledge/indexing/hybrid-index.utils.ts",
+      "name": "hybrid-index.utils.ts",
+      "directory": "src/app/core/aisrp/catalog-knowledge/indexing",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 124,
+      "size_bytes": 4959,
+      "hash": "832821aba7af853b",
+      "exports": [
+        "LocalCatalogProjection",
+        "HybridCandidate",
+        "OutboxSyncJob",
+        "CatalogHybridIndex"
+      ],
+      "symbol_count": 13,
+      "dependencies": [
+        "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/language-intelligence/name-intelligence.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
       "name": "catalog-ingest.utils.ts",
       "directory": "src/app/core/aisrp/catalog-knowledge/ingestion",
@@ -2267,6 +2410,72 @@
       "dependencies": []
     },
     {
+      "path": "src/app/core/aisrp/catalog-knowledge/language-intelligence/name-intelligence.utils.ts",
+      "name": "name-intelligence.utils.ts",
+      "directory": "src/app/core/aisrp/catalog-knowledge/language-intelligence",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 112,
+      "size_bytes": 6347,
+      "hash": "4202f68087c9f01a",
+      "exports": [
+        "TermType",
+        "VerificationStatus",
+        "ProductVocabularyEntry",
+        "ParsedProductName",
+        "INITIAL_ALIAS_CANDIDATES",
+        "normalizeTurkishPreserve",
+        "foldTurkishToAscii",
+        "parseProductName",
+        "extractCatalogVocabulary",
+        "expandQueryWithAliases"
+      ],
+      "symbol_count": 10,
+      "dependencies": [
+        "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/catalog-knowledge/learning/feedback-learning.utils.ts",
+      "name": "feedback-learning.utils.ts",
+      "directory": "src/app/core/aisrp/catalog-knowledge/learning",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 68,
+      "size_bytes": 2639,
+      "hash": "129198cd57de7ca6",
+      "exports": [
+        "FeedbackKind",
+        "FeedbackState",
+        "CatalogFeedbackEntry",
+        "ModelReleaseGate",
+        "CatalogFeedbackLearningEngine"
+      ],
+      "symbol_count": 10,
+      "dependencies": [
+        "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/catalog-knowledge/management/knowledge-version.utils.ts",
+      "name": "knowledge-version.utils.ts",
+      "directory": "src/app/core/aisrp/catalog-knowledge/management",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 45,
+      "size_bytes": 1367,
+      "hash": "07be0490fb4f55c2",
+      "exports": [
+        "KnowledgeVersionSnapshot",
+        "CatalogKnowledgeVersionManager"
+      ],
+      "symbol_count": 6,
+      "dependencies": []
+    },
+    {
       "path": "src/app/core/aisrp/catalog-knowledge/tests/catalog-codes.spec.ts",
       "name": "catalog-codes.spec.ts",
       "directory": "src/app/core/aisrp/catalog-knowledge/tests",
@@ -2282,6 +2491,22 @@
         "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
         "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts",
         "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/catalog-knowledge/tests/catalog-intelligence.spec.ts",
+      "name": "catalog-intelligence.spec.ts",
+      "directory": "src/app/core/aisrp/catalog-knowledge/tests",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "test",
+      "lines": 120,
+      "size_bytes": 5815,
+      "hash": "d9aa289baaeed0ea",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/core/aisrp/catalog-knowledge/catalog-knowledge.barrel.ts"
       ]
     },
     {

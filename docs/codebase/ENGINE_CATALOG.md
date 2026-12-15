@@ -4,7 +4,7 @@
 - **Files (1):** `src/app/core/AGENTS.md`
 
 ## `core/aisrp`
-- **Files (29):** `src/app/core/aisrp/aisrp.barrel.ts`, `src/app/core/aisrp/capture/camera-controller.utils.ts`, `src/app/core/aisrp/capture/hid-scanner.utils.ts`, `src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts`, `src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts`, `src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts`, `src/app/core/aisrp/catalog-knowledge/tests/catalog-codes.spec.ts`, `src/app/core/aisrp/graph/knowledge-graph.utils.ts`, `src/app/core/aisrp/identity/identifier-registry.utils.ts`, `src/app/core/aisrp/identity/normalizer.utils.ts`, `src/app/core/aisrp/identity/stock-resolver.utils.ts`, `src/app/core/aisrp/indexing/local-indexeddb.utils.ts` (+17 more)
+- **Files (39):** `src/app/core/aisrp/aisrp.barrel.ts`, `src/app/core/aisrp/capture/camera-controller.utils.ts`, `src/app/core/aisrp/capture/hid-scanner.utils.ts`, `src/app/core/aisrp/catalog-knowledge/ai/knowledge-gateway.utils.ts`, `src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts`, `src/app/core/aisrp/catalog-knowledge/camera-integration/recognition-adapter.utils.ts`, `src/app/core/aisrp/catalog-knowledge/catalog-knowledge.barrel.ts`, `src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts`, `src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts`, `src/app/core/aisrp/catalog-knowledge/graph/catalog-graph.utils.ts`, `src/app/core/aisrp/catalog-knowledge/indexing/hybrid-index.utils.ts`, `src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts` (+27 more)
 
 ## `core/charts`
 - **Files (1):** `src/app/core/charts/dashboard-charts.utils.ts`
