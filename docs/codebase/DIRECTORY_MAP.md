@@ -1,59 +1,17 @@
-# Directory Map
-
-| Directory | Indexed Files |
-|---|---:|
-| `.` | 19 |
-| `.aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1` | 2 |
-| `.github` | 1 |
-| `.github/workflows` | 1 |
-| `.kiro/steering` | 1 |
-| `docs` | 1 |
-| `docs/ai-bi` | 1 |
-| `docs/aisrp` | 2 |
-| `docs/aisrp/catalog` | 1 |
-| `docs/product-intelligence` | 11 |
-| `rust` | 1 |
-| `rust/crates/aisrp-api` | 1 |
-| `rust/crates/aisrp-api/src` | 5 |
-| `rust/crates/aisrp-core` | 1 |
-| `rust/crates/aisrp-core/src` | 8 |
-| `rust/crates/product-intelligence-api` | 1 |
-| `rust/crates/product-intelligence-api/src` | 4 |
-| `rust/crates/product-intelligence-core` | 1 |
-| `rust/crates/product-intelligence-core/src` | 11 |
-| `rust/crates/siparis-cli` | 1 |
-| `rust/crates/siparis-cli/src` | 10 |
-| `rust/crates/siparis-domain` | 1 |
-| `rust/crates/siparis-domain/src` | 13 |
-| `rust/crates/siparis-wasm` | 1 |
-| `rust/crates/siparis-wasm/src` | 5 |
-| `scripts` | 5 |
-| `scripts/indexer` | 9 |
-| `src` | 3 |
-| `src/app` | 6 |
-| `src/app/core` | 1 |
-| `src/app/core/aisrp` | 1 |
-| `src/app/core/aisrp/capture` | 2 |
-| `src/app/core/aisrp/catalog-knowledge` | 1 |
-| `src/app/core/aisrp/catalog-knowledge/ai` | 1 |
-| `src/app/core/aisrp/catalog-knowledge/attributes` | 1 |
-| `src/app/core/aisrp/catalog-knowledge/camera-integration` | 1 |
-| `src/app/core/aisrp/catalog-knowledge/code-intelligence` | 2 |
-| `src/app/core/aisrp/catalog-knowledge/graph` | 1 |
-| `src/app/core/aisrp/catalog-knowledge/indexing` | 1 |
-| `src/app/core/aisrp/catalog-knowledge/ingestion` | 1 |
+[stdout cut: the last 4000 of 5527 bytes]
+| 1 |
 | `src/app/core/aisrp/catalog-knowledge/language-intelligence` | 1 |
 | `src/app/core/aisrp/catalog-knowledge/learning` | 1 |
 | `src/app/core/aisrp/catalog-knowledge/management` | 1 |
-| `src/app/core/aisrp/catalog-knowledge/tests` | 2 |
+| `src/app/core/aisrp/catalog-knowledge/tests` | 3 |
 | `src/app/core/aisrp/graph` | 1 |
-| `src/app/core/aisrp/identity` | 3 |
+| `src/app/core/aisrp/identity` | 6 |
 | `src/app/core/aisrp/indexing` | 2 |
 | `src/app/core/aisrp/intelligence` | 2 |
-| `src/app/core/aisrp/recognition` | 5 |
-| `src/app/core/aisrp/services` | 3 |
+| `src/app/core/aisrp/recognition` | 6 |
+| `src/app/core/aisrp/services` | 6 |
 | `src/app/core/aisrp/sessions` | 3 |
-| `src/app/core/aisrp/tests` | 3 |
+| `src/app/core/aisrp/tests` | 5 |
 | `src/app/core/aisrp/vision` | 1 |
 | `src/app/core/charts` | 1 |
 | `src/app/core/database` | 7 |
@@ -74,6 +32,7 @@
 | `src/app/features/ai-assistant/services` | 4 |
 | `src/app/features/aisrp` | 1 |
 | `src/app/features/aisrp/components` | 12 |
+| `src/app/features/aisrp/services` | 2 |
 | `src/app/features/cari` | 1 |
 | `src/app/features/cari/components` | 36 |
 | `src/app/features/cari/logic` | 6 |
