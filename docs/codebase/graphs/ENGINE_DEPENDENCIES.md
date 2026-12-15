@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart LR
-  features_inventory["features/inventory"] -->|33| core_state["core/state"]
+  features_inventory["features/inventory"] -->|34| core_state["core/state"]
   core_aisrp["core/aisrp"] -->|27| models["models"]
   core_domain["core/domain"] -->|24| models["models"]
   features_orders["features/orders"] -->|18| core_domain["core/domain"]
@@ -15,6 +15,7 @@ flowchart LR
   features_dashboard["features/dashboard"] -->|11| core_state["core/state"]
   features_aisrp["features/aisrp"] -->|10| core_aisrp["core/aisrp"]
   features_inventory["features/inventory"] -->|10| core_import_export["core/import-export"]
+  core_recognition["core/recognition"] -->|9| models["models"]
   features_cari["features/cari"] -->|9| core_domain["core/domain"]
   core_database["core/database"] -->|8| models["models"]
   core_domain["core/domain"] -->|8| core_wasm["core/wasm"]
@@ -22,6 +23,7 @@ flowchart LR
   features_islerim["features/islerim"] -->|7| core_state["core/state"]
   features_mal_kabul["features/mal-kabul"] -->|6| core_state["core/state"]
   core_import_export["core/import-export"] -->|5| core_wasm["core/wasm"]
+  core_recognition["core/recognition"] -->|5| core_aisrp["core/aisrp"]
   features_dashboard["features/dashboard"] -->|5| core_domain["core/domain"]
   core_import_export["core/import-export"] -->|4| models["models"]
   core_outbox["core/outbox"] -->|4| models["models"]
@@ -29,6 +31,7 @@ flowchart LR
   core_product_intelligence["core/product-intelligence"] -->|4| models["models"]
   features_ai_assistant["features/ai-assistant"] -->|4| core_state["core/state"]
   features_aisrp["features/aisrp"] -->|4| core_state["core/state"]
+  features_inventory["features/inventory"] -->|4| core_recognition["core/recognition"]
   features_local_db["features/local-db"] -->|4| core_database["core/database"]
   features_purchasing["features/purchasing"] -->|4| core_domain["core/domain"]
   features_shell["features/shell"] -->|4| core_domain["core/domain"]
@@ -39,6 +42,7 @@ flowchart LR
   features_cari["features/cari"] -->|3| core_wasm["core/wasm"]
   features_dashboard["features/dashboard"] -->|3| core_charts["core/charts"]
   features_inventory["features/inventory"] -->|3| core_pdf["core/pdf"]
+  features_inventory["features/inventory"] -->|3| core_aisrp["core/aisrp"]
   features_local_db["features/local-db"] -->|3| core_state["core/state"]
   features_purchasing["features/purchasing"] -->|3| core_pdf["core/pdf"]
   app_root["app-root"] -->|2| core_state["core/state"]
@@ -49,7 +53,6 @@ flowchart LR
   core_state["core/state"] -->|2| models["models"]
   core_wasm["core/wasm"] -->|2| core_domain["core/domain"]
   features_fason["features/fason"] -->|2| core_domain["core/domain"]
-  features_inventory["features/inventory"] -->|2| core_aisrp["core/aisrp"]
   features_inventory["features/inventory"] -->|2| core_database["core/database"]
   features_inventory["features/inventory"] -->|2| core_outbox["core/outbox"]
   features_inventory["features/inventory"] -->|2| core_wasm["core/wasm"]

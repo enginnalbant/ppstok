@@ -2,16 +2,18 @@ import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, OnDestroy
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { AppStoreService } from '../../../core/state/app-store.service';
+import type { StokKarti } from '../../../models';
 import { createInitialDuplicateState, evaluateDuplicate } from '../engines/duplicate-scan-guard.utils';
 import { OCR_FALLBACK_NOTICE_TR, resolveLiveDecodedBarcode } from '../engines/wizard-live-scan.utils';
 import { InventoryEngineService } from '../services/inventory-engine.service';
 import { StockMovementWizardService, type MissingScanDraft } from '../services/stock-movement-wizard.service';
+import { WizardCandidatePanelComponent } from './wizard-candidate-panel.component';
 import { WizardDuplicateBannerComponent, type DuplicateBannerState } from './wizard-duplicate-banner.component';
 import { WizardScannerSettingsPopoverComponent } from './wizard-scanner-settings-popover.component';
 
 @Component({
   selector: 'app-wizard-barcode-scanner',
-  imports: [FormsModule, MatIconModule, WizardScannerSettingsPopoverComponent, WizardDuplicateBannerComponent],
+  imports: [FormsModule, MatIconModule, WizardScannerSettingsPopoverComponent, WizardDuplicateBannerComponent, WizardCandidatePanelComponent],
   templateUrl: './wizard-barcode-scanner.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -20,6 +22,7 @@ export class WizardBarcodeScannerComponent implements OnDestroy {
   private readonly engine = inject(InventoryEngineService);
   readonly wizard = inject(StockMovementWizardService);
   readonly scanner = this.wizard.scanner;
+  readonly recognition = this.wizard.recognition;
 
   @Output() readonly switchToSearch = new EventEmitter<void>();
   @ViewChild('scannerVideo') scannerVideo?: ElementRef<HTMLVideoElement>;
@@ -134,11 +137,19 @@ export class WizardBarcodeScannerComponent implements OnDestroy {
     if (cur) this.wizard.pendingMissingScan.set({ ...cur, ...patch });
   }
 
+  onCandidateSelected(ev: { part: StokKarti; learnAlias: boolean }): void {
+    this.wizard.confirmRecognizedCandidate(ev.part, ev.learnAlias);
+    this.triggerFlash('success');
+  }
+
   async confirmAddMissing(): Promise<void> {
     const draft = this.wizard.pendingMissingScan();
     if (!draft || this.savingNewCard()) return;
     this.savingNewCard.set(true);
-    try { await this.wizard.confirmAddMissingScannedPart(draft); } finally { this.savingNewCard.set(false); }
+    try {
+      const ok = await this.wizard.confirmAddMissingScannedPart(draft);
+      if (ok) this.triggerFlash('success');
+    } finally { this.savingNewCard.set(false); }
   }
 
   ngOnDestroy(): void {

@@ -76,3 +76,29 @@ export function classifyCameraError(err: unknown): { kind: ScannerErrorKind; mes
   }
   return { kind: 'unknown', message: `Kamera başlatılamadı: ${msg}` };
 }
+
+export interface ScreenWakeLockHandle {
+  release(): Promise<void>;
+}
+
+/** Acquires Screen Wake Lock during active continuous scanning; degrades silently when unsupported. */
+export async function acquireScreenWakeLock(): Promise<ScreenWakeLockHandle | null> {
+  if (typeof navigator === 'undefined') return null;
+  const nav = navigator as Navigator & { wakeLock?: { request(type: 'screen'): Promise<ScreenWakeLockHandle> } };
+  if (!nav.wakeLock?.request) return null;
+  try {
+    return await nav.wakeLock.request('screen');
+  } catch {
+    return null;
+  }
+}
+
+/** Listens for document visibilitychange and invokes onHidden when the page goes to background. */
+export function attachVisibilityPause(onHidden: () => void): () => void {
+  if (typeof document === 'undefined') return () => undefined;
+  const handler = () => {
+    if (document.visibilityState === 'hidden') onHidden();
+  };
+  document.addEventListener('visibilitychange', handler);
+  return () => document.removeEventListener('visibilitychange', handler);
+}

@@ -1,11 +1,12 @@
 import { Injectable, signal } from '@angular/core';
 import { BrowserMultiFormatReader, type IScannerControls } from '@zxing/browser';
 import { DecodeHintType } from '@zxing/library';
+import { globalCameraLeaseManager, type CameraLease } from '../../../core/aisrp/capture/camera-controller.utils';
 import type { StokKarti } from '../../../models';
 import {
-  applyContinuousFocusIfSupported, buildCameraConstraints, classifyCameraError,
-  filterValidCameraDevices, hasTorchCapability, isRearCameraLabel, pickPreferredRearDevice,
-  SUPPORTED_BARCODE_FORMATS, type CameraDeviceOption, type ScannerErrorKind, type ScannerScanMode
+  acquireScreenWakeLock, applyContinuousFocusIfSupported, attachVisibilityPause, buildCameraConstraints,
+  classifyCameraError, filterValidCameraDevices, hasTorchCapability, isRearCameraLabel, pickPreferredRearDevice,
+  SUPPORTED_BARCODE_FORMATS, type CameraDeviceOption, type ScannerErrorKind, type ScannerScanMode, type ScreenWakeLockHandle
 } from '../engines/barcode-camera-helpers.utils';
 import { readLabelFromImageFile, readLabelFromVideoFrame, warmOcrWorker, type DualZoneImageReadResult } from '../engines/barcode-image-reader.utils';
 import { resolveLabelReading, type LabelMatchResult, type LabelReadingInput } from '../engines/barcode-label-ocr.utils';
@@ -18,23 +19,19 @@ export class BarcodeScannerService {
   private reader: BrowserMultiFormatReader | null = null;
   private controls: IScannerControls | null = null;
   private videoElement: HTMLVideoElement | null = null;
+  private lease: CameraLease | null = null;
+  private wakeLock: ScreenWakeLockHandle | null = null;
+  private detachVisibility: (() => void) | null = null;
   private lastCode = '';
   private lastTimeMs = 0;
   private userExplicitDevice = false;
 
-  readonly isActive = signal<boolean>(false);
-  readonly isInitializing = signal<boolean>(false);
-  readonly isReadingLabel = signal<boolean>(false);
-  readonly scanMode = signal<ScannerScanMode>('continuous');
-  readonly cooldownMs = signal<number>(1500);
-  readonly devices = signal<CameraDeviceOption[]>([]);
-  readonly selectedDeviceId = signal<string>('');
-  readonly torchSupported = signal<boolean>(false);
-  readonly torchEnabled = signal<boolean>(false);
-  readonly errorKind = signal<ScannerErrorKind | null>(null);
-  readonly errorMessage = signal<string>('');
-  readonly lastOcrFailed = signal<boolean>(false);
-  readonly lastLabelReading = signal<DualZoneImageReadResult | null>(null);
+  readonly isActive = signal(false); readonly isInitializing = signal(false); readonly isReadingLabel = signal(false);
+  readonly scanMode = signal<ScannerScanMode>('continuous'); readonly cooldownMs = signal(1500);
+  readonly devices = signal<CameraDeviceOption[]>([]); readonly selectedDeviceId = signal('');
+  readonly torchSupported = signal(false); readonly torchEnabled = signal(false);
+  readonly errorKind = signal<ScannerErrorKind | null>(null); readonly errorMessage = signal('');
+  readonly lastOcrFailed = signal(false); readonly lastLabelReading = signal<DualZoneImageReadResult | null>(null);
 
   private createReader(): BrowserMultiFormatReader {
     const hints = new Map<DecodeHintType, unknown>();
@@ -98,13 +95,19 @@ export class BarcodeScannerService {
       return;
     }
 
+    const acquired = globalCameraLeaseManager.acquire('wizard-barcode-scanner', { deviceId: requestedDeviceId, preempt: true, onRevoke: () => this.stop() });
+    if (!acquired.granted || !acquired.lease) {
+      this.errorKind.set('in_use');
+      this.errorMessage.set(acquired.reason || 'Kamera başka bir modül tarafından kullanılıyor.');
+      return;
+    }
+    this.lease = acquired.lease;
     warmOcrWorker();
     this.isInitializing.set(true);
     try {
       this.reader = this.createReader();
       const initialDevices = filterValidCameraDevices(await BrowserMultiFormatReader.listVideoInputDevices());
       this.devices.set(initialDevices);
-
       const cleanRequested = (requestedDeviceId || '').trim();
       const targetDevice = cleanRequested || this.selectedDeviceId() || pickPreferredRearDevice(initialDevices);
       if (targetDevice) this.selectedDeviceId.set(targetDevice);
@@ -113,6 +116,8 @@ export class BarcodeScannerService {
       this.isActive.set(true);
       applyContinuousFocusIfSupported(videoEl);
       this.detectTorchCapability(videoEl);
+      this.detachVisibility = attachVisibilityPause(() => this.stop());
+      void acquireScreenWakeLock().then(lock => { if (this.isActive()) this.wakeLock = lock; else void lock?.release(); });
 
       // Re-enumerate after permission grant so real deviceIds and rear labels are available
       const refreshed = filterValidCameraDevices(await BrowserMultiFormatReader.listVideoInputDevices());
@@ -195,15 +200,15 @@ export class BarcodeScannerService {
   }
 
   stop(): void {
+    this.detachVisibility?.(); this.detachVisibility = null;
+    if (this.wakeLock) { void this.wakeLock.release().catch(() => undefined); this.wakeLock = null; }
+    if (this.lease) { globalCameraLeaseManager.release(this.lease.leaseId); this.lease = null; }
     try { this.controls?.stop(); } catch { /* ignore teardown race */ }
     this.controls = null;
     const stream = this.videoElement?.srcObject as MediaStream | null;
     stream?.getTracks().forEach(t => t.stop());
     if (this.videoElement) this.videoElement.srcObject = null;
-    this.isActive.set(false);
-    this.isInitializing.set(false);
-    this.torchEnabled.set(false);
-    this.torchSupported.set(false);
+    this.isActive.set(false); this.isInitializing.set(false); this.torchEnabled.set(false); this.torchSupported.set(false);
   }
 
   resolveDualLabel(reading: LabelReadingInput, parts: StokKarti[], barcodePrefix: string): LabelMatchResult {

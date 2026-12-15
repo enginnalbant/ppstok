@@ -81,6 +81,7 @@
   </div>
 
   <app-wizard-duplicate-banner [alert]="duplicateAlert()" (confirmRepeat)="confirmDuplicateRepeat()" (dismiss)="dismissDuplicateAlert()" />
+  <app-wizard-candidate-panel [result]="recognition.lastResult()" [unmatchedQueue]="recognition.unmatchedQueue()" (selectCandidate)="onCandidateSelected($event)" (dismiss)="recognition.clearPendingResult()" (dismissQueued)="recognition.dismissUnmatchedItem($event)" />
 
   @if (stockLoadWarning(); as stockWarn) {
     <div class="p-2.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-xs flex items-center gap-2"><mat-icon class="text-base text-amber-600 shrink-0">warning</mat-icon><span>{{ stockWarn }}</span></div>
@@ -119,24 +120,19 @@
           <p class="text-[11px] text-sky-800 mt-0.5">Bilgileri kontrol edip onaylarsanız yeni stok kartı oluşturulup doğrudan işlem listesine eklenecektir.</p>
         </div>
       </div>
+      @if (wizard.missingSaveError(); as saveErr) {
+        <div role="alert" class="p-2 rounded-lg border border-rose-300 bg-rose-50 text-rose-800 text-xs font-medium">{{ saveErr }}</div>
+      }
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
-        <input type="text" [ngModel]="missing.productCode" (ngModelChange)="updateMissingDraft({ productCode: $event })"
-               placeholder="Ürün / Stok Kodu" aria-label="Yeni ürün kodu"
-               class="px-2.5 py-1.5 text-xs font-mono rounded-lg border border-sky-200 bg-white text-slate-900 focus:outline-none focus:border-sky-500">
-        <input type="text" [ngModel]="missing.productName" (ngModelChange)="updateMissingDraft({ productName: $event })"
-               placeholder="Ürün Adı" aria-label="Yeni ürün adı"
-               class="px-2.5 py-1.5 text-xs rounded-lg border border-sky-200 bg-white text-slate-900 focus:outline-none focus:border-sky-500">
-        <input type="text" [ngModel]="missing.barcode" (ngModelChange)="updateMissingDraft({ barcode: $event })"
-               placeholder="Barkod (opsiyonel)" aria-label="Yeni ürün barkodu"
-               class="px-2.5 py-1.5 text-xs font-mono rounded-lg border border-sky-200 bg-white text-slate-900 focus:outline-none focus:border-sky-500">
+        <input type="text" [ngModel]="missing.productCode" (ngModelChange)="updateMissingDraft({ productCode: $event })" placeholder="Ürün / Stok Kodu" aria-label="Yeni ürün kodu" class="px-2.5 py-1.5 text-xs font-mono rounded-lg border border-sky-200 bg-white text-slate-900 focus:outline-none focus:border-sky-500">
+        <input type="text" [ngModel]="missing.productName" (ngModelChange)="updateMissingDraft({ productName: $event })" placeholder="Ürün Adı" aria-label="Yeni ürün adı" class="px-2.5 py-1.5 text-xs rounded-lg border border-sky-200 bg-white text-slate-900 focus:outline-none focus:border-sky-500">
+        <input type="text" [ngModel]="missing.barcode" (ngModelChange)="updateMissingDraft({ barcode: $event })" placeholder="Barkod (opsiyonel)" aria-label="Yeni ürün barkodu" class="px-2.5 py-1.5 text-xs font-mono rounded-lg border border-sky-200 bg-white text-slate-900 focus:outline-none focus:border-sky-500">
       </div>
       <div class="flex flex-wrap items-center justify-end gap-2">
         <button type="button" (click)="switchToSearch.emit()" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer">Manuel Ara</button>
         <button type="button" (click)="wizard.dismissMissingScan()" class="px-2.5 py-1.5 text-xs font-semibold rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 cursor-pointer">Hayır, Atla</button>
-        <button type="button" (click)="confirmAddMissing()" [disabled]="savingNewCard() || !missing.productCode.trim()"
-                class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer disabled:opacity-50 flex items-center gap-1">
-          <mat-icon class="text-sm">add_box</mat-icon>
-          <span>{{ savingNewCard() ? 'Ekleniyor...' : 'Evet, Sisteme Ekle & Listeye Al' }}</span>
+        <button type="button" (click)="confirmAddMissing()" [disabled]="savingNewCard() || !missing.productCode.trim()" class="px-3 py-1.5 text-xs font-bold rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white cursor-pointer disabled:opacity-50 flex items-center gap-1">
+          <mat-icon class="text-sm">add_box</mat-icon><span>{{ savingNewCard() ? 'Ekleniyor...' : 'Evet, Sisteme Ekle & Listeye Al' }}</span>
         </button>
       </div>
     </div>

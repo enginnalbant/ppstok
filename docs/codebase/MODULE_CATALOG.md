@@ -14,6 +14,7 @@
 | `core/outbox` | 4 | 1 | 0 | 0 | 2 |
 | `core/pdf` | 12 | 0 | 0 | 12 | 0 |
 | `core/product-intelligence` | 4 | 3 | 0 | 1 | 0 |
+| `core/recognition` | 9 | 0 | 0 | 8 | 1 |
 | `core/seed` | 2 | 0 | 0 | 2 | 0 |
 | `core/state` | 2 | 0 | 0 | 0 | 0 |
 | `core/wasm` | 8 | 0 | 0 | 0 | 3 |
@@ -24,7 +25,7 @@
 | `features/cari` | 50 | 3 | 40 | 5 | 1 |
 | `features/dashboard` | 23 | 1 | 16 | 4 | 1 |
 | `features/fason` | 37 | 2 | 30 | 4 | 0 |
-| `features/inventory` | 191 | 10 | 130 | 37 | 12 |
+| `features/inventory` | 193 | 11 | 131 | 37 | 12 |
 | `features/islerim` | 44 | 3 | 38 | 2 | 0 |
 | `features/local-db` | 19 | 2 | 14 | 2 | 0 |
 | `features/mal-kabul` | 16 | 1 | 12 | 2 | 0 |
@@ -34,7 +35,7 @@
 | `features/purchasing` | 73 | 4 | 60 | 7 | 1 |
 | `features/shell` | 31 | 0 | 26 | 2 | 1 |
 | `features/tools` | 16 | 1 | 12 | 1 | 1 |
-| `models` | 20 | 0 | 0 | 0 | 0 |
+| `models` | 21 | 0 | 0 | 0 | 0 |
 | `root-config` | 22 | 0 | 0 | 0 | 0 |
 | `rust-workspace` | 1 | 0 | 0 | 0 | 0 |
 | `rust/aisrp-api` | 6 | 0 | 0 | 0 | 1 |

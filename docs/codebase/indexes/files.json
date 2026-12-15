@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T10:26:23.822Z",
-    "git_commit": "481ea55",
+    "generated_at": "2026-12-15T11:09:40.965Z",
+    "git_commit": "4c3c5ce",
     "mode": "incremental",
-    "duration_ms": 320,
-    "cache_hits": 908,
-    "reparsed_files": 8,
+    "duration_ms": 257,
+    "cache_hits": 927,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1147,
-    "total_indexed": 916,
+    "total_discovered": 1159,
+    "total_indexed": 928,
     "total_excluded": 170,
     "total_unindexed": 66,
     "by_language": {
@@ -25,7 +25,7 @@
       "javascript": 15,
       "css": 2,
       "html": 242,
-      "typescript": 550
+      "typescript": 562
     }
   },
   "files": [
@@ -4707,6 +4707,221 @@
         "src/app/core/product-intelligence/pi-governance.service.ts",
         "src/app/core/product-intelligence/pi-port-catalog.service.ts",
         "src/app/core/product-intelligence/pi-storage.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/recognition/catalog-coverage-audit.utils.ts",
+      "name": "catalog-coverage-audit.utils.ts",
+      "directory": "src/app/core/recognition",
+      "language": "typescript",
+      "module": "core/recognition",
+      "layer": "utility",
+      "lines": 129,
+      "size_bytes": 4797,
+      "hash": "76691b24757a48a2",
+      "exports": [
+        "CatalogDuplicateGroup",
+        "CatalogRecognitionAuditReport",
+        "auditCatalogRecognitionQuality"
+      ],
+      "symbol_count": 3,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
+        "src/app/core/recognition/catalog-recognition-index.utils.ts",
+        "src/app/core/recognition/weighted-ocr-distance.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/recognition/catalog-recognition-index.utils.ts",
+      "name": "catalog-recognition-index.utils.ts",
+      "directory": "src/app/core/recognition",
+      "language": "typescript",
+      "module": "core/recognition",
+      "layer": "utility",
+      "lines": 151,
+      "size_bytes": 6418,
+      "hash": "e1db41109262ec36",
+      "exports": [
+        "IndexedPartEntry",
+        "CatalogRecognitionIndex",
+        "normalizeBarcodeKey",
+        "extractTrigrams",
+        "createEmptyCatalogIndex",
+        "removePartFromCatalogIndex",
+        "upsertPartInCatalogIndex",
+        "buildCatalogRecognitionIndex",
+        "lookupExactBarcodeIds"
+      ],
+      "symbol_count": 12,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/identity/normalizer.utils.ts",
+        "src/app/core/recognition/weighted-ocr-distance.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/recognition/dangerous-similarity.utils.ts",
+      "name": "dangerous-similarity.utils.ts",
+      "directory": "src/app/core/recognition",
+      "language": "typescript",
+      "module": "core/recognition",
+      "layer": "utility",
+      "lines": 122,
+      "size_bytes": 4883,
+      "hash": "da31caf9d98cefdc",
+      "exports": [
+        "ExtractedProductSpecs",
+        "extractProductSpecs",
+        "detectTechnicalAttributeConflicts",
+        "evaluateNearDuplicateRisk",
+        "maxRiskLevel"
+      ],
+      "symbol_count": 5,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/identity/normalizer.utils.ts",
+        "src/app/core/recognition/weighted-ocr-distance.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/recognition/recognition-decision.utils.ts",
+      "name": "recognition-decision.utils.ts",
+      "directory": "src/app/core/recognition",
+      "language": "typescript",
+      "module": "core/recognition",
+      "layer": "utility",
+      "lines": 171,
+      "size_bytes": 7515,
+      "hash": "8ce999f1e8979d76",
+      "exports": [
+        "DecisionEvaluationInput",
+        "decideRecognitionOutcome"
+      ],
+      "symbol_count": 3,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/recognition/dangerous-similarity.utils.ts",
+        "src/app/core/recognition/weighted-ocr-distance.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/recognition/recognition-matcher.utils.ts",
+      "name": "recognition-matcher.utils.ts",
+      "directory": "src/app/core/recognition",
+      "language": "typescript",
+      "module": "core/recognition",
+      "layer": "utility",
+      "lines": 127,
+      "size_bytes": 6581,
+      "hash": "bd7dca8fa225a2c0",
+      "exports": [
+        "matchRecognitionObservation"
+      ],
+      "symbol_count": 1,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts",
+        "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
+        "src/app/core/recognition/catalog-recognition-index.utils.ts",
+        "src/app/core/recognition/recognition-decision.utils.ts",
+        "src/app/core/recognition/recognition-scoring.utils.ts",
+        "src/app/core/recognition/weighted-ocr-distance.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/recognition/recognition-scoring.utils.ts",
+      "name": "recognition-scoring.utils.ts",
+      "directory": "src/app/core/recognition",
+      "language": "typescript",
+      "module": "core/recognition",
+      "layer": "utility",
+      "lines": 159,
+      "size_bytes": 7403,
+      "hash": "81eec2070800eda3",
+      "exports": [
+        "extractObservationCodes",
+        "collectFuzzyAndNameEvidence",
+        "scoreAndRankCandidates"
+      ],
+      "symbol_count": 3,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/recognition/catalog-recognition-index.utils.ts",
+        "src/app/core/recognition/dangerous-similarity.utils.ts",
+        "src/app/core/recognition/weighted-ocr-distance.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/recognition/recognition-state-machine.utils.ts",
+      "name": "recognition-state-machine.utils.ts",
+      "directory": "src/app/core/recognition",
+      "language": "typescript",
+      "module": "core/recognition",
+      "layer": "utility",
+      "lines": 154,
+      "size_bytes": 6313,
+      "hash": "4a9866b884a994c5",
+      "exports": [
+        "StateTransitionResult",
+        "transitionRecognitionState",
+        "canCommitRecognitionResult",
+        "RecognitionLearningStore",
+        "recordVerifiedAliasLearning",
+        "appendBoundedRecognitionHistory",
+        "loadRecognitionLearningStore",
+        "saveRecognitionLearningStore"
+      ],
+      "symbol_count": 8,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/recognition/weighted-ocr-distance.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/recognition/tests/recognition-intelligence.spec.ts",
+      "name": "recognition-intelligence.spec.ts",
+      "directory": "src/app/core/recognition/tests",
+      "language": "typescript",
+      "module": "core/recognition",
+      "layer": "test",
+      "lines": 168,
+      "size_bytes": 9787,
+      "hash": "d540319b4624713c",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/recognition/catalog-coverage-audit.utils.ts",
+        "src/app/core/recognition/catalog-recognition-index.utils.ts",
+        "src/app/core/recognition/dangerous-similarity.utils.ts",
+        "src/app/core/recognition/recognition-matcher.utils.ts",
+        "src/app/core/recognition/recognition-state-machine.utils.ts",
+        "src/app/core/recognition/weighted-ocr-distance.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/recognition/weighted-ocr-distance.utils.ts",
+      "name": "weighted-ocr-distance.utils.ts",
+      "directory": "src/app/core/recognition",
+      "language": "typescript",
+      "module": "core/recognition",
+      "layer": "utility",
+      "lines": 138,
+      "size_bytes": 5201,
+      "hash": "1c954a379311ecc6",
+      "exports": [
+        "WeightedOcrMatchResult",
+        "normalizeTurkishSearchText",
+        "normalizeCodePreservingChars",
+        "compactCodePreservingChars",
+        "ocrSubstitutionCost",
+        "computeWeightedOcrCodeMatch",
+        "computeCodeDiffSegments"
+      ],
+      "symbol_count": 7,
+      "dependencies": [
+        "src/app/models/index.ts"
       ]
     },
     {
@@ -9909,9 +10124,9 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "utility",
-      "lines": 79,
-      "size_bytes": 3580,
-      "hash": "e43922fdbd79117f",
+      "lines": 105,
+      "size_bytes": 4606,
+      "hash": "ecfd3508d27fd5e9",
       "exports": [
         "ScannerScanMode",
         "ScannerErrorKind",
@@ -9923,9 +10138,12 @@
         "buildCameraConstraints",
         "applyContinuousFocusIfSupported",
         "hasTorchCapability",
-        "classifyCameraError"
+        "classifyCameraError",
+        "ScreenWakeLockHandle",
+        "acquireScreenWakeLock",
+        "attachVisibilityPause"
       ],
-      "symbol_count": 11,
+      "symbol_count": 14,
       "dependencies": []
     },
     {
@@ -9959,9 +10177,9 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "utility",
-      "lines": 158,
-      "size_bytes": 5795,
-      "hash": "2e418d40f8ca0f50",
+      "lines": 157,
+      "size_bytes": 6106,
+      "hash": "5935c20d22f1ec2a",
       "exports": [
         "DualZoneImageReadResult",
         "warmOcrWorker",
@@ -10591,16 +10809,18 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "utility",
-      "lines": 51,
-      "size_bytes": 1848,
-      "hash": "ef6e62372b6cae26",
+      "lines": 87,
+      "size_bytes": 3618,
+      "hash": "00e2c06a967b0257",
       "exports": [
         "OCR_FALLBACK_NOTICE_TR",
         "LiveScanDependencies",
         "LiveScanOutcome",
-        "resolveLiveDecodedBarcode"
+        "resolveLiveDecodedBarcode",
+        "mapMovementChoiceToRecognitionOp",
+        "validateAndBuildMissingPartCard"
       ],
-      "symbol_count": 4,
+      "symbol_count": 6,
       "dependencies": [
         "src/app/features/inventory/engines/barcode-image-reader.utils.ts",
         "src/app/features/inventory/engines/barcode-label-ocr.utils.ts"
@@ -11164,9 +11384,9 @@
       "language": "html",
       "module": "features/inventory",
       "layer": "ui-modal",
-      "lines": 156,
-      "size_bytes": 11492,
-      "hash": "dca282558850fba7",
+      "lines": 152,
+      "size_bytes": 11841,
+      "hash": "3c4136a1feb7e99d",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -11178,21 +11398,41 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "ui-modal",
-      "lines": 151,
-      "size_bytes": 7099,
-      "hash": "09b90d4911f70118",
+      "lines": 162,
+      "size_bytes": 7562,
+      "hash": "1e86345eb6c55269",
       "exports": [
         "WizardBarcodeScannerComponent"
       ],
-      "symbol_count": 20,
+      "symbol_count": 21,
       "dependencies": [
         "src/app/core/state/app-store.service.ts",
+        "src/app/models/index.ts",
         "src/app/features/inventory/engines/duplicate-scan-guard.utils.ts",
         "src/app/features/inventory/engines/wizard-live-scan.utils.ts",
         "src/app/features/inventory/services/inventory-engine.service.ts",
         "src/app/features/inventory/services/stock-movement-wizard.service.ts",
+        "src/app/features/inventory/modals/wizard-candidate-panel.component.ts",
         "src/app/features/inventory/modals/wizard-duplicate-banner.component.ts",
         "src/app/features/inventory/modals/wizard-scanner-settings-popover.component.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/inventory/modals/wizard-candidate-panel.component.ts",
+      "name": "wizard-candidate-panel.component.ts",
+      "directory": "src/app/features/inventory/modals",
+      "language": "typescript",
+      "module": "features/inventory",
+      "layer": "ui-modal",
+      "lines": 88,
+      "size_bytes": 5693,
+      "hash": "bf70534ae2e93dc5",
+      "exports": [
+        "WizardCandidatePanelComponent"
+      ],
+      "symbol_count": 2,
+      "dependencies": [
+        "src/app/models/index.ts"
       ]
     },
     {
@@ -11440,14 +11680,15 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "service",
-      "lines": 218,
-      "size_bytes": 9012,
-      "hash": "2330e715cfd26052",
+      "lines": 223,
+      "size_bytes": 10105,
+      "hash": "bb866abff805c07e",
       "exports": [
         "BarcodeScannerService"
       ],
       "symbol_count": 25,
       "dependencies": [
+        "src/app/core/aisrp/capture/camera-controller.utils.ts",
         "src/app/models/index.ts",
         "src/app/features/inventory/engines/barcode-camera-helpers.utils.ts",
         "src/app/features/inventory/engines/barcode-image-reader.utils.ts",
@@ -11581,20 +11822,43 @@
       ]
     },
     {
+      "path": "src/app/features/inventory/services/recognition-intelligence.service.ts",
+      "name": "recognition-intelligence.service.ts",
+      "directory": "src/app/features/inventory/services",
+      "language": "typescript",
+      "module": "features/inventory",
+      "layer": "service",
+      "lines": 150,
+      "size_bytes": 5824,
+      "hash": "b7b72906e898c8a0",
+      "exports": [
+        "RecognitionIntelligenceService"
+      ],
+      "symbol_count": 15,
+      "dependencies": [
+        "src/app/core/recognition/catalog-coverage-audit.utils.ts",
+        "src/app/core/recognition/catalog-recognition-index.utils.ts",
+        "src/app/core/recognition/recognition-matcher.utils.ts",
+        "src/app/core/recognition/recognition-state-machine.utils.ts",
+        "src/app/core/state/app-store.service.ts",
+        "src/app/models/index.ts"
+      ]
+    },
+    {
       "path": "src/app/features/inventory/services/stock-movement-wizard.service.ts",
       "name": "stock-movement-wizard.service.ts",
       "directory": "src/app/features/inventory/services",
       "language": "typescript",
       "module": "features/inventory",
       "layer": "service",
-      "lines": 216,
-      "size_bytes": 11501,
-      "hash": "25280533ff5e68bd",
+      "lines": 215,
+      "size_bytes": 13259,
+      "hash": "5f6352c81d7b3591",
       "exports": [
         "MissingScanDraft",
         "StockMovementWizardService"
       ],
-      "symbol_count": 37,
+      "symbol_count": 39,
       "dependencies": [
         "src/app/core/state/app-store.service.ts",
         "src/app/core/state/app-ui.service.ts",
@@ -11602,10 +11866,12 @@
         "src/app/features/inventory/engines/barcode-label-ocr.utils.ts",
         "src/app/features/inventory/engines/stock-receipt-eval.utils.ts",
         "src/app/features/inventory/engines/stock-receipt-planner.utils.ts",
+        "src/app/features/inventory/engines/wizard-live-scan.utils.ts",
         "src/app/features/inventory/events/inventory-event-bus.service.ts",
         "src/app/features/inventory/services/barcode-scanner.service.ts",
         "src/app/features/inventory/services/inventory-dashboard.service.ts",
-        "src/app/features/inventory/services/inventory-engine.service.ts"
+        "src/app/features/inventory/services/inventory-engine.service.ts",
+        "src/app/features/inventory/services/recognition-intelligence.service.ts"
       ]
     },
     {
@@ -17083,9 +17349,9 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 20,
-      "size_bytes": 798,
-      "hash": "1de6ac21f3b96422",
+      "lines": 21,
+      "size_bytes": 836,
+      "hash": "8e394807e67ac7c3",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
@@ -17107,7 +17373,8 @@
         "src/app/models/product-intelligence-taxonomy.models.ts",
         "src/app/models/aisrp-recognition.models.ts",
         "src/app/models/aisrp-identity.models.ts",
-        "src/app/models/aisrp-session.models.ts"
+        "src/app/models/aisrp-session.models.ts",
+        "src/app/models/recognition.models.ts"
       ]
     },
     {
@@ -17341,6 +17608,39 @@
       "symbol_count": 13,
       "dependencies": [
         "src/app/models/product-intelligence-taxonomy.models.ts"
+      ]
+    },
+    {
+      "path": "src/app/models/recognition.models.ts",
+      "name": "recognition.models.ts",
+      "directory": "src/app/models",
+      "language": "typescript",
+      "module": "models",
+      "layer": "model",
+      "lines": 157,
+      "size_bytes": 4585,
+      "hash": "71bd647f44cd5c23",
+      "exports": [
+        "RecognitionLifecycleState",
+        "MatchRiskLevel",
+        "RecognitionDecisionCode",
+        "RecognitionEvidenceType",
+        "EvidenceIndependentGroup",
+        "RecognitionEvidenceItem",
+        "CodeDiffSegment",
+        "TechnicalAttributeConflict",
+        "RecognitionCandidate",
+        "RecognitionOperationType",
+        "RecognitionOperationContext",
+        "RecognitionObservationInput",
+        "UnifiedRecognitionResult",
+        "ConfirmedAliasEntry",
+        "UnmatchedRecognitionEntry",
+        "RecognitionHistoryEntry"
+      ],
+      "symbol_count": 16,
+      "dependencies": [
+        "src/app/models/inventory.models.ts"
       ]
     },
     {

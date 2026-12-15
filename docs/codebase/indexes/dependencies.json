@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T10:26:23.822Z",
-    "git_commit": "481ea55",
+    "generated_at": "2026-12-15T11:09:40.965Z",
+    "git_commit": "4c3c5ce",
     "mode": "incremental",
-    "duration_ms": 320,
-    "cache_hits": 908,
-    "reparsed_files": 8,
+    "duration_ms": 257,
+    "cache_hits": 927,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 1827,
+    "confirmed_static_edges": 1875,
     "runtime_dynamic_edges": 10,
     "circular_dependencies": 0,
     "boundary_violations": 0
@@ -20,7 +20,7 @@
     {
       "from": "features/inventory",
       "to": "features/inventory",
-      "count": 356
+      "count": 359
     },
     {
       "from": "core/aisrp",
@@ -40,7 +40,7 @@
     {
       "from": "features/inventory",
       "to": "models",
-      "count": 71
+      "count": 74
     },
     {
       "from": "features/ai-assistant",
@@ -75,7 +75,7 @@
     {
       "from": "features/inventory",
       "to": "core/state",
-      "count": 33
+      "count": 34
     },
     {
       "from": "features/ai-assistant",
@@ -95,7 +95,7 @@
     {
       "from": "models",
       "to": "models",
-      "count": 25
+      "count": 27
     },
     {
       "from": "core/domain",
@@ -106,6 +106,11 @@
       "from": "features/local-db",
       "to": "features/local-db",
       "count": 24
+    },
+    {
+      "from": "core/recognition",
+      "to": "core/recognition",
+      "count": 20
     },
     {
       "from": "features/tools",
@@ -213,6 +218,11 @@
       "count": 9
     },
     {
+      "from": "core/recognition",
+      "to": "models",
+      "count": 9
+    },
+    {
       "from": "features/cari",
       "to": "models",
       "count": 9
@@ -285,6 +295,11 @@
     {
       "from": "core/import-export",
       "to": "core/wasm",
+      "count": 5
+    },
+    {
+      "from": "core/recognition",
+      "to": "core/aisrp",
       "count": 5
     },
     {
@@ -363,6 +378,11 @@
       "count": 4
     },
     {
+      "from": "features/inventory",
+      "to": "core/recognition",
+      "count": 4
+    },
+    {
       "from": "features/local-db",
       "to": "core/database",
       "count": 4
@@ -430,6 +450,11 @@
     {
       "from": "features/inventory",
       "to": "core/pdf",
+      "count": 3
+    },
+    {
+      "from": "features/inventory",
+      "to": "core/aisrp",
       "count": 3
     },
     {
@@ -520,11 +545,6 @@
     {
       "from": "features/fason",
       "to": "core/domain",
-      "count": 2
-    },
-    {
-      "from": "features/inventory",
-      "to": "core/aisrp",
       "count": 2
     },
     {
@@ -3323,6 +3343,210 @@
       "to": "src/app/core/product-intelligence/pi-storage.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/catalog-coverage-audit.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/recognition/catalog-coverage-audit.utils.ts",
+      "to": "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/catalog-coverage-audit.utils.ts",
+      "to": "src/app/core/recognition/catalog-recognition-index.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/catalog-coverage-audit.utils.ts",
+      "to": "src/app/core/recognition/weighted-ocr-distance.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/catalog-recognition-index.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/recognition/catalog-recognition-index.utils.ts",
+      "to": "src/app/core/aisrp/identity/normalizer.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/catalog-recognition-index.utils.ts",
+      "to": "src/app/core/recognition/weighted-ocr-distance.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/dangerous-similarity.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/recognition/dangerous-similarity.utils.ts",
+      "to": "src/app/core/aisrp/identity/normalizer.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/dangerous-similarity.utils.ts",
+      "to": "src/app/core/recognition/weighted-ocr-distance.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/recognition-decision.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/recognition/recognition-decision.utils.ts",
+      "to": "src/app/core/recognition/dangerous-similarity.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/recognition-decision.utils.ts",
+      "to": "src/app/core/recognition/weighted-ocr-distance.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/recognition-matcher.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/recognition/recognition-matcher.utils.ts",
+      "to": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/recognition-matcher.utils.ts",
+      "to": "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/recognition-matcher.utils.ts",
+      "to": "src/app/core/recognition/catalog-recognition-index.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/recognition-matcher.utils.ts",
+      "to": "src/app/core/recognition/recognition-decision.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/recognition-matcher.utils.ts",
+      "to": "src/app/core/recognition/recognition-scoring.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/recognition-matcher.utils.ts",
+      "to": "src/app/core/recognition/weighted-ocr-distance.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/recognition-scoring.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/recognition/recognition-scoring.utils.ts",
+      "to": "src/app/core/recognition/catalog-recognition-index.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/recognition-scoring.utils.ts",
+      "to": "src/app/core/recognition/dangerous-similarity.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/recognition-scoring.utils.ts",
+      "to": "src/app/core/recognition/weighted-ocr-distance.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/recognition-state-machine.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/recognition/recognition-state-machine.utils.ts",
+      "to": "src/app/core/recognition/weighted-ocr-distance.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/tests/recognition-intelligence.spec.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/recognition/tests/recognition-intelligence.spec.ts",
+      "to": "src/app/core/recognition/catalog-coverage-audit.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/tests/recognition-intelligence.spec.ts",
+      "to": "src/app/core/recognition/catalog-recognition-index.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/tests/recognition-intelligence.spec.ts",
+      "to": "src/app/core/recognition/dangerous-similarity.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/tests/recognition-intelligence.spec.ts",
+      "to": "src/app/core/recognition/recognition-matcher.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/tests/recognition-intelligence.spec.ts",
+      "to": "src/app/core/recognition/recognition-state-machine.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/tests/recognition-intelligence.spec.ts",
+      "to": "src/app/core/recognition/weighted-ocr-distance.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/recognition/weighted-ocr-distance.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
     },
     {
       "from": "src/app/core/seed/industry-seed-data.utils.ts",
@@ -7820,6 +8044,12 @@
     },
     {
       "from": "src/app/features/inventory/modals/wizard-barcode-scanner.component.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/inventory/modals/wizard-barcode-scanner.component.ts",
       "to": "src/app/features/inventory/engines/duplicate-scan-guard.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -7844,6 +8074,12 @@
     },
     {
       "from": "src/app/features/inventory/modals/wizard-barcode-scanner.component.ts",
+      "to": "src/app/features/inventory/modals/wizard-candidate-panel.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/modals/wizard-barcode-scanner.component.ts",
       "to": "src/app/features/inventory/modals/wizard-duplicate-banner.component.ts",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -7853,6 +8089,12 @@
       "to": "src/app/features/inventory/modals/wizard-scanner-settings-popover.component.ts",
       "kind": "confirmed_static",
       "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/modals/wizard-candidate-panel.component.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
     },
     {
       "from": "src/app/features/inventory/modals/wizard-markdown-batch.component.ts",
@@ -7959,6 +8201,12 @@
     {
       "from": "src/app/features/inventory/modals/wizard-step-type.component.ts",
       "to": "src/app/features/inventory/services/stock-movement-wizard.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/services/barcode-scanner.service.ts",
+      "to": "src/app/core/aisrp/capture/camera-controller.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -8233,6 +8481,42 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/features/inventory/services/recognition-intelligence.service.ts",
+      "to": "src/app/core/recognition/catalog-coverage-audit.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/services/recognition-intelligence.service.ts",
+      "to": "src/app/core/recognition/catalog-recognition-index.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/services/recognition-intelligence.service.ts",
+      "to": "src/app/core/recognition/recognition-matcher.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/services/recognition-intelligence.service.ts",
+      "to": "src/app/core/recognition/recognition-state-machine.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/services/recognition-intelligence.service.ts",
+      "to": "src/app/core/state/app-store.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/services/recognition-intelligence.service.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
       "from": "src/app/features/inventory/services/stock-movement-wizard.service.ts",
       "to": "src/app/core/state/app-store.service.ts",
       "kind": "confirmed_static",
@@ -8270,6 +8554,12 @@
     },
     {
       "from": "src/app/features/inventory/services/stock-movement-wizard.service.ts",
+      "to": "src/app/features/inventory/engines/wizard-live-scan.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/services/stock-movement-wizard.service.ts",
       "to": "src/app/features/inventory/events/inventory-event-bus.service.ts",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -8289,6 +8579,12 @@
     {
       "from": "src/app/features/inventory/services/stock-movement-wizard.service.ts",
       "to": "src/app/features/inventory/services/inventory-engine.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/services/stock-movement-wizard.service.ts",
+      "to": "src/app/features/inventory/services/recognition-intelligence.service.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -11731,6 +12027,12 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/models/index.ts",
+      "to": "src/app/models/recognition.models.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/models/inventory.models.ts",
       "to": "src/app/models/inventory-engine.models.ts",
       "kind": "confirmed_static",
@@ -11745,6 +12047,12 @@
     {
       "from": "src/app/models/product-intelligence.models.ts",
       "to": "src/app/models/product-intelligence-taxonomy.models.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/models/recognition.models.ts",
+      "to": "src/app/models/inventory.models.ts",
       "kind": "confirmed_static",
       "is_type_only": true
     },
@@ -11824,11 +12132,11 @@
   "high_coupling": [
     {
       "file": "src/app/models/index.ts",
-      "fan_in": 237
+      "fan_in": 249
     },
     {
       "file": "src/app/core/state/app-store.service.ts",
-      "fan_in": 81
+      "fan_in": 82
     },
     {
       "file": "src/app/core/state/app-ui.service.ts",
@@ -11911,6 +12219,10 @@
       "fan_in": 11
     },
     {
+      "file": "src/app/core/aisrp/identity/normalizer.utils.ts",
+      "fan_in": 11
+    },
+    {
       "file": "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
       "fan_in": 11
     },
@@ -11937,10 +12249,6 @@
     {
       "file": "src/app/features/islerim/services/shipments.service.ts",
       "fan_in": 10
-    },
-    {
-      "file": "src/app/core/aisrp/identity/normalizer.utils.ts",
-      "fan_in": 9
     }
   ]
 }

@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T10:26:23.822Z",
-    "git_commit": "481ea55",
+    "generated_at": "2026-12-15T11:09:40.965Z",
+    "git_commit": "4c3c5ce",
     "mode": "incremental",
-    "duration_ms": 320,
-    "cache_hits": 908,
-    "reparsed_files": 8,
+    "duration_ms": 257,
+    "cache_hits": 927,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "database_technology": "Firebase Cloud Firestore (NoSQL document store)",
@@ -1052,6 +1052,102 @@
       "file": "src/app/models/product-intelligence.models.ts",
       "start_line": 136,
       "end_line": 147
+    },
+    {
+      "symbol": "RecognitionLifecycleState",
+      "file": "src/app/models/recognition.models.ts",
+      "start_line": 3,
+      "end_line": 8
+    },
+    {
+      "symbol": "MatchRiskLevel",
+      "file": "src/app/models/recognition.models.ts",
+      "start_line": 10,
+      "end_line": 10
+    },
+    {
+      "symbol": "RecognitionDecisionCode",
+      "file": "src/app/models/recognition.models.ts",
+      "start_line": 12,
+      "end_line": 19
+    },
+    {
+      "symbol": "RecognitionEvidenceType",
+      "file": "src/app/models/recognition.models.ts",
+      "start_line": 21,
+      "end_line": 24
+    },
+    {
+      "symbol": "EvidenceIndependentGroup",
+      "file": "src/app/models/recognition.models.ts",
+      "start_line": 26,
+      "end_line": 27
+    },
+    {
+      "symbol": "RecognitionEvidenceItem",
+      "file": "src/app/models/recognition.models.ts",
+      "start_line": 29,
+      "end_line": 38
+    },
+    {
+      "symbol": "CodeDiffSegment",
+      "file": "src/app/models/recognition.models.ts",
+      "start_line": 40,
+      "end_line": 43
+    },
+    {
+      "symbol": "TechnicalAttributeConflict",
+      "file": "src/app/models/recognition.models.ts",
+      "start_line": 45,
+      "end_line": 51
+    },
+    {
+      "symbol": "RecognitionCandidate",
+      "file": "src/app/models/recognition.models.ts",
+      "start_line": 53,
+      "end_line": 67
+    },
+    {
+      "symbol": "RecognitionOperationType",
+      "file": "src/app/models/recognition.models.ts",
+      "start_line": 69,
+      "end_line": 71
+    },
+    {
+      "symbol": "RecognitionOperationContext",
+      "file": "src/app/models/recognition.models.ts",
+      "start_line": 73,
+      "end_line": 84
+    },
+    {
+      "symbol": "RecognitionObservationInput",
+      "file": "src/app/models/recognition.models.ts",
+      "start_line": 86,
+      "end_line": 95
+    },
+    {
+      "symbol": "UnifiedRecognitionResult",
+      "file": "src/app/models/recognition.models.ts",
+      "start_line": 97,
+      "end_line": 116
+    },
+    {
+      "symbol": "ConfirmedAliasEntry",
+      "file": "src/app/models/recognition.models.ts",
+      "start_line": 118,
+      "end_line": 130
+    },
+    {
+      "symbol": "UnmatchedRecognitionEntry",
+      "file": "src/app/models/recognition.models.ts",
+      "start_line": 132,
+      "end_line": 143
+    },
+    {
+      "symbol": "RecognitionHistoryEntry",
+      "file": "src/app/models/recognition.models.ts",
+      "start_line": 145,
+      "end_line": 156
     },
     {
       "symbol": "SubcontractingWork",

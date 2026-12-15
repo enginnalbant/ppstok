@@ -67,18 +67,20 @@ function buildPreprocessedCanvas(
   return canvas;
 }
 
-async function decodeBarcodeFromDataUrl(
-  dataUrl: string,
+async function decodeBarcodeFromSource(
+  source: HTMLCanvasElement | string,
   reader?: BrowserMultiFormatReader | null
 ): Promise<string> {
   try {
-    let activeReader = reader;
-    if (!activeReader) {
-      const { BrowserMultiFormatReader: ReaderCtor } = await import('@zxing/browser');
-      activeReader = new ReaderCtor();
+    const activeReader = reader ?? new (await import('@zxing/browser')).BrowserMultiFormatReader();
+    if (typeof source !== 'string') {
+      const canvasReader = activeReader as BrowserMultiFormatReader & { decodeFromCanvas?: (el: HTMLCanvasElement) => { getText(): string } | null };
+      if (typeof canvasReader.decodeFromCanvas === 'function') {
+        return canvasReader.decodeFromCanvas(source)?.getText()?.trim() || '';
+      }
+      return (await activeReader.decodeFromImageUrl(source.toDataURL('image/png')))?.getText()?.trim() || '';
     }
-    const result = await activeReader.decodeFromImageUrl(dataUrl);
-    return result?.getText()?.trim() || '';
+    return (await activeReader.decodeFromImageUrl(source))?.getText()?.trim() || '';
   } catch {
     return '';
   }
@@ -102,10 +104,7 @@ export async function readLabelFromVideoFrame(
   const fullOcrCanvas = buildPreprocessedCanvas(videoEl, vw, vh, { x: boxX, y: boxY, w: boxW, h: boxH }, 'ocr');
   const barcodePromise = knownBarcode
     ? Promise.resolve(knownBarcode)
-    : decodeBarcodeFromDataUrl(
-        buildPreprocessedCanvas(videoEl, vw, vh, { x: boxX, y: boxY, w: boxW, h: boxH }, 'barcode').toDataURL('image/png'),
-        reader
-      );
+    : decodeBarcodeFromSource(buildPreprocessedCanvas(videoEl, vw, vh, { x: boxX, y: boxY, w: boxW, h: boxH }, 'barcode'), reader);
 
   const worker = await getOcrWorker();
   const codeRes = await worker.recognize(codeCanvas).catch(() => ({ data: { text: '' } }));
@@ -141,7 +140,7 @@ export async function readLabelFromImageFile(
   const h = img.naturalHeight || 600;
   const topCanvas = buildPreprocessedCanvas(img, w, h, { x: 0, y: 0, w, h: Math.round(h * 0.58) }, 'ocr');
   const fullCanvas = buildPreprocessedCanvas(img, w, h, undefined, 'ocr');
-  const barcodePromise = decodeBarcodeFromDataUrl(dataUrl, reader);
+  const barcodePromise = decodeBarcodeFromSource(dataUrl, reader);
 
   const worker = await getOcrWorker();
   const topRes = await worker.recognize(topCanvas).catch(() => ({ data: { text: '' } }));

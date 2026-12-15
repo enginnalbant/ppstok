@@ -8,42 +8,29 @@ import {
   type WizardDraftLine, type WizardMovementChoice
 } from '../engines/stock-receipt-eval.utils';
 import { buildAtomicReceiptCommit } from '../engines/stock-receipt-planner.utils';
+import { mapMovementChoiceToRecognitionOp, validateAndBuildMissingPartCard } from '../engines/wizard-live-scan.utils';
 import { InventoryEventBusService } from '../events/inventory-event-bus.service';
 import { BarcodeScannerService } from './barcode-scanner.service';
 import { InventoryDashboardService } from './inventory-dashboard.service';
 import { InventoryEngineService } from './inventory-engine.service';
+import { RecognitionIntelligenceService } from './recognition-intelligence.service';
 
-export interface MissingScanDraft {
-  productCode: string;
-  productName: string;
-  barcode: string;
-  unit: string;
-}
+export interface MissingScanDraft { productCode: string; productName: string; barcode: string; unit: string; }
 
 @Injectable({ providedIn: 'root' })
 export class StockMovementWizardService {
-  private readonly store = inject(AppStoreService);
-  private readonly ui = inject(AppUiService);
-  private readonly engine = inject(InventoryEngineService);
-  private readonly dash = inject(InventoryDashboardService);
+  private readonly store = inject(AppStoreService); private readonly ui = inject(AppUiService);
+  private readonly engine = inject(InventoryEngineService); private readonly dash = inject(InventoryDashboardService);
   private readonly eventBus = inject(InventoryEventBusService);
-  readonly scanner = inject(BarcodeScannerService);
+  readonly scanner = inject(BarcodeScannerService); readonly recognition = inject(RecognitionIntelligenceService);
 
-  readonly isOpen = signal<boolean>(false);
-  readonly currentStep = signal<1 | 2 | 3 | 4>(1);
-  readonly movementType = signal<WizardMovementChoice>('Giriş');
-  readonly selectedItems = signal<WizardDraftLine[]>([]);
-  readonly selectionMethod = signal<'manual' | 'search' | 'scanner'>('manual');
-  readonly description = signal<string>('');
-  readonly receiptId = signal<string>('');
-  readonly idempotencyKey = signal<string>('');
-  readonly transactionIsoDate = signal<string>('');
-  readonly transactionDateOnly = signal<string>('');
-  readonly transactionDisplayDate = signal<string>('');
-  readonly saving = signal<boolean>(false);
-  readonly submitError = signal<string | null>(null);
-  readonly scanCount = signal<number>(0);
-  readonly lastScannedPart = signal<StokKarti | null>(null);
+  readonly isOpen = signal(false); readonly currentStep = signal<1 | 2 | 3 | 4>(1);
+  readonly movementType = signal<WizardMovementChoice>('Giriş'); readonly selectedItems = signal<WizardDraftLine[]>([]);
+  readonly selectionMethod = signal<'manual' | 'search' | 'scanner'>('manual'); readonly description = signal('');
+  readonly receiptId = signal(''); readonly idempotencyKey = signal('');
+  readonly transactionIsoDate = signal(''); readonly transactionDateOnly = signal(''); readonly transactionDisplayDate = signal('');
+  readonly saving = signal(false); readonly submitError = signal<string | null>(null); readonly missingSaveError = signal<string | null>(null);
+  readonly scanCount = signal(0); readonly lastScannedPart = signal<StokKarti | null>(null);
   readonly scanFeedback = signal<{ kind: 'success' | 'unknown' | 'info'; code: string; barcode?: string; matchedBy?: LabelMatchMethod; message: string } | null>(null);
   readonly pendingMissingScan = signal<MissingScanDraft | null>(null);
 
@@ -121,8 +108,8 @@ export class StockMovementWizardService {
   removeProduct(partId: string): void { this.selectedItems.update(items => items.filter(i => i.part.id !== partId)); }
 
   hasDirectLabelMatch(rawCode: string): boolean {
-    const res = this.scanner.resolveDualLabel({ productCodeText: rawCode, barcodeValue: rawCode }, this.store.stokKartlari(), this.engine.settings().barcodePrefix);
-    return res.matched;
+    const res = this.recognition.evaluateObservation({ barcodeValue: rawCode, productCodeText: rawCode }, { operationType: mapMovementChoiceToRecognitionOp(this.movementType()) }, this.engine.settings().barcodePrefix);
+    return res.autoAccepted;
   }
 
   appendScanNotice(notice: string): void {
@@ -131,47 +118,59 @@ export class StockMovementWizardService {
 
   handleScannedCode(rawCode: string): void {
     const clean = rawCode.trim();
-    if (!clean) return;
-    this.handleLabelReading({ productCodeText: clean, barcodeValue: clean });
+    if (clean) this.handleLabelReading({ productCodeText: clean, barcodeValue: clean });
   }
 
   handleLabelReading(reading: LabelReadingInput): void {
-    const res = this.scanner.resolveDualLabel(reading, this.store.stokKartlari(), this.engine.settings().barcodePrefix);
-    if (!res.matched || !res.part) {
-      const code = res.detectedProductCode || res.detectedBarcode || (reading.productCodeText || '').trim();
-      this.pendingMissingScan.set({ productCode: code, productName: res.detectedName || code, barcode: res.detectedBarcode, unit: 'Adet' });
-      this.scanFeedback.set({ kind: 'unknown', code, barcode: res.detectedBarcode, matchedBy: 'none', message: res.summary });
+    this.missingSaveError.set(null);
+    const res = this.recognition.evaluateObservation(
+      { barcodeValue: reading.barcodeValue, productCodeText: reading.productCodeText, ocrText: reading.ocrText },
+      { operationType: mapMovementChoiceToRecognitionOp(this.movementType()) },
+      this.engine.settings().barcodePrefix
+    );
+    if (res.autoAccepted && res.winner) {
+      this.pendingMissingScan.set(null); this.addOrIncrementProduct(res.winner.part, 1);
+      this.scanCount.update(c => c + 1); this.lastScannedPart.set(res.winner.part);
+      const matchedBy: LabelMatchMethod = res.winner.barcodeScore >= res.winner.productCodeScore ? 'barcode' : 'product_code';
+      this.scanFeedback.set({ kind: 'success', code: res.winner.part.productCode, barcode: res.detectedBarcode, matchedBy, message: `${res.explanation} (+1 ${res.winner.part.unit})` });
       return;
     }
-    this.pendingMissingScan.set(null);
-    this.addOrIncrementProduct(res.part, 1);
-    this.scanCount.update(c => c + 1);
-    this.lastScannedPart.set(res.part);
-    this.scanFeedback.set({ kind: 'success', code: res.part.productCode, barcode: res.detectedBarcode, matchedBy: res.matchedBy, message: `${res.summary} (+1 ${res.part.unit})` });
+    if (res.decision === 'ARCHIVED_MATCH' || res.decision === 'CONFLICT_DETECTED' || res.decision === 'NEEDS_CONFIRMATION' || res.decision === 'CONFIDENCE_HIGH_BUT_MATCH_NOT_SAFE') {
+      this.pendingMissingScan.set(null);
+      this.scanFeedback.set({ kind: 'info', code: res.detectedProductCode || res.detectedBarcode, barcode: res.detectedBarcode, matchedBy: 'none', message: res.explanation });
+      return;
+    }
+    const code = res.detectedProductCode || res.detectedBarcode || (reading.productCodeText || '').trim();
+    this.pendingMissingScan.set({ productCode: code, productName: res.detectedName || code, barcode: res.detectedBarcode, unit: 'Adet' });
+    this.scanFeedback.set({ kind: 'unknown', code, barcode: res.detectedBarcode, matchedBy: 'none', message: res.explanation });
   }
 
-  async confirmAddMissingScannedPart(draft: MissingScanDraft): Promise<void> {
-    const productCode = draft.productCode.trim();
-    const productName = (draft.productName || productCode).trim();
-    if (!productCode) return;
-    const newCard: StokKarti = {
-      id: 'stk_scan_' + Math.random().toString(36).substring(2, 11),
-      productCode, productName,
-      barcode: draft.barcode.trim() || undefined,
-      unit: draft.unit.trim() || 'Adet',
-      safetyStock: 0, initialQty: 0,
-      notes: `[Barkod/Etiket Okuyucu ${this.ui.todayIsoDate}]: Eşleşmeyen ürün kullanıcı onayıyla eklendi.`
-    };
-    await this.store.db.saveStok(newCard);
-    this.pendingMissingScan.set(null);
-    this.addOrIncrementProduct(newCard, 1);
-    this.scanCount.update(c => c + 1);
-    this.lastScannedPart.set(newCard);
-    this.scanFeedback.set({ kind: 'success', code: newCard.productCode, barcode: newCard.barcode, matchedBy: 'product_code', message: `Yeni stok kartı oluşturuldu ve listeye eklendi: ${newCard.productCode} — ${newCard.productName}` });
-    this.engine.notify('success', `Yeni stok kartı eklendi: ${newCard.productCode}`);
+  confirmRecognizedCandidate(part: StokKarti, learnAlias: boolean): void {
+    const { aliasSaved, aliasConflict } = this.recognition.confirmCandidateSelection(part, { learnAlias, approvedBy: this.engine.settings().defaultActor });
+    this.pendingMissingScan.set(null); this.addOrIncrementProduct(part, 1);
+    this.scanCount.update(c => c + 1); this.lastScannedPart.set(part);
+    const suffix = aliasConflict ? ` (${aliasConflict})` : aliasSaved ? ' · Alias öğrenildi' : '';
+    this.scanFeedback.set({ kind: 'success', code: part.productCode, barcode: part.barcode, matchedBy: 'product_code', message: `Onaylandı: ${part.productCode} — ${part.productName} (+1 ${part.unit})${suffix}` });
   }
 
-  dismissMissingScan(): void { this.pendingMissingScan.set(null); }
+  async confirmAddMissingScannedPart(draft: MissingScanDraft): Promise<boolean> {
+    this.missingSaveError.set(null);
+    const built = validateAndBuildMissingPartCard(draft, this.store.stokKartlari(), this.ui.todayIsoDate);
+    if (built.error || !built.card) { this.missingSaveError.set(built.error || 'Geçersiz ürün kartı.'); return false; }
+    try {
+      await this.store.db.saveStok(built.card);
+      this.pendingMissingScan.set(null); this.addOrIncrementProduct(built.card, 1);
+      this.scanCount.update(c => c + 1); this.lastScannedPart.set(built.card);
+      this.scanFeedback.set({ kind: 'success', code: built.card.productCode, barcode: built.card.barcode, matchedBy: 'product_code', message: `Yeni stok kartı oluşturuldu ve listeye eklendi: ${built.card.productCode} — ${built.card.productName}` });
+      this.engine.notify('success', `Yeni stok kartı eklendi: ${built.card.productCode}`);
+      return true;
+    } catch (err) {
+      this.missingSaveError.set(`Stok kartı kaydedilemedi (bilgiler korundu): ${err instanceof Error ? err.message : String(err)}`);
+      return false;
+    }
+  }
+
+  dismissMissingScan(): void { this.pendingMissingScan.set(null); this.missingSaveError.set(null); }
 
   async saveReceipt(): Promise<StockReceipt | null> {
     if (this.saving()) return null;

@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T10:26:23.822Z",
-    "git_commit": "481ea55",
+    "generated_at": "2026-12-15T11:09:40.965Z",
+    "git_commit": "4c3c5ce",
     "mode": "incremental",
-    "duration_ms": 320,
-    "cache_hits": 908,
-    "reparsed_files": 8,
+    "duration_ms": 257,
+    "cache_hits": 927,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "modules": [
@@ -374,6 +374,36 @@
         "src/app/core/product-intelligence/pi-storage.utils.ts"
       ],
       "test_files": []
+    },
+    {
+      "name": "core/recognition",
+      "file_count": 9,
+      "files": [
+        "src/app/core/recognition/catalog-coverage-audit.utils.ts",
+        "src/app/core/recognition/catalog-recognition-index.utils.ts",
+        "src/app/core/recognition/dangerous-similarity.utils.ts",
+        "src/app/core/recognition/recognition-decision.utils.ts",
+        "src/app/core/recognition/recognition-matcher.utils.ts",
+        "src/app/core/recognition/recognition-scoring.utils.ts",
+        "src/app/core/recognition/recognition-state-machine.utils.ts",
+        "src/app/core/recognition/tests/recognition-intelligence.spec.ts",
+        "src/app/core/recognition/weighted-ocr-distance.utils.ts"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [
+        "src/app/core/recognition/catalog-coverage-audit.utils.ts",
+        "src/app/core/recognition/catalog-recognition-index.utils.ts",
+        "src/app/core/recognition/dangerous-similarity.utils.ts",
+        "src/app/core/recognition/recognition-decision.utils.ts",
+        "src/app/core/recognition/recognition-matcher.utils.ts",
+        "src/app/core/recognition/recognition-scoring.utils.ts",
+        "src/app/core/recognition/recognition-state-machine.utils.ts",
+        "src/app/core/recognition/weighted-ocr-distance.utils.ts"
+      ],
+      "test_files": [
+        "src/app/core/recognition/tests/recognition-intelligence.spec.ts"
+      ]
     },
     {
       "name": "core/seed",
@@ -859,7 +889,7 @@
     },
     {
       "name": "features/inventory",
-      "file_count": 191,
+      "file_count": 193,
       "files": [
         "src/app/features/inventory/AGENTS.md",
         "src/app/features/inventory/components/stok-analiz-insights.component.html",
@@ -1017,6 +1047,7 @@
         "src/app/features/inventory/modals/stok-modal.component.ts",
         "src/app/features/inventory/modals/wizard-barcode-scanner.component.html",
         "src/app/features/inventory/modals/wizard-barcode-scanner.component.ts",
+        "src/app/features/inventory/modals/wizard-candidate-panel.component.ts",
         "src/app/features/inventory/modals/wizard-duplicate-banner.component.ts",
         "src/app/features/inventory/modals/wizard-markdown-batch.component.html",
         "src/app/features/inventory/modals/wizard-markdown-batch.component.ts",
@@ -1037,6 +1068,7 @@
         "src/app/features/inventory/services/inventory-dashboard.service.ts",
         "src/app/features/inventory/services/inventory-engine.service.ts",
         "src/app/features/inventory/services/inventory.service.ts",
+        "src/app/features/inventory/services/recognition-intelligence.service.ts",
         "src/app/features/inventory/services/stock-movement-wizard.service.ts",
         "src/app/features/inventory/services/stock-movements.service.ts",
         "src/app/features/inventory/services/stock-wizard.service.ts",
@@ -1061,6 +1093,7 @@
         "src/app/features/inventory/services/inventory-dashboard.service.ts",
         "src/app/features/inventory/services/inventory-engine.service.ts",
         "src/app/features/inventory/services/inventory.service.ts",
+        "src/app/features/inventory/services/recognition-intelligence.service.ts",
         "src/app/features/inventory/services/stock-movement-wizard.service.ts",
         "src/app/features/inventory/services/stock-movements.service.ts",
         "src/app/features/inventory/services/stock-wizard.service.ts"
@@ -1182,6 +1215,7 @@
         "src/app/features/inventory/modals/stok-modal.component.ts",
         "src/app/features/inventory/modals/wizard-barcode-scanner.component.html",
         "src/app/features/inventory/modals/wizard-barcode-scanner.component.ts",
+        "src/app/features/inventory/modals/wizard-candidate-panel.component.ts",
         "src/app/features/inventory/modals/wizard-duplicate-banner.component.ts",
         "src/app/features/inventory/modals/wizard-markdown-batch.component.html",
         "src/app/features/inventory/modals/wizard-markdown-batch.component.ts",
@@ -1917,7 +1951,7 @@
     },
     {
       "name": "models",
-      "file_count": 20,
+      "file_count": 21,
       "files": [
         "src/app/models/ai-analytics-learning.models.ts",
         "src/app/models/ai-assistant.models.ts",
@@ -1937,6 +1971,7 @@
         "src/app/models/product-intelligence-governance.models.ts",
         "src/app/models/product-intelligence-taxonomy.models.ts",
         "src/app/models/product-intelligence.models.ts",
+        "src/app/models/recognition.models.ts",
         "src/app/models/subcontracting.models.ts",
         "src/app/models/workspace.models.ts"
       ],

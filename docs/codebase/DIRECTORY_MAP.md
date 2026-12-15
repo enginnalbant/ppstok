@@ -64,6 +64,8 @@
 | `src/app/core/outbox` | 4 |
 | `src/app/core/pdf` | 12 |
 | `src/app/core/product-intelligence` | 4 |
+| `src/app/core/recognition` | 8 |
+| `src/app/core/recognition/tests` | 1 |
 | `src/app/core/seed` | 2 |
 | `src/app/core/state` | 2 |
 | `src/app/core/wasm` | 8 |
@@ -96,8 +98,8 @@
 | `src/app/features/inventory/engines` | 31 |
 | `src/app/features/inventory/events` | 1 |
 | `src/app/features/inventory/logic` | 6 |
-| `src/app/features/inventory/modals` | 36 |
-| `src/app/features/inventory/services` | 9 |
+| `src/app/features/inventory/modals` | 37 |
+| `src/app/features/inventory/services` | 10 |
 | `src/app/features/inventory/tests` | 12 |
 | `src/app/features/islerim` | 1 |
 | `src/app/features/islerim/components` | 36 |
@@ -136,4 +138,4 @@
 | `src/app/features/tools/logic` | 2 |
 | `src/app/features/tools/modals` | 2 |
 | `src/app/features/tools/services` | 1 |
-| `src/app/models` | 20 |
+| `src/app/models` | 21 |

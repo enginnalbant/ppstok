@@ -48,3 +48,39 @@ export async function resolveLiveDecodedBarcode(
     return 'ocr_error_fallback';
   }
 }
+
+export function mapMovementChoiceToRecognitionOp(
+  choice: string
+): 'goods_receiving' | 'stock_counting' | 'stock_transfer' | 'general_search' {
+  if (choice === 'Giriş') return 'goods_receiving';
+  if (choice === 'Düzeltme') return 'stock_counting';
+  if (choice === 'Transfer') return 'stock_transfer';
+  return 'general_search';
+}
+
+export function validateAndBuildMissingPartCard(
+  draft: { productCode: string; productName: string; barcode: string; unit: string },
+  existingParts: readonly { productCode: string; productName: string; barcode?: string; archived?: boolean }[],
+  todayIsoDate: string
+): { error?: string; card?: { id: string; productCode: string; productName: string; barcode?: string; unit: string; safetyStock: number; initialQty: number; notes: string } } {
+  const productCode = draft.productCode.trim();
+  const productName = (draft.productName || productCode).trim();
+  const barcode = draft.barcode.trim();
+  if (!productCode) return { error: 'Ürün kodu boş bırakılamaz.' };
+  const dup = existingParts.find(p =>
+    p.productCode.trim().toLowerCase() === productCode.toLowerCase() ||
+    (barcode && p.barcode?.trim().toLowerCase() === barcode.toLowerCase())
+  );
+  if (dup) {
+    const stateLabel = dup.archived ? 'arşivlenmiş' : 'aktif';
+    return { error: `Bu ürün kodu veya barkod zaten ${stateLabel} bir kartta kayıtlı (${dup.productCode} — ${dup.productName}).` };
+  }
+  return {
+    card: {
+      id: 'stk_scan_' + Math.random().toString(36).substring(2, 11),
+      productCode, productName, barcode: barcode || undefined, unit: draft.unit.trim() || 'Adet',
+      safetyStock: 0, initialQty: 0,
+      notes: `[Barkod/Etiket Okuyucu ${todayIsoDate}]: Eşleşmeyen ürün kullanıcı onayıyla eklendi.`
+    }
+  };
+}

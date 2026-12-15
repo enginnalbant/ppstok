@@ -11,7 +11,7 @@
 | `stockReceipts` | `src/app/core/database/firestore-receipt-tx.utils.ts` |
 | `stoklar` | `src/app/core/database/firestore-receipt-tx.utils.ts` |
 
-## Domain Models (178)
+## Domain Models (194)
 | Model | File | Lines |
 |---|---|---|
 | `ReportTemplateId` | `src/app/models/ai-analytics-learning.models.ts` | L1-L5 |
@@ -182,6 +182,22 @@
 | `PiClassificationResult` | `src/app/models/product-intelligence.models.ts` | L96-L121 |
 | `PiCategoryNode` | `src/app/models/product-intelligence.models.ts` | L123-L134 |
 | `PiKnowledgeEdge` | `src/app/models/product-intelligence.models.ts` | L136-L147 |
+| `RecognitionLifecycleState` | `src/app/models/recognition.models.ts` | L3-L8 |
+| `MatchRiskLevel` | `src/app/models/recognition.models.ts` | L10-L10 |
+| `RecognitionDecisionCode` | `src/app/models/recognition.models.ts` | L12-L19 |
+| `RecognitionEvidenceType` | `src/app/models/recognition.models.ts` | L21-L24 |
+| `EvidenceIndependentGroup` | `src/app/models/recognition.models.ts` | L26-L27 |
+| `RecognitionEvidenceItem` | `src/app/models/recognition.models.ts` | L29-L38 |
+| `CodeDiffSegment` | `src/app/models/recognition.models.ts` | L40-L43 |
+| `TechnicalAttributeConflict` | `src/app/models/recognition.models.ts` | L45-L51 |
+| `RecognitionCandidate` | `src/app/models/recognition.models.ts` | L53-L67 |
+| `RecognitionOperationType` | `src/app/models/recognition.models.ts` | L69-L71 |
+| `RecognitionOperationContext` | `src/app/models/recognition.models.ts` | L73-L84 |
+| `RecognitionObservationInput` | `src/app/models/recognition.models.ts` | L86-L95 |
+| `UnifiedRecognitionResult` | `src/app/models/recognition.models.ts` | L97-L116 |
+| `ConfirmedAliasEntry` | `src/app/models/recognition.models.ts` | L118-L130 |
+| `UnmatchedRecognitionEntry` | `src/app/models/recognition.models.ts` | L132-L143 |
+| `RecognitionHistoryEntry` | `src/app/models/recognition.models.ts` | L145-L156 |
 | `SubcontractingWork` | `src/app/models/subcontracting.models.ts` | L1-L18 |
 | `SubcontractingOrder` | `src/app/models/subcontracting.models.ts` | L20-L25 |
 | `NoteNotebook` | `src/app/models/workspace.models.ts` | L1-L5 |

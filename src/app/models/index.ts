@@ -17,3 +17,4 @@ export * from './product-intelligence-taxonomy.models';
 export * from './aisrp-recognition.models';
 export * from './aisrp-identity.models';
 export * from './aisrp-session.models';
+export * from './recognition.models';

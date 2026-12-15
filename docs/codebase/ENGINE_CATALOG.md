@@ -27,6 +27,9 @@
 ## `core/product-intelligence`
 - **Files (4):** `src/app/core/product-intelligence/pi-governance.service.ts`, `src/app/core/product-intelligence/pi-port-catalog.service.ts`, `src/app/core/product-intelligence/pi-storage.utils.ts`, `src/app/core/product-intelligence/product-intelligence.service.ts`
 
+## `core/recognition`
+- **Files (9):** `src/app/core/recognition/catalog-coverage-audit.utils.ts`, `src/app/core/recognition/catalog-recognition-index.utils.ts`, `src/app/core/recognition/dangerous-similarity.utils.ts`, `src/app/core/recognition/recognition-decision.utils.ts`, `src/app/core/recognition/recognition-matcher.utils.ts`, `src/app/core/recognition/recognition-scoring.utils.ts`, `src/app/core/recognition/recognition-state-machine.utils.ts`, `src/app/core/recognition/tests/recognition-intelligence.spec.ts`, `src/app/core/recognition/weighted-ocr-distance.utils.ts`
+
 ## `core/seed`
 - **Files (2):** `src/app/core/seed/industry-seed-data.utils.ts`, `src/app/core/seed/industry-seed.utils.ts`
 

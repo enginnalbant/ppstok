@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 45
-- **Total Test Cases:** 217
+- **Test Files:** 46
+- **Total Test Cases:** 225
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -29,6 +29,7 @@
 | `src/app/core/domain/tests/order-financial.spec.ts` | node:test | 6 | core/domain, models |
 | `src/app/core/outbox/outbox-event.builder.spec.ts` | node:test | 7 | models, core/outbox |
 | `src/app/core/outbox/phase1-3-contracts.spec.ts` | node:test | 5 | inferred |
+| `src/app/core/recognition/tests/recognition-intelligence.spec.ts` | node:test | 8 | models, core/recognition |
 | `src/app/core/wasm/wasm-engine.spec.ts` | node:test | 2 | core/wasm, core/domain |
 | `src/app/core/wasm/wasm-extended.spec.ts` | node:test | 3 | core/wasm |
 | `src/app/core/wasm/wasm-reconciliation.spec.ts` | node:test | 2 | core/wasm |
