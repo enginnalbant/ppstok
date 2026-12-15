@@ -50,7 +50,7 @@ export function computeNormalizedScanRoi(
 
   const boxPxW = vw * spec.widthFraction;
   const idealPxH = boxPxW / spec.aspectRatio;
-  const maxPxH = vh * (preset === 'single_10x3' ? 0.50 : 0.78);
+  const maxPxH = vh * (preset === 'single_10x3' ? 0.50 : 0.86);
   const clampedPxH = Math.max(vh * 0.16, Math.min(maxPxH, idealPxH));
   const finalPxW = Math.min(vw * 0.94, clampedPxH * spec.aspectRatio);
 

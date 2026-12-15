@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T12:23:40.597Z",
-    "git_commit": "60d00fe",
+    "generated_at": "2026-12-15T13:17:10.359Z",
+    "git_commit": "004124d",
     "mode": "incremental",
-    "duration_ms": 462,
-    "cache_hits": 916,
-    "reparsed_files": 15,
+    "duration_ms": 572,
+    "cache_hits": 913,
+    "reparsed_files": 23,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 1890,
+    "confirmed_static_edges": 1916,
     "runtime_dynamic_edges": 9,
     "circular_dependencies": 0,
     "boundary_violations": 0
@@ -25,7 +25,7 @@
     {
       "from": "core/aisrp",
       "to": "core/aisrp",
-      "count": 178
+      "count": 202
     },
     {
       "from": "features/purchasing",
@@ -78,6 +78,11 @@
       "count": 34
     },
     {
+      "from": "core/aisrp",
+      "to": "models",
+      "count": 29
+    },
+    {
       "from": "features/ai-assistant",
       "to": "models",
       "count": 28
@@ -86,11 +91,6 @@
       "from": "features/shell",
       "to": "features/shell",
       "count": 28
-    },
-    {
-      "from": "core/aisrp",
-      "to": "models",
-      "count": 27
     },
     {
       "from": "models",
@@ -1360,6 +1360,12 @@
     },
     {
       "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/sessions/lock-state-machine.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
       "to": "src/app/core/aisrp/sessions/session-engine.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -1385,6 +1391,12 @@
     {
       "from": "src/app/core/aisrp/aisrp.barrel.ts",
       "to": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/vision/multi-label-detector.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -1421,6 +1433,12 @@
     {
       "from": "src/app/core/aisrp/aisrp.barrel.ts",
       "to": "src/app/core/aisrp/intelligence/ai-evidence-comparator.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/intelligence/pipeline-diagnostics.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -1504,6 +1522,18 @@
     },
     {
       "from": "src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts",
+      "to": "src/app/core/aisrp/catalog-knowledge/language-intelligence/name-intelligence.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts",
+      "to": "src/app/core/aisrp/catalog-knowledge/attributes/technical-descriptor.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/catalog-knowledge/attributes/technical-descriptor.utils.ts",
       "to": "src/app/core/aisrp/catalog-knowledge/language-intelligence/name-intelligence.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -1789,6 +1819,12 @@
       "to": "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/intelligence/ai-evidence-comparator.utils.ts",
+      "to": "src/app/core/aisrp/sessions/lock-state-machine.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
     },
     {
       "from": "src/app/core/aisrp/intelligence/ai-gateway.utils.ts",
@@ -2134,7 +2170,37 @@
     },
     {
       "from": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
+      "to": "src/app/core/aisrp/intelligence/pipeline-diagnostics.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
+      "to": "src/app/core/aisrp/sessions/lock-state-machine.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
+      "to": "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
       "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/sessions/lock-state-machine.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/sessions/lock-state-machine.utils.ts",
+      "to": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": true
     },
@@ -2191,6 +2257,84 @@
       "to": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/aisrp-stabilization.spec.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/tests/aisrp-stabilization.spec.ts",
+      "to": "src/app/core/aisrp/vision/tesseract-worker-factory.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/aisrp-stabilization.spec.ts",
+      "to": "src/app/core/aisrp/capture/camera-controller.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/aisrp-stabilization.spec.ts",
+      "to": "src/app/core/aisrp/vision/aisrp-camera-io.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/aisrp-stabilization.spec.ts",
+      "to": "src/app/core/aisrp/vision/multi-label-detector.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/aisrp-stabilization.spec.ts",
+      "to": "src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/aisrp-stabilization.spec.ts",
+      "to": "src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/aisrp-stabilization.spec.ts",
+      "to": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/aisrp-stabilization.spec.ts",
+      "to": "src/app/core/aisrp/intelligence/ai-evidence-comparator.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/aisrp-stabilization.spec.ts",
+      "to": "src/app/core/aisrp/sessions/lock-state-machine.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/aisrp-stabilization.spec.ts",
+      "to": "src/app/core/aisrp/sessions/presence-fsm.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/aisrp-stabilization.spec.ts",
+      "to": "src/app/core/aisrp/intelligence/pipeline-diagnostics.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/aisrp-stabilization.spec.ts",
+      "to": "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
     },
     {
       "from": "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
@@ -2421,6 +2565,12 @@
       "is_type_only": true
     },
     {
+      "from": "src/app/core/aisrp/vision/multi-label-detector.utils.ts",
+      "to": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/core/aisrp/vision/ocr-preprocessor.utils.ts",
       "to": "src/app/core/aisrp/vision/image-quality.utils.ts",
       "kind": "confirmed_static",
@@ -2471,6 +2621,12 @@
     {
       "from": "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts",
       "to": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/vision/visual-roi-ocr.utils.ts",
+      "to": "src/app/core/aisrp/vision/multi-label-detector.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -12217,7 +12373,7 @@
   "high_coupling": [
     {
       "file": "src/app/models/index.ts",
-      "fan_in": 249
+      "fan_in": 251
     },
     {
       "file": "src/app/core/state/app-store.service.ts",
@@ -12284,6 +12440,10 @@
       "fan_in": 13
     },
     {
+      "file": "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
+      "fan_in": 12
+    },
+    {
       "file": "src/app/core/domain/currency.utils.ts",
       "fan_in": 12
     },
@@ -12308,7 +12468,7 @@
       "fan_in": 11
     },
     {
-      "file": "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
+      "file": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
       "fan_in": 11
     },
     {
@@ -12320,7 +12480,7 @@
       "fan_in": 11
     },
     {
-      "file": "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
+      "file": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
       "fan_in": 10
     },
     {
@@ -12329,10 +12489,6 @@
     },
     {
       "file": "src/app/features/cari/logic/cari-statements.utils.ts",
-      "fan_in": 10
-    },
-    {
-      "file": "src/app/features/inventory/services/stock-movement-wizard.service.ts",
       "fan_in": 10
     }
   ]

@@ -62,15 +62,16 @@ test('Sequential priority matcher accepts single valid signal in order: 1. Barco
   assert.equal(byBarcode.matchedStage, 'barcode');
   assert.equal(byBarcode.selected?.productCode, 'PP002540');
 
-  // Verify steps 3, 5, 7 are ALL 'passed' on barcode-only match (no false warnings)
+  // Verify steps 3 & 5 are cleanly 'skipped' (not required) and steps 4, 6, 7 are 'passed' on barcode-only match
   const stages = buildLivePipelineStages({
     cameraActive: true, isBlurry: false, isObserving: false,
     obs: { barcodeValue: '0012345678905', layoutDetected: true, passUsed: 'barcode_only', timestampMs: 1 },
     match: byBarcode, sessionMode: 'single',
   });
-  assert.equal(stages[2].state, 'passed'); // Step 3: Etiket Bölge Tespiti
-  assert.equal(stages[4].state, 'passed'); // Step 5: Katalog Grameri & Nitelik
-  assert.equal(stages[6].state, 'passed'); // Step 7: Tekli Ürün Kilidi
+  assert.equal(stages[2].state, 'skipped'); // Step 3: Etiket Bölge Tespiti (not required)
+  assert.equal(stages[3].state, 'passed');  // Step 4: Barkod & OCR Motoru
+  assert.equal(stages[4].state, 'skipped'); // Step 5: Katalog Grameri & Nitelik (not required)
+  assert.equal(stages[6].state, 'passed');  // Step 7: Tekli Ürün Kilidi
 
   // 2. Stock code alone -> immediate auto-match
   const byCode = matchVisualStockObservation({ codeText: 'PP0007200', timestampMs: 1 }, sampleProducts);

@@ -36,7 +36,7 @@
 | `src/app/core/aisrp/capture` | 3 |
 | `src/app/core/aisrp/catalog-knowledge` | 1 |
 | `src/app/core/aisrp/catalog-knowledge/ai` | 1 |
-| `src/app/core/aisrp/catalog-knowledge/attributes` | 1 |
+| `src/app/core/aisrp/catalog-knowledge/attributes` | 2 |
 | `src/app/core/aisrp/catalog-knowledge/camera-integration` | 1 |
 | `src/app/core/aisrp/catalog-knowledge/code-intelligence` | 2 |
 | `src/app/core/aisrp/catalog-knowledge/graph` | 1 |
@@ -49,12 +49,12 @@
 | `src/app/core/aisrp/graph` | 1 |
 | `src/app/core/aisrp/identity` | 3 |
 | `src/app/core/aisrp/indexing` | 2 |
-| `src/app/core/aisrp/intelligence` | 3 |
+| `src/app/core/aisrp/intelligence` | 4 |
 | `src/app/core/aisrp/recognition` | 7 |
 | `src/app/core/aisrp/services` | 4 |
-| `src/app/core/aisrp/sessions` | 3 |
-| `src/app/core/aisrp/tests` | 5 |
-| `src/app/core/aisrp/vision` | 8 |
+| `src/app/core/aisrp/sessions` | 4 |
+| `src/app/core/aisrp/tests` | 6 |
+| `src/app/core/aisrp/vision` | 9 |
 | `src/app/core/charts` | 1 |
 | `src/app/core/database` | 7 |
 | `src/app/core/domain` | 11 |

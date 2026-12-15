@@ -1,50 +1,48 @@
 /**
- * Sequential Priority 1-Signal Visual Stock Matcher:
- * Priority Order: 1. Product Barcode (GTIN-14 / Exact / Alias) -> 2. Stock Code -> 3. Product Name.
- * Any single valid signal is sufficient for immediate identification; stops as soon as matched.
- * Preserves conflict safety if two explicitly observed signals point to different stock items.
+ * Strict Sequential Priority 1-Signal Visual Stock Matcher (Phase VI).
+ * Priority Order: 1. Product Barcode -> 2. Stock Code -> 3. Product Name.
+ * Stops IMMEDIATELY upon a single valid, unique identifier match without requiring
+ * three-signal cross-validation. OCR-corrected (non-exact) guesses carry explicit confidence
+ * and require confirmation when ambiguous or contradicted.
  */
 import type { StokKarti } from '../../../models';
 import { isNonIdentifyingBarcode } from '../vision/barcopro-label-layout.utils';
 import { canonicalSku, extractAurolisStockCode, generateOcrCodeCandidates, scoreNameSimilarity } from './visual-signal-parser.utils';
 
 export interface VisualLabelObservation {
-  readonly codeText?: string;
-  readonly nameText?: string;
-  readonly barcodeValue?: string;
-  readonly rawFrameText?: string;
-  readonly layoutDetected?: boolean;
+  readonly codeText?: string; readonly nameText?: string; readonly barcodeValue?: string; readonly rawFrameText?: string;
+  readonly layoutDetected?: boolean; readonly detectedRegionCount?: number;
   readonly passUsed?: 'roi' | 'full_frame' | 'rotated' | 'barcode_only';
-  readonly ocrConfidence?: number;
-  readonly durationMs?: number;
-  readonly ocrError?: string;
-  readonly timestampMs: number;
+  readonly ocrConfidence?: number; readonly ocrWorkerInitMs?: number; readonly labelLocalizeMs?: number;
+  readonly durationMs?: number; readonly ocrError?: string; readonly timestampMs: number;
 }
-
 export type VisualMatchTier = 'high' | 'medium' | 'low' | 'conflict' | 'no_match';
 export type VisualMatchStage = 'barcode' | 'code' | 'name' | 'none';
-
 export interface VisualStockCandidate {
-  readonly product: StokKarti;
-  readonly score: number;
-  readonly matchedSignals: readonly ('code' | 'barcode' | 'name' | 'ocr_code')[];
-  readonly evidence: readonly string[];
+  readonly product: StokKarti; readonly score: number;
+  readonly matchedSignals: readonly ('code' | 'barcode' | 'name' | 'ocr_code')[]; readonly evidence: readonly string[];
 }
-
 export interface VisualMatchResult {
-  readonly tier: VisualMatchTier;
-  readonly matchedStage?: VisualMatchStage;
-  readonly selected: StokKarti | null;
-  readonly candidates: readonly VisualStockCandidate[];
-  readonly autoSelectAllowed: boolean;
-  readonly hasConflict: boolean;
-  readonly extractedCode: string | null;
-  readonly extractedName: string | null;
-  readonly validBarcode: string | null;
-  readonly explanation: string;
+  readonly tier: VisualMatchTier; readonly matchedStage?: VisualMatchStage;
+  readonly skippedStages?: readonly ('stock_code' | 'product_name')[];
+  readonly selected: StokKarti | null; readonly candidates: readonly VisualStockCandidate[];
+  readonly autoSelectAllowed: boolean; readonly hasConflict: boolean;
+  readonly extractedCode: string | null; readonly extractedName: string | null;
+  readonly validBarcode: string | null; readonly explanation: string;
 }
 
 const gtinKey = (v: string): string => (/^\d{8,14}$/.test(v) ? v.padStart(14, '0') : v);
+
+function rankByProductName(extractedName: string, products: readonly StokKarti[]): Array<{ product: StokKarti; score: number }> {
+  if (extractedName.length < 4) return [];
+  const hits: Array<{ product: StokKarti; score: number }> = [];
+  for (const p of products) {
+    if (p.archived) continue;
+    const s = scoreNameSimilarity(extractedName, p.productName);
+    if (s >= 0.70) hits.push({ product: p, score: s });
+  }
+  return hits.sort((a, b) => b.score - a.score);
+}
 
 export function matchVisualStockObservation(
   obs: VisualLabelObservation,
@@ -70,90 +68,76 @@ export function matchVisualStockObservation(
   const extractedCode = extractAurolisStockCode(obs.codeText) ?? extractAurolisStockCode(obs.rawFrameText) ?? (invPaCode ? canonicalSku(invPaCode) : null);
   const extractedName = (obs.nameText ?? '').trim() || null;
 
-  // STEP 1 (Priority 1): Product Barcode (GTIN-14 / Exact / INV-PA / Alias)
-  const barcodeHit = validBarcode
-    ? (byBarcode.get(validBarcode) ?? byBarcode.get(gtinKey(validBarcode)) ?? byCode.get(validBarcode) ??
-      (invPaCode ? byCode.get(canonicalSku(invPaCode)) : undefined) ??
-      (approvedAliases.has(validBarcode) ? byCode.get(approvedAliases.get(validBarcode)!) : undefined))
-    : undefined;
-
-  // STEP 2 (Priority 2): Product / Stock Code (Exact or unambiguous OCR fix)
-  let codeHit: StokKarti | undefined;
-  let codeWasOcrFixed = false;
-  if (extractedCode) {
-    const exact = byCode.get(extractedCode) ?? (approvedAliases.has(extractedCode) ? byCode.get(approvedAliases.get(extractedCode)!) : undefined);
-    if (exact) {
-      codeHit = exact;
-    } else {
-      const ocrHits = generateOcrCodeCandidates(extractedCode).slice(1).map(alt => byCode.get(alt)).filter((p): p is StokKarti => Boolean(p));
-      const uniqueIds = new Set(ocrHits.map(p => p.id));
-      if (uniqueIds.size === 1) { codeHit = ocrHits[0]; codeWasOcrFixed = true; }
-    }
-  }
-
-  // Conflict check if BOTH barcode and code were explicitly observed and disagree
-  if (barcodeHit && codeHit && barcodeHit.id !== codeHit.id) {
-    return {
-      tier: 'conflict', matchedStage: 'none', selected: null, autoSelectAllowed: false, hasConflict: true,
-      extractedCode, extractedName, validBarcode,
-      candidates: [
-        { product: barcodeHit, score: 0.75, matchedSignals: ['barcode'], evidence: [`Barkod eşleşti: ${validBarcode}`] },
-        { product: codeHit, score: 0.75, matchedSignals: [codeWasOcrFixed ? 'ocr_code' : 'code'], evidence: [`Stok kodu eşleşti: ${extractedCode}`] },
-      ],
-      explanation: `Çakışan tanımlayıcı: barkod (${barcodeHit.productCode}) ile stok kodu (${codeHit.productCode}) farklı ürünlere işaret ediyor.`,
-    };
-  }
-
-  // If Barcode (Priority 1) matched cleanly -> STOP immediately (1 signal sufficient!)
-  if (barcodeHit) {
-    return {
-      tier: 'high', matchedStage: 'barcode', selected: barcodeHit, autoSelectAllowed: true, hasConflict: false,
-      extractedCode, extractedName, validBarcode,
-      candidates: [{ product: barcodeHit, score: 0.99, matchedSignals: ['barcode'], evidence: [`1. Barkod doğrulandı: ${validBarcode}`] }],
-      explanation: `${barcodeHit.productCode} — Barkod ile anında eşleşti (${validBarcode})`,
-    };
-  }
-
-  // Compute name candidates only when needed (for conflict check if nameText present, or Step 3 fallback)
-  const nameMatches: { product: StokKarti; score: number }[] = [];
-  if (extractedName && extractedName.length >= 4) {
-    for (const p of products) {
-      if (p.archived) continue;
-      const s = scoreNameSimilarity(extractedName, p.productName);
-      if (s >= 0.70) nameMatches.push({ product: p, score: s });
-    }
-    nameMatches.sort((a, b) => b.score - a.score);
-  }
-  const topName = nameMatches[0];
-
-  // If Stock Code (Priority 2) matched -> verify no explicit contradictory product name, then accept!
-  if (codeHit) {
-    if (topName && topName.score >= 0.88 && topName.product.id !== codeHit.id && scoreNameSimilarity(extractedName!, codeHit.productName) < 0.5) {
+  // PRIORITY 1: Product Barcode (GTIN-14 / Exact / INV-PA / Approved Alias) -> STOP IMMEDIATELY
+  if (validBarcode) {
+    const barcodeHit = byBarcode.get(validBarcode)
+      ?? byBarcode.get(gtinKey(validBarcode))
+      ?? byCode.get(validBarcode)
+      ?? (invPaCode ? byCode.get(canonicalSku(invPaCode)) : undefined)
+      ?? (approvedAliases.has(validBarcode) ? byCode.get(approvedAliases.get(validBarcode)!) : undefined);
+    if (barcodeHit) {
       return {
-        tier: 'conflict', matchedStage: 'none', selected: null, autoSelectAllowed: false, hasConflict: true,
+        tier: 'high', matchedStage: 'barcode', skippedStages: ['stock_code', 'product_name'],
+        selected: barcodeHit, autoSelectAllowed: true, hasConflict: false,
         extractedCode, extractedName, validBarcode,
-        candidates: [
-          { product: codeHit, score: 0.8, matchedSignals: [codeWasOcrFixed ? 'ocr_code' : 'code'], evidence: [`Stok kodu: ${codeHit.productCode}`] },
-          { product: topName.product, score: topName.score, matchedSignals: ['name'], evidence: [`Ürün adı: ${extractedName}`] },
-        ],
-        explanation: `Çakışan etiket verisi: kod (${codeHit.productCode}) ile okunan ürün adı (${topName.product.productCode}) uyuşmuyor.`,
+        candidates: [{ product: barcodeHit, score: 0.99, matchedSignals: ['barcode'], evidence: [`1. Barkod tekil eşleşti: ${validBarcode}`] }],
+        explanation: `${barcodeHit.productCode} — Barkod ile anında eşleşti (${validBarcode})`,
       };
     }
-    const nameAligned = Boolean(extractedName && scoreNameSimilarity(extractedName, codeHit.productName) >= 0.65);
-    const signals: ('code' | 'ocr_code' | 'name')[] = [codeWasOcrFixed ? 'ocr_code' : 'code', ...(nameAligned ? ['name' as const] : [])];
-    const score = codeWasOcrFixed ? (nameAligned ? 0.96 : 0.93) : (nameAligned ? 0.99 : 0.98);
-    return {
-      tier: 'high', matchedStage: 'code', selected: codeHit, autoSelectAllowed: true, hasConflict: false,
-      extractedCode, extractedName, validBarcode,
-      candidates: [{ product: codeHit, score, matchedSignals: signals, evidence: [`2. Stok kodu eşleşti: ${codeHit.productCode}`] }],
-      explanation: `${codeHit.productCode} — Stok kodu ile eşleşti`,
-    };
   }
 
-  // STEP 3 (Priority 3): Product Name fallback (only when neither Barcode nor Stock Code matched)
+  // PRIORITY 2: Stock Code (Exact or Approved Alias -> STOP; OCR-corrected requires confidence/non-contradiction)
+  if (extractedCode) {
+    const exactHit = byCode.get(extractedCode)
+      ?? (approvedAliases.has(extractedCode) ? byCode.get(approvedAliases.get(extractedCode)!) : undefined);
+    if (exactHit) {
+      return {
+        tier: 'high', matchedStage: 'code', skippedStages: ['product_name'],
+        selected: exactHit, autoSelectAllowed: true, hasConflict: false,
+        extractedCode, extractedName, validBarcode,
+        candidates: [{ product: exactHit, score: 0.98, matchedSignals: ['code'], evidence: [`2. Stok kodu tam eşleşti: ${exactHit.productCode}`] }],
+        explanation: `${exactHit.productCode} — Stok kodu ile eşleşti`,
+      };
+    }
+
+    const ocrHits = generateOcrCodeCandidates(extractedCode).slice(1).map(alt => byCode.get(alt)).filter((p): p is StokKarti => Boolean(p));
+    const uniqueOcrHits = [...new Map(ocrHits.map(p => [p.id, p])).values()];
+    if (uniqueOcrHits.length === 1) {
+      const candidate = uniqueOcrHits[0];
+      const nameMatches = extractedName ? rankByProductName(extractedName, products) : [];
+      const topName = nameMatches[0];
+      if (topName && topName.score >= 0.88 && topName.product.id !== candidate.id && scoreNameSimilarity(extractedName!, candidate.productName) < 0.5) {
+        return {
+          tier: 'conflict', matchedStage: 'none', selected: null, autoSelectAllowed: false, hasConflict: true,
+          extractedCode, extractedName, validBarcode,
+          candidates: [
+            { product: candidate, score: 0.72, matchedSignals: ['ocr_code'], evidence: [`OCR düzeltme adayı: ${candidate.productCode}`] },
+            { product: topName.product, score: topName.score, matchedSignals: ['name'], evidence: [`Okunan ürün adı: ${extractedName}`] },
+          ],
+          explanation: `OCR düzeltme adayı (${candidate.productCode}) ile ürün adı (${topName.product.productCode}) uyuşmuyor; onay gerekli.`,
+        };
+      }
+      const nameAligned = Boolean(extractedName && scoreNameSimilarity(extractedName, candidate.productName) >= 0.65);
+      const allowAuto = nameAligned || (obs.ocrConfidence ?? 80) >= 75;
+      return {
+        tier: allowAuto ? 'high' : 'medium', matchedStage: 'code', skippedStages: ['product_name'],
+        selected: allowAuto ? candidate : null, autoSelectAllowed: allowAuto, hasConflict: false,
+        extractedCode, extractedName, validBarcode,
+        candidates: [{ product: candidate, score: nameAligned ? 0.96 : 0.86, matchedSignals: nameAligned ? ['ocr_code', 'name'] : ['ocr_code'], evidence: [`2. Stok kodu OCR düzeltmesi: ${extractedCode} → ${candidate.productCode}`] }],
+        explanation: allowAuto ? `${candidate.productCode} — Stok kodu (OCR düzeltme) ile eşleşti` : `Olası OCR stok kodu (${candidate.productCode}) — lütfen onaylayın.`,
+      };
+    }
+  }
+
+  // PRIORITY 3: Product Name Fallback (only when Barcode & Stock Code did not match)
+  const nameMatches = extractedName ? rankByProductName(extractedName, products) : [];
+  const topName = nameMatches[0];
   if (topName) {
     const second = nameMatches[1];
-    const clearWinner = topName.score >= 0.80 && (!second || topName.score - second.score >= 0.08);
+    const queryWords = extractedName!.split(/[\s\-()/]+/).filter(w => w.length >= 2).length;
+    const exactSingle = topName.score >= 0.96 && (!second || topName.score - second.score >= 0.05);
+    const clearMulti = queryWords >= 2 && topName.score >= 0.85 && (!second || topName.score - second.score >= 0.10);
+    const clearWinner = exactSingle || clearMulti;
     const candidates: VisualStockCandidate[] = nameMatches.slice(0, 5).map(m => ({
       product: m.product, score: m.score, matchedSignals: ['name'], evidence: [`3. Ürün adı eşleşmesi (%${Math.round(m.score * 100)})`],
     }));
@@ -161,7 +145,7 @@ export function matchVisualStockObservation(
       tier: clearWinner ? 'high' : 'medium', matchedStage: 'name',
       selected: clearWinner ? topName.product : null, autoSelectAllowed: clearWinner, hasConflict: false,
       extractedCode, extractedName, validBarcode, candidates,
-      explanation: clearWinner ? `${topName.product.productCode} — Ürün adı ile eşleşti` : 'Birden fazla olası ürün adı adayı bulundu; lütfen seçin.',
+      explanation: clearWinner ? `${topName.product.productCode} — Ürün adı ile eşleşti` : 'Birden fazla benzer ürün adı bulundu; lütfen doğru ürünü seçin.',
     };
   }
 
@@ -169,7 +153,7 @@ export function matchVisualStockObservation(
     tier: 'no_match', matchedStage: 'none', selected: null, candidates: [], autoSelectAllowed: false, hasConflict: false,
     extractedCode, extractedName, validBarcode,
     explanation: rawBc && isNonIdentifyingBarcode(rawBc)
-      ? `Barkod ("${rawBc}") tekil kod değil; stok kodu veya ürün adı okunuyor...`
-      : 'Çerçeve içinde eşleşen barkod, stok kodu veya ürün adı aranıyor...',
+      ? `Barkod ("${rawBc}") tekil tanımlayıcı değil; stok kodu yedeğine geçildi.`
+      : 'Barkod eşleşmedi; stok kodu veya ürün adı bekleniyor.',
   };
 }

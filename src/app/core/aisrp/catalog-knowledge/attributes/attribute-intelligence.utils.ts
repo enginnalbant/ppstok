@@ -1,7 +1,9 @@
 /** Phase 4: Technical attribute extraction, unit normalization, and variant differentiation. */
 import { foldTurkishToAscii } from '../language-intelligence/name-intelligence.utils';
 
-export type AttributeGroup = 'dimension' | 'diameter' | 'material' | 'surface' | 'color' | 'construction' | 'head_type' | 'packaging';
+export type AttributeGroup = 'dimension' | 'diameter' | 'material' | 'surface' | 'color' | 'construction' | 'head_type' | 'packaging' | 'standard';
+
+export { extractStructuredDescriptors, type DescriptorCategory, type DescriptorExtractionResult, type TechnicalDescriptor } from './technical-descriptor.utils';
 
 export interface ExtractedAttribute {
   readonly group: AttributeGroup;
@@ -17,21 +19,27 @@ export interface VariantProfile {
 }
 
 const MATERIALS: readonly [string, string][] = [
+  ['PASLANMAZ CELIK', 'stainless_steel'], ['STAINLESS STEEL', 'stainless_steel'],
   ['AHSAP', 'wood'], ['WOOD', 'wood'], ['SOLID', 'solid_wood'], ['METAL', 'metal'],
   ['CELIK', 'steel'], ['STEEL', 'steel'], ['ALUMINYUM', 'aluminium'], ['PLASTIK', 'plastic'], ['DERI', 'leather'],
 ];
 const SURFACES: readonly [string, string][] = [
-  ['GALVANIZ', 'galvanized'], ['ZN', 'zinc_plated'], ['KROM', 'chrome'], ['BOYALI', 'painted'], ['KAPLAMA', 'coated'],
+  ['GALVANIZ', 'galvanized'], ['GALVANIZED', 'galvanized'], ['ZN', 'zinc_plated'], ['ZINC PLATED', 'zinc_plated'],
+  ['KROM', 'chrome'], ['CHROME', 'chrome'], ['BOYALI', 'painted'], ['KAPLAMA', 'coated'],
 ];
 const COLORS: readonly [string, string][] = [
   ['SIYAH', 'black'], ['BLACK', 'black'], ['BEYAZ', 'white'], ['WHITE', 'white'],
   ['KIRMIZI', 'red'], ['SARI', 'yellow'], ['MAVI', 'blue'], ['YESIL', 'green'], ['GRI', 'gray'], ['KREM', 'cream'],
 ];
 const CONSTRUCTIONS: readonly [string, string][] = [
-  ['KATLANIR', 'foldable'], ['FOLDABLE', 'foldable'], ['SABIT', 'fixed'], ['ACIK KANCA', 'open_hook'],
+  ['KATLANIR', 'foldable'], ['FOLDABLE', 'foldable'], ['SABIT', 'fixed'], ['ACIK KANCA', 'open_hook'], ['AYARLANABILIR', 'adjustable'],
 ];
 const HEAD_TYPES: readonly [string, string][] = [
-  ['BMB', 'dome'], ['BOMBE', 'dome'], ['YHB', 'countersunk'], ['AKB', 'hex'], ['IMBUS', 'socket'],
+  ['BOMBE BASLI', 'dome'], ['DOME HEAD', 'dome'], ['HAVSA BASLI', 'countersunk'], ['COUNTERSUNK', 'countersunk'],
+  ['SILINDIR BASLI', 'cylinder'], ['PAN HEAD', 'pan'], ['BMB', 'dome'], ['BOMBE', 'dome'], ['YHB', 'countersunk'], ['AKB', 'hex'], ['IMBUS', 'socket'],
+];
+const PACKAGINGS: readonly [string, string][] = [
+  ['KUTU', 'box'], ['BOX', 'box'], ['SETI', 'set'], ['SET', 'set'], ['TAKIM', 'set'], ['PAKET', 'pack'], ['POSETI', 'bag'],
 ];
 
 function toNum(raw: string): number {
@@ -48,6 +56,10 @@ function toMm(val: number, unit: string): number {
 export function extractTechnicalAttributes(rawText: string): ExtractedAttribute[] {
   const folded = foldTurkishToAscii(rawText);
   const attrs: ExtractedAttribute[] = [];
+
+  for (const m of folded.matchAll(/\b(DIN|ISO|EN)\s*[- ]?(\d{2,5}[A-Z]?)\b/g)) {
+    attrs.push({ group: 'standard', key: 'standard', rawExpression: m[0], normalizedValue: `${m[1]}-${m[2]}` });
+  }
 
   // Thread + length: M8*80, M8X80, M6x25
   const threadRe = /\b(M\d+(?:[.,]\d+)?)\s*[*X]\s*(\d+(?:[.,]\d+)?)\b/g;
@@ -93,6 +105,7 @@ export function extractTechnicalAttributes(rawText: string): ExtractedAttribute[
   pushLexical('color', 'color', COLORS);
   pushLexical('construction', 'construction', CONSTRUCTIONS);
   pushLexical('head_type', 'head_type', HEAD_TYPES);
+  pushLexical('packaging', 'packaging', PACKAGINGS);
   return attrs;
 }
 

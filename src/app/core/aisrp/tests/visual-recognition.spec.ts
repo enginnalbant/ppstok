@@ -109,9 +109,9 @@ test('OCR confusion recovery, conflict flagging, variant safety, and 0% false po
   assert.equal(ocrRecovered.tier, 'high');
   assert.equal(ocrRecovered.selected?.productCode, 'PP002540');
 
-  // Conflicting code vs product name MUST block auto-selection and flag conflict
+  // Conflicting OCR-corrected guess vs product name MUST block auto-selection and flag conflict
   const conflict = matchVisualStockObservation(
-    { codeText: 'PP002540', nameText: 'SİYAH DERİ', timestampMs: 1 },
+    { codeText: 'PPO0254O', nameText: 'SİYAH DERİ', timestampMs: 1 },
     catalogProducts
   );
   assert.equal(conflict.tier, 'conflict');
