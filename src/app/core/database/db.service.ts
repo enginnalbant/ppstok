@@ -1,4 +1,4 @@
-import { Injectable } from '@angular/core';
+import { Injectable, signal } from '@angular/core';
 import { BehaviorSubject, Observable } from 'rxjs';
 import type {
   Bookmark,
@@ -33,6 +33,8 @@ import {
 
 @Injectable({ providedIn: 'root' })
 export class Db {
+  readonly collectionErrors = signal<Record<string, string>>({});
+
   private readonly subjects = {
     cariler: new BehaviorSubject<Cari[]>([]),
     siparisler: new BehaviorSubject<Siparis[]>([]),
@@ -67,7 +69,19 @@ export class Db {
     this.listenersInitialized = true;
     for (const col of ALL_COLLECTIONS) {
       const subject = this.subjects[col] as BehaviorSubject<unknown[]>;
-      this.unsubscribers.push(subscribeFirestoreCollection(col, subject));
+      this.unsubscribers.push(
+        subscribeFirestoreCollection(col, subject, undefined, err => {
+          this.collectionErrors.update(prev => {
+            if (!err) {
+              if (!(col in prev)) return prev;
+              const next = { ...prev };
+              delete next[col];
+              return next;
+            }
+            return { ...prev, [col]: err.message || 'Veri yüklenemedi' };
+          });
+        })
+      );
     }
   }
 

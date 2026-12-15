@@ -24,7 +24,7 @@
 | `features/cari` | 50 | 3 | 40 | 5 | 1 |
 | `features/dashboard` | 23 | 1 | 16 | 4 | 1 |
 | `features/fason` | 37 | 2 | 30 | 4 | 0 |
-| `features/inventory` | 183 | 10 | 128 | 32 | 11 |
+| `features/inventory` | 187 | 10 | 128 | 36 | 11 |
 | `features/islerim` | 44 | 3 | 38 | 2 | 0 |
 | `features/local-db` | 19 | 2 | 14 | 2 | 0 |
 | `features/mal-kabul` | 16 | 1 | 12 | 2 | 0 |

@@ -1,6 +1,6 @@
 # Dependency Catalog
 
-- **Confirmed Static File Edges:** 1803
+- **Confirmed Static File Edges:** 1818
 - **Runtime Dynamic Edges:** 10
 - **Circular Dependencies:** 0
 - **Layer Boundary Violations:** 0
@@ -9,7 +9,7 @@
 | File | Incoming Static Imports |
 |---|---:|
 | `src/app/models/index.ts` | 235 |
-| `src/app/core/state/app-store.service.ts` | 80 |
+| `src/app/core/state/app-store.service.ts` | 81 |
 | `src/app/core/state/app-ui.service.ts` | 59 |
 | `src/app/features/inventory/services/inventory-dashboard.service.ts` | 39 |
 | `src/app/core/domain/order-math.utils.ts` | 24 |

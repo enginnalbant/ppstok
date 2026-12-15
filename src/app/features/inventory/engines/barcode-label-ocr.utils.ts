@@ -1,5 +1,6 @@
 import type { StokKarti } from '../../../models';
 import { decodeBarcode, resolveScannedBarcode } from './barcode-engine.utils';
+import { barcodesMatchNormalized } from './barcode-normalize.utils';
 
 export type LabelMatchMethod = 'product_code' | 'product_code_fuzzy' | 'sku' | 'barcode' | 'none';
 
@@ -137,8 +138,7 @@ export function resolveLabelReading(reading: LabelReadingInput, parts: StokKarti
 
   // PRIORITY 2: Fallback to Barcode image / number when Product Code didn't match
   for (const bc of barcodeCandidates) {
-    const bcKey = normExact(bc);
-    const byBarcode = activeParts.find(p => p.barcode && normExact(p.barcode) === bcKey);
+    const byBarcode = activeParts.find(p => barcodesMatchNormalized(p.barcode, bc));
     const hit = byBarcode || resolveScannedBarcode(bc, activeParts, [], [], barcodePrefix).part;
     if (hit) {
       return {

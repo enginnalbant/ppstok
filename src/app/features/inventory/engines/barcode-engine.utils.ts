@@ -5,6 +5,7 @@ import type {
   StockLocation,
   StokKarti
 } from '../../../models';
+import { barcodesMatchNormalized } from './barcode-normalize.utils';
 
 export interface BarcodeResolutionResult {
   matched: boolean;
@@ -123,7 +124,7 @@ export function resolveScannedBarcode(
   }
 
   const byBarcode = parts.find(
-    p => p.barcode?.toLowerCase() === payload.raw.toLowerCase() || p.barcode?.toLowerCase() === needle || p.id.toLowerCase() === needle
+    p => barcodesMatchNormalized(p.barcode, payload.raw) || barcodesMatchNormalized(p.barcode, needle) || p.id.toLowerCase() === needle
   );
   if (byBarcode) {
     return {

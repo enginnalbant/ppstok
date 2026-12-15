@@ -93,7 +93,7 @@
 | `src/app/features/inventory` | 2 |
 | `src/app/features/inventory/components` | 24 |
 | `src/app/features/inventory/components/workspace` | 70 |
-| `src/app/features/inventory/engines` | 26 |
+| `src/app/features/inventory/engines` | 30 |
 | `src/app/features/inventory/events` | 1 |
 | `src/app/features/inventory/logic` | 6 |
 | `src/app/features/inventory/modals` | 34 |

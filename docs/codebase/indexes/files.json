@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T09:34:22.728Z",
-    "git_commit": "a148c5a",
+    "generated_at": "2026-12-15T10:04:02.933Z",
+    "git_commit": "2dae4de",
     "mode": "incremental",
-    "duration_ms": 186,
-    "cache_hits": 907,
-    "reparsed_files": 1,
+    "duration_ms": 419,
+    "cache_hits": 897,
+    "reparsed_files": 15,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1139,
-    "total_indexed": 908,
+    "total_discovered": 1143,
+    "total_indexed": 912,
     "total_excluded": 170,
     "total_unindexed": 66,
     "by_language": {
@@ -25,7 +25,7 @@
       "javascript": 15,
       "css": 2,
       "html": 242,
-      "typescript": 542
+      "typescript": 546
     }
   },
   "files": [
@@ -3425,13 +3425,13 @@
       "language": "typescript",
       "module": "core/database",
       "layer": "database",
-      "lines": 167,
-      "size_bytes": 8655,
-      "hash": "2843264c3068dfbb",
+      "lines": 181,
+      "size_bytes": 9099,
+      "hash": "8ebc719d3698aec1",
       "exports": [
         "Db"
       ],
-      "symbol_count": 74,
+      "symbol_count": 75,
       "dependencies": [
         "src/app/models/index.ts",
         "src/app/core/database/firestore-helpers.ts"
@@ -3462,9 +3462,9 @@
       "language": "typescript",
       "module": "core/database",
       "layer": "database",
-      "lines": 215,
-      "size_bytes": 5995,
-      "hash": "81d34d11160b1467",
+      "lines": 197,
+      "size_bytes": 6120,
+      "hash": "f08ffc13db56aba0",
       "exports": [
         "ALL_COLLECTIONS",
         "INVENTORY_ENGINE_COLLECTIONS",
@@ -4756,9 +4756,9 @@
       "language": "typescript",
       "module": "core/state",
       "layer": "state",
-      "lines": 129,
-      "size_bytes": 5163,
-      "hash": "2be2f27f76032bb6",
+      "lines": 130,
+      "size_bytes": 5232,
+      "hash": "4071165d63cc4384",
       "exports": [
         "ResponseTemplate",
         "AppStoreService"
@@ -9903,15 +9903,41 @@
       ]
     },
     {
+      "path": "src/app/features/inventory/engines/barcode-camera-helpers.utils.ts",
+      "name": "barcode-camera-helpers.utils.ts",
+      "directory": "src/app/features/inventory/engines",
+      "language": "typescript",
+      "module": "features/inventory",
+      "layer": "utility",
+      "lines": 79,
+      "size_bytes": 3580,
+      "hash": "e43922fdbd79117f",
+      "exports": [
+        "ScannerScanMode",
+        "ScannerErrorKind",
+        "CameraDeviceOption",
+        "SUPPORTED_BARCODE_FORMATS",
+        "filterValidCameraDevices",
+        "pickPreferredRearDevice",
+        "isRearCameraLabel",
+        "buildCameraConstraints",
+        "applyContinuousFocusIfSupported",
+        "hasTorchCapability",
+        "classifyCameraError"
+      ],
+      "symbol_count": 11,
+      "dependencies": []
+    },
+    {
       "path": "src/app/features/inventory/engines/barcode-engine.utils.ts",
       "name": "barcode-engine.utils.ts",
       "directory": "src/app/features/inventory/engines",
       "language": "typescript",
       "module": "features/inventory",
       "layer": "utility",
-      "lines": 164,
-      "size_bytes": 5419,
-      "hash": "ab5389d68f642dbe",
+      "lines": 165,
+      "size_bytes": 5488,
+      "hash": "341b85485f4f713a",
       "exports": [
         "BarcodeResolutionResult",
         "BarcodeSvgBar",
@@ -9922,7 +9948,8 @@
       ],
       "symbol_count": 6,
       "dependencies": [
-        "src/app/models/index.ts"
+        "src/app/models/index.ts",
+        "src/app/features/inventory/engines/barcode-normalize.utils.ts"
       ]
     },
     {
@@ -9932,15 +9959,36 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "utility",
-      "lines": 151,
-      "size_bytes": 5304,
-      "hash": "074117cc5c179834",
+      "lines": 158,
+      "size_bytes": 5795,
+      "hash": "2e418d40f8ca0f50",
       "exports": [
         "DualZoneImageReadResult",
+        "warmOcrWorker",
         "readLabelFromVideoFrame",
         "readLabelFromImageFile"
       ],
-      "symbol_count": 7,
+      "symbol_count": 8,
+      "dependencies": [
+        "src/app/core/aisrp/vision/ocr-preprocessor.utils.ts",
+        "src/app/features/inventory/engines/barcode-image-sizing.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/inventory/engines/barcode-image-sizing.utils.ts",
+      "name": "barcode-image-sizing.utils.ts",
+      "directory": "src/app/features/inventory/engines",
+      "language": "typescript",
+      "module": "features/inventory",
+      "layer": "utility",
+      "lines": 29,
+      "size_bytes": 819,
+      "hash": "6b57a50153e4b108",
+      "exports": [
+        "CanvasTargetSize",
+        "computeUniformCanvasSize"
+      ],
+      "symbol_count": 2,
       "dependencies": []
     },
     {
@@ -9951,8 +9999,8 @@
       "module": "features/inventory",
       "layer": "utility",
       "lines": 159,
-      "size_bytes": 7453,
-      "hash": "f11bc3b416625b71",
+      "size_bytes": 7484,
+      "hash": "c07a585e39da8859",
       "exports": [
         "LabelMatchMethod",
         "LabelReadingInput",
@@ -9964,7 +10012,27 @@
       "symbol_count": 8,
       "dependencies": [
         "src/app/models/index.ts",
-        "src/app/features/inventory/engines/barcode-engine.utils.ts"
+        "src/app/features/inventory/engines/barcode-engine.utils.ts",
+        "src/app/features/inventory/engines/barcode-normalize.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/inventory/engines/barcode-normalize.utils.ts",
+      "name": "barcode-normalize.utils.ts",
+      "directory": "src/app/features/inventory/engines",
+      "language": "typescript",
+      "module": "features/inventory",
+      "layer": "utility",
+      "lines": 23,
+      "size_bytes": 900,
+      "hash": "82ddb659768020b7",
+      "exports": [
+        "normalizeBarcodeForMatch",
+        "barcodesMatchNormalized"
+      ],
+      "symbol_count": 2,
+      "dependencies": [
+        "src/app/core/aisrp/identity/normalizer.utils.ts"
       ]
     },
     {
@@ -10486,6 +10554,28 @@
       "symbol_count": 7,
       "dependencies": [
         "src/app/models/index.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/inventory/engines/wizard-live-scan.utils.ts",
+      "name": "wizard-live-scan.utils.ts",
+      "directory": "src/app/features/inventory/engines",
+      "language": "typescript",
+      "module": "features/inventory",
+      "layer": "utility",
+      "lines": 51,
+      "size_bytes": 1848,
+      "hash": "ef6e62372b6cae26",
+      "exports": [
+        "OCR_FALLBACK_NOTICE_TR",
+        "LiveScanDependencies",
+        "LiveScanOutcome",
+        "resolveLiveDecodedBarcode"
+      ],
+      "symbol_count": 4,
+      "dependencies": [
+        "src/app/features/inventory/engines/barcode-image-reader.utils.ts",
+        "src/app/features/inventory/engines/barcode-label-ocr.utils.ts"
       ]
     },
     {
@@ -11046,9 +11136,9 @@
       "language": "html",
       "module": "features/inventory",
       "layer": "ui-modal",
-      "lines": 148,
-      "size_bytes": 10744,
-      "hash": "aef6cb00dd695c10",
+      "lines": 152,
+      "size_bytes": 11072,
+      "hash": "edf0eebc52dffd7d",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -11060,14 +11150,16 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "ui-modal",
-      "lines": 106,
-      "size_bytes": 3520,
-      "hash": "36735ac8142d1955",
+      "lines": 110,
+      "size_bytes": 4123,
+      "hash": "6be29f57245108c7",
       "exports": [
         "WizardBarcodeScannerComponent"
       ],
-      "symbol_count": 13,
+      "symbol_count": 14,
       "dependencies": [
+        "src/app/core/state/app-store.service.ts",
+        "src/app/features/inventory/engines/wizard-live-scan.utils.ts",
         "src/app/features/inventory/services/stock-movement-wizard.service.ts"
       ]
     },
@@ -11279,20 +11371,19 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "service",
-      "lines": 204,
-      "size_bytes": 8186,
-      "hash": "14993f9fb692958f",
+      "lines": 218,
+      "size_bytes": 9012,
+      "hash": "2330e715cfd26052",
       "exports": [
-        "ScannerScanMode",
-        "ScannerErrorKind",
-        "CameraDeviceOption",
         "BarcodeScannerService"
       ],
-      "symbol_count": 28,
+      "symbol_count": 25,
       "dependencies": [
         "src/app/models/index.ts",
+        "src/app/features/inventory/engines/barcode-camera-helpers.utils.ts",
         "src/app/features/inventory/engines/barcode-image-reader.utils.ts",
-        "src/app/features/inventory/engines/barcode-label-ocr.utils.ts"
+        "src/app/features/inventory/engines/barcode-label-ocr.utils.ts",
+        "src/app/features/inventory/engines/wizard-live-scan.utils.ts"
       ]
     },
     {
@@ -11427,14 +11518,14 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "service",
-      "lines": 212,
-      "size_bytes": 11328,
-      "hash": "b7836c6c4bda52f2",
+      "lines": 216,
+      "size_bytes": 11501,
+      "hash": "25280533ff5e68bd",
       "exports": [
         "MissingScanDraft",
         "StockMovementWizardService"
       ],
-      "symbol_count": 36,
+      "symbol_count": 37,
       "dependencies": [
         "src/app/core/state/app-store.service.ts",
         "src/app/core/state/app-ui.service.ts",
@@ -11505,14 +11596,18 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "test",
-      "lines": 76,
-      "size_bytes": 3179,
-      "hash": "fed93239bad8aaca",
+      "lines": 180,
+      "size_bytes": 8707,
+      "hash": "20f8d5be7b3c3cee",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
         "src/app/models/index.ts",
-        "src/app/features/inventory/engines/barcode-label-ocr.utils.ts"
+        "src/app/features/inventory/engines/barcode-engine.utils.ts",
+        "src/app/features/inventory/engines/barcode-image-sizing.utils.ts",
+        "src/app/features/inventory/engines/barcode-label-ocr.utils.ts",
+        "src/app/features/inventory/engines/barcode-normalize.utils.ts",
+        "src/app/features/inventory/engines/wizard-live-scan.utils.ts"
       ]
     },
     {

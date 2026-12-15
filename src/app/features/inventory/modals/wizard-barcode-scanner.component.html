@@ -53,7 +53,7 @@
 
   <!-- DUAL-ZONE VIEWFINDER: ÜRÜN KODU (PRIORITY 1) + BARKOD GÖRSELİ (PRIORITY 2) -->
   <div class="relative rounded-xl overflow-hidden bg-slate-950 border border-slate-800 h-48 sm:h-52 flex items-center justify-center">
-    <video #scannerVideo playsinline muted class="w-full h-full object-cover" [class.hidden]="!scanner.isActive()"></video>
+    <video #scannerVideo playsinline muted [class]="scanner.isActive() ? 'w-full h-full object-cover' : 'w-full h-full object-cover opacity-0 pointer-events-none absolute'"></video>
     @if (scanner.isActive()) {
       <div class="pointer-events-none absolute inset-0 flex flex-col items-center justify-center gap-1.5 px-4">
         <div class="w-64 h-14 border-2 border-emerald-400 rounded-lg bg-emerald-500/10 flex items-start justify-between px-2 py-0.5 shadow-[0_0_0_9999px_rgba(2,6,23,0.35)]">
@@ -77,6 +77,10 @@
       </div>
     }
   </div>
+
+  @if (stockLoadWarning(); as stockWarn) {
+    <div class="p-2.5 rounded-lg border border-amber-300 bg-amber-50 text-amber-900 text-xs flex items-center gap-2"><mat-icon class="text-base text-amber-600 shrink-0">warning</mat-icon><span>{{ stockWarn }}</span></div>
+  }
 
   @if (scanner.errorMessage()) {
     <div class="p-3 rounded-lg border border-rose-200 bg-rose-50 text-rose-800 text-xs flex flex-wrap items-center justify-between gap-2">

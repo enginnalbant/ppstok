@@ -2,7 +2,7 @@
 
 ```mermaid
 flowchart LR
-  features_inventory["features/inventory"] -->|32| core_state["core/state"]
+  features_inventory["features/inventory"] -->|33| core_state["core/state"]
   core_aisrp["core/aisrp"] -->|27| models["models"]
   core_domain["core/domain"] -->|24| models["models"]
   features_orders["features/orders"] -->|18| core_domain["core/domain"]
@@ -49,6 +49,7 @@ flowchart LR
   core_state["core/state"] -->|2| models["models"]
   core_wasm["core/wasm"] -->|2| core_domain["core/domain"]
   features_fason["features/fason"] -->|2| core_domain["core/domain"]
+  features_inventory["features/inventory"] -->|2| core_aisrp["core/aisrp"]
   features_inventory["features/inventory"] -->|2| core_database["core/database"]
   features_inventory["features/inventory"] -->|2| core_outbox["core/outbox"]
   features_inventory["features/inventory"] -->|2| core_wasm["core/wasm"]

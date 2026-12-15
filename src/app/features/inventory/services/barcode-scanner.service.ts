@@ -1,30 +1,17 @@
 import { Injectable, signal } from '@angular/core';
 import { BrowserMultiFormatReader, type IScannerControls } from '@zxing/browser';
-import { BarcodeFormat, DecodeHintType } from '@zxing/library';
+import { DecodeHintType } from '@zxing/library';
 import type { StokKarti } from '../../../models';
 import {
-  readLabelFromImageFile,
-  readLabelFromVideoFrame,
-  type DualZoneImageReadResult
-} from '../engines/barcode-image-reader.utils';
-import {
-  resolveLabelReading,
-  type LabelMatchResult,
-  type LabelReadingInput
-} from '../engines/barcode-label-ocr.utils';
+  applyContinuousFocusIfSupported, buildCameraConstraints, classifyCameraError,
+  filterValidCameraDevices, hasTorchCapability, isRearCameraLabel, pickPreferredRearDevice,
+  SUPPORTED_BARCODE_FORMATS, type CameraDeviceOption, type ScannerErrorKind, type ScannerScanMode
+} from '../engines/barcode-camera-helpers.utils';
+import { readLabelFromImageFile, readLabelFromVideoFrame, warmOcrWorker, type DualZoneImageReadResult } from '../engines/barcode-image-reader.utils';
+import { resolveLabelReading, type LabelMatchResult, type LabelReadingInput } from '../engines/barcode-label-ocr.utils';
+import { OCR_FALLBACK_NOTICE_TR } from '../engines/wizard-live-scan.utils';
 
-export type ScannerScanMode = 'single' | 'continuous';
-export type ScannerErrorKind = 'permission_denied' | 'not_found' | 'in_use' | 'insecure_context' | 'unknown';
-
-export interface CameraDeviceOption {
-  deviceId: string;
-  label: string;
-}
-
-const SUPPORTED_FORMATS = [
-  BarcodeFormat.EAN_13, BarcodeFormat.EAN_8, BarcodeFormat.UPC_A, BarcodeFormat.UPC_E,
-  BarcodeFormat.CODE_128, BarcodeFormat.CODE_39, BarcodeFormat.QR_CODE, BarcodeFormat.ITF
-];
+export type { CameraDeviceOption, ScannerErrorKind, ScannerScanMode };
 
 @Injectable({ providedIn: 'root' })
 export class BarcodeScannerService {
@@ -33,6 +20,7 @@ export class BarcodeScannerService {
   private videoElement: HTMLVideoElement | null = null;
   private lastCode = '';
   private lastTimeMs = 0;
+  private userExplicitDevice = false;
 
   readonly isActive = signal<boolean>(false);
   readonly isInitializing = signal<boolean>(false);
@@ -45,28 +33,58 @@ export class BarcodeScannerService {
   readonly torchEnabled = signal<boolean>(false);
   readonly errorKind = signal<ScannerErrorKind | null>(null);
   readonly errorMessage = signal<string>('');
+  readonly lastOcrFailed = signal<boolean>(false);
   readonly lastLabelReading = signal<DualZoneImageReadResult | null>(null);
 
   private createReader(): BrowserMultiFormatReader {
     const hints = new Map<DecodeHintType, unknown>();
-    hints.set(DecodeHintType.POSSIBLE_FORMATS, SUPPORTED_FORMATS);
+    hints.set(DecodeHintType.POSSIBLE_FORMATS, SUPPORTED_BARCODE_FORMATS);
     hints.set(DecodeHintType.TRY_HARDER, true);
     return new BrowserMultiFormatReader(hints, { delayBetweenScanAttempts: 250, delayBetweenScanSuccess: 350 });
   }
 
-  private pickPreferredDevice(list: MediaDeviceInfo[]): string {
-    const rear = list.find(d => /back|rear|environment|arka/i.test(d.label || ''));
-    return rear?.deviceId || list[0]?.deviceId || '';
+  private async openStream(
+    videoEl: HTMLVideoElement,
+    onDecoded: (rawText: string) => void | Promise<void>,
+    targetDevice: string
+  ): Promise<IScannerControls> {
+    const decodeCallback = (result: { getText(): string } | undefined | null) => {
+      if (!result) return;
+      const text = result.getText().trim();
+      if (!text) return;
+      const now = Date.now();
+      if (text === this.lastCode && now - this.lastTimeMs < this.cooldownMs()) return;
+      this.lastCode = text;
+      this.lastTimeMs = now;
+      try {
+        void Promise.resolve(onDecoded(text)).catch(() => undefined);
+      } catch {
+        // Never allow decode callback errors to escape
+      }
+      if (this.scanMode() === 'single') this.stop();
+    };
+
+    try {
+      return await this.reader!.decodeFromConstraints(buildCameraConstraints(targetDevice), videoEl, decodeCallback);
+    } catch (err) {
+      if (targetDevice && err instanceof Error && err.name === 'OverconstrainedError') {
+        this.selectedDeviceId.set('');
+        return await this.reader!.decodeFromConstraints(buildCameraConstraints(), videoEl, decodeCallback);
+      }
+      throw err;
+    }
   }
 
   async start(
     videoEl: HTMLVideoElement,
-    onDecoded: (rawText: string) => void,
-    requestedDeviceId?: string
+    onDecoded: (rawText: string) => void | Promise<void>,
+    requestedDeviceId?: string,
+    isRearAutoSwitch = false
   ): Promise<void> {
     this.stop();
     this.errorKind.set(null);
     this.errorMessage.set('');
+    this.lastOcrFailed.set(false);
     this.videoElement = videoEl;
 
     if (typeof window === 'undefined' || !navigator.mediaDevices?.getUserMedia) {
@@ -80,35 +98,42 @@ export class BarcodeScannerService {
       return;
     }
 
+    warmOcrWorker();
     this.isInitializing.set(true);
     try {
       this.reader = this.createReader();
-      const inputDevices = await BrowserMultiFormatReader.listVideoInputDevices();
-      this.devices.set(inputDevices.map((d, i) => ({ deviceId: d.deviceId, label: d.label || `Kamera ${i + 1}` })));
+      const initialDevices = filterValidCameraDevices(await BrowserMultiFormatReader.listVideoInputDevices());
+      this.devices.set(initialDevices);
 
-      const targetDevice = requestedDeviceId || this.selectedDeviceId() || this.pickPreferredDevice(inputDevices);
+      const cleanRequested = (requestedDeviceId || '').trim();
+      const targetDevice = cleanRequested || this.selectedDeviceId() || pickPreferredRearDevice(initialDevices);
       if (targetDevice) this.selectedDeviceId.set(targetDevice);
 
-      const constraints: MediaStreamConstraints = targetDevice
-        ? { video: { deviceId: { exact: targetDevice }, width: { ideal: 1280 }, height: { ideal: 720 } } }
-        : { video: { facingMode: { ideal: 'environment' }, width: { ideal: 1280 }, height: { ideal: 720 } } };
-
-      this.controls = await this.reader.decodeFromConstraints(constraints, videoEl, result => {
-        if (!result) return;
-        const text = result.getText().trim();
-        if (!text) return;
-        const now = Date.now();
-        if (text === this.lastCode && now - this.lastTimeMs < this.cooldownMs()) return;
-        this.lastCode = text;
-        this.lastTimeMs = now;
-        onDecoded(text);
-        if (this.scanMode() === 'single') this.stop();
-      });
-
+      this.controls = await this.openStream(videoEl, onDecoded, targetDevice);
       this.isActive.set(true);
+      applyContinuousFocusIfSupported(videoEl);
       this.detectTorchCapability(videoEl);
+
+      // Re-enumerate after permission grant so real deviceIds and rear labels are available
+      const refreshed = filterValidCameraDevices(await BrowserMultiFormatReader.listVideoInputDevices());
+      if (refreshed.length > 0) this.devices.set(refreshed);
+      const stream = videoEl.srcObject as MediaStream | null;
+      const activeId = stream?.getVideoTracks?.()?.[0]?.getSettings?.().deviceId || targetDevice;
+      if (activeId) this.selectedDeviceId.set(activeId);
+
+      if (!cleanRequested && !this.userExplicitDevice && !isRearAutoSwitch && refreshed.length > 1) {
+        const preferred = pickPreferredRearDevice(refreshed);
+        const preferredOpt = refreshed.find(d => d.deviceId === preferred);
+        if (preferred && preferred !== activeId && preferredOpt && isRearCameraLabel(preferredOpt.label)) {
+          this.isInitializing.set(false);
+          await this.start(videoEl, onDecoded, preferred, true);
+          return;
+        }
+      }
     } catch (err) {
-      this.classifyError(err);
+      const classified = classifyCameraError(err);
+      this.errorKind.set(classified.kind);
+      this.errorMessage.set(classified.message);
       this.stop();
     } finally {
       this.isInitializing.set(false);
@@ -118,10 +143,15 @@ export class BarcodeScannerService {
   async captureAndReadLabel(knownBarcode = ''): Promise<DualZoneImageReadResult | null> {
     if (!this.videoElement || !this.isActive() || this.isReadingLabel()) return null;
     this.isReadingLabel.set(true);
+    this.lastOcrFailed.set(false);
     try {
       const reading = await readLabelFromVideoFrame(this.videoElement, this.reader, knownBarcode);
       this.lastLabelReading.set(reading);
       return reading;
+    } catch {
+      this.lastOcrFailed.set(true);
+      if (!knownBarcode) this.errorMessage.set(OCR_FALLBACK_NOTICE_TR);
+      return null;
     } finally {
       this.isReadingLabel.set(false);
     }
@@ -139,10 +169,7 @@ export class BarcodeScannerService {
   }
 
   private detectTorchCapability(videoEl: HTMLVideoElement): void {
-    const stream = videoEl.srcObject as MediaStream | null;
-    const track = stream?.getVideoTracks()?.[0];
-    const caps = (track?.getCapabilities?.() ?? {}) as { torch?: boolean };
-    this.torchSupported.set(Boolean(caps.torch && this.controls?.switchTorch));
+    this.torchSupported.set(hasTorchCapability(videoEl, Boolean(this.controls?.switchTorch)));
     this.torchEnabled.set(false);
   }
 
@@ -157,9 +184,14 @@ export class BarcodeScannerService {
     }
   }
 
-  async switchCamera(deviceId: string, onDecoded: (rawText: string) => void): Promise<void> {
-    this.selectedDeviceId.set(deviceId);
-    if (this.videoElement) await this.start(this.videoElement, onDecoded, deviceId);
+  async switchCamera(deviceId: string, onDecoded: (rawText: string) => void | Promise<void>): Promise<void> {
+    const cleanId = (deviceId || '').trim();
+    if (!cleanId) return;
+    const list = this.devices();
+    if (list.length > 0 && !list.some(d => d.deviceId === cleanId)) return;
+    this.userExplicitDevice = true;
+    this.selectedDeviceId.set(cleanId);
+    if (this.videoElement) await this.start(this.videoElement, onDecoded, cleanId);
   }
 
   stop(): void {
@@ -181,23 +213,5 @@ export class BarcodeScannerService {
   resolveProduct(raw: string, parts: StokKarti[], barcodePrefix: string): StokKarti | null {
     const res = resolveLabelReading({ productCodeText: raw, barcodeValue: raw }, parts, barcodePrefix);
     return res.part;
-  }
-
-  private classifyError(err: unknown): void {
-    const name = err instanceof Error ? err.name : '';
-    const msg = err instanceof Error ? err.message : String(err);
-    if (name === 'NotAllowedError' || /permission|denied/i.test(msg)) {
-      this.errorKind.set('permission_denied');
-      this.errorMessage.set('Kamera izni reddedildi. Tarayıcı ayarlarından izin verin veya etiket fotoğrafı yükleyin.');
-    } else if (name === 'NotFoundError' || name === 'DevicesNotFoundError' || /not found|no video/i.test(msg)) {
-      this.errorKind.set('not_found');
-      this.errorMessage.set('Cihazda kullanılabilir kamera bulunamadı. Etiket fotoğrafı yükleyerek okuyabilirsiniz.');
-    } else if (name === 'NotReadableError' || name === 'TrackStartError' || /in use|busy/i.test(msg)) {
-      this.errorKind.set('in_use');
-      this.errorMessage.set('Kamera başka bir uygulama veya sekme tarafından kullanılıyor.');
-    } else {
-      this.errorKind.set('unknown');
-      this.errorMessage.set(`Kamera başlatılamadı: ${msg}`);
-    }
   }
 }

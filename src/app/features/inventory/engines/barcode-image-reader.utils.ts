@@ -1,4 +1,6 @@
 import type { BrowserMultiFormatReader } from '@zxing/browser';
+import { preprocessFrameForOcr } from '../../../core/aisrp/vision/ocr-preprocessor.utils';
+import { computeUniformCanvasSize } from './barcode-image-sizing.utils';
 
 export interface DualZoneImageReadResult {
   productCodeZoneText: string;
@@ -19,7 +21,7 @@ async function getOcrWorker(): Promise<TesseractWorkerLike> {
       const mod = await import('tesseract.js');
       const createWorker = mod.createWorker ?? (mod as unknown as { default?: { createWorker?: typeof mod.createWorker } }).default?.createWorker;
       if (!createWorker) throw new Error('OCR motoru yüklenemedi.');
-      const worker = await createWorker('eng');
+      const worker = await createWorker('tur+eng');
       return worker as unknown as TesseractWorkerLike;
     })().catch(err => {
       ocrWorkerPromise = null;
@@ -29,36 +31,38 @@ async function getOcrWorker(): Promise<TesseractWorkerLike> {
   return ocrWorkerPromise;
 }
 
+/** Lazily warms the shared OCR worker in the background; never throws. */
+export function warmOcrWorker(): void {
+  void getOcrWorker().catch(() => undefined);
+}
+
 function buildPreprocessedCanvas(
   source: CanvasImageSource,
   srcWidth: number,
   srcHeight: number,
-  crop?: { x: number; y: number; w: number; h: number }
+  crop?: { x: number; y: number; w: number; h: number },
+  mode: 'ocr' | 'barcode' = 'ocr'
 ): HTMLCanvasElement {
   const sx = crop ? Math.max(0, Math.floor(crop.x)) : 0;
   const sy = crop ? Math.max(0, Math.floor(crop.y)) : 0;
   const sw = crop ? Math.max(1, Math.floor(crop.w)) : srcWidth;
   const sh = crop ? Math.max(1, Math.floor(crop.h)) : srcHeight;
-  const scale = sw < 600 ? 2 : 1;
+  const target = computeUniformCanvasSize(sw, sh, 1600, 1200, 600);
 
   const canvas = document.createElement('canvas');
-  canvas.width = Math.min(1600, sw * scale);
-  canvas.height = Math.min(1200, sh * scale);
+  canvas.width = target.width;
+  canvas.height = target.height;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) return canvas;
 
   ctx.imageSmoothingEnabled = true;
   ctx.drawImage(source, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
 
+  if (mode === 'barcode') return canvas;
+
   const img = ctx.getImageData(0, 0, canvas.width, canvas.height);
-  const d = img.data;
-  for (let i = 0; i < d.length; i += 4) {
-    const lum = 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2];
-    const boosted = lum > 152 ? 255 : lum < 95 ? 0 : Math.max(0, Math.min(255, (lum - 128) * 1.85 + 128));
-    d[i] = boosted;
-    d[i + 1] = boosted;
-    d[i + 2] = boosted;
-  }
+  const processed = preprocessFrameForOcr({ data: img.data, width: canvas.width, height: canvas.height }, 'auto_otsu');
+  img.data.set(processed.data);
   ctx.putImageData(img, 0, 0);
   return canvas;
 }
@@ -94,15 +98,19 @@ export async function readLabelFromVideoFrame(
   const boxX = (vw - boxW) / 2;
   const boxY = (vh - boxH) / 2;
 
-  const codeCanvas = buildPreprocessedCanvas(videoEl, vw, vh, { x: boxX, y: boxY, w: boxW, h: boxH * 0.54 });
-  const fullCanvas = buildPreprocessedCanvas(videoEl, vw, vh, { x: boxX, y: boxY, w: boxW, h: boxH });
+  const codeCanvas = buildPreprocessedCanvas(videoEl, vw, vh, { x: boxX, y: boxY, w: boxW, h: boxH * 0.54 }, 'ocr');
+  const fullOcrCanvas = buildPreprocessedCanvas(videoEl, vw, vh, { x: boxX, y: boxY, w: boxW, h: boxH }, 'ocr');
+  const barcodePromise = knownBarcode
+    ? Promise.resolve(knownBarcode)
+    : decodeBarcodeFromDataUrl(
+        buildPreprocessedCanvas(videoEl, vw, vh, { x: boxX, y: boxY, w: boxW, h: boxH }, 'barcode').toDataURL('image/png'),
+        reader
+      );
 
   const worker = await getOcrWorker();
-  const [codeRes, fullRes, barcodeValue] = await Promise.all([
-    worker.recognize(codeCanvas).catch(() => ({ data: { text: '' } })),
-    worker.recognize(fullCanvas).catch(() => ({ data: { text: '' } })),
-    knownBarcode ? Promise.resolve(knownBarcode) : decodeBarcodeFromDataUrl(fullCanvas.toDataURL('image/png'), reader)
-  ]);
+  const codeRes = await worker.recognize(codeCanvas).catch(() => ({ data: { text: '' } }));
+  const fullRes = await worker.recognize(fullOcrCanvas).catch(() => ({ data: { text: '' } }));
+  const barcodeValue = await barcodePromise;
 
   return {
     productCodeZoneText: (codeRes.data?.text || '').trim(),
@@ -131,15 +139,14 @@ export async function readLabelFromImageFile(
 
   const w = img.naturalWidth || 800;
   const h = img.naturalHeight || 600;
-  const topCanvas = buildPreprocessedCanvas(img, w, h, { x: 0, y: 0, w, h: Math.round(h * 0.58) });
-  const fullCanvas = buildPreprocessedCanvas(img, w, h);
+  const topCanvas = buildPreprocessedCanvas(img, w, h, { x: 0, y: 0, w, h: Math.round(h * 0.58) }, 'ocr');
+  const fullCanvas = buildPreprocessedCanvas(img, w, h, undefined, 'ocr');
+  const barcodePromise = decodeBarcodeFromDataUrl(dataUrl, reader);
 
   const worker = await getOcrWorker();
-  const [topRes, fullRes, barcodeValue] = await Promise.all([
-    worker.recognize(topCanvas).catch(() => ({ data: { text: '' } })),
-    worker.recognize(fullCanvas).catch(() => ({ data: { text: '' } })),
-    decodeBarcodeFromDataUrl(dataUrl, reader)
-  ]);
+  const topRes = await worker.recognize(topCanvas).catch(() => ({ data: { text: '' } }));
+  const fullRes = await worker.recognize(fullCanvas).catch(() => ({ data: { text: '' } }));
+  const barcodeValue = await barcodePromise;
 
   return {
     productCodeZoneText: (topRes.data?.text || '').trim(),

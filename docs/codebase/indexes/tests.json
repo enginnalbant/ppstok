@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T09:34:22.728Z",
-    "git_commit": "a148c5a",
+    "generated_at": "2026-12-15T10:04:02.933Z",
+    "git_commit": "2dae4de",
     "mode": "incremental",
-    "duration_ms": 186,
-    "cache_hits": 907,
-    "reparsed_files": 1,
+    "duration_ms": 419,
+    "cache_hits": 897,
+    "reparsed_files": 15,
     "analysis_status": "complete"
   },
   "summary": {
     "total_test_files": 44,
-    "total_test_cases": 204
+    "total_test_cases": 210
   },
   "tested_modules": [
     "core/aisrp",
@@ -1136,28 +1136,56 @@
       "cases": [
         {
           "name": "extracts labeled product codes, alphanumeric tokens, and numeric barcodes from multi-line OCR text",
-          "line": 17
+          "line": 25
         },
         {
           "name": "prioritizes productCode over barcode even when both are read and barcode points elsewhere",
-          "line": 26
+          "line": 34
         },
         {
           "name": "recovers unambiguous OCR character confusions (O/0, I/1) on product codes",
-          "line": 38
+          "line": 46
         },
         {
           "name": "falls back to barcode matching when product code is absent or unmatched",
-          "line": 49
+          "line": 57
         },
         {
           "name": "returns an unmatched draft with detected code, name, barcode, and Turkish confirmation prompt",
-          "line": 60
+          "line": 68
+        },
+        {
+          "name": "matches 12-digit UPC-A stored against 0-prefixed 13-digit EAN-13 scanned and vice versa",
+          "line": 84
+        },
+        {
+          "name": "preserves exact case-insensitive matching for alphanumeric barcodes and INV-PA-<code> without false positives",
+          "line": 100
+        },
+        {
+          "name": "accepts a barcode-only match immediately without invoking OCR",
+          "line": 116
+        },
+        {
+          "name": "falls back to handleScannedCode and emits Turkish notice when OCR reader throws",
+          "line": 134
+        },
+        {
+          "name": "still resolves OCR noise (KLP-1OO1) and Turkish product codes (ÖZ-120)",
+          "line": 153
+        },
+        {
+          "name": "preserves aspect ratio in computeUniformCanvasSize for wide, tall, and upscaled crops",
+          "line": 165
         }
       ],
       "tested_files": [
         "src/app/models/index.ts",
-        "src/app/features/inventory/engines/barcode-label-ocr.utils.ts"
+        "src/app/features/inventory/engines/barcode-engine.utils.ts",
+        "src/app/features/inventory/engines/barcode-image-sizing.utils.ts",
+        "src/app/features/inventory/engines/barcode-label-ocr.utils.ts",
+        "src/app/features/inventory/engines/barcode-normalize.utils.ts",
+        "src/app/features/inventory/engines/wizard-live-scan.utils.ts"
       ],
       "tested_modules": [
         "models",

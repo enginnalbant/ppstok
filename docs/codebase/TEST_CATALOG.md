@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
 - **Test Files:** 44
-- **Total Test Cases:** 204
+- **Total Test Cases:** 210
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -38,7 +38,7 @@
 | `src/app/features/ai-assistant/engines/phase8-9-gateway-rag.spec.ts` | node:test | 6 | features/ai-assistant |
 | `src/app/features/cari/logic/cari-view-helpers.spec.ts` | node:test | 3 | models, features/cari |
 | `src/app/features/dashboard/tests/dashboard-view.spec.ts` | node:test | 3 | features/dashboard |
-| `src/app/features/inventory/tests/barcode-label-ocr.spec.ts` | node:test | 5 | models, features/inventory |
+| `src/app/features/inventory/tests/barcode-label-ocr.spec.ts` | node:test | 11 | models, features/inventory |
 | `src/app/features/inventory/tests/inventory-engines.spec.ts` | node:test | 6 | models, features/inventory |
 | `src/app/features/inventory/tests/inventory-intelligence-and-quotes.spec.ts` | node:test | 4 | models, features/inventory |
 | `src/app/features/inventory/tests/inventory-ledger-view.spec.ts` | node:test | 4 | models, features/inventory |

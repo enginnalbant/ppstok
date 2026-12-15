@@ -120,9 +120,13 @@ export class StockMovementWizardService {
 
   removeProduct(partId: string): void { this.selectedItems.update(items => items.filter(i => i.part.id !== partId)); }
 
-  isDirectProductCodeMatch(rawCode: string): boolean {
+  hasDirectLabelMatch(rawCode: string): boolean {
     const res = this.scanner.resolveDualLabel({ productCodeText: rawCode, barcodeValue: rawCode }, this.store.stokKartlari(), this.engine.settings().barcodePrefix);
-    return res.matched && res.matchedBy !== 'barcode';
+    return res.matched;
+  }
+
+  appendScanNotice(notice: string): void {
+    this.scanFeedback.update(cur => (cur ? { ...cur, message: `${cur.message} (${notice})` } : { kind: 'info', code: '', matchedBy: 'none', message: notice }));
   }
 
   handleScannedCode(rawCode: string): void {

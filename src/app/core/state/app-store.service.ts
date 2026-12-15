@@ -38,6 +38,7 @@ export interface ResponseTemplate {
 export class AppStoreService {
   readonly db = inject(Db);
   readonly invDb = inject(InventoryDbService);
+  readonly collectionErrors = this.db.collectionErrors.asReadonly();
   private subscriptions: Subscription[] = [];
   private initialized = false;
 

@@ -1,6 +1,8 @@
-import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, OnDestroy, Output, ViewChild, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, EventEmitter, OnDestroy, Output, ViewChild, computed, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
+import { AppStoreService } from '../../../core/state/app-store.service';
+import { OCR_FALLBACK_NOTICE_TR, resolveLiveDecodedBarcode } from '../engines/wizard-live-scan.utils';
 import { StockMovementWizardService, type MissingScanDraft } from '../services/stock-movement-wizard.service';
 
 @Component({
@@ -10,6 +12,7 @@ import { StockMovementWizardService, type MissingScanDraft } from '../services/s
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class WizardBarcodeScannerComponent implements OnDestroy {
+  private readonly store = inject(AppStoreService);
   readonly wizard = inject(StockMovementWizardService);
   readonly scanner = this.wizard.scanner;
 
@@ -18,27 +21,28 @@ export class WizardBarcodeScannerComponent implements OnDestroy {
 
   readonly manualBarcode = signal<string>('');
   readonly savingNewCard = signal<boolean>(false);
+  readonly stockLoadWarning = computed<string | null>(() => {
+    if (this.store.collectionErrors()['stoklar']) return 'Stok listesi yüklenemedi — tarama eşleştirmesi yapılamaz.';
+    if (this.store.stokKartlari().length === 0) return 'Stok listesi boş veya henüz yüklenmedi — tarama eşleştirmesi yapılamaz.';
+    return null;
+  });
 
   async startCamera(): Promise<void> {
     const videoEl = this.scannerVideo?.nativeElement;
     if (!videoEl) return;
-    await this.scanner.start(videoEl, code => void this.onLiveBarcodeDecoded(code));
+    await this.scanner.start(videoEl, code => this.onLiveBarcodeDecoded(code));
   }
 
   private async onLiveBarcodeDecoded(barcode: string): Promise<void> {
-    if (this.wizard.isDirectProductCodeMatch(barcode)) {
-      this.wizard.handleLabelReading({ productCodeText: barcode, barcodeValue: barcode });
-      return;
-    }
-    const frameRead = await this.scanner.captureAndReadLabel(barcode);
-    if (frameRead) {
-      this.wizard.handleLabelReading({
-        productCodeText: frameRead.productCodeZoneText,
-        ocrText: frameRead.ocrText,
-        barcodeValue: frameRead.barcodeValue || barcode
-      });
-    } else {
-      this.wizard.handleScannedCode(barcode);
+    const outcome = await resolveLiveDecodedBarcode(barcode, {
+      hasDirectMatch: raw => this.wizard.hasDirectLabelMatch(raw),
+      captureLabel: known => this.scanner.captureAndReadLabel(known),
+      onLabelReading: reading => this.wizard.handleLabelReading(reading),
+      onBarcodeFallback: raw => this.wizard.handleScannedCode(raw),
+      onOcrFallbackNotice: msg => this.wizard.appendScanNotice(msg)
+    });
+    if (outcome === 'fallback' && this.scanner.lastOcrFailed()) {
+      this.wizard.appendScanNotice(OCR_FALLBACK_NOTICE_TR);
     }
   }
 
@@ -73,7 +77,7 @@ export class WizardBarcodeScannerComponent implements OnDestroy {
   }
 
   async onDeviceChange(deviceId: string): Promise<void> {
-    await this.scanner.switchCamera(deviceId, code => void this.onLiveBarcodeDecoded(code));
+    await this.scanner.switchCamera(deviceId, code => this.onLiveBarcodeDecoded(code));
   }
 
   submitManualBarcode(): void {

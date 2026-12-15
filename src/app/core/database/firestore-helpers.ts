@@ -14,39 +14,14 @@ import {
 import { firestore } from './firebase.config';
 
 export const ALL_COLLECTIONS = [
-  'cariler',
-  'siparisler',
-  'stoklar',
-  'plannedOrders',
-  'talepler',
-  'cariHareketleri',
-  'fasonIsler',
-  'mutabakatlar',
-  'stokHareketleri',
-  'notebooks',
-  'notes',
-  'todos',
-  'events',
-  'reminders',
-  'bookmarks',
-  'jobShipments',
-  'sablonlar',
-  'stokSayimRaporlar',
-  'cariFasonFiyatlar'
+  'cariler', 'siparisler', 'stoklar', 'plannedOrders', 'talepler', 'cariHareketleri',
+  'fasonIsler', 'mutabakatlar', 'stokHareketleri', 'notebooks', 'notes', 'todos',
+  'events', 'reminders', 'bookmarks', 'jobShipments', 'sablonlar', 'stokSayimRaporlar', 'cariFasonFiyatlar'
 ] as const;
 
 export const INVENTORY_ENGINE_COLLECTIONS = [
-  'partCategories',
-  'warehouses',
-  'stockLocations',
-  'stockItems',
-  'supplierParts',
-  'purchaseQuotations',
-  'inventoryLedger',
-  'inventoryEvents',
-  'inventorySettings',
-  'stockReceipts',
-  'inventoryCounters'
+  'partCategories', 'warehouses', 'stockLocations', 'stockItems', 'supplierParts',
+  'purchaseQuotations', 'inventoryLedger', 'inventoryEvents', 'inventorySettings', 'stockReceipts', 'inventoryCounters'
 ] as const;
 
 export type CollectionName = (typeof ALL_COLLECTIONS)[number];
@@ -114,14 +89,21 @@ export function cleanUndefined<T>(obj: T): T {
 export function subscribeFirestoreCollection<T>(
   colName: AnyCollectionName,
   subject: BehaviorSubject<T[]>,
-  maxDocs?: number
+  maxDocs?: number,
+  onStatus?: (error: Error | null) => void
 ): () => void {
   const colRef = collection(firestore, colName);
   const q = maxDocs !== undefined && maxDocs > 0 ? query(colRef, limit(maxDocs)) : query(colRef);
   return onSnapshot(
     q,
-    snapshot => subject.next(snapshot.docs.map(d => d.data() as T)),
-    error => console.error(`Firestore Error (${colName}):`, error)
+    snapshot => {
+      onStatus?.(null);
+      subject.next(snapshot.docs.map(d => d.data() as T));
+    },
+    error => {
+      console.error(`Firestore Error (${colName}):`, error);
+      onStatus?.(error instanceof Error ? error : new Error(String(error)));
+    }
   );
 }
 
