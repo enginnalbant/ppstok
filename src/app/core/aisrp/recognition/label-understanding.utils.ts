@@ -75,6 +75,10 @@ export function understandProductLabel(rawText: string, options: LabelUnderstand
   const stockCode = stockMatch?.[1] ?? options.qrData?.stockCode;
   if (stockCode) addField(fields, 'stockCode', stockMatch?.[0] ?? stockCode, stockCode, 0.9, stockMatch ? 'regex' : 'qr');
 
+  const barcodeMatch = /(?:BARCODE|BARKOD)(?:\\s*\\([^)]{1,36}\\))?\\s*[:#-]?\\s*([A-Z0-9][A-Z0-9._/-]{2,40})/.exec(ascii);
+  const barcodeValue = barcodeMatch?.[1];
+  if (barcodeValue) addField(fields, 'barcode', barcodeMatch![0], barcodeValue, 0.94, 'regex');
+
   const brandMatch = /(?:MARKA|BRAND)\s*[:#-]\s*([A-Z0-9 .-]{2,24})/.exec(ascii) ?? BRAND_RE.exec(ascii);
   const brand = brandMatch?.[1]?.trim();
   if (brand) addField(fields, 'brand', brandMatch![0], brand, 0.88, 'regex');
@@ -157,7 +161,7 @@ export function understandProductLabel(rawText: string, options: LabelUnderstand
   }
 
   return {
-    rawText, fields, stockCode, productName, brand, mpn, model, dimensions, material, surface, unit,
+    rawText, fields, stockCode, productName, barcodeValue, brand, mpn, model, dimensions, material, surface, unit,
     packagingQty, batchNumber, serialNumber, mfgDate, expDate,
     barcodeData: options.barcodeData, qrData: options.qrData,
     qualityScore: Math.min(1, Math.round((Math.min(fields.length, 6) / 6) * 100) / 100),
