@@ -91,10 +91,10 @@ export function resolveStockIdentity(event: RecognitionEvent, ctx: StockResoluti
     event.gs1?.gtin, event.qr?.stockCode, lb?.canonicalValue, event.label?.stockCode,
     event.label?.productName, event.label?.barcodeValue, event.label?.mpn, event.normalizedValue, raw
   ].filter((v): v is string => Boolean(v?.trim()))));
-  const probeHits = probes.map(probe => queryExact(ctx.fabric, probe)
-    .filter(record => record.verificationStatus === 'verified'));
+  const probeHits = probes.map(probe => queryExact(ctx.fabric, probe));
   const exactHitsAll = probeHits.flat();
-  const observedSets = probeHits
+  const verifiedProbeHits = probeHits.map(records => records.filter(record => record.verificationStatus === 'verified'));
+  const observedSets = verifiedProbeHits
     .map(records => new Set<string>(records.map(record => record.productId)))
     .filter((ids: Set<string>) => ids.size > 0);
   let commonIds: Set<string> | null = null;
