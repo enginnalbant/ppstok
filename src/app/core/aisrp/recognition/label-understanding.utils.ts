@@ -147,7 +147,8 @@ export function understandProductLabel(rawText: string, options: LabelUnderstand
     || /^PP\d{3,12}$/.test(line)
     || /^(?:HIGH|QUALITY|HEALTHY|LIVING)$/.test(line);
   const modelLines = lines.filter(line => line.length >= 4 && !excludedTemplateLine(line));
-  const templateProductName = modelLines.length > 0 ? modelLines.join(' ') : undefined;
+  const explicitProductName = /(?:MODEL|PRODUCT\\s*NAME|STOK\\s*ADI|URUN\\s*ADI)\\s*[:#-]\\s*(.+)/.exec(ascii)?.[1]?.trim();
+  const templateProductName = explicitProductName || (modelLines.length > 0 ? modelLines.join(' ') : undefined);
   const productName = trTokens.length > 0
     ? [trTokens.join(' '), dimensions, surface].filter(Boolean).join(' ')
     : templateProductName ?? lines.find(l => l.length >= 3);
