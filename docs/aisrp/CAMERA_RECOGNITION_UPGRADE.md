@@ -64,15 +64,17 @@ The barcode value printed under the bars is parsed separately from the stock-cod
 
 ## 6. Multimodal AI boundary
 
-The implemented live path is **on-device OCR + catalogue identity resolution + bounded candidate ranking**. It is not yet a vision-language model directly interpreting raw video frames.
+The camera stage is now wired to the existing `AisrpMultimodalVisionService`. It receives a cropped JPEG frame together with OCR text after a stable OCR observation, or once after two consecutive frames produced no readable text. The service calls the configured `serviceBaseUrl/api/ai/vision/recognize` endpoint. If no provider URL is configured or the endpoint is unavailable, the path returns safely to local OCR and does not block barcode scanning.
 
-A true multimodal provider should sit behind an authenticated same-origin server endpoint. Provider credentials must remain server-side. The model may return structured observations (text, field type, bounding box, and confidence), but all observations must still pass the same deterministic catalogue checks. No model provider, credentials, endpoint, or retention policy is configured in this repository, so camera frames are not silently uploaded to a third party.
+The returned model observations are **not stock selections**. The service accepts only a response with `selection_authorized: false`, at least two independently observed fields (stock code, product name, barcode) with confidence of at least 0.82, and an intersection that resolves to exactly one item in the live stock catalogue. The synthetic label text then passes through the same deterministic identity resolver as OCR.
+
+The API endpoint and provider implementation are not present in this PPSTOK repository tree. Therefore the camera-to-VLM client connection is implemented, but end-to-end model inference is not verified until an authenticated `serviceBaseUrl`, working `/api/ai/vision/recognize` endpoint, model, credentials, and retention policy are configured. Credentials must remain server-side. Without that configuration, no camera frame is uploaded to a third party.
 
 ## 7. Validation and remaining work
 
 Validated in the repository workspace:
 - TypeScript typecheck passed.
-- Unit/regression tests passed: 184 tests, 0 failures.
+- Unit/regression tests passed: 187 tests, 0 failures.
 - Architecture check passed: 0 modular size violations, 0 circular dependencies, 0 layer-boundary violations.
 - Code index rebuilt and synchronisation check passed.
 - Angular production build passed.
