@@ -1,19 +1,68 @@
 import { Injectable, OnDestroy, signal } from '@angular/core';
 import { analyzeImageQuality, calculateSafeRoiAndScale, enhanceImageDataForDecode } from '../vision/image-quality.utils';
+import { getPortPilatesLabelTemplate, type AisrpLabelTemplateId, type AisrpLabelTemplateProfile, type NormalizedLabelRegion } from '../recognition/label-template-profiles';
 
 @Injectable({ providedIn: 'root' })
 export class AisrpOcrEngine implements OnDestroy {
   readonly isProcessing = signal(false);
   private worker: Awaited<ReturnType<typeof import('tesseract.js').createWorker>> | null = null;
 
-  async readVideo(video: HTMLVideoElement): Promise<string> {
+  async readVideo(video: HTMLVideoElement, templateId: AisrpLabelTemplateId = 'auto'): Promise<string> {
     if (video.readyState < 2 || !video.videoWidth || !video.videoHeight || typeof document === 'undefined') return '';
-    const roi = calculateSafeRoiAndScale(video.videoWidth, video.videoHeight, { x: 0.08, y: 0.12, width: 0.84, height: 0.76 }, 1280);
+    const template = getPortPilatesLabelTemplate(templateId);
+    const crop = this.calculateCaptureCrop(video.videoWidth, video.videoHeight, template);
     const canvas = document.createElement('canvas');
-    canvas.width = roi.targetWidth; canvas.height = roi.targetHeight;
+    canvas.width = crop.width; canvas.height = crop.height;
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
     if (!ctx) return '';
-    ctx.drawImage(video, roi.crop.x, roi.crop.y, roi.crop.width, roi.crop.height, 0, 0, canvas.width, canvas.height);
+    ctx.drawImage(video, crop.x, crop.y, crop.width, crop.height, 0, 0, canvas.width, canvas.height);
+    if (!template) return this.readCanvas(canvas, ctx, ctx.getImageData(0, 0, canvas.width, canvas.height));
+
+    const name = await this.readRegion(canvas, template.productNameRegion);
+    const code = await this.readRegion(canvas, template.productCodeRegion);
+    const barcode = await this.readRegion(canvas, template.barcodeTextRegion);
+    return [
+      code ? `PRODUCT NO (URUN KODU): ${code}` : '',
+      name ? `MODEL: ${name}` : '',
+      barcode ? `BARCODE (BARKOD): ${barcode}` : ''
+    ].filter(Boolean).join('\\n');
+  }
+
+  private calculateCaptureCrop(width: number, height: number, template: AisrpLabelTemplateProfile | null): { x: number; y: number; width: number; height: number } {
+    if (!template) {
+      const roi = calculateSafeRoiAndScale(width, height, { x: 0.08, y: 0.12, width: 0.84, height: 0.76 }, 1280);
+      return roi.crop;
+    }
+    const maxWidth = width * 0.84;
+    const maxHeight = height * 0.76;
+    let cropWidth = maxWidth;
+    let cropHeight = cropWidth / template.aspectRatio;
+    if (cropHeight > maxHeight) {
+      cropHeight = maxHeight;
+      cropWidth = cropHeight * template.aspectRatio;
+    }
+    return {
+      x: (width - cropWidth) / 2,
+      y: (height - cropHeight) / 2,
+      width: cropWidth,
+      height: cropHeight
+    };
+  }
+
+  private async readRegion(source: HTMLCanvasElement, region: NormalizedLabelRegion): Promise<string> {
+    const sx = Math.round(source.width * region.x);
+    const sy = Math.round(source.height * region.y);
+    const sw = Math.max(1, Math.round(source.width * region.width));
+    const sh = Math.max(1, Math.round(source.height * region.height));
+    const scale = Math.min(6, 1400 / sw, 900 / sh);
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(sw * scale));
+    canvas.height = Math.max(1, Math.round(sh * scale));
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return '';
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = 'high';
+    ctx.drawImage(source, sx, sy, sw, sh, 0, 0, canvas.width, canvas.height);
     return this.readCanvas(canvas, ctx, ctx.getImageData(0, 0, canvas.width, canvas.height));
   }
 
