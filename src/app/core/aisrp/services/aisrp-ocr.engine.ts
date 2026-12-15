@@ -8,18 +8,26 @@ export class AisrpOcrEngine implements OnDestroy {
   private worker: Awaited<ReturnType<typeof import('tesseract.js').createWorker>> | null = null;
 
   async readVideo(video: HTMLVideoElement, templateId: AisrpLabelTemplateId = 'auto'): Promise<string> {
-    if (video.readyState < 2 || !video.videoWidth || !video.videoHeight || typeof document === 'undefined') return '';
+    return (await this.readVideoWithImage(video, templateId)).text;
+  }
+
+  async readVideoWithImage(video: HTMLVideoElement, templateId: AisrpLabelTemplateId = 'auto'): Promise<{ text: string; imageDataUrl: string }> {
+    if (video.readyState < 2 || !video.videoWidth || !video.videoHeight || typeof document === 'undefined') return { text: '', imageDataUrl: '' };
     const template = getPortPilatesLabelTemplate(templateId);
     const crop = this.calculateCaptureCrop(video.videoWidth, video.videoHeight, template);
     const canvas = document.createElement('canvas');
-    const captureScale = Math.min(1, 1280 / crop.width);
-    canvas.width = Math.max(1, Math.round(crop.width * captureScale));
-    canvas.height = Math.max(1, Math.round(crop.height * captureScale));
+    canvas.width = crop.width; canvas.height = crop.height;
     const ctx = canvas.getContext('2d', { willReadFrequently: true });
-    if (!ctx) return '';
+    if (!ctx) return { text: '', imageDataUrl: '' };
     ctx.drawImage(video, crop.x, crop.y, crop.width, crop.height, 0, 0, canvas.width, canvas.height);
-    if (!template) return this.readCanvas(canvas, ctx, ctx.getImageData(0, 0, canvas.width, canvas.height));
+    const imageDataUrl = canvas.toDataURL('image/jpeg', 0.82);
+    const text = template
+      ? await this.readTemplateRegions(canvas, template)
+      : await this.readCanvas(canvas, ctx, ctx.getImageData(0, 0, canvas.width, canvas.height));
+    return { text, imageDataUrl };
+  }
 
+  private async readTemplateRegions(canvas: HTMLCanvasElement, template: AisrpLabelTemplateProfile): Promise<string> {
     const name = await this.readRegion(canvas, template.productNameRegion);
     const code = await this.readRegion(canvas, template.productCodeRegion);
     const barcode = await this.readRegion(canvas, template.barcodeTextRegion);
