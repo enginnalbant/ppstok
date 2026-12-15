@@ -6,6 +6,7 @@ export * from './recognition/barcode-validator.utils';
 export * from './recognition/qr-intelligence.utils';
 export * from './recognition/decoder-adapter.utils';
 export * from './recognition/label-understanding.utils';
+export * from './recognition/label-template-profiles';
 export * from './identity/normalizer.utils';
 export * from './identity/identifier-registry.utils';
 export * from './identity/stock-resolver.utils';
