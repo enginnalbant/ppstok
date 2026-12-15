@@ -97,4 +97,19 @@ describe('AISRP deterministic camera identity guard', () => {
     decoder.dispose();
   });
 
+  it('rejects collisions where one stock barcode equals another stock code', () => {
+    const collision = product('p-2', 'PP-BAR-001', 'Different Product');
+    const result = resolve([screw, collision], 'PP-BAR-001', 'barcode', { format: 'CODE_128' });
+    assert.equal(result.status, 'ambiguous_match');
+    assert.equal(result.matchedProductId, undefined);
+    assert.equal(result.competingCandidates.length, 2);
+  });
+
+  it('keeps OCR similarity ranking in confirmation-only state', () => {
+    const text = 'Bombe Basli Vida M8x30 Galv';
+    const result = resolve([screw], text, 'ocr', { label: understandProductLabel(text) });
+    assert.notEqual(result.status, 'probable_match');
+    assert.equal(result.matchedProductId, undefined);
+  });
+
 });
