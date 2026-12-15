@@ -8,7 +8,7 @@ import type { HidScanPayload } from '../capture/hid-scanner.utils';
 import { type DecodedBarcodeFrame, UnifiedBarcodeDecoderAdapter } from '../recognition/decoder-adapter.utils';
 import { analyzeImageQuality, calculateSafeRoiAndScale, enhanceImageDataForDecode } from '../vision/image-quality.utils';
 import { createPresenceState, normalizePresenceSignature, observeEmptyFrame, observeFrameDetection, resetPresenceState } from '../sessions/presence-fsm.utils';
-import { AisrpOcrEngine } from './aisrp-ocr.engine';
+import { AisrpOcrEngine, type AisrpOcrFrameEvidence } from './aisrp-ocr.engine';
 import { AisrpHidInputService } from './aisrp-hid-input.service';
 import type { AisrpLabelTemplateId } from '../recognition/label-template-profiles';
 
@@ -111,6 +111,7 @@ export class AisrpCameraService implements OnDestroy {
   }
 
   captureCurrentFrameForOcr(templateId: AisrpLabelTemplateId = 'auto'): Promise<string> { return this.videoEl ? this.ocr.readVideo(this.videoEl, templateId) : Promise.resolve(''); }
+  captureCurrentFrameEvidence(templateId: AisrpLabelTemplateId = 'auto'): Promise<AisrpOcrFrameEvidence> { return this.videoEl ? this.ocr.readVideoEvidence(this.videoEl, templateId) : Promise.resolve({ text: '', imageDataUrl: '' }); }
   captureFrameForVision(templateId: AisrpLabelTemplateId = 'auto'): Promise<{ text: string; imageDataUrl: string }> { return this.videoEl ? this.ocr.readVideoWithImage(this.videoEl, templateId) : Promise.resolve({ text: '', imageDataUrl: '' }); }
 
   markCatalogMatch(rawValue: string, symbology: BarcodeSymbology): void {
