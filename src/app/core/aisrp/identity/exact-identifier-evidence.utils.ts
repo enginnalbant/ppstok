@@ -1,4 +1,4 @@
-import type { ProductIdentifierRecord } from '../../../models';
+import type { ProductIdentifierRecord, RecognitionEvent } from '../../../models';
 import { queryExact, type AisrpIndexFabric } from '../indexing/multi-layer-index.utils';
 
 export interface ExactIdentifierEvidence {
@@ -29,4 +29,18 @@ export function collectExactIdentifierEvidence(
     records: common ? allHits.filter(record => common!.has(record.productId)) : allHits,
     conflictingRecords: []
   };
+}
+
+export function resolveExactIdentifierConsensus(
+  event: RecognitionEvent,
+  fabric: AisrpIndexFabric
+): { records: ProductIdentifierRecord[]; conflicting: boolean } {
+  const barcode = event.label?.barcodeData;
+  const probes = [
+    event.gs1?.gtin, event.qr?.stockCode, barcode?.canonicalValue,
+    event.label?.stockCode, event.label?.productName, event.label?.barcodeValue,
+    event.label?.mpn, event.normalizedValue, event.rawValue
+  ].filter((value): value is string => Boolean(value?.trim()));
+  const evidence = collectExactIdentifierEvidence(fabric, probes);
+  return { records: evidence.records, conflicting: evidence.conflictingRecords.length > 0 };
 }
