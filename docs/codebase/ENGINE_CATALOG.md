@@ -1,5 +1,34 @@
-[stdout cut: the last 4000 of 7426 bytes]
-rnance.service.ts`, `src/app/core/product-intelligence/pi-port-catalog.service.ts`, `src/app/core/product-intelligence/pi-storage.utils.ts`, `src/app/core/product-intelligence/product-intelligence.service.ts`
+# Shared Engines & Core Infrastructure Catalog
+
+## `core/AGENTS.md`
+- **Files (1):** `src/app/core/AGENTS.md`
+
+## `core/aisrp`
+- **Files (40):** `src/app/core/aisrp/aisrp.barrel.ts`, `src/app/core/aisrp/capture/camera-controller.utils.ts`, `src/app/core/aisrp/capture/hid-scanner.utils.ts`, `src/app/core/aisrp/catalog-knowledge/ai/knowledge-gateway.utils.ts`, `src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts`, `src/app/core/aisrp/catalog-knowledge/camera-integration/recognition-adapter.utils.ts`, `src/app/core/aisrp/catalog-knowledge/catalog-knowledge.barrel.ts`, `src/app/core/aisrp/catalog-knowledge/code-intelligence/code-grammar.utils.ts`, `src/app/core/aisrp/catalog-knowledge/code-intelligence/code-resolver.utils.ts`, `src/app/core/aisrp/catalog-knowledge/graph/catalog-graph.utils.ts`, `src/app/core/aisrp/catalog-knowledge/indexing/hybrid-index.utils.ts`, `src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts` (+28 more)
+
+## `core/auth`
+- **Files (1):** `src/app/core/auth/auth.service.ts`
+
+## `core/charts`
+- **Files (1):** `src/app/core/charts/dashboard-charts.utils.ts`
+
+## `core/database`
+- **Files (7):** `src/app/core/database/db-audit.utils.ts`, `src/app/core/database/db.service.ts`, `src/app/core/database/firebase.config.ts`, `src/app/core/database/firestore-helpers.ts`, `src/app/core/database/firestore-receipt-tx.utils.ts`, `src/app/core/database/inventory-db.service.ts`, `src/app/core/database/local-migration.utils.ts`
+
+## `core/domain`
+- **Files (28):** `src/app/core/domain/currency.utils.ts`, `src/app/core/domain/data-quality.utils.ts`, `src/app/core/domain/index.ts`, `src/app/core/domain/inventory-reconciliation.utils.ts`, `src/app/core/domain/inventory-stats.utils.ts`, `src/app/core/domain/order-math.utils.ts`, `src/app/core/domain/order-status.utils.ts`, `src/app/core/domain/order-summary.utils.ts`, `src/app/core/domain/product-intelligence/index.ts`, `src/app/core/domain/product-intelligence/pi-classification.ts`, `src/app/core/domain/product-intelligence/pi-discovery-graph.ts`, `src/app/core/domain/product-intelligence/pi-evaluation.ts` (+16 more)
+
+## `core/import-export`
+- **Files (6):** `src/app/core/import-export/bulk-import-helpers.utils.ts`, `src/app/core/import-export/bulk-import.utils.ts`, `src/app/core/import-export/csv-shipment-parser.utils.ts`, `src/app/core/import-export/stock-wizard-analyzer.utils.ts`, `src/app/core/import-export/stock-wizard-xlsx.utils.ts`, `src/app/core/import-export/turkish-text.utils.ts`
+
+## `core/outbox`
+- **Files (4):** `src/app/core/outbox/outbox-db.service.ts`, `src/app/core/outbox/outbox-event.builder.spec.ts`, `src/app/core/outbox/outbox-event.builder.ts`, `src/app/core/outbox/phase1-3-contracts.spec.ts`
+
+## `core/pdf`
+- **Files (12):** `src/app/core/pdf/fason-pdf.utils.ts`, `src/app/core/pdf/order-detail-pdf-builders.utils.ts`, `src/app/core/pdf/order-detail-pdf.utils.ts`, `src/app/core/pdf/pdf-font.utils.ts`, `src/app/core/pdf/pending-orders-pdf-rows.utils.ts`, `src/app/core/pdf/pending-orders-pdf.utils.ts`, `src/app/core/pdf/planning-form-pdf-sections.utils.ts`, `src/app/core/pdf/planning-form-pdf.utils.ts`, `src/app/core/pdf/planning-matrix-pdf-rows.utils.ts`, `src/app/core/pdf/planning-matrix-pdf.utils.ts`, `src/app/core/pdf/stock-pdf.utils.ts`, `src/app/core/pdf/stock-wizard-pdf.utils.ts`
+
+## `core/product-intelligence`
+- **Files (4):** `src/app/core/product-intelligence/pi-governance.service.ts`, `src/app/core/product-intelligence/pi-port-catalog.service.ts`, `src/app/core/product-intelligence/pi-storage.utils.ts`, `src/app/core/product-intelligence/product-intelligence.service.ts`
 
 ## `core/seed`
 - **Files (2):** `src/app/core/seed/industry-seed-data.utils.ts`, `src/app/core/seed/industry-seed.utils.ts`

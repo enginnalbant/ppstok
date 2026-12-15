@@ -1,8 +1,23 @@
-[stdout cut: the last 4000 of 5115 bytes]
-telligence.spec.ts` | node:test | 5 | core/aisrp |
-| `src/app/core/aisrp/tests/camera-resolution-guard.spec.ts` | node:test | 15 | models, core/aisrp |
+# Test & Validation Catalog
+
+- **Test Files:** 42
+- **Total Test Cases:** 199
+- **Node Unit Test Command:** `npm test`
+- **Rust Unit Test Command:** `npm run check:rust`
+
+## Test Files
+| File | Framework | Cases | Tested Modules |
+|---|---|---:|---|
+| `rust/crates/aisrp-api/src/tests.rs` | cargo test | 0 | rust/aisrp-api |
+| `rust/crates/aisrp-core/src/tests.rs` | cargo test | 5 | rust/aisrp-core |
+| `rust/crates/product-intelligence-core/src/tests.rs` | cargo test | 4 | rust/product-intelligence-core |
+| `rust/crates/siparis-cli/src/tests.rs` | cargo test | 3 | rust/siparis-cli |
+| `rust/crates/siparis-domain/src/tests_core.rs` | cargo test | 5 | rust/siparis-domain |
+| `rust/crates/siparis-domain/src/tests_extended.rs` | cargo test | 5 | rust/siparis-domain |
+| `rust/crates/siparis-wasm/src/tests.rs` | cargo test | 3 | rust/siparis-wasm |
+| `src/app/core/aisrp/catalog-knowledge/tests/catalog-codes.spec.ts` | node:test | 6 | core/aisrp |
+| `src/app/core/aisrp/catalog-knowledge/tests/catalog-intelligence.spec.ts` | node:test | 5 | core/aisrp |
 | `src/app/core/aisrp/tests/identity-and-graph.spec.ts` | node:test | 9 | models, core/aisrp |
-| `src/app/core/aisrp/tests/label-template-understanding.spec.ts` | node:test | 3 | core/aisrp |
 | `src/app/core/aisrp/tests/recognition.spec.ts` | node:test | 13 | core/aisrp |
 | `src/app/core/aisrp/tests/session-engine.spec.ts` | node:test | 6 | models, core/aisrp |
 | `src/app/core/domain/product-intelligence/pi-port-classifier.spec.ts` | node:test | 3 | core/domain |
@@ -27,6 +42,7 @@ telligence.spec.ts` | node:test | 5 | core/aisrp |
 | `src/app/features/inventory/tests/inventory-ledger-view.spec.ts` | node:test | 4 | models, features/inventory |
 | `src/app/features/inventory/tests/inventory-ops-view.spec.ts` | node:test | 3 | models, features/inventory |
 | `src/app/features/inventory/tests/inventory-view-helpers.spec.ts` | node:test | 5 | models, features/inventory |
+| `src/app/features/inventory/tests/remediation.spec.ts` | node:test | 7 | models, core/domain, features/inventory |
 | `src/app/features/inventory/tests/stock-movement-wizard.spec.ts` | node:test | 6 | models, features/inventory |
 | `src/app/features/inventory/tests/stock-selection.spec.ts` | node:test | 7 | features/inventory |
 | `src/app/features/inventory/tests/stock-wizard-grouping.spec.ts` | node:test | 2 | core/import-export, features/inventory |
@@ -37,6 +53,7 @@ telligence.spec.ts` | node:test | 5 | core/aisrp |
 
 ## Modules Without Direct Unit Tests
 - `core/AGENTS.md`
+- `core/auth`
 - `core/charts`
 - `core/database`
 - `core/pdf`
@@ -44,6 +61,7 @@ telligence.spec.ts` | node:test | 5 | core/aisrp |
 - `core/seed`
 - `core/state`
 - `features/aisrp`
+- `features/auth`
 - `features/fason`
 - `features/islerim`
 - `features/local-db`
