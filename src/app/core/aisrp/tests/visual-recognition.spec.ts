@@ -133,3 +133,32 @@ test('OCR confusion recovery, conflict flagging, variant safety, and 0% false po
     assert.equal(res.autoSelectAllowed, false);
   }
 });
+
+test('Advanced OCR preprocessor: Otsu threshold, dark-label auto-invert, line parser & Vercel CSP CDN allowance', async () => {
+  const { computeOtsuThreshold, preprocessFrameForOcr } = await import('../vision/ocr-preprocessor.utils');
+  const { parseOcrLinesToLabelFields } = await import('../vision/visual-roi-ocr.utils');
+
+  // Bimodal grayscale (black ink 20, white paper 240)
+  const gray = new Uint8Array([20, 20, 20, 240, 240, 240, 240]);
+  const thr = computeOtsuThreshold(gray);
+  assert.ok(thr >= 20 && thr <= 240);
+
+  // Mostly dark label with white text -> auto_otsu must auto-invert
+  const darkRgba = new Uint8ClampedArray(10 * 10 * 4);
+  for (let i = 0; i < 100; i++) {
+    const v = i < 80 ? 25 : 235;
+    darkRgba[i * 4] = darkRgba[i * 4 + 1] = darkRgba[i * 4 + 2] = v;
+    darkRgba[i * 4 + 3] = 255;
+  }
+  const proc = preprocessFrameForOcr({ data: darkRgba, width: 10, height: 10 }, 'auto_otsu');
+  assert.equal(proc.inverted, true);
+
+  // Full-frame OCR fallback line splitter
+  const parsed = parseOcrLinesToLabelFields('  PP002540 \n SELÜLOZİK TİNER \n 0 ');
+  assert.equal(parsed.codeText, 'PP002540');
+  assert.equal(parsed.nameText, 'SELÜLOZİK TİNER');
+
+  // Vercel CSP must allow jsDelivr CDN for Tesseract.js worker/WASM/traineddata
+  const vercelRaw = readFileSync('vercel.json', 'utf8');
+  assert.ok(vercelRaw.includes('https://cdn.jsdelivr.net'), 'vercel.json CSP must allow cdn.jsdelivr.net for Tesseract OCR');
+});

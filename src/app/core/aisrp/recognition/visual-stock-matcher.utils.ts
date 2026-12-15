@@ -13,6 +13,10 @@ export interface VisualLabelObservation {
   readonly barcodeValue?: string;
   readonly rawFrameText?: string;
   readonly layoutDetected?: boolean;
+  readonly passUsed?: 'roi' | 'full_frame' | 'rotated' | 'barcode_only';
+  readonly ocrConfidence?: number;
+  readonly durationMs?: number;
+  readonly ocrError?: string;
   readonly timestampMs: number;
 }
 

@@ -20,6 +20,7 @@ export * from './sessions/telemetry.utils';
 export * from './services/aisrp-camera.service';
 export * from './capture/frame-consensus.utils';
 export * from './vision/barcopro-label-layout.utils';
+export * from './vision/ocr-preprocessor.utils';
 export * from './vision/visual-roi-ocr.utils';
 export * from './recognition/visual-signal-parser.utils';
 export * from './recognition/visual-stock-matcher.utils';

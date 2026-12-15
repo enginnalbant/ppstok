@@ -2,12 +2,13 @@ import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, in
 import { MatIconModule } from '@angular/material/icon';
 import { AisrpCameraService, AisrpPlatformService, AisrpVisualOrchestratorService, type CameraDetectionEvent, recordCameraInitMetric } from '../../../core/aisrp/aisrp.barrel';
 import type { AisrpInputChannel, StokKarti } from '../../../models';
+import { AisrpVisionToolbarComponent } from './aisrp-vision-toolbar.component';
 
 const CAMERA_OWNER_ID = 'aisrp-center';
 
 @Component({
   selector: 'app-aisrp-camera-stage',
-  imports: [MatIconModule],
+  imports: [MatIconModule, AisrpVisionToolbarComponent],
   templateUrl: './aisrp-camera-stage.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -72,8 +73,8 @@ export class AisrpCameraStageComponent implements OnDestroy {
   async captureLabelOcr(): Promise<void> {
     this.stageMessage.set(null);
     if (!this.camera.isActive()) { this.stageMessage.set('Etiket OCR için önce kamerayı başlatın.'); return; }
-    const res = await this.orchestrator.observeLiveFrame();
-    if (!res) { this.stageMessage.set('Karede okunabilir etiket metni tespit edilemedi.'); return; }
+    const res = await this.orchestrator.observeLiveFrame(undefined, true);
+    if (!res) { this.stageMessage.set('Kamera karesi hazır değil; lütfen tekrar deneyin.'); return; }
     this.stageMessage.set(res.explanation);
   }
 

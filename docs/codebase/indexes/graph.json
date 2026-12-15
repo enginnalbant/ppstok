@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T08:42:38.590Z",
-    "git_commit": "b6a6913",
+    "generated_at": "2026-12-15T09:13:29.502Z",
+    "git_commit": "2d7fa73",
     "mode": "incremental",
-    "duration_ms": 229,
-    "cache_hits": 896,
-    "reparsed_files": 3,
+    "duration_ms": 338,
+    "cache_hits": 897,
+    "reparsed_files": 5,
     "analysis_status": "complete"
   },
   "nodes": [
@@ -69,7 +69,7 @@
     },
     {
       "id": "core/aisrp",
-      "file_count": 47
+      "file_count": 48
     },
     {
       "id": "core/charts",
@@ -117,7 +117,7 @@
     },
     {
       "id": "features/aisrp",
-      "file_count": 13
+      "file_count": 15
     },
     {
       "id": "features/cari",
@@ -193,7 +193,7 @@
     {
       "from": "core/aisrp",
       "to": "core/aisrp",
-      "count": 143
+      "count": 147
     },
     {
       "from": "features/purchasing",
@@ -341,6 +341,11 @@
       "count": 12
     },
     {
+      "from": "features/aisrp",
+      "to": "features/aisrp",
+      "count": 11
+    },
+    {
       "from": "features/dashboard",
       "to": "core/state",
       "count": 11
@@ -358,11 +363,6 @@
     {
       "from": "rust/product-intelligence-core",
       "to": "rust/product-intelligence-core",
-      "count": 10
-    },
-    {
-      "from": "features/aisrp",
-      "to": "features/aisrp",
       "count": 10
     },
     {
@@ -396,6 +396,11 @@
       "count": 8
     },
     {
+      "from": "features/aisrp",
+      "to": "core/aisrp",
+      "count": 8
+    },
+    {
       "from": "features/fason",
       "to": "core/state",
       "count": 8
@@ -408,11 +413,6 @@
     {
       "from": "core/database",
       "to": "core/database",
-      "count": 7
-    },
-    {
-      "from": "features/aisrp",
-      "to": "core/aisrp",
       "count": 7
     },
     {
@@ -441,6 +441,11 @@
       "count": 6
     },
     {
+      "from": "features/aisrp",
+      "to": "models",
+      "count": 6
+    },
+    {
       "from": "features/mal-kabul",
       "to": "core/state",
       "count": 6
@@ -448,11 +453,6 @@
     {
       "from": "core/import-export",
       "to": "core/wasm",
-      "count": 5
-    },
-    {
-      "from": "features/aisrp",
-      "to": "models",
       "count": 5
     },
     {

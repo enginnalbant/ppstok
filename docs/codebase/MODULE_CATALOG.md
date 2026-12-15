@@ -6,7 +6,7 @@
 | `app-root` | 6 | 0 | 2 | 0 | 0 |
 | `ci-cd` | 2 | 0 | 0 | 0 | 0 |
 | `core/AGENTS.md` | 1 | 0 | 0 | 0 | 0 |
-| `core/aisrp` | 47 | 4 | 0 | 35 | 6 |
+| `core/aisrp` | 48 | 4 | 0 | 36 | 6 |
 | `core/charts` | 1 | 0 | 0 | 1 | 0 |
 | `core/database` | 7 | 0 | 0 | 0 | 0 |
 | `core/domain` | 28 | 0 | 0 | 23 | 5 |
@@ -20,7 +20,7 @@
 | `docs` | 16 | 0 | 0 | 0 | 0 |
 | `features` | 1 | 0 | 0 | 0 | 0 |
 | `features/ai-assistant` | 43 | 4 | 19 | 9 | 4 |
-| `features/aisrp` | 13 | 0 | 12 | 0 | 0 |
+| `features/aisrp` | 15 | 0 | 14 | 0 | 0 |
 | `features/cari` | 50 | 3 | 40 | 5 | 1 |
 | `features/dashboard` | 23 | 1 | 16 | 4 | 1 |
 | `features/fason` | 37 | 2 | 30 | 4 | 0 |

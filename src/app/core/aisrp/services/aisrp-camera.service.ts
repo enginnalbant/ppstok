@@ -100,14 +100,22 @@ export class AisrpCameraService implements OnDestroy {
     return this.isActive() && owner && this.videoEl && this.onEventCb ? this.start(owner, this.videoEl, this.onEventCb, deviceId) : true;
   }
 
-  async captureLabelObservation(barcodeHint?: string): Promise<VisualLabelObservation | null> {
+  async captureLabelObservation(options?: string | import('../vision/visual-roi-ocr.utils').RoiOcrOptions): Promise<VisualLabelObservation | null> {
     const frame = this.drawVideoFrame(1280);
     if (!frame) return null;
     this.isProcessingOcr.set(true);
     try {
       this.lastQualityReport.set(analyzeImageQuality(frame.imageData));
-      return await observeLabelFrameWithRoiOcr(frame.canvas, frame.imageData, barcodeHint);
-    } catch { return null; } finally { this.isProcessingOcr.set(false); }
+      return await observeLabelFrameWithRoiOcr(frame.canvas, frame.imageData, options);
+    } catch (err) {
+      return { ocrError: err instanceof Error ? err.message : 'OCR hatası oluştu.', timestampMs: Date.now() };
+    } finally { this.isProcessingOcr.set(false); }
+  }
+
+  setFrameFrozen(frozen: boolean): void {
+    if (!this.videoEl) return;
+    if (frozen) this.videoEl.pause();
+    else void this.videoEl.play().catch(() => undefined);
   }
 
   async captureCurrentFrameForOcr(): Promise<string> { return (await this.captureLabelObservation())?.rawFrameText ?? ''; }
