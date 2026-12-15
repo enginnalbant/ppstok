@@ -60,7 +60,6 @@ export class AisrpLiveVisionService implements OnDestroy {
         return;
       }
       this.emptyCount = 0;
-      this.emptyFrameCount = 0;
       if (signature === this.candidate) this.stableCount++;
       else { this.candidate = signature; this.stableCount = 1; }
       if (this.stableCount >= 2 && signature !== this.emitted) {
