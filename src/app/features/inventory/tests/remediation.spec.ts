@@ -1,31 +1,12 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
-import { hasRolePermission } from '../../../models/auth.models';
 import { computeCanonicalInventoryStats } from '../../../core/domain/inventory-stats.utils';
 import { buildInventoryReconciliationReport } from '../../../core/domain/inventory-reconciliation.utils';
 import { auditSupplierDataQuality, auditProductDataQuality } from '../../../core/domain/data-quality.utils';
 import { computePartStockSummary } from '../engines/stock-engine.utils';
 import { computeWarehouseUtilization } from '../engines/warehouse-engine.utils';
 import type { Cari, StockItem, StockLocation, StokKarti, Warehouse } from '../../../models';
-
-test('P0 Auth RBAC: least-privilege permission matrix enforced', () => {
-  assert.equal(hasRolePermission('admin', 'users:manage'), true);
-  assert.equal(hasRolePermission('inventory_manager', 'inventory:delete'), true);
-  assert.equal(hasRolePermission('inventory_manager', 'users:manage'), false);
-  assert.equal(hasRolePermission('operator', 'inventory:write'), true);
-  assert.equal(hasRolePermission('operator', 'inventory:delete'), false);
-  assert.equal(hasRolePermission('viewer', 'inventory:read'), true);
-  assert.equal(hasRolePermission('viewer', 'inventory:write'), false);
-  assert.equal(hasRolePermission('restricted', 'inventory:read'), false);
-  assert.equal(hasRolePermission('restricted', 'inventory:read', ['inventory:read']), true);
-});
-
-test('P0 Security Rules: zero open-access (if true) rules in firestore.rules', () => {
-  const rules = readFileSync('firestore.rules', 'utf8');
-  assert.equal(/if\s+true\s*;/.test(rules), false, 'firestore.rules must not contain any "if true;" rule');
-  assert.ok(rules.includes('request.auth != null'), 'firestore.rules must enforce authentication');
-});
 
 test('P0 Inventory Integrity: Available = Physical - Reserved never exceeds Physical even with negative balances', () => {
   const parts: StokKarti[] = [

@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T08:28:24.090Z",
-    "git_commit": "576a72c",
+    "generated_at": "2026-12-15T08:42:38.590Z",
+    "git_commit": "b6a6913",
     "mode": "incremental",
-    "duration_ms": 276,
-    "cache_hits": 904,
-    "reparsed_files": 2,
+    "duration_ms": 229,
+    "cache_hits": 896,
+    "reparsed_files": 3,
     "analysis_status": "complete"
   },
   "database_technology": "Firebase Cloud Firestore (NoSQL document store)",
@@ -41,12 +41,6 @@
       "name": "stoklar",
       "referenced_in": [
         "src/app/core/database/firestore-receipt-tx.utils.ts"
-      ]
-    },
-    {
-      "name": "users",
-      "referenced_in": [
-        "src/app/core/auth/auth-db.utils.ts"
       ]
     }
   ],
@@ -494,30 +488,6 @@
       "file": "src/app/models/aisrp-session.models.ts",
       "start_line": 103,
       "end_line": 115
-    },
-    {
-      "symbol": "AppUserRole",
-      "file": "src/app/models/auth.models.ts",
-      "start_line": 1,
-      "end_line": 1
-    },
-    {
-      "symbol": "AuthProviderKind",
-      "file": "src/app/models/auth.models.ts",
-      "start_line": 2,
-      "end_line": 2
-    },
-    {
-      "symbol": "AppUserProfile",
-      "file": "src/app/models/auth.models.ts",
-      "start_line": 4,
-      "end_line": 16
-    },
-    {
-      "symbol": "PermissionAction",
-      "file": "src/app/models/auth.models.ts",
-      "start_line": 18,
-      "end_line": 24
     },
     {
       "symbol": "Cari",

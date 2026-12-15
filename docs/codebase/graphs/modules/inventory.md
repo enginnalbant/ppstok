@@ -50,7 +50,7 @@ flowchart LR
     stock_selection_utils_ts["stock-selection.utils.ts"]
     stock_wizard_ops_utils_ts["stock-wizard-ops.utils.ts"]
   end
-  features_inventory -->|70| models["models"]
+  features_inventory -->|69| models["models"]
   features_inventory -->|32| core_state["core/state"]
   features_inventory -->|15| core_domain["core/domain"]
   features_inventory -->|10| core_import_export["core/import-export"]

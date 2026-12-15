@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T08:28:24.090Z",
-    "git_commit": "576a72c",
+    "generated_at": "2026-12-15T08:42:38.590Z",
+    "git_commit": "b6a6913",
     "mode": "incremental",
-    "duration_ms": 276,
-    "cache_hits": 904,
-    "reparsed_files": 2,
+    "duration_ms": 229,
+    "cache_hits": 896,
+    "reparsed_files": 3,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1137,
-    "total_indexed": 906,
+    "total_discovered": 1130,
+    "total_indexed": 899,
     "total_excluded": 170,
     "total_unindexed": 66,
     "by_language": {
@@ -23,9 +23,9 @@
       "firestore-rules": 1,
       "rust": 56,
       "javascript": 15,
-      "css": 3,
-      "html": 241,
-      "typescript": 541
+      "css": 2,
+      "html": 240,
+      "typescript": 536
     }
   },
   "files": [
@@ -2058,9 +2058,9 @@
       "language": "html",
       "module": "app-root",
       "layer": "ui-component",
-      "lines": 159,
-      "size_bytes": 4532,
-      "hash": "a650e01d8f0a95e2",
+      "lines": 153,
+      "size_bytes": 4310,
+      "hash": "4e3ce766af7e85eb",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -2072,9 +2072,9 @@
       "language": "typescript",
       "module": "app-root",
       "layer": "ui-component",
-      "lines": 107,
-      "size_bytes": 4650,
-      "hash": "01d271c374848bfc",
+      "lines": 99,
+      "size_bytes": 4353,
+      "hash": "58243fd4327144aa",
       "exports": [
         "App"
       ],
@@ -2096,9 +2096,7 @@
         "src/app/features/tools/tools.barrel.ts",
         "src/app/features/ai-assistant/ai-assistant.barrel.ts",
         "src/app/features/aisrp/aisrp.barrel.ts",
-        "src/app/features/product-intelligence/product-intelligence.barrel.ts",
-        "src/app/core/auth/auth.service.ts",
-        "src/app/features/auth/auth-gate.component.ts"
+        "src/app/features/product-intelligence/product-intelligence.barrel.ts"
       ]
     },
     {
@@ -3257,68 +3255,6 @@
         "src/app/core/aisrp/vision/image-quality.utils.ts",
         "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
         "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts"
-      ]
-    },
-    {
-      "path": "src/app/core/auth/auth-db.utils.ts",
-      "name": "auth-db.utils.ts",
-      "directory": "src/app/core/auth",
-      "language": "typescript",
-      "module": "core/auth",
-      "layer": "utility",
-      "lines": 114,
-      "size_bytes": 5662,
-      "hash": "649da13886f5d596",
-      "exports": [
-        "LOCAL_SESSION_KEY",
-        "authenticateWithFirestoreDb",
-        "FirebaseAuthErrorLike",
-        "mapFirebaseAuthError",
-        "phoneToAccountEmail",
-        "hashSecretSha256",
-        "savePersistedSession",
-        "loadPersistedSession"
-      ],
-      "symbol_count": 8,
-      "dependencies": [
-        "src/app/models/auth.models.ts"
-      ]
-    },
-    {
-      "path": "src/app/core/auth/auth.service.ts",
-      "name": "auth.service.ts",
-      "directory": "src/app/core/auth",
-      "language": "typescript",
-      "module": "core/auth",
-      "layer": "service",
-      "lines": 215,
-      "size_bytes": 11259,
-      "hash": "babe8aa5fa8cf625",
-      "exports": [
-        "AuthService"
-      ],
-      "symbol_count": 24,
-      "dependencies": [
-        "src/app/core/database/firebase.config.ts",
-        "src/app/models/auth.models.ts",
-        "src/app/core/auth/auth-db.utils.ts"
-      ]
-    },
-    {
-      "path": "src/app/core/auth/auth.spec.ts",
-      "name": "auth.spec.ts",
-      "directory": "src/app/core/auth",
-      "language": "typescript",
-      "module": "core/auth",
-      "layer": "test",
-      "lines": 44,
-      "size_bytes": 2398,
-      "hash": "ca8e0281e95ca985",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": [
-        "src/app/models/auth.models.ts",
-        "src/app/core/auth/auth-db.utils.ts"
       ]
     },
     {
@@ -6013,52 +5949,6 @@
         "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
         "src/app/features/aisrp/components/aisrp-session-list.component.ts",
         "src/app/features/aisrp/components/aisrp-catalog-manager.component.ts"
-      ]
-    },
-    {
-      "path": "src/app/features/auth/auth-gate.component.css",
-      "name": "auth-gate.component.css",
-      "directory": "src/app/features/auth",
-      "language": "css",
-      "module": "features/auth",
-      "layer": "config",
-      "lines": 41,
-      "size_bytes": 1757,
-      "hash": "2e86b62bf155461f",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "src/app/features/auth/auth-gate.component.html",
-      "name": "auth-gate.component.html",
-      "directory": "src/app/features/auth",
-      "language": "html",
-      "module": "features/auth",
-      "layer": "ui-component",
-      "lines": 145,
-      "size_bytes": 10687,
-      "hash": "27f44a4469ff2ae1",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "src/app/features/auth/auth-gate.component.ts",
-      "name": "auth-gate.component.ts",
-      "directory": "src/app/features/auth",
-      "language": "typescript",
-      "module": "features/auth",
-      "layer": "ui-component",
-      "lines": 100,
-      "size_bytes": 3503,
-      "hash": "e1c9d78768259317",
-      "exports": [
-        "AuthGateComponent"
-      ],
-      "symbol_count": 21,
-      "dependencies": [
-        "src/app/core/auth/auth.service.ts"
       ]
     },
     {
@@ -11543,13 +11433,12 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "test",
-      "lines": 107,
-      "size_bytes": 6639,
-      "hash": "67ba006f75344428",
+      "lines": 88,
+      "size_bytes": 5459,
+      "hash": "04e5cd9e44cf3763",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
-        "src/app/models/auth.models.ts",
         "src/app/core/domain/inventory-stats.utils.ts",
         "src/app/core/domain/inventory-reconciliation.utils.ts",
         "src/app/core/domain/data-quality.utils.ts",
@@ -16778,28 +16667,6 @@
         "src/app/models/aisrp-identity.models.ts",
         "src/app/models/aisrp-recognition.models.ts"
       ]
-    },
-    {
-      "path": "src/app/models/auth.models.ts",
-      "name": "auth.models.ts",
-      "directory": "src/app/models",
-      "language": "typescript",
-      "module": "models",
-      "layer": "model",
-      "lines": 84,
-      "size_bytes": 3002,
-      "hash": "73927a26e05876ec",
-      "exports": [
-        "AppUserRole",
-        "AuthProviderKind",
-        "AppUserProfile",
-        "PermissionAction",
-        "hasRolePermission",
-        "normalizePhoneE164",
-        "buildUserDbRecord"
-      ],
-      "symbol_count": 7,
-      "dependencies": []
     },
     {
       "path": "src/app/models/cari.models.ts",

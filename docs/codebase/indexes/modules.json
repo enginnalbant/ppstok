@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T08:28:24.090Z",
-    "git_commit": "576a72c",
+    "generated_at": "2026-12-15T08:42:38.590Z",
+    "git_commit": "b6a6913",
     "mode": "incremental",
-    "duration_ms": 276,
-    "cache_hits": 904,
-    "reparsed_files": 2,
+    "duration_ms": 229,
+    "cache_hits": 896,
+    "reparsed_files": 3,
     "analysis_status": "complete"
   },
   "modules": [
@@ -170,25 +170,6 @@
         "src/app/core/aisrp/tests/recognition.spec.ts",
         "src/app/core/aisrp/tests/session-engine.spec.ts",
         "src/app/core/aisrp/tests/visual-recognition.spec.ts"
-      ]
-    },
-    {
-      "name": "core/auth",
-      "file_count": 3,
-      "files": [
-        "src/app/core/auth/auth-db.utils.ts",
-        "src/app/core/auth/auth.service.ts",
-        "src/app/core/auth/auth.spec.ts"
-      ],
-      "services": [
-        "src/app/core/auth/auth.service.ts"
-      ],
-      "components": [],
-      "logic_files": [
-        "src/app/core/auth/auth-db.utils.ts"
-      ],
-      "test_files": [
-        "src/app/core/auth/auth.spec.ts"
       ]
     },
     {
@@ -597,22 +578,6 @@
         "src/app/features/aisrp/components/aisrp-session-list.component.ts",
         "src/app/features/aisrp/components/aisrp-tab.component.html",
         "src/app/features/aisrp/components/aisrp-tab.component.ts"
-      ],
-      "logic_files": [],
-      "test_files": []
-    },
-    {
-      "name": "features/auth",
-      "file_count": 3,
-      "files": [
-        "src/app/features/auth/auth-gate.component.css",
-        "src/app/features/auth/auth-gate.component.html",
-        "src/app/features/auth/auth-gate.component.ts"
-      ],
-      "services": [],
-      "components": [
-        "src/app/features/auth/auth-gate.component.html",
-        "src/app/features/auth/auth-gate.component.ts"
       ],
       "logic_files": [],
       "test_files": []
@@ -1919,7 +1884,7 @@
     },
     {
       "name": "models",
-      "file_count": 21,
+      "file_count": 20,
       "files": [
         "src/app/models/ai-analytics-learning.models.ts",
         "src/app/models/ai-assistant.models.ts",
@@ -1927,7 +1892,6 @@
         "src/app/models/aisrp-identity.models.ts",
         "src/app/models/aisrp-recognition.models.ts",
         "src/app/models/aisrp-session.models.ts",
-        "src/app/models/auth.models.ts",
         "src/app/models/cari.models.ts",
         "src/app/models/data-ownership.models.ts",
         "src/app/models/index.ts",

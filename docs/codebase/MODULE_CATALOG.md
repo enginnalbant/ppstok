@@ -7,7 +7,6 @@
 | `ci-cd` | 2 | 0 | 0 | 0 | 0 |
 | `core/AGENTS.md` | 1 | 0 | 0 | 0 | 0 |
 | `core/aisrp` | 47 | 4 | 0 | 35 | 6 |
-| `core/auth` | 3 | 1 | 0 | 1 | 1 |
 | `core/charts` | 1 | 0 | 0 | 1 | 0 |
 | `core/database` | 7 | 0 | 0 | 0 | 0 |
 | `core/domain` | 28 | 0 | 0 | 23 | 5 |
@@ -22,7 +21,6 @@
 | `features` | 1 | 0 | 0 | 0 | 0 |
 | `features/ai-assistant` | 43 | 4 | 19 | 9 | 4 |
 | `features/aisrp` | 13 | 0 | 12 | 0 | 0 |
-| `features/auth` | 3 | 0 | 2 | 0 | 0 |
 | `features/cari` | 50 | 3 | 40 | 5 | 1 |
 | `features/dashboard` | 23 | 1 | 16 | 4 | 1 |
 | `features/fason` | 37 | 2 | 30 | 4 | 0 |
@@ -36,7 +34,7 @@
 | `features/purchasing` | 73 | 4 | 60 | 7 | 1 |
 | `features/shell` | 31 | 0 | 26 | 2 | 1 |
 | `features/tools` | 16 | 1 | 12 | 1 | 1 |
-| `models` | 21 | 0 | 0 | 0 | 0 |
+| `models` | 20 | 0 | 0 | 0 | 0 |
 | `root-config` | 22 | 0 | 0 | 0 | 0 |
 | `rust-workspace` | 1 | 0 | 0 | 0 | 0 |
 | `rust/aisrp-api` | 6 | 0 | 0 | 0 | 1 |

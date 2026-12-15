@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T08:28:24.090Z",
-    "git_commit": "576a72c",
+    "generated_at": "2026-12-15T08:42:38.590Z",
+    "git_commit": "b6a6913",
     "mode": "incremental",
-    "duration_ms": 276,
-    "cache_hits": 904,
-    "reparsed_files": 2,
+    "duration_ms": 229,
+    "cache_hits": 896,
+    "reparsed_files": 3,
     "analysis_status": "complete"
   },
   "nodes": [
@@ -72,10 +72,6 @@
       "file_count": 47
     },
     {
-      "id": "core/auth",
-      "file_count": 3
-    },
-    {
       "id": "core/charts",
       "file_count": 1
     },
@@ -122,10 +118,6 @@
     {
       "id": "features/aisrp",
       "file_count": 13
-    },
-    {
-      "id": "features/auth",
-      "file_count": 3
     },
     {
       "id": "features/cari",
@@ -185,7 +177,7 @@
     },
     {
       "id": "models",
-      "file_count": 21
+      "file_count": 20
     },
     {
       "id": "app-entry",
@@ -216,7 +208,7 @@
     {
       "from": "features/inventory",
       "to": "models",
-      "count": 70
+      "count": 69
     },
     {
       "from": "features/ai-assistant",
@@ -559,11 +551,6 @@
       "count": 3
     },
     {
-      "from": "core/auth",
-      "to": "models",
-      "count": 3
-    },
-    {
       "from": "core/import-export",
       "to": "core/import-export",
       "count": 3
@@ -641,11 +628,6 @@
     {
       "from": "core/aisrp",
       "to": "core/state",
-      "count": 2
-    },
-    {
-      "from": "core/auth",
-      "to": "core/auth",
       "count": 2
     },
     {
@@ -844,21 +826,6 @@
       "count": 1
     },
     {
-      "from": "app-root",
-      "to": "core/auth",
-      "count": 1
-    },
-    {
-      "from": "app-root",
-      "to": "features/auth",
-      "count": 1
-    },
-    {
-      "from": "core/auth",
-      "to": "core/database",
-      "count": 1
-    },
-    {
       "from": "core/domain",
       "to": "core/import-export",
       "count": 1
@@ -901,11 +868,6 @@
     {
       "from": "features/ai-assistant",
       "to": "core/pdf",
-      "count": 1
-    },
-    {
-      "from": "features/auth",
-      "to": "core/auth",
       "count": 1
     },
     {

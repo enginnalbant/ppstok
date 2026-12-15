@@ -2,21 +2,20 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T08:28:24.090Z",
-    "git_commit": "576a72c",
+    "generated_at": "2026-12-15T08:42:38.590Z",
+    "git_commit": "b6a6913",
     "mode": "incremental",
-    "duration_ms": 276,
-    "cache_hits": 904,
-    "reparsed_files": 2,
+    "duration_ms": 229,
+    "cache_hits": 896,
+    "reparsed_files": 3,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 44,
-    "total_test_cases": 206
+    "total_test_files": 43,
+    "total_test_cases": 201
   },
   "tested_modules": [
     "core/aisrp",
-    "core/auth",
     "core/domain",
     "core/import-export",
     "core/outbox",
@@ -45,7 +44,6 @@
     "core/seed",
     "core/state",
     "features/aisrp",
-    "features/auth",
     "features/fason",
     "features/islerim",
     "features/local-db",
@@ -539,33 +537,6 @@
       "tested_modules": [
         "models",
         "core/aisrp"
-      ]
-    },
-    {
-      "file": "src/app/core/auth/auth.spec.ts",
-      "framework": "node:test",
-      "suites": [],
-      "cases": [
-        {
-          "name": "normalizePhoneE164 normalizes Turkish and international phone numbers",
-          "line": 6
-        },
-        {
-          "name": "buildUserDbRecord builds least-privilege user DB records for Google, Phone, and Guest",
-          "line": 14
-        },
-        {
-          "name": "auth-db.utils maps Firebase errors, generates phone account email, and hashes secrets deterministically",
-          "line": 33
-        }
-      ],
-      "tested_files": [
-        "src/app/models/auth.models.ts",
-        "src/app/core/auth/auth-db.utils.ts"
-      ],
-      "tested_modules": [
-        "models",
-        "core/auth"
       ]
     },
     {
@@ -1360,36 +1331,27 @@
       "suites": [],
       "cases": [
         {
-          "name": "P0 Auth RBAC: least-privilege permission matrix enforced",
-          "line": 12
-        },
-        {
-          "name": "P0 Security Rules: zero open-access (if true) rules in firestore.rules",
-          "line": 24
-        },
-        {
           "name": "P0 Inventory Integrity: Available = Physical - Reserved never exceeds Physical even with negative balances",
-          "line": 30
+          "line": 11
         },
         {
           "name": "P0 Reconciliation: detects negative stock, duplicates, and orphans without mutating source records",
-          "line": 48
+          "line": 29
         },
         {
           "name": "P1 Warehouse Occupancy: accurate over-capacity percentage (no 150% cap) & no sublocation double-counting",
-          "line": 63
+          "line": 44
         },
         {
           "name": "P1/P2 PWA & Security Config: valid manifest, robots.txt disallow, and vercel security headers",
-          "line": 79
+          "line": 60
         },
         {
           "name": "P2 Data Quality: detects corrupted supplier names like ÖÖÖÖÖdendiii while preserving Turkish UTF-8",
-          "line": 95
+          "line": 76
         }
       ],
       "tested_files": [
-        "src/app/models/auth.models.ts",
         "src/app/core/domain/inventory-stats.utils.ts",
         "src/app/core/domain/inventory-reconciliation.utils.ts",
         "src/app/core/domain/data-quality.utils.ts",
@@ -1398,9 +1360,9 @@
         "src/app/models/index.ts"
       ],
       "tested_modules": [
-        "models",
         "core/domain",
-        "features/inventory"
+        "features/inventory",
+        "models"
       ]
     },
     {

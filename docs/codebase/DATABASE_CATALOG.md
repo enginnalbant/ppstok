@@ -2,7 +2,7 @@
 
 > **Provenance Note:** Uses Firebase Cloud Firestore (`src/app/core/database/db.service.ts`) and TypeScript domain models (`src/app/models/`). No InvenTree database tables or upstream InvenTree components exist in this repository.
 
-## Firestore Collections (6)
+## Firestore Collections (5)
 | Collection | Referenced In |
 |---|---|
 | `inventoryCounters` | `src/app/core/database/firestore-receipt-tx.utils.ts` |
@@ -10,9 +10,8 @@
 | `stockItems` | `src/app/core/database/firestore-receipt-tx.utils.ts` |
 | `stockReceipts` | `src/app/core/database/firestore-receipt-tx.utils.ts` |
 | `stoklar` | `src/app/core/database/firestore-receipt-tx.utils.ts` |
-| `users` | `src/app/core/auth/auth-db.utils.ts` |
 
-## Domain Models (181)
+## Domain Models (177)
 | Model | File | Lines |
 |---|---|---|
 | `ReportTemplateId` | `src/app/models/ai-analytics-learning.models.ts` | L1-L5 |
@@ -89,10 +88,6 @@
 | `AisrpTelemetrySnapshot` | `src/app/models/aisrp-session.models.ts` | L73-L89 |
 | `AisrpModelRegistryEntry` | `src/app/models/aisrp-session.models.ts` | L91-L101 |
 | `AisrpLocalCatalogEntry` | `src/app/models/aisrp-session.models.ts` | L103-L115 |
-| `AppUserRole` | `src/app/models/auth.models.ts` | L1-L1 |
-| `AuthProviderKind` | `src/app/models/auth.models.ts` | L2-L2 |
-| `AppUserProfile` | `src/app/models/auth.models.ts` | L4-L16 |
-| `PermissionAction` | `src/app/models/auth.models.ts` | L18-L24 |
 | `Cari` | `src/app/models/cari.models.ts` | L1-L8 |
 | `CariMovement` | `src/app/models/cari.models.ts` | L10-L34 |
 | `MutabakatRecord` | `src/app/models/cari.models.ts` | L36-L45 |

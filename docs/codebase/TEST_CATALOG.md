@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 44
-- **Total Test Cases:** 206
+- **Test Files:** 43
+- **Total Test Cases:** 201
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -21,7 +21,6 @@
 | `src/app/core/aisrp/tests/recognition.spec.ts` | node:test | 13 | core/aisrp |
 | `src/app/core/aisrp/tests/session-engine.spec.ts` | node:test | 6 | models, core/aisrp |
 | `src/app/core/aisrp/tests/visual-recognition.spec.ts` | node:test | 4 | models, core/aisrp |
-| `src/app/core/auth/auth.spec.ts` | node:test | 3 | models, core/auth |
 | `src/app/core/domain/product-intelligence/pi-port-classifier.spec.ts` | node:test | 3 | core/domain |
 | `src/app/core/domain/product-intelligence/product-intelligence.spec.ts` | node:test | 5 | core/domain |
 | `src/app/core/domain/tests/analytics-kpi.spec.ts` | node:test | 4 | core/domain, models |
@@ -44,7 +43,7 @@
 | `src/app/features/inventory/tests/inventory-ledger-view.spec.ts` | node:test | 4 | models, features/inventory |
 | `src/app/features/inventory/tests/inventory-ops-view.spec.ts` | node:test | 3 | models, features/inventory |
 | `src/app/features/inventory/tests/inventory-view-helpers.spec.ts` | node:test | 5 | models, features/inventory |
-| `src/app/features/inventory/tests/remediation.spec.ts` | node:test | 7 | models, core/domain, features/inventory |
+| `src/app/features/inventory/tests/remediation.spec.ts` | node:test | 5 | core/domain, features/inventory, models |
 | `src/app/features/inventory/tests/stock-movement-wizard.spec.ts` | node:test | 6 | models, features/inventory |
 | `src/app/features/inventory/tests/stock-selection.spec.ts` | node:test | 7 | features/inventory |
 | `src/app/features/inventory/tests/stock-wizard-grouping.spec.ts` | node:test | 2 | core/import-export, features/inventory |
@@ -62,7 +61,6 @@
 - `core/seed`
 - `core/state`
 - `features/aisrp`
-- `features/auth`
 - `features/fason`
 - `features/islerim`
 - `features/local-db`

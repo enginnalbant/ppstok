@@ -16,13 +16,10 @@ import { TOOLS_FEATURE_COMPONENTS } from './features/tools/tools.barrel';
 import { AI_ASSISTANT_FEATURE_COMPONENTS } from './features/ai-assistant/ai-assistant.barrel';
 import { AISRP_FEATURE_COMPONENTS } from './features/aisrp/aisrp.barrel';
 import { PRODUCT_INTELLIGENCE_FEATURE_COMPONENTS } from './features/product-intelligence/product-intelligence.barrel';
-import { AuthService } from './core/auth/auth.service';
-import { AuthGateComponent } from './features/auth/auth-gate.component';
 
 @Component({
   selector: 'app-root',
   imports: [
-    AuthGateComponent,
     ...SHELL_NAV_COMPONENTS,
     ...SHELL_MODAL_COMPONENTS,
     ...DASHBOARD_FEATURE_COMPONENTS,
@@ -45,7 +42,6 @@ import { AuthGateComponent } from './features/auth/auth-gate.component';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class App implements OnInit, OnDestroy {
-  readonly auth = inject(AuthService);
   readonly store = inject(AppStoreService);
   readonly ui = inject(AppUiService);
   private readonly orders = inject(OrdersService);
@@ -63,14 +59,10 @@ export class App implements OnInit, OnDestroy {
   }
 
   ngOnInit(): void {
-    this.auth.init(
-      () => this.store.initSubscriptions(),
-      () => this.store.destroySubscriptions()
-    );
+    this.store.initSubscriptions();
   }
 
   ngOnDestroy(): void {
-    this.auth.destroy();
     this.store.destroySubscriptions();
     this.ui.destroyResizeListener();
   }

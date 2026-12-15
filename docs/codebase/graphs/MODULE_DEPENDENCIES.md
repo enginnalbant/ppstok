@@ -4,7 +4,7 @@ Generated from confirmed static TypeScript & Rust imports (`dependencies.json`).
 
 ```mermaid
 flowchart LR
-  features_inventory["features/inventory"] -->|70| models["models"]
+  features_inventory["features/inventory"] -->|69| models["models"]
   features_inventory["features/inventory"] -->|32| core_state["core/state"]
   features_ai_assistant["features/ai-assistant"] -->|28| models["models"]
   core_aisrp["core/aisrp"] -->|24| models["models"]
@@ -48,7 +48,6 @@ flowchart LR
   features_local_db["features/local-db"] -->|4| core_database["core/database"]
   features_purchasing["features/purchasing"] -->|4| core_domain["core/domain"]
   features_shell["features/shell"] -->|4| core_domain["core/domain"]
-  core_auth["core/auth"] -->|3| models["models"]
   core_outbox["core/outbox"] -->|3| core_database["core/database"]
   core_product_intelligence["core/product-intelligence"] -->|3| core_domain["core/domain"]
   core_state["core/state"] -->|3| core_database["core/database"]
@@ -102,9 +101,6 @@ flowchart LR
   app_root["app-root"] -->|1| features_ai_assistant["features/ai-assistant"]
   app_root["app-root"] -->|1| features_aisrp["features/aisrp"]
   app_root["app-root"] -->|1| features_product_intelligence["features/product-intelligence"]
-  app_root["app-root"] -->|1| core_auth["core/auth"]
-  app_root["app-root"] -->|1| features_auth["features/auth"]
-  core_auth["core/auth"] -->|1| core_database["core/database"]
   core_domain["core/domain"] -->|1| core_import_export["core/import-export"]
   core_product_intelligence["core/product-intelligence"] -->|1| core_state["core/state"]
   core_product_intelligence["core/product-intelligence"] -->|1| core_wasm["core/wasm"]
@@ -112,7 +108,6 @@ flowchart LR
   app_root["app-root"] -->|1| core_database["core/database"]
   app_root["app-root"] -->|1| core_domain["core/domain"]
   features_ai_assistant["features/ai-assistant"] -->|1| core_pdf["core/pdf"]
-  features_auth["features/auth"] -->|1| core_auth["core/auth"]
   features_dashboard["features/dashboard"] -->|1| features_local_db["features/local-db"]
   features_dashboard["features/dashboard"] -->|1| features_orders["features/orders"]
   features_fason["features/fason"] -->|1| core_pdf["core/pdf"]
