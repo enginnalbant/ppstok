@@ -103,7 +103,7 @@ export function buildAisrpIndexFabric(
 export function queryExact(fabric: AisrpIndexFabric, rawValue: string): ProductIdentifierRecord[] {
   const seen = new Set<string>();
   const results: ProductIdentifierRecord[] = [];
-  for (const key of new Set([normalizeBarcodeCanonical(rawValue), normalizeSkuCanonical(rawValue)])) {
+  for (const key of new Set([normalizeBarcodeCanonical(rawValue), normalizeSkuCanonical(rawValue), normalizeProductName(rawValue)])) {
     if (!key) continue;
     for (const rec of fabric.exactMap.get(key) ?? []) if (!seen.has(rec.id)) { seen.add(rec.id); results.push(rec); }
   }
