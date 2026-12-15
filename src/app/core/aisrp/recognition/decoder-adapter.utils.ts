@@ -96,9 +96,13 @@ export class UnifiedBarcodeDecoderAdapter {
     // Strictly execute only the single selected backend per frame.
     if (this.backend === 'native' && this.nativeDetector) {
       try {
-        const hit = (await this.nativeDetector.detect(source)).find(i => Boolean(i.rawValue?.trim()));
+        const hits = await this.nativeDetector.detect(source);
+        const unique = new Map(hits.filter(i => Boolean(i.rawValue?.trim())).map(i => [i.rawValue!.trim(), i]));
+        if (unique.size !== 1) return null;
+        const hit = unique.values().next().value as NativeDetectedBarcode | undefined;
         if (!hit?.rawValue) return null;
         const validation = validateBarcode(hit.rawValue, mapNativeFormatToSymbology(hit.format));
+        if (!validation.valid) return null;
         return { rawValue: hit.rawValue, symbology: validation.symbology, validation, backend: 'native', durationMs: Date.now() - started };
       } catch {
         return null;
@@ -115,6 +119,7 @@ export class UnifiedBarcodeDecoderAdapter {
         const rawValue = res?.getText?.() ?? '';
         if (!rawValue.trim()) return null;
         const validation = validateBarcode(rawValue, mapZxingFormatToSymbology(res.getBarcodeFormat?.()));
+        if (!validation.valid) return null;
         return { rawValue, symbology: validation.symbology, validation, backend: 'zxing', durationMs: Date.now() - started };
       } catch {
         return null;
