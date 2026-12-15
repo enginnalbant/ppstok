@@ -2,9 +2,9 @@ import { Injectable, OnDestroy, signal } from '@angular/core';
 import { analyzeImageQuality, calculateSafeRoiAndScale, enhanceImageDataForDecode } from '../vision/image-quality.utils';
 import { getPortPilatesLabelTemplate, type AisrpLabelTemplateId, type AisrpLabelTemplateProfile, type NormalizedLabelRegion } from '../recognition/label-template-profiles';
 
-@Injectable({ providedIn: 'root' })
 export interface AisrpOcrFrameEvidence { readonly text: string; readonly imageDataUrl: string; }
 
+@Injectable({ providedIn: 'root' })
 export class AisrpOcrEngine implements OnDestroy {
   readonly isProcessing = signal(false);
   private worker: Awaited<ReturnType<typeof import('tesseract.js').createWorker>> | null = null;
