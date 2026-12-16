@@ -35,7 +35,18 @@ export function uniquePartsById(items: readonly StokKarti[]): StokKarti[] {
   return [...new Map(items.map(p => [p.id, p])).values()];
 }
 
+const INDEX_CACHE = new WeakMap<readonly StokKarti[], VisualCatalogIndex>();
+
+/** Katalog dizisi referansı değişmedikçe indeksi yeniden kurmaz (kare başına O(n) donmasını önler). */
 export function buildVisualCatalogIndex(products: readonly StokKarti[]): VisualCatalogIndex {
+  const hit = INDEX_CACHE.get(products);
+  if (hit) return hit;
+  const built = buildVisualCatalogIndexUncached(products);
+  INDEX_CACHE.set(products, built);
+  return built;
+}
+
+function buildVisualCatalogIndexUncached(products: readonly StokKarti[]): VisualCatalogIndex {
   const byCode = new Map<string, StokKarti[]>();
   const byBarcode = new Map<string, StokKarti[]>();
   const archivedByCode = new Map<string, StokKarti[]>();

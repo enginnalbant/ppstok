@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T14:25:13.979Z",
-    "git_commit": "ee9bbd2",
+    "generated_at": "2026-12-15T14:59:21.719Z",
+    "git_commit": "b7eae15",
     "mode": "incremental",
-    "duration_ms": 446,
-    "cache_hits": 931,
-    "reparsed_files": 14,
+    "duration_ms": 345,
+    "cache_hits": 939,
+    "reparsed_files": 6,
     "analysis_status": "complete"
   },
   "summary": {
@@ -2221,8 +2221,8 @@
       "module": "core/aisrp",
       "layer": "utility",
       "lines": 66,
-      "size_bytes": 2659,
-      "hash": "e828e83ff0d20766",
+      "size_bytes": 2680,
+      "hash": "06e0783abf2b3618",
       "exports": [
         "ConsensusSample",
         "ConsensusDecision",
@@ -2972,9 +2972,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "utility",
-      "lines": 84,
-      "size_bytes": 3658,
-      "hash": "928786170dac6f99",
+      "lines": 95,
+      "size_bytes": 4122,
+      "hash": "417443bda0affd76",
       "exports": [
         "VisualCatalogIndex",
         "CatalogIntegrityAudit",
@@ -2983,7 +2983,7 @@
         "buildVisualCatalogIndex",
         "auditCatalogIdentifierDuplicates"
       ],
-      "symbol_count": 7,
+      "symbol_count": 8,
       "dependencies": [
         "src/app/models/index.ts",
         "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
@@ -3048,7 +3048,7 @@
       "layer": "service",
       "lines": 220,
       "size_bytes": 17078,
-      "hash": "5257bb25ae001b24",
+      "hash": "5522064e83897cde",
       "exports": [
         "CameraDetectionEvent",
         "CameraZoomRange",
@@ -3156,8 +3156,8 @@
       "module": "core/aisrp",
       "layer": "service",
       "lines": 215,
-      "size_bytes": 17611,
-      "hash": "5b22fb8b1d90ec26",
+      "size_bytes": 17625,
+      "hash": "24d9475bdea70dcb",
       "exports": [
         "CameraScanMode",
         "AisrpVisualOrchestratorService"
@@ -6445,8 +6445,8 @@
       "module": "features/aisrp",
       "layer": "ui-component",
       "lines": 151,
-      "size_bytes": 16440,
-      "hash": "1425a92c09dd5c46",
+      "size_bytes": 16498,
+      "hash": "7d0e1c6ee58b871c",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -6759,8 +6759,8 @@
       "module": "features/aisrp",
       "layer": "ui-component",
       "lines": 67,
-      "size_bytes": 4494,
-      "hash": "58f051ffbc04595b",
+      "size_bytes": 4533,
+      "hash": "e556f13fc892d379",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []

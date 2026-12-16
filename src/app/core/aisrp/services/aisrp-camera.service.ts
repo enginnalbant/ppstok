@@ -88,7 +88,7 @@ export class AisrpCameraService implements OnDestroy {
       this.detachRecovery = attachStreamInterruptionRecovery(stream, () => { this.errorMessage.set('Kamera akışı kesildi.'); this.stopInternal(); });
       this.presence = resetPresenceState(); this.consensus.reset(); this.videoFpsMeter.reset(); this.decodeFpsMeter.reset();
       this.scheduler = createAdaptiveFrameScheduler(videoEl as unknown as Parameters<typeof createAdaptiveFrameScheduler>[0], {
-        minIntervalMs: 45, maxIntervalMs: 140, initialIntervalMs: 65,
+        minIntervalMs: 33, maxIntervalMs: 120, initialIntervalMs: 50,
         onVideoFrame: () => { const live = this.videoFpsMeter.record(); if (live >= 15) this.activeFps.set(live); },
         onFrame: () => this.processVideoFrame(),
       });

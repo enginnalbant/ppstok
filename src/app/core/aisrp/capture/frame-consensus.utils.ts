@@ -49,7 +49,7 @@ export class FrameConsensusTracker {
     const hitCount = this.history.filter(h => `${h.symbology}::${h.rawValue.toUpperCase()}` === key).length;
     const isStrongSelfChecked =
       (STRONG_CHECK_FORMATS.has(sample.symbology) && raw.length >= 8) ||
-      (sample.symbology === 'CODE_128' && AUROLIS_CODE_RE.test(raw));
+      (sample.symbology === 'CODE_128' && (AUROLIS_CODE_RE.test(raw) || raw.length >= 8));
     const requiredHits = isStrongSelfChecked ? 1 : this.defaultRequiredHits;
 
     if (hitCount >= requiredHits) {

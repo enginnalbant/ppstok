@@ -67,7 +67,7 @@ export class AisrpVisualOrchestratorService {
   setScanMode(mode: CameraScanMode): void { this.scanMode.set(mode); this.aiObserverEnabled.set(mode !== 'barcode_fast'); if (mode === 'deep_ai_inspect') this.ocrFilter.set('auto_otsu'); }
   toggleFreeze(): void { if (!this.isFrozen()) this.pauseCurrentAttempt('PAUSED'); else this.resumeAfterUserAction(); }
   cycleRotation(): void { const order: readonly (0 | 90 | 180 | 270)[] = [0, 90, 180, 270]; this.rotationDeg.set(order[(order.indexOf(this.rotationDeg()) + 1) % order.length]); }
-  pauseCurrentAttempt(state: 'PAUSED' | 'REVIEW_REQUIRED' | 'SINGLE_RESULT_OPEN' = 'PAUSED'): void { this.isScanPaused.set(true); this.isFrozen.set(true); this.lockMachine.set(transitionLifecycle(this.lockMachine(), state, true)); this.camera.pauseRecognition(true); }
+  pauseCurrentAttempt(state: 'PAUSED' | 'REVIEW_REQUIRED' | 'SINGLE_RESULT_OPEN' = 'PAUSED'): void { this.isScanPaused.set(true); this.isFrozen.set(true); this.lockMachine.set(transitionLifecycle(this.lockMachine(), state, true)); this.camera.pauseRecognition(state === 'PAUSED'); }
   openProductPopup(productId: string): void { this.activePopupProductId.set(productId); this.pauseCurrentAttempt('SINGLE_RESULT_OPEN'); }
   closeProductPopupAndResume(): void { this.activePopupProductId.set(null); this.resumeAfterUserAction(); }
   unlockSingleScan(): void { this.resumeAfterUserAction(); }

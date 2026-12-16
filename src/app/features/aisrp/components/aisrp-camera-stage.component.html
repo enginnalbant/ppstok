@@ -88,8 +88,8 @@
     </div>
   }
 
-  <div class="p-3.5 flex flex-col gap-2.5 bg-slate-50/50">
-    <div class="flex flex-wrap items-center gap-2">
+  <div class="p-2 flex flex-col gap-1.5 bg-slate-50/50">
+    <div class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto sm:overflow-visible pb-0.5">
       <button type="button" (click)="toggleCamera()" [disabled]="camera.isInitializing()" [class]="camera.isActive() ? 'bg-rose-600 hover:bg-rose-700 text-white' : 'bg-emerald-600 hover:bg-emerald-700 text-white'" class="min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
         <mat-icon class="!text-[16px] !w-4 !h-4">{{ camera.isActive() ? 'videocam_off' : 'videocam' }}</mat-icon><span>{{ camera.isActive() ? 'Durdur' : 'Başlat' }}</span>
       </button>

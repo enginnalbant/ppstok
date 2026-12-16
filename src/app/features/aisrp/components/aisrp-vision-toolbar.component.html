@@ -15,12 +15,12 @@
 }
 
 @if (orchestrator.lastObservation(); as obs) {
-  <div class="px-4 py-2 border-b border-slate-100 bg-slate-900 text-slate-200 text-[11px] flex flex-wrap items-center justify-between gap-2 font-mono">
+  <div class="px-3 py-1.5 border-b border-slate-100 bg-slate-900 text-slate-200 text-[11px] flex flex-wrap items-center justify-between gap-2 font-mono">
     <div class="flex flex-wrap items-center gap-2 min-w-0">
       <span class="px-1.5 py-0.5 rounded bg-indigo-500/30 text-indigo-200 uppercase text-[10px]">{{ obs.passUsed ?? 'ocr' }}</span>
       @if (obs.codeText) { <span class="text-sky-300">KOD: <strong>{{ obs.codeText }}</strong></span> }
       @if (obs.nameText) { <span class="text-amber-300 truncate max-w-[240px]">AD: {{ obs.nameText }}</span> }
-      @if (obs.barcodeValue) { <span class="text-emerald-300">BARKOD: {{ obs.barcodeValue }}</span> }
+      @if (obs.barcodeValue && obs.barcodeValue !== obs.codeText) { <span class="text-emerald-300">BARKOD: {{ obs.barcodeValue }}</span> }
       @if (obs.ocrError) { <span class="text-rose-300">HATA: {{ obs.ocrError }}</span> }
       @if (!obs.codeText && !obs.nameText && !obs.barcodeValue && !obs.ocrError) {
         <span class="text-slate-400">Ham metin yok — etiketi yaklaştırın veya Filtre/Dondur deneyin</span>
@@ -33,7 +33,7 @@
   </div>
 }
 
-<div class="px-3.5 pt-3 flex flex-wrap items-center justify-between gap-2 bg-slate-50/40">
+<div class="px-2.5 pt-2 flex flex-wrap items-center justify-between gap-2 bg-slate-50/40">
   <div class="flex flex-wrap items-center gap-1.5">
     <span class="text-[10px] font-semibold uppercase tracking-wider text-slate-500 mr-1">Mod:</span>
     @for (m of scanModes; track m.id) {
