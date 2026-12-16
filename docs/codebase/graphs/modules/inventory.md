@@ -58,7 +58,7 @@ flowchart LR
   end
   features_inventory -->|74| models["models"]
   features_inventory -->|34| core_state["core/state"]
-  features_inventory -->|15| core_domain["core/domain"]
+  features_inventory -->|16| core_domain["core/domain"]
   features_inventory -->|10| core_import_export["core/import-export"]
   features_inventory -->|5| core_aisrp["core/aisrp"]
   features_inventory -->|4| core_pdf["core/pdf"]

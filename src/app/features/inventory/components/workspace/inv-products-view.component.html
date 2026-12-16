@@ -130,22 +130,15 @@
   </div>
 
   @if (dash.activeParts().length === 0) {
-    <div class="rounded-2xl border-2 border-dashed border-emerald-200 bg-gradient-to-br from-emerald-50/60 via-white to-sky-50/50 p-8 text-center flex flex-col items-center gap-3">
-      <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shadow-xs">
-        <mat-icon class="!text-[26px] !w-6.5 !h-6.5">qr_code_scanner</mat-icon>
-      </div>
+    <div class="rounded-2xl border-2 border-dashed border-emerald-200 bg-gradient-to-br from-emerald-50/60 via-white to-sky-50/50 p-7 text-center flex flex-col items-center gap-3">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center shadow-xs"><mat-icon class="!text-[26px] !w-6.5 !h-6.5">qr_code_scanner</mat-icon></div>
       <div class="max-w-md space-y-1">
         <h3 class="text-sm sm:text-base font-bold text-slate-900">Aktif Envanter Henüz Boş</h3>
         <p class="text-xs text-slate-600">Eski stok kayıtları veritabanında değiştirilmeden korunmaktadır. Yeni aktif envanterinizi kamera ile barkod/etiket tarayarak oluşturabilirsiniz.</p>
       </div>
       <div class="flex flex-wrap items-center justify-center gap-2 mt-1">
-        <button type="button" (click)="openBarcodeScanner()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer">
-          <mat-icon class="!text-[17px] !w-4 !h-4">videocam</mat-icon>
-          <span>Kamerayla Stok Ekle</span>
-        </button>
-        <button type="button" (click)="inv.openNewStokModal()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer">
-          Manuel Stok Kartı
-        </button>
+        <button type="button" (click)="openBarcodeScanner()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer"><mat-icon class="!text-[17px] !w-4 !h-4">videocam</mat-icon><span>Kamerayla Stok Ekle</span></button>
+        <button type="button" (click)="inv.openNewStokModal()" class="px-3.5 py-2.5 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-slate-700 text-xs font-semibold cursor-pointer">Manuel Stok Kartı</button>
       </div>
     </div>
   } @else if (dash.productsViewMode() === 'cards') {
@@ -154,7 +147,5 @@
     <app-stoklar-table [host]="host()" [cols]="visibleCols()" />
   }
 
-  @if (showMovementsStrip()) {
-    <app-inv-unified-movements-strip />
-  }
+  @if (showMovementsStrip()) { <app-inv-unified-movements-strip /> }
 </div>

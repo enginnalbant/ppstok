@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-16T07:52:49.234Z",
-    "git_commit": "55c1e99",
+    "generated_at": "2026-12-16T08:46:35.861Z",
+    "git_commit": "33ae85a",
     "mode": "incremental",
-    "duration_ms": 548,
-    "cache_hits": 911,
-    "reparsed_files": 38,
+    "duration_ms": 399,
+    "cache_hits": 938,
+    "reparsed_files": 13,
     "analysis_status": "complete"
   },
   "modules": [
@@ -70,7 +70,7 @@
     },
     {
       "name": "core/aisrp",
-      "file_count": 68,
+      "file_count": 69,
       "files": [
         "src/app/core/aisrp/aisrp.barrel.ts",
         "src/app/core/aisrp/capture/camera-controller.utils.ts",
@@ -126,6 +126,7 @@
         "src/app/core/aisrp/tests/ai-camera-intelligence.spec.ts",
         "src/app/core/aisrp/tests/aisrp-stabilization.spec.ts",
         "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
+        "src/app/core/aisrp/tests/inventory-scope-cutover.spec.ts",
         "src/app/core/aisrp/tests/recognition.spec.ts",
         "src/app/core/aisrp/tests/reference-vault-and-report.spec.ts",
         "src/app/core/aisrp/tests/scan-popup-multiscan.spec.ts",
@@ -208,6 +209,7 @@
         "src/app/core/aisrp/tests/ai-camera-intelligence.spec.ts",
         "src/app/core/aisrp/tests/aisrp-stabilization.spec.ts",
         "src/app/core/aisrp/tests/identity-and-graph.spec.ts",
+        "src/app/core/aisrp/tests/inventory-scope-cutover.spec.ts",
         "src/app/core/aisrp/tests/recognition.spec.ts",
         "src/app/core/aisrp/tests/reference-vault-and-report.spec.ts",
         "src/app/core/aisrp/tests/scan-popup-multiscan.spec.ts",
@@ -247,12 +249,13 @@
     },
     {
       "name": "core/domain",
-      "file_count": 28,
+      "file_count": 29,
       "files": [
         "src/app/core/domain/currency.utils.ts",
         "src/app/core/domain/data-quality.utils.ts",
         "src/app/core/domain/index.ts",
         "src/app/core/domain/inventory-reconciliation.utils.ts",
+        "src/app/core/domain/inventory-scope.utils.ts",
         "src/app/core/domain/inventory-stats.utils.ts",
         "src/app/core/domain/order-math.utils.ts",
         "src/app/core/domain/order-status.utils.ts",
@@ -285,6 +288,7 @@
         "src/app/core/domain/data-quality.utils.ts",
         "src/app/core/domain/index.ts",
         "src/app/core/domain/inventory-reconciliation.utils.ts",
+        "src/app/core/domain/inventory-scope.utils.ts",
         "src/app/core/domain/inventory-stats.utils.ts",
         "src/app/core/domain/order-math.utils.ts",
         "src/app/core/domain/order-status.utils.ts",

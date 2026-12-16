@@ -14,42 +14,20 @@ import type {
   StockItem, StockReceipt, StockReceiptLine, StokHareketi, StokKarti,
 } from '../../../models';
 
-export interface QuickReceiptDraftLine {
-  readonly partId: string;
-  readonly quantity: number;
-  readonly unitCost?: number;
-}
+export interface QuickReceiptDraftLine { readonly partId: string; readonly quantity: number; readonly unitCost?: number; }
 
 export interface BuildAtomicQuickReceiptParams {
-  readonly receiptId: string;
-  readonly receiptNumber: string;
-  readonly type: 'Giriş' | 'Çıkış' | 'Düzeltme';
-  readonly drafts: readonly QuickReceiptDraftLine[];
-  readonly description: string;
-  readonly idempotencyKey: string;
-  readonly nowIso: string;
-  readonly actor: string;
-  readonly allowNegativeStock: boolean;
-  readonly barcodePrefix: string;
-  readonly defaultWarehouseId: string;
-  readonly defaultLocationId: string;
-  readonly inventoryScopeId?: string;
-  readonly liveParts: ReadonlyMap<string, StokKarti>;
-  readonly referenceParts?: ReadonlyMap<string, StokKarti>;
-  readonly liveStockItems: ReadonlyMap<string, StockItem>;
-  readonly existingLedger: readonly InventoryLedgerEntry[];
+  readonly receiptId: string; readonly receiptNumber: string; readonly type: 'Giriş' | 'Çıkış' | 'Düzeltme';
+  readonly drafts: readonly QuickReceiptDraftLine[]; readonly description: string; readonly idempotencyKey: string;
+  readonly nowIso: string; readonly actor: string; readonly allowNegativeStock: boolean; readonly barcodePrefix: string;
+  readonly defaultWarehouseId: string; readonly defaultLocationId: string; readonly inventoryScopeId?: string;
+  readonly liveParts: ReadonlyMap<string, StokKarti>; readonly referenceParts?: ReadonlyMap<string, StokKarti>;
+  readonly liveStockItems: ReadonlyMap<string, StockItem>; readonly existingLedger: readonly InventoryLedgerEntry[];
 }
 
-export interface BuiltAtomicQuickReceipt {
-  readonly receipt: StockReceipt;
-  readonly ops: AtomicWriteOperation[];
-  readonly updatedParts: StokKarti[];
-  readonly events: InventoryDomainEvent[];
-}
+export interface BuiltAtomicQuickReceipt { readonly receipt: StockReceipt; readonly ops: AtomicWriteOperation[]; readonly updatedParts: StokKarti[]; readonly events: InventoryDomainEvent[]; }
 
-export function formatAisrpReceiptNumber(year: number, seq: number): string {
-  return `FS-${year}-${String(Math.max(1, seq)).padStart(5, '0')}`;
-}
+export const formatAisrpReceiptNumber = (year: number, seq: number): string => `FS-${year}-${String(Math.max(1, seq)).padStart(5, '0')}`;
 
 export function buildAtomicQuickReceiptOps(params: BuildAtomicQuickReceiptParams): BuiltAtomicQuickReceipt {
   if (params.drafts.length === 0) throw new Error('İşlem için en az bir doğrulanmış ürün gereklidir.');
@@ -57,22 +35,15 @@ export function buildAtomicQuickReceiptOps(params: BuildAtomicQuickReceiptParams
   const opType: InventoryOperationType = params.type === 'Giriş' ? 'RECEIVE' : params.type === 'Çıkış' ? 'ISSUE' : 'ADJUST';
   const dateOnly = params.nowIso.slice(0, 10);
   const displayDateTime = `${dateOnly.split('-').reverse().join('.')} ${params.nowIso.slice(11, 16)}`;
-
-  const lines: StockReceiptLine[] = [];
-  const updatedParts: StokKarti[] = [];
-  const events: InventoryDomainEvent[] = [];
-  const ops: AtomicWriteOperation[] = [];
+  const lines: StockReceiptLine[] = []; const updatedParts: StokKarti[] = []; const events: InventoryDomainEvent[] = []; const ops: AtomicWriteOperation[] = [];
   let totalQty = 0;
 
   params.drafts.forEach((draft, idx) => {
     const liveHit = params.liveParts.get(draft.partId);
-    if (liveHit && liveHit.inventoryScopeId && liveHit.inventoryScopeId !== scopeId) {
+    if (liveHit && ((liveHit.inventoryScopeId && liveHit.inventoryScopeId !== scopeId) || (!liveHit.inventoryScopeId && params.inventoryScopeId))) {
       assertWritableInActiveScope(liveHit, scopeId, liveHit.productCode);
     }
     const refHit = params.referenceParts?.get(draft.partId);
-    if (liveHit && !liveHit.inventoryScopeId && params.inventoryScopeId) {
-      assertWritableInActiveScope(liveHit, scopeId, liveHit.productCode);
-    }
     const part = liveHit ?? refHit;
     if (!part) throw new Error(`Stok kartı bulunamadı (${draft.partId}).`);
     if (part.archived) throw new Error(`${part.productCode} arşivlenmiş — stok işlemi engellendi.`);
@@ -80,11 +51,8 @@ export function buildAtomicQuickReceiptOps(params: BuildAtomicQuickReceiptParams
     if (!Number.isFinite(inputQty) || (params.type !== 'Düzeltme' && inputQty <= 0) || (params.type === 'Düzeltme' && inputQty < 0)) {
       throw new Error(`${part.productCode} için geçersiz miktar: ${draft.quantity}`);
     }
-
     const lineIdem = `${params.idempotencyKey}:L${idx}:${part.id}`;
-    if (params.existingLedger.some(l => l.idempotencyKey === lineIdem)) {
-      throw new Error(`Yinelenen işlem engellendi (${part.productCode}).`);
-    }
+    if (params.existingLedger.some(l => l.idempotencyKey === lineIdem)) throw new Error(`Yinelenen işlem engellendi (${part.productCode}).`);
 
     const siId = `si_${part.id}_${params.defaultLocationId}`;
     const currSi = params.liveStockItems.get(siId);
@@ -92,30 +60,19 @@ export function buildAtomicQuickReceiptOps(params: BuildAtomicQuickReceiptParams
     const currentStock = isFreshSeed ? 0 : (currSi ? Number(currSi.quantity) || 0 : Number(part.initialQty) || 0);
     const reserved = isFreshSeed ? 0 : (currSi ? Math.max(0, Number(currSi.reservedQty) || 0) : Math.max(0, Number(part.reservedQty) || 0));
     const available = currentStock - reserved;
-
     const delta = params.type === 'Giriş' ? inputQty : params.type === 'Çıkış' ? -inputQty : inputQty - currentStock;
     if (params.type === 'Çıkış' && !params.allowNegativeStock && inputQty > available) {
       throw new Error(`${part.productCode} yetersiz kullanılabilir stok! Mevcut: ${currentStock}, Rezerve: ${reserved}, Kullanılabilir: ${available}`);
     }
     const resultingStock = currentStock + delta;
-    if (!params.allowNegativeStock && resultingStock < 0) {
-      throw new Error(`${part.productCode} negatif stok oluşturur (${resultingStock}).`);
-    }
+    if (!params.allowNegativeStock && resultingStock < 0) throw new Error(`${part.productCode} negatif stok oluşturur (${resultingStock}).`);
 
     const qtyAbs = params.type === 'Düzeltme' ? Math.abs(delta) : inputQty;
     totalQty += qtyAbs;
     const unitCost = draft.unitCost ?? part.purchasePrice ?? currSi?.unitCost ?? 0;
     const direction: 'IN' | 'OUT' | 'ADJUST' = params.type === 'Giriş' ? 'IN' : params.type === 'Çıkış' ? 'OUT' : 'ADJUST';
-    const ledId = `led_${params.receiptId}_${idx + 1}`;
-    const mvId = `sh_${params.receiptId}_${idx + 1}`;
-    const evId = `evt_${params.receiptId}_${idx + 1}`;
-
-    const updatedPart: StokKarti = {
-      ...part, initialQty: resultingStock, purchasePrice: unitCost,
-      catalogOnly: false, enteredViaCamera: true,
-      activatedAt: part.activatedAt || params.nowIso,
-      inventoryScopeId: scopeId,
-    };
+    const ledId = `led_${params.receiptId}_${idx + 1}`; const mvId = `sh_${params.receiptId}_${idx + 1}`; const evId = `evt_${params.receiptId}_${idx + 1}`;
+    const updatedPart: StokKarti = { ...part, initialQty: resultingStock, purchasePrice: unitCost, catalogOnly: false, enteredViaCamera: true, activatedAt: part.activatedAt || params.nowIso, inventoryScopeId: scopeId };
     const updatedSi: StockItem = {
       id: siId, partId: part.id, productCode: part.productCode, productName: part.productName,
       warehouseId: currSi?.warehouseId || params.defaultWarehouseId, locationId: params.defaultLocationId,

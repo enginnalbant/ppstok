@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-16T07:52:49.234Z",
-    "git_commit": "55c1e99",
+    "generated_at": "2026-12-16T08:46:35.861Z",
+    "git_commit": "33ae85a",
     "mode": "incremental",
-    "duration_ms": 548,
-    "cache_hits": 911,
-    "reparsed_files": 38,
+    "duration_ms": 399,
+    "cache_hits": 938,
+    "reparsed_files": 13,
     "analysis_status": "complete"
   },
   "database_technology": "Firebase Cloud Firestore (NoSQL document store)",
@@ -553,67 +553,67 @@
       "symbol": "InventoryDomainEvent",
       "file": "src/app/models/inventory-dashboard.models.ts",
       "start_line": 24,
-      "end_line": 35
+      "end_line": 36
     },
     {
       "symbol": "DashboardWidgetId",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 37,
-      "end_line": 49
+      "start_line": 38,
+      "end_line": 50
     },
     {
       "symbol": "DashboardWidgetConfig",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 51,
-      "end_line": 57
+      "start_line": 52,
+      "end_line": 58
     },
     {
       "symbol": "DuplicateScanPolicy",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 59,
-      "end_line": 59
+      "start_line": 60,
+      "end_line": 60
     },
     {
       "symbol": "InventorySettings",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 61,
-      "end_line": 73
+      "start_line": 62,
+      "end_line": 76
     },
     {
       "symbol": "IntelligenceCategory",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 75,
-      "end_line": 75
+      "start_line": 78,
+      "end_line": 78
     },
     {
       "symbol": "IntelligenceSeverity",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 76,
-      "end_line": 76
+      "start_line": 79,
+      "end_line": 79
     },
     {
       "symbol": "IntelligenceInsight",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 78,
-      "end_line": 89
+      "start_line": 81,
+      "end_line": 92
     },
     {
       "symbol": "BarcodeEntityType",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 91,
-      "end_line": 91
+      "start_line": 94,
+      "end_line": 94
     },
     {
       "symbol": "InventoryBarcodePayload",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 93,
-      "end_line": 99
+      "start_line": 96,
+      "end_line": 102
     },
     {
       "symbol": "InventoryIntelligenceExtensionPoint",
       "file": "src/app/models/inventory-dashboard.models.ts",
-      "start_line": 101,
-      "end_line": 107
+      "start_line": 104,
+      "end_line": 110
     },
     {
       "symbol": "PartCategory",
@@ -655,91 +655,91 @@
       "symbol": "StockItem",
       "file": "src/app/models/inventory-engine.models.ts",
       "start_line": 54,
-      "end_line": 73
+      "end_line": 75
     },
     {
       "symbol": "SupplierPricePoint",
       "file": "src/app/models/inventory-engine.models.ts",
-      "start_line": 75,
-      "end_line": 81
+      "start_line": 77,
+      "end_line": 83
     },
     {
       "symbol": "SupplierPart",
       "file": "src/app/models/inventory-engine.models.ts",
-      "start_line": 83,
-      "end_line": 100
+      "start_line": 85,
+      "end_line": 102
     },
     {
       "symbol": "PurchaseQuotationSlot",
       "file": "src/app/models/inventory-engine.models.ts",
-      "start_line": 102,
-      "end_line": 111
+      "start_line": 104,
+      "end_line": 113
     },
     {
       "symbol": "PurchaseQuotationComparison",
       "file": "src/app/models/inventory-engine.models.ts",
-      "start_line": 113,
-      "end_line": 126
+      "start_line": 115,
+      "end_line": 128
     },
     {
       "symbol": "InventoryOperationType",
       "file": "src/app/models/inventory-engine.models.ts",
-      "start_line": 128,
-      "end_line": 135
+      "start_line": 130,
+      "end_line": 137
     },
     {
       "symbol": "InventoryLedgerEntry",
       "file": "src/app/models/inventory-engine.models.ts",
-      "start_line": 137,
-      "end_line": 155
+      "start_line": 139,
+      "end_line": 158
     },
     {
       "symbol": "StokKarti",
       "file": "src/app/models/inventory.models.ts",
       "start_line": 3,
-      "end_line": 38
+      "end_line": 40
     },
     {
       "symbol": "StokHareketiType",
       "file": "src/app/models/inventory.models.ts",
-      "start_line": 40,
-      "end_line": 40
+      "start_line": 42,
+      "end_line": 42
     },
     {
       "symbol": "StokHareketi",
       "file": "src/app/models/inventory.models.ts",
-      "start_line": 42,
-      "end_line": 61
+      "start_line": 44,
+      "end_line": 64
     },
     {
       "symbol": "StockReceiptLine",
       "file": "src/app/models/inventory.models.ts",
-      "start_line": 63,
-      "end_line": 81
+      "start_line": 66,
+      "end_line": 84
     },
     {
       "symbol": "StockReceipt",
       "file": "src/app/models/inventory.models.ts",
-      "start_line": 83,
-      "end_line": 101
+      "start_line": 86,
+      "end_line": 105
     },
     {
       "symbol": "InventoryCounter",
       "file": "src/app/models/inventory.models.ts",
-      "start_line": 103,
-      "end_line": 108
+      "start_line": 107,
+      "end_line": 112
     },
     {
       "symbol": "AutoReorderItem",
       "file": "src/app/models/inventory.models.ts",
-      "start_line": 110,
-      "end_line": 125
+      "start_line": 114,
+      "end_line": 129
     },
     {
       "symbol": "StokSayimRapor",
       "file": "src/app/models/inventory.models.ts",
-      "start_line": 127,
-      "end_line": 138
+      "start_line": 131,
+      "end_line": 142
     },
     {
       "symbol": "GraphNodeLabel",

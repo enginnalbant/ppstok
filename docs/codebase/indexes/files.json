@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-16T07:52:49.234Z",
-    "git_commit": "55c1e99",
+    "generated_at": "2026-12-16T08:46:35.861Z",
+    "git_commit": "33ae85a",
     "mode": "incremental",
-    "duration_ms": 548,
-    "cache_hits": 911,
-    "reparsed_files": 38,
+    "duration_ms": 399,
+    "cache_hits": 938,
+    "reparsed_files": 13,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1180,
-    "total_indexed": 949,
+    "total_discovered": 1182,
+    "total_indexed": 951,
     "total_excluded": 170,
     "total_unindexed": 66,
     "by_language": {
@@ -25,7 +25,7 @@
       "javascript": 16,
       "css": 2,
       "html": 241,
-      "typescript": 580
+      "typescript": 582
     }
   },
   "files": [
@@ -3218,19 +3218,20 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "service",
-      "lines": 139,
-      "size_bytes": 6822,
-      "hash": "044c2a4bbe167f2f",
+      "lines": 185,
+      "size_bytes": 10260,
+      "hash": "8ac0403a7aa5b048",
       "exports": [
         "QuickStockActionResult",
+        "FreshCameraIntakeDraft",
         "AisrpQuickStockService"
       ],
-      "symbol_count": 10,
+      "symbol_count": 12,
       "dependencies": [
         "src/app/core/state/app-store.service.ts",
+        "src/app/core/domain/inventory-scope.utils.ts",
         "src/app/models/index.ts",
         "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
-        "src/app/core/aisrp/catalog-knowledge/reference-catalog.utils.ts",
         "src/app/core/aisrp/sessions/scan-action-helpers.utils.ts",
         "src/app/core/aisrp/sessions/atomic-quick-receipt.utils.ts"
       ]
@@ -3242,9 +3243,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "service",
-      "lines": 137,
-      "size_bytes": 5817,
-      "hash": "13bc749df7b3e657",
+      "lines": 135,
+      "size_bytes": 5674,
+      "hash": "552256946e8e6df0",
       "exports": [
         "AisrpReferenceCatalogService"
       ],
@@ -3296,9 +3297,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "utility",
-      "lines": 168,
-      "size_bytes": 9877,
-      "hash": "c26dbe8a8bd77ed5",
+      "lines": 144,
+      "size_bytes": 10462,
+      "hash": "7e0ca396a2cf7452",
       "exports": [
         "QuickReceiptDraftLine",
         "BuildAtomicQuickReceiptParams",
@@ -3309,6 +3310,7 @@
       "symbol_count": 5,
       "dependencies": [
         "src/app/core/database/firestore-helpers.ts",
+        "src/app/core/domain/inventory-scope.utils.ts",
         "src/app/core/outbox/outbox-event.builder.ts",
         "src/app/models/index.ts"
       ]
@@ -3556,6 +3558,24 @@
         "src/app/core/aisrp/intelligence/ai-gateway.utils.ts",
         "src/app/core/aisrp/intelligence/learning-engine.utils.ts",
         "src/app/core/aisrp/identity/stock-resolver.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/tests/inventory-scope-cutover.spec.ts",
+      "name": "inventory-scope-cutover.spec.ts",
+      "directory": "src/app/core/aisrp/tests",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "test",
+      "lines": 205,
+      "size_bytes": 9211,
+      "hash": "2146917725f1e004",
+      "exports": [],
+      "symbol_count": 2,
+      "dependencies": [
+        "src/app/core/domain/inventory-scope.utils.ts",
+        "src/app/core/aisrp/sessions/atomic-quick-receipt.utils.ts",
+        "src/app/models/index.ts"
       ]
     },
     {
@@ -4035,14 +4055,15 @@
       "language": "typescript",
       "module": "core/database",
       "layer": "database",
-      "lines": 137,
-      "size_bytes": 6135,
-      "hash": "671e4f6728034770",
+      "lines": 147,
+      "size_bytes": 7082,
+      "hash": "8155ae9ff6390f2a",
       "exports": [
         "InventoryDbService"
       ],
-      "symbol_count": 34,
+      "symbol_count": 39,
       "dependencies": [
+        "src/app/core/domain/inventory-scope.utils.ts",
         "src/app/models/index.ts",
         "src/app/core/database/firestore-helpers.ts",
         "src/app/core/database/firestore-receipt-tx.utils.ts"
@@ -4151,6 +4172,29 @@
       "dependencies": [
         "src/app/models/index.ts"
       ]
+    },
+    {
+      "path": "src/app/core/domain/inventory-scope.utils.ts",
+      "name": "inventory-scope.utils.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 74,
+      "size_bytes": 2991,
+      "hash": "19a9ecb730fa3b06",
+      "exports": [
+        "DEFAULT_ACTIVE_INVENTORY_SCOPE_ID",
+        "INVENTORY_CACHE_VERSION",
+        "InventoryScopedRecord",
+        "resolveActiveInventoryScopeId",
+        "isInActiveInventoryScope",
+        "filterActiveInventoryScope",
+        "assertWritableInActiveScope",
+        "buildFreshActivePartId"
+      ],
+      "symbol_count": 8,
+      "dependencies": []
     },
     {
       "path": "src/app/core/domain/inventory-stats.utils.ts",
@@ -5507,9 +5551,9 @@
       "language": "typescript",
       "module": "core/state",
       "layer": "state",
-      "lines": 138,
-      "size_bytes": 5844,
-      "hash": "fbfdc9b6e7e3ce09",
+      "lines": 140,
+      "size_bytes": 5947,
+      "hash": "b05ea40e2a168e58",
       "exports": [
         "ResponseTemplate",
         "AppStoreService"
@@ -5521,7 +5565,7 @@
         "src/app/core/database/local-migration.utils.ts",
         "src/app/core/domain/stock-enrichment.utils.ts",
         "src/app/core/domain/order-summary.utils.ts",
-        "src/app/core/aisrp/catalog-knowledge/reference-catalog.utils.ts",
+        "src/app/core/domain/inventory-scope.utils.ts",
         "src/app/models/index.ts"
       ]
     },
@@ -9849,9 +9893,9 @@
       "language": "html",
       "module": "features/inventory",
       "layer": "ui-component",
-      "lines": 142,
-      "size_bytes": 9918,
-      "hash": "454c6b795ad6d471",
+      "lines": 152,
+      "size_bytes": 11316,
+      "hash": "fe95c9b33916a444",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -11458,9 +11502,9 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "business-logic",
-      "lines": 96,
-      "size_bytes": 2895,
-      "hash": "b7e1809727f1b003",
+      "lines": 98,
+      "size_bytes": 3078,
+      "hash": "1ad572d1c031e3c0",
       "exports": [
         "createStokForm",
         "createBulkTaggingForm",
@@ -11471,6 +11515,7 @@
       ],
       "symbol_count": 6,
       "dependencies": [
+        "src/app/core/domain/inventory-scope.utils.ts",
         "src/app/models/index.ts"
       ]
     },
@@ -17911,9 +17956,9 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 108,
-      "size_bytes": 2808,
-      "hash": "e5dcb72e07e41037",
+      "lines": 111,
+      "size_bytes": 2950,
+      "hash": "c10e5994a5f4e028",
       "exports": [
         "InventorySubView",
         "InventoryEventType",
@@ -17939,9 +17984,9 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 156,
-      "size_bytes": 3450,
-      "hash": "2b0dc0bbeb5e8259",
+      "lines": 159,
+      "size_bytes": 3557,
+      "hash": "57389b3ab0f1ebf2",
       "exports": [
         "PartCategory",
         "PartAttribute",
@@ -17967,9 +18012,9 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 139,
-      "size_bytes": 3294,
-      "hash": "07b457c081af67a8",
+      "lines": 143,
+      "size_bytes": 3489,
+      "hash": "bda96099d407e7bc",
       "exports": [
         "StokKarti",
         "StokHareketiType",
@@ -18293,8 +18338,8 @@
       "module": "app-entry",
       "layer": "config",
       "lines": 45,
-      "size_bytes": 1480,
-      "hash": "fb6a06845ce2fab4",
+      "size_bytes": 1498,
+      "hash": "1ee8e51b4b03afb2",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []

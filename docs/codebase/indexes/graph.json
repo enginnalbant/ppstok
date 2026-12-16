@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-16T07:52:49.234Z",
-    "git_commit": "55c1e99",
+    "generated_at": "2026-12-16T08:46:35.861Z",
+    "git_commit": "33ae85a",
     "mode": "incremental",
-    "duration_ms": 548,
-    "cache_hits": 911,
-    "reparsed_files": 38,
+    "duration_ms": 399,
+    "cache_hits": 938,
+    "reparsed_files": 13,
     "analysis_status": "complete"
   },
   "nodes": [
@@ -69,7 +69,7 @@
     },
     {
       "id": "core/aisrp",
-      "file_count": 68
+      "file_count": 69
     },
     {
       "id": "core/charts",
@@ -81,7 +81,7 @@
     },
     {
       "id": "core/domain",
-      "file_count": 28
+      "file_count": 29
     },
     {
       "id": "core/import-export",
@@ -237,7 +237,7 @@
     {
       "from": "core/aisrp",
       "to": "models",
-      "count": 38
+      "count": 39
     },
     {
       "from": "features/fason",
@@ -307,7 +307,7 @@
     {
       "from": "features/inventory",
       "to": "core/domain",
-      "count": 15
+      "count": 16
     },
     {
       "from": "features/mal-kabul",
@@ -590,6 +590,11 @@
       "count": 3
     },
     {
+      "from": "core/aisrp",
+      "to": "core/domain",
+      "count": 3
+    },
+    {
       "from": "core/import-export",
       "to": "core/import-export",
       "count": 3
@@ -607,6 +612,11 @@
     {
       "from": "core/state",
       "to": "core/database",
+      "count": 3
+    },
+    {
+      "from": "core/state",
+      "to": "core/domain",
       "count": 3
     },
     {
@@ -671,11 +681,6 @@
     },
     {
       "from": "core/pdf",
-      "to": "core/domain",
-      "count": 2
-    },
-    {
-      "from": "core/state",
       "to": "core/domain",
       "count": 2
     },
@@ -865,6 +870,11 @@
       "count": 1
     },
     {
+      "from": "core/database",
+      "to": "core/domain",
+      "count": 1
+    },
+    {
       "from": "core/domain",
       "to": "core/import-export",
       "count": 1
@@ -892,11 +902,6 @@
     {
       "from": "core/seed",
       "to": "core/seed",
-      "count": 1
-    },
-    {
-      "from": "core/state",
-      "to": "core/aisrp",
       "count": 1
     },
     {

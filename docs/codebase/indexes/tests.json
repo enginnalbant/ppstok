@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-16T07:52:49.234Z",
-    "git_commit": "55c1e99",
+    "generated_at": "2026-12-16T08:46:35.861Z",
+    "git_commit": "33ae85a",
     "mode": "incremental",
-    "duration_ms": 548,
-    "cache_hits": 911,
-    "reparsed_files": 38,
+    "duration_ms": 399,
+    "cache_hits": 938,
+    "reparsed_files": 13,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 49,
-    "total_test_cases": 244
+    "total_test_files": 50,
+    "total_test_cases": 249
   },
   "tested_modules": [
     "core/aisrp",
@@ -473,6 +473,43 @@
       "tested_modules": [
         "models",
         "core/aisrp"
+      ]
+    },
+    {
+      "file": "src/app/core/aisrp/tests/inventory-scope-cutover.spec.ts",
+      "framework": "node:test",
+      "suites": [],
+      "cases": [
+        {
+          "name": "Phase 5.1: Immediately after cutover active inventory is empty and legacy records are untouched",
+          "line": 47
+        },
+        {
+          "name": "Phase 5.2: Reusing legacy code PP002540 (100@10) with fresh receipt (3@20) yields active qty=3, value=60, legacy byte-for-byte unchanged",
+          "line": 71
+        },
+        {
+          "name": "Phase 5.3: Operational writes targeting legacy stock rows are rejected",
+          "line": 134
+        },
+        {
+          "name": "Phase 5.4: Repeat receipt on already-active code increments quantity (3 -> 5) and blocks duplicate idempotency keys",
+          "line": 157
+        },
+        {
+          "name": "Phase 5.5: Backdated active-scope entries stay included while post-cutover legacy entries stay excluded",
+          "line": 198
+        }
+      ],
+      "tested_files": [
+        "src/app/core/domain/inventory-scope.utils.ts",
+        "src/app/core/aisrp/sessions/atomic-quick-receipt.utils.ts",
+        "src/app/models/index.ts"
+      ],
+      "tested_modules": [
+        "core/domain",
+        "core/aisrp",
+        "models"
       ]
     },
     {

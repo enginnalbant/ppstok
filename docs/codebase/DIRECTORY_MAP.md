@@ -53,11 +53,11 @@
 | `src/app/core/aisrp/recognition` | 8 |
 | `src/app/core/aisrp/services` | 6 |
 | `src/app/core/aisrp/sessions` | 7 |
-| `src/app/core/aisrp/tests` | 8 |
+| `src/app/core/aisrp/tests` | 9 |
 | `src/app/core/aisrp/vision` | 9 |
 | `src/app/core/charts` | 1 |
 | `src/app/core/database` | 7 |
-| `src/app/core/domain` | 11 |
+| `src/app/core/domain` | 12 |
 | `src/app/core/domain/product-intelligence` | 14 |
 | `src/app/core/domain/tests` | 3 |
 | `src/app/core/import-export` | 6 |

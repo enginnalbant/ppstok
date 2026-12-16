@@ -6,10 +6,10 @@
 | `app-root` | 6 | 0 | 2 | 0 | 0 |
 | `ci-cd` | 2 | 0 | 0 | 0 | 0 |
 | `core/AGENTS.md` | 1 | 0 | 0 | 0 | 0 |
-| `core/aisrp` | 68 | 6 | 0 | 50 | 10 |
+| `core/aisrp` | 69 | 6 | 0 | 50 | 11 |
 | `core/charts` | 1 | 0 | 0 | 1 | 0 |
 | `core/database` | 7 | 0 | 0 | 0 | 0 |
-| `core/domain` | 28 | 0 | 0 | 23 | 5 |
+| `core/domain` | 29 | 0 | 0 | 24 | 5 |
 | `core/import-export` | 6 | 0 | 0 | 6 | 0 |
 | `core/outbox` | 4 | 1 | 0 | 0 | 2 |
 | `core/pdf` | 13 | 0 | 0 | 13 | 0 |
