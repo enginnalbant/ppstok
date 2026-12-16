@@ -1,7 +1,7 @@
 @if (product(); as p) {
   @if (summary(); as s) {
-    <div (click)="closeAndResume()" role="dialog" aria-modal="true" aria-label="Ürün Detayları" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
-      <div (click)="$event.stopPropagation()" class="w-full sm:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl border border-slate-200 flex flex-col">
+    <div (click)="closeAndResume()" role="dialog" aria-modal="true" aria-label="Ürün Detayları" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 aisrp-fade-in">
+      <div (click)="$event.stopPropagation()" class="w-full sm:max-w-xl max-h-[92vh] overflow-y-auto rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl border border-slate-200 flex flex-col aisrp-pop-in">
         <!-- HEADER: Product Identity & Image -->
         <div class="p-4 sm:p-5 bg-gradient-to-br from-slate-900 via-slate-800 to-slate-900 text-white relative">
           <button type="button" (click)="closeAndResume()" [disabled]="isBusy()" aria-label="Kapat" class="absolute top-3.5 right-3.5 w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer disabled:opacity-40">✕</button>

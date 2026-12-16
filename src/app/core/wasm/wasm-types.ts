@@ -73,6 +73,10 @@ export interface SiparisWasmExports {
   wasm_cari_abbreviation(ptr: number, len: number): number;
   wasm_classify_shipment_status(ptr: number, len: number): number;
   wasm_is_international_address(ptr: number, len: number): number;
+  wasm_analyze_image_quality(rgbaPtr: number, width: number, height: number, outPtr: number): number;
+  wasm_enhance_rgba_frame(rgbaPtr: number, width: number, height: number, mode: number): number;
+  wasm_compute_otsu_threshold(rgbaPtr: number, pixelCount: number): number;
+  wasm_validate_gtin_checksum(digitsPtr: number, len: number): number;
 }
 
 export interface WasmReconciliationResult {

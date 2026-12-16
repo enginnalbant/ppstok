@@ -37,7 +37,7 @@
 - **Files (2):** `src/app/core/state/app-store.service.ts`, `src/app/core/state/app-ui.service.ts`
 
 ## `core/wasm`
-- **Files (8):** `src/app/core/wasm/wasm-analytics.ts`, `src/app/core/wasm/wasm-cari-purchasing.ts`, `src/app/core/wasm/wasm-engine.spec.ts`, `src/app/core/wasm/wasm-engine.ts`, `src/app/core/wasm/wasm-extended.spec.ts`, `src/app/core/wasm/wasm-reconciliation.spec.ts`, `src/app/core/wasm/wasm-text.ts`, `src/app/core/wasm/wasm-types.ts`
+- **Files (9):** `src/app/core/wasm/wasm-aisrp.ts`, `src/app/core/wasm/wasm-analytics.ts`, `src/app/core/wasm/wasm-cari-purchasing.ts`, `src/app/core/wasm/wasm-engine.spec.ts`, `src/app/core/wasm/wasm-engine.ts`, `src/app/core/wasm/wasm-extended.spec.ts`, `src/app/core/wasm/wasm-reconciliation.spec.ts`, `src/app/core/wasm/wasm-text.ts`, `src/app/core/wasm/wasm-types.ts`
 
 ## `rust/aisrp-api`
 - **Files (6):** `rust/crates/aisrp-api/Cargo.toml`, `rust/crates/aisrp-api/src/handlers_intel.rs`, `rust/crates/aisrp-api/src/handlers_session.rs`, `rust/crates/aisrp-api/src/main.rs`, `rust/crates/aisrp-api/src/state.rs`, `rust/crates/aisrp-api/src/tests.rs`
@@ -58,4 +58,4 @@
 - **Files (14):** `rust/crates/siparis-domain/Cargo.toml`, `rust/crates/siparis-domain/src/csv_fields.rs`, `rust/crates/siparis-domain/src/currency.rs`, `rust/crates/siparis-domain/src/financial.rs`, `rust/crates/siparis-domain/src/inventory.rs`, `rust/crates/siparis-domain/src/lib.rs`, `rust/crates/siparis-domain/src/order_status.rs`, `rust/crates/siparis-domain/src/purchasing.rs`, `rust/crates/siparis-domain/src/reconciliation.rs`, `rust/crates/siparis-domain/src/search.rs`, `rust/crates/siparis-domain/src/tests_core.rs`, `rust/crates/siparis-domain/src/tests_extended.rs` (+2 more)
 
 ## `rust/siparis-wasm`
-- **Files (6):** `rust/crates/siparis-wasm/Cargo.toml`, `rust/crates/siparis-wasm/src/ffi_analytics.rs`, `rust/crates/siparis-wasm/src/ffi_intelligence.rs`, `rust/crates/siparis-wasm/src/ffi_text.rs`, `rust/crates/siparis-wasm/src/lib.rs`, `rust/crates/siparis-wasm/src/tests.rs`
+- **Files (7):** `rust/crates/siparis-wasm/Cargo.toml`, `rust/crates/siparis-wasm/src/ffi_aisrp.rs`, `rust/crates/siparis-wasm/src/ffi_analytics.rs`, `rust/crates/siparis-wasm/src/ffi_intelligence.rs`, `rust/crates/siparis-wasm/src/ffi_text.rs`, `rust/crates/siparis-wasm/src/lib.rs`, `rust/crates/siparis-wasm/src/tests.rs`

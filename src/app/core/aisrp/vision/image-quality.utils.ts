@@ -1,4 +1,5 @@
 import type { BoundingBox, ImageQualityReport } from '../../../models';
+import { wasmAnalyzeImageQuality, wasmEnhanceRgbaFrame } from '../../wasm/wasm-aisrp';
 
 export interface RgbaFrame { data: Uint8ClampedArray | Uint8Array; width: number; height: number; }
 export interface ImageQualityThresholds { blurVarianceMin: number; contrastStdMin: number; brightnessMin: number; brightnessMax: number; }
@@ -43,26 +44,22 @@ export function analyzeImageQuality(frame: RgbaFrame, overrides?: Partial<ImageQ
   const t: ImageQualityThresholds = { ...DEFAULT_IMAGE_QUALITY_THRESHOLDS, ...overrides };
   const width = Math.max(0, Math.floor(frame.width));
   const height = Math.max(0, Math.floor(frame.height));
-  if (width === 0 || height === 0) {
-    return { width, height, sharpnessScore: 0, brightnessScore: 0, contrastScore: 0, isBlurry: true, isLowContrast: true, needsEnhancement: true };
+  if (width === 0 || height === 0) return { width, height, sharpnessScore: 0, brightnessScore: 0, contrastScore: 0, isBlurry: true, isLowContrast: true, needsEnhancement: true };
+  const wasmRes = wasmAnalyzeImageQuality(frame.data, width, height);
+  if (wasmRes) {
+    const isBlurry = wasmRes.sharpnessScore < t.blurVarianceMin;
+    const isLowContrast = wasmRes.contrastScore < t.contrastStdMin;
+    return { width, height, sharpnessScore: wasmRes.sharpnessScore, brightnessScore: wasmRes.brightnessScore, contrastScore: wasmRes.contrastScore, isBlurry, isLowContrast, needsEnhancement: isBlurry || isLowContrast || wasmRes.brightnessScore < t.brightnessMin || wasmRes.brightnessScore > t.brightnessMax };
   }
   const gray = toGrayscaleBuffer(frame);
-  let sum = 0;
-  let sumSq = 0;
+  let sum = 0; let sumSq = 0;
   for (let i = 0; i < gray.length; i++) { sum += gray[i]; sumSq += gray[i] * gray[i]; }
   const mean = sum / gray.length;
   const contrast = Math.sqrt(Math.max(0, sumSq / gray.length - mean * mean));
   const sharpness = computeLaplacianVariance(gray, width, height);
   const isBlurry = sharpness < t.blurVarianceMin;
   const isLowContrast = contrast < t.contrastStdMin;
-  return {
-    width, height,
-    sharpnessScore: Math.round(sharpness * 100) / 100,
-    brightnessScore: Math.round(mean * 100) / 100,
-    contrastScore: Math.round(contrast * 100) / 100,
-    isBlurry, isLowContrast,
-    needsEnhancement: isBlurry || isLowContrast || mean < t.brightnessMin || mean > t.brightnessMax
-  };
+  return { width, height, sharpnessScore: Math.round(sharpness * 100) / 100, brightnessScore: Math.round(mean * 100) / 100, contrastScore: Math.round(contrast * 100) / 100, isBlurry, isLowContrast, needsEnhancement: isBlurry || isLowContrast || mean < t.brightnessMin || mean > t.brightnessMax };
 }
 
 export function calculateSafeRoiAndScale(
@@ -92,6 +89,8 @@ export function enhanceImageDataForDecode(
   mode: 'contrast' | 'adaptive_threshold' = 'contrast'
 ): { data: Uint8ClampedArray; width: number; height: number } {
   const { width, height } = frame;
+  const wasmOut = wasmEnhanceRgbaFrame(frame.data, width, height, mode);
+  if (wasmOut) return { data: wasmOut, width, height };
   const gray = toGrayscaleBuffer(frame);
   const out = new Uint8ClampedArray(width * height * 4);
   if (mode === 'contrast') {

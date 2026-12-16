@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T14:59:21.719Z",
-    "git_commit": "b7eae15",
+    "generated_at": "2026-12-16T06:52:22.850Z",
+    "git_commit": "dc5811c",
     "mode": "incremental",
-    "duration_ms": 345,
-    "cache_hits": 939,
-    "reparsed_files": 6,
+    "duration_ms": 218,
+    "cache_hits": 946,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1176,
-    "total_indexed": 945,
+    "total_discovered": 1178,
+    "total_indexed": 947,
     "total_excluded": 170,
     "total_unindexed": 66,
     "by_language": {
@@ -21,11 +21,11 @@
       "yaml": 2,
       "toml": 9,
       "firestore-rules": 1,
-      "rust": 56,
+      "rust": 57,
       "javascript": 15,
       "css": 2,
       "html": 244,
-      "typescript": 577
+      "typescript": 578
     }
   },
   "files": [
@@ -1706,6 +1706,25 @@
       "dependencies": []
     },
     {
+      "path": "rust/crates/siparis-wasm/src/ffi_aisrp.rs",
+      "name": "ffi_aisrp.rs",
+      "directory": "rust/crates/siparis-wasm/src",
+      "language": "rust",
+      "module": "rust/siparis-wasm",
+      "layer": "rust-wasm-engine",
+      "lines": 185,
+      "size_bytes": 6659,
+      "hash": "7e22c387c9d5eac1",
+      "exports": [
+        "wasm_analyze_image_quality",
+        "wasm_enhance_rgba_frame",
+        "wasm_compute_otsu_threshold",
+        "wasm_validate_gtin_checksum"
+      ],
+      "symbol_count": 6,
+      "dependencies": []
+    },
+    {
       "path": "rust/crates/siparis-wasm/src/ffi_analytics.rs",
       "name": "ffi_analytics.rs",
       "directory": "rust/crates/siparis-wasm/src",
@@ -1783,9 +1802,9 @@
       "language": "rust",
       "module": "rust/siparis-wasm",
       "layer": "rust-wasm-engine",
-      "lines": 223,
-      "size_bytes": 6379,
-      "hash": "3997a093452ca134",
+      "lines": 225,
+      "size_bytes": 6416,
+      "hash": "4294f384a498e65a",
       "exports": [
         "wasm_alloc",
         "wasm_dealloc",
@@ -1805,6 +1824,7 @@
       ],
       "symbol_count": 15,
       "dependencies": [
+        "rust/crates/siparis-wasm/src/ffi_aisrp.rs",
         "rust/crates/siparis-wasm/src/ffi_analytics.rs",
         "rust/crates/siparis-wasm/src/ffi_intelligence.rs",
         "rust/crates/siparis-wasm/src/ffi_text.rs",
@@ -1818,11 +1838,11 @@
       "language": "rust",
       "module": "rust/siparis-wasm",
       "layer": "test",
-      "lines": 57,
-      "size_bytes": 1731,
-      "hash": "c475475fc524160e",
+      "lines": 85,
+      "size_bytes": 2779,
+      "hash": "9f7dc06129ac8a70",
       "exports": [],
-      "symbol_count": 3,
+      "symbol_count": 4,
       "dependencies": []
     },
     {
@@ -2859,9 +2879,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "utility",
-      "lines": 110,
-      "size_bytes": 5611,
-      "hash": "10e457e68e70ca15",
+      "lines": 113,
+      "size_bytes": 5764,
+      "hash": "11fb766ddf20d000",
       "exports": [
         "computeGtinCheckDigit",
         "validateGtinCheckDigit",
@@ -2873,6 +2893,7 @@
       "symbol_count": 6,
       "dependencies": [
         "src/app/models/index.ts",
+        "src/app/core/wasm/wasm-aisrp.ts",
         "src/app/core/aisrp/recognition/gs1-parser.utils.ts"
       ]
     },
@@ -2972,18 +2993,19 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "utility",
-      "lines": 95,
-      "size_bytes": 4122,
-      "hash": "417443bda0affd76",
+      "lines": 118,
+      "size_bytes": 5112,
+      "hash": "2958d2d3b2c162cf",
       "exports": [
         "VisualCatalogIndex",
         "CatalogIntegrityAudit",
         "gtin14Key",
         "uniquePartsById",
+        "deduplicateCanonicalParts",
         "buildVisualCatalogIndex",
         "auditCatalogIdentifierDuplicates"
       ],
-      "symbol_count": 8,
+      "symbol_count": 10,
       "dependencies": [
         "src/app/models/index.ts",
         "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
@@ -3019,9 +3041,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "utility",
-      "lines": 158,
-      "size_bytes": 11112,
-      "hash": "aec46d526a46b67f",
+      "lines": 157,
+      "size_bytes": 11546,
+      "hash": "edbd0a5806142652",
       "exports": [
         "VisualLabelObservation",
         "VisualMatchTier",
@@ -3155,14 +3177,14 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "service",
-      "lines": 215,
-      "size_bytes": 17625,
-      "hash": "24d9475bdea70dcb",
+      "lines": 216,
+      "size_bytes": 17777,
+      "hash": "e826301dd0c258d6",
       "exports": [
         "CameraScanMode",
         "AisrpVisualOrchestratorService"
       ],
-      "symbol_count": 39,
+      "symbol_count": 41,
       "dependencies": [
         "src/app/core/state/app-store.service.ts",
         "src/app/core/aisrp/services/aisrp-camera.service.ts",
@@ -3455,9 +3477,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "test",
-      "lines": 158,
-      "size_bytes": 11198,
-      "hash": "cfa2200b03d29fd0",
+      "lines": 168,
+      "size_bytes": 11691,
+      "hash": "3b1572fe766760c7",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
@@ -3574,9 +3596,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "utility",
-      "lines": 139,
-      "size_bytes": 5731,
-      "hash": "7ed802c66d5eda04",
+      "lines": 138,
+      "size_bytes": 6443,
+      "hash": "d5551efec46cfa08",
       "exports": [
         "RgbaFrame",
         "ImageQualityThresholds",
@@ -3590,7 +3612,8 @@
       ],
       "symbol_count": 9,
       "dependencies": [
-        "src/app/models/index.ts"
+        "src/app/models/index.ts",
+        "src/app/core/wasm/wasm-aisrp.ts"
       ]
     },
     {
@@ -3621,9 +3644,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "utility",
-      "lines": 106,
-      "size_bytes": 4268,
-      "hash": "e0523b191894ad06",
+      "lines": 107,
+      "size_bytes": 4390,
+      "hash": "aaa21b5068bf89ad",
       "exports": [
         "OcrPreprocessFilter",
         "ProcessedOcrFrame",
@@ -3634,7 +3657,8 @@
       ],
       "symbol_count": 6,
       "dependencies": [
-        "src/app/core/aisrp/vision/image-quality.utils.ts"
+        "src/app/core/aisrp/vision/image-quality.utils.ts",
+        "src/app/core/wasm/wasm-aisrp.ts"
       ]
     },
     {
@@ -5373,6 +5397,28 @@
       ]
     },
     {
+      "path": "src/app/core/wasm/wasm-aisrp.ts",
+      "name": "wasm-aisrp.ts",
+      "directory": "src/app/core/wasm",
+      "language": "typescript",
+      "module": "core/wasm",
+      "layer": "wasm-bridge",
+      "lines": 94,
+      "size_bytes": 3320,
+      "hash": "eef14fe08cdd458b",
+      "exports": [
+        "WasmImageQualityMetrics",
+        "wasmAnalyzeImageQuality",
+        "wasmEnhanceRgbaFrame",
+        "wasmComputeOtsuThreshold",
+        "wasmValidateGtinChecksum"
+      ],
+      "symbol_count": 5,
+      "dependencies": [
+        "src/app/core/wasm/wasm-engine.ts"
+      ]
+    },
+    {
       "path": "src/app/core/wasm/wasm-analytics.ts",
       "name": "wasm-analytics.ts",
       "directory": "src/app/core/wasm",
@@ -5528,9 +5574,9 @@
       "language": "typescript",
       "module": "core/wasm",
       "layer": "wasm-bridge",
-      "lines": 111,
-      "size_bytes": 4100,
-      "hash": "2083698f526abafb",
+      "lines": 115,
+      "size_bytes": 4446,
+      "hash": "7117cad9ed04c7f0",
       "exports": [
         "SiparisWasmExports",
         "WasmReconciliationResult",
@@ -6444,9 +6490,9 @@
       "language": "html",
       "module": "features/aisrp",
       "layer": "ui-component",
-      "lines": 151,
-      "size_bytes": 16498,
-      "hash": "7d0e1c6ee58b871c",
+      "lines": 172,
+      "size_bytes": 16948,
+      "hash": "3d3cadb13fd75014",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -6458,17 +6504,16 @@
       "language": "typescript",
       "module": "features/aisrp",
       "layer": "ui-component",
-      "lines": 145,
-      "size_bytes": 7794,
-      "hash": "096c1927d8844492",
+      "lines": 168,
+      "size_bytes": 8718,
+      "hash": "1d6255ed42be076a",
       "exports": [
         "AisrpCameraStageComponent"
       ],
-      "symbol_count": 29,
+      "symbol_count": 32,
       "dependencies": [
         "src/app/core/aisrp/aisrp.barrel.ts",
-        "src/app/models/index.ts",
-        "src/app/features/aisrp/components/aisrp-vision-toolbar.component.ts"
+        "src/app/models/index.ts"
       ]
     },
     {
@@ -6512,9 +6557,9 @@
       "language": "html",
       "module": "features/aisrp",
       "layer": "ui-component",
-      "lines": 100,
-      "size_bytes": 9662,
-      "hash": "dbb713119fc359d4",
+      "lines": 104,
+      "size_bytes": 8731,
+      "hash": "d76fd17f55e99383",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -6526,13 +6571,13 @@
       "language": "typescript",
       "module": "features/aisrp",
       "layer": "ui-component",
-      "lines": 109,
-      "size_bytes": 4832,
-      "hash": "111c49c2086ffc53",
+      "lines": 112,
+      "size_bytes": 5025,
+      "hash": "1101d67f9cd8c020",
       "exports": [
         "AisrpMultiScanListComponent"
       ],
-      "symbol_count": 19,
+      "symbol_count": 22,
       "dependencies": [
         "src/app/core/aisrp/aisrp.barrel.ts",
         "src/app/models/index.ts"
@@ -6580,8 +6625,8 @@
       "module": "features/aisrp",
       "layer": "ui-component",
       "lines": 130,
-      "size_bytes": 13046,
-      "hash": "4cff71afe9322770",
+      "size_bytes": 13073,
+      "hash": "f1d80a1814b27ead",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -6717,9 +6762,9 @@
       "language": "html",
       "module": "features/aisrp",
       "layer": "ui-component",
-      "lines": 98,
-      "size_bytes": 6333,
-      "hash": "bd9d08c041807c93",
+      "lines": 74,
+      "size_bytes": 5286,
+      "hash": "45b7ad1b44d27155",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -6731,22 +6776,19 @@
       "language": "typescript",
       "module": "features/aisrp",
       "layer": "ui-component",
-      "lines": 90,
-      "size_bytes": 3542,
-      "hash": "8c2e388e53f27ff4",
+      "lines": 59,
+      "size_bytes": 2257,
+      "hash": "bbc7928216b10985",
       "exports": [
         "AisrpTabComponent"
       ],
-      "symbol_count": 11,
+      "symbol_count": 10,
       "dependencies": [
         "src/app/core/aisrp/aisrp.barrel.ts",
         "src/app/models/index.ts",
         "src/app/features/aisrp/components/aisrp-camera-stage.component.ts",
-        "src/app/features/aisrp/components/aisrp-result-card.component.ts",
         "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
-        "src/app/features/aisrp/components/aisrp-session-list.component.ts",
         "src/app/features/aisrp/components/aisrp-catalog-manager.component.ts",
-        "src/app/features/aisrp/components/aisrp-pipeline-workflow.component.ts",
         "src/app/features/aisrp/components/aisrp-product-popup.component.ts",
         "src/app/features/aisrp/components/aisrp-multi-scan-list.component.ts"
       ]
@@ -18168,9 +18210,9 @@
       "language": "css",
       "module": "app-entry",
       "layer": "config",
-      "lines": 87,
-      "size_bytes": 1861,
-      "hash": "7c2d117ae9c418b5",
+      "lines": 123,
+      "size_bytes": 3522,
+      "hash": "f2ac2a862de17710",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []

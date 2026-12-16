@@ -52,6 +52,7 @@ flowchart LR
   features_local_db["features/local-db"] -->|4| core_database["core/database"]
   features_purchasing["features/purchasing"] -->|4| core_domain["core/domain"]
   features_shell["features/shell"] -->|4| core_domain["core/domain"]
+  core_aisrp["core/aisrp"] -->|3| core_wasm["core/wasm"]
   core_aisrp["core/aisrp"] -->|3| core_state["core/state"]
   core_outbox["core/outbox"] -->|3| core_database["core/database"]
   core_product_intelligence["core/product-intelligence"] -->|3| core_domain["core/domain"]

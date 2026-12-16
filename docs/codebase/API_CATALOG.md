@@ -2,9 +2,13 @@
 
 > **Architecture Note:** This application is a client-side Angular SPA backed directly by Firebase Cloud Firestore and a local Rust/WASM compute engine. There is no custom HTTP backend server.
 
-## Rust / WASM FFI Exports (41)
+## Rust / WASM FFI Exports (45)
 | Export Symbol | File | Lines | Signature |
 |---|---|---|---|
+| `wasm_analyze_image_quality` | `rust/crates/siparis-wasm/src/ffi_aisrp.rs` | L43-L74 | `pub unsafe extern "C" fn wasm_analyze_image_quality( rgba_ptr: *const u8, width: usize, height: usize, out_ptr: *mut f64, ) -> u32` |
+| `wasm_enhance_rgba_frame` | `rust/crates/siparis-wasm/src/ffi_aisrp.rs` | L81-L128 | `pub unsafe extern "C" fn wasm_enhance_rgba_frame( rgba_ptr: *mut u8, width: usize, height: usize, mode: u32, ) -> u32` |
+| `wasm_compute_otsu_threshold` | `rust/crates/siparis-wasm/src/ffi_aisrp.rs` | L135-L162 | `pub unsafe extern "C" fn wasm_compute_otsu_threshold(rgba_ptr: *const u8, pixel_count: usize) -> u32` |
+| `wasm_validate_gtin_checksum` | `rust/crates/siparis-wasm/src/ffi_aisrp.rs` | L169-L184 | `pub unsafe extern "C" fn wasm_validate_gtin_checksum(digits_ptr: *const u8, len: usize) -> u32` |
 | `wasm_compute_batch_financials` | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | L8-L25 | `pub unsafe extern "C" fn wasm_compute_batch_financials( packed_ptr: *const f64, item_count: usize, out_ptr: *mut f64, ) -> u32` |
 | `wasm_compute_fulfillment_pct` | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | L30-L42 | `pub unsafe extern "C" fn wasm_compute_fulfillment_pct( ordered_ptr: *const f64, received_ptr: *const f64, len: usize, ) -> u32` |
 | `wasm_classify_order_status` | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | L47-L70 | `pub unsafe extern "C" fn wasm_classify_order_status( cancelled: u32, is_closed: u32, marked_completed: u32, ordered_ptr: *const f64, received_ptr: *const f64, len: usize, ) -> u32` |
@@ -31,21 +35,21 @@
 | `wasm_is_international_address` | `rust/crates/siparis-wasm/src/ffi_text.rs` | L103-L107 | `pub unsafe extern "C" fn wasm_is_international_address(ptr: *const u8, len: usize) -> u32` |
 | `wasm_detect_csv_delimiter` | `rust/crates/siparis-wasm/src/ffi_text.rs` | L112-L117 | `pub unsafe extern "C" fn wasm_detect_csv_delimiter(ptr: *const u8, len: usize) -> u32` |
 | `wasm_count_csv_fields` | `rust/crates/siparis-wasm/src/ffi_text.rs` | L122-L130 | `pub unsafe extern "C" fn wasm_count_csv_fields(ptr: *const u8, len: usize, delimiter: u32) -> u32` |
-| `wasm_alloc` | `rust/crates/siparis-wasm/src/lib.rs` | L19-L26 | `pub extern "C" fn wasm_alloc(len: usize) -> *mut u8` |
-| `wasm_dealloc` | `rust/crates/siparis-wasm/src/lib.rs` | L33-L41 | `pub unsafe extern "C" fn wasm_dealloc(ptr: *mut u8, len: usize)` |
-| `wasm_convert_to_try` | `rust/crates/siparis-wasm/src/lib.rs` | L44-L46 | `pub extern "C" fn wasm_convert_to_try(amount: f64, currency_code: u32) -> f64` |
-| `wasm_parse_safe_number` | `rust/crates/siparis-wasm/src/lib.rs` | L51-L60 | `pub unsafe extern "C" fn wasm_parse_safe_number(ptr: *const u8, len: usize, fallback: f64) -> f64` |
-| `wasm_compute_item_net_payable` | `rust/crates/siparis-wasm/src/lib.rs` | L63-L82 | `pub extern "C" fn wasm_compute_item_net_payable( quantity: f64, unit_price: f64, discount_rate: f64, vat_rate: f64, vat_including: u32, tevkifat_num: f64, tevkifat_den: f64, ) -> f` |
-| `wasm_compute_item_total_with_vat` | `rust/crates/siparis-wasm/src/lib.rs` | L85-L102 | `pub extern "C" fn wasm_compute_item_total_with_vat( quantity: f64, unit_price: f64, discount_rate: f64, vat_rate: f64, vat_including: u32, ) -> f64` |
-| `wasm_inventory_valuation` | `rust/crates/siparis-wasm/src/lib.rs` | L107-L118 | `pub unsafe extern "C" fn wasm_inventory_valuation( qty_ptr: *const f64, price_ptr: *const f64, len: usize, ) -> f64` |
-| `wasm_forecast_month` | `rust/crates/siparis-wasm/src/lib.rs` | L121-L133 | `pub extern "C" fn wasm_forecast_month(m0: f64, m1: f64, m2: f64, step: u32) -> f64` |
-| `wasm_compute_otif_score` | `rust/crates/siparis-wasm/src/lib.rs` | L136-L143 | `pub extern "C" fn wasm_compute_otif_score( on_time: u32, in_full: u32, total_deliveries: u32, total_items: u32, ) -> u32` |
-| `wasm_compute_avg_delay` | `rust/crates/siparis-wasm/src/lib.rs` | L146-L156 | `pub extern "C" fn wasm_compute_avg_delay( delayed_days_sum: i32, total_deliveries: u32, on_time_deliveries: u32, ) -> i32` |
-| `wasm_compute_vendor_grade` | `rust/crates/siparis-wasm/src/lib.rs` | L159-L161 | `pub extern "C" fn wasm_compute_vendor_grade(otif_score: u32) -> u32` |
-| `wasm_score_turkish_match` | `rust/crates/siparis-wasm/src/lib.rs` | L166-L181 | `pub unsafe extern "C" fn wasm_score_turkish_match( haystack_ptr: *const u8, haystack_len: usize, query_ptr: *const u8, query_len: usize, ) -> u32` |
-| `wasm_compute_running_balances` | `rust/crates/siparis-wasm/src/lib.rs` | L186-L209 | `pub unsafe extern "C" fn wasm_compute_running_balances( amounts_ptr: *const f64, dirs_ptr: *const u8, out_balances_ptr: *mut f64, out_summary_ptr: *mut f64, len: usize, ) -> u32` |
-| `wasm_mutabakat_diff` | `rust/crates/siparis-wasm/src/lib.rs` | L212-L214 | `pub extern "C" fn wasm_mutabakat_diff(our_balance: f64, supplier_balance: f64) -> f64` |
-| `wasm_is_mutabakat_matched` | `rust/crates/siparis-wasm/src/lib.rs` | L217-L222 | `pub extern "C" fn wasm_is_mutabakat_matched(our_balance: f64, supplier_balance: f64) -> u32` |
+| `wasm_alloc` | `rust/crates/siparis-wasm/src/lib.rs` | L21-L28 | `pub extern "C" fn wasm_alloc(len: usize) -> *mut u8` |
+| `wasm_dealloc` | `rust/crates/siparis-wasm/src/lib.rs` | L35-L43 | `pub unsafe extern "C" fn wasm_dealloc(ptr: *mut u8, len: usize)` |
+| `wasm_convert_to_try` | `rust/crates/siparis-wasm/src/lib.rs` | L46-L48 | `pub extern "C" fn wasm_convert_to_try(amount: f64, currency_code: u32) -> f64` |
+| `wasm_parse_safe_number` | `rust/crates/siparis-wasm/src/lib.rs` | L53-L62 | `pub unsafe extern "C" fn wasm_parse_safe_number(ptr: *const u8, len: usize, fallback: f64) -> f64` |
+| `wasm_compute_item_net_payable` | `rust/crates/siparis-wasm/src/lib.rs` | L65-L84 | `pub extern "C" fn wasm_compute_item_net_payable( quantity: f64, unit_price: f64, discount_rate: f64, vat_rate: f64, vat_including: u32, tevkifat_num: f64, tevkifat_den: f64, ) -> f` |
+| `wasm_compute_item_total_with_vat` | `rust/crates/siparis-wasm/src/lib.rs` | L87-L104 | `pub extern "C" fn wasm_compute_item_total_with_vat( quantity: f64, unit_price: f64, discount_rate: f64, vat_rate: f64, vat_including: u32, ) -> f64` |
+| `wasm_inventory_valuation` | `rust/crates/siparis-wasm/src/lib.rs` | L109-L120 | `pub unsafe extern "C" fn wasm_inventory_valuation( qty_ptr: *const f64, price_ptr: *const f64, len: usize, ) -> f64` |
+| `wasm_forecast_month` | `rust/crates/siparis-wasm/src/lib.rs` | L123-L135 | `pub extern "C" fn wasm_forecast_month(m0: f64, m1: f64, m2: f64, step: u32) -> f64` |
+| `wasm_compute_otif_score` | `rust/crates/siparis-wasm/src/lib.rs` | L138-L145 | `pub extern "C" fn wasm_compute_otif_score( on_time: u32, in_full: u32, total_deliveries: u32, total_items: u32, ) -> u32` |
+| `wasm_compute_avg_delay` | `rust/crates/siparis-wasm/src/lib.rs` | L148-L158 | `pub extern "C" fn wasm_compute_avg_delay( delayed_days_sum: i32, total_deliveries: u32, on_time_deliveries: u32, ) -> i32` |
+| `wasm_compute_vendor_grade` | `rust/crates/siparis-wasm/src/lib.rs` | L161-L163 | `pub extern "C" fn wasm_compute_vendor_grade(otif_score: u32) -> u32` |
+| `wasm_score_turkish_match` | `rust/crates/siparis-wasm/src/lib.rs` | L168-L183 | `pub unsafe extern "C" fn wasm_score_turkish_match( haystack_ptr: *const u8, haystack_len: usize, query_ptr: *const u8, query_len: usize, ) -> u32` |
+| `wasm_compute_running_balances` | `rust/crates/siparis-wasm/src/lib.rs` | L188-L211 | `pub unsafe extern "C" fn wasm_compute_running_balances( amounts_ptr: *const f64, dirs_ptr: *const u8, out_balances_ptr: *mut f64, out_summary_ptr: *mut f64, len: usize, ) -> u32` |
+| `wasm_mutabakat_diff` | `rust/crates/siparis-wasm/src/lib.rs` | L214-L216 | `pub extern "C" fn wasm_mutabakat_diff(our_balance: f64, supplier_balance: f64) -> f64` |
+| `wasm_is_mutabakat_matched` | `rust/crates/siparis-wasm/src/lib.rs` | L219-L224 | `pub extern "C" fn wasm_is_mutabakat_matched(our_balance: f64, supplier_balance: f64) -> u32` |
 
 ## Firestore Data Streams & Mutations (73 methods on `Db`)
 - `Db.initData` (`src/app/core/database/db.service.ts`:L67)

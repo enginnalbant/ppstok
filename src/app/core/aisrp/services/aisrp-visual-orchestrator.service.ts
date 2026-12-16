@@ -33,6 +33,7 @@ export class AisrpVisualOrchestratorService {
   readonly scanLifecycle = computed<ScanLifecycleState>(() => this.lockMachine().lifecycle);
   readonly singleLockedProduct = computed<StokKarti | null>(() => this.lockMachine().lockedProduct);
   readonly activePopupProductId = signal<string | null>(null); readonly sequentialToast = signal<string | null>(null);
+  readonly multiScanModalOpen = signal(false); readonly scanPulseSeq = signal(0);
   readonly diagnosticTrace = signal<readonly DiagnosticTraceEntry[]>([]); readonly stageMetrics = signal<StagePerformanceMetrics>(INITIAL_STAGE_METRICS);
   readonly activeTemplate = BARCOPRO_LABEL_TEMPLATE;
 
@@ -191,7 +192,7 @@ export class AisrpVisualOrchestratorService {
     if (mode === 'single') {
       if (this.lockMachine().state === 'LOCKED' || this.activePopupProductId()) return;
       this.lockMachine.set(transitionToMatchFound(this.lockMachine(), match.matchedStage ?? 'barcode', eventId));
-      const t0 = Date.now(); sendToPlatform();
+      const t0 = Date.now(); sendToPlatform(); this.scanPulseSeq.update(n => n + 1);
       this.lockMachine.set(transitionToLocked(this.lockMachine(), match.selected, 'auto', match.matchedStage ?? 'barcode', eventId).snapshot);
       this.openProductPopup(match.selected.id);
       this.recordTrace(frameId, 'AisrpVisualOrchestrator', 'session_dispatch', Date.now() - t0, 'success', `${match.selected.productCode} okundu — tarama durduruldu ve detay açıldı`);
@@ -200,10 +201,10 @@ export class AisrpVisualOrchestratorService {
     const pres = observeFrameDetection(this.seqPresence, match.selected.id, Date.now(), { absentFramesToRearm: 2 }); this.seqPresence = pres.state;
     if (!pres.shouldEmit) { this.sequentialToast.set(`Aynı ürün karede sabit: ${match.selected.productCode} (klon engellendi)`); return; }
     const alreadyInSession = this.platform.session().items.some(i => i.productId === match.selected!.id);
-    const t0 = Date.now(); sendToPlatform();
+    const t0 = Date.now(); sendToPlatform(); this.scanPulseSeq.update(n => n + 1);
     this.lockMachine.set(transitionLifecycle(this.lockMachine(), 'WAITING_FOR_NEXT_PRODUCT', true));
     const dupSuppressed = alreadyInSession && this.platform.session().duplicatePolicy === 'unique_product';
-    this.sequentialToast.set(dupSuppressed ? `Zaten listede: ${match.selected.productCode} (klon okuma engellendi)` : `+ Listeye eklendi: ${match.selected.productCode} · ${match.selected.productName}`);
+    this.sequentialToast.set(dupSuppressed ? `Zaten listede: ${match.selected.productCode} (klon engellendi)` : `+ Listeye eklendi: ${match.selected.productCode} · ${match.selected.productName}`);
     this.recordTrace(frameId, 'AisrpVisualOrchestrator', 'session_dispatch', Date.now() - t0, 'success', `${match.selected.productCode} çoklu oturuma işlendi`);
   }
 

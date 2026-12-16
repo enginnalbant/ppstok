@@ -8,6 +8,7 @@ import { isNonIdentifyingBarcode } from '../vision/barcopro-label-layout.utils';
 import { canonicalSku } from './visual-signal-parser.utils';
 
 export interface VisualCatalogIndex {
+  readonly byPrimaryCode: Map<string, StokKarti[]>;
   readonly byCode: Map<string, StokKarti[]>;
   readonly byBarcode: Map<string, StokKarti[]>;
   readonly archivedByCode: Map<string, StokKarti[]>;
@@ -35,6 +36,23 @@ export function uniquePartsById(items: readonly StokKarti[]): StokKarti[] {
   return [...new Map(items.map(p => [p.id, p])).values()];
 }
 
+function richnessScore(p: StokKarti): number {
+  return (p.archived ? 0 : 100) + (p.initialQty > 0 ? 10 : 0) + (p.barcode ? 4 : 0) + (p.image ? 2 : 0) + (p.specs ? 1 : 0);
+}
+
+/** Collapses identical shadow DB copies (same canonical productCode + same normalized productName). */
+export function deduplicateCanonicalParts(items: readonly StokKarti[]): StokKarti[] {
+  const byId = uniquePartsById(items);
+  if (byId.length <= 1) return byId;
+  const bySig = new Map<string, StokKarti>();
+  for (const p of byId) {
+    const sig = `${canonicalSku(p.productCode)}::${(p.productName ?? '').trim().replace(/\s+/g, ' ').toUpperCase()}`;
+    const prev = bySig.get(sig);
+    if (!prev || richnessScore(p) > richnessScore(prev)) bySig.set(sig, p);
+  }
+  return [...bySig.values()];
+}
+
 const INDEX_CACHE = new WeakMap<readonly StokKarti[], VisualCatalogIndex>();
 
 /** Katalog dizisi referansı değişmedikçe indeksi yeniden kurmaz (kare başına O(n) donmasını önler). */
@@ -47,6 +65,7 @@ export function buildVisualCatalogIndex(products: readonly StokKarti[]): VisualC
 }
 
 function buildVisualCatalogIndexUncached(products: readonly StokKarti[]): VisualCatalogIndex {
+  const byPrimaryCode = new Map<string, StokKarti[]>();
   const byCode = new Map<string, StokKarti[]>();
   const byBarcode = new Map<string, StokKarti[]>();
   const archivedByCode = new Map<string, StokKarti[]>();
@@ -55,7 +74,11 @@ function buildVisualCatalogIndexUncached(products: readonly StokKarti[]): Visual
   for (const p of products) {
     const codeTarget = p.archived ? archivedByCode : byCode;
     const bcTarget = p.archived ? archivedByBarcode : byBarcode;
-    if (p.productCode) addMulti(codeTarget, canonicalSku(p.productCode), p);
+    if (p.productCode) {
+      const pc = canonicalSku(p.productCode);
+      if (!p.archived) addMulti(byPrimaryCode, pc, p);
+      addMulti(codeTarget, pc, p);
+    }
     if (p.sku) addMulti(codeTarget, canonicalSku(p.sku), p);
     if (p.mpn) addMulti(codeTarget, canonicalSku(p.mpn), p);
     if (p.barcode && !isNonIdentifyingBarcode(p.barcode)) {
@@ -64,7 +87,7 @@ function buildVisualCatalogIndexUncached(products: readonly StokKarti[]): Visual
       addMulti(bcTarget, gtin14Key(bc), p);
     }
   }
-  return { byCode, byBarcode, archivedByCode, archivedByBarcode };
+  return { byPrimaryCode, byCode, byBarcode, archivedByCode, archivedByBarcode };
 }
 
 export function auditCatalogIdentifierDuplicates(products: readonly StokKarti[]): CatalogIntegrityAudit {

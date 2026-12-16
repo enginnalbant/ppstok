@@ -54,3 +54,31 @@ fn ffi_text_buffer_and_stats_roundtrip() {
     unsafe { wasm_compute_text_stats(input.as_ptr(), input.len(), stats.as_mut_ptr()) };
     assert_eq!(stats, [14, 2, 1]);
 }
+
+#[test]
+fn ffi_aisrp_vision_and_gtin_kernels() {
+    let mut rgba = vec![0u8; 4 * 4 * 4];
+    for y in 0..4 {
+        for x in 0..4 {
+            let v = if (x + y) % 2 == 0 { 240u8 } else { 20u8 };
+            let p = (y * 4 + x) * 4;
+            rgba[p] = v;
+            rgba[p + 1] = v;
+            rgba[p + 2] = v;
+            rgba[p + 3] = 255;
+        }
+    }
+    let mut out = [0.0f64; 4];
+    let ok = unsafe { wasm_analyze_image_quality(rgba.as_ptr(), 4, 4, out.as_mut_ptr()) };
+    assert_eq!(ok, 1);
+    assert!(out[0] > 0.0 && out[2] > 50.0);
+    let otsu = unsafe { wasm_compute_otsu_threshold(rgba.as_ptr(), 16) };
+    assert!((20..=240).contains(&otsu));
+    let enhanced = unsafe { wasm_enhance_rgba_frame(rgba.as_mut_ptr(), 4, 4, 0) };
+    assert_eq!(enhanced, 1);
+
+    let valid_ean = b"8690000000012";
+    let bad_ean = b"8690000000019";
+    assert_eq!(unsafe { wasm_validate_gtin_checksum(valid_ean.as_ptr(), valid_ean.len()) }, 1);
+    assert_eq!(unsafe { wasm_validate_gtin_checksum(bad_ean.as_ptr(), bad_ean.len()) }, 0);
+}

@@ -40,6 +40,16 @@ test('Eliminates last-write-wins: duplicate active barcodes/codes return AMBIGUO
   const audit = auditCatalogIdentifierDuplicates(catalog);
   assert.equal(audit.duplicateActiveBarcodes.length, 1);
   assert.equal(audit.missingBarcodeCount, 1);
+
+  // Shadow duplicate DB copy (same productCode + same productName, different doc ID) collapses cleanly to 1 EXACT_MATCH
+  const shadowCatalog = [
+    { ...cardA, id: 'stk-a-shadow', initialQty: 0, barcode: undefined },
+    cardA,
+  ];
+  const shadowRes = matchVisualStockObservation({ codeText: 'PP002540', timestampMs: 1 }, shadowCatalog);
+  assert.equal(shadowRes.outcome, 'EXACT_MATCH');
+  assert.equal(shadowRes.autoSelectAllowed, true);
+  assert.equal(shadowRes.selected?.id, 'stk-a');
 });
 
 test('computeAuthoritativeStockSummary aggregates multi-location StockItem balances with legacy fallback', () => {

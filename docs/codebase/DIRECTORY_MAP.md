@@ -26,7 +26,7 @@
 | `rust/crates/siparis-domain` | 1 |
 | `rust/crates/siparis-domain/src` | 13 |
 | `rust/crates/siparis-wasm` | 1 |
-| `rust/crates/siparis-wasm/src` | 5 |
+| `rust/crates/siparis-wasm/src` | 6 |
 | `scripts` | 5 |
 | `scripts/indexer` | 9 |
 | `src` | 4 |
@@ -68,7 +68,7 @@
 | `src/app/core/recognition/tests` | 1 |
 | `src/app/core/seed` | 2 |
 | `src/app/core/state` | 2 |
-| `src/app/core/wasm` | 8 |
+| `src/app/core/wasm` | 9 |
 | `src/app/features` | 1 |
 | `src/app/features/ai-assistant` | 1 |
 | `src/app/features/ai-assistant/components` | 19 |

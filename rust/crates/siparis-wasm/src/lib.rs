@@ -1,12 +1,14 @@
 //! WebAssembly C-ABI entry points delegating to `siparis-domain`.
 //! All `unsafe` blocks are strictly confined to documented pointer/length FFI boundaries.
 
+mod ffi_aisrp;
 mod ffi_analytics;
 mod ffi_intelligence;
 mod ffi_text;
 #[cfg(test)]
 mod tests;
 
+pub use ffi_aisrp::*;
 pub use ffi_analytics::*;
 pub use ffi_intelligence::*;
 pub use ffi_text::*;

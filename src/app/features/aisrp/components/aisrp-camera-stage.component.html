@@ -1,150 +1,171 @@
-<div class="rounded-2xl border border-slate-200/80 bg-white shadow-md overflow-hidden flex flex-col pb-20 sm:pb-0">
-  <div (click)="onViewportTap($event)" [class]="expandedViewport() ? 'h-[76vh] min-h-[500px]' : 'h-[58vh] min-h-[420px] max-h-[620px]'"
-       class="relative bg-slate-950 w-full overflow-hidden flex items-center justify-center select-none transition-all duration-300 cursor-crosshair">
-    <video #scannerVideo playsinline muted autoplay [class.opacity-100]="camera.isActive()" [class.opacity-0]="!camera.isActive()" class="w-full h-full object-cover transition-opacity duration-200"></video>
+<div [class]="cameraFocusMode() ? 'fixed inset-0 z-40 bg-[#060c14] flex flex-col aisrp-fade-in' : 'rounded-2xl border border-slate-200/80 bg-white overflow-hidden shadow-sm flex flex-col'">
+  <!-- MAIN DARK CAMERA STAGE (ek-1 inspired) -->
+  <div (click)="onViewportTap($event)" [class]="cameraFocusMode() ? 'flex-1 min-h-0' : 'aspect-[16/10] sm:aspect-[16/9] min-h-[340px] max-h-[540px]'"
+       class="relative w-full aisrp-grid-bg overflow-hidden flex items-center justify-center select-none"
+       [class.aisrp-scan-flash]="scanFlashActive()">
+    <video #scannerVideo autoplay muted playsinline [class]="camera.isActive() ? 'opacity-100' : 'opacity-0 pointer-events-none'" class="w-full h-full object-cover transition-opacity duration-300"></video>
 
-    @if (camera.isActive()) {
-      <div (click)="$event.stopPropagation()" class="absolute top-3 inset-x-3 z-20 flex flex-wrap items-center justify-between gap-2 text-[11px]">
-        <div class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-full bg-slate-950/75 backdrop-blur-md border border-white/15 text-white shadow">
-          <span class="w-2 h-2 rounded-full" [class]="orchestrator.singleLockedProduct() ? 'bg-emerald-400' : orchestrator.isObservingFrame() ? 'bg-sky-400 animate-ping' : 'bg-emerald-400'"></span>
-          <span class="font-semibold">{{ orchestrator.sceneUnderstanding().sceneLabelTr }}</span>
-          <span class="text-emerald-300 font-mono font-bold">· {{ camera.activeFps() }} FPS</span>
-          <span class="text-sky-300 font-mono text-[10px]">· Tarama {{ camera.recognitionFps() }}/sn</span>
-          @if (focusLabel(); as fl) { <span class="hidden sm:inline text-amber-300 text-[10px]">· {{ fl }}</span> }
+    <!-- TOP FLOATING HUD BAR -->
+    <div (click)="$event.stopPropagation()" class="absolute top-3 inset-x-3 z-20 flex flex-wrap items-center justify-between gap-2">
+      <!-- Mode Pills (ek-1 top-left) -->
+      <div class="inline-flex items-center gap-0.5 p-1 rounded-full bg-slate-950/75 border border-white/10 backdrop-blur-md">
+        @for (m of scanModes; track m.id) {
+          <button type="button" (click)="orchestrator.setScanMode(m.id)" [class]="orchestrator.scanMode() === m.id ? 'bg-emerald-500 text-slate-950 font-bold shadow' : 'text-slate-300 hover:text-white'" class="px-2.5 py-1 rounded-full text-[11px] transition-all cursor-pointer">{{ m.label }}</button>
+        }
+      </div>
+      <!-- Status & Controls (ek-1 top-right) -->
+      <div class="flex items-center gap-1.5 text-[11px]">
+        <div class="px-2.5 py-1 rounded-full bg-slate-950/80 border border-white/10 text-white backdrop-blur-md flex items-center gap-1.5 font-mono">
+          <span class="w-1.5 h-1.5 rounded-full" [class]="camera.isActive() ? 'bg-emerald-400 animate-pulse' : 'bg-slate-400'"></span>
+          <span>{{ camera.activeFps() || camera.targetFps() }} FPS</span>
+          <span class="text-white/30">|</span>
+          <span class="text-emerald-300">7 Aşama</span>
         </div>
-        <div class="flex items-center gap-1.5">
-          <button type="button" (click)="showGuides.set(!showGuides())" [attr.aria-pressed]="showGuides()" aria-label="Kılavuzları Göster" [class]="showGuides() ? 'bg-slate-950/80 text-emerald-300 border-emerald-400/40' : 'bg-slate-950/70 text-slate-300 border-white/15'" class="px-2.5 py-1.5 rounded-full border backdrop-blur-md font-semibold flex items-center gap-1 cursor-pointer shadow"><mat-icon class="!text-[14px] !w-3.5 !h-3.5">{{ showGuides() ? 'grid_on' : 'grid_off' }}</mat-icon><span>Kılavuz</span></button>
-          <button type="button" (click)="expandedViewport.set(!expandedViewport())" aria-label="Ekran boyutu" class="px-2 py-1.5 rounded-full bg-slate-950/80 border border-white/15 text-white backdrop-blur-md flex items-center cursor-pointer shadow"><mat-icon class="!text-[15px] !w-4 !h-4">{{ expandedViewport() ? 'fullscreen_exit' : 'fullscreen' }}</mat-icon></button>
-          <button type="button" (click)="toggleSessionMode()" [class]="platform.session().mode === 'single' ? 'bg-indigo-600/95 hover:bg-indigo-500' : 'bg-emerald-600/95 hover:bg-emerald-500'" class="px-2.5 py-1.5 rounded-full text-white font-bold tracking-wide cursor-pointer shadow">{{ platform.session().mode === 'single' ? 'TEKLİ (10×3)' : 'ÇOKLU (GENİŞ)' }}</button>
+        <button type="button" (click)="toggleSessionMode()" [class]="platform.session().mode === 'single' ? 'bg-indigo-600/90 hover:bg-indigo-500' : 'bg-emerald-600/90 hover:bg-emerald-500'" class="px-2.5 py-1 rounded-full text-white font-bold cursor-pointer shadow">{{ platform.session().mode === 'single' ? 'Tekli' : 'Sıralı' }}</button>
+        @if (camera.isActive()) {
+          <button type="button" (click)="showGuides.set(!showGuides())" [class]="showGuides() ? 'text-emerald-300 border-emerald-400/40' : 'text-slate-300 border-white/15'" class="w-8 h-8 rounded-full bg-slate-950/80 border backdrop-blur-md flex items-center justify-center cursor-pointer" title="Kılavuz"><mat-icon class="!text-[16px] !w-4 !h-4">{{ showGuides() ? 'grid_on' : 'grid_off' }}</mat-icon></button>
+          @if (camera.torchSupported()) {
+            <button type="button" (click)="camera.toggleTorch()" [class]="camera.torchEnabled() ? 'bg-amber-400 text-slate-950' : 'bg-slate-950/80 text-white border border-white/15'" class="w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center cursor-pointer" title="Flaş"><mat-icon class="!text-[16px] !w-4 !h-4">{{ camera.torchEnabled() ? 'flash_on' : 'flash_off' }}</mat-icon></button>
+          }
+          <button type="button" (click)="showOptics.set(!showOptics())" [class]="showOptics() ? 'bg-indigo-600 text-white' : 'bg-slate-950/80 text-slate-200 border border-white/15'" class="w-8 h-8 rounded-full backdrop-blur-md flex items-center justify-center cursor-pointer" title="Kamera & Odak Ayarları"><mat-icon class="!text-[16px] !w-4 !h-4">tune</mat-icon></button>
+        }
+        @if (cameraFocusMode()) {
+          <button type="button" (click)="cameraFocusMode.set(false)" class="px-2.5 py-1 rounded-full bg-white/15 hover:bg-white/25 text-white border border-white/20 font-semibold flex items-center gap-1 cursor-pointer"><mat-icon class="!text-[15px] !w-4 !h-4">fullscreen_exit</mat-icon><span class="hidden sm:inline">Küçült</span></button>
+        } @else if (camera.isActive()) {
+          <button type="button" (click)="cameraFocusMode.set(true)" class="w-8 h-8 rounded-full bg-slate-950/80 border border-white/15 text-white flex items-center justify-center cursor-pointer" title="Tam Ekran"><mat-icon class="!text-[16px] !w-4 !h-4">fullscreen</mat-icon></button>
+        }
+      </div>
+    </div>
+
+    <!-- IDLE HERO OVERLAY (ek-1 center) -->
+    @if (!camera.isActive()) {
+      <div (click)="$event.stopPropagation()" class="relative z-10 flex flex-col items-center text-center px-6 max-w-md aisrp-pop-in">
+        <div class="w-14 h-14 rounded-2xl bg-emerald-500/15 border border-emerald-400/35 text-emerald-400 flex items-center justify-center shadow-[0_0_32px_rgba(16,185,129,0.28)] mb-3.5">
+          <mat-icon class="!text-[28px] !w-7 !h-7">center_focus_weak</mat-icon>
+        </div>
+        <h3 class="text-base sm:text-lg font-bold text-white tracking-tight">Akıllı 60 FPS Etiket & Barkod Kamerası</h3>
+        <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">Tekli (10×3 cm) veya çoklu raf alanı. Barkod → Stok Kodu → Ürün Adı sırasıyla tek geçerli sinyal yeterlidir.</p>
+        <div class="flex flex-wrap items-center justify-center gap-2.5 mt-5">
+          <button type="button" (click)="toggleCamera(true)" [disabled]="camera.isInitializing()" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-95 text-slate-950 text-xs font-bold flex items-center gap-2 shadow-[0_0_24px_rgba(16,185,129,0.4)] transition-all cursor-pointer">
+            <mat-icon class="!text-[18px] !w-4.5 !h-4.5">videocam</mat-icon>
+            <span>{{ camera.isInitializing() ? 'Kamera Açılıyor...' : 'Kamerayı Başlat (60 FPS)' }}</span>
+          </button>
+          <label class="px-4 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 text-slate-100 text-xs font-semibold flex items-center gap-1.5 transition-all cursor-pointer">
+            <mat-icon class="!text-[17px] !w-4 !h-4">add_photo_alternate</mat-icon>
+            <span>{{ isBatchReading() ? 'Okunuyor...' : 'Görsel Yükle' }}</span>
+            <input type="file" accept="image/*" multiple (change)="onImageFilesSelected($event)" class="hidden">
+          </label>
         </div>
       </div>
     }
 
+    <!-- ACTIVE ROI GUIDE FRAME -->
     @if (camera.isActive() && showGuides()) {
       <div class="pointer-events-none absolute inset-0 flex items-center justify-center px-4">
-        <div [class]="camera.scanRegionPreset() === 'single_10x3' ? 'w-[90%] max-w-lg aspect-[10/3]' : 'w-[92%] h-[78%]'"
-             class="relative rounded-2xl border-2 transition-all duration-300 shadow-[0_0_0_9999px_rgba(2,6,23,0.46)]" [style.border-color]="orchestrator.singleLockedProduct() ? '#34d399' : '#38bdf8'">
+        <div [class]="camera.scanRegionPreset() === 'single_10x3' ? 'w-[88%] max-w-lg aspect-[10/3]' : 'w-[90%] h-[72%]'"
+             class="relative rounded-2xl border-2 transition-all duration-300 shadow-[0_0_0_9999px_rgba(2,6,23,0.42)]"
+             [style.border-color]="scanFlashActive() ? '#34d399' : '#38bdf8'">
           <span class="absolute -top-0.5 -left-0.5 w-6 h-6 border-t-[3px] border-l-[3px] border-emerald-400 rounded-tl-xl"></span>
           <span class="absolute -top-0.5 -right-0.5 w-6 h-6 border-t-[3px] border-r-[3px] border-emerald-400 rounded-tr-xl"></span>
           <span class="absolute -bottom-0.5 -left-0.5 w-6 h-6 border-b-[3px] border-l-[3px] border-emerald-400 rounded-bl-xl"></span>
           <span class="absolute -bottom-0.5 -right-0.5 w-6 h-6 border-b-[3px] border-r-[3px] border-emerald-400 rounded-br-xl"></span>
-          <div class="absolute -top-6 inset-x-0 flex items-center justify-between text-[10px] font-mono text-white/90 px-1">
-            <span class="bg-slate-950/75 px-2 py-0.5 rounded-full">{{ activeRegionSpec().labelTr }}</span>
-            <span class="bg-slate-950/75 px-2 py-0.5 rounded-full text-emerald-300">1.Barkod → 2.Kod → 3.Ad</span>
-          </div>
-          <div class="absolute inset-x-3 top-1/2 -translate-y-1/2 h-[1.5px] bg-gradient-to-r from-transparent via-emerald-400/75 to-transparent"></div>
+          <div class="absolute inset-x-3 top-1/2 h-[2px] bg-gradient-to-r from-transparent via-emerald-400 to-transparent aisrp-laser"></div>
         </div>
       </div>
     }
 
     @if (focusPoint(); as fp) {
-      <div class="pointer-events-none absolute w-14 h-14 -ml-7 -mt-7 rounded-full border-2 border-amber-400 shadow-[0_0_16px_rgba(251,191,36,0.6)] animate-ping" [style.left.%]="fp.xPct" [style.top.%]="fp.yPct"></div>
+      <div class="pointer-events-none absolute w-14 h-14 -ml-7 -mt-7 rounded-full border-2 border-amber-400 shadow-[0_0_16px_rgba(251,191,36,0.65)] animate-ping" [style.left.%]="fp.xPct" [style.top.%]="fp.yPct"></div>
     }
 
-    @if (orchestrator.singleLockedProduct(); as locked) {
-      <div (click)="$event.stopPropagation()" class="absolute bottom-14 inset-x-3 z-20 rounded-xl bg-emerald-600/95 backdrop-blur-md text-white px-3.5 py-2.5 flex items-center justify-between gap-2 shadow-xl text-xs">
-        <div class="min-w-0">
-          <div class="font-bold truncate">{{ locked.productCode }} · {{ locked.productName }}</div>
-          <div class="text-[10.5px] text-emerald-100 truncate">{{ orchestrator.lastVisualMatch()?.explanation }}</div>
-        </div>
-        <div class="flex items-center gap-1.5 shrink-0">
-          <button type="button" (click)="orchestrator.openProductPopup(locked.id)" class="px-2.5 py-1.5 rounded-lg bg-emerald-800/80 text-white font-bold text-xs cursor-pointer">Detay</button>
-          <button type="button" (click)="orchestrator.unlockSingleScan()" class="px-3 py-1.5 rounded-lg bg-white text-emerald-800 font-bold text-xs cursor-pointer">Yeni Tarama</button>
-        </div>
-      </div>
-    } @else if (orchestrator.sequentialToast(); as toast) {
-      <div (click)="$event.stopPropagation()" class="absolute bottom-14 inset-x-3 z-20 rounded-xl bg-indigo-600/95 backdrop-blur-md text-white px-3.5 py-2 flex items-center justify-between gap-2 shadow-xl text-xs">
-        <span class="truncate font-semibold">{{ toast }}</span>
-        <button type="button" (click)="orchestrator.sequentialToast.set(null)" class="text-white/80 hover:text-white cursor-pointer">✕</button>
+    <!-- FLOATING MULTI-SCAN TOAST ANIMATION -->
+    @if (orchestrator.sequentialToast(); as toast) {
+      <div (click)="$event.stopPropagation()" class="absolute top-14 left-1/2 -translate-x-1/2 z-20 px-3.5 py-2 rounded-xl bg-emerald-500/95 text-slate-950 text-xs font-bold shadow-xl backdrop-blur-md flex items-center gap-2 max-w-[90%] aisrp-pop-in">
+        <mat-icon class="!text-[16px] !w-4 !h-4 shrink-0">check_circle</mat-icon>
+        <span class="truncate">{{ toast }}</span>
+        <button type="button" (click)="orchestrator.sequentialToast.set(null)" class="opacity-70 hover:opacity-100 cursor-pointer">✕</button>
       </div>
     }
 
-    @if (!camera.isActive()) {
-      <div (click)="$event.stopPropagation()" class="absolute inset-0 flex flex-col items-center justify-center gap-3.5 bg-gradient-to-b from-slate-900 to-slate-950 text-center px-5">
-        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-emerald-500/25 to-sky-500/25 border border-emerald-400/40 text-emerald-300 flex items-center justify-center shadow-lg"><mat-icon class="!text-[32px] !w-8 !h-8">center_focus_strong</mat-icon></div>
-        <div><p class="text-sm font-bold text-white">Akıllı 30/60 FPS Etiket & Barkod Kamerası</p><p class="text-xs text-slate-400 mt-1 max-w-sm">Tekli (10×3 cm) veya Çoklu geniş alan. Barkod → Stok Kodu → Ürün Adı sırasıyla tek geçerli sinyal yeterlidir.</p></div>
-        <button type="button" (click)="toggleCamera()" [disabled]="camera.isInitializing()" class="min-h-[44px] px-5 py-2.5 rounded-xl bg-gradient-to-r from-emerald-600 to-teal-500 hover:from-emerald-500 hover:to-teal-400 text-white text-xs font-bold flex items-center gap-2 cursor-pointer shadow-lg"><mat-icon class="!text-[18px] !w-[18px] !h-[18px]">videocam</mat-icon><span>{{ camera.isInitializing() ? 'Kamera Açılıyor...' : 'Kamerayı Başlat (60 FPS)' }}</span></button>
-      </div>
-    }
-
-    @if (camera.isActive()) {
-      <div (click)="$event.stopPropagation()" class="absolute bottom-2.5 inset-x-3 z-10 flex items-center justify-between gap-2 px-3 py-1.5 rounded-xl bg-slate-950/80 backdrop-blur-md border border-white/10 text-[11px] text-slate-100">
-        <span class="truncate">{{ orchestrator.isScanPaused() ? 'Ürün algılandı — okuma durduruldu' : orchestrator.isObservingFrame() ? 'Etiket okunuyor (1.Barkod → 2.Kod → 3.Ad)...' : 'Dokun-odakla · Otomatik algılama açık' }}</span>
-        <div class="flex items-center gap-1.5 shrink-0 font-mono text-[10px]">
-          @if (qualityBadge(); as qb) { <span class="px-1.5 py-0.5 rounded bg-white/10 text-emerald-300">{{ qb }}</span> }
-          <button type="button" (click)="camera.setResolutionPreset(camera.resolutionPreset() === '1080p' ? '720p' : '1080p')" class="px-1.5 py-0.5 rounded bg-white/10 text-slate-200 cursor-pointer">{{ camera.resolutionPreset() }}</button>
-          <button type="button" (click)="camera.setTargetFps(camera.targetFps() === 60 ? 30 : 60)" class="px-1.5 py-0.5 rounded bg-emerald-500/20 border border-emerald-400/30 text-emerald-200 cursor-pointer">{{ camera.targetFps() }}FPS</button>
-        </div>
-      </div>
-    }
-  </div>
-
-  <app-aisrp-vision-toolbar (confirmCandidate)="confirmVisualCandidate($event)" />
-
-  @if (camera.errorMessage() || stageMessage()) {
-    <div class="px-4 py-2 text-[11px] font-medium flex items-center justify-between gap-2 border-b border-slate-100" [class]="camera.errorMessage() ? 'bg-rose-50 text-rose-700' : 'bg-emerald-50/70 text-emerald-800'">
-      <span>{{ camera.errorMessage() || stageMessage() }}</span>
-      <button type="button" (click)="stageMessage.set(null); camera.errorMessage.set(null)" class="text-xs opacity-70 hover:opacity-100 cursor-pointer">✕</button>
-    </div>
-  }
-
-  <div class="p-2 flex flex-col gap-1.5 bg-slate-50/50">
-    <div class="flex flex-nowrap sm:flex-wrap items-center gap-1.5 overflow-x-auto sm:overflow-visible pb-0.5">
-      <button type="button" (click)="toggleCamera()" [disabled]="camera.isInitializing()" [class]="camera.isActive() ? 'bg-rose-600 hover:bg-rose-700 text-white' : 'bg-emerald-600 hover:bg-emerald-700 text-white'" class="min-h-[38px] px-3 py-1.5 rounded-xl text-xs font-semibold flex items-center gap-1.5 cursor-pointer">
-        <mat-icon class="!text-[16px] !w-4 !h-4">{{ camera.isActive() ? 'videocam_off' : 'videocam' }}</mat-icon><span>{{ camera.isActive() ? 'Durdur' : 'Başlat' }}</span>
-      </button>
-      <div class="inline-flex rounded-xl border border-slate-200 bg-white p-0.5">
-        @for (rp of regionPresets; track rp.id) {
-          <button type="button" (click)="setRegionPreset(rp.id)" [class]="camera.scanRegionPreset() === rp.id ? 'bg-slate-900 text-white' : 'text-slate-600 hover:bg-slate-100'" class="px-2 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">{{ rp.label }}</button>
+    <!-- OPTICS POPOVER (Camera Device / Zoom / Focus / Exposure) -->
+    @if (showOptics() && camera.isActive()) {
+      <div (click)="$event.stopPropagation()" class="absolute top-14 right-3 z-30 w-64 rounded-2xl bg-slate-950/92 border border-white/15 p-3 text-white text-xs space-y-2.5 backdrop-blur-xl shadow-2xl aisrp-pop-in">
+        @if (camera.devices().length > 1) {
+          <select [value]="camera.selectedDeviceId() ?? ''" (change)="onDeviceChange($any($event.target).value)" class="w-full px-2.5 py-1.5 rounded-xl bg-white/10 border border-white/15 text-xs text-white">
+            @for (dev of camera.devices(); track dev.deviceId) { <option class="text-slate-900" [value]="dev.deviceId">{{ dev.label || 'Kamera ' + ($index + 1) }}</option> }
+          </select>
+        }
+        @if (hasZoom()) {
+          <label class="flex items-center justify-between gap-2"><span class="text-slate-300">Zoom {{ camera.zoomLevel().toFixed(1) }}x</span><input type="range" [min]="camera.zoomRange().min" [max]="camera.zoomRange().max" [step]="camera.zoomRange().step" [value]="camera.zoomLevel()" (input)="onZoomChange($any($event.target).value)" class="w-32 accent-emerald-400"></label>
+        }
+        @if (camera.capabilities().manualFocus.supported) {
+          <label class="flex items-center justify-between gap-2"><span class="text-slate-300">Odak</span><input type="range" [min]="camera.capabilities().manualFocus.min" [max]="camera.capabilities().manualFocus.max" [step]="camera.capabilities().manualFocus.step" [value]="camera.manualFocusDistance()" (input)="onManualFocusChange($any($event.target).value)" class="w-32 accent-sky-400"></label>
+        }
+        @if (camera.capabilities().exposureCompensation.supported) {
+          <label class="flex items-center justify-between gap-2"><span class="text-slate-300">Pozlama</span><input type="range" [min]="camera.capabilities().exposureCompensation.min" [max]="camera.capabilities().exposureCompensation.max" [step]="camera.capabilities().exposureCompensation.step" [value]="camera.exposureCompensation()" (input)="onExposureChange($any($event.target).value)" class="w-32 accent-amber-400"></label>
         }
       </div>
-      @if (camera.devices().length > 1) {
-        <select [value]="camera.selectedDeviceId() ?? ''" (change)="onDeviceChange($any($event.target).value)" aria-label="Kamera seç" class="min-h-[38px] px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white text-xs text-slate-700 max-w-[165px] truncate">
-          @for (dev of camera.devices(); track dev.deviceId) { <option [value]="dev.deviceId">{{ dev.label || 'Kamera ' + ($index + 1) }}</option> }
-        </select>
-      }
-      @if (camera.capabilities().autofocus) {
-        <button type="button" (click)="camera.setAutofocus(!camera.autofocusEnabled())" [class]="camera.autofocusEnabled() ? 'bg-emerald-50 border-emerald-300 text-emerald-800' : 'bg-white border-slate-200 text-slate-700'" class="min-h-[38px] px-2.5 py-1.5 rounded-xl border text-xs font-semibold cursor-pointer">AF {{ camera.autofocusEnabled() ? 'Açık' : 'Manuel' }}</button>
-      }
-      @if (camera.capabilities().manualFocus.supported) {
-        <label class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-slate-200 bg-white text-[11px] text-slate-600">
-          <span>Odak</span><input type="range" [min]="camera.capabilities().manualFocus.min" [max]="camera.capabilities().manualFocus.max" [step]="camera.capabilities().manualFocus.step" [value]="camera.manualFocusDistance()" (input)="onManualFocusChange($any($event.target).value)" class="w-16 accent-indigo-600">
-        </label>
-      }
-      @if (camera.capabilities().exposureCompensation.supported) {
-        <label class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-slate-200 bg-white text-[11px] text-slate-600">
-          <span>Poz</span><input type="range" [min]="camera.capabilities().exposureCompensation.min" [max]="camera.capabilities().exposureCompensation.max" [step]="camera.capabilities().exposureCompensation.step" [value]="camera.exposureCompensation()" (input)="onExposureChange($any($event.target).value)" class="w-14 accent-amber-500">
-        </label>
-      }
-      @if (camera.torchSupported()) {
-        <button type="button" (click)="camera.toggleTorch()" [class]="camera.torchEnabled() ? 'bg-amber-100 border-amber-300 text-amber-800' : 'bg-white border-slate-200 text-slate-700'" class="min-h-[38px] px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1 cursor-pointer">
-          <mat-icon class="!text-[15px] !w-4 !h-4">{{ camera.torchEnabled() ? 'flash_on' : 'flash_off' }}</mat-icon><span>Flaş</span>
-        </button>
-      }
-      @if (hasZoom()) {
-        <label class="flex items-center gap-1.5 px-2.5 py-1 rounded-xl border border-slate-200 bg-white text-[11px] text-slate-600">
-          <mat-icon class="!text-[15px] !w-4 !h-4">zoom_in</mat-icon><input type="range" [min]="camera.zoomRange().min" [max]="camera.zoomRange().max" [step]="camera.zoomRange().step" [value]="camera.zoomLevel()" (input)="onZoomChange($any($event.target).value)" class="w-16 accent-emerald-600"><span class="font-mono">{{ camera.zoomLevel().toFixed(1) }}x</span>
-        </label>
-      }
-      <button type="button" (click)="captureLabelOcr()" [disabled]="camera.isProcessingOcr()" class="min-h-[38px] px-2.5 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-semibold flex items-center gap-1 cursor-pointer">
-        <mat-icon class="!text-[15px] !w-4 !h-4">document_scanner</mat-icon><span>{{ camera.isProcessingOcr() ? 'Okunuyor...' : 'Şimdi Oku' }}</span>
-      </button>
-      <label class="min-h-[38px] px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:border-emerald-400 text-slate-700 text-xs font-semibold flex items-center gap-1 cursor-pointer">
-        <mat-icon class="!text-[15px] !w-4 !h-4">add_photo_alternate</mat-icon><span>{{ isBatchReading() ? 'Okunuyor...' : 'Görsel Yükle' }}</span><input type="file" accept="image/*" multiple (change)="onImageFilesSelected($event)" class="hidden">
-      </label>
-      <button type="button" (click)="toggleHidListener()" [class]="hidEnabled() ? 'bg-emerald-50 border-emerald-400 text-emerald-800' : 'bg-white border-slate-200 text-slate-700'" class="min-h-[38px] px-2.5 py-1.5 rounded-xl border text-xs font-semibold flex items-center gap-1 cursor-pointer">
-        <mat-icon class="!text-[15px] !w-4 !h-4">keyboard</mat-icon><span>HID {{ hidEnabled() ? 'Açık' : 'Kapalı' }}</span>
-      </button>
-    </div>
+    }
 
-    <div class="flex flex-wrap sm:flex-nowrap items-center gap-2">
-      <div class="inline-flex rounded-xl border border-slate-200 bg-white p-0.5 shrink-0">
-        <button type="button" (click)="manualMode.set('manual')" [class]="manualMode() === 'manual' ? 'bg-slate-900 text-white' : 'text-slate-600'" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">Kod</button>
-        <button type="button" (click)="manualMode.set('label')" [class]="manualMode() === 'label' ? 'bg-indigo-600 text-white' : 'text-slate-600'" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">Etiket</button>
-        <button type="button" (click)="manualMode.set('qr')" [class]="manualMode() === 'qr' ? 'bg-emerald-600 text-white' : 'text-slate-600'" class="px-2.5 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">QR</button>
+    <!-- BOTTOM FLOATING ACTION HUD (ek-1 bottom bar) -->
+    <div (click)="$event.stopPropagation()" class="absolute bottom-3 inset-x-3 z-20 flex flex-wrap items-center justify-between gap-2">
+      <div class="inline-flex items-center gap-0.5 p-1 rounded-xl bg-slate-950/80 border border-white/10 backdrop-blur-md">
+        @for (rp of regionPresets; track rp.id) {
+          <button type="button" (click)="setRegionPreset(rp.id)" [class]="camera.scanRegionPreset() === rp.id ? 'bg-white text-slate-950 font-bold' : 'text-slate-300 hover:text-white'" class="px-2.5 py-1 rounded-lg text-[11px] cursor-pointer transition-all">{{ rp.label }}</button>
+        }
       </div>
-      <input type="text" [value]="manualInput()" (input)="manualInput.set($any($event.target).value)" (keydown.enter)="submitManualInput()" [placeholder]="manualMode() === 'label' ? 'Etiket metni yapıştırın...' : 'Barkod, stok kodu veya ürün adı girin...'" class="flex-1 min-w-[180px] px-3 py-2 rounded-xl border border-slate-200 bg-white text-xs text-slate-800 placeholder:text-slate-400 focus:border-emerald-500 focus:outline-none">
-      <button type="button" (click)="submitManualInput()" class="min-h-[38px] px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold flex items-center gap-1 cursor-pointer shrink-0"><mat-icon class="!text-[15px] !w-4 !h-4">bolt</mat-icon><span>Çözümle</span></button>
+      <div class="flex items-center gap-1.5">
+        <button type="button" (click)="toggleCamera(true)" [disabled]="camera.isInitializing()" [class]="camera.isActive() ? 'bg-rose-600 hover:bg-rose-500 text-white' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950'" class="px-3 py-1.5 rounded-xl text-xs font-bold flex items-center gap-1 shadow cursor-pointer transition-all">
+          <mat-icon class="!text-[15px] !w-4 !h-4">{{ camera.isActive() ? 'stop' : 'play_arrow' }}</mat-icon><span>{{ camera.isActive() ? 'Durdur' : 'Başlat' }}</span>
+        </button>
+        <button type="button" (click)="captureLabelOcr()" [disabled]="camera.isProcessingOcr()" class="px-3 py-1.5 rounded-xl bg-indigo-500 hover:bg-indigo-400 text-white text-xs font-bold flex items-center gap-1 shadow cursor-pointer transition-all">
+          <mat-icon class="!text-[15px] !w-4 !h-4">auto_awesome</mat-icon><span>{{ camera.isProcessingOcr() ? 'Okuyor...' : 'Şimdi Oku' }}</span>
+        </button>
+        <button type="button" (click)="orchestrator.multiScanModalOpen.set(true)" [class.aisrp-badge-pop]="scanFlashActive()" class="px-3 py-1.5 rounded-xl bg-slate-900/90 hover:bg-slate-800 border border-emerald-400/40 text-emerald-300 text-xs font-bold flex items-center gap-1.5 shadow cursor-pointer transition-all">
+          <mat-icon class="!text-[15px] !w-4 !h-4">playlist_add_check</mat-icon>
+          <span>Liste</span>
+          <span class="px-1.5 py-0.5 rounded-full bg-emerald-500 text-slate-950 font-mono text-[10px] leading-none">{{ multiCount() }}</span>
+        </button>
+        <button type="button" (click)="toggleHidListener()" [class]="hidEnabled() ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300' : 'bg-slate-950/80 border-white/15 text-slate-300'" class="hidden sm:flex px-2.5 py-1.5 rounded-xl border text-[11px] font-semibold items-center gap-1 cursor-pointer"><mat-icon class="!text-[14px] !w-3.5 !h-3.5">keyboard</mat-icon>HID</button>
+      </div>
     </div>
   </div>
+
+  <!-- AMBIGUOUS / CANDIDATE REVIEW BANNER (only if truly conflicting) -->
+  @if (orchestrator.lastVisualMatch(); as vm) {
+    @if (vm.hasConflict || (vm.tier === 'medium' && vm.candidates.length > 0)) {
+      <div class="px-3.5 py-2 border-t border-amber-200 bg-amber-50 text-xs flex flex-wrap items-center justify-between gap-2 aisrp-pop-in">
+        <span class="font-semibold text-amber-900">{{ vm.explanation }}</span>
+        <div class="flex flex-wrap gap-1.5">
+          @for (c of vm.candidates; track c.product.id) {
+            <button type="button" (click)="confirmVisualCandidate(c.product)" class="px-2.5 py-1 rounded-lg bg-white border border-amber-300 hover:border-emerald-500 text-[11px] font-semibold text-slate-800 cursor-pointer">{{ c.product.productCode }} · {{ c.product.productName }}</button>
+          }
+        </div>
+      </div>
+    }
+  }
+
+  <!-- COMPACT 7-STAGE AI PIPELINE STRIP (ek-1 bottom strip) -->
+  @if (!cameraFocusMode()) {
+    <div class="px-3 py-2 border-t border-slate-100 bg-slate-50/70 flex items-center justify-between gap-2 overflow-x-auto">
+      <div class="flex items-center gap-1.5 shrink-0 text-[10.5px]">
+        <span class="inline-flex items-center gap-1 font-bold text-slate-700 mr-1"><span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>AI AKIŞ</span>
+        @for (st of orchestrator.pipelineStages(); track st.step) {
+          <span [class]="st.state === 'passed' ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : st.state === 'running' ? 'bg-sky-50 border-sky-300 text-sky-700 animate-pulse' : (st.state === 'warning' || st.state === 'blocked') ? 'bg-amber-50 border-amber-300 text-amber-800' : 'bg-white border-slate-200 text-slate-500'" class="px-2 py-0.5 rounded-full border font-medium whitespace-nowrap">{{ st.step }}. {{ st.titleTr }}</span>
+        }
+      </div>
+      <span class="font-mono text-[10.5px] font-bold text-emerald-600 shrink-0">{{ lastSpeedMs() }} ms</span>
+    </div>
+
+    <!-- COMPACT MANUAL INPUT BAR (ek-1 bottom bar) -->
+    <div class="px-3 py-2 border-t border-slate-100 bg-white flex items-center gap-2">
+      <div class="inline-flex rounded-xl border border-slate-200 bg-slate-50 p-0.5 shrink-0">
+        <button type="button" (click)="manualMode.set('manual')" [class]="manualMode() === 'manual' ? 'bg-slate-900 text-white' : 'text-slate-600'" class="px-2 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">Kod</button>
+        <button type="button" (click)="manualMode.set('label')" [class]="manualMode() === 'label' ? 'bg-indigo-600 text-white' : 'text-slate-600'" class="px-2 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">Etiket</button>
+        <button type="button" (click)="manualMode.set('qr')" [class]="manualMode() === 'qr' ? 'bg-emerald-600 text-white' : 'text-slate-600'" class="px-2 py-1 rounded-lg text-[11px] font-semibold cursor-pointer">QR</button>
+      </div>
+      <input type="text" [value]="manualInput()" (input)="manualInput.set($any($event.target).value)" (keydown.enter)="submitManualInput()" [placeholder]="manualMode() === 'label' ? 'Etiket metni yapıştırın...' : 'Barkod, stok kodu veya ürün adı yazın...'" class="flex-1 min-w-0 px-3 py-1.5 rounded-xl border border-slate-200 text-xs text-slate-800 focus:border-emerald-500 focus:outline-none">
+      <button type="button" (click)="submitManualInput()" class="px-3.5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1 cursor-pointer shrink-0"><mat-icon class="!text-[14px] !w-3.5 !h-3.5">bolt</mat-icon><span>Çözümle</span></button>
+    </div>
+  }
 </div>

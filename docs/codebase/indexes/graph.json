@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T14:59:21.719Z",
-    "git_commit": "b7eae15",
+    "generated_at": "2026-12-16T06:52:22.850Z",
+    "git_commit": "dc5811c",
     "mode": "incremental",
-    "duration_ms": 345,
-    "cache_hits": 939,
-    "reparsed_files": 6,
+    "duration_ms": 218,
+    "cache_hits": 946,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "nodes": [
@@ -53,7 +53,7 @@
     },
     {
       "id": "rust/siparis-wasm",
-      "file_count": 6
+      "file_count": 7
     },
     {
       "id": "tooling",
@@ -113,7 +113,7 @@
     },
     {
       "id": "core/wasm",
-      "file_count": 8
+      "file_count": 9
     },
     {
       "id": "features/ai-assistant",
@@ -315,11 +315,6 @@
       "count": 15
     },
     {
-      "from": "features/aisrp",
-      "to": "features/aisrp",
-      "count": 14
-    },
-    {
       "from": "features/product-intelligence",
       "to": "core/product-intelligence",
       "count": 14
@@ -328,6 +323,11 @@
       "from": "features/product-intelligence",
       "to": "features/product-intelligence",
       "count": 14
+    },
+    {
+      "from": "core/wasm",
+      "to": "core/wasm",
+      "count": 13
     },
     {
       "from": "features/cari",
@@ -342,11 +342,6 @@
     {
       "from": "rust/siparis-domain",
       "to": "rust/siparis-domain",
-      "count": 12
-    },
-    {
-      "from": "core/wasm",
-      "to": "core/wasm",
       "count": 12
     },
     {
@@ -377,6 +372,11 @@
     {
       "from": "rust/product-intelligence-core",
       "to": "rust/product-intelligence-core",
+      "count": 10
+    },
+    {
+      "from": "features/aisrp",
+      "to": "features/aisrp",
       "count": 10
     },
     {
@@ -465,6 +465,11 @@
       "count": 6
     },
     {
+      "from": "rust/siparis-wasm",
+      "to": "rust/siparis-wasm",
+      "count": 5
+    },
+    {
       "from": "core/import-export",
       "to": "core/wasm",
       "count": 5
@@ -507,11 +512,6 @@
     {
       "from": "rust/aisrp-api",
       "to": "rust/aisrp-api",
-      "count": 4
-    },
-    {
-      "from": "rust/siparis-wasm",
-      "to": "rust/siparis-wasm",
       "count": 4
     },
     {
@@ -577,6 +577,11 @@
     {
       "from": "rust/product-intelligence-api",
       "to": "rust/product-intelligence-api",
+      "count": 3
+    },
+    {
+      "from": "core/aisrp",
+      "to": "core/wasm",
       "count": 3
     },
     {

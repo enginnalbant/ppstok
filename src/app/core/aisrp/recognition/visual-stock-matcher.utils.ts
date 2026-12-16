@@ -6,7 +6,7 @@
 import type { StokKarti } from '../../../models';
 import { isNonIdentifyingBarcode } from '../vision/barcopro-label-layout.utils';
 import { canonicalSku, extractAurolisStockCode, generateOcrCodeCandidates, scoreNameSimilarity } from './visual-signal-parser.utils';
-import { buildVisualCatalogIndex, gtin14Key, uniquePartsById } from './visual-catalog-index.utils';
+import { buildVisualCatalogIndex, deduplicateCanonicalParts, gtin14Key, uniquePartsById } from './visual-catalog-index.utils';
 
 export interface VisualLabelObservation {
   readonly codeText?: string; readonly nameText?: string; readonly barcodeValue?: string; readonly rawFrameText?: string;
@@ -63,21 +63,19 @@ export function matchVisualStockObservation(
   products: readonly StokKarti[],
   approvedAliases: ReadonlyMap<string, string> = new Map()
 ): VisualMatchResult {
-  const { byCode, byBarcode, archivedByCode, archivedByBarcode } = buildVisualCatalogIndex(products);
+  const { byPrimaryCode, byCode, byBarcode, archivedByCode, archivedByBarcode } = buildVisualCatalogIndex(products);
   const rawBc = obs.barcodeValue?.trim() ?? '';
   const invPaCode = /^INV-PA-(.+)$/i.exec(rawBc)?.[1]?.trim() ?? '';
   const validBarcode = rawBc && !isNonIdentifyingBarcode(rawBc) ? canonicalSku(rawBc) : null;
   const extractedCode = extractAurolisStockCode(obs.codeText) ?? extractAurolisStockCode(obs.rawFrameText) ?? (invPaCode ? canonicalSku(invPaCode) : null);
   const extractedName = (obs.nameText ?? '').trim() || null;
 
-  // PRIORITY 1: Product Barcode (retains ALL duplicate active hits -> AMBIGUOUS_MATCH)
+  // PRIORITY 1: Product Barcode -> exact primary productCode -> secondary SKU/MPN/alias
   if (validBarcode) {
     const aliasCode = approvedAliases.get(validBarcode);
-    const hits = uniquePartsById([
-      ...(byBarcode.get(validBarcode) ?? []), ...(byBarcode.get(gtin14Key(validBarcode)) ?? []),
-      ...(byCode.get(validBarcode) ?? []), ...(invPaCode ? (byCode.get(canonicalSku(invPaCode)) ?? []) : []),
-      ...(aliasCode ? (byCode.get(aliasCode) ?? []) : []),
-    ]);
+    const directBc = deduplicateCanonicalParts([...(byBarcode.get(validBarcode) ?? []), ...(byBarcode.get(gtin14Key(validBarcode)) ?? [])]);
+    const primaryCode = directBc.length > 0 ? directBc : deduplicateCanonicalParts([...(byPrimaryCode.get(validBarcode) ?? []), ...(invPaCode ? (byPrimaryCode.get(canonicalSku(invPaCode)) ?? []) : [])]);
+    const hits = primaryCode.length > 0 ? primaryCode : deduplicateCanonicalParts([...(byCode.get(validBarcode) ?? []), ...(aliasCode ? (byCode.get(aliasCode) ?? []) : [])]);
     if (hits.length > 1) return buildReviewResult('AMBIGUOUS_MATCH', 'barcode', hits, 'barcode', `Çift tanımlı barkod: ${validBarcode}`, `Belirsiz eşleşme: "${validBarcode}" barkodu ${hits.length} aktif stok kartında kayıtlı — lütfen seçin.`, extractedCode, extractedName, validBarcode);
     if (hits.length === 1) {
       return {
@@ -91,10 +89,11 @@ export function matchVisualStockObservation(
     if (archBc.length > 0 && !extractedCode) return buildReviewResult('ARCHIVED_MATCH', 'barcode', archBc, 'barcode', 'Arşivlenmiş ürün kaydı', `Uyarı: ${archBc[0].productCode} arşivlenmiş bir stok kartıdır — normal stok işlemi engellendi.`, extractedCode, extractedName, validBarcode);
   }
 
-  // PRIORITY 2: Stock Code / SKU / MPN / Alias
+  // PRIORITY 2: Stock Code (exact productCode first, then SKU / MPN / Alias)
   if (extractedCode) {
     const aliasCode = approvedAliases.get(extractedCode);
-    const exactHits = uniquePartsById([...(byCode.get(extractedCode) ?? []), ...(aliasCode ? (byCode.get(aliasCode) ?? []) : [])]);
+    const primaryHits = deduplicateCanonicalParts(byPrimaryCode.get(extractedCode) ?? []);
+    const exactHits = primaryHits.length > 0 ? primaryHits : deduplicateCanonicalParts([...(byCode.get(extractedCode) ?? []), ...(aliasCode ? (byCode.get(aliasCode) ?? []) : [])]);
     if (exactHits.length > 1) return buildReviewResult('AMBIGUOUS_MATCH', 'code', exactHits, 'code', `Çift tanımlı stok kodu: ${extractedCode}`, `Belirsiz stok kodu: "${extractedCode}" birden fazla aktif kartta kayıtlı — lütfen seçin.`, extractedCode, extractedName, validBarcode);
     if (exactHits.length === 1) {
       return {
@@ -106,7 +105,7 @@ export function matchVisualStockObservation(
     }
     const archCode = archivedByCode.get(extractedCode) ?? [];
     if (archCode.length > 0) return buildReviewResult('ARCHIVED_MATCH', 'code', archCode, 'code', 'Arşivlenmiş ürün kaydı', `Uyarı: ${archCode[0].productCode} arşivlenmiş bir stok kartıdır — normal stok işlemi engellendi.`, extractedCode, extractedName, validBarcode);
-    const ocrHits = uniquePartsById(generateOcrCodeCandidates(extractedCode).slice(1).flatMap(alt => byCode.get(alt) ?? []));
+    const ocrHits = deduplicateCanonicalParts(generateOcrCodeCandidates(extractedCode).slice(1).flatMap(alt => byCode.get(alt) ?? []));
     if (ocrHits.length === 1) {
       const cand = ocrHits[0];
       const topName = extractedName ? rankByProductName(extractedName, products)[0] : undefined;

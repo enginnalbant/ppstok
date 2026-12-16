@@ -17,7 +17,7 @@
 | `core/recognition` | 9 | 0 | 0 | 8 | 1 |
 | `core/seed` | 2 | 0 | 0 | 2 | 0 |
 | `core/state` | 2 | 0 | 0 | 0 | 0 |
-| `core/wasm` | 8 | 0 | 0 | 0 | 3 |
+| `core/wasm` | 9 | 0 | 0 | 0 | 3 |
 | `docs` | 17 | 0 | 0 | 0 | 0 |
 | `features` | 1 | 0 | 0 | 0 | 0 |
 | `features/ai-assistant` | 43 | 4 | 19 | 9 | 4 |
@@ -44,5 +44,5 @@
 | `rust/product-intelligence-core` | 12 | 0 | 0 | 0 | 1 |
 | `rust/siparis-cli` | 11 | 0 | 0 | 0 | 1 |
 | `rust/siparis-domain` | 14 | 0 | 0 | 0 | 2 |
-| `rust/siparis-wasm` | 6 | 0 | 0 | 0 | 1 |
+| `rust/siparis-wasm` | 7 | 0 | 0 | 0 | 1 |
 | `tooling` | 14 | 0 | 0 | 0 | 0 |

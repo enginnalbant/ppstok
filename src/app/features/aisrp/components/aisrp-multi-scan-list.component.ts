@@ -1,7 +1,7 @@
-import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import {
-  AisrpPlatformService, AisrpQuickStockService, AisrpVisualOrchestratorService,
+  AisrpCameraService, AisrpPlatformService, AisrpQuickStockService, AisrpVisualOrchestratorService,
 } from '../../../core/aisrp/aisrp.barrel';
 import type { DuplicatePolicy } from '../../../models';
 
@@ -14,7 +14,11 @@ import type { DuplicatePolicy } from '../../../models';
 export class AisrpMultiScanListComponent {
   readonly platform = inject(AisrpPlatformService);
   readonly orchestrator = inject(AisrpVisualOrchestratorService);
+  readonly camera = inject(AisrpCameraService);
   private readonly quickStock = inject(AisrpQuickStockService);
+
+  readonly inModal = input(false);
+  readonly closeModal = output<void>();
 
   readonly searchQuery = signal('');
   readonly statusFilter = signal<'all' | 'verified' | 'unresolved'>('all');
@@ -23,9 +27,8 @@ export class AisrpMultiScanListComponent {
   readonly confirmClear = signal(false);
   readonly actionFeedback = signal<{ ok: boolean; text: string } | null>(null);
 
-  readonly visible = computed(() =>
-    this.platform.session().mode === 'sequential' || this.platform.session().items.length > 0
-  );
+  readonly lastSpeedMs = computed(() => this.orchestrator.lastObservation()?.durationMs ?? this.camera.lastInitDurationMs());
+  readonly visible = computed(() => true);
 
   readonly allRows = computed(() =>
     [...this.platform.session().items]

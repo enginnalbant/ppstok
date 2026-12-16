@@ -1,17 +1,16 @@
-import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, inject, input, signal, viewChild } from '@angular/core';
+import { ChangeDetectionStrategy, Component, ElementRef, OnDestroy, computed, effect, inject, input, signal, viewChild } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import {
   AisrpCameraService, AisrpPlatformService, AisrpVisualOrchestratorService,
-  SCAN_REGION_SPECS, type ScanRegionPreset, recordCameraInitMetric
+  SCAN_REGION_SPECS, type CameraScanMode, type ScanRegionPreset, recordCameraInitMetric
 } from '../../../core/aisrp/aisrp.barrel';
 import type { AisrpInputChannel, StokKarti } from '../../../models';
-import { AisrpVisionToolbarComponent } from './aisrp-vision-toolbar.component';
 
 const CAMERA_OWNER_ID = 'aisrp-center';
 
 @Component({
   selector: 'app-aisrp-camera-stage',
-  imports: [MatIconModule, AisrpVisionToolbarComponent],
+  imports: [MatIconModule],
   templateUrl: './aisrp-camera-stage.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush
 })
@@ -24,34 +23,57 @@ export class AisrpCameraStageComponent implements OnDestroy {
   private readonly videoRef = viewChild<ElementRef<HTMLVideoElement>>('scannerVideo');
   readonly hidEnabled = signal(false); readonly manualInput = signal(''); readonly manualMode = signal<'manual' | 'label' | 'qr'>('manual');
   readonly stageMessage = signal<string | null>(null); readonly isBatchReading = signal(false);
-  readonly showGuides = signal(true); readonly expandedViewport = signal(false);
+  readonly showGuides = signal(true); readonly cameraFocusMode = signal(false); readonly showOptics = signal(false);
   readonly focusPoint = signal<{ xPct: number; yPct: number } | null>(null);
+  readonly scanFlashActive = signal(false);
   private focusTimer: ReturnType<typeof setTimeout> | null = null;
+  private flashTimer: ReturnType<typeof setTimeout> | null = null;
+  private lastPulse = 0;
 
+  readonly scanModes: readonly { id: CameraScanMode; label: string }[] = [
+    { id: 'auto_smart', label: 'Akıllı Hibrit' }, { id: 'barcode_fast', label: 'Hızlı Barkod' },
+    { id: 'label_ocr', label: 'Etiket OCR' }, { id: 'deep_ai_inspect', label: 'Derin AI' },
+  ];
   readonly regionPresets: readonly { id: ScanRegionPreset; label: string }[] = [
     { id: 'single_10x3', label: '10×3 cm' }, { id: 'multi_10x6', label: 'Çoklu Alan' }, { id: 'full', label: 'Tam Kare' },
   ];
 
   readonly activeRegionSpec = computed(() => SCAN_REGION_SPECS[this.camera.scanRegionPreset()]);
   readonly hasZoom = computed(() => this.camera.capabilities().zoom.supported);
+  readonly multiCount = computed(() => this.platform.session().items.length);
+  readonly lastSpeedMs = computed(() => this.orchestrator.lastObservation()?.durationMs ?? this.camera.lastInitDurationMs());
   readonly focusLabel = computed(() => {
     const s = this.camera.focusStatus();
-    return s === 'continuous' ? 'AF Sürekli' : s === 'single-shot' ? 'Odaklanıyor' : s === 'manual' ? 'Manuel Odak' : null;
-  });
-  readonly qualityBadge = computed(() => {
-    const q = this.camera.lastQualityReport();
-    return !q ? null : q.isBlurry ? 'Bulanık' : q.isLowContrast ? 'Düşük Kontrast' : 'Net';
+    return s === 'continuous' ? 'AF' : s === 'single-shot' ? 'Odak' : s === 'manual' ? 'Manuel' : null;
   });
 
-  async toggleCamera(): Promise<void> {
-    if (this.camera.isActive()) { this.orchestrator.stopLiveObserver(); this.camera.stop(CAMERA_OWNER_ID); return; }
+  constructor() {
+    effect(() => {
+      const seq = this.orchestrator.scanPulseSeq();
+      if (seq > this.lastPulse) {
+        this.lastPulse = seq;
+        this.scanFlashActive.set(true);
+        if (this.flashTimer) clearTimeout(this.flashTimer);
+        this.flashTimer = setTimeout(() => this.scanFlashActive.set(false), 550);
+      }
+    });
+  }
+
+  async toggleCamera(enterFocus = true): Promise<void> {
+    if (this.camera.isActive()) {
+      this.orchestrator.stopLiveObserver(); this.camera.stop(CAMERA_OWNER_ID);
+      this.cameraFocusMode.set(false); return;
+    }
     const videoEl = this.videoRef()?.nativeElement;
     if (!videoEl) { this.stageMessage.set('Video bileşeni hazırlanamadı.'); return; }
     this.stageMessage.set(null);
+    if (enterFocus) this.cameraFocusMode.set(true);
     const ok = await this.camera.start(CAMERA_OWNER_ID, videoEl, ev => this.orchestrator.handleCameraBarcode(ev));
     if (ok) {
       this.orchestrator.startLiveObserver();
       this.platform.telemetry.update(t => recordCameraInitMetric(t, this.camera.lastInitDurationMs(), 'aisrp-camera'));
+    } else {
+      this.cameraFocusMode.set(false);
     }
   }
 
@@ -61,8 +83,8 @@ export class AisrpCameraStageComponent implements OnDestroy {
 
   setRegionPreset(preset: ScanRegionPreset): void {
     this.camera.scanRegionPreset.set(preset);
-    if (preset === 'single_10x3' && this.platform.session().mode !== 'single') this.platform.setMode('single');
-    if (preset === 'multi_10x6' && this.platform.session().mode !== 'sequential') this.platform.setMode('sequential');
+    if (preset === 'single_10x3' && this.platform.session().mode !== 'single') this.orchestrator.setSessionModeWithRoi('single');
+    if (preset === 'multi_10x6' && this.platform.session().mode !== 'sequential') this.orchestrator.setSessionModeWithRoi('sequential');
   }
 
   async onViewportTap(ev: MouseEvent): Promise<void> {
@@ -81,7 +103,7 @@ export class AisrpCameraStageComponent implements OnDestroy {
 
   confirmVisualCandidate(product: StokKarti): void {
     this.orchestrator.confirmVisualCandidate(product, true);
-    this.stageMessage.set(`${product.productCode} doğrulandı ve kilitlendi.`);
+    this.stageMessage.set(`${product.productCode} doğrulandı.`);
   }
 
   async onDeviceChange(deviceId: string): Promise<void> { await this.camera.switchCamera(deviceId); }
@@ -91,7 +113,7 @@ export class AisrpCameraStageComponent implements OnDestroy {
 
   async captureLabelOcr(): Promise<void> {
     this.stageMessage.set(null);
-    if (!this.camera.isActive()) { this.stageMessage.set('Okuma için önce kamerayı başlatın.'); return; }
+    if (!this.camera.isActive()) { await this.toggleCamera(true); return; }
     const res = await this.orchestrator.observeLiveFrame(undefined, true);
     this.stageMessage.set(res ? res.explanation : 'Kamera karesi hazır değil; lütfen tekrar deneyin.');
   }
@@ -139,6 +161,7 @@ export class AisrpCameraStageComponent implements OnDestroy {
 
   ngOnDestroy(): void {
     if (this.focusTimer) clearTimeout(this.focusTimer);
+    if (this.flashTimer) clearTimeout(this.flashTimer);
     this.orchestrator.stopLiveObserver(); this.camera.stop(CAMERA_OWNER_ID); this.camera.detachHidListener();
   }
 }

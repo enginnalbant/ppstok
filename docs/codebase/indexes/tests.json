@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T14:59:21.719Z",
-    "git_commit": "b7eae15",
+    "generated_at": "2026-12-16T06:52:22.850Z",
+    "git_commit": "dc5811c",
     "mode": "incremental",
-    "duration_ms": 345,
-    "cache_hits": 939,
-    "reparsed_files": 6,
+    "duration_ms": 218,
+    "cache_hits": 946,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
     "total_test_files": 48,
-    "total_test_cases": 239
+    "total_test_cases": 240
   },
   "tested_modules": [
     "core/aisrp",
@@ -236,6 +236,10 @@
         {
           "name": "ffi_text_buffer_and_stats_roundtrip",
           "line": 45
+        },
+        {
+          "name": "ffi_aisrp_vision_and_gtin_kernels",
+          "line": 59
         }
       ],
       "tested_files": [],
@@ -557,19 +561,19 @@
         },
         {
           "name": "computeAuthoritativeStockSummary aggregates multi-location StockItem balances with legacy fallback",
-          "line": 45
+          "line": 55
         },
         {
           "name": "getReconciledLastTransactions deduplicates ledger + legacy movements and returns latest 3",
-          "line": 69
+          "line": 79
         },
         {
           "name": "buildAtomicQuickReceiptOps generates full atomic commit (receipt, stok, stockItem, ledger, movement, event, outbox) & guards available stock",
-          "line": 89
+          "line": 99
         },
         {
           "name": "Central ScanLifecycleState, atomic attemptId stale rejection & anti-clone helpers",
-          "line": 125
+          "line": 135
         }
       ],
       "tested_files": [

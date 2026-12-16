@@ -2,16 +2,44 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-15T14:59:21.719Z",
-    "git_commit": "b7eae15",
+    "generated_at": "2026-12-16T06:52:22.850Z",
+    "git_commit": "dc5811c",
     "mode": "incremental",
-    "duration_ms": 345,
-    "cache_hits": 939,
-    "reparsed_files": 6,
+    "duration_ms": 218,
+    "cache_hits": 946,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "architecture_note": "Client-side Angular SPA with Firebase Cloud Firestore and local Rust/WASM engine; no custom HTTP backend server.",
   "wasm_exports": [
+    {
+      "symbol": "wasm_analyze_image_quality",
+      "file": "rust/crates/siparis-wasm/src/ffi_aisrp.rs",
+      "start_line": 43,
+      "end_line": 74,
+      "signature": "pub unsafe extern \"C\" fn wasm_analyze_image_quality( rgba_ptr: *const u8, width: usize, height: usize, out_ptr: *mut f64, ) -> u32"
+    },
+    {
+      "symbol": "wasm_enhance_rgba_frame",
+      "file": "rust/crates/siparis-wasm/src/ffi_aisrp.rs",
+      "start_line": 81,
+      "end_line": 128,
+      "signature": "pub unsafe extern \"C\" fn wasm_enhance_rgba_frame( rgba_ptr: *mut u8, width: usize, height: usize, mode: u32, ) -> u32"
+    },
+    {
+      "symbol": "wasm_compute_otsu_threshold",
+      "file": "rust/crates/siparis-wasm/src/ffi_aisrp.rs",
+      "start_line": 135,
+      "end_line": 162,
+      "signature": "pub unsafe extern \"C\" fn wasm_compute_otsu_threshold(rgba_ptr: *const u8, pixel_count: usize) -> u32"
+    },
+    {
+      "symbol": "wasm_validate_gtin_checksum",
+      "file": "rust/crates/siparis-wasm/src/ffi_aisrp.rs",
+      "start_line": 169,
+      "end_line": 184,
+      "signature": "pub unsafe extern \"C\" fn wasm_validate_gtin_checksum(digits_ptr: *const u8, len: usize) -> u32"
+    },
     {
       "symbol": "wasm_compute_batch_financials",
       "file": "rust/crates/siparis-wasm/src/ffi_analytics.rs",
@@ -197,106 +225,106 @@
     {
       "symbol": "wasm_alloc",
       "file": "rust/crates/siparis-wasm/src/lib.rs",
-      "start_line": 19,
-      "end_line": 26,
+      "start_line": 21,
+      "end_line": 28,
       "signature": "pub extern \"C\" fn wasm_alloc(len: usize) -> *mut u8"
     },
     {
       "symbol": "wasm_dealloc",
       "file": "rust/crates/siparis-wasm/src/lib.rs",
-      "start_line": 33,
-      "end_line": 41,
+      "start_line": 35,
+      "end_line": 43,
       "signature": "pub unsafe extern \"C\" fn wasm_dealloc(ptr: *mut u8, len: usize)"
     },
     {
       "symbol": "wasm_convert_to_try",
       "file": "rust/crates/siparis-wasm/src/lib.rs",
-      "start_line": 44,
-      "end_line": 46,
+      "start_line": 46,
+      "end_line": 48,
       "signature": "pub extern \"C\" fn wasm_convert_to_try(amount: f64, currency_code: u32) -> f64"
     },
     {
       "symbol": "wasm_parse_safe_number",
       "file": "rust/crates/siparis-wasm/src/lib.rs",
-      "start_line": 51,
-      "end_line": 60,
+      "start_line": 53,
+      "end_line": 62,
       "signature": "pub unsafe extern \"C\" fn wasm_parse_safe_number(ptr: *const u8, len: usize, fallback: f64) -> f64"
     },
     {
       "symbol": "wasm_compute_item_net_payable",
       "file": "rust/crates/siparis-wasm/src/lib.rs",
-      "start_line": 63,
-      "end_line": 82,
+      "start_line": 65,
+      "end_line": 84,
       "signature": "pub extern \"C\" fn wasm_compute_item_net_payable( quantity: f64, unit_price: f64, discount_rate: f64, vat_rate: f64, vat_including: u32, tevkifat_num: f64, tevkifat_den: f64, ) -> f"
     },
     {
       "symbol": "wasm_compute_item_total_with_vat",
       "file": "rust/crates/siparis-wasm/src/lib.rs",
-      "start_line": 85,
-      "end_line": 102,
+      "start_line": 87,
+      "end_line": 104,
       "signature": "pub extern \"C\" fn wasm_compute_item_total_with_vat( quantity: f64, unit_price: f64, discount_rate: f64, vat_rate: f64, vat_including: u32, ) -> f64"
     },
     {
       "symbol": "wasm_inventory_valuation",
       "file": "rust/crates/siparis-wasm/src/lib.rs",
-      "start_line": 107,
-      "end_line": 118,
+      "start_line": 109,
+      "end_line": 120,
       "signature": "pub unsafe extern \"C\" fn wasm_inventory_valuation( qty_ptr: *const f64, price_ptr: *const f64, len: usize, ) -> f64"
     },
     {
       "symbol": "wasm_forecast_month",
       "file": "rust/crates/siparis-wasm/src/lib.rs",
-      "start_line": 121,
-      "end_line": 133,
+      "start_line": 123,
+      "end_line": 135,
       "signature": "pub extern \"C\" fn wasm_forecast_month(m0: f64, m1: f64, m2: f64, step: u32) -> f64"
     },
     {
       "symbol": "wasm_compute_otif_score",
       "file": "rust/crates/siparis-wasm/src/lib.rs",
-      "start_line": 136,
-      "end_line": 143,
+      "start_line": 138,
+      "end_line": 145,
       "signature": "pub extern \"C\" fn wasm_compute_otif_score( on_time: u32, in_full: u32, total_deliveries: u32, total_items: u32, ) -> u32"
     },
     {
       "symbol": "wasm_compute_avg_delay",
       "file": "rust/crates/siparis-wasm/src/lib.rs",
-      "start_line": 146,
-      "end_line": 156,
+      "start_line": 148,
+      "end_line": 158,
       "signature": "pub extern \"C\" fn wasm_compute_avg_delay( delayed_days_sum: i32, total_deliveries: u32, on_time_deliveries: u32, ) -> i32"
     },
     {
       "symbol": "wasm_compute_vendor_grade",
       "file": "rust/crates/siparis-wasm/src/lib.rs",
-      "start_line": 159,
-      "end_line": 161,
+      "start_line": 161,
+      "end_line": 163,
       "signature": "pub extern \"C\" fn wasm_compute_vendor_grade(otif_score: u32) -> u32"
     },
     {
       "symbol": "wasm_score_turkish_match",
       "file": "rust/crates/siparis-wasm/src/lib.rs",
-      "start_line": 166,
-      "end_line": 181,
+      "start_line": 168,
+      "end_line": 183,
       "signature": "pub unsafe extern \"C\" fn wasm_score_turkish_match( haystack_ptr: *const u8, haystack_len: usize, query_ptr: *const u8, query_len: usize, ) -> u32"
     },
     {
       "symbol": "wasm_compute_running_balances",
       "file": "rust/crates/siparis-wasm/src/lib.rs",
-      "start_line": 186,
-      "end_line": 209,
+      "start_line": 188,
+      "end_line": 211,
       "signature": "pub unsafe extern \"C\" fn wasm_compute_running_balances( amounts_ptr: *const f64, dirs_ptr: *const u8, out_balances_ptr: *mut f64, out_summary_ptr: *mut f64, len: usize, ) -> u32"
     },
     {
       "symbol": "wasm_mutabakat_diff",
       "file": "rust/crates/siparis-wasm/src/lib.rs",
-      "start_line": 212,
-      "end_line": 214,
+      "start_line": 214,
+      "end_line": 216,
       "signature": "pub extern \"C\" fn wasm_mutabakat_diff(our_balance: f64, supplier_balance: f64) -> f64"
     },
     {
       "symbol": "wasm_is_mutabakat_matched",
       "file": "rust/crates/siparis-wasm/src/lib.rs",
-      "start_line": 217,
-      "end_line": 222,
+      "start_line": 219,
+      "end_line": 224,
       "signature": "pub extern \"C\" fn wasm_is_mutabakat_matched(our_balance: f64, supplier_balance: f64) -> u32"
     }
   ],

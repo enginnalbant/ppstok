@@ -58,10 +58,11 @@
 | `rust/crates/siparis-domain/src/tests_extended.rs` | 107 |  |
 | `rust/crates/siparis-domain/src/text_tools.rs` | 177 | `TextStats`, `MODE_UPPERCASE`, `MODE_LOWERCASE`, `MODE_TITLECASE`, `MODE_TRIM_LINES`, `MODE_SORT_LINES`, `MODE_REVERSE`, `MODE_SLUGIFY` |
 | `rust/crates/siparis-domain/src/vendor_kpi.rs` | 117 | `VendorPortfolioSummary`, `compute_otif_score`, `compute_avg_delay`, `classify_vendor_grade`, `compute_vendor_portfolio_summary` |
+| `rust/crates/siparis-wasm/src/ffi_aisrp.rs` | 185 | `wasm_analyze_image_quality`, `wasm_enhance_rgba_frame`, `wasm_compute_otsu_threshold`, `wasm_validate_gtin_checksum` |
 | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | 221 | `wasm_compute_batch_financials`, `wasm_compute_fulfillment_pct`, `wasm_classify_order_status`, `wasm_compute_aggregate_fulfillment_ratio`, `wasm_compute_trend_heights`, `wasm_compute_recommended_reorder_qty`, `wasm_compute_auto_reorder_batch`, `wasm_compute_cari_reporting_summary` |
 | `rust/crates/siparis-wasm/src/ffi_intelligence.rs` | 73 | `wasm_pi_result_ptr`, `wasm_pi_result_len`, `wasm_pi_analyze_product`, `wasm_pi_classify_product`, `wasm_pi_run_evaluation` |
 | `rust/crates/siparis-wasm/src/ffi_text.rs` | 131 | `wasm_result_ptr`, `wasm_result_len`, `wasm_clean_turkish_mojibake`, `wasm_normalize_turkish`, `wasm_turkish_text_transform`, `wasm_compute_text_stats`, `wasm_cari_abbreviation`, `wasm_classify_shipment_status` |
-| `rust/crates/siparis-wasm/src/lib.rs` | 223 | `wasm_alloc`, `wasm_dealloc`, `wasm_convert_to_try`, `wasm_parse_safe_number`, `wasm_compute_item_net_payable`, `wasm_compute_item_total_with_vat`, `wasm_inventory_valuation`, `wasm_forecast_month` |
-| `rust/crates/siparis-wasm/src/tests.rs` | 57 |  |
+| `rust/crates/siparis-wasm/src/lib.rs` | 225 | `wasm_alloc`, `wasm_dealloc`, `wasm_convert_to_try`, `wasm_parse_safe_number`, `wasm_compute_item_net_payable`, `wasm_compute_item_total_with_vat`, `wasm_inventory_valuation`, `wasm_forecast_month` |
+| `rust/crates/siparis-wasm/src/tests.rs` | 85 |  |
 
 See [RUST_INTEGRATION.md](./graphs/RUST_INTEGRATION.md).

@@ -6,6 +6,7 @@
  * - 90/180/270-degree rotation for angled/sideways labels
  */
 import { toGrayscaleBuffer, type RgbaFrame } from './image-quality.utils';
+import { wasmComputeOtsuThreshold } from '../../wasm/wasm-aisrp';
 
 export type OcrPreprocessFilter = 'auto_otsu' | 'sharpen_contrast' | 'inverted_otsu';
 
@@ -63,7 +64,7 @@ export function sharpenGrayscale(gray: Uint8Array, width: number, height: number
 export function preprocessFrameForOcr(frame: RgbaFrame, filter: OcrPreprocessFilter = 'auto_otsu'): ProcessedOcrFrame {
   const { width, height } = frame;
   const sharp = sharpenGrayscale(toGrayscaleBuffer(frame), width, height, 0.7);
-  const threshold = computeOtsuThreshold(sharp);
+  const threshold = wasmComputeOtsuThreshold(frame.data, width * height) ?? computeOtsuThreshold(sharp);
   let darkCount = 0;
   for (let i = 0; i < sharp.length; i++) if (sharp[i] <= threshold) darkCount++;
   const mostlyDark = darkCount > sharp.length * 0.62;

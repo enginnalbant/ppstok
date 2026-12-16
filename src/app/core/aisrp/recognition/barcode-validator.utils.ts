@@ -1,4 +1,5 @@
 import type { BarcodeSymbology, BarcodeValidationResult } from '../../../models';
+import { wasmValidateGtinChecksum } from '../../wasm/wasm-aisrp';
 import { isGs1ElementString, parseGs1ElementString } from './gs1-parser.utils';
 
 const HINT_MAP: Record<string, BarcodeSymbology> = {
@@ -29,6 +30,8 @@ export function computeGtinCheckDigit(payloadDigits: string): number {
 
 export function validateGtinCheckDigit(code: string): boolean {
   if (!/^(?:\d{8}|\d{12}|\d{13}|\d{14})$/.test(code)) return false;
+  const wasmOk = wasmValidateGtinChecksum(code);
+  if (wasmOk !== null) return wasmOk;
   return code.charCodeAt(code.length - 1) - 48 === computeGtinCheckDigit(code.slice(0, -1));
 }
 

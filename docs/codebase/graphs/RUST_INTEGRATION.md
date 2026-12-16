@@ -29,7 +29,7 @@ flowchart LR
   Consumers["Domain, Import/Export, Cari, Purchasing, Inventory, Tools"]
   WasmCrate --> Domain
   CliCrate --> Domain
-  WasmCrate -->|"cargo build -p siparis-wasm (41 exports)"| WasmBin
+  WasmCrate -->|"cargo build -p siparis-wasm (45 exports)"| WasmBin
   CliCrate -->|"cargo build -p siparis-cli --release"| CliBin
   Init -->|"async fetch + instantiate"| Bridges
   Bridges --> WasmBin
