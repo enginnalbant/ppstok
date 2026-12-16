@@ -1,5 +1,6 @@
-import { Injectable, signal } from '@angular/core';
+import { Injectable, computed, signal } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import { filterActiveInventoryScope, resolveActiveInventoryScopeId } from '../domain/inventory-scope.utils';
 import type {
   InventoryCounter,
   InventoryDomainEvent,
@@ -44,16 +45,25 @@ export class InventoryDbService {
   readonly partCategories = signal<PartCategory[]>([]);
   readonly warehouses = signal<Warehouse[]>([]);
   readonly stockLocations = signal<StockLocation[]>([]);
-  readonly stockItems = signal<StockItem[]>([]);
+  readonly rawStockItems = signal<StockItem[]>([]);
   readonly supplierParts = signal<SupplierPart[]>([]);
   readonly purchaseQuotations = signal<PurchaseQuotationComparison[]>([]);
-  readonly inventoryLedger = signal<InventoryLedgerEntry[]>([]);
-  readonly inventoryEvents = signal<InventoryDomainEvent[]>([]);
+  readonly rawInventoryLedger = signal<InventoryLedgerEntry[]>([]);
+  readonly rawInventoryEvents = signal<InventoryDomainEvent[]>([]);
   readonly inventorySettingsList = signal<InventorySettings[]>([]);
-  readonly stockReceipts = signal<StockReceipt[]>([]);
+  readonly rawStockReceipts = signal<StockReceipt[]>([]);
   readonly inventoryCounters = signal<InventoryCounter[]>([]);
   readonly isConnected = signal<boolean>(true);
   readonly lastSyncError = signal<string | null>(null);
+
+  /** Authoritative active inventory scope ID (idempotent, never unscoped). */
+  readonly activeInventoryScopeId = computed(() => resolveActiveInventoryScopeId(this.inventorySettingsList()));
+
+  /** Strictly active-scope operational inventory views (legacy records are never exposed here). */
+  readonly stockItems = computed(() => filterActiveInventoryScope(this.rawStockItems(), this.activeInventoryScopeId()));
+  readonly inventoryLedger = computed(() => filterActiveInventoryScope(this.rawInventoryLedger(), this.activeInventoryScopeId()));
+  readonly inventoryEvents = computed(() => filterActiveInventoryScope(this.rawInventoryEvents(), this.activeInventoryScopeId()));
+  readonly stockReceipts = computed(() => filterActiveInventoryScope(this.rawStockReceipts(), this.activeInventoryScopeId()));
 
   private unsubscribers: (() => void)[] = [];
   private initialized = false;
@@ -79,13 +89,13 @@ export class InventoryDbService {
     bind('partCategories', this.subjects.partCategories, this.partCategories);
     bind('warehouses', this.subjects.warehouses, this.warehouses);
     bind('stockLocations', this.subjects.stockLocations, this.stockLocations);
-    bind('stockItems', this.subjects.stockItems, this.stockItems);
+    bind('stockItems', this.subjects.stockItems, this.rawStockItems);
     bind('supplierParts', this.subjects.supplierParts, this.supplierParts);
     bind('purchaseQuotations', this.subjects.purchaseQuotations, this.purchaseQuotations);
-    bind('inventoryLedger', this.subjects.inventoryLedger, this.inventoryLedger);
-    bind('inventoryEvents', this.subjects.inventoryEvents, this.inventoryEvents);
+    bind('inventoryLedger', this.subjects.inventoryLedger, this.rawInventoryLedger);
+    bind('inventoryEvents', this.subjects.inventoryEvents, this.rawInventoryEvents);
     bind('inventorySettings', this.subjects.inventorySettings, this.inventorySettingsList);
-    bind('stockReceipts', this.subjects.stockReceipts, this.stockReceipts);
+    bind('stockReceipts', this.subjects.stockReceipts, this.rawStockReceipts);
     bind('inventoryCounters', this.subjects.inventoryCounters, this.inventoryCounters);
   }
 

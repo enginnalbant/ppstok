@@ -1,4 +1,5 @@
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import { DEFAULT_ACTIVE_INVENTORY_SCOPE_ID } from '../../../core/domain/inventory-scope.utils';
 import type { StokKarti } from '../../../models';
 
 export function createStokForm() {
@@ -72,7 +73,8 @@ export function buildStokFromForm(
     tags: tags.length > 0 ? tags : undefined,
     catalogOnly: false,
     enteredViaCamera: true,
-    activatedAt: existing?.activatedAt || new Date().toISOString()
+    activatedAt: existing?.activatedAt || new Date().toISOString(),
+    inventoryScopeId: existing?.inventoryScopeId || DEFAULT_ACTIVE_INVENTORY_SCOPE_ID
   };
 }
 

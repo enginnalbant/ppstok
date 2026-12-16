@@ -1,4 +1,4 @@
-const CACHE_NAME = 'ppstok-shell-v1';
+const CACHE_NAME = 'ppstok-shell-v2-scope-camera-2026';
 const APP_SHELL = ['/', '/index.html', '/manifest.webmanifest', '/assets/icons/icon-192.svg', '/assets/icons/icon-512.svg'];
 
 self.addEventListener('install', (event) => {

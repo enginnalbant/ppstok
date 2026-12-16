@@ -35,6 +35,8 @@ export interface StokKarti {
   enteredViaCamera?: boolean;
   /** ISO timestamp when this stock card was activated into live inventory. */
   activatedAt?: string;
+  /** Explicit active inventory scope ID (separates fresh camera inventory from untouched legacy stock). */
+  inventoryScopeId?: string;
 }
 
 export type StokHareketiType = 'Giriş' | 'Çıkış' | 'Transfer' | 'Fire/Hurda' | 'İade' | 'Düzeltme';
@@ -58,6 +60,7 @@ export interface StokHareketi {
   unit?: string;
   lineIndex?: number;
   status?: 'COMPLETED' | 'REVERSED';
+  inventoryScopeId?: string;
 }
 
 export interface StockReceiptLine {
@@ -98,6 +101,7 @@ export interface StockReceipt {
   lines: StockReceiptLine[];
   createdAt: string;
   createdBy: string;
+  inventoryScopeId?: string;
 }
 
 export interface InventoryCounter {

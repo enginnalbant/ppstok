@@ -64,6 +64,8 @@ export interface StockItem {
   unitCost?: number;
   barcode?: string;
   updatedAt: string;
+  /** Explicit inventory scope membership ID. */
+  inventoryScopeId?: string;
   trackingExtension?: {
     batch?: string;
     serial?: string;
@@ -152,4 +154,5 @@ export interface InventoryLedgerEntry {
   documentRef?: string;
   reason?: string;
   unitCost?: number;
+  inventoryScopeId?: string;
 }

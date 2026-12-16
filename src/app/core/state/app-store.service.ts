@@ -5,7 +5,7 @@ import { InventoryDbService } from '../database/inventory-db.service';
 import { migrateLocalDataToFirestore } from '../database/local-migration.utils';
 import { computeEnrichedStocks } from '../domain/stock-enrichment.utils';
 import { getCariAbbreviationFromList } from '../domain/order-summary.utils';
-import { isLiveVisibleStockCard } from '../aisrp/catalog-knowledge/reference-catalog.utils';
+import { filterActiveInventoryScope } from '../domain/inventory-scope.utils';
 import {
   Bookmark,
   CalendarEvent,
@@ -40,23 +40,25 @@ export class AppStoreService {
   readonly db = inject(Db);
   readonly invDb = inject(InventoryDbService);
   readonly collectionErrors = this.db.collectionErrors.asReadonly();
+  readonly activeInventoryScopeId = this.invDb.activeInventoryScopeId;
   private subscriptions: Subscription[] = [];
   private initialized = false;
 
   readonly cariler = signal<Cari[]>([]);
   readonly siparisler = signal<Siparis[]>([]);
-  /** Raw Firestore `stoklar` collection including archived/catalog-only reference records. */
+  /** Raw Firestore `stoklar` & `stokHareketleri` (read-only audit reference; untouched by cutover). */
   readonly allFirestoreStokKartlari = signal<StokKarti[]>([]);
-  /** When true, only camera-entered / explicitly activated stock cards appear on the Stock Page. */
-  readonly catalogVaultMode = signal<boolean>(true);
-  /** Active live stock cards displayed in Inventory pages, KPIs, and Stock Tables. */
+  readonly allFirestoreStokHareketleri = signal<StokHareketi[]>([]);
+  /** Active operational stock cards & movements strictly isolated to activeInventoryScopeId. */
   readonly stokKartlari = computed<StokKarti[]>(() =>
-    this.allFirestoreStokKartlari().filter(c => isLiveVisibleStockCard(c, this.catalogVaultMode()))
+    filterActiveInventoryScope(this.allFirestoreStokKartlari(), this.activeInventoryScopeId())
+  );
+  readonly stokHareketleri = computed<StokHareketi[]>(() =>
+    filterActiveInventoryScope(this.allFirestoreStokHareketleri(), this.activeInventoryScopeId())
   );
   readonly plannedOrders = signal<PlannedOrder[]>([]);
   readonly requisitions = signal<Requisition[]>([]);
   readonly requisitionLists = signal<RequisitionList[]>([]);
-  readonly stokHareketleri = signal<StokHareketi[]>([]);
   readonly cariMovements = signal<CariMovement[]>([]);
   readonly mutabakatRecords = signal<MutabakatRecord[]>([]);
   readonly subcontractingWorks = signal<SubcontractingWork[]>([]);
@@ -89,7 +91,7 @@ export class AppStoreService {
       this.db.getFasonIsler().subscribe(data => this.subcontractingWorks.set(data)),
       this.db.getCariFasonFiyatlar().subscribe(data => this.cariFasonFiyatlar.set(data)),
       this.db.getMutabakatlar().subscribe(data => this.mutabakatRecords.set(data)),
-      this.db.getStokHareketleri().subscribe(data => this.stokHareketleri.set(data)),
+      this.db.getStokHareketleri().subscribe(data => this.allFirestoreStokHareketleri.set(data)),
       this.db.getStokSayimRaporlar().subscribe(data => this.stokSayimRaporlar.set(data)),
       this.db.getJobShipments().subscribe(data => this.jobShipments.set(data)),
       this.db.getSablonlar().subscribe(data => this.responseTemplates.set(data)),

@@ -90,18 +90,16 @@ export class AisrpReferenceCatalogService {
     }
   }
 
-  /** Packages & archives all legacy Firestore stocks into catalogOnly DB vault + IndexedDB index. */
+  /** Non-destructively indexes existing records into local IndexedDB without modifying any legacy Firestore stock rows. */
   async archiveLegacyStocksToDatabaseVault(): Promise<{ archivedCount: number; indexedCount: number }> {
     if (this.isArchiving()) return { archivedCount: 0, indexedCount: this.totalGuideCount() };
     this.isArchiving.set(true);
     this.archiveStatus.set(null);
     try {
-      const batch = buildVaultArchiveBatch(this.store.allFirestoreStokKartlari());
-      if (batch.length > 0) await this.store.db.saveStoklar(batch);
       const guide = this.recognitionCatalog();
       await this.syncGuideToIndexedDb(guide);
-      this.archiveStatus.set(`${batch.length} eski stok DB kataloğuna paketlendi · ${guide.length} ürün AI/OCR rehberinde indekslendi.`);
-      return { archivedCount: batch.length, indexedCount: guide.length };
+      this.archiveStatus.set(`Eski stok kayıtları değiştirilmeden korundu · ${guide.length} referans kayıt yerel indekste hazır.`);
+      return { archivedCount: 0, indexedCount: guide.length };
     } finally {
       this.isArchiving.set(false);
     }

@@ -32,6 +32,7 @@ export interface InventoryDomainEvent {
   actor: string;
   severity: 'info' | 'warning' | 'critical' | 'success';
   payload?: Record<string, string | number | boolean | null>;
+  inventoryScopeId?: string;
 }
 
 export type DashboardWidgetId =
@@ -69,6 +70,8 @@ export interface InventorySettings {
   defaultActor: string;
   duplicateWindowMs?: number; // Default 1500ms, range 0..10000
   duplicatePolicy?: DuplicateScanPolicy; // Default 'ignore'
+  /** Persistent active inventory scope ID for clean camera-based cutover. */
+  activeInventoryScopeId?: string;
   dashboardWidgets: DashboardWidgetConfig[];
 }
 
