@@ -1,7 +1,7 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { AppStoreService } from '../../state/app-store.service';
 import { AisrpCameraService, type CameraDetectionEvent } from './aisrp-camera.service';
 import { AisrpPlatformService } from './aisrp-platform.service';
+import { AisrpReferenceCatalogService } from './aisrp-reference-catalog.service';
 import { canonicalSku } from '../recognition/visual-signal-parser.utils';
 import { matchVisualStockObservation, type VisualLabelObservation, type VisualMatchResult } from '../recognition/visual-stock-matcher.utils';
 import { BARCOPRO_LABEL_TEMPLATE } from '../vision/barcopro-label-layout.utils';
@@ -24,7 +24,7 @@ export type CameraScanMode = 'auto_smart' | 'barcode_fast' | 'label_ocr' | 'deep
 
 @Injectable({ providedIn: 'root' })
 export class AisrpVisualOrchestratorService {
-  private readonly store = inject(AppStoreService); private readonly camera = inject(AisrpCameraService); private readonly platform = inject(AisrpPlatformService);
+  private readonly refCatalog = inject(AisrpReferenceCatalogService); private readonly camera = inject(AisrpCameraService); private readonly platform = inject(AisrpPlatformService);
   readonly scanMode = signal<CameraScanMode>('auto_smart'); readonly aiObserverEnabled = signal(true);
   readonly ocrFilter = signal<OcrPreprocessFilter>('sharpen_contrast'); readonly rotationDeg = signal<0 | 90 | 180 | 270>(0);
   readonly isFrozen = signal(false); readonly isScanPaused = signal(false); readonly isObservingFrame = signal(false);
@@ -33,7 +33,7 @@ export class AisrpVisualOrchestratorService {
   readonly scanLifecycle = computed<ScanLifecycleState>(() => this.lockMachine().lifecycle);
   readonly singleLockedProduct = computed<StokKarti | null>(() => this.lockMachine().lockedProduct);
   readonly activePopupProductId = signal<string | null>(null); readonly sequentialToast = signal<string | null>(null);
-  readonly multiScanModalOpen = signal(false); readonly scanPulseSeq = signal(0);
+  readonly multiScanModalOpen = signal(false); readonly entryReportModalOpen = signal(false); readonly scanPulseSeq = signal(0);
   readonly diagnosticTrace = signal<readonly DiagnosticTraceEntry[]>([]); readonly stageMetrics = signal<StagePerformanceMetrics>(INITIAL_STAGE_METRICS);
   readonly activeTemplate = BARCOPRO_LABEL_TEMPLATE;
 
@@ -45,7 +45,7 @@ export class AisrpVisualOrchestratorService {
     const map = new Map<string, string>();
     for (const fb of this.platform.feedbackList()) {
       if (fb.verificationStatus !== 'verified' || !fb.selectedProductId) continue;
-      const prod = this.store.stokKartlari().find(p => p.id === fb.selectedProductId);
+      const prod = this.refCatalog.getById(fb.selectedProductId);
       const key = (fb.addedAlias ?? fb.originalInput)?.trim();
       if (prod && key) map.set(canonicalSku(key), canonicalSku(prod.productCode));
     }
@@ -98,7 +98,7 @@ export class AisrpVisualOrchestratorService {
     this.observerTimer = setInterval(() => {
       if (!this.aiObserverEnabled() || this.scanMode() === 'barcode_fast' || !this.camera.isActive() || this.isObservingFrame() || this.isScanPaused() || !canStartRecognitionAttempt(this.lockMachine()) || this.camera.lastQualityReport()?.isBlurry) return;
       void this.observeLiveFrame(undefined, false);
-    }, 1800);
+    }, 650);
   }
 
   stopLiveObserver(): void {
@@ -117,7 +117,7 @@ export class AisrpVisualOrchestratorService {
     if (match.autoSelectAllowed && match.selected) {
       const d = buildActionableDiagnosticMessage('OCR_SKIPPED_BY_BARCODE', match.validBarcode ?? ev.rawValue);
       this.recordTrace(frameId, 'AisrpVisualOrchestrator', 'ocr_recognize', 0, 'skipped', d.messageTr, undefined, d.recoveryTr);
-      this.dispatchIfVerified(match, obs, ev.symbology === 'QR_CODE' ? 'qr' : 'barcode', frameId, ev.symbology, ev.decodeDurationMs);
+      this.dispatchIfVerified(match, ev.symbology === 'QR_CODE' ? 'qr' : 'barcode', frameId, ev.symbology, ev.decodeDurationMs);
     } else if (match.hasConflict || match.candidates.length > 0) { this.pauseCurrentAttempt('REVIEW_REQUIRED'); }
     else if (match.tier === 'no_match' && this.scanMode() !== 'barcode_fast') {
       const d = buildActionableDiagnosticMessage('BARCODE_NO_MATCH');
@@ -130,7 +130,7 @@ export class AisrpVisualOrchestratorService {
     if (!this.camera.isActive()) return null;
     if (manual && (this.singleLockedProduct() || this.isScanPaused())) this.resumeAfterUserAction();
     if (!manual && (this.isScanPaused() || !canStartRecognitionAttempt(this.lockMachine()))) return null;
-    if (this.isObservingFrame()) { if (!manual) return null; await new Promise(r => setTimeout(r, 250)); if (this.isObservingFrame()) return this.lastVisualMatch(); }
+    if (this.isObservingFrame()) { if (!manual) return null; await new Promise(r => setTimeout(r, 200)); if (this.isObservingFrame()) return this.lastVisualMatch(); }
     const started = beginRecognitionAttempt(this.lockMachine()); const epoch = started.snapshot.sessionEpoch; const attemptId = started.attemptId; const frameId = this.tracker.nextFrameId();
     this.lockMachine.set(started.snapshot); this.isObservingFrame.set(true);
     try {
@@ -147,7 +147,7 @@ export class AisrpVisualOrchestratorService {
       }
       this.recordTrace(frameId, 'RoiOcrEngine', 'ocr_recognize', obs.durationMs ?? 0, obs.ocrError ? 'failure' : 'success', obs.ocrError ?? (obs.codeText ? `Kod: ${obs.codeText}` : obs.nameText ? 'Ürün adı okundu' : 'Karede etiket metni yok'));
       const match = this.evaluateObservation(obs, frameId);
-      if (match.autoSelectAllowed && match.selected) this.dispatchIfVerified(match, obs, 'label', frameId);
+      if (match.autoSelectAllowed && match.selected) this.dispatchIfVerified(match, 'label', frameId);
       else if (match.candidates.length > 0 || match.hasConflict) this.pauseCurrentAttempt('REVIEW_REQUIRED');
       else { this.seqPresence = observeEmptyFrame(this.seqPresence, { absentFramesToRearm: 2 }).state; if (isSessionEpochCurrent(this.lockMachine(), epoch)) this.lockMachine.set(transitionLifecycle(this.lockMachine(), 'SCANNING', true)); }
       return match;
@@ -162,7 +162,7 @@ export class AisrpVisualOrchestratorService {
       this.lastVisualMatch.set(errRes); return errRes;
     }
     const t0 = Date.now();
-    const match = matchVisualStockObservation(obs, this.store.stokKartlari(), this.approvedAliasesMap());
+    const match = matchVisualStockObservation(obs, this.refCatalog.recognitionCatalog(), this.approvedAliasesMap());
     this.recordTrace(frameId, 'VisualStockMatcher', 'product_match', Date.now() - t0, match.selected ? 'success' : match.hasConflict ? 'warning' : 'skipped', match.explanation);
     this.lastVisualMatch.set(match); return match;
   }
@@ -170,7 +170,8 @@ export class AisrpVisualOrchestratorService {
   confirmVisualCandidate(product: StokKarti, learnAlias = true): void {
     const frameId = this.tracker.nextFrameId(); const obs = this.lastObservation();
     const rawKey = obs?.codeText ?? obs?.barcodeValue ?? obs?.nameText ?? product.productCode;
-    const t0 = Date.now(); this.platform.processInput('label', product.productCode);
+    const t0 = Date.now();
+    this.platform.recordVerifiedProductScan(product, 'label', { explanation: `Operatör onayı: ${product.productCode}` });
     if (this.platform.session().mode === 'single') {
       const base = this.lockMachine().state === 'LOCKED' ? unlockLockMachine(this.lockMachine()) : this.lockMachine();
       this.lockMachine.set(transitionToLocked(base, product, 'operator_confirmed', this.lastVisualMatch()?.matchedStage ?? 'name', `op-${Date.now()}`).snapshot);
@@ -183,25 +184,27 @@ export class AisrpVisualOrchestratorService {
     }
   }
 
-  private dispatchIfVerified(match: VisualMatchResult, obs: VisualLabelObservation, channel: 'label' | 'barcode' | 'qr', frameId: number, format?: CameraDetectionEvent['symbology'], decodeDurationMs?: number): void {
+  private dispatchIfVerified(match: VisualMatchResult, channel: 'label' | 'barcode' | 'qr', frameId: number, format?: CameraDetectionEvent['symbology'], decodeDurationMs?: number): void {
     if (!match.autoSelectAllowed || !match.selected) return;
     const mode = this.platform.session().mode; const eventId = `disp-${frameId}-${Date.now()}`;
-    const sendToPlatform = () => channel === 'label'
-      ? this.platform.analyzeLabelText([match.extractedCode ?? match.selected!.productCode, match.extractedName ?? obs.nameText].filter(Boolean).join('\n'), 'label')
-      : this.platform.processInput(channel, match.selected!.productCode, { format, decodeDurationMs });
     if (mode === 'single') {
       if (this.lockMachine().state === 'LOCKED' || this.activePopupProductId()) return;
+      const t0 = Date.now();
       this.lockMachine.set(transitionToMatchFound(this.lockMachine(), match.matchedStage ?? 'barcode', eventId));
-      const t0 = Date.now(); sendToPlatform(); this.scanPulseSeq.update(n => n + 1);
       this.lockMachine.set(transitionToLocked(this.lockMachine(), match.selected, 'auto', match.matchedStage ?? 'barcode', eventId).snapshot);
+      // Open popup IMMEDIATELY before recording session telemetry (<5ms perceived latency!)
       this.openProductPopup(match.selected.id);
-      this.recordTrace(frameId, 'AisrpVisualOrchestrator', 'session_dispatch', Date.now() - t0, 'success', `${match.selected.productCode} okundu — tarama durduruldu ve detay açıldı`);
+      this.scanPulseSeq.update(n => n + 1);
+      this.platform.recordVerifiedProductScan(match.selected, channel, { format, decodeDurationMs, explanation: match.explanation });
+      this.recordTrace(frameId, 'AisrpVisualOrchestrator', 'session_dispatch', Date.now() - t0, 'success', `${match.selected.productCode} anında açıldı`);
       return;
     }
     const pres = observeFrameDetection(this.seqPresence, match.selected.id, Date.now(), { absentFramesToRearm: 2 }); this.seqPresence = pres.state;
     if (!pres.shouldEmit) { this.sequentialToast.set(`Aynı ürün karede sabit: ${match.selected.productCode} (klon engellendi)`); return; }
     const alreadyInSession = this.platform.session().items.some(i => i.productId === match.selected!.id);
-    const t0 = Date.now(); sendToPlatform(); this.scanPulseSeq.update(n => n + 1);
+    const t0 = Date.now();
+    this.platform.recordVerifiedProductScan(match.selected, channel, { format, decodeDurationMs, explanation: match.explanation });
+    this.scanPulseSeq.update(n => n + 1);
     this.lockMachine.set(transitionLifecycle(this.lockMachine(), 'WAITING_FOR_NEXT_PRODUCT', true));
     const dupSuppressed = alreadyInSession && this.platform.session().duplicatePolicy === 'unique_product';
     this.sequentialToast.set(dupSuppressed ? `Zaten listede: ${match.selected.productCode} (klon engellendi)` : `+ Listeye eklendi: ${match.selected.productCode} · ${match.selected.productName}`);

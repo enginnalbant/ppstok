@@ -2,30 +2,30 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-16T06:52:22.850Z",
-    "git_commit": "dc5811c",
+    "generated_at": "2026-12-16T07:52:49.234Z",
+    "git_commit": "55c1e99",
     "mode": "incremental",
-    "duration_ms": 218,
-    "cache_hits": 946,
-    "reparsed_files": 1,
+    "duration_ms": 548,
+    "cache_hits": 911,
+    "reparsed_files": 38,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1178,
-    "total_indexed": 947,
+    "total_discovered": 1180,
+    "total_indexed": 949,
     "total_excluded": 170,
     "total_unindexed": 66,
     "by_language": {
       "markdown": 29,
-      "json": 10,
+      "json": 11,
       "yaml": 2,
       "toml": 9,
       "firestore-rules": 1,
-      "rust": 57,
-      "javascript": 15,
+      "rust": 58,
+      "javascript": 16,
       "css": 2,
-      "html": 244,
-      "typescript": 578
+      "html": 241,
+      "typescript": 580
     }
   },
   "files": [
@@ -1698,11 +1698,31 @@
       "language": "toml",
       "module": "rust/siparis-wasm",
       "layer": "config",
-      "lines": 15,
-      "size_bytes": 343,
-      "hash": "fc15db43a0f11958",
+      "lines": 16,
+      "size_bytes": 383,
+      "hash": "755ecccaeccab553",
       "exports": [],
       "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/siparis-wasm/src/ffi_aisrp_match.rs",
+      "name": "ffi_aisrp_match.rs",
+      "directory": "rust/crates/siparis-wasm/src",
+      "language": "rust",
+      "module": "rust/siparis-wasm",
+      "layer": "rust-wasm-engine",
+      "lines": 132,
+      "size_bytes": 4669,
+      "hash": "6aad5dc2d6061d5a",
+      "exports": [
+        "wasm_aisrp_extract_sku",
+        "wasm_aisrp_score_name",
+        "wasm_aisrp_validate_barcode_json",
+        "wasm_aisrp_classify_qr_json",
+        "wasm_aisrp_analyze_label_json"
+      ],
+      "symbol_count": 7,
       "dependencies": []
     },
     {
@@ -1777,8 +1797,8 @@
       "module": "rust/siparis-wasm",
       "layer": "rust-wasm-engine",
       "lines": 131,
-      "size_bytes": 3777,
-      "hash": "d854f38d69dc1cb7",
+      "size_bytes": 3799,
+      "hash": "9ae245f8e948526d",
       "exports": [
         "wasm_result_ptr",
         "wasm_result_len",
@@ -1792,7 +1812,7 @@
         "wasm_detect_csv_delimiter",
         "wasm_count_csv_fields"
       ],
-      "symbol_count": 12,
+      "symbol_count": 11,
       "dependencies": []
     },
     {
@@ -1802,9 +1822,9 @@
       "language": "rust",
       "module": "rust/siparis-wasm",
       "layer": "rust-wasm-engine",
-      "lines": 225,
-      "size_bytes": 6416,
-      "hash": "4294f384a498e65a",
+      "lines": 227,
+      "size_bytes": 6465,
+      "hash": "56c6e6ced62c1562",
       "exports": [
         "wasm_alloc",
         "wasm_dealloc",
@@ -1825,6 +1845,7 @@
       "symbol_count": 15,
       "dependencies": [
         "rust/crates/siparis-wasm/src/ffi_aisrp.rs",
+        "rust/crates/siparis-wasm/src/ffi_aisrp_match.rs",
         "rust/crates/siparis-wasm/src/ffi_analytics.rs",
         "rust/crates/siparis-wasm/src/ffi_intelligence.rs",
         "rust/crates/siparis-wasm/src/ffi_text.rs",
@@ -1838,11 +1859,11 @@
       "language": "rust",
       "module": "rust/siparis-wasm",
       "layer": "test",
-      "lines": 85,
-      "size_bytes": 2779,
-      "hash": "9f7dc06129ac8a70",
+      "lines": 110,
+      "size_bytes": 4103,
+      "hash": "764031ba1b936a47",
       "exports": [],
-      "symbol_count": 4,
+      "symbol_count": 5,
       "dependencies": []
     },
     {
@@ -1871,6 +1892,20 @@
       "hash": "0d422061921fd35f",
       "exports": [],
       "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "scripts/build-reference-catalog.mjs",
+      "name": "build-reference-catalog.mjs",
+      "directory": "scripts",
+      "language": "javascript",
+      "module": "tooling",
+      "layer": "infrastructure",
+      "lines": 77,
+      "size_bytes": 2815,
+      "hash": "79ec3a7b068314db",
+      "exports": [],
+      "symbol_count": 1,
       "dependencies": []
     },
     {
@@ -2154,9 +2189,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "barrel",
-      "lines": 43,
-      "size_bytes": 2152,
-      "hash": "5b5271e7c45efd11",
+      "lines": 46,
+      "size_bytes": 2326,
+      "hash": "83a96c741182267e",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
@@ -2180,10 +2215,13 @@
         "src/app/core/aisrp/sessions/lock-state-machine.utils.ts",
         "src/app/core/aisrp/sessions/scan-action-helpers.utils.ts",
         "src/app/core/aisrp/sessions/atomic-quick-receipt.utils.ts",
+        "src/app/core/aisrp/sessions/stock-entry-report.utils.ts",
         "src/app/core/aisrp/sessions/session-engine.utils.ts",
         "src/app/core/aisrp/sessions/telemetry.utils.ts",
         "src/app/core/aisrp/services/aisrp-camera.service.ts",
         "src/app/core/aisrp/services/aisrp-quick-stock.service.ts",
+        "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
+        "src/app/core/aisrp/catalog-knowledge/reference-catalog.utils.ts",
         "src/app/core/aisrp/capture/frame-consensus.utils.ts",
         "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
         "src/app/core/aisrp/vision/multi-label-detector.utils.ts",
@@ -2578,6 +2616,29 @@
       "dependencies": []
     },
     {
+      "path": "src/app/core/aisrp/catalog-knowledge/reference-catalog.utils.ts",
+      "name": "reference-catalog.utils.ts",
+      "directory": "src/app/core/aisrp/catalog-knowledge",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 90,
+      "size_bytes": 3664,
+      "hash": "26b634623eb7d754",
+      "exports": [
+        "ReferenceCatalogBundle",
+        "isLiveVisibleStockCard",
+        "parseReferenceCatalogBundle",
+        "mergeReferenceAndLiveCatalog",
+        "buildVaultArchiveBatch"
+      ],
+      "symbol_count": 5,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/core/aisrp/catalog-knowledge/tests/catalog-codes.spec.ts",
       "name": "catalog-codes.spec.ts",
       "directory": "src/app/core/aisrp/catalog-knowledge/tests",
@@ -2904,9 +2965,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "utility",
-      "lines": 146,
-      "size_bytes": 6036,
-      "hash": "5f41e9636ec1a419",
+      "lines": 147,
+      "size_bytes": 6132,
+      "hash": "e1bbf13c5791f99c",
       "exports": [
         "DecoderBackend",
         "DecodedBarcodeFrame",
@@ -3019,9 +3080,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "utility",
-      "lines": 55,
-      "size_bytes": 2455,
-      "hash": "3e372da0d39862a0",
+      "lines": 60,
+      "size_bytes": 2767,
+      "hash": "df8c44c0305bfa04",
       "exports": [
         "canonicalSku",
         "extractAurolisStockCode",
@@ -3031,7 +3092,8 @@
       "symbol_count": 4,
       "dependencies": [
         "src/app/core/aisrp/catalog-knowledge/language-intelligence/name-intelligence.utils.ts",
-        "src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts"
+        "src/app/core/aisrp/catalog-knowledge/attributes/attribute-intelligence.utils.ts",
+        "src/app/core/wasm/wasm-aisrp.ts"
       ]
     },
     {
@@ -3069,8 +3131,8 @@
       "module": "core/aisrp",
       "layer": "service",
       "lines": 220,
-      "size_bytes": 17078,
-      "hash": "5522064e83897cde",
+      "size_bytes": 17319,
+      "hash": "77bcb00e80be127e",
       "exports": [
         "CameraDetectionEvent",
         "CameraZoomRange",
@@ -3118,9 +3180,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "service",
-      "lines": 223,
-      "size_bytes": 14141,
-      "hash": "578317dbc42c25d3",
+      "lines": 213,
+      "size_bytes": 16239,
+      "hash": "dbe3a4300a43386b",
       "exports": [
         "AisrpOperationType",
         "AisrpProcessInputExtra",
@@ -3128,11 +3190,12 @@
         "AisrpProductGraphContext",
         "AisrpPlatformService"
       ],
-      "symbol_count": 40,
+      "symbol_count": 41,
       "dependencies": [
         "src/app/models/index.ts",
         "src/app/core/state/app-store.service.ts",
         "src/app/core/aisrp/services/aisrp-camera.service.ts",
+        "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
         "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
         "src/app/core/aisrp/recognition/gs1-parser.utils.ts",
         "src/app/core/aisrp/recognition/qr-intelligence.utils.ts",
@@ -3155,9 +3218,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "service",
-      "lines": 127,
-      "size_bytes": 6025,
-      "hash": "aad6a3c1f1ef1aad",
+      "lines": 139,
+      "size_bytes": 6822,
+      "hash": "044c2a4bbe167f2f",
       "exports": [
         "QuickStockActionResult",
         "AisrpQuickStockService"
@@ -3166,8 +3229,33 @@
       "dependencies": [
         "src/app/core/state/app-store.service.ts",
         "src/app/models/index.ts",
+        "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
+        "src/app/core/aisrp/catalog-knowledge/reference-catalog.utils.ts",
         "src/app/core/aisrp/sessions/scan-action-helpers.utils.ts",
         "src/app/core/aisrp/sessions/atomic-quick-receipt.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
+      "name": "aisrp-reference-catalog.service.ts",
+      "directory": "src/app/core/aisrp/services",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "service",
+      "lines": 137,
+      "size_bytes": 5817,
+      "hash": "13bc749df7b3e657",
+      "exports": [
+        "AisrpReferenceCatalogService"
+      ],
+      "symbol_count": 18,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/state/app-store.service.ts",
+        "src/app/core/aisrp/indexing/local-indexeddb.utils.ts",
+        "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+        "src/app/core/aisrp/services/aisrp-catalog-knowledge.service.ts",
+        "src/app/core/aisrp/catalog-knowledge/reference-catalog.utils.ts"
       ]
     },
     {
@@ -3177,18 +3265,18 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "service",
-      "lines": 216,
-      "size_bytes": 17777,
-      "hash": "e826301dd0c258d6",
+      "lines": 219,
+      "size_bytes": 17855,
+      "hash": "ed9f4c301f934ed3",
       "exports": [
         "CameraScanMode",
         "AisrpVisualOrchestratorService"
       ],
-      "symbol_count": 41,
+      "symbol_count": 42,
       "dependencies": [
-        "src/app/core/state/app-store.service.ts",
         "src/app/core/aisrp/services/aisrp-camera.service.ts",
         "src/app/core/aisrp/services/aisrp-platform.service.ts",
+        "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
         "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
         "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
         "src/app/core/aisrp/vision/barcopro-label-layout.utils.ts",
@@ -3208,9 +3296,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "utility",
-      "lines": 161,
-      "size_bytes": 9478,
-      "hash": "940403e75d5383fc",
+      "lines": 168,
+      "size_bytes": 9877,
+      "hash": "c26dbe8a8bd77ed5",
       "exports": [
         "QuickReceiptDraftLine",
         "BuildAtomicQuickReceiptParams",
@@ -3350,6 +3438,29 @@
       ]
     },
     {
+      "path": "src/app/core/aisrp/sessions/stock-entry-report.utils.ts",
+      "name": "stock-entry-report.utils.ts",
+      "directory": "src/app/core/aisrp/sessions",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 124,
+      "size_bytes": 6853,
+      "hash": "36416832e405ce80",
+      "exports": [
+        "EntryReportRange",
+        "StockEntryProductSummaryRow",
+        "StockEntryDetailLine",
+        "StockEntryReport",
+        "buildStockEntryReport",
+        "buildStockEntryReportCsv"
+      ],
+      "symbol_count": 7,
+      "dependencies": [
+        "src/app/models/index.ts"
+      ]
+    },
+    {
       "path": "src/app/core/aisrp/sessions/telemetry.utils.ts",
       "name": "telemetry.utils.ts",
       "directory": "src/app/core/aisrp/sessions",
@@ -3471,6 +3582,25 @@
       ]
     },
     {
+      "path": "src/app/core/aisrp/tests/reference-vault-and-report.spec.ts",
+      "name": "reference-vault-and-report.spec.ts",
+      "directory": "src/app/core/aisrp/tests",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "test",
+      "lines": 90,
+      "size_bytes": 5649,
+      "hash": "1e53f15772e899e0",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/aisrp/catalog-knowledge/reference-catalog.utils.ts",
+        "src/app/core/aisrp/sessions/atomic-quick-receipt.utils.ts",
+        "src/app/core/aisrp/sessions/stock-entry-report.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/core/aisrp/tests/scan-popup-multiscan.spec.ts",
       "name": "scan-popup-multiscan.spec.ts",
       "directory": "src/app/core/aisrp/tests",
@@ -3542,9 +3672,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "utility",
-      "lines": 121,
-      "size_bytes": 6110,
-      "hash": "f824cf108ceba8cb",
+      "lines": 130,
+      "size_bytes": 6569,
+      "hash": "c118f1ef57ee358b",
       "exports": [
         "ImageFileReadResult",
         "CapturedVideoFrame",
@@ -3744,9 +3874,9 @@
       "language": "typescript",
       "module": "core/aisrp",
       "layer": "utility",
-      "lines": 174,
-      "size_bytes": 8402,
-      "hash": "e0de47420a0192ea",
+      "lines": 168,
+      "size_bytes": 8990,
+      "hash": "827518d493ae0973",
       "exports": [
         "RoiOcrOptions",
         "disposeOcrWorker",
@@ -4973,6 +5103,25 @@
       ]
     },
     {
+      "path": "src/app/core/pdf/stock-entry-report-pdf.utils.ts",
+      "name": "stock-entry-report-pdf.utils.ts",
+      "directory": "src/app/core/pdf",
+      "language": "typescript",
+      "module": "core/pdf",
+      "layer": "utility",
+      "lines": 82,
+      "size_bytes": 3031,
+      "hash": "f5c8bf5d5b8626b3",
+      "exports": [
+        "generateStockEntryReportPdf"
+      ],
+      "symbol_count": 1,
+      "dependencies": [
+        "src/app/core/aisrp/sessions/stock-entry-report.utils.ts",
+        "src/app/core/pdf/pdf-font.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/core/pdf/stock-pdf.utils.ts",
       "name": "stock-pdf.utils.ts",
       "directory": "src/app/core/pdf",
@@ -5358,20 +5507,21 @@
       "language": "typescript",
       "module": "core/state",
       "layer": "state",
-      "lines": 130,
-      "size_bytes": 5232,
-      "hash": "4071165d63cc4384",
+      "lines": 138,
+      "size_bytes": 5844,
+      "hash": "fbfdc9b6e7e3ce09",
       "exports": [
         "ResponseTemplate",
         "AppStoreService"
       ],
-      "symbol_count": 30,
+      "symbol_count": 32,
       "dependencies": [
         "src/app/core/database/db.service.ts",
         "src/app/core/database/inventory-db.service.ts",
         "src/app/core/database/local-migration.utils.ts",
         "src/app/core/domain/stock-enrichment.utils.ts",
         "src/app/core/domain/order-summary.utils.ts",
+        "src/app/core/aisrp/catalog-knowledge/reference-catalog.utils.ts",
         "src/app/models/index.ts"
       ]
     },
@@ -5403,17 +5553,19 @@
       "language": "typescript",
       "module": "core/wasm",
       "layer": "wasm-bridge",
-      "lines": 94,
-      "size_bytes": 3320,
-      "hash": "eef14fe08cdd458b",
+      "lines": 131,
+      "size_bytes": 4891,
+      "hash": "7c820c997ca0756f",
       "exports": [
         "WasmImageQualityMetrics",
         "wasmAnalyzeImageQuality",
         "wasmEnhanceRgbaFrame",
         "wasmComputeOtsuThreshold",
-        "wasmValidateGtinChecksum"
+        "wasmValidateGtinChecksum",
+        "wasmExtractAurolisSku",
+        "wasmScoreProductName"
       ],
-      "symbol_count": 5,
+      "symbol_count": 7,
       "dependencies": [
         "src/app/core/wasm/wasm-engine.ts"
       ]
@@ -5574,9 +5726,9 @@
       "language": "typescript",
       "module": "core/wasm",
       "layer": "wasm-bridge",
-      "lines": 115,
-      "size_bytes": 4446,
-      "hash": "7117cad9ed04c7f0",
+      "lines": 120,
+      "size_bytes": 4797,
+      "hash": "d651bd80e780079c",
       "exports": [
         "SiparisWasmExports",
         "WasmReconciliationResult",
@@ -6468,18 +6620,20 @@
       "language": "typescript",
       "module": "features/aisrp",
       "layer": "barrel",
-      "lines": 22,
-      "size_bytes": 754,
-      "hash": "f5e54059c10caeae",
+      "lines": 28,
+      "size_bytes": 1094,
+      "hash": "7c86e2f4e2782c0b",
       "exports": [
         "AISRP_FEATURE_COMPONENTS"
       ],
       "symbol_count": 1,
       "dependencies": [
         "src/app/features/aisrp/components/aisrp-camera-stage.component.ts",
-        "src/app/features/aisrp/components/aisrp-result-card.component.ts",
+        "src/app/features/aisrp/components/aisrp-catalog-manager.component.ts",
+        "src/app/features/aisrp/components/aisrp-entry-report-modal.component.ts",
+        "src/app/features/aisrp/components/aisrp-multi-scan-list.component.ts",
+        "src/app/features/aisrp/components/aisrp-product-popup.component.ts",
         "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
-        "src/app/features/aisrp/components/aisrp-session-list.component.ts",
         "src/app/features/aisrp/components/aisrp-tab.component.ts"
       ]
     },
@@ -6523,9 +6677,9 @@
       "language": "html",
       "module": "features/aisrp",
       "layer": "ui-component",
-      "lines": 139,
-      "size_bytes": 7667,
-      "hash": "51019222cbabce19",
+      "lines": 143,
+      "size_bytes": 9016,
+      "hash": "59996d9c93b258a6",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -6537,9 +6691,9 @@
       "language": "typescript",
       "module": "features/aisrp",
       "layer": "ui-component",
-      "lines": 45,
-      "size_bytes": 2052,
-      "hash": "77b3f753d05be8e8",
+      "lines": 47,
+      "size_bytes": 2223,
+      "hash": "5ef26eee84850ca3",
       "exports": [
         "KnowledgeScreen",
         "AisrpCatalogManagerComponent"
@@ -6547,7 +6701,42 @@
       "symbol_count": 11,
       "dependencies": [
         "src/app/core/aisrp/services/aisrp-catalog-knowledge.service.ts",
+        "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
         "src/app/core/aisrp/catalog-knowledge/catalog-knowledge.barrel.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/aisrp/components/aisrp-entry-report-modal.component.html",
+      "name": "aisrp-entry-report-modal.component.html",
+      "directory": "src/app/features/aisrp/components",
+      "language": "html",
+      "module": "features/aisrp",
+      "layer": "ui-component",
+      "lines": 113,
+      "size_bytes": 8752,
+      "hash": "42649d1eb9002369",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/aisrp/components/aisrp-entry-report-modal.component.ts",
+      "name": "aisrp-entry-report-modal.component.ts",
+      "directory": "src/app/features/aisrp/components",
+      "language": "typescript",
+      "module": "features/aisrp",
+      "layer": "ui-component",
+      "lines": 68,
+      "size_bytes": 2202,
+      "hash": "84e6693d1d8664e5",
+      "exports": [
+        "AisrpEntryReportModalComponent"
+      ],
+      "symbol_count": 8,
+      "dependencies": [
+        "src/app/core/state/app-store.service.ts",
+        "src/app/core/aisrp/aisrp.barrel.ts",
+        "src/app/core/pdf/stock-entry-report-pdf.utils.ts"
       ]
     },
     {
@@ -6557,9 +6746,9 @@
       "language": "html",
       "module": "features/aisrp",
       "layer": "ui-component",
-      "lines": 104,
-      "size_bytes": 8731,
-      "hash": "d76fd17f55e99383",
+      "lines": 108,
+      "size_bytes": 9165,
+      "hash": "10bd595960206a34",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -6580,40 +6769,6 @@
       "symbol_count": 22,
       "dependencies": [
         "src/app/core/aisrp/aisrp.barrel.ts",
-        "src/app/models/index.ts"
-      ]
-    },
-    {
-      "path": "src/app/features/aisrp/components/aisrp-pipeline-workflow.component.html",
-      "name": "aisrp-pipeline-workflow.component.html",
-      "directory": "src/app/features/aisrp/components",
-      "language": "html",
-      "module": "features/aisrp",
-      "layer": "ui-component",
-      "lines": 103,
-      "size_bytes": 7282,
-      "hash": "aefdd6edec789584",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "src/app/features/aisrp/components/aisrp-pipeline-workflow.component.ts",
-      "name": "aisrp-pipeline-workflow.component.ts",
-      "directory": "src/app/features/aisrp/components",
-      "language": "typescript",
-      "module": "features/aisrp",
-      "layer": "ui-component",
-      "lines": 44,
-      "size_bytes": 1838,
-      "hash": "6959718c4b262235",
-      "exports": [
-        "AisrpPipelineWorkflowComponent"
-      ],
-      "symbol_count": 5,
-      "dependencies": [
-        "src/app/core/aisrp/aisrp.barrel.ts",
-        "src/app/core/aisrp/intelligence/ai-evidence-comparator.utils.ts",
         "src/app/models/index.ts"
       ]
     },
@@ -6647,42 +6802,6 @@
       "symbol_count": 22,
       "dependencies": [
         "src/app/core/aisrp/aisrp.barrel.ts"
-      ]
-    },
-    {
-      "path": "src/app/features/aisrp/components/aisrp-result-card.component.html",
-      "name": "aisrp-result-card.component.html",
-      "directory": "src/app/features/aisrp/components",
-      "language": "html",
-      "module": "features/aisrp",
-      "layer": "ui-component",
-      "lines": 132,
-      "size_bytes": 7592,
-      "hash": "8853899e8f53334e",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "src/app/features/aisrp/components/aisrp-result-card.component.ts",
-      "name": "aisrp-result-card.component.ts",
-      "directory": "src/app/features/aisrp/components",
-      "language": "typescript",
-      "module": "features/aisrp",
-      "layer": "ui-component",
-      "lines": 103,
-      "size_bytes": 4481,
-      "hash": "3eed55460d30499d",
-      "exports": [
-        "AisrpResultCardComponent"
-      ],
-      "symbol_count": 11,
-      "dependencies": [
-        "src/app/core/aisrp/aisrp.barrel.ts",
-        "src/app/core/state/app-store.service.ts",
-        "src/app/core/state/app-ui.service.ts",
-        "src/app/models/index.ts",
-        "src/app/features/inventory/inventory.barrel.ts"
       ]
     },
     {
@@ -6721,50 +6840,15 @@
       ]
     },
     {
-      "path": "src/app/features/aisrp/components/aisrp-session-list.component.html",
-      "name": "aisrp-session-list.component.html",
-      "directory": "src/app/features/aisrp/components",
-      "language": "html",
-      "module": "features/aisrp",
-      "layer": "ui-component",
-      "lines": 130,
-      "size_bytes": 8214,
-      "hash": "4c2c2cd2b0f89bcb",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "src/app/features/aisrp/components/aisrp-session-list.component.ts",
-      "name": "aisrp-session-list.component.ts",
-      "directory": "src/app/features/aisrp/components",
-      "language": "typescript",
-      "module": "features/aisrp",
-      "layer": "ui-component",
-      "lines": 126,
-      "size_bytes": 5342,
-      "hash": "75c46a006634eb1a",
-      "exports": [
-        "AisrpSessionListComponent"
-      ],
-      "symbol_count": 15,
-      "dependencies": [
-        "src/app/core/aisrp/aisrp.barrel.ts",
-        "src/app/core/state/app-store.service.ts",
-        "src/app/models/index.ts",
-        "src/app/features/inventory/inventory.barrel.ts"
-      ]
-    },
-    {
       "path": "src/app/features/aisrp/components/aisrp-tab.component.html",
       "name": "aisrp-tab.component.html",
       "directory": "src/app/features/aisrp/components",
       "language": "html",
       "module": "features/aisrp",
       "layer": "ui-component",
-      "lines": 74,
-      "size_bytes": 5286,
-      "hash": "45b7ad1b44d27155",
+      "lines": 79,
+      "size_bytes": 5792,
+      "hash": "e0fe119675778f7f",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -6776,9 +6860,9 @@
       "language": "typescript",
       "module": "features/aisrp",
       "layer": "ui-component",
-      "lines": 59,
-      "size_bytes": 2257,
-      "hash": "bbc7928216b10985",
+      "lines": 54,
+      "size_bytes": 2415,
+      "hash": "2562c84f2308a143",
       "exports": [
         "AisrpTabComponent"
       ],
@@ -6790,40 +6874,8 @@
         "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
         "src/app/features/aisrp/components/aisrp-catalog-manager.component.ts",
         "src/app/features/aisrp/components/aisrp-product-popup.component.ts",
-        "src/app/features/aisrp/components/aisrp-multi-scan-list.component.ts"
-      ]
-    },
-    {
-      "path": "src/app/features/aisrp/components/aisrp-vision-toolbar.component.html",
-      "name": "aisrp-vision-toolbar.component.html",
-      "directory": "src/app/features/aisrp/components",
-      "language": "html",
-      "module": "features/aisrp",
-      "layer": "ui-component",
-      "lines": 67,
-      "size_bytes": 4533,
-      "hash": "e556f13fc892d379",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "src/app/features/aisrp/components/aisrp-vision-toolbar.component.ts",
-      "name": "aisrp-vision-toolbar.component.ts",
-      "directory": "src/app/features/aisrp/components",
-      "language": "typescript",
-      "module": "features/aisrp",
-      "layer": "ui-component",
-      "lines": 35,
-      "size_bytes": 1443,
-      "hash": "d69d1fd1e591e541",
-      "exports": [
-        "AisrpVisionToolbarComponent"
-      ],
-      "symbol_count": 4,
-      "dependencies": [
-        "src/app/core/aisrp/aisrp.barrel.ts",
-        "src/app/models/index.ts"
+        "src/app/features/aisrp/components/aisrp-multi-scan-list.component.ts",
+        "src/app/features/aisrp/components/aisrp-entry-report-modal.component.ts"
       ]
     },
     {
@@ -8998,9 +9050,9 @@
       "language": "html",
       "module": "features/inventory",
       "layer": "ui-component",
-      "lines": 126,
-      "size_bytes": 8005,
-      "hash": "936bceccad9f73f6",
+      "lines": 131,
+      "size_bytes": 8379,
+      "hash": "f1b29148ee705fae",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -9012,14 +9064,16 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "ui-component",
-      "lines": 88,
-      "size_bytes": 3478,
-      "hash": "35918d26dc15fec8",
+      "lines": 100,
+      "size_bytes": 3951,
+      "hash": "49dfbd7c096134f7",
       "exports": [
         "StokRaporlariTabComponent"
       ],
-      "symbol_count": 9,
+      "symbol_count": 10,
       "dependencies": [
+        "src/app/core/aisrp/sessions/stock-entry-report.utils.ts",
+        "src/app/core/pdf/stock-entry-report-pdf.utils.ts",
         "src/app/core/state/app-ui.service.ts",
         "src/app/models/index.ts",
         "src/app/features/inventory/engines/stock-report-view.utils.ts",
@@ -11404,9 +11458,9 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "business-logic",
-      "lines": 93,
-      "size_bytes": 2775,
-      "hash": "04f3cfaa6f9e7133",
+      "lines": 96,
+      "size_bytes": 2895,
+      "hash": "b7e1809727f1b003",
       "exports": [
         "createStokForm",
         "createBulkTaggingForm",
@@ -12276,8 +12330,8 @@
       "module": "features/inventory",
       "layer": "service",
       "lines": 215,
-      "size_bytes": 7569,
-      "hash": "74fb2699ba3ac715",
+      "size_bytes": 7581,
+      "hash": "390d3bdf421b9d49",
       "exports": [
         "InventoryService"
       ],
@@ -17913,9 +17967,9 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 133,
-      "size_bytes": 2933,
-      "hash": "70d834559b2b82f7",
+      "lines": 139,
+      "size_bytes": 3294,
+      "hash": "07b457c081af67a8",
       "exports": [
         "StokKarti",
         "StokHareketiType",
@@ -18171,6 +18225,20 @@
       "dependencies": [
         "src/app/models/index.ts"
       ]
+    },
+    {
+      "path": "src/assets/catalog/aurolis-reference-catalog.json",
+      "name": "aurolis-reference-catalog.json",
+      "directory": "src/assets/catalog",
+      "language": "json",
+      "module": "app-entry",
+      "layer": "config",
+      "lines": 1,
+      "size_bytes": 209596,
+      "hash": "bd651bc887faaf0b",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
     },
     {
       "path": "src/index.html",

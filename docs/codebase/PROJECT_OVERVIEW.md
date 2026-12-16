@@ -2,19 +2,19 @@
 
 - **Application:** Angular 21 + Tailwind CSS v4 + Firebase Firestore + Rust/WASM ERP (Order, Inventory, Purchasing, Cari, Fason, Workspace tracking)
 - **Architecture Style:** Modular monolith SPA with reactive Signals, `OnPush` standalone components, pure domain utilities, and a compiled Rust WebAssembly compute engine (`siparis_engine.wasm`).
-- **Indexed Files:** 947 (Excluded: 170)
-- **Indexed Symbols:** 4320
+- **Indexed Files:** 949 (Excluded: 170)
+- **Indexed Symbols:** 4339
 - **Modules:** 44
 
 ## Language Distribution
 | Language | Files |
 |---|---:|
-| typescript | 578 |
-| html | 244 |
-| rust | 57 |
+| typescript | 580 |
+| html | 241 |
+| rust | 58 |
 | markdown | 29 |
-| javascript | 15 |
-| json | 10 |
+| javascript | 16 |
+| json | 11 |
 | toml | 9 |
 | yaml | 2 |
 | css | 2 |

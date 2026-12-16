@@ -29,6 +29,7 @@ export interface BuildAtomicQuickReceiptParams {
   readonly defaultWarehouseId: string;
   readonly defaultLocationId: string;
   readonly liveParts: ReadonlyMap<string, StokKarti>;
+  readonly referenceParts?: ReadonlyMap<string, StokKarti>;
   readonly liveStockItems: ReadonlyMap<string, StockItem>;
   readonly existingLedger: readonly InventoryLedgerEntry[];
 }
@@ -57,7 +58,9 @@ export function buildAtomicQuickReceiptOps(params: BuildAtomicQuickReceiptParams
   let totalQty = 0;
 
   params.drafts.forEach((draft, idx) => {
-    const part = params.liveParts.get(draft.partId);
+    const liveHit = params.liveParts.get(draft.partId);
+    const refHit = params.referenceParts?.get(draft.partId);
+    const part = liveHit ?? refHit;
     if (!part) throw new Error(`Stok kartı bulunamadı (${draft.partId}).`);
     if (part.archived) throw new Error(`${part.productCode} arşivlenmiş — stok işlemi engellendi.`);
     const inputQty = Number(draft.quantity);
@@ -72,8 +75,9 @@ export function buildAtomicQuickReceiptOps(params: BuildAtomicQuickReceiptParams
 
     const siId = `si_${part.id}_${params.defaultLocationId}`;
     const currSi = params.liveStockItems.get(siId);
-    const currentStock = currSi ? Number(currSi.quantity) || 0 : Number(part.initialQty) || 0;
-    const reserved = currSi ? Math.max(0, Number(currSi.reservedQty) || 0) : Math.max(0, Number(part.reservedQty) || 0);
+    const isCatalogSeed = part.catalogOnly === true || (!liveHit && Boolean(refHit));
+    const currentStock = isCatalogSeed ? 0 : (currSi ? Number(currSi.quantity) || 0 : Number(part.initialQty) || 0);
+    const reserved = isCatalogSeed ? 0 : (currSi ? Math.max(0, Number(currSi.reservedQty) || 0) : Math.max(0, Number(part.reservedQty) || 0));
     const available = currentStock - reserved;
 
     const delta = params.type === 'Giriş' ? inputQty : params.type === 'Çıkış' ? -inputQty : inputQty - currentStock;
@@ -92,7 +96,10 @@ export function buildAtomicQuickReceiptOps(params: BuildAtomicQuickReceiptParams
     const mvId = `sh_${params.receiptId}_${idx + 1}`;
     const evId = `evt_${params.receiptId}_${idx + 1}`;
 
-    const updatedPart: StokKarti = { ...part, initialQty: resultingStock };
+    const updatedPart: StokKarti = {
+      ...part, initialQty: resultingStock, catalogOnly: false, enteredViaCamera: true,
+      activatedAt: part.activatedAt || params.nowIso,
+    };
     const updatedSi: StockItem = {
       id: siId, partId: part.id, productCode: part.productCode, productName: part.productName,
       warehouseId: currSi?.warehouseId || params.defaultWarehouseId, locationId: params.defaultLocationId,

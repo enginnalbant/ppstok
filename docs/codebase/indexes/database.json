@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-16T06:52:22.850Z",
-    "git_commit": "dc5811c",
+    "generated_at": "2026-12-16T07:52:49.234Z",
+    "git_commit": "55c1e99",
     "mode": "incremental",
-    "duration_ms": 218,
-    "cache_hits": 946,
-    "reparsed_files": 1,
+    "duration_ms": 548,
+    "cache_hits": 911,
+    "reparsed_files": 38,
     "analysis_status": "complete"
   },
   "database_technology": "Firebase Cloud Firestore (NoSQL document store)",
@@ -697,49 +697,49 @@
       "symbol": "StokKarti",
       "file": "src/app/models/inventory.models.ts",
       "start_line": 3,
-      "end_line": 32
+      "end_line": 38
     },
     {
       "symbol": "StokHareketiType",
       "file": "src/app/models/inventory.models.ts",
-      "start_line": 34,
-      "end_line": 34
+      "start_line": 40,
+      "end_line": 40
     },
     {
       "symbol": "StokHareketi",
       "file": "src/app/models/inventory.models.ts",
-      "start_line": 36,
-      "end_line": 55
+      "start_line": 42,
+      "end_line": 61
     },
     {
       "symbol": "StockReceiptLine",
       "file": "src/app/models/inventory.models.ts",
-      "start_line": 57,
-      "end_line": 75
+      "start_line": 63,
+      "end_line": 81
     },
     {
       "symbol": "StockReceipt",
       "file": "src/app/models/inventory.models.ts",
-      "start_line": 77,
-      "end_line": 95
+      "start_line": 83,
+      "end_line": 101
     },
     {
       "symbol": "InventoryCounter",
       "file": "src/app/models/inventory.models.ts",
-      "start_line": 97,
-      "end_line": 102
+      "start_line": 103,
+      "end_line": 108
     },
     {
       "symbol": "AutoReorderItem",
       "file": "src/app/models/inventory.models.ts",
-      "start_line": 104,
-      "end_line": 119
+      "start_line": 110,
+      "end_line": 125
     },
     {
       "symbol": "StokSayimRapor",
       "file": "src/app/models/inventory.models.ts",
-      "start_line": 121,
-      "end_line": 132
+      "start_line": 127,
+      "end_line": 138
     },
     {
       "symbol": "GraphNodeLabel",

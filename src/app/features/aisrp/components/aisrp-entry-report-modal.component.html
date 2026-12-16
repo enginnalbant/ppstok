@@ -1,0 +1,112 @@
+@if (orchestrator.entryReportModalOpen()) {
+  @if (report(); as rep) {
+    <div (click)="close()" role="dialog" aria-modal="true" aria-label="Stok Giriş Raporu" class="fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4 aisrp-fade-in">
+      <div (click)="$event.stopPropagation()" class="w-full sm:max-w-3xl max-h-[90vh] rounded-t-3xl sm:rounded-3xl bg-white shadow-2xl border border-slate-200 flex flex-col overflow-hidden aisrp-pop-in">
+        <!-- HEADER -->
+        <div class="px-5 py-4 bg-slate-900 text-white flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center">
+              <mat-icon class="!text-[19px] !w-5 !h-5">assignment_turned_in</mat-icon>
+            </div>
+            <div>
+              <h3 class="text-sm sm:text-base font-bold">Stok Giriş Raporu Taslağı</h3>
+              <p class="text-[11px] text-slate-400">Dönem: {{ rep.rangeLabel }} · {{ rep.generatedAt.slice(0, 16).replace('T', ' ') }}</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <div class="inline-flex rounded-xl bg-white/10 p-0.5 text-[11px]">
+              @for (r of ranges; track r.id) {
+                <button type="button" (click)="range.set(r.id)" [class]="range() === r.id ? 'bg-emerald-500 text-slate-950 font-bold' : 'text-slate-300 hover:text-white'" class="px-2.5 py-1 rounded-lg cursor-pointer">{{ r.label }}</button>
+              }
+            </div>
+            <button type="button" (click)="close()" aria-label="Kapat" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 text-white flex items-center justify-center cursor-pointer">✕</button>
+          </div>
+        </div>
+
+        <!-- KPI SUMMARY STRIP -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 px-5 py-3.5 bg-slate-50 border-b border-slate-200">
+          <div class="rounded-xl bg-white border border-slate-200 p-2.5"><div class="text-[10px] uppercase text-slate-500 font-semibold">Giriş Fişi</div><div class="text-lg font-extrabold font-mono text-slate-900">{{ rep.totalReceiptCount }}</div></div>
+          <div class="rounded-xl bg-white border border-emerald-200 p-2.5"><div class="text-[10px] uppercase text-emerald-700 font-semibold">Girilen Ürün</div><div class="text-lg font-extrabold font-mono text-emerald-700">{{ rep.uniqueProductCount }}</div></div>
+          <div class="rounded-xl bg-white border border-indigo-200 p-2.5"><div class="text-[10px] uppercase text-indigo-700 font-semibold">Toplam Giriş</div><div class="text-lg font-extrabold font-mono text-indigo-700">+{{ rep.totalEnteredQty }}</div></div>
+          <div class="rounded-xl bg-white border border-slate-200 p-2.5"><div class="text-[10px] uppercase text-slate-500 font-semibold">Canlı Stok</div><div class="text-lg font-extrabold font-mono text-slate-900">{{ rep.totalCurrentLiveStock }}</div></div>
+        </div>
+
+        <!-- VIEW SWITCHER -->
+        <div class="px-5 pt-3 flex items-center justify-between gap-2">
+          <div class="inline-flex rounded-xl bg-slate-100 p-0.5 text-xs font-semibold">
+            <button type="button" (click)="activeTab.set('summary')" [class]="activeTab() === 'summary' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500'" class="px-3 py-1.5 rounded-lg cursor-pointer">Stok Bazlı Giriş Listesi ({{ rep.productRows.length }})</button>
+            <button type="button" (click)="activeTab.set('details')" [class]="activeTab() === 'details' ? 'bg-white text-slate-900 shadow-2xs' : 'text-slate-500'" class="px-3 py-1.5 rounded-lg cursor-pointer">Fiş / İşlem Detayları ({{ rep.entryLines.length }})</button>
+          </div>
+        </div>
+
+        <!-- TABLE BODY -->
+        <div class="flex-1 overflow-auto px-5 py-3">
+          @if (activeTab() === 'summary') {
+            @if (rep.productRows.length > 0) {
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="bg-slate-50 text-slate-500 sticky top-0">
+                  <tr>
+                    <th class="p-2 border-b border-slate-200">Stok Kodu</th>
+                    <th class="p-2 border-b border-slate-200">Ürün Adı</th>
+                    <th class="p-2 border-b border-slate-200 text-right">Giriş Adet</th>
+                    <th class="p-2 border-b border-slate-200 text-right">Güncel Stok</th>
+                    <th class="p-2 border-b border-slate-200">Son Fiş</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  @for (row of rep.productRows; track row.productCode) {
+                    <tr class="hover:bg-slate-50">
+                      <td class="p-2 font-mono font-bold text-slate-900">{{ row.productCode }}</td>
+                      <td class="p-2 text-slate-700">{{ row.productName }}</td>
+                      <td class="p-2 text-right font-mono font-bold text-emerald-700">+{{ row.totalEnteredQty }} {{ row.unit }}</td>
+                      <td class="p-2 text-right font-mono font-bold text-slate-900">{{ row.currentStock }} {{ row.unit }}</td>
+                      <td class="p-2 font-mono text-[11px] text-slate-500">{{ row.lastReceiptNo }}</td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            } @else {
+              <div class="py-10 text-center text-xs text-slate-400">Seçili dönemde kayıtlı stok girişi bulunmuyor. Kamera ile stok girişi yaptıkça burada raporlanır.</div>
+            }
+          } @else {
+            @if (rep.entryLines.length > 0) {
+              <table class="w-full text-left text-xs border-collapse">
+                <thead class="bg-slate-50 text-slate-500 sticky top-0">
+                  <tr>
+                    <th class="p-2 border-b border-slate-200">Fiş No</th>
+                    <th class="p-2 border-b border-slate-200">Tarih</th>
+                    <th class="p-2 border-b border-slate-200">Stok Kodu / Adı</th>
+                    <th class="p-2 border-b border-slate-200 text-right">Giriş</th>
+                    <th class="p-2 border-b border-slate-200 text-right">Bakiye</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-y divide-slate-100">
+                  @for (l of rep.entryLines; track l.id) {
+                    <tr class="hover:bg-slate-50">
+                      <td class="p-2 font-mono font-semibold text-indigo-700">{{ l.receiptNumber }}</td>
+                      <td class="p-2 font-mono text-[11px] text-slate-500">{{ l.date }}</td>
+                      <td class="p-2"><span class="font-mono font-bold text-slate-900">{{ l.productCode }}</span> · <span class="text-slate-600">{{ l.productName }}</span></td>
+                      <td class="p-2 text-right font-mono font-bold text-emerald-700">+{{ l.enteredQty }}</td>
+                      <td class="p-2 text-right font-mono text-slate-700">{{ l.previousBalance ?? '-' }} → <strong>{{ l.resultingBalance ?? '-' }}</strong></td>
+                    </tr>
+                  }
+                </tbody>
+              </table>
+            } @else {
+              <div class="py-10 text-center text-xs text-slate-400">Seçili dönemde giriş hareketi yok.</div>
+            }
+          }
+        </div>
+
+        <!-- FOOTER EXPORT ACTIONS -->
+        <div class="px-5 py-3.5 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2">
+          <button type="button" (click)="close()" class="px-4 py-2 rounded-xl border border-slate-300 bg-white hover:bg-slate-100 text-slate-700 text-xs font-semibold cursor-pointer">Kapat</button>
+          <div class="flex items-center gap-2">
+            <button type="button" (click)="downloadExcelCsv()" [disabled]="rep.entryLines.length === 0" class="px-3.5 py-2 rounded-xl border border-emerald-300 bg-emerald-50 hover:bg-emerald-100 text-emerald-800 text-xs font-bold flex items-center gap-1.5 cursor-pointer disabled:opacity-40"><mat-icon class="!text-[16px] !w-4 !h-4">table_view</mat-icon>Excel (.csv) İndir</button>
+            <button type="button" (click)="downloadPdf()" [disabled]="isExportingPdf() || rep.entryLines.length === 0" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5 cursor-pointer shadow disabled:opacity-40"><mat-icon class="!text-[16px] !w-4 !h-4">picture_as_pdf</mat-icon>{{ isExportingPdf() ? 'Hazırlanıyor...' : 'PDF Rapor İndir' }}</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  }
+}

@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-16T06:52:22.850Z",
-    "git_commit": "dc5811c",
+    "generated_at": "2026-12-16T07:52:49.234Z",
+    "git_commit": "55c1e99",
     "mode": "incremental",
-    "duration_ms": 218,
-    "cache_hits": 946,
-    "reparsed_files": 1,
+    "duration_ms": 548,
+    "cache_hits": 911,
+    "reparsed_files": 38,
     "analysis_status": "complete"
   },
   "nodes": [
@@ -53,11 +53,11 @@
     },
     {
       "id": "rust/siparis-wasm",
-      "file_count": 7
+      "file_count": 8
     },
     {
       "id": "tooling",
-      "file_count": 14
+      "file_count": 15
     },
     {
       "id": "app-root",
@@ -69,7 +69,7 @@
     },
     {
       "id": "core/aisrp",
-      "file_count": 64
+      "file_count": 68
     },
     {
       "id": "core/charts",
@@ -93,7 +93,7 @@
     },
     {
       "id": "core/pdf",
-      "file_count": 12
+      "file_count": 13
     },
     {
       "id": "core/product-intelligence",
@@ -121,7 +121,7 @@
     },
     {
       "id": "features/aisrp",
-      "file_count": 21
+      "file_count": 15
     },
     {
       "id": "features/cari",
@@ -185,7 +185,7 @@
     },
     {
       "id": "app-entry",
-      "file_count": 4
+      "file_count": 5
     }
   ],
   "edges": [
@@ -197,7 +197,7 @@
     {
       "from": "core/aisrp",
       "to": "core/aisrp",
-      "count": 219
+      "count": 234
     },
     {
       "from": "features/purchasing",
@@ -235,6 +235,11 @@
       "count": 43
     },
     {
+      "from": "core/aisrp",
+      "to": "models",
+      "count": 38
+    },
+    {
       "from": "features/fason",
       "to": "features/fason",
       "count": 37
@@ -243,11 +248,6 @@
       "from": "features/dashboard",
       "to": "features/dashboard",
       "count": 36
-    },
-    {
-      "from": "core/aisrp",
-      "to": "models",
-      "count": 34
     },
     {
       "from": "features/inventory",
@@ -280,6 +280,11 @@
       "count": 24
     },
     {
+      "from": "core/pdf",
+      "to": "core/pdf",
+      "count": 20
+    },
+    {
       "from": "core/recognition",
       "to": "core/recognition",
       "count": 20
@@ -288,11 +293,6 @@
       "from": "features/tools",
       "to": "features/tools",
       "count": 20
-    },
-    {
-      "from": "core/pdf",
-      "to": "core/pdf",
-      "count": 19
     },
     {
       "from": "features/orders",
@@ -330,6 +330,11 @@
       "count": 13
     },
     {
+      "from": "features/aisrp",
+      "to": "features/aisrp",
+      "count": 13
+    },
+    {
       "from": "features/cari",
       "to": "core/state",
       "count": 13
@@ -342,11 +347,6 @@
     {
       "from": "rust/siparis-domain",
       "to": "rust/siparis-domain",
-      "count": 12
-    },
-    {
-      "from": "features/aisrp",
-      "to": "core/aisrp",
       "count": 12
     },
     {
@@ -375,11 +375,6 @@
       "count": 10
     },
     {
-      "from": "features/aisrp",
-      "to": "features/aisrp",
-      "count": 10
-    },
-    {
       "from": "features/inventory",
       "to": "core/import-export",
       "count": 10
@@ -392,6 +387,11 @@
     {
       "from": "core/recognition",
       "to": "models",
+      "count": 9
+    },
+    {
+      "from": "features/aisrp",
+      "to": "core/aisrp",
       "count": 9
     },
     {
@@ -412,11 +412,6 @@
     {
       "from": "core/domain",
       "to": "core/wasm",
-      "count": 8
-    },
-    {
-      "from": "features/aisrp",
-      "to": "models",
       "count": 8
     },
     {
@@ -455,6 +450,11 @@
       "count": 7
     },
     {
+      "from": "rust/siparis-wasm",
+      "to": "rust/siparis-wasm",
+      "count": 6
+    },
+    {
       "from": "tooling",
       "to": "tooling",
       "count": 6
@@ -463,11 +463,6 @@
       "from": "features/mal-kabul",
       "to": "core/state",
       "count": 6
-    },
-    {
-      "from": "rust/siparis-wasm",
-      "to": "rust/siparis-wasm",
-      "count": 5
     },
     {
       "from": "core/import-export",
@@ -482,6 +477,11 @@
     {
       "from": "features/dashboard",
       "to": "core/domain",
+      "count": 5
+    },
+    {
+      "from": "features/inventory",
+      "to": "core/aisrp",
       "count": 5
     },
     {
@@ -512,6 +512,11 @@
     {
       "from": "rust/aisrp-api",
       "to": "rust/aisrp-api",
+      "count": 4
+    },
+    {
+      "from": "core/aisrp",
+      "to": "core/wasm",
       "count": 4
     },
     {
@@ -546,12 +551,12 @@
     },
     {
       "from": "features/aisrp",
-      "to": "core/state",
+      "to": "models",
       "count": 4
     },
     {
       "from": "features/inventory",
-      "to": "core/aisrp",
+      "to": "core/pdf",
       "count": 4
     },
     {
@@ -577,11 +582,6 @@
     {
       "from": "rust/product-intelligence-api",
       "to": "rust/product-intelligence-api",
-      "count": 3
-    },
-    {
-      "from": "core/aisrp",
-      "to": "core/wasm",
       "count": 3
     },
     {
@@ -632,11 +632,6 @@
     {
       "from": "features/dashboard",
       "to": "features/purchasing",
-      "count": 3
-    },
-    {
-      "from": "features/inventory",
-      "to": "core/pdf",
       "count": 3
     },
     {
@@ -696,7 +691,7 @@
     },
     {
       "from": "features/aisrp",
-      "to": "features/inventory",
+      "to": "core/state",
       "count": 2
     },
     {
@@ -875,6 +870,11 @@
       "count": 1
     },
     {
+      "from": "core/pdf",
+      "to": "core/aisrp",
+      "count": 1
+    },
+    {
       "from": "core/product-intelligence",
       "to": "core/state",
       "count": 1
@@ -896,6 +896,11 @@
     },
     {
       "from": "core/state",
+      "to": "core/aisrp",
+      "count": 1
+    },
+    {
+      "from": "core/state",
       "to": "core/state",
       "count": 1
     },
@@ -911,6 +916,11 @@
     },
     {
       "from": "features/ai-assistant",
+      "to": "core/pdf",
+      "count": 1
+    },
+    {
+      "from": "features/aisrp",
       "to": "core/pdf",
       "count": 1
     },

@@ -38,10 +38,9 @@ export class AisrpCameraService implements OnDestroy {
   readonly resolutionPreset = signal<CameraResolutionPreset>('1080p');
   readonly actualResolution = signal<{ width: number; height: number }>({ width: 0, height: 0 });
   readonly errorMessage = signal<string | null>(null); readonly activeOwnerId = signal<string | null>(null);
-  readonly lastQualityReport = signal<ImageQualityReport | null>(null);
+  readonly lastQualityReport = signal<ImageQualityReport | null>(null); readonly scanRegionPreset = signal<ScanRegionPreset>('single_10x3');
   readonly activeFps = signal(0); readonly recognitionFps = signal(0); readonly targetFps = signal<30 | 60>(60);
-  readonly scanRegionPreset = signal<ScanRegionPreset>('single_10x3');
-  readonly lastInitDurationMs = signal(0); readonly lastVideoPlayDurationMs = signal(0);
+  readonly lastInitDurationMs = signal(0); readonly lastVideoPlayDurationMs = signal(0); readonly isRecognitionPaused = signal(false);
 
   private lease: CameraLease | null = null; private stream: MediaStream | null = null;
   private videoEl: HTMLVideoElement | null = null; private onEventCb: ((ev: CameraDetectionEvent) => void) | null = null;
@@ -51,7 +50,7 @@ export class AisrpCameraService implements OnDestroy {
   private readonly videoFpsMeter = new SlidingWindowFpsMeter(); private readonly decodeFpsMeter = new SlidingWindowFpsMeter();
   private presence: ScanPresenceState = createPresenceState(); private canvas: HTMLCanvasElement | null = null;
   private readonly hidBuffer = new HidScannerBuffer(); private hidListener: ((ev: KeyboardEvent) => void) | null = null;
-  private userPickedDevice = false;
+  private userPickedDevice = false; private emptyDecodeCount = 0;
 
   async start(ownerId: string, videoEl: HTMLVideoElement, onEvent: (event: CameraDetectionEvent) => void, deviceId?: string, autoRearDone = false): Promise<boolean> {
     if (typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia) { this.errorMessage.set('Bu tarayıcıda kamera erişimi desteklenmiyor.'); return false; }
@@ -88,7 +87,7 @@ export class AisrpCameraService implements OnDestroy {
       this.detachRecovery = attachStreamInterruptionRecovery(stream, () => { this.errorMessage.set('Kamera akışı kesildi.'); this.stopInternal(); });
       this.presence = resetPresenceState(); this.consensus.reset(); this.videoFpsMeter.reset(); this.decodeFpsMeter.reset();
       this.scheduler = createAdaptiveFrameScheduler(videoEl as unknown as Parameters<typeof createAdaptiveFrameScheduler>[0], {
-        minIntervalMs: 33, maxIntervalMs: 120, initialIntervalMs: 50,
+        minIntervalMs: 25, maxIntervalMs: 90, initialIntervalMs: 33,
         onVideoFrame: () => { const live = this.videoFpsMeter.record(); if (live >= 15) this.activeFps.set(live); },
         onFrame: () => this.processVideoFrame(),
       });
@@ -155,22 +154,22 @@ export class AisrpCameraService implements OnDestroy {
   }
 
   async captureLabelObservation(options?: string | RoiOcrOptions): Promise<VisualLabelObservation | null> {
-    const frame = drawVideoFrameToCanvas(this.videoEl, this.scanRegionPreset(), 1280, (w, h) => this.ensureCanvas(w, h));
+    const frame = drawVideoFrameToCanvas(this.videoEl, this.scanRegionPreset(), 960, (w, h) => this.ensureCanvas(w, h), true);
     if (!frame) return null;
     this.isProcessingOcr.set(true);
     try {
-      this.lastQualityReport.set(analyzeImageQuality(frame.imageData));
+      const img = frame.readImageData();
+      this.lastQualityReport.set(analyzeImageQuality(img));
       const opts: RoiOcrOptions = typeof options === 'string' ? { barcodeValue: options, roiPreCropped: true } : { roiPreCropped: true, ...(options ?? {}) };
-      return await observeLabelFrameWithRoiOcr(frame.canvas, frame.imageData, opts);
+      return await observeLabelFrameWithRoiOcr(frame.canvas, img, opts);
     } catch (err) { return { ocrError: err instanceof Error ? err.message : 'OCR hatası oluştu.', timestampMs: Date.now() }; }
     finally { this.isProcessingOcr.set(false); }
   }
 
-  readonly isRecognitionPaused = signal(false);
   setFrameFrozen(frozen: boolean): void { if (frozen) this.pauseRecognition(true); else this.resumeRecognition(); }
   setScanningPaused(paused: boolean): void { if (paused) this.pauseRecognition(true); else this.resumeRecognition(); }
   pauseRecognition(freezeVideo = true): void { if (this.isRecognitionPaused() && !this.scheduler?.isRunning()) return; this.isRecognitionPaused.set(true); this.scheduler?.stop(); this.recognitionFps.set(0); if (freezeVideo) this.videoEl?.pause(); }
-  resumeRecognition(): void { this.isRecognitionPaused.set(false); this.presence = resetPresenceState(); this.consensus.reset(); if (this.videoEl) void this.videoEl.play().catch(() => undefined); if (this.isActive()) this.scheduler?.start(); }
+  resumeRecognition(): void { this.isRecognitionPaused.set(false); this.emptyDecodeCount = 0; this.presence = resetPresenceState(); this.consensus.reset(); if (this.videoEl) void this.videoEl.play().catch(() => undefined); if (this.isActive()) this.scheduler?.start(); }
   stopRecognition(): void { this.isRecognitionPaused.set(true); this.scheduler?.stop(); this.scheduler = null; this.recognitionFps.set(0); }
   async captureCurrentFrameForOcr(): Promise<string> { return (await this.captureLabelObservation())?.rawFrameText ?? ''; }
   readImageFile(file: File): Promise<ImageFileReadResult> { return readBarcodeOrLabelFromImageFile(file, this.decoder, (w, h) => this.ensureCanvas(w, h)); }
@@ -193,11 +192,13 @@ export class AisrpCameraService implements OnDestroy {
 
   private async processVideoFrame(): Promise<void> {
     if (this.isRecognitionPaused()) return;
-    const frame = drawVideoFrameToCanvas(this.videoEl, this.scanRegionPreset(), 960, (w, h) => this.ensureCanvas(w, h));
+    const frame = drawVideoFrameToCanvas(this.videoEl, this.scanRegionPreset(), 640, (w, h) => this.ensureCanvas(w, h), false);
     if (!frame) return;
     this.recognitionFps.set(this.decodeFpsMeter.record());
-    const { decoded, enhanced } = await decodeCanvasWithSelectiveEnhance(this.decoder, frame.canvas, frame.ctx, frame.imageData, q => this.lastQualityReport.set(q));
-    if (!decoded) { this.presence = observeEmptyFrame(this.presence).state; return; }
+    const allowEnhance = (this.emptyDecodeCount % 4) === 3;
+    const { decoded, enhanced } = await decodeCanvasWithSelectiveEnhance(this.decoder, frame.canvas, frame.ctx, frame.readImageData, q => this.lastQualityReport.set(q), allowEnhance);
+    if (!decoded) { this.emptyDecodeCount++; this.presence = observeEmptyFrame(this.presence).state; return; }
+    this.emptyDecodeCount = 0;
     const vote = this.consensus.observe({ rawValue: decoded.rawValue, symbology: decoded.symbology, checkDigitValid: decoded.validation.checkDigitValid, timestampMs: Date.now() });
     if (!vote.accepted) return;
     const d = observeFrameDetection(this.presence, normalizePresenceSignature(decoded.rawValue, decoded.symbology)); this.presence = d.state;
@@ -206,7 +207,6 @@ export class AisrpCameraService implements OnDestroy {
 
   private ensureCanvas(w: number, h: number): HTMLCanvasElement { if (!this.canvas) this.canvas = document.createElement('canvas'); if (this.canvas.width !== w) this.canvas.width = w; if (this.canvas.height !== h) this.canvas.height = h; return this.canvas; }
   private async refreshVideoDevices(): Promise<void> { this.devices.set(await listVideoInputDevices()); }
-
   private stopInternal(): void {
     this.scheduler?.stop(); this.scheduler = null; this.detachRecovery?.(); this.detachRecovery = null;
     this.stream?.getTracks().forEach(t => t.stop()); this.stream = null;
@@ -214,6 +214,6 @@ export class AisrpCameraService implements OnDestroy {
     if (this.lease) { globalCameraLeaseManager.release(this.lease.leaseId); this.lease = null; }
     this.isActive.set(false); this.isInitializing.set(false); this.isRecognitionPaused.set(false); this.torchEnabled.set(false); this.activeOwnerId.set(null);
     this.activeFps.set(0); this.recognitionFps.set(0); this.capabilities.set({ ...EMPTY_CAMERA_CAPABILITIES }); this.focusStatus.set('unsupported');
-    this.presence = resetPresenceState(); this.consensus.reset();
+    this.presence = resetPresenceState(); this.consensus.reset(); this.emptyDecodeCount = 0;
   }
 }

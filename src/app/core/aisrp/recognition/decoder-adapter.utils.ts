@@ -21,6 +21,7 @@ interface NativeBarcodeDetectorCtor {
 
 export interface DecoderAdapterOptions {
   preferNative?: boolean;
+  tryHarder?: boolean;
   nativeDetectorFactory?: (formats: string[]) => NativeBarcodeDetectorLike | null;
   zxingReaderFactory?: () => Promise<BrowserMultiFormatReader>;
 }
@@ -46,7 +47,7 @@ export function isNativeBarcodeDetectorSupported(): boolean {
   return typeof (globalThis as Record<string, unknown>)['BarcodeDetector'] === 'function';
 }
 
-async function createDefaultZxingReader(): Promise<BrowserMultiFormatReader> {
+async function createDefaultZxingReader(tryHarder = false): Promise<BrowserMultiFormatReader> {
   const [{ BrowserMultiFormatReader: ReaderCtor }, lib] = await Promise.all([
     import('@zxing/browser'),
     import('@zxing/library')
@@ -57,7 +58,7 @@ async function createDefaultZxingReader(): Promise<BrowserMultiFormatReader> {
     lib.BarcodeFormat.CODE_128, lib.BarcodeFormat.CODE_39, lib.BarcodeFormat.ITF,
     lib.BarcodeFormat.DATA_MATRIX, lib.BarcodeFormat.QR_CODE, lib.BarcodeFormat.PDF_417, lib.BarcodeFormat.AZTEC
   ]);
-  hints.set(lib.DecodeHintType.TRY_HARDER, true);
+  if (tryHarder) hints.set(lib.DecodeHintType.TRY_HARDER, true);
   return new ReaderCtor(hints);
 }
 
@@ -80,7 +81,7 @@ export class UnifiedBarcodeDecoderAdapter {
       if (detector) { this.nativeDetector = detector; this.backend = 'native'; return this.backend; }
     }
     try {
-      this.zxingReader = await (this.options.zxingReaderFactory ?? createDefaultZxingReader)();
+      this.zxingReader = await (this.options.zxingReaderFactory ?? (() => createDefaultZxingReader(Boolean(this.options.tryHarder))))();
       this.backend = 'zxing';
     } catch {
       this.backend = 'none';

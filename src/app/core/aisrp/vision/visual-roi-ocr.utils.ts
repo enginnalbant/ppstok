@@ -79,20 +79,33 @@ async function readSingleLabelRegion(
     return c ? runSerializedOcrPass(worker, c, { profile, isStale: opts.isStale }) : Promise.resolve(null);
   };
 
-  // Pass 1: Fast Priority-2 Stock-Code / Unified Label pass
-  const primaryProfile: OcrProfile = region.isFallback ? 'full_label' : 'full_label';
-  const r1 = await runPass(region.bounds, 1.8, filter, primaryProfile);
-  if (r1 && !r1.cancelled) {
-    rawFrameText = r1.text; conf = Math.max(conf, r1.confidence);
-    const parsed = parseOcrLinesToLabelFields(r1.text);
-    codeText = parsed.codeText ?? ''; nameText = parsed.nameText ?? '';
+  // Fast path on live cropped 10x3 ROI: run lightweight stock_code whitelist pass FIRST (1 pass vs 2-3!)
+  if (opts.roiPreCropped && !opts.deepMode) {
+    const fast = await runPass(region.bounds, 1.5, filter, 'stock_code');
+    if (fast && !fast.cancelled && fast.text.length > 0) {
+      rawFrameText = fast.text; conf = Math.max(conf, fast.confidence);
+      const parsed = parseOcrLinesToLabelFields(fast.text);
+      codeText = parsed.codeText ?? ''; nameText = parsed.nameText ?? '';
+      if (extractAurolisStockCode(codeText)) return { codeText, nameText, rawFrameText, conf, passUsed };
+    }
+    if (opts.isStale?.()) return { codeText, nameText, rawFrameText, conf, passUsed };
   }
-  if (opts.isStale?.()) return { codeText, nameText, rawFrameText, conf, passUsed };
+
+  // Pass 1: Unified Label pass
+  const r1 = await runPass(region.bounds, 1.7, filter, 'full_label');
+  if (r1 && !r1.cancelled) {
+    rawFrameText = [rawFrameText, r1.text].filter(Boolean).join('\n'); conf = Math.max(conf, r1.confidence);
+    const parsed = parseOcrLinesToLabelFields(r1.text);
+    codeText = parsed.codeText ?? codeText; nameText = parsed.nameText ?? nameText;
+  }
+  if (opts.isStale?.() || (opts.stopAfterCode && extractAurolisStockCode(codeText))) {
+    return { codeText, nameText, rawFrameText, conf, passUsed };
+  }
 
   // Pass 2: Dedicated Stock-Code Otsu pass (alphanumeric whitelist profile) if no code yet
   if (!extractAurolisStockCode(codeText)) {
     const codeRect = region.isFallback ? region.bounds : region.stockCodeSubregion;
-    const r2 = await runPass(codeRect, 2.2, 'auto_otsu', 'stock_code');
+    const r2 = await runPass(codeRect, 2.0, 'auto_otsu', 'stock_code');
     if (r2 && !r2.cancelled && r2.text.length > 0) {
       rawFrameText = [rawFrameText, r2.text].filter(Boolean).join('\n');
       conf = Math.max(conf, r2.confidence);
@@ -139,35 +152,16 @@ export async function observeLabelFrameWithRoiOcr(
   const workCanvas = opts.rotationDeg ? rotateCanvas(canvas, opts.rotationDeg) : canvas;
 
   const { worker, error, initDurationMs } = await acquireSmartOcrWorker();
-  if (!worker) {
-    return {
-      barcodeValue: opts.barcodeValue,
-      ocrError: error ?? 'OCR motoru başlatılamadı.',
-      ocrWorkerInitMs: initDurationMs,
-      durationMs: Date.now() - startedAt,
-      timestampMs: Date.now(),
-    };
-  }
-
+  if (!worker) return { barcodeValue: opts.barcodeValue, ocrError: error ?? 'OCR motoru başlatılamadı.', ocrWorkerInitMs: initDurationMs, durationMs: Date.now() - startedAt, timestampMs: Date.now() };
   const locStart = Date.now();
   const candidates = detectLabelCandidatesFromFrame(imageData.data, imageData.width, imageData.height, 4);
   const labelLocalizeMs = Date.now() - locStart;
   const primary = candidates[0];
-  const layoutLocked = !primary.isFallback || Boolean(opts.roiPreCropped);
   const res = await readSingleLabelRegion(workCanvas, primary, opts, filter, worker);
-
   return {
-    codeText: res.codeText || undefined,
-    nameText: res.nameText || undefined,
-    barcodeValue: opts.barcodeValue || undefined,
-    rawFrameText: res.rawFrameText || undefined,
-    layoutDetected: layoutLocked,
-    detectedRegionCount: candidates.filter(c => !c.isFallback).length,
-    passUsed: res.passUsed,
-    ocrConfidence: res.conf,
-    ocrWorkerInitMs: initDurationMs,
-    labelLocalizeMs,
-    durationMs: Date.now() - startedAt,
-    timestampMs: Date.now(),
+    codeText: res.codeText || undefined, nameText: res.nameText || undefined, barcodeValue: opts.barcodeValue || undefined,
+    rawFrameText: res.rawFrameText || undefined, layoutDetected: !primary.isFallback || Boolean(opts.roiPreCropped),
+    detectedRegionCount: candidates.filter(c => !c.isFallback).length, passUsed: res.passUsed, ocrConfidence: res.conf,
+    ocrWorkerInitMs: initDurationMs, labelLocalizeMs, durationMs: Date.now() - startedAt, timestampMs: Date.now(),
   };
 }

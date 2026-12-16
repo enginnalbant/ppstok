@@ -77,6 +77,11 @@ export interface SiparisWasmExports {
   wasm_enhance_rgba_frame(rgbaPtr: number, width: number, height: number, mode: number): number;
   wasm_compute_otsu_threshold(rgbaPtr: number, pixelCount: number): number;
   wasm_validate_gtin_checksum(digitsPtr: number, len: number): number;
+  wasm_aisrp_extract_sku(ptr: number, len: number): number;
+  wasm_aisrp_score_name(qPtr: number, qLen: number, pPtr: number, pLen: number): number;
+  wasm_aisrp_validate_barcode_json(ptr: number, len: number): number;
+  wasm_aisrp_classify_qr_json(ptr: number, len: number): number;
+  wasm_aisrp_analyze_label_json(ptr: number, len: number): number;
 }
 
 export interface WasmReconciliationResult {

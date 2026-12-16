@@ -29,6 +29,12 @@ export interface StokKarti {
   customAttributes?: PartAttribute[];
   attachments?: PartAttachment[];
   relatedPartIds?: string[];
+  /** True when stored purely as an AI/OCR/Camera reference catalog entry (hidden from active Stock page). */
+  catalogOnly?: boolean;
+  /** True once activated into live inventory via camera scan or explicit stock creation. */
+  enteredViaCamera?: boolean;
+  /** ISO timestamp when this stock card was activated into live inventory. */
+  activatedAt?: string;
 }
 
 export type StokHareketiType = 'Giriş' | 'Çıkış' | 'Transfer' | 'Fire/Hurda' | 'İade' | 'Düzeltme';

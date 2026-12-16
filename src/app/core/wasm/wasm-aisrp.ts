@@ -91,3 +91,40 @@ export function wasmValidateGtinChecksum(digits: string): boolean | null {
     wasm.wasm_dealloc(ptr, bytes.length || 1);
   }
 }
+
+const textDecoder = new TextDecoder();
+
+export function wasmExtractAurolisSku(raw: string): string | null | undefined {
+  const wasm = getWasmExports();
+  if (!wasm?.wasm_aisrp_extract_sku || !wasm.wasm_result_ptr) return undefined;
+  const bytes = textEncoder.encode(raw);
+  const ptr = wasm.wasm_alloc(bytes.length || 1);
+  if (!ptr) return undefined;
+  try {
+    if (bytes.length > 0) new Uint8Array(wasm.memory.buffer, ptr, bytes.length).set(bytes);
+    const outLen = wasm.wasm_aisrp_extract_sku(ptr, bytes.length);
+    if (outLen === 0) return null;
+    const outPtr = wasm.wasm_result_ptr();
+    return textDecoder.decode(new Uint8Array(wasm.memory.buffer, outPtr, outLen));
+  } finally {
+    wasm.wasm_dealloc(ptr, bytes.length || 1);
+  }
+}
+
+export function wasmScoreProductName(queryName: string, productName: string): number | null {
+  const wasm = getWasmExports();
+  if (!wasm?.wasm_aisrp_score_name) return null;
+  const qBytes = textEncoder.encode(queryName);
+  const pBytes = textEncoder.encode(productName);
+  const qPtr = wasm.wasm_alloc(qBytes.length || 1);
+  const pPtr = wasm.wasm_alloc(pBytes.length || 1);
+  if (!qPtr || !pPtr) return null;
+  try {
+    if (qBytes.length > 0) new Uint8Array(wasm.memory.buffer, qPtr, qBytes.length).set(qBytes);
+    if (pBytes.length > 0) new Uint8Array(wasm.memory.buffer, pPtr, pBytes.length).set(pBytes);
+    return wasm.wasm_aisrp_score_name(qPtr, qBytes.length, pPtr, pBytes.length) / 10000;
+  } finally {
+    wasm.wasm_dealloc(qPtr, qBytes.length || 1);
+    wasm.wasm_dealloc(pPtr, pBytes.length || 1);
+  }
+}

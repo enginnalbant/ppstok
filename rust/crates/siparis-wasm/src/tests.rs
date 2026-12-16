@@ -82,3 +82,28 @@ fn ffi_aisrp_vision_and_gtin_kernels() {
     assert_eq!(unsafe { wasm_validate_gtin_checksum(valid_ean.as_ptr(), valid_ean.len()) }, 1);
     assert_eq!(unsafe { wasm_validate_gtin_checksum(bad_ean.as_ptr(), bad_ean.len()) }, 0);
 }
+
+#[test]
+fn ffi_aisrp_match_and_core_kernels() {
+    let raw = "Etiket: PP010101010000 Combo Cadillac";
+    let sku_len = unsafe { wasm_aisrp_extract_sku(raw.as_ptr(), raw.len()) };
+    let sku = unsafe { std::str::from_utf8(slice::from_raw_parts(wasm_result_ptr(), sku_len)).unwrap() };
+    assert_eq!(sku, "PP010101010000");
+
+    let q = "KISA BEYAZ YAY";
+    let p = "KISA BEYAZ YAY";
+    assert_eq!(unsafe { wasm_aisrp_score_name(q.as_ptr(), q.len(), p.as_ptr(), p.len()) }, 10_000);
+    let q_conflict = "VIDA M8 20MM";
+    let p_conflict = "VIDA M10 20MM";
+    assert_eq!(unsafe { wasm_aisrp_score_name(q_conflict.as_ptr(), q_conflict.len(), p_conflict.as_ptr(), p_conflict.len()) }, 0);
+
+    let qr = "https://id.gs1.org/01/08690000000012/10/LOT42";
+    let qr_len = unsafe { wasm_aisrp_classify_qr_json(qr.as_ptr(), qr.len()) };
+    let qr_json = unsafe { std::str::from_utf8(slice::from_raw_parts(wasm_result_ptr(), qr_len)).unwrap() };
+    assert!(qr_json.contains("LOT42"));
+
+    let lbl = "SKU: PP002540\nLOT: B2026\nSELULOZIK TINER 50MM";
+    let lbl_len = unsafe { wasm_aisrp_analyze_label_json(lbl.as_ptr(), lbl.len()) };
+    let lbl_json = unsafe { std::str::from_utf8(slice::from_raw_parts(wasm_result_ptr(), lbl_len)).unwrap() };
+    assert!(lbl_json.contains("PP002540") && lbl_json.contains("B2026"));
+}

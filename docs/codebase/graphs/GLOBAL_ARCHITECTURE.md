@@ -32,7 +32,7 @@ flowchart TB
   Features --> Domain
   Domain --> WasmBridge
   Features --> WasmBridge
-  WasmBridge -->|"WASM FFI (45 exports)"| WasmCrate
+  WasmBridge -->|"WASM FFI (50 exports)"| WasmCrate
   WasmCrate --> DomainCrate
   CliCrate --> DomainCrate
   State -->|"Db service (Firestore SDK)"| Firestore

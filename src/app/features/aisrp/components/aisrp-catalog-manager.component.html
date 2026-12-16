@@ -9,20 +9,24 @@
     </div>
     <div class="flex flex-wrap gap-1.5">
       @for (s of screens; track s.id) {
-        <button
-          type="button"
-          (click)="setScreen(s.id)"
-          [class]="activeScreen() === s.id
-            ? 'rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white'
-            : 'rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-200'">
-          {{ s.label }}
-        </button>
+        <button type="button" (click)="setScreen(s.id)" [class]="activeScreen() === s.id ? 'rounded-lg bg-indigo-600 px-2.5 py-1 text-xs font-medium text-white' : 'rounded-lg bg-slate-100 px-2.5 py-1 text-xs font-medium text-slate-600 hover:bg-slate-200'">{{ s.label }}</button>
       }
     </div>
   </div>
 
   @switch (activeScreen()) {
     @case ('overview') {
+      <div class="rounded-xl border border-emerald-200 bg-emerald-50/70 p-3 flex flex-wrap items-center justify-between gap-2.5">
+        <div class="text-xs text-emerald-950 space-y-0.5">
+          <div class="font-bold">AI / OCR / Kamera Referans Katalog Kasası (Aktif)</div>
+          <div class="text-emerald-800">İndeksli Rehber: <strong>{{ refCatalog.totalGuideCount() }}</strong> · Canlı Stok: <strong>{{ refCatalog.liveCount() }}</strong> @if (refCatalog.legacyUnarchivedCount() > 0) { · Arşivlenecek Eski: <strong>{{ refCatalog.legacyUnarchivedCount() }}</strong> }</div>
+          @if (refCatalog.archiveStatus(); as st) { <div class="text-[11px] font-semibold text-indigo-700">{{ st }}</div> }
+        </div>
+        <div class="flex flex-wrap items-center gap-2">
+          <button type="button" (click)="refCatalog.archiveLegacyStocksToDatabaseVault()" [disabled]="refCatalog.isArchiving()" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer disabled:opacity-50">{{ refCatalog.isArchiving() ? 'Paketleniyor...' : 'DB Kataloğuna Paketle & İndeksle' }}</button>
+          <button type="button" (click)="refCatalog.downloadPackagedCatalogJson()" class="px-3 py-1.5 rounded-xl border border-emerald-300 bg-white hover:bg-emerald-50 text-emerald-800 text-xs font-semibold cursor-pointer">Katalog Paketi (.json)</button>
+        </div>
+      </div>
       @if (svc.quality(); as q) {
         <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
           <div class="rounded-lg bg-slate-50 p-3"><div class="text-xs text-slate-500">Toplam Ürün</div><div class="text-lg font-bold text-slate-800">{{ q.total }}</div></div>

@@ -69,7 +69,10 @@ export function buildStokFromForm(
     initialQty: Number(data.initialQty ?? 0),
     notes: data.notes || undefined,
     category: data.category || undefined,
-    tags: tags.length > 0 ? tags : undefined
+    tags: tags.length > 0 ? tags : undefined,
+    catalogOnly: false,
+    enteredViaCamera: true,
+    activatedAt: existing?.activatedAt || new Date().toISOString()
   };
 }
 

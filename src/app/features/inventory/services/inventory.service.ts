@@ -186,7 +186,7 @@ export class InventoryService {
   applyBulkTags(): void {
     const { category, tags } = this.bulkTaggingForm.value;
     const ids = this.selectedStockIds();
-    this.store.stokKartlari.update(stocks => applyBulkTagsToList(stocks, ids, category, tags));
+    this.store.allFirestoreStokKartlari.update(stocks => applyBulkTagsToList(stocks, ids, category, tags));
     ids.forEach(id => {
       const stok = this.store.stokKartlari().find(s => s.id === id);
       if (stok) void this.store.db.saveStok(stok);

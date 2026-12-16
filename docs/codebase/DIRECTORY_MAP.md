@@ -26,15 +26,15 @@
 | `rust/crates/siparis-domain` | 1 |
 | `rust/crates/siparis-domain/src` | 13 |
 | `rust/crates/siparis-wasm` | 1 |
-| `rust/crates/siparis-wasm/src` | 6 |
-| `scripts` | 5 |
+| `rust/crates/siparis-wasm/src` | 7 |
+| `scripts` | 6 |
 | `scripts/indexer` | 9 |
 | `src` | 4 |
 | `src/app` | 6 |
 | `src/app/core` | 1 |
 | `src/app/core/aisrp` | 1 |
 | `src/app/core/aisrp/capture` | 3 |
-| `src/app/core/aisrp/catalog-knowledge` | 1 |
+| `src/app/core/aisrp/catalog-knowledge` | 2 |
 | `src/app/core/aisrp/catalog-knowledge/ai` | 1 |
 | `src/app/core/aisrp/catalog-knowledge/attributes` | 2 |
 | `src/app/core/aisrp/catalog-knowledge/camera-integration` | 1 |
@@ -51,9 +51,9 @@
 | `src/app/core/aisrp/indexing` | 2 |
 | `src/app/core/aisrp/intelligence` | 4 |
 | `src/app/core/aisrp/recognition` | 8 |
-| `src/app/core/aisrp/services` | 5 |
-| `src/app/core/aisrp/sessions` | 6 |
-| `src/app/core/aisrp/tests` | 7 |
+| `src/app/core/aisrp/services` | 6 |
+| `src/app/core/aisrp/sessions` | 7 |
+| `src/app/core/aisrp/tests` | 8 |
 | `src/app/core/aisrp/vision` | 9 |
 | `src/app/core/charts` | 1 |
 | `src/app/core/database` | 7 |
@@ -62,7 +62,7 @@
 | `src/app/core/domain/tests` | 3 |
 | `src/app/core/import-export` | 6 |
 | `src/app/core/outbox` | 4 |
-| `src/app/core/pdf` | 12 |
+| `src/app/core/pdf` | 13 |
 | `src/app/core/product-intelligence` | 4 |
 | `src/app/core/recognition` | 8 |
 | `src/app/core/recognition/tests` | 1 |
@@ -75,7 +75,7 @@
 | `src/app/features/ai-assistant/engines` | 19 |
 | `src/app/features/ai-assistant/services` | 4 |
 | `src/app/features/aisrp` | 1 |
-| `src/app/features/aisrp/components` | 20 |
+| `src/app/features/aisrp/components` | 14 |
 | `src/app/features/cari` | 1 |
 | `src/app/features/cari/components` | 36 |
 | `src/app/features/cari/logic` | 6 |
@@ -139,3 +139,4 @@
 | `src/app/features/tools/modals` | 2 |
 | `src/app/features/tools/services` | 1 |
 | `src/app/models` | 21 |
+| `src/assets/catalog` | 1 |

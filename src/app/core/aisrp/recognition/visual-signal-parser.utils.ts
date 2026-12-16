@@ -1,8 +1,9 @@
 /** Pure signal parsing, Aurolis SKU grammar extraction, OCR candidate expansion, and strict name similarity. */
 import { foldTurkishToAscii } from '../catalog-knowledge/language-intelligence/name-intelligence.utils';
 import { extractTechnicalAttributes } from '../catalog-knowledge/attributes/attribute-intelligence.utils';
+import { wasmExtractAurolisSku, wasmScoreProductName } from '../../wasm/wasm-aisrp';
 
-const AUROLIS_SKU_RE = /\b(PP(?:OFS|A|M)?[0-9A-Z]{2,14}(?:-[0-9A-Z]{1,4})?)\b/i;
+const AUROLIS_SKU_RE = /\b((?:PP(?:OFS|A|M)?[0-9A-Z]{2,14}|RIS\.[0-9A-Z.]{4,14})(?:-[0-9A-Z]{1,4})?)\b/i;
 const OCR_DIGIT_MAP: Record<string, string> = { O: '0', I: '1', L: '1', S: '5', B: '8', Z: '2' };
 
 export function canonicalSku(raw: string): string {
@@ -11,6 +12,8 @@ export function canonicalSku(raw: string): string {
 
 export function extractAurolisStockCode(text?: string): string | null {
   if (!text) return null;
+  const wasmSku = wasmExtractAurolisSku(text);
+  if (wasmSku !== undefined) return wasmSku;
   const cleaned = foldTurkishToAscii(text).replace(/[\s]+/g, ' ');
   const m = AUROLIS_SKU_RE.exec(cleaned);
   return m ? canonicalSku(m[1]) : null;
@@ -30,6 +33,8 @@ export function generateOcrCodeCandidates(code: string): string[] {
 }
 
 export function scoreNameSimilarity(queryName: string, productName: string): number {
+  const wasmScore = wasmScoreProductName(queryName, productName);
+  if (wasmScore !== null) return wasmScore;
   const qFold = foldTurkishToAscii(queryName);
   const pFold = foldTurkishToAscii(productName);
   if (!qFold || qFold.length < 3 || !pFold) return 0;

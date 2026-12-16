@@ -15,7 +15,8 @@ export interface ImageFileReadResult {
 export interface CapturedVideoFrame {
   canvas: HTMLCanvasElement;
   ctx: CanvasRenderingContext2D;
-  imageData: ImageData;
+  imageData?: ImageData;
+  readImageData: () => ImageData;
 }
 
 /** Rolling 1-second window FPS meter used independently for Camera FPS and Recognition FPS. */
@@ -43,7 +44,8 @@ export function drawVideoFrameToCanvas(
   video: HTMLVideoElement | null,
   preset: ScanRegionPreset,
   maxDim: number,
-  ensureCanvas: (w: number, h: number) => HTMLCanvasElement
+  ensureCanvas: (w: number, h: number) => HTMLCanvasElement,
+  eagerReadPixels = true
 ): CapturedVideoFrame | null {
   if (!video || video.readyState < 2 || video.videoWidth === 0 || video.videoHeight === 0 || typeof document === 'undefined') return null;
   const roi = calculateSafeRoiAndScale(video.videoWidth, video.videoHeight, computeNormalizedScanRoi(video.videoWidth, video.videoHeight, preset), maxDim);
@@ -51,7 +53,11 @@ export function drawVideoFrameToCanvas(
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) return null;
   ctx.drawImage(video, roi.crop.x, roi.crop.y, roi.crop.width, roi.crop.height, 0, 0, roi.targetWidth, roi.targetHeight);
-  return { canvas, ctx, imageData: ctx.getImageData(0, 0, roi.targetWidth, roi.targetHeight) };
+  let cached: ImageData | undefined = eagerReadPixels ? ctx.getImageData(0, 0, roi.targetWidth, roi.targetHeight) : undefined;
+  return {
+    canvas, ctx, imageData: cached,
+    readImageData: () => (cached ??= ctx.getImageData(0, 0, roi.targetWidth, roi.targetHeight)),
+  };
 }
 
 /** Negotiates 60/30 FPS at requested resolution, falling back gracefully to 30 FPS -> 720p@30. */
@@ -79,11 +85,14 @@ export async function decodeCanvasWithSelectiveEnhance(
   decoder: UnifiedBarcodeDecoderAdapter,
   canvas: HTMLCanvasElement,
   ctx: CanvasRenderingContext2D,
-  imageData: ImageData,
-  onQuality?: (q: ReturnType<typeof analyzeImageQuality>) => void
+  imageDataOrLoader: ImageData | (() => ImageData),
+  onQuality?: (q: ReturnType<typeof analyzeImageQuality>) => void,
+  allowEnhance = true
 ): Promise<{ decoded: DecodedBarcodeFrame | null; enhanced: boolean }> {
   const first = await decoder.decode(canvas);
   if (first) return { decoded: first, enhanced: false };
+  if (!allowEnhance) return { decoded: null, enhanced: false };
+  const imageData = typeof imageDataOrLoader === 'function' ? imageDataOrLoader() : imageDataOrLoader;
   const report = analyzeImageQuality(imageData);
   onQuality?.(report);
   if (!report.needsEnhancement) return { decoded: null, enhanced: false };

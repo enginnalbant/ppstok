@@ -5,6 +5,7 @@ import { InventoryDbService } from '../database/inventory-db.service';
 import { migrateLocalDataToFirestore } from '../database/local-migration.utils';
 import { computeEnrichedStocks } from '../domain/stock-enrichment.utils';
 import { getCariAbbreviationFromList } from '../domain/order-summary.utils';
+import { isLiveVisibleStockCard } from '../aisrp/catalog-knowledge/reference-catalog.utils';
 import {
   Bookmark,
   CalendarEvent,
@@ -44,7 +45,14 @@ export class AppStoreService {
 
   readonly cariler = signal<Cari[]>([]);
   readonly siparisler = signal<Siparis[]>([]);
-  readonly stokKartlari = signal<StokKarti[]>([]);
+  /** Raw Firestore `stoklar` collection including archived/catalog-only reference records. */
+  readonly allFirestoreStokKartlari = signal<StokKarti[]>([]);
+  /** When true, only camera-entered / explicitly activated stock cards appear on the Stock Page. */
+  readonly catalogVaultMode = signal<boolean>(true);
+  /** Active live stock cards displayed in Inventory pages, KPIs, and Stock Tables. */
+  readonly stokKartlari = computed<StokKarti[]>(() =>
+    this.allFirestoreStokKartlari().filter(c => isLiveVisibleStockCard(c, this.catalogVaultMode()))
+  );
   readonly plannedOrders = signal<PlannedOrder[]>([]);
   readonly requisitions = signal<Requisition[]>([]);
   readonly requisitionLists = signal<RequisitionList[]>([]);
@@ -74,7 +82,7 @@ export class AppStoreService {
     this.subscriptions.push(
       this.db.getCariler().subscribe(data => this.cariler.set(data)),
       this.db.getSiparisler().subscribe(data => this.siparisler.set(data)),
-      this.db.getStoklar().subscribe(data => this.stokKartlari.set(data)),
+      this.db.getStoklar().subscribe(data => this.allFirestoreStokKartlari.set(data)),
       this.db.getPlannedOrders().subscribe(data => this.plannedOrders.set(data)),
       this.db.getTalepler().subscribe(data => this.requisitions.set(data)),
       this.db.getCariHareketleri().subscribe(data => this.cariMovements.set(data)),

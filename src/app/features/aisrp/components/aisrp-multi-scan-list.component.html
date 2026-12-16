@@ -99,5 +99,9 @@
       <button type="button" (click)="commitBatchOperation('Giriş')" [disabled]="isBatchSaving() || stats().uniqueCount === 0 || stats().unresolvedCount > 0" class="py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold shadow-xs cursor-pointer disabled:opacity-40 transition-all">{{ isBatchSaving() ? 'Kaydediliyor...' : 'Toplu Giriş Fişi' }}</button>
       <button type="button" (click)="commitBatchOperation('Çıkış')" [disabled]="isBatchSaving() || stats().uniqueCount === 0 || stats().unresolvedCount > 0" class="py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold shadow-xs cursor-pointer disabled:opacity-40 transition-all">Toplu Çıkış Fişi</button>
     </div>
+    <button type="button" (click)="orchestrator.entryReportModalOpen.set(true)" class="w-full py-1.5 rounded-xl border border-indigo-200 bg-indigo-50/90 hover:bg-indigo-100 text-indigo-800 text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition-all">
+      <mat-icon class="!text-[15px] !w-4 !h-4">assignment_turned_in</mat-icon>
+      <span>Stok Giriş Raporu Çek (PDF / Excel)</span>
+    </button>
   </div>
 </div>

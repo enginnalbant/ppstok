@@ -1,5 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, HostListener, ViewChild, inject, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import { buildStockEntryReport } from '../../../core/aisrp/sessions/stock-entry-report.utils';
+import { generateStockEntryReportPdf } from '../../../core/pdf/stock-entry-report-pdf.utils';
 import { AppUiService } from '../../../core/state/app-ui.service';
 import type { InventorySubView } from '../../../models';
 import { STOCK_REPORT_TEMPLATES, buildStockReportCsv, type ReportTemplateId } from '../engines/stock-report-view.utils';
@@ -66,6 +68,16 @@ export class StokRaporlariTabComponent {
 
   setTemplate(id: ReportTemplateId): void {
     this.activeTemplate.set(id);
+  }
+
+  async exportStockEntryReportPdf(): Promise<void> {
+    const rep = buildStockEntryReport(
+      this.dash.store.invDb.stockReceipts(),
+      this.dash.store.stokHareketleri(),
+      this.dash.store.stokKartlari(),
+      'all'
+    );
+    await generateStockEntryReportPdf(rep);
   }
 
   exportExcelCsv(): void {

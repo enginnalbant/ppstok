@@ -7,7 +7,7 @@ thread_local! {
     static RESULT_BUF: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
 }
 
-fn store_result(text: String) -> usize {
+pub(crate) fn store_result(text: String) -> usize {
     let bytes = text.into_bytes();
     let len = bytes.len();
     RESULT_BUF.with(|buf| {
@@ -28,7 +28,7 @@ pub extern "C" fn wasm_result_len() -> usize {
     RESULT_BUF.with(|buf| buf.borrow().len())
 }
 
-unsafe fn read_utf8<'a>(ptr: *const u8, len: usize) -> &'a str {
+pub(crate) unsafe fn read_utf8<'a>(ptr: *const u8, len: usize) -> &'a str {
     if ptr.is_null() || len == 0 {
         return "";
     }

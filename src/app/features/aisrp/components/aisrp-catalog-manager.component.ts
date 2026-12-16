@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { AisrpCatalogKnowledgeService } from '../../../core/aisrp/services/aisrp-catalog-knowledge.service';
+import { AisrpReferenceCatalogService } from '../../../core/aisrp/services/aisrp-reference-catalog.service';
 import type { GatewayResolution } from '../../../core/aisrp/catalog-knowledge/catalog-knowledge.barrel';
 
 export type KnowledgeScreen = 'overview' | 'codes' | 'language' | 'attributes' | 'graph' | 'learning' | 'indexes';
@@ -13,6 +14,7 @@ export type KnowledgeScreen = 'overview' | 'codes' | 'language' | 'attributes' |
 })
 export class AisrpCatalogManagerComponent {
   readonly svc = inject(AisrpCatalogKnowledgeService);
+  readonly refCatalog = inject(AisrpReferenceCatalogService);
 
   readonly activeScreen = signal<KnowledgeScreen>('overview');
   readonly testQuery = signal('PP010101010000');

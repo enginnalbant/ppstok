@@ -60,15 +60,14 @@ flowchart LR
   features_inventory -->|34| core_state["core/state"]
   features_inventory -->|15| core_domain["core/domain"]
   features_inventory -->|10| core_import_export["core/import-export"]
-  features_inventory -->|4| core_aisrp["core/aisrp"]
+  features_inventory -->|5| core_aisrp["core/aisrp"]
+  features_inventory -->|4| core_pdf["core/pdf"]
   features_inventory -->|4| core_recognition["core/recognition"]
-  features_inventory -->|3| core_pdf["core/pdf"]
   features_inventory -->|2| core_database["core/database"]
   features_inventory -->|2| core_outbox["core/outbox"]
   features_inventory -->|2| core_wasm["core/wasm"]
   features_shell["features/shell"] -->|5| features_inventory
   features_dashboard["features/dashboard"] -->|3| features_inventory
-  features_aisrp["features/aisrp"] -->|2| features_inventory
   app_root["app-root"] -->|1| features_inventory
   features_tools["features/tools"] -->|1| features_inventory
 ```

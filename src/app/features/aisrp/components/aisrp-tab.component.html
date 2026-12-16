@@ -37,9 +37,13 @@
         <span class="hidden sm:inline">Okunan Liste</span>
         <span class="px-1.5 py-0.5 rounded-full bg-emerald-600 text-white font-mono text-[10px] leading-none">{{ multiCount() }}</span>
       </button>
+      <button type="button" (click)="orchestrator.entryReportModalOpen.set(true)" class="px-2.5 py-1.5 rounded-xl border border-indigo-200 bg-indigo-50 hover:bg-indigo-100 text-indigo-800 text-xs font-bold flex items-center gap-1 cursor-pointer transition-all">
+        <mat-icon class="!text-[15px] !w-4 !h-4">assignment_turned_in</mat-icon>
+        <span class="hidden sm:inline">Giriş Raporu</span>
+      </button>
       <button type="button" (click)="syncLocalIndex()" [disabled]="isSyncing()" class="px-2.5 py-1.5 rounded-xl border border-slate-200 bg-white hover:border-emerald-400 text-slate-700 text-[11px] font-semibold flex items-center gap-1 cursor-pointer">
         <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-        <span>İndeks {{ syncSummary() || '' }}</span>
+        <span>Rehber {{ syncSummary() || refCatalog.totalGuideCount() }}</span>
       </button>
     </div>
   </header>
@@ -68,6 +72,7 @@
     </div>
   }
 
-  <!-- ANIMATED SINGLE-SCAN PRODUCT POPUP -->
+  <!-- ANIMATED SINGLE-SCAN PRODUCT POPUP & STOCK ENTRY REPORT MODAL -->
   <app-aisrp-product-popup />
+  <app-aisrp-entry-report-modal />
 </section>

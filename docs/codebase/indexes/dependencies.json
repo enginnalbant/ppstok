@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-16T06:52:22.850Z",
-    "git_commit": "dc5811c",
+    "generated_at": "2026-12-16T07:52:49.234Z",
+    "git_commit": "55c1e99",
     "mode": "incremental",
-    "duration_ms": 218,
-    "cache_hits": 946,
-    "reparsed_files": 1,
+    "duration_ms": 548,
+    "cache_hits": 911,
+    "reparsed_files": 38,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 1947,
+    "confirmed_static_edges": 1966,
     "runtime_dynamic_edges": 9,
     "circular_dependencies": 0,
     "boundary_violations": 0
@@ -25,7 +25,7 @@
     {
       "from": "core/aisrp",
       "to": "core/aisrp",
-      "count": 219
+      "count": 234
     },
     {
       "from": "features/purchasing",
@@ -63,6 +63,11 @@
       "count": 43
     },
     {
+      "from": "core/aisrp",
+      "to": "models",
+      "count": 38
+    },
+    {
       "from": "features/fason",
       "to": "features/fason",
       "count": 37
@@ -71,11 +76,6 @@
       "from": "features/dashboard",
       "to": "features/dashboard",
       "count": 36
-    },
-    {
-      "from": "core/aisrp",
-      "to": "models",
-      "count": 34
     },
     {
       "from": "features/inventory",
@@ -108,6 +108,11 @@
       "count": 24
     },
     {
+      "from": "core/pdf",
+      "to": "core/pdf",
+      "count": 20
+    },
+    {
       "from": "core/recognition",
       "to": "core/recognition",
       "count": 20
@@ -116,11 +121,6 @@
       "from": "features/tools",
       "to": "features/tools",
       "count": 20
-    },
-    {
-      "from": "core/pdf",
-      "to": "core/pdf",
-      "count": 19
     },
     {
       "from": "features/orders",
@@ -158,6 +158,11 @@
       "count": 13
     },
     {
+      "from": "features/aisrp",
+      "to": "features/aisrp",
+      "count": 13
+    },
+    {
       "from": "features/cari",
       "to": "core/state",
       "count": 13
@@ -170,11 +175,6 @@
     {
       "from": "rust/siparis-domain",
       "to": "rust/siparis-domain",
-      "count": 12
-    },
-    {
-      "from": "features/aisrp",
-      "to": "core/aisrp",
       "count": 12
     },
     {
@@ -203,11 +203,6 @@
       "count": 10
     },
     {
-      "from": "features/aisrp",
-      "to": "features/aisrp",
-      "count": 10
-    },
-    {
       "from": "features/inventory",
       "to": "core/import-export",
       "count": 10
@@ -220,6 +215,11 @@
     {
       "from": "core/recognition",
       "to": "models",
+      "count": 9
+    },
+    {
+      "from": "features/aisrp",
+      "to": "core/aisrp",
       "count": 9
     },
     {
@@ -240,11 +240,6 @@
     {
       "from": "core/domain",
       "to": "core/wasm",
-      "count": 8
-    },
-    {
-      "from": "features/aisrp",
-      "to": "models",
       "count": 8
     },
     {
@@ -283,6 +278,11 @@
       "count": 7
     },
     {
+      "from": "rust/siparis-wasm",
+      "to": "rust/siparis-wasm",
+      "count": 6
+    },
+    {
       "from": "tooling",
       "to": "tooling",
       "count": 6
@@ -291,11 +291,6 @@
       "from": "features/mal-kabul",
       "to": "core/state",
       "count": 6
-    },
-    {
-      "from": "rust/siparis-wasm",
-      "to": "rust/siparis-wasm",
-      "count": 5
     },
     {
       "from": "core/import-export",
@@ -310,6 +305,11 @@
     {
       "from": "features/dashboard",
       "to": "core/domain",
+      "count": 5
+    },
+    {
+      "from": "features/inventory",
+      "to": "core/aisrp",
       "count": 5
     },
     {
@@ -340,6 +340,11 @@
     {
       "from": "rust/aisrp-api",
       "to": "rust/aisrp-api",
+      "count": 4
+    },
+    {
+      "from": "core/aisrp",
+      "to": "core/wasm",
       "count": 4
     },
     {
@@ -374,12 +379,12 @@
     },
     {
       "from": "features/aisrp",
-      "to": "core/state",
+      "to": "models",
       "count": 4
     },
     {
       "from": "features/inventory",
-      "to": "core/aisrp",
+      "to": "core/pdf",
       "count": 4
     },
     {
@@ -405,11 +410,6 @@
     {
       "from": "rust/product-intelligence-api",
       "to": "rust/product-intelligence-api",
-      "count": 3
-    },
-    {
-      "from": "core/aisrp",
-      "to": "core/wasm",
       "count": 3
     },
     {
@@ -460,11 +460,6 @@
     {
       "from": "features/dashboard",
       "to": "features/purchasing",
-      "count": 3
-    },
-    {
-      "from": "features/inventory",
-      "to": "core/pdf",
       "count": 3
     },
     {
@@ -524,7 +519,7 @@
     },
     {
       "from": "features/aisrp",
-      "to": "features/inventory",
+      "to": "core/state",
       "count": 2
     },
     {
@@ -703,6 +698,11 @@
       "count": 1
     },
     {
+      "from": "core/pdf",
+      "to": "core/aisrp",
+      "count": 1
+    },
+    {
       "from": "core/product-intelligence",
       "to": "core/state",
       "count": 1
@@ -724,6 +724,11 @@
     },
     {
       "from": "core/state",
+      "to": "core/aisrp",
+      "count": 1
+    },
+    {
+      "from": "core/state",
       "to": "core/state",
       "count": 1
     },
@@ -739,6 +744,11 @@
     },
     {
       "from": "features/ai-assistant",
+      "to": "core/pdf",
+      "count": 1
+    },
+    {
+      "from": "features/aisrp",
       "to": "core/pdf",
       "count": 1
     },
@@ -1117,6 +1127,12 @@
     },
     {
       "from": "rust/crates/siparis-wasm/src/lib.rs",
+      "to": "rust/crates/siparis-wasm/src/ffi_aisrp_match.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/siparis-wasm/src/lib.rs",
       "to": "rust/crates/siparis-wasm/src/ffi_analytics.rs",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -1399,6 +1415,12 @@
     },
     {
       "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/sessions/stock-entry-report.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
       "to": "src/app/core/aisrp/sessions/session-engine.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -1418,6 +1440,18 @@
     {
       "from": "src/app/core/aisrp/aisrp.barrel.ts",
       "to": "src/app/core/aisrp/services/aisrp-quick-stock.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/aisrp.barrel.ts",
+      "to": "src/app/core/aisrp/catalog-knowledge/reference-catalog.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -1728,6 +1762,18 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/core/aisrp/catalog-knowledge/reference-catalog.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/catalog-knowledge/reference-catalog.utils.ts",
+      "to": "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/core/aisrp/catalog-knowledge/tests/catalog-codes.spec.ts",
       "to": "src/app/core/aisrp/catalog-knowledge/ingestion/catalog-ingest.utils.ts",
       "kind": "confirmed_static",
@@ -1998,6 +2044,12 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+      "to": "src/app/core/wasm/wasm-aisrp.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/core/aisrp/recognition/visual-stock-matcher.utils.ts",
       "to": "src/app/models/index.ts",
       "kind": "confirmed_static",
@@ -2113,6 +2165,12 @@
     },
     {
       "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "to": "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-platform.service.ts",
       "to": "src/app/core/aisrp/recognition/barcode-validator.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -2203,6 +2261,18 @@
     },
     {
       "from": "src/app/core/aisrp/services/aisrp-quick-stock.service.ts",
+      "to": "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-quick-stock.service.ts",
+      "to": "src/app/core/aisrp/catalog-knowledge/reference-catalog.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-quick-stock.service.ts",
       "to": "src/app/core/aisrp/sessions/scan-action-helpers.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -2214,8 +2284,38 @@
       "is_type_only": false
     },
     {
-      "from": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
+      "from": "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
       "to": "src/app/core/state/app-store.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
+      "to": "src/app/core/aisrp/indexing/local-indexeddb.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
+      "to": "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
+      "to": "src/app/core/aisrp/services/aisrp-catalog-knowledge.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
+      "to": "src/app/core/aisrp/catalog-knowledge/reference-catalog.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -2228,6 +2328,12 @@
     {
       "from": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
       "to": "src/app/core/aisrp/services/aisrp-platform.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/services/aisrp-visual-orchestrator.service.ts",
+      "to": "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -2347,6 +2453,12 @@
     },
     {
       "from": "src/app/core/aisrp/sessions/session-engine.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/sessions/stock-entry-report.utils.ts",
       "to": "src/app/models/index.ts",
       "kind": "confirmed_static",
       "is_type_only": true
@@ -2570,6 +2682,30 @@
     {
       "from": "src/app/core/aisrp/tests/recognition.spec.ts",
       "to": "src/app/core/aisrp/recognition/label-understanding.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/reference-vault-and-report.spec.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/aisrp/tests/reference-vault-and-report.spec.ts",
+      "to": "src/app/core/aisrp/catalog-knowledge/reference-catalog.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/reference-vault-and-report.spec.ts",
+      "to": "src/app/core/aisrp/sessions/atomic-quick-receipt.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/aisrp/tests/reference-vault-and-report.spec.ts",
+      "to": "src/app/core/aisrp/sessions/stock-entry-report.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -3678,6 +3814,18 @@
       "is_type_only": true
     },
     {
+      "from": "src/app/core/pdf/stock-entry-report-pdf.utils.ts",
+      "to": "src/app/core/aisrp/sessions/stock-entry-report.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/pdf/stock-entry-report-pdf.utils.ts",
+      "to": "src/app/core/pdf/pdf-font.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/core/pdf/stock-pdf.utils.ts",
       "to": "src/app/core/domain/stock-analytics.utils.ts",
       "kind": "confirmed_static",
@@ -4016,6 +4164,12 @@
     {
       "from": "src/app/core/state/app-store.service.ts",
       "to": "src/app/core/domain/order-summary.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/state/app-store.service.ts",
+      "to": "src/app/core/aisrp/catalog-knowledge/reference-catalog.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -4753,19 +4907,31 @@
     },
     {
       "from": "src/app/features/aisrp/aisrp.barrel.ts",
-      "to": "src/app/features/aisrp/components/aisrp-result-card.component.ts",
+      "to": "src/app/features/aisrp/components/aisrp-catalog-manager.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/aisrp.barrel.ts",
+      "to": "src/app/features/aisrp/components/aisrp-entry-report-modal.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/aisrp.barrel.ts",
+      "to": "src/app/features/aisrp/components/aisrp-multi-scan-list.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/aisrp.barrel.ts",
+      "to": "src/app/features/aisrp/components/aisrp-product-popup.component.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
     {
       "from": "src/app/features/aisrp/aisrp.barrel.ts",
       "to": "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
-      "kind": "confirmed_static",
-      "is_type_only": false
-    },
-    {
-      "from": "src/app/features/aisrp/aisrp.barrel.ts",
-      "to": "src/app/features/aisrp/components/aisrp-session-list.component.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -4795,11 +4961,35 @@
     },
     {
       "from": "src/app/features/aisrp/components/aisrp-catalog-manager.component.ts",
+      "to": "src/app/core/aisrp/services/aisrp-reference-catalog.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-catalog-manager.component.ts",
       "to": "src/app/core/aisrp/catalog-knowledge/catalog-knowledge.barrel.ts",
       "kind": "confirmed_static",
       "is_type_only": true
     },
     {
+      "from": "src/app/features/aisrp/components/aisrp-entry-report-modal.component.ts",
+      "to": "src/app/core/state/app-store.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-entry-report-modal.component.ts",
+      "to": "src/app/core/aisrp/aisrp.barrel.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/aisrp/components/aisrp-entry-report-modal.component.ts",
+      "to": "src/app/core/pdf/stock-entry-report-pdf.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/features/aisrp/components/aisrp-multi-scan-list.component.ts",
       "to": "src/app/core/aisrp/aisrp.barrel.ts",
       "kind": "confirmed_static",
@@ -4807,24 +4997,6 @@
     },
     {
       "from": "src/app/features/aisrp/components/aisrp-multi-scan-list.component.ts",
-      "to": "src/app/models/index.ts",
-      "kind": "confirmed_static",
-      "is_type_only": true
-    },
-    {
-      "from": "src/app/features/aisrp/components/aisrp-pipeline-workflow.component.ts",
-      "to": "src/app/core/aisrp/aisrp.barrel.ts",
-      "kind": "confirmed_static",
-      "is_type_only": false
-    },
-    {
-      "from": "src/app/features/aisrp/components/aisrp-pipeline-workflow.component.ts",
-      "to": "src/app/core/aisrp/intelligence/ai-evidence-comparator.utils.ts",
-      "kind": "confirmed_static",
-      "is_type_only": true
-    },
-    {
-      "from": "src/app/features/aisrp/components/aisrp-pipeline-workflow.component.ts",
       "to": "src/app/models/index.ts",
       "kind": "confirmed_static",
       "is_type_only": true
@@ -4836,36 +5008,6 @@
       "is_type_only": false
     },
     {
-      "from": "src/app/features/aisrp/components/aisrp-result-card.component.ts",
-      "to": "src/app/core/aisrp/aisrp.barrel.ts",
-      "kind": "confirmed_static",
-      "is_type_only": false
-    },
-    {
-      "from": "src/app/features/aisrp/components/aisrp-result-card.component.ts",
-      "to": "src/app/core/state/app-store.service.ts",
-      "kind": "confirmed_static",
-      "is_type_only": false
-    },
-    {
-      "from": "src/app/features/aisrp/components/aisrp-result-card.component.ts",
-      "to": "src/app/core/state/app-ui.service.ts",
-      "kind": "confirmed_static",
-      "is_type_only": false
-    },
-    {
-      "from": "src/app/features/aisrp/components/aisrp-result-card.component.ts",
-      "to": "src/app/models/index.ts",
-      "kind": "confirmed_static",
-      "is_type_only": true
-    },
-    {
-      "from": "src/app/features/aisrp/components/aisrp-result-card.component.ts",
-      "to": "src/app/features/inventory/inventory.barrel.ts",
-      "kind": "confirmed_static",
-      "is_type_only": false
-    },
-    {
       "from": "src/app/features/aisrp/components/aisrp-search-graph.component.ts",
       "to": "src/app/core/aisrp/aisrp.barrel.ts",
       "kind": "confirmed_static",
@@ -4882,30 +5024,6 @@
       "to": "src/app/models/index.ts",
       "kind": "confirmed_static",
       "is_type_only": true
-    },
-    {
-      "from": "src/app/features/aisrp/components/aisrp-session-list.component.ts",
-      "to": "src/app/core/aisrp/aisrp.barrel.ts",
-      "kind": "confirmed_static",
-      "is_type_only": false
-    },
-    {
-      "from": "src/app/features/aisrp/components/aisrp-session-list.component.ts",
-      "to": "src/app/core/state/app-store.service.ts",
-      "kind": "confirmed_static",
-      "is_type_only": false
-    },
-    {
-      "from": "src/app/features/aisrp/components/aisrp-session-list.component.ts",
-      "to": "src/app/models/index.ts",
-      "kind": "confirmed_static",
-      "is_type_only": true
-    },
-    {
-      "from": "src/app/features/aisrp/components/aisrp-session-list.component.ts",
-      "to": "src/app/features/inventory/inventory.barrel.ts",
-      "kind": "confirmed_static",
-      "is_type_only": false
     },
     {
       "from": "src/app/features/aisrp/components/aisrp-tab.component.ts",
@@ -4950,16 +5068,10 @@
       "is_type_only": false
     },
     {
-      "from": "src/app/features/aisrp/components/aisrp-vision-toolbar.component.ts",
-      "to": "src/app/core/aisrp/aisrp.barrel.ts",
+      "from": "src/app/features/aisrp/components/aisrp-tab.component.ts",
+      "to": "src/app/features/aisrp/components/aisrp-entry-report-modal.component.ts",
       "kind": "confirmed_static",
       "is_type_only": false
-    },
-    {
-      "from": "src/app/features/aisrp/components/aisrp-vision-toolbar.component.ts",
-      "to": "src/app/models/index.ts",
-      "kind": "confirmed_static",
-      "is_type_only": true
     },
     {
       "from": "src/app/features/cari/cari.barrel.ts",
@@ -6494,6 +6606,18 @@
     {
       "from": "src/app/features/inventory/components/stok-hareketleri-table.component.ts",
       "to": "src/app/features/inventory/services/stock-movements.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/components/stok-raporlari-tab.component.ts",
+      "to": "src/app/core/aisrp/sessions/stock-entry-report.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/inventory/components/stok-raporlari-tab.component.ts",
+      "to": "src/app/core/pdf/stock-entry-report-pdf.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -12578,11 +12702,11 @@
     },
     {
       "file": "src/app/core/state/app-store.service.ts",
-      "fan_in": 83
+      "fan_in": 82
     },
     {
       "file": "src/app/core/state/app-ui.service.ts",
-      "fan_in": 59
+      "fan_in": 58
     },
     {
       "file": "src/app/features/inventory/services/inventory-dashboard.service.ts",
@@ -12621,12 +12745,12 @@
       "fan_in": 15
     },
     {
-      "file": "src/app/features/purchasing/services/planned-orders.service.ts",
+      "file": "src/app/core/pdf/pdf-font.utils.ts",
       "fan_in": 15
     },
     {
-      "file": "src/app/core/pdf/pdf-font.utils.ts",
-      "fan_in": 14
+      "file": "src/app/features/purchasing/services/planned-orders.service.ts",
+      "fan_in": 15
     },
     {
       "file": "src/app/core/product-intelligence/product-intelligence.service.ts",
@@ -12669,11 +12793,11 @@
       "fan_in": 12
     },
     {
-      "file": "src/app/features/inventory/inventory.barrel.ts",
+      "file": "src/app/core/aisrp/identity/normalizer.utils.ts",
       "fan_in": 11
     },
     {
-      "file": "src/app/core/aisrp/identity/normalizer.utils.ts",
+      "file": "src/app/core/aisrp/recognition/visual-signal-parser.utils.ts",
       "fan_in": 11
     },
     {
@@ -12685,11 +12809,11 @@
       "fan_in": 11
     },
     {
-      "file": "src/app/core/aisrp/aisrp.barrel.ts",
+      "file": "src/app/features/cari/logic/cari-view-helpers.utils.ts",
       "fan_in": 10
     },
     {
-      "file": "src/app/features/cari/logic/cari-view-helpers.utils.ts",
+      "file": "src/app/features/cari/logic/cari-statements.utils.ts",
       "fan_in": 10
     }
   ]

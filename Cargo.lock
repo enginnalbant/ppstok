@@ -479,6 +479,7 @@ version = "0.2.0"
 name = "siparis-wasm"
 version = "0.2.0"
 dependencies = [
+ "aisrp-core",
  "product-intelligence-core",
  "serde_json",
  "siparis-domain",

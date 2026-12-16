@@ -2,6 +2,7 @@
 //! All `unsafe` blocks are strictly confined to documented pointer/length FFI boundaries.
 
 mod ffi_aisrp;
+mod ffi_aisrp_match;
 mod ffi_analytics;
 mod ffi_intelligence;
 mod ffi_text;
@@ -9,6 +10,7 @@ mod ffi_text;
 mod tests;
 
 pub use ffi_aisrp::*;
+pub use ffi_aisrp_match::*;
 pub use ffi_analytics::*;
 pub use ffi_intelligence::*;
 pub use ffi_text::*;

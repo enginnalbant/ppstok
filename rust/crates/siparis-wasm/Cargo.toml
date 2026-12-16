@@ -9,6 +9,7 @@ name = "siparis_engine"
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
+aisrp-core = { path = "../aisrp-core" }
 siparis-domain = { path = "../siparis-domain" }
 product-intelligence-core = { path = "../product-intelligence-core" }
 serde_json = "1.0"
