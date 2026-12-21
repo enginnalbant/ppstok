@@ -6,6 +6,7 @@
 | `.github` | 1 |
 | `.github/workflows` | 1 |
 | `.kiro/steering` | 1 |
+| `backend` | 1 |
 | `backend/db` | 4 |
 | `backend/lib` | 1 |
 | `docs/adr` | 10 |
@@ -15,7 +16,7 @@
 | `docs/architecture` | 3 |
 | `docs/domain` | 2 |
 | `docs/product-intelligence` | 11 |
-| `docs/reports` | 1 |
+| `docs/reports` | 2 |
 | `docs/runbooks` | 6 |
 | `drizzle/meta` | 1 |
 | `rust` | 1 |
@@ -42,7 +43,7 @@
 | `rust/crates/siparis-domain/src` | 13 |
 | `rust/crates/siparis-wasm` | 1 |
 | `rust/crates/siparis-wasm/src` | 7 |
-| `scripts` | 8 |
+| `scripts` | 9 |
 | `scripts/indexer` | 9 |
 | `src` | 4 |
 | `src/app` | 5 |
@@ -87,7 +88,7 @@
 | `src/app/features` | 1 |
 | `src/app/features/ai-assistant` | 1 |
 | `src/app/features/ai-assistant/components` | 19 |
-| `src/app/features/ai-assistant/engines` | 22 |
+| `src/app/features/ai-assistant/engines` | 24 |
 | `src/app/features/ai-assistant/services` | 4 |
 | `src/app/features/aisrp` | 1 |
 | `src/app/features/aisrp/components` | 14 |

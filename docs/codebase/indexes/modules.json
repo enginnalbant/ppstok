@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:40:50.653Z",
-    "git_commit": "51d6114",
+    "generated_at": "2026-12-21T14:47:13.656Z",
+    "git_commit": "535d285",
     "mode": "incremental",
-    "duration_ms": 282,
-    "cache_hits": 1010,
-    "reparsed_files": 27,
+    "duration_ms": 263,
+    "cache_hits": 1031,
+    "reparsed_files": 11,
     "analysis_status": "complete"
   },
   "modules": [
@@ -557,7 +557,7 @@
     },
     {
       "name": "docs",
-      "file_count": 38,
+      "file_count": 39,
       "files": [
         "docs/adr/0001-data-ownership-and-outbox-bridge.md",
         "docs/adr/0002-atomic-stock-commands-and-reconciliation.md",
@@ -590,6 +590,7 @@
         "docs/product-intelligence/PRODUCT_DOMAIN_MODEL.md",
         "docs/product-intelligence/PRODUCT_INTELLIGENCE_OVERVIEW.md",
         "docs/product-intelligence/TERMINOLOGY_MODEL.md",
+        "docs/reports/PERFORMANCE_BASELINE.md",
         "docs/reports/QUALITY_SCORECARD_EVIDENCE.md",
         "docs/runbooks/BACKUP_RESTORE_AND_RECONCILIATION_DRILL.md",
         "docs/runbooks/OUTBOX_DLQ_AND_GRAPH_RECOVERY.md",
@@ -619,7 +620,7 @@
     },
     {
       "name": "features/ai-assistant",
-      "file_count": 46,
+      "file_count": 48,
       "files": [
         "src/app/features/ai-assistant/ai-assistant.barrel.ts",
         "src/app/features/ai-assistant/components/ai-analytics-panel.component.html",
@@ -642,6 +643,8 @@
         "src/app/features/ai-assistant/components/ai-runtime-panel.component.html",
         "src/app/features/ai-assistant/components/ai-runtime-panel.component.ts",
         "src/app/features/ai-assistant/engines/action-gateway.engine.ts",
+        "src/app/features/ai-assistant/engines/ai-backend-client.spec.ts",
+        "src/app/features/ai-assistant/engines/ai-backend-client.utils.ts",
         "src/app/features/ai-assistant/engines/ai-bi-analyzers.spec.ts",
         "src/app/features/ai-assistant/engines/ai-bi-analyzers.utils.ts",
         "src/app/features/ai-assistant/engines/ai-bi-orders-cari.utils.ts",
@@ -696,6 +699,7 @@
         "src/app/features/ai-assistant/components/ai-runtime-panel.component.ts"
       ],
       "logic_files": [
+        "src/app/features/ai-assistant/engines/ai-backend-client.utils.ts",
         "src/app/features/ai-assistant/engines/ai-bi-analyzers.utils.ts",
         "src/app/features/ai-assistant/engines/ai-bi-orders-cari.utils.ts",
         "src/app/features/ai-assistant/engines/ai-bi-secondary.utils.ts",
@@ -708,6 +712,7 @@
         "src/app/features/ai-assistant/engines/rag-policy.utils.ts"
       ],
       "test_files": [
+        "src/app/features/ai-assistant/engines/ai-backend-client.spec.ts",
         "src/app/features/ai-assistant/engines/ai-bi-analyzers.spec.ts",
         "src/app/features/ai-assistant/engines/ai-governance-d2.spec.ts",
         "src/app/features/ai-assistant/engines/phase10-12-analytics-learning.spec.ts",
@@ -2067,7 +2072,7 @@
     },
     {
       "name": "root-config",
-      "file_count": 30,
+      "file_count": 31,
       "files": [
         ".kiro/steering/ai-governance.md",
         ".postcssrc.json",
@@ -2081,6 +2086,7 @@
         "backend/db/index.ts",
         "backend/db/schema.ts",
         "backend/lib/firebase-admin.ts",
+        "backend/package.json",
         "Cargo.toml",
         "CLAUDE.md",
         "docker-compose.yml",
@@ -2344,12 +2350,13 @@
     },
     {
       "name": "tooling",
-      "file_count": 17,
+      "file_count": 18,
       "files": [
         "scripts/benchmark-wasm.mjs",
         "scripts/build-catalog-snapshot.mjs",
         "scripts/build-reference-catalog.mjs",
         "scripts/check-architecture.mjs",
+        "scripts/check-python-arch.mjs",
         "scripts/indexer/config.mjs",
         "scripts/indexer/docs-generator.mjs",
         "scripts/indexer/graph-generator.mjs",

@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 69
-- **Total Test Cases:** 307
+- **Test Files:** 70
+- **Total Test Cases:** 310
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -54,6 +54,7 @@
 | `src/app/core/wasm/wasm-engine.spec.ts` | node:test | 2 | core/wasm, core/domain |
 | `src/app/core/wasm/wasm-extended.spec.ts` | node:test | 3 | core/wasm |
 | `src/app/core/wasm/wasm-reconciliation.spec.ts` | node:test | 2 | core/wasm |
+| `src/app/features/ai-assistant/engines/ai-backend-client.spec.ts` | node:test | 3 | features/ai-assistant |
 | `src/app/features/ai-assistant/engines/ai-bi-analyzers.spec.ts` | node:test | 5 | models, features/ai-assistant |
 | `src/app/features/ai-assistant/engines/ai-governance-d2.spec.ts` | node:test | 3 | core/domain, features/ai-assistant |
 | `src/app/features/ai-assistant/engines/phase10-12-analytics-learning.spec.ts` | node:test | 4 | features/ai-assistant |

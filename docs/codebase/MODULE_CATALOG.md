@@ -18,9 +18,9 @@
 | `core/seed` | 2 | 0 | 0 | 2 | 0 |
 | `core/state` | 2 | 0 | 0 | 0 | 0 |
 | `core/wasm` | 9 | 0 | 0 | 0 | 3 |
-| `docs` | 38 | 0 | 0 | 2 | 0 |
+| `docs` | 39 | 0 | 0 | 2 | 0 |
 | `features` | 1 | 0 | 0 | 0 | 0 |
-| `features/ai-assistant` | 46 | 4 | 19 | 10 | 6 |
+| `features/ai-assistant` | 48 | 4 | 19 | 11 | 7 |
 | `features/aisrp` | 15 | 0 | 14 | 0 | 0 |
 | `features/cari` | 51 | 3 | 40 | 5 | 2 |
 | `features/dashboard` | 23 | 1 | 16 | 4 | 1 |
@@ -36,7 +36,7 @@
 | `features/shell` | 21 | 0 | 18 | 2 | 0 |
 | `features/tools` | 3 | 1 | 1 | 0 | 0 |
 | `models` | 20 | 0 | 0 | 0 | 0 |
-| `root-config` | 30 | 0 | 0 | 0 | 0 |
+| `root-config` | 31 | 0 | 0 | 0 | 0 |
 | `rust-workspace` | 1 | 0 | 0 | 0 | 0 |
 | `rust/ai-platform-api` | 18 | 0 | 0 | 0 | 1 |
 | `rust/aisrp-api` | 6 | 0 | 0 | 0 | 1 |
@@ -48,4 +48,4 @@
 | `rust/siparis-cli` | 11 | 0 | 0 | 0 | 1 |
 | `rust/siparis-domain` | 14 | 0 | 0 | 0 | 2 |
 | `rust/siparis-wasm` | 8 | 0 | 0 | 0 | 1 |
-| `tooling` | 17 | 0 | 0 | 0 | 0 |
+| `tooling` | 18 | 0 | 0 | 0 | 0 |

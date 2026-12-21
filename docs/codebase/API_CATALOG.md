@@ -138,8 +138,9 @@
 - `Db.deleteReminder` (`src/app/core/database/db.service.ts`:L199)
 - `Db.deleteBookmark` (`src/app/core/database/db.service.ts`:L200)
 
-## External HTTP / Fetch Calls (4)
+## External HTTP / Fetch Calls (5)
 - `src/app/core/pdf/pdf-font.utils.ts`:L28 — `fetch(url)`
 - `src/app/core/wasm/wasm-engine.ts`:L35 — `fetch(wasmUrl)`
+- `src/app/features/ai-assistant/engines/ai-backend-client.utils.ts`:L31 — `fetch(`${base}${path}`)`
 - `src/app/features/ai-assistant/engines/ai-sse-client.utils.ts`:L28 — `fetch(url)`
 - `src/app/features/ai-assistant/engines/ai-sse-client.utils.ts`:L67 — `fetch(url)`

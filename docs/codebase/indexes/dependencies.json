@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:40:50.653Z",
-    "git_commit": "51d6114",
+    "generated_at": "2026-12-21T14:47:13.656Z",
+    "git_commit": "535d285",
     "mode": "incremental",
-    "duration_ms": 282,
-    "cache_hits": 1010,
-    "reparsed_files": 27,
+    "duration_ms": 263,
+    "cache_hits": 1031,
+    "reparsed_files": 11,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 2135,
+    "confirmed_static_edges": 2138,
     "runtime_dynamic_edges": 9,
     "circular_dependencies": 0,
     "boundary_violations": 0
@@ -50,7 +50,7 @@
     {
       "from": "features/ai-assistant",
       "to": "features/ai-assistant",
-      "count": 69
+      "count": 71
     },
     {
       "from": "features/orders",
@@ -95,7 +95,7 @@
     {
       "from": "features/ai-assistant",
       "to": "models",
-      "count": 30
+      "count": 31
     },
     {
       "from": "core/database",
@@ -5521,6 +5521,18 @@
       "is_type_only": true
     },
     {
+      "from": "src/app/features/ai-assistant/engines/ai-backend-client.spec.ts",
+      "to": "src/app/features/ai-assistant/engines/ai-backend-client.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/ai-assistant/engines/ai-backend-client.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
       "from": "src/app/features/ai-assistant/engines/ai-bi-analyzers.spec.ts",
       "to": "src/app/models/index.ts",
       "kind": "confirmed_static",
@@ -5945,6 +5957,12 @@
       "to": "src/app/models/index.ts",
       "kind": "confirmed_static",
       "is_type_only": true
+    },
+    {
+      "from": "src/app/features/ai-assistant/services/ai-gateway-rag.service.ts",
+      "to": "src/app/features/ai-assistant/engines/ai-backend-client.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
     },
     {
       "from": "src/app/features/ai-assistant/services/ai-gateway-rag.service.ts",
@@ -13757,7 +13775,7 @@
   "high_coupling": [
     {
       "file": "src/app/models/index.ts",
-      "fan_in": 271
+      "fan_in": 272
     },
     {
       "file": "src/app/core/state/app-store.service.ts",

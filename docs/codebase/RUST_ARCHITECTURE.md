@@ -11,7 +11,7 @@
 | `rust/crates/ai-platform-api/src/auth.rs` | 210 | `VALID_ROLES`, `role_permissions`, `VerifiedPrincipal`, `has_permission`, `require_permission`, `sign_service_token`, `verify_signed_token`, `authenticate_headers` |
 | `rust/crates/ai-platform-api/src/crypto.rs` | 173 | `sha256_bytes`, `hex_encode`, `hex_decode`, `sha256_hex`, `hmac_sha256_hex`, `constant_time_eq`, `now_epoch_secs`, `now_iso_utc` |
 | `rust/crates/ai-platform-api/src/eval.rs` | 165 | `EvaluationStore`, `golden_cases`, `run_benchmark`, `promote`, `state` |
-| `rust/crates/ai-platform-api/src/gateway_approval.rs` | 100 | `decide_approval`, `list_approvals`, `list_audit_logs` |
+| `rust/crates/ai-platform-api/src/gateway_approval.rs` | 106 | `decide_approval`, `list_approvals`, `list_audit_logs` |
 | `rust/crates/ai-platform-api/src/gateway_catalog.rs` | 102 | `MAX_QUANTITY`, `MAX_AMOUNT_TRY`, `tool_tier`, `role_allows_tier`, `tool_allowed_roles`, `validate_parameters` |
 | `rust/crates/ai-platform-api/src/gateway_io.rs` | 76 | `AuditEvent`, `load_state`, `persist_approvals`, `build_and_append_audit` |
 | `rust/crates/ai-platform-api/src/gateway_store.rs` | 157 | `ActionGatewayStore`, `new`, `backend_name`, `register_executor`, `authorize_and_execute` |

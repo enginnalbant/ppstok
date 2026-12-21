@@ -2,26 +2,26 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:40:50.653Z",
-    "git_commit": "51d6114",
+    "generated_at": "2026-12-21T14:47:13.656Z",
+    "git_commit": "535d285",
     "mode": "incremental",
-    "duration_ms": 282,
-    "cache_hits": 1010,
-    "reparsed_files": 27,
+    "duration_ms": 263,
+    "cache_hits": 1031,
+    "reparsed_files": 11,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1129,
-    "total_indexed": 1037,
-    "total_excluded": 29,
-    "total_unindexed": 85,
+    "total_discovered": 1136,
+    "total_indexed": 1042,
+    "total_excluded": 30,
+    "total_unindexed": 87,
     "by_language": {
-      "markdown": 50,
+      "markdown": 51,
       "yaml": 2,
-      "json": 13,
-      "typescript": 611,
+      "json": 14,
+      "typescript": 613,
       "toml": 12,
-      "javascript": 19,
+      "javascript": 20,
       "firestore-rules": 1,
       "rust": 97,
       "css": 2,
@@ -50,9 +50,9 @@
       "language": "yaml",
       "module": "ci-cd",
       "layer": "infrastructure",
-      "lines": 94,
-      "size_bytes": 2804,
-      "hash": "a0c467abe7903796",
+      "lines": 101,
+      "size_bytes": 3343,
+      "hash": "b62f3c46a3db095a",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -242,6 +242,20 @@
         "adminAuth"
       ],
       "symbol_count": 1,
+      "dependencies": []
+    },
+    {
+      "path": "backend/package.json",
+      "name": "package.json",
+      "directory": "backend",
+      "language": "json",
+      "module": "root-config",
+      "layer": "config",
+      "lines": 22,
+      "size_bytes": 631,
+      "hash": "b2220c23601ed21d",
+      "exports": [],
+      "symbol_count": 0,
       "dependencies": []
     },
     {
@@ -721,15 +735,29 @@
       "dependencies": []
     },
     {
+      "path": "docs/reports/PERFORMANCE_BASELINE.md",
+      "name": "PERFORMANCE_BASELINE.md",
+      "directory": "docs/reports",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 23,
+      "size_bytes": 1995,
+      "hash": "6cc0398a721abcc3",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
       "path": "docs/reports/QUALITY_SCORECARD_EVIDENCE.md",
       "name": "QUALITY_SCORECARD_EVIDENCE.md",
       "directory": "docs/reports",
       "language": "markdown",
       "module": "docs",
       "layer": "config",
-      "lines": 39,
-      "size_bytes": 4931,
-      "hash": "1b73d1c814162f8f",
+      "lines": 40,
+      "size_bytes": 5436,
+      "hash": "30d5d63a93fc174c",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -937,9 +965,9 @@
       "language": "json",
       "module": "root-config",
       "layer": "config",
-      "lines": 75,
-      "size_bytes": 3914,
-      "hash": "a2bfb11c53bc8c9e",
+      "lines": 76,
+      "size_bytes": 4124,
+      "hash": "72fe4e2a1a28cded",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -1092,9 +1120,9 @@
       "language": "rust",
       "module": "rust/ai-platform-api",
       "layer": "rust-wasm-engine",
-      "lines": 100,
-      "size_bytes": 3298,
-      "hash": "dc674d5ac12101ac",
+      "lines": 106,
+      "size_bytes": 3506,
+      "hash": "de19d398197d3211",
       "exports": [
         "decide_approval",
         "list_approvals",
@@ -3106,6 +3134,20 @@
       "hash": "8e05fe3fdb26b442",
       "exports": [],
       "symbol_count": 8,
+      "dependencies": []
+    },
+    {
+      "path": "scripts/check-python-arch.mjs",
+      "name": "check-python-arch.mjs",
+      "directory": "scripts",
+      "language": "javascript",
+      "module": "tooling",
+      "layer": "infrastructure",
+      "lines": 77,
+      "size_bytes": 2477,
+      "hash": "a6fbd2e611b50e25",
+      "exports": [],
+      "symbol_count": 2,
       "dependencies": []
     },
     {
@@ -8170,6 +8212,46 @@
       ]
     },
     {
+      "path": "src/app/features/ai-assistant/engines/ai-backend-client.spec.ts",
+      "name": "ai-backend-client.spec.ts",
+      "directory": "src/app/features/ai-assistant/engines",
+      "language": "typescript",
+      "module": "features/ai-assistant",
+      "layer": "test",
+      "lines": 58,
+      "size_bytes": 2733,
+      "hash": "727ef90c2130c86b",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/features/ai-assistant/engines/ai-backend-client.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/ai-assistant/engines/ai-backend-client.utils.ts",
+      "name": "ai-backend-client.utils.ts",
+      "directory": "src/app/features/ai-assistant/engines",
+      "language": "typescript",
+      "module": "features/ai-assistant",
+      "layer": "utility",
+      "lines": 119,
+      "size_bytes": 3613,
+      "hash": "a1fb9d4360748d41",
+      "exports": [
+        "CanonicalApiConfig",
+        "RemoteApiResult",
+        "postCanonicalDocumentIngest",
+        "fetchCanonicalDocuments",
+        "postCanonicalDocumentVerify",
+        "searchCanonicalDocuments",
+        "createGatewayAuditEntry"
+      ],
+      "symbol_count": 8,
+      "dependencies": [
+        "src/app/models/index.ts"
+      ]
+    },
+    {
       "path": "src/app/features/ai-assistant/engines/ai-bi-analyzers.spec.ts",
       "name": "ai-bi-analyzers.spec.ts",
       "directory": "src/app/features/ai-assistant/engines",
@@ -8665,17 +8747,18 @@
       "language": "typescript",
       "module": "features/ai-assistant",
       "layer": "service",
-      "lines": 189,
-      "size_bytes": 8946,
-      "hash": "76b708978b4ba8d5",
+      "lines": 219,
+      "size_bytes": 11357,
+      "hash": "9a70e67f272a7fb8",
       "exports": [
         "AiGatewayRagService"
       ],
-      "symbol_count": 23,
+      "symbol_count": 28,
       "dependencies": [
         "src/app/core/outbox/outbox-db.service.ts",
         "src/app/core/state/app-store.service.ts",
         "src/app/models/index.ts",
+        "src/app/features/ai-assistant/engines/ai-backend-client.utils.ts",
         "src/app/features/ai-assistant/engines/action-gateway.engine.ts",
         "src/app/features/ai-assistant/engines/gateway-rag-storage.utils.ts",
         "src/app/features/ai-assistant/engines/rag-document.engine.ts"
@@ -19059,9 +19142,9 @@
       "language": "html",
       "module": "features/shell",
       "layer": "ui-component",
-      "lines": 142,
-      "size_bytes": 10214,
-      "hash": "bcb5eafcf164dd2f",
+      "lines": 143,
+      "size_bytes": 10299,
+      "hash": "10fe494c3831df5a",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -20177,6 +20260,10 @@
       "reason": "excluded-directory"
     },
     {
+      "path": "services/graph-service/tests/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
       "path": "src/assets/icons/icon-192.svg",
       "reason": "binary-asset"
     },
@@ -20463,6 +20550,10 @@
       "reason": "unsupported-extension:.txt"
     },
     {
+      "path": "services/event-worker/tests/fake_pg_helpers.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
       "path": "services/event-worker/tests/test_firestore_relay.py",
       "reason": "unsupported-extension:.py"
     },
@@ -20516,6 +20607,10 @@
     },
     {
       "path": "services/graph-service/schema/cypher_schema.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
+      "path": "services/graph-service/tests/test_snapshot_and_health.py",
       "reason": "unsupported-extension:.py"
     },
     {

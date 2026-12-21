@@ -1,13 +1,13 @@
 # Indexing Report
 
-- **Generated At:** `2026-12-21T14:40:50.653Z`
-- **Git Commit:** `51d6114`
+- **Generated At:** `2026-12-21T14:47:13.656Z`
+- **Git Commit:** `535d285`
 - **Mode:** `incremental`
-- **Duration:** 282 ms
-- **Total Repository Files Discovered:** 1129
-- **Total Source Files Indexed:** 1037
-- **Total Files Excluded:** 29
-- **Incremental Cache Hits:** 1010
-- **Re-parsed Files:** 27
-- **Total Symbols Indexed:** 4732
+- **Duration:** 263 ms
+- **Total Repository Files Discovered:** 1136
+- **Total Source Files Indexed:** 1042
+- **Total Files Excluded:** 30
+- **Incremental Cache Hits:** 1031
+- **Re-parsed Files:** 11
+- **Total Symbols Indexed:** 4747
 - **Parsing Failures:** 0
