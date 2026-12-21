@@ -1,12 +1,12 @@
 //! Shared state, RBAC policy, idempotent batch job store, and Ollama Tier-5 fallback adapter.
 
-use std::collections::HashMap;
-use std::sync::{Arc, RwLock};
-use serde::{Deserialize, Serialize};
 use product_intelligence_core::{
     default_taxonomy, discovery::CategoryVersionSnapshot, CategoryNode, ClassificationResult,
     EvaluationReport, FeedbackEvent, LearningMemory, PolicyConfig, ProductAnalysis,
 };
+use serde::{Deserialize, Serialize};
+use std::collections::HashMap;
+use std::sync::{Arc, RwLock};
 
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct BatchJobRecord {
@@ -76,7 +76,13 @@ impl EngineState {
         }
     }
 
-    pub fn append_audit(&mut self, action: &str, actor_role: &str, target_id: &str, detail: String) {
+    pub fn append_audit(
+        &mut self,
+        action: &str,
+        actor_role: &str,
+        target_id: &str,
+        detail: String,
+    ) {
         let next_id = format!("aud-{:04}", self.audit_log.len() + 1);
         self.audit_log.push(AuditEventRecord {
             id: next_id,
@@ -93,7 +99,10 @@ impl EngineState {
             "FEEDBACK_RECORDED",
             actor_role,
             &event.product_id,
-            format!("Decision={} corrected={:?}", event.user_decision, event.corrected_category),
+            format!(
+                "Decision={} corrected={:?}",
+                event.user_decision, event.corrected_category
+            ),
         );
         self.learning.record_feedback(event, identity);
     }

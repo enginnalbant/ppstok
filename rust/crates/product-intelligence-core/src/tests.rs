@@ -11,7 +11,11 @@ use crate::understanding::analyze_product;
 fn mandatory_scenarios_a_through_g_all_pass() {
     let report = run_evaluation_benchmark(&PolicyConfig::default());
     for sc in &report.scenarios {
-        assert!(sc.passed, "Scenario {} ({}) failed: {}", sc.scenario_code, sc.title, sc.summary);
+        assert!(
+            sc.passed,
+            "Scenario {} ({}) failed: {}",
+            sc.scenario_code, sc.title, sc.summary
+        );
     }
     assert_eq!(report.false_category_creation_rate, 0.0);
     assert_eq!(report.conflict_detection_rate, 1.0);
@@ -33,10 +37,22 @@ fn extracts_structured_attributes_from_turkish_din_screw() {
     assert_eq!(a.product_identity, "Screw");
     assert_eq!(a.product_family, "Fasteners");
     assert_eq!(a.product_subtype.as_deref(), Some("Pan Head Screw"));
-    assert!(a.attributes.iter().any(|x| x.key == "material" && x.value == "Stainless Steel"));
-    assert!(a.attributes.iter().any(|x| x.key == "diameter" && x.value == "M8"));
-    assert!(a.attributes.iter().any(|x| x.key == "length" && x.value == "30"));
-    assert!(a.attributes.iter().any(|x| x.key == "standard" && x.value == "DIN 7985"));
+    assert!(a
+        .attributes
+        .iter()
+        .any(|x| x.key == "material" && x.value == "Stainless Steel"));
+    assert!(a
+        .attributes
+        .iter()
+        .any(|x| x.key == "diameter" && x.value == "M8"));
+    assert!(a
+        .attributes
+        .iter()
+        .any(|x| x.key == "length" && x.value == "30"));
+    assert!(a
+        .attributes
+        .iter()
+        .any(|x| x.key == "standard" && x.value == "DIN 7985"));
 }
 
 #[test]
@@ -80,8 +96,18 @@ fn category_rollback_restores_previous_version_snapshot() {
     let mut v2 = v1.clone();
     v2[0].lifecycle_state = CategoryLifecycleState::Archived;
     let snaps = vec![
-        CategoryVersionSnapshot { version: 1, timestamp: "t1".into(), reason: "init".into(), categories: v1 },
-        CategoryVersionSnapshot { version: 2, timestamp: "t2".into(), reason: "archive".into(), categories: v2 },
+        CategoryVersionSnapshot {
+            version: 1,
+            timestamp: "t1".into(),
+            reason: "init".into(),
+            categories: v1,
+        },
+        CategoryVersionSnapshot {
+            version: 2,
+            timestamp: "t2".into(),
+            reason: "archive".into(),
+            categories: v2,
+        },
     ];
     let restored = rollback_categories(&snaps, 1).expect("v1 snapshot exists");
     assert_eq!(restored[0].lifecycle_state, CategoryLifecycleState::Active);

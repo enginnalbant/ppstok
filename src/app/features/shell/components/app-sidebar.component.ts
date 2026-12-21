@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import { AuthService } from '../../../core/database/auth.service';
 import { AppStoreService } from '../../../core/state/app-store.service';
 import { AppUiService } from '../../../core/state/app-ui.service';
 import { CariService } from '../../cari/cari.barrel';
@@ -21,6 +22,7 @@ import { SidebarSatinalmaMenuComponent } from './sidebar-satinalma-menu.componen
   host: { class: 'contents' }
 })
 export class AppSidebarComponent {
+  readonly auth = inject(AuthService);
   readonly ui = inject(AppUiService);
   readonly store = inject(AppStoreService);
   readonly orderForm = inject(OrderFormService);

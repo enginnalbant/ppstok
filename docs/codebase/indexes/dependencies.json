@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:11:43.316Z",
-    "git_commit": "b192241",
+    "generated_at": "2026-12-21T14:40:50.653Z",
+    "git_commit": "51d6114",
     "mode": "incremental",
-    "duration_ms": 223,
-    "cache_hits": 990,
-    "reparsed_files": 2,
+    "duration_ms": 282,
+    "cache_hits": 1010,
+    "reparsed_files": 27,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 2103,
+    "confirmed_static_edges": 2135,
     "runtime_dynamic_edges": 9,
     "circular_dependencies": 0,
     "boundary_violations": 0
@@ -73,14 +73,14 @@
       "count": 37
     },
     {
-      "from": "features/dashboard",
-      "to": "features/dashboard",
+      "from": "core/domain",
+      "to": "models",
       "count": 36
     },
     {
-      "from": "core/domain",
-      "to": "models",
-      "count": 35
+      "from": "features/dashboard",
+      "to": "features/dashboard",
+      "count": 36
     },
     {
       "from": "features/inventory",
@@ -143,6 +143,11 @@
       "count": 15
     },
     {
+      "from": "rust/ai-platform-api",
+      "to": "rust/ai-platform-api",
+      "count": 14
+    },
+    {
       "from": "features/product-intelligence",
       "to": "core/product-intelligence",
       "count": 14
@@ -178,6 +183,11 @@
       "count": 13
     },
     {
+      "from": "rust/product-intelligence-core",
+      "to": "rust/product-intelligence-core",
+      "count": 12
+    },
+    {
       "from": "rust/siparis-domain",
       "to": "rust/siparis-domain",
       "count": 12
@@ -196,11 +206,6 @@
       "from": "features/purchasing",
       "to": "models",
       "count": 11
-    },
-    {
-      "from": "rust/product-intelligence-core",
-      "to": "rust/product-intelligence-core",
-      "count": 10
     },
     {
       "from": "features/cari",
@@ -260,6 +265,16 @@
     {
       "from": "rust/aisrp-core",
       "to": "rust/aisrp-core",
+      "count": 7
+    },
+    {
+      "from": "rust/event-worker",
+      "to": "rust/event-worker",
+      "count": 7
+    },
+    {
+      "from": "rust/graph-service",
+      "to": "rust/graph-service",
       "count": 7
     },
     {
@@ -538,6 +553,11 @@
       "count": 3
     },
     {
+      "from": "root-config",
+      "to": "root-config",
+      "count": 2
+    },
+    {
       "from": "app-root",
       "to": "core/database",
       "count": 2
@@ -624,6 +644,11 @@
     },
     {
       "from": "features/shell",
+      "to": "core/database",
+      "count": 2
+    },
+    {
+      "from": "features/shell",
       "to": "features/cari",
       "count": 2
     },
@@ -645,11 +670,6 @@
     {
       "from": "features/tools",
       "to": "core/state",
-      "count": 2
-    },
-    {
-      "from": "app-entry",
-      "to": "app-entry",
       "count": 2
     },
     {
@@ -849,11 +869,6 @@
     },
     {
       "from": "features/shell",
-      "to": "core/database",
-      "count": 1
-    },
-    {
-      "from": "features/shell",
       "to": "features/fason",
       "count": 1
     },
@@ -879,6 +894,102 @@
     }
   ],
   "static_edges": [
+    {
+      "from": "backend/db/index.ts",
+      "to": "backend/db/schema.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "backend/db/schema.ts",
+      "to": "backend/db/ai-schema.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/ai-platform-api/src/lib.rs",
+      "to": "rust/crates/ai-platform-api/src/analytics.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/ai-platform-api/src/lib.rs",
+      "to": "rust/crates/ai-platform-api/src/auth.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/ai-platform-api/src/lib.rs",
+      "to": "rust/crates/ai-platform-api/src/crypto.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/ai-platform-api/src/lib.rs",
+      "to": "rust/crates/ai-platform-api/src/eval.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/ai-platform-api/src/lib.rs",
+      "to": "rust/crates/ai-platform-api/src/gateway_approval.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/ai-platform-api/src/lib.rs",
+      "to": "rust/crates/ai-platform-api/src/gateway_catalog.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/ai-platform-api/src/lib.rs",
+      "to": "rust/crates/ai-platform-api/src/gateway_io.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/ai-platform-api/src/lib.rs",
+      "to": "rust/crates/ai-platform-api/src/gateway_store.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/ai-platform-api/src/lib.rs",
+      "to": "rust/crates/ai-platform-api/src/learning.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/ai-platform-api/src/lib.rs",
+      "to": "rust/crates/ai-platform-api/src/rag_chunker.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/ai-platform-api/src/lib.rs",
+      "to": "rust/crates/ai-platform-api/src/rag_store.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/ai-platform-api/src/lib.rs",
+      "to": "rust/crates/ai-platform-api/src/routes.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/ai-platform-api/src/lib.rs",
+      "to": "rust/crates/ai-platform-api/src/routes_gw_rag.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/ai-platform-api/src/lib.rs",
+      "to": "rust/crates/ai-platform-api/src/routes_ops.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
     {
       "from": "rust/crates/aisrp-api/src/main.rs",
       "to": "rust/crates/aisrp-api/src/handlers_intel.rs",
@@ -946,6 +1057,90 @@
       "is_type_only": false
     },
     {
+      "from": "rust/crates/event-worker/src/lib.rs",
+      "to": "rust/crates/event-worker/src/envelope.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/event-worker/src/lib.rs",
+      "to": "rust/crates/event-worker/src/envelope_types.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/event-worker/src/lib.rs",
+      "to": "rust/crates/event-worker/src/event_router.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/event-worker/src/lib.rs",
+      "to": "rust/crates/event-worker/src/event_router_domain.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/event-worker/src/lib.rs",
+      "to": "rust/crates/event-worker/src/relay.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/event-worker/src/lib.rs",
+      "to": "rust/crates/event-worker/src/retry_policy.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/event-worker/src/lib.rs",
+      "to": "rust/crates/event-worker/src/stock_transition.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/graph-service/src/lib.rs",
+      "to": "rust/crates/graph-service/src/queries.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/graph-service/src/lib.rs",
+      "to": "rust/crates/graph-service/src/router.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/graph-service/src/lib.rs",
+      "to": "rust/crates/graph-service/src/schema.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/graph-service/src/lib.rs",
+      "to": "rust/crates/graph-service/src/sha256.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/graph-service/src/lib.rs",
+      "to": "rust/crates/graph-service/src/snapshot.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/graph-service/src/lib.rs",
+      "to": "rust/crates/graph-service/src/store.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/graph-service/src/lib.rs",
+      "to": "rust/crates/graph-service/src/store_verify.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "rust/crates/product-intelligence-api/src/main.rs",
       "to": "rust/crates/product-intelligence-api/src/handlers.rs",
       "kind": "confirmed_static",
@@ -1007,6 +1202,12 @@
     },
     {
       "from": "rust/crates/product-intelligence-core/src/lib.rs",
+      "to": "rust/crates/product-intelligence-core/src/taxonomy_defaults.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/product-intelligence-core/src/lib.rs",
       "to": "rust/crates/product-intelligence-core/src/terminology.rs",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -1014,6 +1215,12 @@
     {
       "from": "rust/crates/product-intelligence-core/src/lib.rs",
       "to": "rust/crates/product-intelligence-core/src/understanding.rs",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "rust/crates/product-intelligence-core/src/lib.rs",
+      "to": "rust/crates/product-intelligence-core/src/understanding_dims.rs",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -3454,6 +3661,12 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/core/domain/inventory-ledger-balance.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
       "from": "src/app/core/domain/inventory-reconciliation.spec.ts",
       "to": "src/app/models/index.ts",
       "kind": "confirmed_static",
@@ -3461,7 +3674,7 @@
     },
     {
       "from": "src/app/core/domain/inventory-reconciliation.spec.ts",
-      "to": "src/app/core/domain/inventory-reconciliation.utils.ts",
+      "to": "src/app/core/domain/inventory-ledger-balance.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -12959,6 +13172,12 @@
     },
     {
       "from": "src/app/features/shell/components/app-sidebar.component.ts",
+      "to": "src/app/core/database/auth.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/components/app-sidebar.component.ts",
       "to": "src/app/core/state/app-store.service.ts",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -13480,18 +13699,6 @@
       "is_type_only": true
     },
     {
-      "from": "src/db/index.ts",
-      "to": "src/db/schema.ts",
-      "kind": "confirmed_static",
-      "is_type_only": false
-    },
-    {
-      "from": "src/db/schema.ts",
-      "to": "src/db/ai-schema.ts",
-      "kind": "confirmed_static",
-      "is_type_only": false
-    },
-    {
       "from": "src/main.ts",
       "to": "src/app/app.ts",
       "kind": "confirmed_static",
@@ -13550,7 +13757,7 @@
   "high_coupling": [
     {
       "file": "src/app/models/index.ts",
-      "fan_in": 270
+      "fan_in": 271
     },
     {
       "file": "src/app/core/state/app-store.service.ts",

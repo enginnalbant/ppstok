@@ -2,26 +2,21 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:11:43.316Z",
-    "git_commit": "b192241",
+    "generated_at": "2026-12-21T14:40:50.653Z",
+    "git_commit": "51d6114",
     "mode": "incremental",
-    "duration_ms": 223,
-    "cache_hits": 990,
-    "reparsed_files": 2,
+    "duration_ms": 282,
+    "cache_hits": 1010,
+    "reparsed_files": 27,
     "analysis_status": "complete"
   },
   "modules": [
     {
       "name": "app-entry",
-      "file_count": 10,
+      "file_count": 5,
       "files": [
         "src/assets/catalog/aurolis-reference-catalog.json",
-        "src/db/ai-schema.ts",
-        "src/db/drizzle.config.ts",
-        "src/db/index.ts",
-        "src/db/schema.ts",
         "src/index.html",
-        "src/lib/firebase-admin.ts",
         "src/main.ts",
         "src/styles.css",
         "src/sw.js"
@@ -262,7 +257,7 @@
     },
     {
       "name": "core/domain",
-      "file_count": 51,
+      "file_count": 52,
       "files": [
         "src/app/core/domain/access-control.utils.ts",
         "src/app/core/domain/csv-import-review.utils.ts",
@@ -271,6 +266,7 @@
         "src/app/core/domain/domain-errors.utils.ts",
         "src/app/core/domain/financial-document.utils.ts",
         "src/app/core/domain/index.ts",
+        "src/app/core/domain/inventory-ledger-balance.utils.ts",
         "src/app/core/domain/inventory-reconciliation.spec.ts",
         "src/app/core/domain/inventory-reconciliation.utils.ts",
         "src/app/core/domain/inventory-scope.utils.ts",
@@ -326,6 +322,7 @@
         "src/app/core/domain/domain-errors.utils.ts",
         "src/app/core/domain/financial-document.utils.ts",
         "src/app/core/domain/index.ts",
+        "src/app/core/domain/inventory-ledger-balance.utils.ts",
         "src/app/core/domain/inventory-reconciliation.utils.ts",
         "src/app/core/domain/inventory-scope.utils.ts",
         "src/app/core/domain/inventory-stats.utils.ts",
@@ -560,7 +557,7 @@
     },
     {
       "name": "docs",
-      "file_count": 36,
+      "file_count": 38,
       "files": [
         "docs/adr/0001-data-ownership-and-outbox-bridge.md",
         "docs/adr/0002-atomic-stock-commands-and-reconciliation.md",
@@ -570,16 +567,18 @@
         "docs/adr/ADR-002-canonical-rag-store.md",
         "docs/adr/ADR-003-graph-engine-mode.md",
         "docs/adr/ADR-004-security-membership-rbac.md",
+        "docs/adr/ADR-005-rust-backend-consolidation.md",
         "docs/adr/README.md",
         "docs/ai-bi/DATA_OWNERSHIP_MATRIX.md",
         "docs/aisrp/AI_CAMERA_OCR_WORKFLOW.md",
         "docs/aisrp/AISRP_ARCHITECTURE.md",
         "docs/aisrp/catalog/catalog-snapshot.json",
         "docs/aisrp/PHASE0_AUDIT_REPORT.md",
+        "docs/architecture/INVENTREE_ARCHITECTURE.md",
         "docs/architecture/MODULE_OWNERSHIP_AND_SIMPLIFICATION.md",
+        "docs/architecture/PROJECT_STRUCTURE.md",
         "docs/domain/FINANCIAL_DOCUMENTS_AND_CURRENCY.md",
         "docs/domain/STOCK_LIFECYCLE_AND_RECONCILIATION.md",
-        "docs/INVENTREE_ARCHITECTURE.md",
         "docs/product-intelligence/API_CONTRACTS.md",
         "docs/product-intelligence/ARCHITECTURAL_DECISIONS.md",
         "docs/product-intelligence/CLASSIFICATION_POLICIES.md",
@@ -2068,7 +2067,7 @@
     },
     {
       "name": "root-config",
-      "file_count": 25,
+      "file_count": 30,
       "files": [
         ".kiro/steering/ai-governance.md",
         ".postcssrc.json",
@@ -2077,6 +2076,11 @@
         "AI_INDEX_POLICY.md",
         "AI_WORKFLOW.md",
         "angular.json",
+        "backend/db/ai-schema.ts",
+        "backend/db/drizzle.config.ts",
+        "backend/db/index.ts",
+        "backend/db/schema.ts",
+        "backend/lib/firebase-admin.ts",
         "Cargo.toml",
         "CLAUDE.md",
         "docker-compose.yml",
@@ -2111,6 +2115,36 @@
       "components": [],
       "logic_files": [],
       "test_files": []
+    },
+    {
+      "name": "rust/ai-platform-api",
+      "file_count": 18,
+      "files": [
+        "rust/crates/ai-platform-api/Cargo.toml",
+        "rust/crates/ai-platform-api/src/analytics.rs",
+        "rust/crates/ai-platform-api/src/auth.rs",
+        "rust/crates/ai-platform-api/src/crypto.rs",
+        "rust/crates/ai-platform-api/src/eval.rs",
+        "rust/crates/ai-platform-api/src/gateway_approval.rs",
+        "rust/crates/ai-platform-api/src/gateway_catalog.rs",
+        "rust/crates/ai-platform-api/src/gateway_io.rs",
+        "rust/crates/ai-platform-api/src/gateway_store.rs",
+        "rust/crates/ai-platform-api/src/learning.rs",
+        "rust/crates/ai-platform-api/src/lib.rs",
+        "rust/crates/ai-platform-api/src/main.rs",
+        "rust/crates/ai-platform-api/src/rag_chunker.rs",
+        "rust/crates/ai-platform-api/src/rag_store.rs",
+        "rust/crates/ai-platform-api/src/routes_gw_rag.rs",
+        "rust/crates/ai-platform-api/src/routes_ops.rs",
+        "rust/crates/ai-platform-api/src/routes.rs",
+        "rust/crates/ai-platform-api/tests/integration.rs"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": [
+        "rust/crates/ai-platform-api/tests/integration.rs"
+      ]
     },
     {
       "name": "rust/aisrp-api",
@@ -2152,6 +2186,52 @@
       ]
     },
     {
+      "name": "rust/event-worker",
+      "file_count": 11,
+      "files": [
+        "rust/crates/event-worker/Cargo.toml",
+        "rust/crates/event-worker/src/envelope_types.rs",
+        "rust/crates/event-worker/src/envelope.rs",
+        "rust/crates/event-worker/src/event_router_domain.rs",
+        "rust/crates/event-worker/src/event_router.rs",
+        "rust/crates/event-worker/src/lib.rs",
+        "rust/crates/event-worker/src/main.rs",
+        "rust/crates/event-worker/src/relay.rs",
+        "rust/crates/event-worker/src/retry_policy.rs",
+        "rust/crates/event-worker/src/stock_transition.rs",
+        "rust/crates/event-worker/tests/integration.rs"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": [
+        "rust/crates/event-worker/tests/integration.rs"
+      ]
+    },
+    {
+      "name": "rust/graph-service",
+      "file_count": 11,
+      "files": [
+        "rust/crates/graph-service/Cargo.toml",
+        "rust/crates/graph-service/src/lib.rs",
+        "rust/crates/graph-service/src/main.rs",
+        "rust/crates/graph-service/src/queries.rs",
+        "rust/crates/graph-service/src/router.rs",
+        "rust/crates/graph-service/src/schema.rs",
+        "rust/crates/graph-service/src/sha256.rs",
+        "rust/crates/graph-service/src/snapshot.rs",
+        "rust/crates/graph-service/src/store_verify.rs",
+        "rust/crates/graph-service/src/store.rs",
+        "rust/crates/graph-service/tests/integration.rs"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": [
+        "rust/crates/graph-service/tests/integration.rs"
+      ]
+    },
+    {
       "name": "rust/product-intelligence-api",
       "file_count": 5,
       "files": [
@@ -2168,7 +2248,7 @@
     },
     {
       "name": "rust/product-intelligence-core",
-      "file_count": 12,
+      "file_count": 14,
       "files": [
         "rust/crates/product-intelligence-core/Cargo.toml",
         "rust/crates/product-intelligence-core/src/classification.rs",
@@ -2179,8 +2259,10 @@
         "rust/crates/product-intelligence-core/src/models.rs",
         "rust/crates/product-intelligence-core/src/port_taxonomy.rs",
         "rust/crates/product-intelligence-core/src/semantic.rs",
+        "rust/crates/product-intelligence-core/src/taxonomy_defaults.rs",
         "rust/crates/product-intelligence-core/src/terminology.rs",
         "rust/crates/product-intelligence-core/src/tests.rs",
+        "rust/crates/product-intelligence-core/src/understanding_dims.rs",
         "rust/crates/product-intelligence-core/src/understanding.rs"
       ],
       "services": [],

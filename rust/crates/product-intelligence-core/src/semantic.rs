@@ -48,7 +48,11 @@ pub fn lexical_overlap(a: &str, b: &str) -> f64 {
     }
     let hits = ta.iter().filter(|t| tb.contains(t)).count() as f64;
     let union = (ta.len() + tb.len()) as f64 - hits;
-    if union <= 0.0 { 0.0 } else { hits / union }
+    if union <= 0.0 {
+        0.0
+    } else {
+        hits / union
+    }
 }
 
 pub fn hybrid_similarity(query: &str, candidate: &str) -> f64 {

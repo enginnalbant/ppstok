@@ -1,7 +1,7 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
 import type { InventoryLedgerEntry, StockItem } from '../../models';
-import { reconcileInventoryLedgerWithBalances } from './inventory-reconciliation.utils';
+import { reconcileInventoryLedgerWithBalances } from './inventory-ledger-balance.utils';
 
 describe('Wave 2 — Inventory Ledger vs StockItems Reconciliation', () => {
   it('reports balanced when ledger net delta matches stockItems quantity', () => {

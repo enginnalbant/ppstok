@@ -1,9 +1,10 @@
 @if (localDb.isLocalDbModalOpen()) {
-  <div class="fixed inset-0 z-50 bg-zinc-950/60 backdrop-blur-md flex items-center justify-center p-4 md:p-8 animate-in fade-in duration-200">
-    <div class="bg-white rounded-3xl border border-zinc-200 shadow-2xl max-w-6xl w-full h-[90vh] flex flex-col md:flex-row overflow-hidden">
+  <div (click)="localDb.isLocalDbModalOpen.set(false)" role="dialog" aria-modal="true" aria-label="LocalDB Sihirbazı"
+       class="fixed inset-0 z-50 bg-zinc-950/60 backdrop-blur-md flex items-center justify-center p-4 md:p-8 animate-in fade-in duration-200">
+    <div (click)="$event.stopPropagation()" class="bg-white rounded-3xl border border-zinc-200 shadow-2xl max-w-6xl w-full h-[90vh] flex flex-col md:flex-row overflow-hidden">
 
       <!-- DATABASE PANEL SIDEBAR -->
-      <aside class="w-full md:w-64 bg-zinc-50 border-b md:border-b-0 md:border-r border-zinc-200 p-6 flex flex-col justify-between">
+      <div class="w-full md:w-64 shrink-0 bg-zinc-50 border-b md:border-b-0 md:border-r border-zinc-200 p-6 flex flex-col justify-between overflow-y-auto">
         <div class="flex flex-col gap-6">
           <!-- BRAND HEADER -->
           <div class="flex items-center gap-3">
@@ -18,7 +19,7 @@
 
           <!-- NAVIGATION ITEMS -->
           <nav class="flex flex-col gap-1">
-            <button (click)="localDb.localDbActiveSec.set('stats')"
+            <button type="button" (click)="localDb.localDbActiveSec.set('stats')"
                     [class.bg-zinc-950]="localDb.localDbActiveSec() === 'stats'"
                     [class.text-white]="localDb.localDbActiveSec() === 'stats'"
                     [class.bg-transparent]="localDb.localDbActiveSec() !== 'stats'"
@@ -27,7 +28,7 @@
               <mat-icon class="text-base">dashboard_customize</mat-icon>
               <span>Genel Durum & İstatistikler</span>
             </button>
-            <button (click)="localDb.localDbActiveSec.set('explorer')"
+            <button type="button" (click)="localDb.localDbActiveSec.set('explorer')"
                     [class.bg-zinc-950]="localDb.localDbActiveSec() === 'explorer'"
                     [class.text-white]="localDb.localDbActiveSec() === 'explorer'"
                     [class.bg-transparent]="localDb.localDbActiveSec() !== 'explorer'"
@@ -36,7 +37,7 @@
               <mat-icon class="text-base">table_chart</mat-icon>
               <span>Veritabanı Gezgini (Explorer)</span>
             </button>
-            <button (click)="localDb.localDbActiveSec.set('integrity')"
+            <button type="button" (click)="localDb.localDbActiveSec.set('integrity')"
                     [class.bg-zinc-950]="localDb.localDbActiveSec() === 'integrity'"
                     [class.text-white]="localDb.localDbActiveSec() === 'integrity'"
                     [class.bg-transparent]="localDb.localDbActiveSec() !== 'integrity'"
@@ -48,7 +49,7 @@
                 <span class="ml-auto w-2 h-2 rounded-full bg-rose-500"></span>
               }
             </button>
-            <button (click)="localDb.localDbActiveSec.set('seeder')"
+            <button type="button" (click)="localDb.localDbActiveSec.set('seeder')"
                     [class.bg-zinc-950]="localDb.localDbActiveSec() === 'seeder'"
                     [class.text-white]="localDb.localDbActiveSec() === 'seeder'"
                     [class.bg-transparent]="localDb.localDbActiveSec() !== 'seeder'"
@@ -61,16 +62,16 @@
         </div>
 
         <div class="mt-6 border-t border-zinc-200 pt-4">
-          <button (click)="localDb.isLocalDbModalOpen.set(false)"
+          <button type="button" (click)="localDb.isLocalDbModalOpen.set(false)"
                   class="w-full py-2.5 border border-zinc-200 hover:bg-zinc-100 text-zinc-700 text-xs font-bold rounded-xl transition-colors cursor-pointer flex items-center justify-center gap-2">
             <mat-icon class="text-sm">close</mat-icon>
             <span>Paneli Kapat</span>
           </button>
         </div>
-      </aside>
+      </div>
 
       <!-- PANELS FRAME -->
-      <main class="flex-1 p-6 md:p-8 overflow-y-auto flex flex-col gap-6">
+      <section class="flex-1 min-h-0 p-6 md:p-8 pb-10 overflow-y-auto flex flex-col gap-6">
         @if (localDb.localDbActiveSec() === 'stats') {
           <app-local-db-stats />
         }
@@ -83,7 +84,7 @@
         @if (localDb.localDbActiveSec() === 'seeder') {
           <app-local-db-seeder />
         }
-      </main>
+      </section>
 
     </div>
   </div>

@@ -111,5 +111,5 @@ bun run check:all
 - **İşletim Runbook Seti (DLQ, Graf, Yedekleme/Mutabakat, Rollback):** [`docs/runbooks/README.md`](./docs/runbooks/README.md)
 - **Veri Sahipliği ve Yazma Otoritesi Matrisi:** [`docs/ai-bi/DATA_OWNERSHIP_MATRIX.md`](./docs/ai-bi/DATA_OWNERSHIP_MATRIX.md)
 - **Kod Tabanı İndeks ve Mimari Diyagram Merkezi:** [`docs/codebase/INDEX.md`](./docs/codebase/INDEX.md), [`docs/codebase/ARCHITECTURE.md`](./docs/codebase/ARCHITECTURE.md)
-- **Envanter ve AISRP Belgeleri:** [`docs/INVENTREE_ARCHITECTURE.md`](./docs/INVENTREE_ARCHITECTURE.md), [`docs/aisrp/AISRP_ARCHITECTURE.md`](./docs/aisrp/AISRP_ARCHITECTURE.md)
+- **Envanter ve AISRP Belgeleri:** [`docs/architecture/INVENTREE_ARCHITECTURE.md`](./docs/architecture/INVENTREE_ARCHITECTURE.md), [`docs/aisrp/AISRP_ARCHITECTURE.md`](./docs/aisrp/AISRP_ARCHITECTURE.md)
 - **Dağıtım ve CI Yapılandırması:** [`.github/workflows/ci.yml`](./.github/workflows/ci.yml), [`vercel.json`](./vercel.json), [`docker-compose.yml`](./docker-compose.yml)

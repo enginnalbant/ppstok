@@ -2,14 +2,14 @@
 
 | Module | Files | Services | Components/Modals | Logic/Utils | Tests |
 |---|---:|---:|---:|---:|---:|
-| `app-entry` | 10 | 0 | 0 | 0 | 0 |
+| `app-entry` | 5 | 0 | 0 | 0 | 0 |
 | `app-root` | 5 | 0 | 2 | 0 | 0 |
 | `ci-cd` | 2 | 0 | 0 | 0 | 0 |
 | `core/AGENTS.md` | 1 | 0 | 0 | 0 | 0 |
 | `core/aisrp` | 69 | 6 | 0 | 50 | 11 |
 | `core/charts` | 1 | 0 | 0 | 1 | 0 |
 | `core/database` | 14 | 0 | 0 | 0 | 1 |
-| `core/domain` | 51 | 0 | 0 | 34 | 17 |
+| `core/domain` | 52 | 0 | 0 | 35 | 17 |
 | `core/import-export` | 6 | 0 | 0 | 6 | 0 |
 | `core/outbox` | 6 | 1 | 0 | 1 | 3 |
 | `core/pdf` | 13 | 0 | 0 | 13 | 0 |
@@ -18,7 +18,7 @@
 | `core/seed` | 2 | 0 | 0 | 2 | 0 |
 | `core/state` | 2 | 0 | 0 | 0 | 0 |
 | `core/wasm` | 9 | 0 | 0 | 0 | 3 |
-| `docs` | 36 | 0 | 0 | 2 | 0 |
+| `docs` | 38 | 0 | 0 | 2 | 0 |
 | `features` | 1 | 0 | 0 | 0 | 0 |
 | `features/ai-assistant` | 46 | 4 | 19 | 10 | 6 |
 | `features/aisrp` | 15 | 0 | 14 | 0 | 0 |
@@ -36,12 +36,15 @@
 | `features/shell` | 21 | 0 | 18 | 2 | 0 |
 | `features/tools` | 3 | 1 | 1 | 0 | 0 |
 | `models` | 20 | 0 | 0 | 0 | 0 |
-| `root-config` | 25 | 0 | 0 | 0 | 0 |
+| `root-config` | 30 | 0 | 0 | 0 | 0 |
 | `rust-workspace` | 1 | 0 | 0 | 0 | 0 |
+| `rust/ai-platform-api` | 18 | 0 | 0 | 0 | 1 |
 | `rust/aisrp-api` | 6 | 0 | 0 | 0 | 1 |
 | `rust/aisrp-core` | 9 | 0 | 0 | 0 | 1 |
+| `rust/event-worker` | 11 | 0 | 0 | 0 | 1 |
+| `rust/graph-service` | 11 | 0 | 0 | 0 | 1 |
 | `rust/product-intelligence-api` | 5 | 0 | 0 | 0 | 0 |
-| `rust/product-intelligence-core` | 12 | 0 | 0 | 0 | 1 |
+| `rust/product-intelligence-core` | 14 | 0 | 0 | 0 | 1 |
 | `rust/siparis-cli` | 11 | 0 | 0 | 0 | 1 |
 | `rust/siparis-domain` | 14 | 0 | 0 | 0 | 2 |
 | `rust/siparis-wasm` | 8 | 0 | 0 | 0 | 1 |

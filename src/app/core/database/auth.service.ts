@@ -1,7 +1,7 @@
 import { Injectable, PLATFORM_ID, computed, inject, signal } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { onAuthStateChanged, signInWithPopup, signOut, type User } from 'firebase/auth';
-import { doc, serverTimestamp, setDoc } from 'firebase/firestore';
+import { collection, doc, getDocs, limit, query, serverTimestamp, setDoc, where } from 'firebase/firestore';
 import {
   deriveVerifiedActor,
   resolveRuntimeEnvironment,
@@ -101,10 +101,14 @@ export class AuthService {
         }
         this.user.set(nextUser);
         if (nextUser) {
+          void this.syncUserProfile(nextUser);
+          if (this.loginRequired()) {
+            void this.hydrateMembership(nextUser).finally(() => this.authReady.set(true));
+            return;
+          }
           this.activeRole.set('owner');
           this.membershipActive.set(true);
           this.activeScopeId.set(nextUser.uid);
-          void this.syncUserProfile(nextUser);
         } else if (this.loginRequired()) {
           this.activeRole.set(null);
           this.membershipActive.set(false);
@@ -172,6 +176,30 @@ export class AuthService {
       } catch {
         // Non-blocking profile sync failure already logged with structured context
       }
+    }
+  }
+
+  private async hydrateMembership(user: User): Promise<void> {
+    try {
+      const snap = await getDocs(query(collection(firestore, 'memberships'), where('uid', '==', user.uid), limit(1)));
+      if (snap.empty) {
+        this.activeRole.set(null);
+        this.membershipActive.set(false);
+        this.activeScopeId.set(null);
+        return;
+      }
+      const data = snap.docs[0].data();
+      const isActive = data['active'] === true;
+      const role = typeof data['role'] === 'string' ? (data['role'] as AppRole) : null;
+      const scope = typeof data['businessScopeId'] === 'string' ? data['businessScopeId'] : user.uid;
+      this.activeRole.set(isActive ? role : null);
+      this.membershipActive.set(isActive && Boolean(role));
+      this.activeScopeId.set(isActive ? scope : null);
+    } catch {
+      this.activeRole.set(null);
+      this.membershipActive.set(false);
+      this.activeScopeId.set(null);
+      this.authError.set('İşletme üyelik kaydı doğrulanamadı (erişim varsayılan olarak reddedildi).');
     }
   }
 }

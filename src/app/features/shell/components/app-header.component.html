@@ -31,14 +31,13 @@
           </div>
           <div class="flex items-center gap-0.5 text-[10.5px] text-slate-500 font-medium truncate max-w-[145px] xl:max-w-[175px]">
             <span class="truncate">{{ pageMeta().title }}</span>
-            <mat-icon class="!text-[13px] !w-3.5 !h-3.5 text-slate-400 shrink-0">expand_more</mat-icon>
           </div>
         </div>
       </button>
     </div>
 
     <!-- CENTER: IRIDESCENT SMART COMMAND & SEARCH BAR -->
-    <div class="hidden md:block flex-1 min-w-[260px] max-w-2xl relative">
+    <div data-header-search class="hidden md:block flex-1 min-w-[260px] max-w-2xl relative">
       <div class="p-[1.5px] rounded-2xl bg-gradient-to-r from-teal-300/75 via-sky-300/75 to-purple-300/75 focus-within:from-teal-400 focus-within:via-sky-400 focus-within:to-purple-400 shadow-xs transition-all">
         <div class="bg-white/95 rounded-[14.5px] px-2.5 py-1.5 flex items-center gap-1.5">
           <mat-icon class="!text-[15px] !w-4 !h-4 text-indigo-500 shrink-0">auto_awesome</mat-icon>
@@ -49,7 +48,7 @@
                  (focus)="isSearchOpen.set(true)"
                  (input)="ui.globalSearchQuery.set($any($event.target).value); isSearchOpen.set(true)"
                  aria-label="Akıllı arama ve komut çubuğu"
-                 placeholder="Akıllı Arama & Komut (Sipariş, ürün, barkod veya sihirbaz başlat...)"
+                 placeholder="Akıllı Arama &amp; Komut (Sipariş, ürün, barkod...)"
                  class="w-full min-w-0 bg-transparent text-xs text-slate-800 placeholder:text-slate-400 focus:outline-none">
           @if (ui.globalSearchQuery()) {
             <button type="button" (click)="ui.globalSearchQuery.set('')" aria-label="Aramayı temizle"

@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { LocalDbExplorerComponent } from '../components/local-db-explorer.component';
 import { LocalDbIntegrityComponent } from '../components/local-db-integrity.component';
@@ -20,4 +20,9 @@ import { LocalDbService } from '../services/local-db.service';
 })
 export class LocalDbModalComponent {
   readonly localDb = inject(LocalDbService);
+
+  @HostListener('window:keydown.escape')
+  onEscape(): void {
+    if (this.localDb.isLocalDbModalOpen()) this.localDb.isLocalDbModalOpen.set(false);
+  }
 }

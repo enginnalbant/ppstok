@@ -8,4 +8,4 @@ Owns the redesigned InvenTree-powered Stock Ledger & Movements Workspace (`stokl
 - Modular InvenTree-inspired pure engines live in `engines/` (Product, Stock, TxPlanner, StockReceiptEval, StockReceiptPlanner, StockReceiptFeed, WizardMarkdownParser, Warehouse, Supplier, Purchasing & 3-Quote, Ledger, Barcode, Analytics, Rule-Based Intelligence) and legacy helpers in `logic/`.
 - Reactive domain events flow through `events/inventory-event-bus.service.ts` (12 typed events).
 - `stk.initialQty` remains synchronized with atomic `stockItems`, `stockReceipts`, and immutable `inventoryLedger` commits.
-- Architecture reference: `docs/INVENTREE_ARCHITECTURE.md` and `docs/codebase/graphs/modules/inventory.md`.
+- Architecture reference: `docs/architecture/INVENTREE_ARCHITECTURE.md` and `docs/codebase/graphs/modules/inventory.md`.

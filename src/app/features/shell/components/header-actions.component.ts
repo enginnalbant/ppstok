@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, computed, inject, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, OnDestroy, computed, effect, inject, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { AuthService } from '../../../core/database/auth.service';
 import { AppStoreService } from '../../../core/state/app-store.service';
@@ -38,6 +38,13 @@ export class HeaderActionsComponent implements OnDestroy {
     ? window.setInterval(() => this.now.set(new Date()), 1000)
     : null;
 
+  constructor() {
+    effect(() => {
+      this.ui.activeTab();
+      this.openMenu.set(null);
+    });
+  }
+
   readonly clockParts = computed(() => formatLiveClockParts(this.now()));
 
   readonly alertSummary = computed(() =>
@@ -49,6 +56,19 @@ export class HeaderActionsComponent implements OnDestroy {
       this.ui.todayIsoDate
     )
   );
+
+  @HostListener('window:keydown.escape')
+  onEscape(): void {
+    this.openMenu.set(null);
+  }
+
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(ev: MouseEvent): void {
+    const target = ev.target as HTMLElement | null;
+    if (this.openMenu() && !target?.closest('[data-header-menu]')) {
+      this.openMenu.set(null);
+    }
+  }
 
   ngOnDestroy(): void {
     if (this.clockTimer !== null && typeof window !== 'undefined') window.clearInterval(this.clockTimer);

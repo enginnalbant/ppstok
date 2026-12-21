@@ -55,7 +55,11 @@ pub fn parse_localized_number(raw: &str, locale_mode: u8, fallback: f64) -> f64 
         ("", trimmed)
     };
 
-    if body.is_empty() || !body.bytes().all(|b| b.is_ascii_digit() || b == b'.' || b == b',') {
+    if body.is_empty()
+        || !body
+            .bytes()
+            .all(|b| b.is_ascii_digit() || b == b'.' || b == b',')
+    {
         return fallback;
     }
 

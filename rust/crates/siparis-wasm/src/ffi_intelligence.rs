@@ -1,11 +1,11 @@
 //! WebAssembly JSON C-ABI entry points for Product Intelligence Engine.
 
-use std::cell::RefCell;
-use std::slice;
 use product_intelligence_core::{
     analyze_product, classify_product, default_taxonomy, run_evaluation_benchmark, PolicyConfig,
     ProductInput,
 };
+use std::cell::RefCell;
+use std::slice;
 
 thread_local! {
     static PI_RESULT_BUF: RefCell<Vec<u8>> = const { RefCell::new(Vec::new()) };
@@ -45,7 +45,9 @@ unsafe fn read_json_str<'a>(ptr: *const u8, len: usize) -> &'a str {
 pub unsafe extern "C" fn wasm_pi_analyze_product(ptr: *const u8, len: usize) -> usize {
     let raw = read_json_str(ptr, len);
     match serde_json::from_str::<ProductInput>(raw) {
-        Ok(input) => store_pi_json(serde_json::to_string(&analyze_product(&input)).unwrap_or_default()),
+        Ok(input) => {
+            store_pi_json(serde_json::to_string(&analyze_product(&input)).unwrap_or_default())
+        }
         Err(_) => store_pi_json("{\"error\":\"invalid_product_input\"}".to_string()),
     }
 }

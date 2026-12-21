@@ -1,7 +1,7 @@
 //! Modules F & G: 5-Layer Verified Learning Memory and 12-Relation Knowledge Graph Engine.
 
-use serde::{Deserialize, Serialize};
 use crate::models::{ClassificationResult, KnowledgeEdge, RelationType};
+use serde::{Deserialize, Serialize};
 
 #[derive(Debug, Clone, Serialize, Deserialize, PartialEq, Eq)]
 #[serde(rename_all = "SCREAMING_SNAKE_CASE")]
@@ -67,7 +67,11 @@ impl LearningMemory {
                 }
             }
             "REJECTED" => {
-                self.rejected_suggestions.push(format!("{}:{}", event.product_id, event.original_category.as_deref().unwrap_or("none")));
+                self.rejected_suggestions.push(format!(
+                    "{}:{}",
+                    event.product_id,
+                    event.original_category.as_deref().unwrap_or("none")
+                ));
             }
             _ => {}
         }
@@ -75,16 +79,40 @@ impl LearningMemory {
     }
 
     pub fn verified_count(&self) -> usize {
-        self.verified_examples.iter().filter(|e| e.status == KnowledgeStatus::Verified).count()
+        self.verified_examples
+            .iter()
+            .filter(|e| e.status == KnowledgeStatus::Verified)
+            .count()
     }
 }
 
 pub fn build_product_graph_edges(res: &ClassificationResult) -> Vec<KnowledgeEdge> {
     let mut edges = Vec::new();
-    edges.push(edge(&res.product_id, "Product", &res.product_identity, "TechnicalConcept", RelationType::IsA, res.confidence.identity));
-    edges.push(edge(&res.product_id, "Product", &res.product_family, "ProductFamily", RelationType::BelongsTo, res.confidence.overall));
+    edges.push(edge(
+        &res.product_id,
+        "Product",
+        &res.product_identity,
+        "TechnicalConcept",
+        RelationType::IsA,
+        res.confidence.identity,
+    ));
+    edges.push(edge(
+        &res.product_id,
+        "Product",
+        &res.product_family,
+        "ProductFamily",
+        RelationType::BelongsTo,
+        res.confidence.overall,
+    ));
     if let Some(cat) = &res.proposed_category {
-        edges.push(edge(&res.product_id, "Product", cat, "Category", RelationType::BelongsTo, res.confidence.category_match));
+        edges.push(edge(
+            &res.product_id,
+            "Product",
+            cat,
+            "Category",
+            RelationType::BelongsTo,
+            res.confidence.category_match,
+        ));
     }
     for attr in &res.attributes {
         let rel = match attr.key.as_str() {
@@ -92,15 +120,36 @@ pub fn build_product_graph_edges(res: &ClassificationResult) -> Vec<KnowledgeEdg
             "material" => RelationType::MadeOf,
             _ => RelationType::HasAttribute,
         };
-        edges.push(edge(&res.product_id, "Product", &format!("{}:{}", attr.key, attr.value), "Attribute", rel, attr.confidence));
+        edges.push(edge(
+            &res.product_id,
+            "Product",
+            &format!("{}:{}", attr.key, attr.value),
+            "Attribute",
+            rel,
+            attr.confidence,
+        ));
     }
     if res.product_identity == "Accessory Spring" {
-        edges.push(edge(&res.product_id, "Product", "Reformer Machine", "ProductFamily", RelationType::CompatibleWith, 0.90));
+        edges.push(edge(
+            &res.product_id,
+            "Product",
+            "Reformer Machine",
+            "ProductFamily",
+            RelationType::CompatibleWith,
+            0.90,
+        ));
     }
     edges
 }
 
-fn edge(src: &str, src_t: &str, tgt: &str, tgt_t: &str, rel: RelationType, conf: f64) -> KnowledgeEdge {
+fn edge(
+    src: &str,
+    src_t: &str,
+    tgt: &str,
+    tgt_t: &str,
+    rel: RelationType,
+    conf: f64,
+) -> KnowledgeEdge {
     KnowledgeEdge {
         source_id: src.to_string(),
         source_type: src_t.to_string(),

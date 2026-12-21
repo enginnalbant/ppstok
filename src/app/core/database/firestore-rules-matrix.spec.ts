@@ -25,9 +25,11 @@ describe('Wave 4 — Firestore Security Rules Matrix (Guide §15.5)', () => {
     assert.ok((rules.match(/ownerUnchanged\(\)/g) ?? []).length >= 20);
   });
 
-  it('enforces businessMemberships delete denial and role management guards', () => {
+  it('enforces memberships delete denial, self-elevation block, and role management guards', () => {
+    assert.match(rules, /match \/memberships\/\{membershipId\}/);
     assert.match(rules, /canManageRoles\(/);
     assert.match(rules, /canWriteStock\(/);
+    assert.match(rules, /incoming\(\)\.uid != request\.auth\.uid/);
     assert.match(rules, /allow delete:\s*if false;\s*\/\/\s*Revoke by setting active = false/);
   });
 });

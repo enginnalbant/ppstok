@@ -57,11 +57,15 @@
         </span>
       </div>
       <div class="flex items-end justify-between gap-2">
-        <span class="text-xl font-bold font-mono tabular-nums text-emerald-700">%{{ stats.avgOtif }}</span>
+        @if (stats.totalCount === 0) {
+          <span class="text-xl font-bold font-mono tabular-nums text-slate-400">—</span>
+        } @else {
+          <span class="text-xl font-bold font-mono tabular-nums text-emerald-700">%{{ stats.avgOtif }}</span>
+        }
         <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="otifSpark()" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"/></svg>
       </div>
-      <div class="text-[11px]" [class.text-emerald-700]="stats.avgOtif >= 85" [class.text-amber-700]="stats.avgOtif < 85 && stats.avgOtif >= 70" [class.text-rose-700]="stats.avgOtif < 70">
-        {{ stats.avgOtif >= 85 ? 'Mükemmel teslimat performansı' : stats.avgOtif >= 70 ? 'Orta derece teslimat uyumu' : 'Kritik teslimat performansı' }}
+      <div class="text-[11px]" [class.text-slate-500]="stats.totalCount === 0" [class.text-emerald-700]="stats.totalCount > 0 && stats.avgOtif >= 85" [class.text-amber-700]="stats.totalCount > 0 && stats.avgOtif < 85 && stats.avgOtif >= 70" [class.text-rose-700]="stats.totalCount > 0 && stats.avgOtif < 70">
+        {{ stats.totalCount === 0 ? 'Henüz cari performans verisi yok' : (stats.avgOtif >= 85 ? 'Mükemmel teslimat performansı' : stats.avgOtif >= 70 ? 'Orta derece teslimat uyumu' : 'Kritik teslimat performansı') }}
       </div>
     </div>
 

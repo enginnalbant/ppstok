@@ -157,7 +157,7 @@ export class AiAnalyticsLearningService {
     const target = this.modelVersions().find(m => m.id === modelId);
     if (!target) return;
     if (target.status === 'CANDIDATE' && (!latestRun || !latestRun.meetsGate)) {
-      this.statusBanner.set('Engellendi (Guide §10.4): Aday model sürümü önce 8-görev değerlendirme eşiğini (%85+) geçmelidir.');
+      this.statusBanner.set('Engellendi: Aday model sürümü önce 8-görev değerlendirme eşiğini (%85+) geçmelidir.');
       return;
     }
     const next = this.modelVersions().map(m => ({ ...m, isCurrent: m.id === modelId, status: (m.id === modelId ? 'ACTIVE' : 'ARCHIVED') as AiModelVersionRecord['status'] }));

@@ -82,10 +82,12 @@ describe('Phase 11 & 12 — Learning Loop, QLoRA Export & 8-Task Evaluation Harn
 
   it('aligns Python report, learning, and evaluation endpoints with Guide §16.1 contracts', () => {
     const pyMain = readFileSync(resolve('services/ai-service/api/main.py'), 'utf8');
-    assert.ok(pyMain.includes('/api/reports/pdf'));
-    assert.ok(pyMain.includes('/api/reports/excel'));
-    assert.ok(pyMain.includes('/api/ai/learning'));
-    assert.ok(pyMain.includes('/api/ai/memory'));
-    assert.ok(pyMain.includes('/api/ai/evaluation'));
+    const pyRoutesOps = readFileSync(resolve('services/ai-service/api/routes_ops.py'), 'utf8');
+    const combined = `${pyMain}\n${pyRoutesOps}`;
+    assert.ok(combined.includes('/api/reports/pdf'));
+    assert.ok(combined.includes('/api/reports/excel'));
+    assert.ok(combined.includes('/api/ai/learning'));
+    assert.ok(combined.includes('/api/ai/memory'));
+    assert.ok(combined.includes('/api/ai/evaluation'));
   });
 });

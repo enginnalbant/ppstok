@@ -10,7 +10,11 @@ fn rgba_to_luma(rgba: &[u8], count: usize) -> Vec<u8> {
         if p + 2 >= rgba.len() {
             break;
         }
-        let y = (77 * u32::from(rgba[p]) + 150 * u32::from(rgba[p + 1]) + 29 * u32::from(rgba[p + 2]) + 128) >> 8;
+        let y = (77 * u32::from(rgba[p])
+            + 150 * u32::from(rgba[p + 1])
+            + 29 * u32::from(rgba[p + 2])
+            + 128)
+            >> 8;
         *g = y.min(255) as u8;
     }
     gray
@@ -25,14 +29,21 @@ fn laplacian_variance(gray: &[u8], w: usize, h: usize) -> f64 {
         let row = y * w;
         for x in 1..(w - 1) {
             let i = row + x;
-            let lap = 4.0 * f64::from(gray[i]) - f64::from(gray[i - 1]) - f64::from(gray[i + 1])
-                - f64::from(gray[i - w]) - f64::from(gray[i + w]);
+            let lap = 4.0 * f64::from(gray[i])
+                - f64::from(gray[i - 1])
+                - f64::from(gray[i + 1])
+                - f64::from(gray[i - w])
+                - f64::from(gray[i + w]);
             sum += lap;
             sum_sq += lap * lap;
             n += 1;
         }
     }
-    if n == 0 { 0.0 } else { (sum_sq / n as f64 - (sum / n as f64).powi(2)).max(0.0) }
+    if n == 0 {
+        0.0
+    } else {
+        (sum_sq / n as f64 - (sum / n as f64).powi(2)).max(0.0)
+    }
 }
 
 /// Computes `[sharpness_variance, mean_brightness, contrast_std, glare_ratio]` into `out_ptr`.
@@ -95,7 +106,8 @@ pub unsafe extern "C" fn wasm_enhance_rgba_frame(
         let max_v = gray.iter().copied().max().unwrap_or(255);
         let span = f64::from(max_v.saturating_sub(min_v).max(1));
         for (i, &g) in gray.iter().enumerate() {
-            let v = (((f64::from(g.saturating_sub(min_v)) / span) * 255.0).round()).clamp(0.0, 255.0) as u8;
+            let v = (((f64::from(g.saturating_sub(min_v)) / span) * 255.0).round())
+                .clamp(0.0, 255.0) as u8;
             let p = i * 4;
             rgba[p..p + 4].copy_from_slice(&[v, v, v, 255]);
         }
@@ -116,10 +128,16 @@ pub unsafe extern "C" fn wasm_enhance_rgba_frame(
         for x in 0..width {
             let (x1, x2) = (x.saturating_sub(r), (x + r).min(width - 1));
             let area = ((x2 - x1 + 1) * (y2 - y1 + 1)) as u32;
-            let sum = integral[(y2 + 1) * stride + (x2 + 1)] - integral[y1 * stride + (x2 + 1)]
-                - integral[(y2 + 1) * stride + x1] + integral[y1 * stride + x1];
+            let sum = integral[(y2 + 1) * stride + (x2 + 1)]
+                - integral[y1 * stride + (x2 + 1)]
+                - integral[(y2 + 1) * stride + x1]
+                + integral[y1 * stride + x1];
             let idx = y * width + x;
-            let v = if u32::from(gray[idx]) * area * 100 < sum * 92 { 0u8 } else { 255u8 };
+            let v = if u32::from(gray[idx]) * area * 100 < sum * 92 {
+                0u8
+            } else {
+                255u8
+            };
             let p = idx * 4;
             rgba[p..p + 4].copy_from_slice(&[v, v, v, 255]);
         }
@@ -132,7 +150,10 @@ pub unsafe extern "C" fn wasm_enhance_rgba_frame(
 /// # Safety
 /// `rgba_ptr` must point to `pixel_count * 4` readable bytes.
 #[no_mangle]
-pub unsafe extern "C" fn wasm_compute_otsu_threshold(rgba_ptr: *const u8, pixel_count: usize) -> u32 {
+pub unsafe extern "C" fn wasm_compute_otsu_threshold(
+    rgba_ptr: *const u8,
+    pixel_count: usize,
+) -> u32 {
     if rgba_ptr.is_null() || pixel_count == 0 {
         return 128;
     }
@@ -144,12 +165,17 @@ pub unsafe extern "C" fn wasm_compute_otsu_threshold(rgba_ptr: *const u8, pixel_
         hist[usize::from(g)] += 1;
         sum_all += f64::from(g);
     }
-    let (total, mut w_b, mut sum_b, mut max_var, mut best_t) = (pixel_count as f64, 0.0, 0.0, -1.0, 128u32);
+    let (total, mut w_b, mut sum_b, mut max_var, mut best_t) =
+        (pixel_count as f64, 0.0, 0.0, -1.0, 128u32);
     for (t, &h) in hist.iter().enumerate() {
         w_b += f64::from(h);
-        if w_b == 0.0 { continue; }
+        if w_b == 0.0 {
+            continue;
+        }
         let w_f = total - w_b;
-        if w_f == 0.0 { break; }
+        if w_f == 0.0 {
+            break;
+        }
         sum_b += (t as f64) * f64::from(h);
         let diff = (sum_b / w_b) - ((sum_all - sum_b) / w_f);
         let between = w_b * w_f * diff * diff;

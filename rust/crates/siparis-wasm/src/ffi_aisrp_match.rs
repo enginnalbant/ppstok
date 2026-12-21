@@ -30,7 +30,9 @@ fn is_aurolis_sku_token(tok: &str) -> bool {
         return false;
     }
     let digits = b.iter().filter(|c| c.is_ascii_digit()).count();
-    digits >= 2 && b.iter().all(|c| c.is_ascii_alphanumeric() || *c == b'-' || *c == b'.')
+    digits >= 2
+        && b.iter()
+            .all(|c| c.is_ascii_alphanumeric() || *c == b'-' || *c == b'.')
 }
 
 /// Extracts the first valid Aurolis stock code (`PP...`, `PPOFS...`, `PPA...`, `PPM...`, `RIS...`).
@@ -78,7 +80,10 @@ pub unsafe extern "C" fn wasm_aisrp_score_name(
     let mut hits = 0usize;
     for &t in &q_toks {
         if p_toks.contains(t)
-            || (t.len() >= 4 && p_toks.iter().any(|&pt| pt.len() >= 4 && (pt.contains(t) || t.contains(pt))))
+            || (t.len() >= 4
+                && p_toks
+                    .iter()
+                    .any(|&pt| pt.len() >= 4 && (pt.contains(t) || t.contains(pt))))
         {
             hits += 1;
         }
@@ -97,7 +102,9 @@ pub unsafe extern "C" fn wasm_aisrp_score_name(
         }
     }
     let precision = hits as f64 / p_toks.len() as f64;
-    ((recall * 0.65 + precision * 0.35) * 10_000.0).round().clamp(0.0, 10_000.0) as u32
+    ((recall * 0.65 + precision * 0.35) * 10_000.0)
+        .round()
+        .clamp(0.0, 10_000.0) as u32
 }
 
 /// Validates barcode & GS1-128/DataMatrix via `aisrp-core`, writing JSON into the shared result buffer.

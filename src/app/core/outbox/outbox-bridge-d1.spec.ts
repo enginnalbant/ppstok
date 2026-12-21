@@ -85,10 +85,11 @@ describe('Wave D / Paket D1 — Versioned Outbox Envelope & Bridge Hardening', (
     assert.match(ddl, /CREATE TABLE IF NOT EXISTS integration_outbox_dlq/);
 
     const workerPy = read('services/event-worker/worker.py');
+    const workerDbOpsPy = read('services/event-worker/db_ops.py');
     assert.match(workerPy, /next_attempt_at <= %s/);
     assert.match(workerPy, /FOR UPDATE SKIP LOCKED/);
-    assert.match(workerPy, /INSERT INTO integration_outbox_dlq/);
-    assert.match(workerPy, /INSERT INTO ai_audit_logs \(\s*user_id, ai_session_id, tool_name, action,/);
+    assert.match(workerDbOpsPy, /INSERT INTO integration_outbox_dlq/);
+    assert.match(workerDbOpsPy, /INSERT INTO ai_audit_logs \(\s*user_id, ai_session_id, tool_name, action,/);
 
     const graphPy = read('services/graph-service/engine/ladybug_store.py');
     assert.match(graphPy, /stale_nodes_skipped/);

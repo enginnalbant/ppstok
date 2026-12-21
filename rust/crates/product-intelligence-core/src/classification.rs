@@ -23,38 +23,62 @@ pub fn classify_product(
 
     let mut candidates: Vec<CategoryCandidateScore> = categories
         .iter()
-        .filter(|c| matches!(c.lifecycle_state, CategoryLifecycleState::Active | CategoryLifecycleState::Monitored | CategoryLifecycleState::Approved))
+        .filter(|c| {
+            matches!(
+                c.lifecycle_state,
+                CategoryLifecycleState::Active
+                    | CategoryLifecycleState::Monitored
+                    | CategoryLifecycleState::Approved
+            )
+        })
         .map(|cat| score_category(&analysis, &query_sig, cat))
         .collect();
 
     candidates.sort_by(|a, b| b.score.total_cmp(&a.score));
 
     let top = candidates.first().cloned();
-    let identity_conf = if analysis.product_identity == "Unknown Product" { 0.25 } else if analysis.has_context_conflict { 0.55 } else { 0.98 };
+    let identity_conf = if analysis.product_identity == "Unknown Product" {
+        0.25
+    } else if analysis.has_context_conflict {
+        0.55
+    } else {
+        0.98
+    };
     let attr_conf = if analysis.attributes.is_empty() {
         0.72
     } else {
-        analysis.attributes.iter().map(|a| a.confidence).sum::<f64>() / (analysis.attributes.len() as f64)
+        analysis
+            .attributes
+            .iter()
+            .map(|a| a.confidence)
+            .sum::<f64>()
+            / (analysis.attributes.len() as f64)
     };
     let cat_match = top.as_ref().map(|c| c.score).unwrap_or(0.0);
     let raw_overall = (0.40 * identity_conf + 0.45 * cat_match + 0.15 * attr_conf).clamp(0.0, 0.99);
-    let overall = if analysis.has_context_conflict { raw_overall.min(0.72) } else { raw_overall };
-
-    let (decision, requires_review) = if analysis.has_context_conflict && policy.block_auto_on_conflict {
-        (DecisionAction::HumanReviewRequired, true)
-    } else if overall >= policy.auto_approve_min && cat_match >= 0.85 {
-        (DecisionAction::AutoApprovalEligible, false)
-    } else if overall >= policy.recommend_min && cat_match >= 0.70 {
-        (DecisionAction::Recommendation, true)
-    } else if overall >= policy.review_min && cat_match >= 0.50 {
-        (DecisionAction::HumanReviewRequired, true)
+    let overall = if analysis.has_context_conflict {
+        raw_overall.min(0.72)
     } else {
-        (DecisionAction::Unclassified, true)
+        raw_overall
     };
 
-    let mut evidence = vec![
-        format!("Identity resolved as '{}' in family '{}'", analysis.product_identity, analysis.product_family),
-    ];
+    let (decision, requires_review) =
+        if analysis.has_context_conflict && policy.block_auto_on_conflict {
+            (DecisionAction::HumanReviewRequired, true)
+        } else if overall >= policy.auto_approve_min && cat_match >= 0.85 {
+            (DecisionAction::AutoApprovalEligible, false)
+        } else if overall >= policy.recommend_min && cat_match >= 0.70 {
+            (DecisionAction::Recommendation, true)
+        } else if overall >= policy.review_min && cat_match >= 0.50 {
+            (DecisionAction::HumanReviewRequired, true)
+        } else {
+            (DecisionAction::Unclassified, true)
+        };
+
+    let mut evidence = vec![format!(
+        "Identity resolved as '{}' in family '{}'",
+        analysis.product_identity, analysis.product_family
+    )];
     if let Some(sub) = &analysis.product_subtype {
         evidence.push(format!("Detected technical subtype '{}'", sub));
     }
@@ -65,7 +89,11 @@ pub fn classify_product(
         evidence.extend(best.matched_signals.clone());
     }
 
-    let chosen = if decision == DecisionAction::Unclassified { None } else { top.clone() };
+    let chosen = if decision == DecisionAction::Unclassified {
+        None
+    } else {
+        top.clone()
+    };
     let alternatives = candidates.into_iter().skip(1).take(3).collect();
 
     ClassificationResult {
@@ -107,19 +135,35 @@ fn score_category(
 ) -> CategoryCandidateScore {
     let mut signals = Vec::new();
     let mut score = 0.0_f64;
-    let id_match = cat.expected_identities.iter().any(|i| i.eq_ignore_ascii_case(&analysis.product_identity));
-    let fam_match = cat.expected_family.eq_ignore_ascii_case(&analysis.product_family);
+    let id_match = cat
+        .expected_identities
+        .iter()
+        .any(|i| i.eq_ignore_ascii_case(&analysis.product_identity));
+    let fam_match = cat
+        .expected_family
+        .eq_ignore_ascii_case(&analysis.product_family);
     if id_match {
         score += 0.52;
-        signals.push(format!("Identity '{}' matches category expectations", analysis.product_identity));
+        signals.push(format!(
+            "Identity '{}' matches category expectations",
+            analysis.product_identity
+        ));
     }
     if fam_match {
         score += 0.22;
-        signals.push(format!("Product family '{}' aligns with hierarchy", analysis.product_family));
+        signals.push(format!(
+            "Product family '{}' aligns with hierarchy",
+            analysis.product_family
+        ));
     }
     if let Some(sub) = &analysis.product_subtype {
-        if cat.name.to_lowercase().contains(&sub.to_lowercase().split_whitespace().next().unwrap_or(""))
-            || sub.to_lowercase().contains(&cat.name.to_lowercase().trim_end_matches('s'))
+        if cat
+            .name
+            .to_lowercase()
+            .contains(sub.to_lowercase().split_whitespace().next().unwrap_or(""))
+            || sub
+                .to_lowercase()
+                .contains(cat.name.to_lowercase().trim_end_matches('s'))
         {
             score += 0.22;
             signals.push(format!("Subtype '{}' directly matches '{}'", sub, cat.name));
@@ -129,7 +173,10 @@ fn score_category(
     let sim = hybrid_similarity(query_sig, &cat_sig);
     score += sim * 0.14;
     let rejection_reason = if !id_match {
-        Some(format!("Identity mismatch: '{}' not in {:?}", analysis.product_identity, cat.expected_identities))
+        Some(format!(
+            "Identity mismatch: '{}' not in {:?}",
+            analysis.product_identity, cat.expected_identities
+        ))
     } else {
         None
     };

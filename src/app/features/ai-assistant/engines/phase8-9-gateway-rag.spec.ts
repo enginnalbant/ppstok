@@ -72,7 +72,7 @@ describe('Phase 8 AI Action Gateway Engine', () => {
   });
 
   it('keeps TypeScript tool catalog synchronized with Python action_gateway.py', () => {
-    const py = readFileSync(resolve('services/ai-service/gateway/action_gateway.py'), 'utf8');
+    const py = `${readFileSync(resolve('services/ai-service/gateway/action_gateway.py'), 'utf8')}\n${readFileSync(resolve('services/ai-service/gateway/catalog.py'), 'utf8')}`;
     for (const tool of AI_TOOL_POLICY_CATALOG) {
       assert.ok(py.includes(`"${tool.name}": "${tool.tier}"`), `Missing or mismatched tool in Python: ${tool.name}`);
     }
@@ -100,7 +100,7 @@ describe('Phase 9 RAG Document Engine', () => {
   });
 
   it('aligns RAG embedding model & verification states with Python document_engine.py', () => {
-    const py = readFileSync(resolve('services/ai-service/rag/document_engine.py'), 'utf8');
+    const py = `${readFileSync(resolve('services/ai-service/rag/document_engine.py'), 'utf8')}\n${readFileSync(resolve('services/ai-service/rag/chunker.py'), 'utf8')}`;
     assert.ok(py.includes('elastic/multilingual-e5-small'));
     assert.ok(py.includes('PENDING_VERIFICATION'));
     assert.ok(py.includes('VERIFIED'));

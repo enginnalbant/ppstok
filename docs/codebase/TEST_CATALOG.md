@@ -1,15 +1,18 @@
 # Test & Validation Catalog
 
-- **Test Files:** 66
-- **Total Test Cases:** 298
+- **Test Files:** 69
+- **Total Test Cases:** 307
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
 ## Test Files
 | File | Framework | Cases | Tested Modules |
 |---|---|---:|---|
+| `rust/crates/ai-platform-api/tests/integration.rs` | cargo test | 3 | rust/ai-platform-api |
 | `rust/crates/aisrp-api/src/tests.rs` | cargo test | 0 | rust/aisrp-api |
 | `rust/crates/aisrp-core/src/tests.rs` | cargo test | 5 | rust/aisrp-core |
+| `rust/crates/event-worker/tests/integration.rs` | cargo test | 3 | rust/event-worker |
+| `rust/crates/graph-service/tests/integration.rs` | cargo test | 3 | rust/graph-service |
 | `rust/crates/product-intelligence-core/src/tests.rs` | cargo test | 4 | rust/product-intelligence-core |
 | `rust/crates/siparis-cli/src/tests.rs` | cargo test | 3 | rust/siparis-cli |
 | `rust/crates/siparis-domain/src/tests_core.rs` | cargo test | 5 | rust/siparis-domain |

@@ -53,6 +53,14 @@ export class AppHeaderComponent {
     }
   }
 
+  @HostListener('document:click', ['$event'])
+  onDocumentClick(ev: MouseEvent): void {
+    const target = ev.target as HTMLElement | null;
+    if (this.isSearchOpen() && !target?.closest('[data-header-search]')) {
+      this.isSearchOpen.set(false);
+    }
+  }
+
   toggleSidebar(): void {
     if (this.ui.isMobile()) this.ui.isMobileMenuOpen.update(v => !v);
     else this.ui.isSidebarCollapsed.update(v => !v);

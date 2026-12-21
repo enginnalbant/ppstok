@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:11:43.316Z",
-    "git_commit": "b192241",
+    "generated_at": "2026-12-21T14:40:50.653Z",
+    "git_commit": "51d6114",
     "mode": "incremental",
-    "duration_ms": 223,
-    "cache_hits": 990,
-    "reparsed_files": 2,
+    "duration_ms": 282,
+    "cache_hits": 1010,
+    "reparsed_files": 27,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 66,
-    "total_test_cases": 298
+    "total_test_files": 69,
+    "total_test_cases": 307
   },
   "tested_modules": [
     "core/aisrp",
@@ -30,8 +30,11 @@
     "features/mal-kabul",
     "features/purchasing",
     "models",
+    "rust/ai-platform-api",
     "rust/aisrp-api",
     "rust/aisrp-core",
+    "rust/event-worker",
+    "rust/graph-service",
     "rust/product-intelligence-core",
     "rust/siparis-cli",
     "rust/siparis-domain",
@@ -55,6 +58,31 @@
     "rust/product-intelligence-api"
   ],
   "test_files": [
+    {
+      "file": "rust/crates/ai-platform-api/tests/integration.rs",
+      "framework": "cargo test",
+      "suites": [
+        "cargo test"
+      ],
+      "cases": [
+        {
+          "name": "auth_rejects_missing_forged_revoked_and_cross_scope_tokens",
+          "line": 16
+        },
+        {
+          "name": "gateway_honesty_persistence_sod_and_sql_injection_guard",
+          "line": 55
+        },
+        {
+          "name": "rag_isolation_learning_kpi_and_10_case_golden_eval",
+          "line": 133
+        }
+      ],
+      "tested_files": [],
+      "tested_modules": [
+        "rust/ai-platform-api"
+      ]
+    },
     {
       "file": "rust/crates/aisrp-api/src/tests.rs",
       "framework": "cargo test",
@@ -99,6 +127,56 @@
       ]
     },
     {
+      "file": "rust/crates/event-worker/tests/integration.rs",
+      "framework": "cargo test",
+      "suites": [
+        "cargo test"
+      ],
+      "cases": [
+        {
+          "name": "covers_all_21_canonical_events_and_rejects_poison_envelopes",
+          "line": 11
+        },
+        {
+          "name": "backoff_dlq_and_monotonic_stock_transitions",
+          "line": 34
+        },
+        {
+          "name": "relay_is_crash_safe_and_routes_malformed_to_dlq",
+          "line": 66
+        }
+      ],
+      "tested_files": [],
+      "tested_modules": [
+        "rust/event-worker"
+      ]
+    },
+    {
+      "file": "rust/crates/graph-service/tests/integration.rs",
+      "framework": "cargo test",
+      "suites": [
+        "cargo test"
+      ],
+      "cases": [
+        {
+          "name": "schema_covers_all_15_labels_and_relationships",
+          "line": 16
+        },
+        {
+          "name": "idempotency_monotonic_guard_and_restart_persistence",
+          "line": 23
+        },
+        {
+          "name": "detects_orphan_edges_and_rebuilds_deterministically",
+          "line": 61
+        }
+      ],
+      "tested_files": [],
+      "tested_modules": [
+        "rust/graph-service"
+      ]
+    },
+    {
       "file": "rust/crates/product-intelligence-core/src/tests.rs",
       "framework": "cargo test",
       "suites": [
@@ -111,15 +189,15 @@
         },
         {
           "name": "extracts_structured_attributes_from_turkish_din_screw",
-          "line": 21
+          "line": 25
         },
         {
           "name": "learning_memory_isolates_verified_from_rejected",
-          "line": 43
+          "line": 59
         },
         {
           "name": "category_rollback_restores_previous_version_snapshot",
-          "line": 78
+          "line": 94
         }
       ],
       "tested_files": [],
@@ -243,7 +321,7 @@
         },
         {
           "name": "ffi_aisrp_match_and_core_kernels",
-          "line": 87
+          "line": 93
         }
       ],
       "tested_files": [],
@@ -767,7 +845,7 @@
           "line": 23
         },
         {
-          "name": "enforces businessMemberships delete denial and role management guards",
+          "name": "enforces memberships delete denial, self-elevation block, and role management guards",
           "line": 28
         }
       ],
@@ -792,7 +870,7 @@
       ],
       "tested_files": [
         "src/app/models/index.ts",
-        "src/app/core/domain/inventory-reconciliation.utils.ts"
+        "src/app/core/domain/inventory-ledger-balance.utils.ts"
       ],
       "tested_modules": [
         "models",

@@ -1,4 +1,4 @@
-<aside [class]="'layer-sidebar flex flex-col justify-between shrink-0 transition-all duration-300 ease-out transform-gpu select-none ' +
+<aside [class]="'layer-sidebar bg-[#F4F7FA] flex flex-col justify-between shrink-0 transition-all duration-300 ease-out transform-gpu select-none ' +
                  (ui.isMobileMenuOpen() ? 'fixed inset-0 z-[60] translate-y-0 opacity-100 overflow-y-auto' : (ui.isSidebarCollapsed() ? 'hidden lg:flex lg:sticky lg:top-0 lg:h-screen lg:w-[76px] lg:border-r lg:z-30' : 'hidden lg:flex lg:sticky lg:top-0 lg:h-screen lg:w-[262px] lg:border-r lg:z-30'))"
        id="sidebar_container">
 
@@ -26,7 +26,6 @@
             <span class="block text-[9.5px] font-bold tracking-wider text-rose-500 uppercase leading-none">TAKİP SİSTEMİ</span>
             <div class="flex items-center gap-1 mt-0.5">
               <h1 class="text-[14.5px] font-bold text-slate-900 tracking-tight truncate">Sipariş Analisti</h1>
-              <mat-icon class="!text-[15px] !w-[15px] !h-[15px] text-slate-400">expand_more</mat-icon>
             </div>
             <span class="inline-flex items-center px-2 py-0.5 mt-1 rounded-full border border-slate-200/90 bg-slate-50 text-[10px] font-semibold text-slate-600">v2.6 · Pro</span>
           </div>
@@ -134,13 +133,13 @@
          class="rounded-2xl border border-slate-200/80 bg-white shadow-2xs">
       <div class="flex items-center gap-2.5 min-w-0">
         <div class="relative shrink-0">
-          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-slate-700 via-slate-800 to-emerald-700 text-white text-xs font-bold flex items-center justify-center shadow-xs">EN</div>
+          <div class="w-9 h-9 rounded-full bg-gradient-to-br from-slate-700 via-slate-800 to-emerald-700 text-white text-xs font-bold flex items-center justify-center shadow-xs">{{ auth.initials() }}</div>
           <span class="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-500 ring-2 ring-white"></span>
         </div>
         @if (!ui.isSidebarCollapsed()) {
           <div class="min-w-0">
-            <div class="text-xs font-bold text-slate-900 truncate leading-tight">Engin Nalbant</div>
-            <div class="text-[10.5px] text-slate-500 truncate">Yönetici</div>
+            <div class="text-xs font-bold text-slate-900 truncate leading-tight">{{ auth.displayName() }}</div>
+            <div class="text-[10.5px] text-slate-500 truncate">{{ auth.activeRole() || (auth.loginRequired() ? 'Üyelik Bekleniyor' : 'Yerel Mod') }}</div>
           </div>
         }
       </div>

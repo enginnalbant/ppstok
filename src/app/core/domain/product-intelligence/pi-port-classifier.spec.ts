@@ -12,7 +12,7 @@ import {
   summarizePortTaxonomy
 } from './index';
 
-const CSV_PATH = 'public/assets/aistudio/Stok_Kategorili_Liste_f2843d45.csv';
+const CSV_PATH = 'src/assets/catalog/Stok_Kategorili_Liste_f2843d45.csv';
 
 const REPRESENTATIVE_CSV = [
   'ID; Stok Kodu; Ürün Adı; Ana Depo',

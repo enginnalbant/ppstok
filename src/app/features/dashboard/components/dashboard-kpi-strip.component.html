@@ -36,12 +36,16 @@
       </span>
     </div>
     <div class="flex items-end justify-between gap-2">
-      <span class="text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap">%{{ dashboard.dashboardStats().fulfillmentRatio }}</span>
+      @if (dashboard.dashboardStats().activeOrdersCount === 0 && dashboard.dashboardStats().completedTotalTry === 0) {
+        <span class="text-xl font-bold tracking-tight text-slate-400 whitespace-nowrap">—</span>
+      } @else {
+        <span class="text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap">%{{ dashboard.dashboardStats().fulfillmentRatio }}</span>
+      }
       <svg viewBox="0 0 84 28" class="w-16 h-6 shrink-0" aria-hidden="true">
         <path [attr.d]="fulfillmentSparkline()" fill="none" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" />
       </svg>
     </div>
-    <p class="text-[11px] text-slate-500 truncate">Zamanında ve eksiksiz mal kabul oranı</p>
+    <p class="text-[11px] text-slate-500 truncate">{{ (dashboard.dashboardStats().activeOrdersCount === 0 && dashboard.dashboardStats().completedTotalTry === 0) ? 'Henüz teslimat verisi bulunmuyor' : 'Zamanında ve eksiksiz mal kabul oranı' }}</p>
   </button>
 
   <!-- KPI 3: EMNİYET STOĞU -->

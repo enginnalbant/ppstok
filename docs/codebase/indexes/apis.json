@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:11:43.316Z",
-    "git_commit": "b192241",
+    "generated_at": "2026-12-21T14:40:50.653Z",
+    "git_commit": "51d6114",
     "mode": "incremental",
-    "duration_ms": 223,
-    "cache_hits": 990,
-    "reparsed_files": 2,
+    "duration_ms": 282,
+    "cache_hits": 1010,
+    "reparsed_files": 27,
     "analysis_status": "complete"
   },
   "architecture_note": "Client-side Angular SPA with Firebase Cloud Firestore and local Rust/WASM engine; no custom HTTP backend server.",
@@ -15,64 +15,64 @@
     {
       "symbol": "wasm_aisrp_extract_sku",
       "file": "rust/crates/siparis-wasm/src/ffi_aisrp_match.rs",
-      "start_line": 41,
-      "end_line": 50,
+      "start_line": 43,
+      "end_line": 52,
       "signature": "pub unsafe extern \"C\" fn wasm_aisrp_extract_sku(ptr: *const u8, len: usize) -> usize"
     },
     {
       "symbol": "wasm_aisrp_score_name",
       "file": "rust/crates/siparis-wasm/src/ffi_aisrp_match.rs",
-      "start_line": 57,
-      "end_line": 101,
+      "start_line": 59,
+      "end_line": 108,
       "signature": "pub unsafe extern \"C\" fn wasm_aisrp_score_name( q_ptr: *const u8, q_len: usize, p_ptr: *const u8, p_len: usize, ) -> u32"
     },
     {
       "symbol": "wasm_aisrp_validate_barcode_json",
       "file": "rust/crates/siparis-wasm/src/ffi_aisrp_match.rs",
-      "start_line": 108,
-      "end_line": 111,
+      "start_line": 115,
+      "end_line": 118,
       "signature": "pub unsafe extern \"C\" fn wasm_aisrp_validate_barcode_json(ptr: *const u8, len: usize) -> usize"
     },
     {
       "symbol": "wasm_aisrp_classify_qr_json",
       "file": "rust/crates/siparis-wasm/src/ffi_aisrp_match.rs",
-      "start_line": 118,
-      "end_line": 121,
+      "start_line": 125,
+      "end_line": 128,
       "signature": "pub unsafe extern \"C\" fn wasm_aisrp_classify_qr_json(ptr: *const u8, len: usize) -> usize"
     },
     {
       "symbol": "wasm_aisrp_analyze_label_json",
       "file": "rust/crates/siparis-wasm/src/ffi_aisrp_match.rs",
-      "start_line": 128,
-      "end_line": 131,
+      "start_line": 135,
+      "end_line": 138,
       "signature": "pub unsafe extern \"C\" fn wasm_aisrp_analyze_label_json(ptr: *const u8, len: usize) -> usize"
     },
     {
       "symbol": "wasm_analyze_image_quality",
       "file": "rust/crates/siparis-wasm/src/ffi_aisrp.rs",
-      "start_line": 43,
-      "end_line": 74,
+      "start_line": 54,
+      "end_line": 85,
       "signature": "pub unsafe extern \"C\" fn wasm_analyze_image_quality( rgba_ptr: *const u8, width: usize, height: usize, out_ptr: *mut f64, ) -> u32"
     },
     {
       "symbol": "wasm_enhance_rgba_frame",
       "file": "rust/crates/siparis-wasm/src/ffi_aisrp.rs",
-      "start_line": 81,
-      "end_line": 128,
+      "start_line": 92,
+      "end_line": 146,
       "signature": "pub unsafe extern \"C\" fn wasm_enhance_rgba_frame( rgba_ptr: *mut u8, width: usize, height: usize, mode: u32, ) -> u32"
     },
     {
       "symbol": "wasm_compute_otsu_threshold",
       "file": "rust/crates/siparis-wasm/src/ffi_aisrp.rs",
-      "start_line": 135,
-      "end_line": 162,
-      "signature": "pub unsafe extern \"C\" fn wasm_compute_otsu_threshold(rgba_ptr: *const u8, pixel_count: usize) -> u32"
+      "start_line": 153,
+      "end_line": 188,
+      "signature": "pub unsafe extern \"C\" fn wasm_compute_otsu_threshold( rgba_ptr: *const u8, pixel_count: usize, ) -> u32"
     },
     {
       "symbol": "wasm_validate_gtin_checksum",
       "file": "rust/crates/siparis-wasm/src/ffi_aisrp.rs",
-      "start_line": 169,
-      "end_line": 184,
+      "start_line": 195,
+      "end_line": 210,
       "signature": "pub unsafe extern \"C\" fn wasm_validate_gtin_checksum(digits_ptr: *const u8, len: usize) -> u32"
     },
     {
@@ -163,21 +163,21 @@
       "symbol": "wasm_pi_analyze_product",
       "file": "rust/crates/siparis-wasm/src/ffi_intelligence.rs",
       "start_line": 45,
-      "end_line": 51,
+      "end_line": 53,
       "signature": "pub unsafe extern \"C\" fn wasm_pi_analyze_product(ptr: *const u8, len: usize) -> usize"
     },
     {
       "symbol": "wasm_pi_classify_product",
       "file": "rust/crates/siparis-wasm/src/ffi_intelligence.rs",
-      "start_line": 56,
-      "end_line": 66,
+      "start_line": 58,
+      "end_line": 68,
       "signature": "pub unsafe extern \"C\" fn wasm_pi_classify_product(ptr: *const u8, len: usize) -> usize"
     },
     {
       "symbol": "wasm_pi_run_evaluation",
       "file": "rust/crates/siparis-wasm/src/ffi_intelligence.rs",
-      "start_line": 69,
-      "end_line": 72,
+      "start_line": 71,
+      "end_line": 74,
       "signature": "pub extern \"C\" fn wasm_pi_run_evaluation() -> usize"
     },
     {

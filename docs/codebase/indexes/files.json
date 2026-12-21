@@ -2,30 +2,30 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:11:43.316Z",
-    "git_commit": "b192241",
+    "generated_at": "2026-12-21T14:40:50.653Z",
+    "git_commit": "51d6114",
     "mode": "incremental",
-    "duration_ms": 223,
-    "cache_hits": 990,
-    "reparsed_files": 2,
+    "duration_ms": 282,
+    "cache_hits": 1010,
+    "reparsed_files": 27,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1090,
-    "total_indexed": 992,
-    "total_excluded": 44,
-    "total_unindexed": 76,
+    "total_discovered": 1129,
+    "total_indexed": 1037,
+    "total_excluded": 29,
+    "total_unindexed": 85,
     "by_language": {
-      "markdown": 48,
+      "markdown": 50,
       "yaml": 2,
       "json": 13,
-      "toml": 9,
+      "typescript": 611,
+      "toml": 12,
       "javascript": 19,
       "firestore-rules": 1,
-      "rust": 58,
+      "rust": 97,
       "css": 2,
-      "html": 230,
-      "typescript": 610
+      "html": 230
     }
   },
   "files": [
@@ -156,15 +156,104 @@
       "dependencies": []
     },
     {
+      "path": "backend/db/ai-schema.ts",
+      "name": "ai-schema.ts",
+      "directory": "backend/db",
+      "language": "typescript",
+      "module": "root-config",
+      "layer": "config",
+      "lines": 63,
+      "size_bytes": 3484,
+      "hash": "fa30820c6661880b",
+      "exports": [
+        "aiGatewayApprovals",
+        "aiDocuments",
+        "aiAuditLogs"
+      ],
+      "symbol_count": 3,
+      "dependencies": []
+    },
+    {
+      "path": "backend/db/drizzle.config.ts",
+      "name": "drizzle.config.ts",
+      "directory": "backend/db",
+      "language": "typescript",
+      "module": "root-config",
+      "layer": "config",
+      "lines": 30,
+      "size_bytes": 891,
+      "hash": "6589bfeb35a04903",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "backend/db/index.ts",
+      "name": "index.ts",
+      "directory": "backend/db",
+      "language": "typescript",
+      "module": "root-config",
+      "layer": "barrel",
+      "lines": 29,
+      "size_bytes": 747,
+      "hash": "ed7486b70466c6d4",
+      "exports": [
+        "createPool",
+        "db"
+      ],
+      "symbol_count": 2,
+      "dependencies": [
+        "backend/db/schema.ts"
+      ]
+    },
+    {
+      "path": "backend/db/schema.ts",
+      "name": "schema.ts",
+      "directory": "backend/db",
+      "language": "typescript",
+      "module": "root-config",
+      "layer": "config",
+      "lines": 108,
+      "size_bytes": 5111,
+      "hash": "3d531a3f50eb491e",
+      "exports": [
+        "users",
+        "integrationOutbox",
+        "outboxConsumerReceipts",
+        "stockProjectionState",
+        "integrationOutboxDlq"
+      ],
+      "symbol_count": 5,
+      "dependencies": [
+        "backend/db/ai-schema.ts"
+      ]
+    },
+    {
+      "path": "backend/lib/firebase-admin.ts",
+      "name": "firebase-admin.ts",
+      "directory": "backend/lib",
+      "language": "typescript",
+      "module": "root-config",
+      "layer": "config",
+      "lines": 12,
+      "size_bytes": 343,
+      "hash": "493f904970c2a556",
+      "exports": [
+        "adminAuth"
+      ],
+      "symbol_count": 1,
+      "dependencies": []
+    },
+    {
       "path": "Cargo.toml",
       "name": "Cargo.toml",
       "directory": ".",
       "language": "toml",
       "module": "root-config",
       "layer": "config",
-      "lines": 19,
-      "size_bytes": 365,
-      "hash": "6b97b29b713013ec",
+      "lines": 22,
+      "size_bytes": 459,
+      "hash": "ec8072841ea2d4aa",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -303,8 +392,22 @@
       "module": "docs",
       "layer": "config",
       "lines": 19,
-      "size_bytes": 1656,
-      "hash": "062336a96536b690",
+      "size_bytes": 1674,
+      "hash": "8df24f307c45129b",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/adr/ADR-005-rust-backend-consolidation.md",
+      "name": "ADR-005-rust-backend-consolidation.md",
+      "directory": "docs/adr",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 20,
+      "size_bytes": 2457,
+      "hash": "5e69471c5eb16bad",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -394,6 +497,20 @@
       "dependencies": []
     },
     {
+      "path": "docs/architecture/INVENTREE_ARCHITECTURE.md",
+      "name": "INVENTREE_ARCHITECTURE.md",
+      "directory": "docs/architecture",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 70,
+      "size_bytes": 9977,
+      "hash": "48afb87eb311a337",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
       "path": "docs/architecture/MODULE_OWNERSHIP_AND_SIMPLIFICATION.md",
       "name": "MODULE_OWNERSHIP_AND_SIMPLIFICATION.md",
       "directory": "docs/architecture",
@@ -401,8 +518,22 @@
       "module": "docs",
       "layer": "config",
       "lines": 25,
-      "size_bytes": 2404,
-      "hash": "c2ac2045150ff963",
+      "size_bytes": 2444,
+      "hash": "a35c1d624ee04d1e",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/architecture/PROJECT_STRUCTURE.md",
+      "name": "PROJECT_STRUCTURE.md",
+      "directory": "docs/architecture",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 56,
+      "size_bytes": 4159,
+      "hash": "55230aa858148b09",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -431,20 +562,6 @@
       "lines": 37,
       "size_bytes": 2873,
       "hash": "22b3755166472dd9",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "docs/INVENTREE_ARCHITECTURE.md",
-      "name": "INVENTREE_ARCHITECTURE.md",
-      "directory": "docs",
-      "language": "markdown",
-      "module": "docs",
-      "layer": "config",
-      "lines": 70,
-      "size_bytes": 9977,
-      "hash": "48afb87eb311a337",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -610,9 +727,9 @@
       "language": "markdown",
       "module": "docs",
       "layer": "config",
-      "lines": 36,
-      "size_bytes": 4120,
-      "hash": "8470baca5d50e2d3",
+      "lines": 39,
+      "size_bytes": 4931,
+      "hash": "1b73d1c814162f8f",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -835,8 +952,8 @@
       "module": "root-config",
       "layer": "config",
       "lines": 116,
-      "size_bytes": 6313,
-      "hash": "07e1f248784831bd",
+      "size_bytes": 6339,
+      "hash": "ae6c39f88c9365f9",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -862,11 +979,361 @@
       "language": "markdown",
       "module": "rust-workspace",
       "layer": "config",
-      "lines": 12,
-      "size_bytes": 1132,
-      "hash": "3172e7939c99af38",
+      "lines": 17,
+      "size_bytes": 1760,
+      "hash": "bac3a4ba0008edc5",
       "exports": [],
       "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/Cargo.toml",
+      "name": "Cargo.toml",
+      "directory": "rust/crates/ai-platform-api",
+      "language": "toml",
+      "module": "rust/ai-platform-api",
+      "layer": "config",
+      "lines": 20,
+      "size_bytes": 438,
+      "hash": "ed7367e793e676b8",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/src/analytics.rs",
+      "name": "analytics.rs",
+      "directory": "rust/crates/ai-platform-api/src",
+      "language": "rust",
+      "module": "rust/ai-platform-api",
+      "layer": "rust-wasm-engine",
+      "lines": 108,
+      "size_bytes": 3393,
+      "hash": "2db750e96cf32b92",
+      "exports": [
+        "build_analytics_kpi_snapshot",
+        "build_pdf_report_spec",
+        "build_excel_report_spec"
+      ],
+      "symbol_count": 4,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/src/auth.rs",
+      "name": "auth.rs",
+      "directory": "rust/crates/ai-platform-api/src",
+      "language": "rust",
+      "module": "rust/ai-platform-api",
+      "layer": "rust-wasm-engine",
+      "lines": 210,
+      "size_bytes": 6333,
+      "hash": "c46c3d6035393f65",
+      "exports": [
+        "VALID_ROLES",
+        "role_permissions",
+        "VerifiedPrincipal",
+        "has_permission",
+        "require_permission",
+        "sign_service_token",
+        "verify_signed_token",
+        "authenticate_headers"
+      ],
+      "symbol_count": 10,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/src/crypto.rs",
+      "name": "crypto.rs",
+      "directory": "rust/crates/ai-platform-api/src",
+      "language": "rust",
+      "module": "rust/ai-platform-api",
+      "layer": "rust-wasm-engine",
+      "lines": 173,
+      "size_bytes": 5971,
+      "hash": "7c51ecdb6f8eed95",
+      "exports": [
+        "sha256_bytes",
+        "hex_encode",
+        "hex_decode",
+        "sha256_hex",
+        "hmac_sha256_hex",
+        "constant_time_eq",
+        "now_epoch_secs",
+        "now_iso_utc",
+        "next_id"
+      ],
+      "symbol_count": 11,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/src/eval.rs",
+      "name": "eval.rs",
+      "directory": "rust/crates/ai-platform-api/src",
+      "language": "rust",
+      "module": "rust/ai-platform-api",
+      "layer": "rust-wasm-engine",
+      "lines": 165,
+      "size_bytes": 6931,
+      "hash": "60768646ffcc6bf0",
+      "exports": [
+        "EvaluationStore",
+        "golden_cases",
+        "run_benchmark",
+        "promote",
+        "state"
+      ],
+      "symbol_count": 6,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/src/gateway_approval.rs",
+      "name": "gateway_approval.rs",
+      "directory": "rust/crates/ai-platform-api/src",
+      "language": "rust",
+      "module": "rust/ai-platform-api",
+      "layer": "rust-wasm-engine",
+      "lines": 100,
+      "size_bytes": 3298,
+      "hash": "dc674d5ac12101ac",
+      "exports": [
+        "decide_approval",
+        "list_approvals",
+        "list_audit_logs"
+      ],
+      "symbol_count": 3,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/src/gateway_catalog.rs",
+      "name": "gateway_catalog.rs",
+      "directory": "rust/crates/ai-platform-api/src",
+      "language": "rust",
+      "module": "rust/ai-platform-api",
+      "layer": "rust-wasm-engine",
+      "lines": 102,
+      "size_bytes": 3214,
+      "hash": "7fdf768e052351b6",
+      "exports": [
+        "MAX_QUANTITY",
+        "MAX_AMOUNT_TRY",
+        "tool_tier",
+        "role_allows_tier",
+        "tool_allowed_roles",
+        "validate_parameters"
+      ],
+      "symbol_count": 7,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/src/gateway_io.rs",
+      "name": "gateway_io.rs",
+      "directory": "rust/crates/ai-platform-api/src",
+      "language": "rust",
+      "module": "rust/ai-platform-api",
+      "layer": "rust-wasm-engine",
+      "lines": 76,
+      "size_bytes": 2204,
+      "hash": "25589064c8c338d3",
+      "exports": [
+        "AuditEvent",
+        "load_state",
+        "persist_approvals",
+        "build_and_append_audit"
+      ],
+      "symbol_count": 4,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/src/gateway_store.rs",
+      "name": "gateway_store.rs",
+      "directory": "rust/crates/ai-platform-api/src",
+      "language": "rust",
+      "module": "rust/ai-platform-api",
+      "layer": "rust-wasm-engine",
+      "lines": 157,
+      "size_bytes": 5256,
+      "hash": "ba9b066a6e819e92",
+      "exports": [
+        "ActionGatewayStore",
+        "new",
+        "backend_name",
+        "register_executor",
+        "authorize_and_execute"
+      ],
+      "symbol_count": 6,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/src/learning.rs",
+      "name": "learning.rs",
+      "directory": "rust/crates/ai-platform-api/src",
+      "language": "rust",
+      "module": "rust/ai-platform-api",
+      "layer": "rust-wasm-engine",
+      "lines": 111,
+      "size_bytes": 3904,
+      "hash": "97a75932a6627a42",
+      "exports": [
+        "LearningStore",
+        "record_feedback",
+        "set_rule_status",
+        "delete_memory",
+        "export_qlora_jsonl",
+        "snapshot"
+      ],
+      "symbol_count": 6,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/src/lib.rs",
+      "name": "lib.rs",
+      "directory": "rust/crates/ai-platform-api/src",
+      "language": "rust",
+      "module": "rust/ai-platform-api",
+      "layer": "rust-wasm-engine",
+      "lines": 47,
+      "size_bytes": 1122,
+      "hash": "82a5851f73edafea",
+      "exports": [
+        "AiPlatformState",
+        "new"
+      ],
+      "symbol_count": 2,
+      "dependencies": [
+        "rust/crates/ai-platform-api/src/analytics.rs",
+        "rust/crates/ai-platform-api/src/auth.rs",
+        "rust/crates/ai-platform-api/src/crypto.rs",
+        "rust/crates/ai-platform-api/src/eval.rs",
+        "rust/crates/ai-platform-api/src/gateway_approval.rs",
+        "rust/crates/ai-platform-api/src/gateway_catalog.rs",
+        "rust/crates/ai-platform-api/src/gateway_io.rs",
+        "rust/crates/ai-platform-api/src/gateway_store.rs",
+        "rust/crates/ai-platform-api/src/learning.rs",
+        "rust/crates/ai-platform-api/src/rag_chunker.rs",
+        "rust/crates/ai-platform-api/src/rag_store.rs",
+        "rust/crates/ai-platform-api/src/routes.rs",
+        "rust/crates/ai-platform-api/src/routes_gw_rag.rs",
+        "rust/crates/ai-platform-api/src/routes_ops.rs"
+      ]
+    },
+    {
+      "path": "rust/crates/ai-platform-api/src/main.rs",
+      "name": "main.rs",
+      "directory": "rust/crates/ai-platform-api/src",
+      "language": "rust",
+      "module": "rust/ai-platform-api",
+      "layer": "rust-wasm-engine",
+      "lines": 24,
+      "size_bytes": 850,
+      "hash": "713a3a8c25dfba6b",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/src/rag_chunker.rs",
+      "name": "rag_chunker.rs",
+      "directory": "rust/crates/ai-platform-api/src",
+      "language": "rust",
+      "module": "rust/ai-platform-api",
+      "layer": "rust-wasm-engine",
+      "lines": 106,
+      "size_bytes": 3008,
+      "hash": "78d445dd454f09e5",
+      "exports": [
+        "EMBEDDING_MODEL",
+        "EMBEDDING_DIM",
+        "DEFAULT_ALLOWED_ROLES",
+        "tokenize_tr",
+        "deterministic_embed",
+        "cosine",
+        "lexical_overlap",
+        "split_pages",
+        "chunk_text_chars"
+      ],
+      "symbol_count": 9,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/src/rag_store.rs",
+      "name": "rag_store.rs",
+      "directory": "rust/crates/ai-platform-api/src",
+      "language": "rust",
+      "module": "rust/ai-platform-api",
+      "layer": "rust-wasm-engine",
+      "lines": 172,
+      "size_bytes": 6458,
+      "hash": "fffde883bf1390b2",
+      "exports": [
+        "RagDocumentStore",
+        "IngestInput",
+        "ingest",
+        "verify",
+        "list",
+        "search"
+      ],
+      "symbol_count": 8,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/src/routes_gw_rag.rs",
+      "name": "routes_gw_rag.rs",
+      "directory": "rust/crates/ai-platform-api/src",
+      "language": "rust",
+      "module": "rust/ai-platform-api",
+      "layer": "rust-wasm-engine",
+      "lines": 208,
+      "size_bytes": 6378,
+      "hash": "ad89453240e9c9a8",
+      "exports": [
+        "err_resp",
+        "SearchParams"
+      ],
+      "symbol_count": 3,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/src/routes_ops.rs",
+      "name": "routes_ops.rs",
+      "directory": "rust/crates/ai-platform-api/src",
+      "language": "rust",
+      "module": "rust/ai-platform-api",
+      "layer": "rust-wasm-engine",
+      "lines": 156,
+      "size_bytes": 4696,
+      "hash": "b467b0b05eeb746f",
+      "exports": [],
+      "symbol_count": 1,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/src/routes.rs",
+      "name": "routes.rs",
+      "directory": "rust/crates/ai-platform-api/src",
+      "language": "rust",
+      "module": "rust/ai-platform-api",
+      "layer": "rust-wasm-engine",
+      "lines": 48,
+      "size_bytes": 1853,
+      "hash": "9b39cdff6dd71057",
+      "exports": [
+        "build_router"
+      ],
+      "symbol_count": 1,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/tests/integration.rs",
+      "name": "integration.rs",
+      "directory": "rust/crates/ai-platform-api/tests",
+      "language": "rust",
+      "module": "rust/ai-platform-api",
+      "layer": "test",
+      "lines": 217,
+      "size_bytes": 6827,
+      "hash": "66b49dd43710cf55",
+      "exports": [],
+      "symbol_count": 3,
       "dependencies": []
     },
     {
@@ -1183,6 +1650,394 @@
       "dependencies": []
     },
     {
+      "path": "rust/crates/event-worker/Cargo.toml",
+      "name": "Cargo.toml",
+      "directory": "rust/crates/event-worker",
+      "language": "toml",
+      "module": "rust/event-worker",
+      "layer": "config",
+      "lines": 20,
+      "size_bytes": 415,
+      "hash": "2b4471f5d64cd67f",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/event-worker/src/envelope_types.rs",
+      "name": "envelope_types.rs",
+      "directory": "rust/crates/event-worker/src",
+      "language": "rust",
+      "module": "rust/event-worker",
+      "layer": "rust-wasm-engine",
+      "lines": 72,
+      "size_bytes": 1851,
+      "hash": "90d4923000b2e550",
+      "exports": [
+        "SUPPORTED_ENVELOPE_VERSIONS",
+        "SUPPORTED_EVENT_TYPES",
+        "SUPPORTED_AGGREGATE_TYPES",
+        "SUPPORTED_SOURCE_SYSTEMS",
+        "PermanentEnvelopeError",
+        "OutboxEnvelope"
+      ],
+      "symbol_count": 7,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/event-worker/src/envelope.rs",
+      "name": "envelope.rs",
+      "directory": "rust/crates/event-worker/src",
+      "language": "rust",
+      "module": "rust/event-worker",
+      "layer": "rust-wasm-engine",
+      "lines": 177,
+      "size_bytes": 5777,
+      "hash": "0b10c008cc00e7f6",
+      "exports": [
+        "extract_stock_quantity",
+        "normalize_outbox_envelope"
+      ],
+      "symbol_count": 4,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/event-worker/src/event_router_domain.rs",
+      "name": "event_router_domain.rs",
+      "directory": "rust/crates/event-worker/src",
+      "language": "rust",
+      "module": "rust/event-worker",
+      "layer": "rust-wasm-engine",
+      "lines": 180,
+      "size_bytes": 6615,
+      "hash": "ed01d93f0586e2a5",
+      "exports": [
+        "make_node",
+        "project_domain_event"
+      ],
+      "symbol_count": 2,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/event-worker/src/event_router.rs",
+      "name": "event_router.rs",
+      "directory": "rust/crates/event-worker/src",
+      "language": "rust",
+      "module": "rust/event-worker",
+      "layer": "rust-wasm-engine",
+      "lines": 69,
+      "size_bytes": 3084,
+      "hash": "cc897624e829ed6a",
+      "exports": [
+        "build_graph_projection"
+      ],
+      "symbol_count": 1,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/event-worker/src/lib.rs",
+      "name": "lib.rs",
+      "directory": "rust/crates/event-worker/src",
+      "language": "rust",
+      "module": "rust/event-worker",
+      "layer": "rust-wasm-engine",
+      "lines": 57,
+      "size_bytes": 1537,
+      "hash": "c3415af0ac6f2c49",
+      "exports": [
+        "build_router"
+      ],
+      "symbol_count": 1,
+      "dependencies": [
+        "rust/crates/event-worker/src/envelope.rs",
+        "rust/crates/event-worker/src/envelope_types.rs",
+        "rust/crates/event-worker/src/event_router.rs",
+        "rust/crates/event-worker/src/event_router_domain.rs",
+        "rust/crates/event-worker/src/relay.rs",
+        "rust/crates/event-worker/src/retry_policy.rs",
+        "rust/crates/event-worker/src/stock_transition.rs"
+      ]
+    },
+    {
+      "path": "rust/crates/event-worker/src/main.rs",
+      "name": "main.rs",
+      "directory": "rust/crates/event-worker/src",
+      "language": "rust",
+      "module": "rust/event-worker",
+      "layer": "rust-wasm-engine",
+      "lines": 18,
+      "size_bytes": 585,
+      "hash": "a01c0af4caa65191",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/event-worker/src/relay.rs",
+      "name": "relay.rs",
+      "directory": "rust/crates/event-worker/src",
+      "language": "rust",
+      "module": "rust/event-worker",
+      "layer": "rust-wasm-engine",
+      "lines": 85,
+      "size_bytes": 3371,
+      "hash": "b5357edbfdd233f9",
+      "exports": [
+        "RelayCheckpoint",
+        "InMemoryOutboxRelay",
+        "ingest_batch"
+      ],
+      "symbol_count": 3,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/event-worker/src/retry_policy.rs",
+      "name": "retry_policy.rs",
+      "directory": "rust/crates/event-worker/src",
+      "language": "rust",
+      "module": "rust/event-worker",
+      "layer": "rust-wasm-engine",
+      "lines": 51,
+      "size_bytes": 1634,
+      "hash": "7993bca763d207ed",
+      "exports": [
+        "FailureDecision",
+        "compute_backoff_seconds",
+        "classify_failure"
+      ],
+      "symbol_count": 3,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/event-worker/src/stock_transition.rs",
+      "name": "stock_transition.rs",
+      "directory": "rust/crates/event-worker/src",
+      "language": "rust",
+      "module": "rust/event-worker",
+      "layer": "rust-wasm-engine",
+      "lines": 142,
+      "size_bytes": 4396,
+      "hash": "8d342bfd24841669",
+      "exports": [
+        "STOCK_EVENT_TYPES",
+        "StockProjectionState",
+        "TransitionOutcome",
+        "evaluate_stock_projection_transition"
+      ],
+      "symbol_count": 5,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/event-worker/tests/integration.rs",
+      "name": "integration.rs",
+      "directory": "rust/crates/event-worker/tests",
+      "language": "rust",
+      "module": "rust/event-worker",
+      "layer": "test",
+      "lines": 87,
+      "size_bytes": 3771,
+      "hash": "b2cfa4df900ef864",
+      "exports": [],
+      "symbol_count": 3,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/graph-service/Cargo.toml",
+      "name": "Cargo.toml",
+      "directory": "rust/crates/graph-service",
+      "language": "toml",
+      "module": "rust/graph-service",
+      "layer": "config",
+      "lines": 20,
+      "size_bytes": 411,
+      "hash": "a4a8b35c05cfc775",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/graph-service/src/lib.rs",
+      "name": "lib.rs",
+      "directory": "rust/crates/graph-service/src",
+      "language": "rust",
+      "module": "rust/graph-service",
+      "layer": "rust-wasm-engine",
+      "lines": 10,
+      "size_bytes": 187,
+      "hash": "33957a296f91631e",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "rust/crates/graph-service/src/queries.rs",
+        "rust/crates/graph-service/src/router.rs",
+        "rust/crates/graph-service/src/schema.rs",
+        "rust/crates/graph-service/src/sha256.rs",
+        "rust/crates/graph-service/src/snapshot.rs",
+        "rust/crates/graph-service/src/store.rs",
+        "rust/crates/graph-service/src/store_verify.rs"
+      ]
+    },
+    {
+      "path": "rust/crates/graph-service/src/main.rs",
+      "name": "main.rs",
+      "directory": "rust/crates/graph-service/src",
+      "language": "rust",
+      "module": "rust/graph-service",
+      "layer": "rust-wasm-engine",
+      "lines": 23,
+      "size_bytes": 849,
+      "hash": "dea0d04eca3f5faf",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/graph-service/src/queries.rs",
+      "name": "queries.rs",
+      "directory": "rust/crates/graph-service/src",
+      "language": "rust",
+      "module": "rust/graph-service",
+      "layer": "rust-wasm-engine",
+      "lines": 80,
+      "size_bytes": 2775,
+      "hash": "ce9c3a60067aa436",
+      "exports": [
+        "get_neighbors",
+        "get_product_impact"
+      ],
+      "symbol_count": 2,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/graph-service/src/router.rs",
+      "name": "router.rs",
+      "directory": "rust/crates/graph-service/src",
+      "language": "rust",
+      "module": "rust/graph-service",
+      "layer": "rust-wasm-engine",
+      "lines": 120,
+      "size_bytes": 3639,
+      "hash": "d133b3218d229e09",
+      "exports": [
+        "GraphBatchPayload",
+        "build_router"
+      ],
+      "symbol_count": 2,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/graph-service/src/schema.rs",
+      "name": "schema.rs",
+      "directory": "rust/crates/graph-service/src",
+      "language": "rust",
+      "module": "rust/graph-service",
+      "layer": "rust-wasm-engine",
+      "lines": 101,
+      "size_bytes": 2987,
+      "hash": "ffa3372733405077",
+      "exports": [
+        "NODE_LABELS",
+        "RELATIONSHIP_TYPES",
+        "CANONICAL_REL_PAIRS",
+        "is_valid_node_label",
+        "is_valid_relationship_type",
+        "build_node_table_ddl",
+        "build_rel_table_ddl",
+        "bootstrap_cypher_statements"
+      ],
+      "symbol_count": 8,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/graph-service/src/sha256.rs",
+      "name": "sha256.rs",
+      "directory": "rust/crates/graph-service/src",
+      "language": "rust",
+      "module": "rust/graph-service",
+      "layer": "rust-wasm-engine",
+      "lines": 106,
+      "size_bytes": 4107,
+      "hash": "356c339bb8d78db9",
+      "exports": [
+        "sha256_hex",
+        "now_iso_utc"
+      ],
+      "symbol_count": 4,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/graph-service/src/snapshot.rs",
+      "name": "snapshot.rs",
+      "directory": "rust/crates/graph-service/src",
+      "language": "rust",
+      "module": "rust/graph-service",
+      "layer": "rust-wasm-engine",
+      "lines": 95,
+      "size_bytes": 2553,
+      "hash": "a6ca75775b00f0c1",
+      "exports": [
+        "GraphNode",
+        "GraphEdge",
+        "GraphSnapshot",
+        "load_snapshot",
+        "save_snapshot"
+      ],
+      "symbol_count": 6,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/graph-service/src/store_verify.rs",
+      "name": "store_verify.rs",
+      "directory": "rust/crates/graph-service/src",
+      "language": "rust",
+      "module": "rust/graph-service",
+      "layer": "rust-wasm-engine",
+      "lines": 103,
+      "size_bytes": 3690,
+      "hash": "63317b01b777bd4f",
+      "exports": [
+        "compute_fingerprint",
+        "verify_integrity",
+        "rebuild_and_verify",
+        "stats"
+      ],
+      "symbol_count": 4,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/graph-service/src/store.rs",
+      "name": "store.rs",
+      "directory": "rust/crates/graph-service/src",
+      "language": "rust",
+      "module": "rust/graph-service",
+      "layer": "rust-wasm-engine",
+      "lines": 190,
+      "size_bytes": 6637,
+      "hash": "03c151757e57d30a",
+      "exports": [
+        "ENGINE_MODE",
+        "GraphStore",
+        "open",
+        "upsert_batch"
+      ],
+      "symbol_count": 5,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/graph-service/tests/integration.rs",
+      "name": "integration.rs",
+      "directory": "rust/crates/graph-service/tests",
+      "language": "rust",
+      "module": "rust/graph-service",
+      "layer": "test",
+      "lines": 113,
+      "size_bytes": 4581,
+      "hash": "62761e38f1f10ad8",
+      "exports": [],
+      "symbol_count": 4,
+      "dependencies": []
+    },
+    {
       "path": "rust/crates/product-intelligence-api/Cargo.toml",
       "name": "Cargo.toml",
       "directory": "rust/crates/product-intelligence-api",
@@ -1203,9 +2058,9 @@
       "language": "rust",
       "module": "rust/product-intelligence-api",
       "layer": "rust-wasm-engine",
-      "lines": 158,
-      "size_bytes": 6292,
-      "hash": "39dc0908428238c9",
+      "lines": 198,
+      "size_bytes": 6612,
+      "hash": "0a3bad0a04845e1e",
       "exports": [
         "CategoryProposalRequest",
         "RollbackRequest",
@@ -1222,9 +2077,9 @@
       "language": "rust",
       "module": "rust/product-intelligence-api",
       "layer": "rust-wasm-engine",
-      "lines": 90,
-      "size_bytes": 3155,
-      "hash": "e64f01eba9deb951",
+      "lines": 115,
+      "size_bytes": 3385,
+      "hash": "a1d7757679752ad1",
       "exports": [
         "BatchClassifyRequest"
       ],
@@ -1238,9 +2093,9 @@
       "language": "rust",
       "module": "rust/product-intelligence-api",
       "layer": "rust-wasm-engine",
-      "lines": 40,
-      "size_bytes": 2051,
-      "hash": "906b889ad610d60c",
+      "lines": 83,
+      "size_bytes": 2542,
+      "hash": "9f7eea4e1865bcea",
       "exports": [
         "build_router"
       ],
@@ -1258,9 +2113,9 @@
       "language": "rust",
       "module": "rust/product-intelligence-api",
       "layer": "rust-wasm-engine",
-      "lines": 101,
-      "size_bytes": 3649,
-      "hash": "c9e51cf2b158d982",
+      "lines": 110,
+      "size_bytes": 3742,
+      "hash": "ea8eccb0d6c11574",
       "exports": [
         "BatchJobRecord",
         "AuditEventRecord",
@@ -1279,9 +2134,9 @@
       "language": "toml",
       "module": "rust/product-intelligence-core",
       "layer": "config",
-      "lines": 10,
-      "size_bytes": 287,
-      "hash": "d0a9c8cd2dc89ed4",
+      "lines": 9,
+      "size_bytes": 268,
+      "hash": "bcc046fcbe56cdac",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -1293,9 +2148,9 @@
       "language": "rust",
       "module": "rust/product-intelligence-core",
       "layer": "rust-wasm-engine",
-      "lines": 149,
-      "size_bytes": 6098,
-      "hash": "da2418cfab7fae2d",
+      "lines": 196,
+      "size_bytes": 6629,
+      "hash": "7273e845dcccf9b7",
       "exports": [
         "classify_product"
       ],
@@ -1309,9 +2164,9 @@
       "language": "rust",
       "module": "rust/product-intelligence-core",
       "layer": "rust-wasm-engine",
-      "lines": 136,
-      "size_bytes": 4906,
-      "hash": "1e656833e221f940",
+      "lines": 153,
+      "size_bytes": 5243,
+      "hash": "23a4ff9b67103408",
       "exports": [
         "DiscoveredFamily",
         "DuplicateCategoryAlert",
@@ -1330,9 +2185,9 @@
       "language": "rust",
       "module": "rust/product-intelligence-core",
       "layer": "rust-wasm-engine",
-      "lines": 121,
-      "size_bytes": 6237,
-      "hash": "bf12e18ed1db7885",
+      "lines": 187,
+      "size_bytes": 6920,
+      "hash": "9f3ff0d08bbef380",
       "exports": [
         "ScenarioCheckResult",
         "EvaluationReport",
@@ -1348,9 +2203,9 @@
       "language": "rust",
       "module": "rust/product-intelligence-core",
       "layer": "rust-wasm-engine",
-      "lines": 116,
-      "size_bytes": 4427,
-      "hash": "6f7b4360c0fc84ac",
+      "lines": 165,
+      "size_bytes": 4930,
+      "hash": "e1047c6afdc937d1",
       "exports": [
         "KnowledgeStatus",
         "FeedbackEvent",
@@ -1370,9 +2225,9 @@
       "language": "rust",
       "module": "rust/product-intelligence-core",
       "layer": "rust-wasm-engine",
-      "lines": 25,
-      "size_bytes": 922,
-      "hash": "62f4915a9917a6ba",
+      "lines": 29,
+      "size_bytes": 984,
+      "hash": "ba7d89093c3022e4",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
@@ -1383,8 +2238,10 @@
         "rust/crates/product-intelligence-core/src/models.rs",
         "rust/crates/product-intelligence-core/src/port_taxonomy.rs",
         "rust/crates/product-intelligence-core/src/semantic.rs",
+        "rust/crates/product-intelligence-core/src/taxonomy_defaults.rs",
         "rust/crates/product-intelligence-core/src/terminology.rs",
         "rust/crates/product-intelligence-core/src/understanding.rs",
+        "rust/crates/product-intelligence-core/src/understanding_dims.rs",
         "rust/crates/product-intelligence-core/src/tests.rs"
       ]
     },
@@ -1423,9 +2280,9 @@
       "language": "rust",
       "module": "rust/product-intelligence-core",
       "layer": "rust-wasm-engine",
-      "lines": 65,
-      "size_bytes": 4326,
-      "hash": "7be0ec54ecfd276b",
+      "lines": 202,
+      "size_bytes": 5861,
+      "hash": "bbb8a6f316b7a787",
       "exports": [
         "ConfidenceBand",
         "PortTaxonomyClassification",
@@ -1441,9 +2298,9 @@
       "language": "rust",
       "module": "rust/product-intelligence-core",
       "layer": "rust-wasm-engine",
-      "lines": 68,
-      "size_bytes": 2196,
-      "hash": "56a3d46cfcd8df2f",
+      "lines": 72,
+      "size_bytes": 2220,
+      "hash": "0e638ae7c044f791",
       "exports": [
         "EMBEDDING_DIM",
         "compute_embedding",
@@ -1455,23 +2312,38 @@
       "dependencies": []
     },
     {
+      "path": "rust/crates/product-intelligence-core/src/taxonomy_defaults.rs",
+      "name": "taxonomy_defaults.rs",
+      "directory": "rust/crates/product-intelligence-core/src",
+      "language": "rust",
+      "module": "rust/product-intelligence-core",
+      "layer": "rust-wasm-engine",
+      "lines": 112,
+      "size_bytes": 3419,
+      "hash": "6a822ea3bd8d757f",
+      "exports": [
+        "default_taxonomy"
+      ],
+      "symbol_count": 2,
+      "dependencies": []
+    },
+    {
       "path": "rust/crates/product-intelligence-core/src/terminology.rs",
       "name": "terminology.rs",
       "directory": "rust/crates/product-intelligence-core/src",
       "language": "rust",
       "module": "rust/product-intelligence-core",
       "layer": "rust-wasm-engine",
-      "lines": 106,
-      "size_bytes": 7291,
-      "hash": "2357af308217ccc3",
+      "lines": 124,
+      "size_bytes": 3713,
+      "hash": "bddf309daf828f27",
       "exports": [
         "TermEntry",
         "COMPOUND_TERMS",
         "IDENTITY_TERMS",
-        "normalize_text",
-        "default_taxonomy"
+        "normalize_text"
       ],
-      "symbol_count": 6,
+      "symbol_count": 5,
       "dependencies": []
     },
     {
@@ -1481,11 +2353,27 @@
       "language": "rust",
       "module": "rust/product-intelligence-core",
       "layer": "test",
-      "lines": 89,
-      "size_bytes": 3546,
-      "hash": "c7e70f278bc63d69",
+      "lines": 115,
+      "size_bytes": 3814,
+      "hash": "83671d1154b81b75",
       "exports": [],
       "symbol_count": 4,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/product-intelligence-core/src/understanding_dims.rs",
+      "name": "understanding_dims.rs",
+      "directory": "rust/crates/product-intelligence-core/src",
+      "language": "rust",
+      "module": "rust/product-intelligence-core",
+      "layer": "rust-wasm-engine",
+      "lines": 71,
+      "size_bytes": 2904,
+      "hash": "51715445484e5f83",
+      "exports": [
+        "extract_standards_and_dimensions"
+      ],
+      "symbol_count": 1,
       "dependencies": []
     },
     {
@@ -1495,14 +2383,14 @@
       "language": "rust",
       "module": "rust/product-intelligence-core",
       "layer": "rust-wasm-engine",
-      "lines": 185,
-      "size_bytes": 7787,
-      "hash": "f1e515e7d239de72",
+      "lines": 145,
+      "size_bytes": 4987,
+      "hash": "a5a527b474e0b01f",
       "exports": [
         "detect_language",
         "analyze_product"
       ],
-      "symbol_count": 4,
+      "symbol_count": 3,
       "dependencies": []
     },
     {
@@ -1751,9 +2639,9 @@
       "language": "rust",
       "module": "rust/siparis-domain",
       "layer": "rust-domain",
-      "lines": 142,
-      "size_bytes": 4692,
-      "hash": "77490500091445cc",
+      "lines": 146,
+      "size_bytes": 4730,
+      "hash": "e09c271e0f72371a",
       "exports": [
         "USD_TO_TRY",
         "EUR_TO_TRY",
@@ -2010,9 +2898,9 @@
       "language": "rust",
       "module": "rust/siparis-wasm",
       "layer": "rust-wasm-engine",
-      "lines": 132,
-      "size_bytes": 4669,
-      "hash": "6aad5dc2d6061d5a",
+      "lines": 139,
+      "size_bytes": 4766,
+      "hash": "78613d6c0a602918",
       "exports": [
         "wasm_aisrp_extract_sku",
         "wasm_aisrp_score_name",
@@ -2030,9 +2918,9 @@
       "language": "rust",
       "module": "rust/siparis-wasm",
       "layer": "rust-wasm-engine",
-      "lines": 185,
-      "size_bytes": 6659,
-      "hash": "7e22c387c9d5eac1",
+      "lines": 211,
+      "size_bytes": 6943,
+      "hash": "2199a64cc2738f91",
       "exports": [
         "wasm_analyze_image_quality",
         "wasm_enhance_rgba_frame",
@@ -2074,9 +2962,9 @@
       "language": "rust",
       "module": "rust/siparis-wasm",
       "layer": "rust-wasm-engine",
-      "lines": 73,
-      "size_bytes": 2394,
-      "hash": "321e449bc5edb8d6",
+      "lines": 75,
+      "size_bytes": 2417,
+      "hash": "094504bcb5e03b26",
       "exports": [
         "wasm_pi_result_ptr",
         "wasm_pi_result_len",
@@ -2157,9 +3045,9 @@
       "language": "rust",
       "module": "rust/siparis-wasm",
       "layer": "test",
-      "lines": 110,
-      "size_bytes": 4103,
-      "hash": "764031ba1b936a47",
+      "lines": 132,
+      "size_bytes": 4314,
+      "hash": "4740813adff232cc",
       "exports": [],
       "symbol_count": 5,
       "dependencies": []
@@ -4280,13 +5168,13 @@
       "language": "typescript",
       "module": "core/database",
       "layer": "database",
-      "lines": 178,
-      "size_bytes": 6382,
-      "hash": "1b7058820b8bffb7",
+      "lines": 206,
+      "size_bytes": 7629,
+      "hash": "f5196fc17f43ec18",
       "exports": [
         "AuthService"
       ],
-      "symbol_count": 23,
+      "symbol_count": 24,
       "dependencies": [
         "src/app/core/domain/access-control.utils.ts",
         "src/app/core/database/firebase.config.ts",
@@ -4479,9 +5367,9 @@
       "language": "typescript",
       "module": "core/database",
       "layer": "test",
-      "lines": 34,
-      "size_bytes": 1748,
-      "hash": "f8aeaeec90a69938",
+      "lines": 36,
+      "size_bytes": 1897,
+      "hash": "1f342fc2870958f9",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -4797,25 +5685,8 @@
       ]
     },
     {
-      "path": "src/app/core/domain/inventory-reconciliation.spec.ts",
-      "name": "inventory-reconciliation.spec.ts",
-      "directory": "src/app/core/domain",
-      "language": "typescript",
-      "module": "core/domain",
-      "layer": "test",
-      "lines": 59,
-      "size_bytes": 2424,
-      "hash": "61424242deb0b5b2",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": [
-        "src/app/models/index.ts",
-        "src/app/core/domain/inventory-reconciliation.utils.ts"
-      ]
-    },
-    {
-      "path": "src/app/core/domain/inventory-reconciliation.utils.ts",
-      "name": "inventory-reconciliation.utils.ts",
+      "path": "src/app/core/domain/inventory-ledger-balance.utils.ts",
+      "name": "inventory-ledger-balance.utils.ts",
       "directory": "src/app/core/domain",
       "language": "typescript",
       "module": "core/domain",
@@ -4829,6 +5700,46 @@
         "reconcileInventoryLedgerWithBalances"
       ],
       "symbol_count": 4,
+      "dependencies": [
+        "src/app/models/index.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/inventory-reconciliation.spec.ts",
+      "name": "inventory-reconciliation.spec.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "test",
+      "lines": 59,
+      "size_bytes": 2424,
+      "hash": "cacf03db2db8fdce",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/domain/inventory-ledger-balance.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/inventory-reconciliation.utils.ts",
+      "name": "inventory-reconciliation.utils.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 143,
+      "size_bytes": 6384,
+      "hash": "a2053d7c374fe348",
+      "exports": [
+        "ReconciliationStatus",
+        "ReconciliationFinding",
+        "ReconciliationReport",
+        "ReconciliationSummary",
+        "summarizeReconciliationReport",
+        "buildInventoryReconciliationReport"
+      ],
+      "symbol_count": 6,
       "dependencies": [
         "src/app/models/index.ts"
       ]
@@ -5079,8 +5990,8 @@
       "module": "core/domain",
       "layer": "test",
       "lines": 115,
-      "size_bytes": 5078,
-      "hash": "c75ca2693954b54d",
+      "size_bytes": 5074,
+      "hash": "c8203d424cafe348",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
@@ -5885,9 +6796,9 @@
       "language": "typescript",
       "module": "core/outbox",
       "layer": "test",
-      "lines": 99,
-      "size_bytes": 5345,
-      "hash": "bf7d15052862fe85",
+      "lines": 100,
+      "size_bytes": 5422,
+      "hash": "1c30a20af28ca279",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
@@ -6305,8 +7216,8 @@
       "module": "core/product-intelligence",
       "layer": "service",
       "lines": 92,
-      "size_bytes": 3158,
-      "hash": "a9565a0aa8e88a6c",
+      "size_bytes": 3157,
+      "hash": "a511f73dbeb27629",
       "exports": [
         "PiPortCatalogService"
       ],
@@ -7079,8 +7990,8 @@
       "module": "features/ai-assistant",
       "layer": "ui-component",
       "lines": 126,
-      "size_bytes": 8113,
-      "hash": "5cef4c5cfb761c1c",
+      "size_bytes": 8102,
+      "hash": "330f24c305255a3a",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -7347,9 +8258,9 @@
       "language": "typescript",
       "module": "features/ai-assistant",
       "layer": "test",
-      "lines": 134,
-      "size_bytes": 6511,
-      "hash": "8db8704a17a87a41",
+      "lines": 137,
+      "size_bytes": 6712,
+      "hash": "50685c19a93e08d7",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
@@ -7585,9 +8496,9 @@
       "language": "typescript",
       "module": "features/ai-assistant",
       "layer": "test",
-      "lines": 92,
-      "size_bytes": 4709,
-      "hash": "ac2699eb6dee63ee",
+      "lines": 94,
+      "size_bytes": 4865,
+      "hash": "56fb70fd80e1b2ee",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
@@ -7622,8 +8533,8 @@
       "module": "features/ai-assistant",
       "layer": "test",
       "lines": 110,
-      "size_bytes": 4601,
-      "hash": "019eb3ea7f842c4f",
+      "size_bytes": 4759,
+      "hash": "09f1a7b3eb9210e9",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
@@ -7701,8 +8612,8 @@
       "module": "features/ai-assistant",
       "layer": "service",
       "lines": 181,
-      "size_bytes": 9105,
-      "hash": "98094f7dfb69152d",
+      "size_bytes": 9090,
+      "hash": "12d7aebeedce0f87",
       "exports": [
         "AiAnalyticsLearningService"
       ],
@@ -7824,8 +8735,8 @@
       "module": "features/aisrp",
       "layer": "ui-component",
       "lines": 172,
-      "size_bytes": 16948,
-      "hash": "3d3cadb13fd75014",
+      "size_bytes": 17177,
+      "hash": "bf7b1285075363cb",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -8026,8 +8937,8 @@
       "module": "features/aisrp",
       "layer": "ui-component",
       "lines": 79,
-      "size_bytes": 5792,
-      "hash": "e0fe119675778f7f",
+      "size_bytes": 5898,
+      "hash": "9c855b58dff45a96",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -8091,9 +9002,9 @@
       "language": "html",
       "module": "features/cari",
       "layer": "ui-component",
-      "lines": 97,
-      "size_bytes": 6476,
-      "hash": "0e961f487b15efda",
+      "lines": 101,
+      "size_bytes": 6821,
+      "hash": "972babcbbc78d0cd",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -9037,9 +9948,9 @@
       "language": "html",
       "module": "features/dashboard",
       "layer": "ui-component",
-      "lines": 90,
-      "size_bytes": 6173,
-      "hash": "1c07ca2f6b910c61",
+      "lines": 94,
+      "size_bytes": 6572,
+      "hash": "cc3819fc0edd49b5",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -10121,8 +11032,8 @@
       "module": "features/inventory",
       "layer": "config",
       "lines": 12,
-      "size_bytes": 1663,
-      "hash": "694af6313ab55c79",
+      "size_bytes": 1676,
+      "hash": "85854af67ad72357",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -11237,8 +12148,8 @@
       "module": "features/inventory",
       "layer": "ui-component",
       "lines": 126,
-      "size_bytes": 7498,
-      "hash": "4a3bc454908cd941",
+      "size_bytes": 7722,
+      "hash": "bfff7bb9abe28efb",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -14397,8 +15308,8 @@
       "module": "features/islerim",
       "layer": "ui-component",
       "lines": 101,
-      "size_bytes": 7512,
-      "hash": "9015bbf7b306ca37",
+      "size_bytes": 7585,
+      "hash": "9fd6250bbd04e2c4",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -14793,8 +15704,8 @@
       "module": "features/local-db",
       "layer": "ui-component",
       "lines": 103,
-      "size_bytes": 5700,
-      "hash": "7a2cc150eb0defae",
+      "size_bytes": 5719,
+      "hash": "741feea737e73849",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -14935,9 +15846,9 @@
       "language": "html",
       "module": "features/local-db",
       "layer": "ui-modal",
-      "lines": 91,
-      "size_bytes": 5221,
-      "hash": "2d6f1cf4278632a7",
+      "lines": 92,
+      "size_bytes": 5486,
+      "hash": "5f5997e333bc0d9a",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -14949,13 +15860,13 @@
       "language": "typescript",
       "module": "features/local-db",
       "layer": "ui-modal",
-      "lines": 24,
-      "size_bytes": 918,
-      "hash": "725d7d9041ab7650",
+      "lines": 29,
+      "size_bytes": 1086,
+      "hash": "d5378adf6dde85c5",
       "exports": [
         "LocalDbModalComponent"
       ],
-      "symbol_count": 1,
+      "symbol_count": 2,
       "dependencies": [
         "src/app/features/local-db/components/local-db-explorer.component.ts",
         "src/app/features/local-db/components/local-db-integrity.component.ts",
@@ -15611,8 +16522,8 @@
       "module": "features/orders",
       "layer": "ui-component",
       "lines": 54,
-      "size_bytes": 3299,
-      "hash": "e6eef2c2d61621e0",
+      "size_bytes": 3329,
+      "hash": "c82ecb2bbb6ac71d",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -15976,9 +16887,9 @@
       "language": "html",
       "module": "features/orders",
       "layer": "ui-modal",
-      "lines": 32,
-      "size_bytes": 1703,
-      "hash": "574c558965fca57f",
+      "lines": 33,
+      "size_bytes": 1910,
+      "hash": "031fc6de26e71e31",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -15990,13 +16901,13 @@
       "language": "typescript",
       "module": "features/orders",
       "layer": "ui-modal",
-      "lines": 22,
-      "size_bytes": 782,
-      "hash": "468b0cd17173becc",
+      "lines": 27,
+      "size_bytes": 940,
+      "hash": "2c215a8371a85372",
       "exports": [
         "OrderModalComponent"
       ],
-      "symbol_count": 1,
+      "symbol_count": 2,
       "dependencies": [
         "src/app/features/orders/services/order-form.service.ts",
         "src/app/features/orders/modals/order-modal-footer.component.ts",
@@ -18066,9 +18977,9 @@
       "language": "html",
       "module": "features/shell",
       "layer": "ui-component",
-      "lines": 91,
-      "size_bytes": 6121,
-      "hash": "07b254d0641380f1",
+      "lines": 90,
+      "size_bytes": 6018,
+      "hash": "a7918b54573a0b11",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -18080,13 +18991,13 @@
       "language": "typescript",
       "module": "features/shell",
       "layer": "ui-component",
-      "lines": 71,
-      "size_bytes": 2934,
-      "hash": "0e580d3f15c3b066",
+      "lines": 79,
+      "size_bytes": 3196,
+      "hash": "cf182e95296649fd",
       "exports": [
         "AppHeaderComponent"
       ],
-      "symbol_count": 7,
+      "symbol_count": 8,
       "dependencies": [
         "src/app/core/state/app-store.service.ts",
         "src/app/core/state/app-ui.service.ts",
@@ -18105,9 +19016,9 @@
       "language": "html",
       "module": "features/shell",
       "layer": "ui-component",
-      "lines": 160,
-      "size_bytes": 12841,
-      "hash": "9f623572b0dd1a5d",
+      "lines": 159,
+      "size_bytes": 12858,
+      "hash": "f41329660dc52b24",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -18119,14 +19030,15 @@
       "language": "typescript",
       "module": "features/shell",
       "layer": "ui-component",
-      "lines": 56,
-      "size_bytes": 2577,
-      "hash": "c1aa07cdd8579fa1",
+      "lines": 58,
+      "size_bytes": 2683,
+      "hash": "38a140a026f26f37",
       "exports": [
         "AppSidebarComponent"
       ],
       "symbol_count": 5,
       "dependencies": [
+        "src/app/core/database/auth.service.ts",
         "src/app/core/state/app-store.service.ts",
         "src/app/core/state/app-ui.service.ts",
         "src/app/features/cari/cari.barrel.ts",
@@ -18148,8 +19060,8 @@
       "module": "features/shell",
       "layer": "ui-component",
       "lines": 142,
-      "size_bytes": 10197,
-      "hash": "2ac3016308fe452a",
+      "size_bytes": 10214,
+      "hash": "bcb5eafcf164dd2f",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -18161,13 +19073,13 @@
       "language": "typescript",
       "module": "features/shell",
       "layer": "ui-component",
-      "lines": 98,
-      "size_bytes": 3670,
-      "hash": "37c19757980ff317",
+      "lines": 118,
+      "size_bytes": 4147,
+      "hash": "0e30634911ac7ce3",
       "exports": [
         "HeaderActionsComponent"
       ],
-      "symbol_count": 13,
+      "symbol_count": 15,
       "dependencies": [
         "src/app/core/database/auth.service.ts",
         "src/app/core/state/app-store.service.ts",
@@ -18326,8 +19238,8 @@
       "module": "features/shell",
       "layer": "ui-component",
       "lines": 86,
-      "size_bytes": 6406,
-      "hash": "27b12c7f1aaf823c",
+      "size_bytes": 6476,
+      "hash": "362648b293f90243",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -19063,106 +19975,17 @@
       "dependencies": []
     },
     {
-      "path": "src/db/ai-schema.ts",
-      "name": "ai-schema.ts",
-      "directory": "src/db",
-      "language": "typescript",
-      "module": "app-entry",
-      "layer": "config",
-      "lines": 63,
-      "size_bytes": 3484,
-      "hash": "fa30820c6661880b",
-      "exports": [
-        "aiGatewayApprovals",
-        "aiDocuments",
-        "aiAuditLogs"
-      ],
-      "symbol_count": 3,
-      "dependencies": []
-    },
-    {
-      "path": "src/db/drizzle.config.ts",
-      "name": "drizzle.config.ts",
-      "directory": "src/db",
-      "language": "typescript",
-      "module": "app-entry",
-      "layer": "config",
-      "lines": 30,
-      "size_bytes": 887,
-      "hash": "afebab276defab6a",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "src/db/index.ts",
-      "name": "index.ts",
-      "directory": "src/db",
-      "language": "typescript",
-      "module": "app-entry",
-      "layer": "barrel",
-      "lines": 29,
-      "size_bytes": 747,
-      "hash": "ed7486b70466c6d4",
-      "exports": [
-        "createPool",
-        "db"
-      ],
-      "symbol_count": 2,
-      "dependencies": [
-        "src/db/schema.ts"
-      ]
-    },
-    {
-      "path": "src/db/schema.ts",
-      "name": "schema.ts",
-      "directory": "src/db",
-      "language": "typescript",
-      "module": "app-entry",
-      "layer": "config",
-      "lines": 108,
-      "size_bytes": 5111,
-      "hash": "3d531a3f50eb491e",
-      "exports": [
-        "users",
-        "integrationOutbox",
-        "outboxConsumerReceipts",
-        "stockProjectionState",
-        "integrationOutboxDlq"
-      ],
-      "symbol_count": 5,
-      "dependencies": [
-        "src/db/ai-schema.ts"
-      ]
-    },
-    {
       "path": "src/index.html",
       "name": "index.html",
       "directory": "src",
       "language": "html",
       "module": "app-entry",
       "layer": "config",
-      "lines": 22,
-      "size_bytes": 1170,
-      "hash": "1b47c0315d798fa2",
+      "lines": 23,
+      "size_bytes": 1244,
+      "hash": "dac5ebed88ba6c23",
       "exports": [],
       "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "src/lib/firebase-admin.ts",
-      "name": "firebase-admin.ts",
-      "directory": "src/lib",
-      "language": "typescript",
-      "module": "app-entry",
-      "layer": "config",
-      "lines": 12,
-      "size_bytes": 343,
-      "hash": "493f904970c2a556",
-      "exports": [
-        "adminAuth"
-      ],
-      "symbol_count": 1,
       "dependencies": []
     },
     {
@@ -19188,9 +20011,9 @@
       "language": "css",
       "module": "app-entry",
       "layer": "config",
-      "lines": 62,
-      "size_bytes": 1326,
-      "hash": "6acfdeee02d6f4eb",
+      "lines": 110,
+      "size_bytes": 2375,
+      "hash": "ab8e1434a1d0fbaf",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -19217,8 +20040,8 @@
       "module": "root-config",
       "layer": "config",
       "lines": 11,
-      "size_bytes": 267,
-      "hash": "425c002d654e5e38",
+      "size_bytes": 220,
+      "hash": "14ac37d8f58600f4",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -19276,70 +20099,6 @@
     {
       "path": "node_modules/",
       "reason": "excluded-directory"
-    },
-    {
-      "path": "public/assets/aistudio/Gemini_Generated_Image_517w0f517w0f517w_6d67b1dc.jpeg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": "public/assets/aistudio/Gemini_Generated_Image_e0i7dqe0i7dqe0i7_4bc181e3.jpeg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": "public/assets/aistudio/Gemini_Generated_Image_eu1j6geu1j6geu1j_c446f746.jpeg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": "public/assets/aistudio/Gemini_Generated_Image_itlwmnitlwmnitlw_483ac1c6.jpeg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": "public/assets/aistudio/Gemini_Generated_Image_n4fnrpn4fnrpn4fn_c9b52d7f.jpeg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": "public/assets/aistudio/Gemini_Generated_Image_w9asrjw9asrjw9as_ac1179cb.jpeg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": "public/assets/aistudio/Gemini_Generated_Image_whb6dzwhb6dzwhb6_d1cdb8d8.jpeg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": "public/assets/aistudio/analiz_ve__ng_r__a7409d25.jpeg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": "public/assets/aistudio/genel_g_sterge_paneli_56f6f985.jpeg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": "public/assets/aistudio/image_295b4803.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": "public/assets/aistudio/image_29b44e3b.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": "public/assets/aistudio/image_4ae1398d.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": "public/assets/aistudio/image_527de22c.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": "public/assets/aistudio/image_c209435a.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": "public/assets/aistudio/stok_raporu_a3aca4fd.jpeg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": "public/assets/aistudio/toplu_stok_g_ncelleme_sihirbaz__cbd67307.jpeg",
-      "reason": "binary-asset"
     },
     {
       "path": "public/favicon.ico",
@@ -19426,6 +20185,10 @@
       "reason": "binary-asset"
     },
     {
+      "path": "src/assets/wasm/siparis_engine.wasm",
+      "reason": "binary-asset"
+    },
+    {
       "path": "target/",
       "reason": "excluded-directory"
     }
@@ -19504,28 +20267,16 @@
       "reason": "unsupported-extension:.sql"
     },
     {
-      "path": "public/assets/aistudio/Paste_December_10__2026_-_10_59AM_08911eb7",
+      "path": "rust/crates/ai-platform-api/Dockerfile",
       "reason": "unsupported-extension:none"
     },
     {
-      "path": "public/assets/aistudio/Paste_December_10__2026_-_8_40AM_5143ab78",
+      "path": "rust/crates/event-worker/Dockerfile",
       "reason": "unsupported-extension:none"
     },
     {
-      "path": "public/assets/aistudio/Paste_December_11__2026_-_10_17AM_86633329",
+      "path": "rust/crates/graph-service/Dockerfile",
       "reason": "unsupported-extension:none"
-    },
-    {
-      "path": "public/assets/aistudio/Paste_December_11__2026_-_11_15AM_c668a8bc",
-      "reason": "unsupported-extension:none"
-    },
-    {
-      "path": "public/assets/aistudio/Paste_December_18__2026_-_8_21AM_d6b5a7a8",
-      "reason": "unsupported-extension:none"
-    },
-    {
-      "path": "public/assets/aistudio/Stok_Kategorili_Liste_f2843d45.csv",
-      "reason": "unsupported-extension:.csv"
     },
     {
       "path": "services/ai-service/.dockerignore",
@@ -19564,6 +20315,22 @@
       "reason": "unsupported-extension:.py"
     },
     {
+      "path": "services/ai-service/api/permissions.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
+      "path": "services/ai-service/api/routes_gateway_rag.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
+      "path": "services/ai-service/api/routes_ops.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
+      "path": "services/ai-service/api/schemas.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
       "path": "services/ai-service/config.py",
       "reason": "unsupported-extension:.py"
     },
@@ -19584,7 +20351,19 @@
       "reason": "unsupported-extension:.py"
     },
     {
+      "path": "services/ai-service/gateway/catalog.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
       "path": "services/ai-service/gateway/persistence.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
+      "path": "services/ai-service/gateway/persistence_pg.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
+      "path": "services/ai-service/gateway/persistence_sqlite.py",
       "reason": "unsupported-extension:.py"
     },
     {
@@ -19605,6 +20384,10 @@
     },
     {
       "path": "services/ai-service/rag/__init__.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
+      "path": "services/ai-service/rag/chunker.py",
       "reason": "unsupported-extension:.py"
     },
     {
@@ -19644,6 +20427,10 @@
       "reason": "unsupported-extension:.py"
     },
     {
+      "path": "services/event-worker/db_ops.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
       "path": "services/event-worker/handlers/__init__.py",
       "reason": "unsupported-extension:.py"
     },
@@ -19665,6 +20452,10 @@
     },
     {
       "path": "services/event-worker/handlers/retry_policy.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
+      "path": "services/event-worker/handlers/stock_transition.py",
       "reason": "unsupported-extension:.py"
     },
     {
@@ -19712,6 +20503,10 @@
       "reason": "unsupported-extension:.py"
     },
     {
+      "path": "services/graph-service/engine/snapshot_io.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
       "path": "services/graph-service/requirements.txt",
       "reason": "unsupported-extension:.txt"
     },
@@ -19722,6 +20517,10 @@
     {
       "path": "services/graph-service/schema/cypher_schema.py",
       "reason": "unsupported-extension:.py"
+    },
+    {
+      "path": "src/assets/catalog/Stok_Kategorili_Liste_f2843d45.csv",
+      "reason": "unsupported-extension:.csv"
     },
     {
       "path": "src/llms.txt",

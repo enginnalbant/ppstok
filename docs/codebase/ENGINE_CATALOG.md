@@ -13,7 +13,7 @@
 - **Files (14):** `src/app/core/database/auth.service.ts`, `src/app/core/database/db-audit.utils.ts`, `src/app/core/database/db.service.ts`, `src/app/core/database/firebase.config.ts`, `src/app/core/database/firestore-helpers.ts`, `src/app/core/database/firestore-pagination.utils.ts`, `src/app/core/database/firestore-query-specs.utils.ts`, `src/app/core/database/firestore-receipt-tx.utils.ts`, `src/app/core/database/firestore-rules-matrix.spec.ts`, `src/app/core/database/inventory-db.service.ts`, `src/app/core/database/local-fallback-store.utils.ts`, `src/app/core/database/local-migration.utils.ts` (+2 more)
 
 ## `core/domain`
-- **Files (51):** `src/app/core/domain/access-control.utils.ts`, `src/app/core/domain/csv-import-review.utils.ts`, `src/app/core/domain/currency.utils.ts`, `src/app/core/domain/data-quality.utils.ts`, `src/app/core/domain/domain-errors.utils.ts`, `src/app/core/domain/financial-document.utils.ts`, `src/app/core/domain/index.ts`, `src/app/core/domain/inventory-reconciliation.spec.ts`, `src/app/core/domain/inventory-reconciliation.utils.ts`, `src/app/core/domain/inventory-scope.utils.ts`, `src/app/core/domain/inventory-stats.utils.ts`, `src/app/core/domain/order-math.utils.ts` (+39 more)
+- **Files (52):** `src/app/core/domain/access-control.utils.ts`, `src/app/core/domain/csv-import-review.utils.ts`, `src/app/core/domain/currency.utils.ts`, `src/app/core/domain/data-quality.utils.ts`, `src/app/core/domain/domain-errors.utils.ts`, `src/app/core/domain/financial-document.utils.ts`, `src/app/core/domain/index.ts`, `src/app/core/domain/inventory-ledger-balance.utils.ts`, `src/app/core/domain/inventory-reconciliation.spec.ts`, `src/app/core/domain/inventory-reconciliation.utils.ts`, `src/app/core/domain/inventory-scope.utils.ts`, `src/app/core/domain/inventory-stats.utils.ts` (+40 more)
 
 ## `core/import-export`
 - **Files (6):** `src/app/core/import-export/bulk-import-helpers.utils.ts`, `src/app/core/import-export/bulk-import.utils.ts`, `src/app/core/import-export/csv-shipment-parser.utils.ts`, `src/app/core/import-export/stock-wizard-analyzer.utils.ts`, `src/app/core/import-export/stock-wizard-xlsx.utils.ts`, `src/app/core/import-export/turkish-text.utils.ts`
@@ -39,17 +39,26 @@
 ## `core/wasm`
 - **Files (9):** `src/app/core/wasm/wasm-aisrp.ts`, `src/app/core/wasm/wasm-analytics.ts`, `src/app/core/wasm/wasm-cari-purchasing.ts`, `src/app/core/wasm/wasm-engine.spec.ts`, `src/app/core/wasm/wasm-engine.ts`, `src/app/core/wasm/wasm-extended.spec.ts`, `src/app/core/wasm/wasm-reconciliation.spec.ts`, `src/app/core/wasm/wasm-text.ts`, `src/app/core/wasm/wasm-types.ts`
 
+## `rust/ai-platform-api`
+- **Files (18):** `rust/crates/ai-platform-api/Cargo.toml`, `rust/crates/ai-platform-api/src/analytics.rs`, `rust/crates/ai-platform-api/src/auth.rs`, `rust/crates/ai-platform-api/src/crypto.rs`, `rust/crates/ai-platform-api/src/eval.rs`, `rust/crates/ai-platform-api/src/gateway_approval.rs`, `rust/crates/ai-platform-api/src/gateway_catalog.rs`, `rust/crates/ai-platform-api/src/gateway_io.rs`, `rust/crates/ai-platform-api/src/gateway_store.rs`, `rust/crates/ai-platform-api/src/learning.rs`, `rust/crates/ai-platform-api/src/lib.rs`, `rust/crates/ai-platform-api/src/main.rs` (+6 more)
+
 ## `rust/aisrp-api`
 - **Files (6):** `rust/crates/aisrp-api/Cargo.toml`, `rust/crates/aisrp-api/src/handlers_intel.rs`, `rust/crates/aisrp-api/src/handlers_session.rs`, `rust/crates/aisrp-api/src/main.rs`, `rust/crates/aisrp-api/src/state.rs`, `rust/crates/aisrp-api/src/tests.rs`
 
 ## `rust/aisrp-core`
 - **Files (9):** `rust/crates/aisrp-core/Cargo.toml`, `rust/crates/aisrp-core/src/barcode_gs1.rs`, `rust/crates/aisrp-core/src/graph.rs`, `rust/crates/aisrp-core/src/learning.rs`, `rust/crates/aisrp-core/src/lib.rs`, `rust/crates/aisrp-core/src/models.rs`, `rust/crates/aisrp-core/src/resolver.rs`, `rust/crates/aisrp-core/src/session.rs`, `rust/crates/aisrp-core/src/tests.rs`
 
+## `rust/event-worker`
+- **Files (11):** `rust/crates/event-worker/Cargo.toml`, `rust/crates/event-worker/src/envelope_types.rs`, `rust/crates/event-worker/src/envelope.rs`, `rust/crates/event-worker/src/event_router_domain.rs`, `rust/crates/event-worker/src/event_router.rs`, `rust/crates/event-worker/src/lib.rs`, `rust/crates/event-worker/src/main.rs`, `rust/crates/event-worker/src/relay.rs`, `rust/crates/event-worker/src/retry_policy.rs`, `rust/crates/event-worker/src/stock_transition.rs`, `rust/crates/event-worker/tests/integration.rs`
+
+## `rust/graph-service`
+- **Files (11):** `rust/crates/graph-service/Cargo.toml`, `rust/crates/graph-service/src/lib.rs`, `rust/crates/graph-service/src/main.rs`, `rust/crates/graph-service/src/queries.rs`, `rust/crates/graph-service/src/router.rs`, `rust/crates/graph-service/src/schema.rs`, `rust/crates/graph-service/src/sha256.rs`, `rust/crates/graph-service/src/snapshot.rs`, `rust/crates/graph-service/src/store_verify.rs`, `rust/crates/graph-service/src/store.rs`, `rust/crates/graph-service/tests/integration.rs`
+
 ## `rust/product-intelligence-api`
 - **Files (5):** `rust/crates/product-intelligence-api/Cargo.toml`, `rust/crates/product-intelligence-api/src/handlers_gov.rs`, `rust/crates/product-intelligence-api/src/handlers.rs`, `rust/crates/product-intelligence-api/src/main.rs`, `rust/crates/product-intelligence-api/src/state.rs`
 
 ## `rust/product-intelligence-core`
-- **Files (12):** `rust/crates/product-intelligence-core/Cargo.toml`, `rust/crates/product-intelligence-core/src/classification.rs`, `rust/crates/product-intelligence-core/src/discovery.rs`, `rust/crates/product-intelligence-core/src/evaluation.rs`, `rust/crates/product-intelligence-core/src/learning_graph.rs`, `rust/crates/product-intelligence-core/src/lib.rs`, `rust/crates/product-intelligence-core/src/models.rs`, `rust/crates/product-intelligence-core/src/port_taxonomy.rs`, `rust/crates/product-intelligence-core/src/semantic.rs`, `rust/crates/product-intelligence-core/src/terminology.rs`, `rust/crates/product-intelligence-core/src/tests.rs`, `rust/crates/product-intelligence-core/src/understanding.rs`
+- **Files (14):** `rust/crates/product-intelligence-core/Cargo.toml`, `rust/crates/product-intelligence-core/src/classification.rs`, `rust/crates/product-intelligence-core/src/discovery.rs`, `rust/crates/product-intelligence-core/src/evaluation.rs`, `rust/crates/product-intelligence-core/src/learning_graph.rs`, `rust/crates/product-intelligence-core/src/lib.rs`, `rust/crates/product-intelligence-core/src/models.rs`, `rust/crates/product-intelligence-core/src/port_taxonomy.rs`, `rust/crates/product-intelligence-core/src/semantic.rs`, `rust/crates/product-intelligence-core/src/taxonomy_defaults.rs`, `rust/crates/product-intelligence-core/src/terminology.rs`, `rust/crates/product-intelligence-core/src/tests.rs` (+2 more)
 
 ## `rust/siparis-cli`
 - **Files (11):** `rust/crates/siparis-cli/Cargo.toml`, `rust/crates/siparis-cli/src/arch_check.rs`, `rust/crates/siparis-cli/src/arch_graph.rs`, `rust/crates/siparis-cli/src/audit.rs`, `rust/crates/siparis-cli/src/index_check.rs`, `rust/crates/siparis-cli/src/index_query_catalog.rs`, `rust/crates/siparis-cli/src/index_query.rs`, `rust/crates/siparis-cli/src/json_mini.rs`, `rust/crates/siparis-cli/src/main.rs`, `rust/crates/siparis-cli/src/sha256.rs`, `rust/crates/siparis-cli/src/tests.rs`

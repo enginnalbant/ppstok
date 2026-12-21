@@ -60,7 +60,7 @@ export class PiPortCatalogService {
     this.loading.set(true);
     this.error.set(null);
     try {
-      const resp = await fetch('/assets/aistudio/Stok_Kategorili_Liste_f2843d45.csv');
+      const resp = await fetch('/assets/catalog/Stok_Kategorili_Liste_f2843d45.csv');
       if (resp.ok) {
         const text = await resp.text();
         return this.classifyRawCsv(text, 'Port Pilates Gerçek Katalog (2.439 Kalem)');

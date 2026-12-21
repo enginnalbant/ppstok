@@ -1,4 +1,4 @@
-import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, HostListener, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
 import { OrderFormService } from '../services/order-form.service';
 import { OrderModalFooterComponent } from './order-modal-footer.component';
@@ -18,4 +18,9 @@ import { OrderModalItemsComponent } from './order-modal-items.component';
 })
 export class OrderModalComponent {
   readonly form = inject(OrderFormService);
+
+  @HostListener('window:keydown.escape')
+  onEscape(): void {
+    if (this.form.isOrderModalOpen()) this.form.isOrderModalOpen.set(false);
+  }
 }

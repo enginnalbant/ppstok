@@ -5,15 +5,15 @@
 ## Rust / WASM FFI Exports (50)
 | Export Symbol | File | Lines | Signature |
 |---|---|---|---|
-| `wasm_aisrp_extract_sku` | `rust/crates/siparis-wasm/src/ffi_aisrp_match.rs` | L41-L50 | `pub unsafe extern "C" fn wasm_aisrp_extract_sku(ptr: *const u8, len: usize) -> usize` |
-| `wasm_aisrp_score_name` | `rust/crates/siparis-wasm/src/ffi_aisrp_match.rs` | L57-L101 | `pub unsafe extern "C" fn wasm_aisrp_score_name( q_ptr: *const u8, q_len: usize, p_ptr: *const u8, p_len: usize, ) -> u32` |
-| `wasm_aisrp_validate_barcode_json` | `rust/crates/siparis-wasm/src/ffi_aisrp_match.rs` | L108-L111 | `pub unsafe extern "C" fn wasm_aisrp_validate_barcode_json(ptr: *const u8, len: usize) -> usize` |
-| `wasm_aisrp_classify_qr_json` | `rust/crates/siparis-wasm/src/ffi_aisrp_match.rs` | L118-L121 | `pub unsafe extern "C" fn wasm_aisrp_classify_qr_json(ptr: *const u8, len: usize) -> usize` |
-| `wasm_aisrp_analyze_label_json` | `rust/crates/siparis-wasm/src/ffi_aisrp_match.rs` | L128-L131 | `pub unsafe extern "C" fn wasm_aisrp_analyze_label_json(ptr: *const u8, len: usize) -> usize` |
-| `wasm_analyze_image_quality` | `rust/crates/siparis-wasm/src/ffi_aisrp.rs` | L43-L74 | `pub unsafe extern "C" fn wasm_analyze_image_quality( rgba_ptr: *const u8, width: usize, height: usize, out_ptr: *mut f64, ) -> u32` |
-| `wasm_enhance_rgba_frame` | `rust/crates/siparis-wasm/src/ffi_aisrp.rs` | L81-L128 | `pub unsafe extern "C" fn wasm_enhance_rgba_frame( rgba_ptr: *mut u8, width: usize, height: usize, mode: u32, ) -> u32` |
-| `wasm_compute_otsu_threshold` | `rust/crates/siparis-wasm/src/ffi_aisrp.rs` | L135-L162 | `pub unsafe extern "C" fn wasm_compute_otsu_threshold(rgba_ptr: *const u8, pixel_count: usize) -> u32` |
-| `wasm_validate_gtin_checksum` | `rust/crates/siparis-wasm/src/ffi_aisrp.rs` | L169-L184 | `pub unsafe extern "C" fn wasm_validate_gtin_checksum(digits_ptr: *const u8, len: usize) -> u32` |
+| `wasm_aisrp_extract_sku` | `rust/crates/siparis-wasm/src/ffi_aisrp_match.rs` | L43-L52 | `pub unsafe extern "C" fn wasm_aisrp_extract_sku(ptr: *const u8, len: usize) -> usize` |
+| `wasm_aisrp_score_name` | `rust/crates/siparis-wasm/src/ffi_aisrp_match.rs` | L59-L108 | `pub unsafe extern "C" fn wasm_aisrp_score_name( q_ptr: *const u8, q_len: usize, p_ptr: *const u8, p_len: usize, ) -> u32` |
+| `wasm_aisrp_validate_barcode_json` | `rust/crates/siparis-wasm/src/ffi_aisrp_match.rs` | L115-L118 | `pub unsafe extern "C" fn wasm_aisrp_validate_barcode_json(ptr: *const u8, len: usize) -> usize` |
+| `wasm_aisrp_classify_qr_json` | `rust/crates/siparis-wasm/src/ffi_aisrp_match.rs` | L125-L128 | `pub unsafe extern "C" fn wasm_aisrp_classify_qr_json(ptr: *const u8, len: usize) -> usize` |
+| `wasm_aisrp_analyze_label_json` | `rust/crates/siparis-wasm/src/ffi_aisrp_match.rs` | L135-L138 | `pub unsafe extern "C" fn wasm_aisrp_analyze_label_json(ptr: *const u8, len: usize) -> usize` |
+| `wasm_analyze_image_quality` | `rust/crates/siparis-wasm/src/ffi_aisrp.rs` | L54-L85 | `pub unsafe extern "C" fn wasm_analyze_image_quality( rgba_ptr: *const u8, width: usize, height: usize, out_ptr: *mut f64, ) -> u32` |
+| `wasm_enhance_rgba_frame` | `rust/crates/siparis-wasm/src/ffi_aisrp.rs` | L92-L146 | `pub unsafe extern "C" fn wasm_enhance_rgba_frame( rgba_ptr: *mut u8, width: usize, height: usize, mode: u32, ) -> u32` |
+| `wasm_compute_otsu_threshold` | `rust/crates/siparis-wasm/src/ffi_aisrp.rs` | L153-L188 | `pub unsafe extern "C" fn wasm_compute_otsu_threshold( rgba_ptr: *const u8, pixel_count: usize, ) -> u32` |
+| `wasm_validate_gtin_checksum` | `rust/crates/siparis-wasm/src/ffi_aisrp.rs` | L195-L210 | `pub unsafe extern "C" fn wasm_validate_gtin_checksum(digits_ptr: *const u8, len: usize) -> u32` |
 | `wasm_compute_batch_financials` | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | L8-L25 | `pub unsafe extern "C" fn wasm_compute_batch_financials( packed_ptr: *const f64, item_count: usize, out_ptr: *mut f64, ) -> u32` |
 | `wasm_compute_fulfillment_pct` | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | L30-L42 | `pub unsafe extern "C" fn wasm_compute_fulfillment_pct( ordered_ptr: *const f64, received_ptr: *const f64, len: usize, ) -> u32` |
 | `wasm_classify_order_status` | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | L47-L70 | `pub unsafe extern "C" fn wasm_classify_order_status( cancelled: u32, is_closed: u32, marked_completed: u32, ordered_ptr: *const f64, received_ptr: *const f64, len: usize, ) -> u32` |
@@ -26,9 +26,9 @@
 | `wasm_select_best_single_supplier` | `rust/crates/siparis-wasm/src/ffi_analytics.rs` | L196-L220 | `pub unsafe extern "C" fn wasm_select_best_single_supplier( qtys_ptr: *const f64, fallbacks_ptr: *const f64, matrix_ptr: *const f64, item_count: usize, supplier_count: usize, ) -> i` |
 | `wasm_pi_result_ptr` | `rust/crates/siparis-wasm/src/ffi_intelligence.rs` | L26-L28 | `pub extern "C" fn wasm_pi_result_ptr() -> *const u8` |
 | `wasm_pi_result_len` | `rust/crates/siparis-wasm/src/ffi_intelligence.rs` | L31-L33 | `pub extern "C" fn wasm_pi_result_len() -> usize` |
-| `wasm_pi_analyze_product` | `rust/crates/siparis-wasm/src/ffi_intelligence.rs` | L45-L51 | `pub unsafe extern "C" fn wasm_pi_analyze_product(ptr: *const u8, len: usize) -> usize` |
-| `wasm_pi_classify_product` | `rust/crates/siparis-wasm/src/ffi_intelligence.rs` | L56-L66 | `pub unsafe extern "C" fn wasm_pi_classify_product(ptr: *const u8, len: usize) -> usize` |
-| `wasm_pi_run_evaluation` | `rust/crates/siparis-wasm/src/ffi_intelligence.rs` | L69-L72 | `pub extern "C" fn wasm_pi_run_evaluation() -> usize` |
+| `wasm_pi_analyze_product` | `rust/crates/siparis-wasm/src/ffi_intelligence.rs` | L45-L53 | `pub unsafe extern "C" fn wasm_pi_analyze_product(ptr: *const u8, len: usize) -> usize` |
+| `wasm_pi_classify_product` | `rust/crates/siparis-wasm/src/ffi_intelligence.rs` | L58-L68 | `pub unsafe extern "C" fn wasm_pi_classify_product(ptr: *const u8, len: usize) -> usize` |
+| `wasm_pi_run_evaluation` | `rust/crates/siparis-wasm/src/ffi_intelligence.rs` | L71-L74 | `pub extern "C" fn wasm_pi_run_evaluation() -> usize` |
 | `wasm_result_ptr` | `rust/crates/siparis-wasm/src/ffi_text.rs` | L22-L24 | `pub extern "C" fn wasm_result_ptr() -> *const u8` |
 | `wasm_result_len` | `rust/crates/siparis-wasm/src/ffi_text.rs` | L27-L29 | `pub extern "C" fn wasm_result_len() -> usize` |
 | `wasm_clean_turkish_mojibake` | `rust/crates/siparis-wasm/src/ffi_text.rs` | L41-L45 | `pub unsafe extern "C" fn wasm_clean_turkish_mojibake(ptr: *const u8, len: usize) -> usize` |

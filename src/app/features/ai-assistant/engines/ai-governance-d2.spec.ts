@@ -117,10 +117,13 @@ describe('Wave D / Paket D2 — RAG Authz/Freshness, Persistent Gateway & AI-Off
     assert.match(sql, /ADD COLUMN IF NOT EXISTS allowed_roles/);
     assert.match(sql, /ADD COLUMN IF NOT EXISTS expires_at/);
 
-    const persistencePy = read('services/ai-service/gateway/persistence.py');
-    assert.match(persistencePy, /class SqliteGatewayRepository/);
-    assert.match(persistencePy, /class PostgresGatewayRepository/);
-    assert.match(persistencePy, /trg_sqlite_ai_audit_no_update/);
+    const persistenceFacade = read('services/ai-service/gateway/persistence.py');
+    const sqlitePy = read('services/ai-service/gateway/persistence_sqlite.py');
+    const pgPy = read('services/ai-service/gateway/persistence_pg.py');
+    assert.match(persistenceFacade, /class GatewayRepository/);
+    assert.match(sqlitePy, /class SqliteGatewayRepository/);
+    assert.match(pgPy, /class PostgresGatewayRepository/);
+    assert.match(sqlitePy, /trg_sqlite_ai_audit_no_update/);
 
     const toolsPy = read('services/ai-service/tools/business_tools.py');
     assert.match(toolsPy, /def authorize_tool/);

@@ -1,0 +1,19 @@
+[package]
+name = "event-worker"
+version = "1.0.0"
+edition = "2021"
+description = "Rust transactional outbox envelope, retry/DLQ, projection, relay engine & health API"
+
+[lib]
+name = "event_worker"
+path = "src/lib.rs"
+
+[[bin]]
+name = "event-worker"
+path = "src/main.rs"
+
+[dependencies]
+axum = "0.7"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1", features = ["full"] }
