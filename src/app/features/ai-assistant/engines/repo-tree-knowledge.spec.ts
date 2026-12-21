@@ -40,6 +40,8 @@ const MOCK_BUNDLE: RepoTreeIndexBundle = {
   ],
   files: [
     { p: 'rust/crates/graph-service/src/main.rs', m: 'rust/graph-service', l: 'rust-wasm-engine', g: 'rust', n: 120, s: 'Axum graph HTTP server' },
+    { p: 'rust/crates/graph-service/src/router.rs', m: 'rust/graph-service', l: 'rust-wasm-engine', g: 'rust', n: 110, s: 'Router' },
+    { p: 'services/graph-service/api/main.py', m: 'services/graph-service', l: 'python-service', g: 'python', n: 90, s: 'FastAPI graph server' },
     { p: 'services/ai-service/api/main.py', m: 'services/ai-service', l: 'python-service', g: 'python', n: 140, s: 'FastAPI AI streaming service' },
     { p: 'docs/security/SECURITY_SPEC.md', m: 'docs/security', l: 'documentation', g: 'markdown', n: 120, s: 'Firestore Security Specification' }
   ]
@@ -62,13 +64,15 @@ describe('repo-tree-knowledge engine & intent routing', () => {
     assert.equal(classifyBusinessIntent('Cari hesap bakiyelerini göster'), 'cari_balance');
   });
 
-  it('matches Turkish folded queries against modules, docs, files, and edges', () => {
+  it('matches Turkish folded queries against modules, docs, files, and edges with module diversity', () => {
     const res = queryRepoTreeIndex(MOCK_BUNDLE, 'güvenlik security');
     assert.equal(res.matchedDocs[0]?.path, 'docs/security/SECURITY_SPEC.md');
     assert.equal(res.matchedModules.some(m => m.name === 'docs/security'), true);
 
-    const rustRes = queryRepoTreeIndex(MOCK_BUNDLE, 'graph-service');
-    assert.equal(rustRes.matchedFiles[0]?.p, 'rust/crates/graph-service/src/main.rs');
+    const rustRes = queryRepoTreeIndex(MOCK_BUNDLE, 'graph-service hangi dosyada?');
+    const modules = new Set(rustRes.matchedFiles.map(f => f.m));
+    assert.equal(modules.has('rust/graph-service'), true);
+    assert.equal(modules.has('services/graph-service'), true);
 
     const answer = formatRepoTreeAnswer(rustRes);
     assert.equal(answer.kpis.some(k => k.label === 'İndeksli Dosya' && k.value === '1117'), true);
@@ -76,8 +80,8 @@ describe('repo-tree-knowledge engine & intent routing', () => {
     assert.equal(answer.citations.includes('docs/codebase/indexes/tree-index.json'), true);
   });
 
-  it('returns an honest overview and graceful offline fallback', () => {
-    const overview = runRepoTreeBiAnalysis('proje klasör ağacı', MOCK_BUNDLE);
+  it('returns an honest overview for the Turkish quick prompt and graceful offline fallback', () => {
+    const overview = runRepoTreeBiAnalysis('Proje klasör ağacını, doküman haritasını ve servis ilişkilerini göster', MOCK_BUNDLE);
     assert.equal(overview.table?.title, 'Klasör Ağacı Özeti');
     assert.match(overview.content, /1117 dosya/);
 
