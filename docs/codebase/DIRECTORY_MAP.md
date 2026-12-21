@@ -43,7 +43,7 @@
 | `rust/crates/siparis-domain/src` | 13 |
 | `rust/crates/siparis-wasm` | 1 |
 | `rust/crates/siparis-wasm/src` | 7 |
-| `scripts` | 9 |
+| `scripts` | 11 |
 | `scripts/indexer` | 9 |
 | `src` | 4 |
 | `src/app` | 5 |

@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:47:13.656Z",
-    "git_commit": "535d285",
+    "generated_at": "2026-12-21T14:52:51.686Z",
+    "git_commit": "fc5b638",
     "mode": "incremental",
-    "duration_ms": 263,
-    "cache_hits": 1031,
-    "reparsed_files": 11,
+    "duration_ms": 233,
+    "cache_hits": 1039,
+    "reparsed_files": 5,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_symbols": 4747
+    "total_symbols": 4751
   },
   "symbols": [
     {
@@ -6175,6 +6175,28 @@
       "module": "rust/siparis-wasm"
     },
     {
+      "symbol": "percentile",
+      "type": "function",
+      "file": "scripts/benchmark-load-p50-p95.mjs",
+      "start_line": 17,
+      "end_line": 20,
+      "parent": null,
+      "visibility": "internal",
+      "signature": "function percentile(sorted, p)",
+      "module": "tooling"
+    },
+    {
+      "symbol": "measure",
+      "type": "function",
+      "file": "scripts/benchmark-load-p50-p95.mjs",
+      "start_line": 22,
+      "end_line": 32,
+      "parent": null,
+      "visibility": "internal",
+      "signature": "function measure(fn)",
+      "module": "tooling"
+    },
+    {
       "symbol": "bench",
       "type": "function",
       "file": "scripts/benchmark-wasm.mjs",
@@ -6667,6 +6689,28 @@
       "parent": null,
       "visibility": "internal",
       "signature": "function collectSpecFiles(dir, out = [])",
+      "module": "tooling"
+    },
+    {
+      "symbol": "req",
+      "type": "function",
+      "file": "scripts/verify-firestore-emulator.mjs",
+      "start_line": 5,
+      "end_line": 14,
+      "parent": null,
+      "visibility": "internal",
+      "signature": "async function req(path, method = 'GET', token = null, body = null)",
+      "module": "tooling"
+    },
+    {
+      "symbol": "fakeJwt",
+      "type": "function",
+      "file": "scripts/verify-firestore-emulator.mjs",
+      "start_line": 16,
+      "end_line": 30,
+      "parent": null,
+      "visibility": "internal",
+      "signature": "function fakeJwt(uid, email = 'u@demo.test', provider = 'google.com')",
       "module": "tooling"
     },
     {

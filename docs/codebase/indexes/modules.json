@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:47:13.656Z",
-    "git_commit": "535d285",
+    "generated_at": "2026-12-21T14:52:51.686Z",
+    "git_commit": "fc5b638",
     "mode": "incremental",
-    "duration_ms": 263,
-    "cache_hits": 1031,
-    "reparsed_files": 11,
+    "duration_ms": 233,
+    "cache_hits": 1039,
+    "reparsed_files": 5,
     "analysis_status": "complete"
   },
   "modules": [
@@ -2350,8 +2350,9 @@
     },
     {
       "name": "tooling",
-      "file_count": 18,
+      "file_count": 20,
       "files": [
+        "scripts/benchmark-load-p50-p95.mjs",
         "scripts/benchmark-wasm.mjs",
         "scripts/build-catalog-snapshot.mjs",
         "scripts/build-reference-catalog.mjs",
@@ -2369,6 +2370,7 @@
         "scripts/run-rust-cli.mjs",
         "scripts/run-tests-ci.mjs",
         "scripts/ts-resolve-hook.mjs",
+        "scripts/verify-firestore-emulator.mjs",
         "scripts/verify-wasm-smoke.mjs"
       ],
       "services": [],

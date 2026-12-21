@@ -48,4 +48,4 @@
 | `rust/siparis-cli` | 11 | 0 | 0 | 0 | 1 |
 | `rust/siparis-domain` | 14 | 0 | 0 | 0 | 2 |
 | `rust/siparis-wasm` | 8 | 0 | 0 | 0 | 1 |
-| `tooling` | 18 | 0 | 0 | 0 | 0 |
+| `tooling` | 20 | 0 | 0 | 0 | 0 |
