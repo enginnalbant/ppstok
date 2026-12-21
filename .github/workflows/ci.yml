@@ -69,10 +69,14 @@ jobs:
       - name: Compile Python services
         run: python3 -m compileall -q services/ai-service services/graph-service services/event-worker
 
-      - name: Run Python unit & security tests
+      - name: Run Python unit, graph & security tests
         run: |
           PYTHONPATH=services/ai-service python3 -m unittest discover -s services/ai-service/tests -p "test_*.py" -v
+          PYTHONPATH=services/graph-service python3 -m unittest discover -s services/graph-service/tests -p "test_*.py" -v
           PYTHONPATH=services/event-worker python3 -m unittest discover -s services/event-worker/tests -p "test_*.py" -v
+
+      - name: Enforce Python architecture & Dockerfile governance
+        run: node scripts/check-python-arch.mjs
 
   containers:
     runs-on: ubuntu-latest
@@ -85,9 +89,12 @@ jobs:
           AI_DB_PASSWORD: ci_ai_password
         run: docker compose --profile ai config -q
 
-      - name: Build Python service Docker images
+      - name: Build Python & Rust service Docker images
         run: |
           docker build -t ppstok-ai-service:ci ./services/ai-service
           docker build -t ppstok-graph-service:ci ./services/graph-service
           docker build -t ppstok-event-worker:ci ./services/event-worker
+          docker build -f rust/crates/graph-service/Dockerfile -t ppstok-graph-service-rs:ci .
+          docker build -f rust/crates/event-worker/Dockerfile -t ppstok-event-worker-rs:ci .
+          docker build -f rust/crates/ai-platform-api/Dockerfile -t ppstok-ai-platform-api-rs:ci .
 

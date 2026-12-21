@@ -85,6 +85,51 @@ class TestActionGatewayHonestyAndAuth(unittest.TestCase):
         finally:
             os.environ.pop("AI_SERVICE_AUTH_SECRET", None)
 
+    def test_decide_approval_executes_registered_handler_and_stays_honest_without_one(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = SqliteGatewayRepository(os.path.join(tmp, "gw.db"))
+            store = ActionGatewayStore(repository=repo)
+            q_no_exec = store.authorize_and_execute(
+                user_id="pm_req", role="procurement_manager", session_id="s_1",
+                tool_name="approve_purchase_order", parameters={"quantity": 10}, scope_id="scope_a",
+            )
+            dec_pending = store.decide_approval(
+                q_no_exec["approval"]["id"], "APPROVED", "mgr_1", "procurement_manager", scope_id="scope_a",
+            )
+            self.assertEqual(dec_pending["status"], "APPROVED")
+            self.assertFalse(dec_pending["executed"])
+            self.assertEqual(dec_pending["executionStatus"], "APPROVED_PENDING_EXECUTION")
+
+            executed_calls: list[dict] = []
+            store.register_executor("approve_purchase_order", lambda **kw: executed_calls.append(kw) or {"poNumber": "PO-99"})
+            q_with_exec = store.authorize_and_execute(
+                user_id="pm_req", role="procurement_manager", session_id="s_2",
+                tool_name="approve_purchase_order", parameters={"quantity": 5}, scope_id="scope_a",
+            )
+            dec_exec = store.decide_approval(
+                q_with_exec["approval"]["id"], "APPROVED", "mgr_1", "procurement_manager", scope_id="scope_a",
+            )
+            self.assertTrue(dec_exec["executed"])
+            self.assertEqual(dec_exec["executionStatus"], "EXECUTED")
+            self.assertEqual(dec_exec["executionResult"]["poNumber"], "PO-99")
+            self.assertEqual(len(executed_calls), 1)
+
+    def test_decide_approval_keeps_pending_when_executor_fails(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            repo = SqliteGatewayRepository(os.path.join(tmp, "gw.db"))
+            store = ActionGatewayStore(repository=repo)
+            store.register_executor("approve_purchase_order", lambda **_kw: (_ for _ in ()).throw(ValueError("ERP offline")))
+            queued = store.authorize_and_execute(
+                user_id="pm_req", role="procurement_manager", session_id="s_3",
+                tool_name="approve_purchase_order", parameters={"quantity": 2}, scope_id="scope_a",
+            )
+            with self.assertRaises(RuntimeError):
+                store.decide_approval(
+                    queued["approval"]["id"], "APPROVED", "mgr_1", "procurement_manager", scope_id="scope_a",
+                )
+            reloaded = repo.get_approval(queued["approval"]["id"])
+            self.assertEqual(reloaded["status"], "PENDING_APPROVAL")
+
     def test_golden_evaluation_harness_enforces_zero_leakage_and_injection_guard(self) -> None:
         from evaluation.eval_harness import EvaluationStore
 

@@ -21,31 +21,37 @@ async def record_feedback(req: FeedbackRequest, principal: VerifiedPrincipal = D
 
 @router.post("/api/reports/kpi-snapshot")
 async def reports_kpi_snapshot(snapshot: dict[str, Any], principal: VerifiedPrincipal = Depends(require_verified_principal)) -> dict[str, Any]:
+    require_permission(principal, "inventory.stock.read")
     return build_analytics_kpi_snapshot(snapshot)
 
 
 @router.post("/api/reports/pdf")
 async def reports_pdf(req: ReportPayloadRequest, principal: VerifiedPrincipal = Depends(require_verified_principal)) -> dict[str, Any]:
+    require_permission(principal, "finance.account.read")
     return build_pdf_report_spec(req.report_type, req.title, req.columns, req.rows)
 
 
 @router.post("/api/reports/excel")
 async def reports_excel(req: ReportPayloadRequest, principal: VerifiedPrincipal = Depends(require_verified_principal)) -> dict[str, Any]:
+    require_permission(principal, "finance.account.read")
     return build_excel_report_spec(req.report_type, req.title, req.columns, req.rows)
 
 
 @router.get("/api/ai/learning")
 async def get_learning_snapshot(principal: VerifiedPrincipal = Depends(require_verified_principal)) -> dict[str, Any]:
+    require_permission(principal, "ai.document.read")
     return learning_store.snapshot()
 
 
 @router.get("/api/ai/memory")
 async def get_ai_memory(principal: VerifiedPrincipal = Depends(require_verified_principal)) -> dict[str, Any]:
+    require_permission(principal, "ai.document.read")
     return {"memory": learning_store.snapshot()["memory"]}
 
 
 @router.delete("/api/ai/memory/{mem_id}")
 async def delete_ai_memory(mem_id: str, principal: VerifiedPrincipal = Depends(require_verified_principal)) -> dict[str, Any]:
+    require_permission(principal, "ai.action.approve")
     return {"deleted": learning_store.delete_memory(mem_id)}
 
 

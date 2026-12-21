@@ -56,6 +56,12 @@ impl ActionGatewayStore {
         }
         let mut updated = rec.clone();
         updated["status"] = json!(decision);
+        updated["executed"] = json!(false);
+        updated["executionStatus"] = json!(if decision == "APPROVED" {
+            "APPROVED_PENDING_EXECUTION"
+        } else {
+            "REJECTED"
+        });
         updated["decidedBy"] = json!(actor_id);
         updated["decidedAt"] = json!(now_iso_utc());
         updated["decisionNote"] = json!(note);

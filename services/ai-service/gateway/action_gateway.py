@@ -109,8 +109,20 @@ class ActionGatewayStore:
                 raise PermissionError("Görevler ayrılığı ihlali: talep eden kullanıcı kendi onayını imzalayamaz.")
             if rec["status"] != "PENDING_APPROVAL":
                 return rec
+            exec_res: dict[str, Any] = {"executed": False, "executionStatus": "REJECTED" if decision == "REJECTED" else "APPROVED_PENDING_EXECUTION"}
+            if decision == "APPROVED":
+                executor = self.executor_registry.get(rec["toolName"])
+                if executor is not None:
+                    try:
+                        out = executor(scope_id=rec.get("scopeId", "default"), user_id=actor_id, role=actor_role, parameters=rec["parameters"], correlation_id=rec["correlationId"])
+                        exec_res = {"executed": True, "executionStatus": "EXECUTED", "executionResult": out}
+                    except Exception as exc:
+                        self._append_audit(rec.get("scopeId", "default"), actor_id, "gateway", rec["toolName"], "APPROVAL_EXECUTION_FAILED", rec["parameters"], "DENIED", f"Executor başarısız: {exc}"[:500], rec["correlationId"])
+                        raise RuntimeError(f"Approved action executor failed for {rec['toolName']}: {exc}") from exc
             updated = self.repository.update_approval_decision(approval_id, decision, actor_id, datetime.now(timezone.utc).isoformat(), decision_note) or rec
-        self._append_audit(rec.get("scopeId", "default"), actor_id, "gateway", rec["toolName"], f"APPROVAL_{decision}", rec["parameters"], decision, f"Onay kararı: {decision}", rec["correlationId"])
+            updated = {**updated, **exec_res}
+        audit_action = f"APPROVAL_{decision}" if not exec_res["executed"] else "APPROVAL_EXECUTED"
+        self._append_audit(rec.get("scopeId", "default"), actor_id, "gateway", rec["toolName"], audit_action, rec["parameters"], decision, f"Onay kararı: {decision} ({exec_res['executionStatus']})", rec["correlationId"])
         return updated
 
     def list_approvals(self, scope_id: str | None = None, limit: int = 100) -> list[dict[str, Any]]:

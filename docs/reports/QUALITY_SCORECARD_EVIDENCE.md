@@ -23,16 +23,17 @@
 ## 2. Automated Gate Summary
 
 - **Architecture & Boundaries (`bun run check:arch`):** PASS — 0 modular violations, 0 boundary violations, 0 circular dependencies.
+- **Python Services & Dockerfile Governance (`bun run check:python-arch`):** PASS — 53 Python files, 6 Dockerfiles (3 Python + 3 Rust), 0 size violations, 0 silent `except/pass` blocks.
 - **Codebase Index (`bun run index:build && bun run index:check`):** PASS — synchronized and verified healthy.
-- **TypeScript & WASM Test Suite (`bun run test:ci`):** PASS — **71/71 suites, 271/271 tests** (0 fail, 0 skipped).
-- **WASM Smoke (`bun run verify:wasm`):** PASS — `src/assets/wasm/siparis_engine.wasm` built cleanly (284,009 bytes, `WASM_SMOKE_PASS`).
-- **Python Services (`bun run test:python`):** PASS — `compileall` + 12/12 unit, relay, security, and 10-category golden evaluation tests.
+- **TypeScript & WASM Test Suite (`bun run test:ci`):** PASS — **72/72 suites, 274/274 tests** (0 fail, 0 skipped), including `ai-backend-client.spec.ts`.
+- **WASM Smoke & Benchmarks (`bun run verify:wasm`, `bun run bench:wasm`):** PASS — `siparis_engine.wasm` (284,009 bytes, `WASM_SMOKE_PASS`); measured baseline recorded in [`PERFORMANCE_BASELINE.md`](./PERFORMANCE_BASELINE.md).
+- **Python Services (`bun run test:python`):** PASS — `compileall` + **17/17** tests (`ai-service` 9/9 incl. executor dispatch/rollback, `graph-service` 3/3 incl. error transparency & fallback reason, `event-worker` 5/5).
 - **Rust Workspace (`cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings && cargo test --workspace`):** PASS — 10 crates, 40/40 tests, 0 clippy warnings.
 - **Angular Production Build (`bun run typecheck && bun run build`):** PASS — 0 TS errors, `dist/` includes `/assets/catalog/` and `/assets/wasm/siparis_engine.wasm`.
 - **Docker Compose (`bun run verify:compose`):** PASS — clean config validation across `core` and `ai` profiles.
 
-## 3. Remaining Staging / Runtime Evidence (Required for Final 9.5–10 Sign-off)
+## 3. Remaining Staging / Runtime Evidence (Required for Final Production Sign-off)
 1. Execute Firebase Emulator rules integration matrix against a live local Emulator instance.
 2. Execute `docker compose --profile ai up --build` (including Rust crate Dockerfiles under `rust/crates/{graph-service,event-worker,ai-platform-api}/Dockerfile`) and backup/restore + graph rebuild drill in staging.
-3. Collect p50/p95 latency and memory soak baselines under representative inventory volumes (1k / 10k / 50k rows).
-4. Add `wasm32-unknown-unknown` target explicitly in CI toolchain step so `siparis_engine.wasm` is built reproducibly on every PR.
+3. Collect live PostgreSQL + Graph + AI API p50/p95 latency and memory soak baselines under 1k / 10k / 50k concurrent rows in staging.
+4. Regenerate root `bun.lock` with Bun `1.4.5` when removing server-only Drizzle/PG/Firebase-Admin entries duplicated into isolated `backend/package.json` (kept aligned now so CI `--frozen-lockfile` stays green).

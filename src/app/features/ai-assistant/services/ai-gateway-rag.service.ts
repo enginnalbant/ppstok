@@ -10,6 +10,14 @@ import type {
   RagSearchHit
 } from '../../../models';
 import {
+  type CanonicalApiConfig,
+  createGatewayAuditEntry,
+  fetchCanonicalDocuments,
+  postCanonicalDocumentIngest,
+  postCanonicalDocumentVerify,
+  searchCanonicalDocuments
+} from '../engines/ai-backend-client.utils';
+import {
   AI_ROLE_DEFINITIONS,
   type GatewayEvalResult,
   evaluateGatewayAuthorization,
@@ -28,8 +36,8 @@ import { parseAndChunkDocument, searchRagChunks } from '../engines/rag-document.
 export class AiGatewayRagService {
   private readonly store = inject(AppStoreService);
   private readonly outbox = inject(OutboxDbService);
-
   private readonly executedIdempotencyKeys = new Set<string>();
+  private canonicalApi: CanonicalApiConfig | null = null;
 
   readonly storageMode = signal<'CANONICAL_API' | 'LOCAL_OFFLINE_CACHE'>('LOCAL_OFFLINE_CACHE');
   readonly roleDefinitions = AI_ROLE_DEFINITIONS;
@@ -41,6 +49,11 @@ export class AiGatewayRagService {
   readonly lastSearchHits = signal<RagSearchHit[]>([]);
   readonly lastSearchQuery = signal<string>('');
   readonly statusBanner = signal<string | null>(null);
+
+  configureCanonicalApi(cfg: CanonicalApiConfig | null): void {
+    this.canonicalApi = cfg;
+    this.storageMode.set(cfg ? 'CANONICAL_API' : 'LOCAL_OFFLINE_CACHE');
+  }
 
   readonly activeRoleDef = computed(() => AI_ROLE_DEFINITIONS.find(r => r.id === this.activeRole()) ?? AI_ROLE_DEFINITIONS[0]);
   readonly pendingApprovalsCount = computed(() => this.approvals().filter(a => a.status === 'PENDING_APPROVAL').length);
@@ -66,19 +79,7 @@ export class AiGatewayRagService {
   }
 
   recordExternalAudit(toolName: string, action: string, approvalStatus: GatewayAuditEntry['approvalStatus'], summary: string, parameters: Record<string, unknown>): void {
-    this.appendAudit({
-      id: `aud_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`,
-      userId: `user_${this.activeRole()}`,
-      role: this.activeRole(),
-      toolName,
-      action,
-      approvalStatus,
-      summary,
-      parametersPreview: JSON.stringify(parameters).slice(0, 140),
-      correlationId: `corr_${Date.now().toString(36)}`,
-      occurredAt: new Date().toISOString(),
-      immutable: true
-    });
+    this.appendAudit(createGatewayAuditEntry(this.activeRole(), toolName, action, approvalStatus, summary, parameters));
   }
 
   async decideApproval(id: string, decision: 'APPROVED' | 'REJECTED'): Promise<void> {
@@ -147,36 +148,65 @@ export class AiGatewayRagService {
           actor: `Gateway (${this.activeRole()})`,
           payload: { fileName: target.fileName, extractedRows: target.extractedRows.length }
         });
-      } catch { /* keep offline deterministic */ }
+      } catch (err) {
+        const msg = err instanceof Error ? err.message : 'Outbox olayı yazılamadı';
+        this.recordExternalAudit('search_documents', 'RAG_OUTBOX_FAILED', 'DENIED', msg, { docId });
+        this.statusBanner.set(`Belge doğrulandı ancak outbox olayı yazılamadı: ${msg}`);
+        return;
+      }
     }
     this.recordExternalAudit('search_documents', `RAG_${status}`, 'NOT_REQUIRED', `Belge doğrulama durumu: ${status} (${target.fileName})`, { docId });
     this.statusBanner.set(`${target.fileName} durumu '${status}' olarak güncellendi.`);
   }
 
   searchDocuments(query: string, topK = 5, policy?: { scopeId?: string; verifiedOnly?: boolean; maxAgeHours?: number }): RagSearchHit[] {
-    const hits = searchRagChunks(this.chunks(), this.documents(), query, topK, {
-      role: this.activeRole(),
-      ...policy
-    });
+    const hits = searchRagChunks(this.chunks(), this.documents(), query, topK, { role: this.activeRole(), ...policy });
     this.lastSearchQuery.set(query);
     this.lastSearchHits.set(hits);
     return hits;
+  }
+
+  async syncCanonicalDocuments(): Promise<boolean> {
+    if (!this.canonicalApi) return false;
+    const res = await fetchCanonicalDocuments(this.canonicalApi);
+    if (!res.ok || !res.data) { this.storageMode.set('LOCAL_OFFLINE_CACHE'); this.statusBanner.set(`RAG API erişilemedi (${res.error}); yerel önbellek aktif.`); return false; }
+    this.storageMode.set('CANONICAL_API'); this.documents.set(res.data.documents); saveStoredJson(KEYS.docs, res.data.documents); return true;
+  }
+
+  async ingestDocumentRemote(fileName: string, mimeType: string, rawText: string): Promise<RagDocumentRecord> {
+    if (this.canonicalApi) {
+      const res = await postCanonicalDocumentIngest(this.canonicalApi, { fileName, mimeType, rawText });
+      if (res.ok && res.data) { this.storageMode.set('CANONICAL_API'); this.documents.update(d => [res.data!.document, ...d].slice(0, 40)); return res.data.document; }
+      this.storageMode.set('LOCAL_OFFLINE_CACHE'); this.statusBanner.set(`Canonical RAG yazma başarısız (${res.error}); çevrimdışı önbelleğe alındı.`);
+    }
+    return this.ingestDocument(fileName, mimeType, rawText);
+  }
+
+  async searchDocumentsRemote(query: string, topK = 5, verifiedOnly = false): Promise<RagSearchHit[]> {
+    if (this.canonicalApi) {
+      const res = await searchCanonicalDocuments(this.canonicalApi, query, topK, verifiedOnly);
+      if (res.ok && res.data) { this.storageMode.set('CANONICAL_API'); this.lastSearchQuery.set(query); this.lastSearchHits.set(res.data.matches); return res.data.matches; }
+      this.storageMode.set('LOCAL_OFFLINE_CACHE');
+    }
+    return this.searchDocuments(query, topK, { verifiedOnly });
+  }
+
+  async verifyDocumentRemote(docId: string, status: 'VERIFIED' | 'REJECTED'): Promise<void> {
+    if (this.canonicalApi) {
+      const res = await postCanonicalDocumentVerify(this.canonicalApi, docId, status);
+      if (!res.ok) { this.statusBanner.set(`Sunucu belge doğrulaması başarısız: ${res.error}`); return; }
+      this.storageMode.set('CANONICAL_API');
+    }
+    await this.verifyDocument(docId, status);
   }
 
   private async executeCoreMutation(record: GatewayApprovalRecord): Promise<void> {
     const idemKey = `gw:${record.toolName}:${record.id}`;
     if (this.executedIdempotencyKeys.has(idemKey)) return;
     if (record.toolName === 'approve_purchase_order' || record.toolName === 'submit_supplier_order') {
-      const reqItem = createRequisitionFromPayload('req_gw', `Gateway (${record.requestedRole})`, 'Normal', record.description, record.parameters, record.title);
-      await this.store.db.saveTalep(reqItem);
+      await this.store.db.saveTalep(createRequisitionFromPayload('req_gw', `Gateway (${record.requestedRole})`, 'Normal', record.description, record.parameters, record.title));
     }
-    await this.outbox.emitStandalone({
-      eventType: 'PurchaseRequestCreated',
-      aggregateType: 'PurchaseRequest',
-      aggregateId: record.id,
-      actor: `Gateway (${this.activeRole()})`,
-      payload: { toolName: record.toolName, idempotencyKey: idemKey, ...record.parameters }
-    });
+    await this.outbox.emitStandalone({ eventType: 'PurchaseRequestCreated', aggregateType: 'PurchaseRequest', aggregateId: record.id, actor: `Gateway (${this.activeRole()})`, payload: { toolName: record.toolName, idempotencyKey: idemKey, ...record.parameters } });
     this.executedIdempotencyKeys.add(idemKey);
   }
 

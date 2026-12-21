@@ -1,10 +1,14 @@
 """Durable Persistence Facade & Protocol for AI Action Gateway."""
 from __future__ import annotations
 
+import logging
+import os
 from typing import Any, Protocol
 
 from gateway.persistence_pg import PostgresGatewayRepository
 from gateway.persistence_sqlite import SqliteGatewayRepository
+
+logger = logging.getLogger("ai-service.gateway.persistence")
 
 
 class GatewayRepository(Protocol):
@@ -23,8 +27,11 @@ def create_gateway_repository(database_url: str = "", sqlite_path: str = "/tmp/s
         try:
             __import__("psycopg")
             return PostgresGatewayRepository(database_url.strip())
-        except Exception:
-            pass
+        except Exception as exc:
+            allow_fallback = os.getenv("AI_ALLOW_SQLITE_FALLBACK", "true").lower() in ("1", "true", "yes")
+            if not allow_fallback:
+                raise RuntimeError(f"PostgreSQL gateway repository required but unavailable: {exc}") from exc
+            logger.warning("PostgreSQL gateway repository unavailable (%s); falling back to SQLite at %s", exc, sqlite_path)
     return SqliteGatewayRepository(sqlite_path)
 
 

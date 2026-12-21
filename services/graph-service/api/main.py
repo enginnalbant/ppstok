@@ -35,7 +35,7 @@ class GraphBatchPayload(BaseModel):
 @app.get("/api/graph/health")
 async def health_graph() -> dict[str, Any]:
     stats = store.stats()
-    engine_mode = "ladybug" if stats.get("engine") == "ladybug" else "property_graph_fallback"
+    engine_mode = "ladybug" if stats.get("engine_mode") == "ladybugdb-embedded" else "property_graph_fallback"
     return {"ok": True, "engineMode": engine_mode, **stats}
 
 

@@ -17,7 +17,7 @@ class LadybugGraphStore:
         self._lock = threading.RLock()
         self._db_path = db_path
         self._snapshot_path = Path(snapshot_path)
-        self._lb_db, self._lb_conn, self._engine_mode = init_ladybug(db_path)
+        self._lb_db, self._lb_conn, self._engine_mode, self._engine_fallback_reason = init_ladybug(db_path)
         self._nodes, self._edges, self._processed_events, self._processed_keys = load_snapshot(self._snapshot_path)
 
     def _validate_node(self, node: dict[str, Any]) -> dict[str, Any]:
@@ -141,4 +141,4 @@ class LadybugGraphStore:
             by_label: dict[str, int] = {}
             for n in self._nodes.values():
                 by_label[n["label"]] = by_label.get(n["label"], 0) + 1
-            return {"engine_mode": self._engine_mode, "db_path": self._db_path, "node_count": len(self._nodes), "edge_count": len(self._edges), "processed_events": len(self._processed_events), "processed_keys": len(self._processed_keys), "nodes_by_label": by_label, "supported_labels": list(NODE_LABELS), "supported_relationships": list(RELATIONSHIP_TYPES)}
+            return {"engine_mode": self._engine_mode, "engine_fallback_reason": self._engine_fallback_reason, "db_path": self._db_path, "node_count": len(self._nodes), "edge_count": len(self._edges), "processed_events": len(self._processed_events), "processed_keys": len(self._processed_keys), "nodes_by_label": by_label, "supported_labels": list(NODE_LABELS), "supported_relationships": list(RELATIONSHIP_TYPES)}
