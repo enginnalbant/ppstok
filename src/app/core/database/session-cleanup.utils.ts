@@ -14,7 +14,8 @@ const SENSITIVE_KEY_PREFIXES = [
   'ocr_',
   'camera_',
   'export_',
-  'inventory_cache_'
+  'inventory_cache_',
+  'siparis_ai_'
 ] as const;
 
 function purgeMatchingKeys(storage: StorageLike | null | undefined): number {

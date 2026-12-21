@@ -2,21 +2,21 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:04:53.877Z",
-    "git_commit": "6fddab9",
+    "generated_at": "2026-12-21T14:08:49.531Z",
+    "git_commit": "1f701b4",
     "mode": "incremental",
-    "duration_ms": 563,
-    "cache_hits": 973,
-    "reparsed_files": 14,
+    "duration_ms": 414,
+    "cache_hits": 982,
+    "reparsed_files": 8,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1085,
-    "total_indexed": 987,
-    "total_excluded": 42,
-    "total_unindexed": 76,
+    "total_discovered": 1090,
+    "total_indexed": 990,
+    "total_excluded": 44,
+    "total_unindexed": 77,
     "by_language": {
-      "markdown": 44,
+      "markdown": 47,
       "yaml": 2,
       "json": 13,
       "toml": 9,
@@ -190,9 +190,9 @@
       "language": "yaml",
       "module": "root-config",
       "layer": "config",
-      "lines": 151,
-      "size_bytes": 5552,
-      "hash": "da936ea6c307d1ac",
+      "lines": 152,
+      "size_bytes": 5662,
+      "hash": "31376bfa487b6a5c",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -389,6 +389,20 @@
       "lines": 271,
       "size_bytes": 30220,
       "hash": "6b54efea93af64e1",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/architecture/MODULE_OWNERSHIP_AND_SIMPLIFICATION.md",
+      "name": "MODULE_OWNERSHIP_AND_SIMPLIFICATION.md",
+      "directory": "docs/architecture",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 25,
+      "size_bytes": 2404,
+      "hash": "c2ac2045150ff963",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -618,6 +632,20 @@
       "dependencies": []
     },
     {
+      "path": "docs/runbooks/OUTBOX_DLQ_AND_RECOVERY.md",
+      "name": "OUTBOX_DLQ_AND_RECOVERY.md",
+      "directory": "docs/runbooks",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 30,
+      "size_bytes": 2133,
+      "hash": "4994d6d43f865379",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
       "path": "docs/runbooks/README.md",
       "name": "README.md",
       "directory": "docs/runbooks",
@@ -627,6 +655,20 @@
       "lines": 12,
       "size_bytes": 1080,
       "hash": "5a3d78fb3510bf49",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/runbooks/SECRETS_AND_DEPLOYMENT.md",
+      "name": "SECRETS_AND_DEPLOYMENT.md",
+      "directory": "docs/runbooks",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 21,
+      "size_bytes": 1495,
+      "hash": "12f1792a1d7d837b",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -764,9 +806,9 @@
       "language": "json",
       "module": "root-config",
       "layer": "config",
-      "lines": 72,
-      "size_bytes": 3318,
-      "hash": "a9bdb8dcfd050c62",
+      "lines": 75,
+      "size_bytes": 3914,
+      "hash": "a2bfb11c53bc8c9e",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -4494,9 +4536,9 @@
       "language": "typescript",
       "module": "core/database",
       "layer": "database",
-      "lines": 59,
-      "size_bytes": 1607,
-      "hash": "fe88dea931f2aef6",
+      "lines": 60,
+      "size_bytes": 1624,
+      "hash": "e609415f743d1dc5",
       "exports": [
         "StorageLike",
         "purgeSensitiveBrowserState"
@@ -7684,13 +7726,13 @@
       "language": "typescript",
       "module": "features/ai-assistant",
       "layer": "service",
-      "lines": 182,
-      "size_bytes": 8480,
-      "hash": "1896770b9df0a13a",
+      "lines": 189,
+      "size_bytes": 8946,
+      "hash": "76b708978b4ba8d5",
       "exports": [
         "AiGatewayRagService"
       ],
-      "symbol_count": 22,
+      "symbol_count": 23,
       "dependencies": [
         "src/app/core/outbox/outbox-db.service.ts",
         "src/app/core/state/app-store.service.ts",
@@ -7707,13 +7749,13 @@
       "language": "typescript",
       "module": "features/ai-assistant",
       "layer": "service",
-      "lines": 214,
-      "size_bytes": 9014,
-      "hash": "75b382666703fa19",
+      "lines": 202,
+      "size_bytes": 9284,
+      "hash": "a05e5611988ac50a",
       "exports": [
         "AiGraphOutboxService"
       ],
-      "symbol_count": 25,
+      "symbol_count": 26,
       "dependencies": [
         "src/app/core/outbox/outbox-db.service.ts",
         "src/app/core/state/app-store.service.ts",
@@ -19192,6 +19234,10 @@
       "reason": "excluded-directory"
     },
     {
+      "path": "Cargo.lock",
+      "reason": "excluded-file"
+    },
+    {
       "path": "favicon.ico",
       "reason": "binary-asset"
     },
@@ -19350,6 +19396,10 @@
     {
       "path": "src/assets/icons/icon-512.svg",
       "reason": "binary-asset"
+    },
+    {
+      "path": "target/",
+      "reason": "excluded-directory"
     }
   ],
   "unindexed": [
@@ -19403,6 +19453,10 @@
     },
     {
       "path": "database/core/002_outbox_bridge_hardening.sql",
+      "reason": "unsupported-extension:.sql"
+    },
+    {
+      "path": "database/core/003_consumer_deliveries.sql",
       "reason": "unsupported-extension:.sql"
     },
     {

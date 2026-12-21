@@ -12,6 +12,8 @@ export class AiGraphOutboxService {
   private readonly seenEventIds = new Set<string>();
 
   readonly graphApiUrl = signal<string>('http://localhost:8020');
+  /** Production delivery is owned by server `event-worker` (ADR-001). Browser delivery is opt-in local preview only. */
+  readonly browserDeliveryEnabled = signal<boolean>(false);
   readonly selectedLabel = signal<GraphNodeLabel | 'ALL'>('ALL');
   readonly selectedNodeId = signal<string | null>(null);
   readonly outboxEvents = signal<IntegrationOutboxEvent[]>([]);
@@ -116,6 +118,11 @@ export class AiGraphOutboxService {
 
   async processPendingEvents(): Promise<void> {
     if (this.isProcessing()) return;
+    if (!this.browserDeliveryEnabled()) {
+      this.statusBanner.set('Salt-okunur mod: Üretim outbox teslimatı sunucu event-worker tarafından yönetilir (ADR-001).');
+      await this.refreshOutbox();
+      return;
+    }
     this.isProcessing.set(true);
     const newLogs: OutboxProcessorLogEntry[] = [];
     const batchUpdates: { event: IntegrationOutboxEvent; patch: OutboxTransitionPatch }[] = [];
@@ -168,27 +175,17 @@ export class AiGraphOutboxService {
     this.graphRebuildTick.update(v => v + 1);
     const graph = this.knowledgeGraph();
     const remoteOk = await this.tryPostGraph('/api/graph/rebuild', {
-      nodes: graph.nodes.map(n => ({
-        id: n.id, label: n.label, source_id: n.sourceId, source_system: n.sourceSystem,
-        name: n.name, metadata: n.metadata, last_synced_at: n.lastSyncedAt, source_version: n.sourceVersion
-      })),
+      nodes: graph.nodes.map(n => ({ id: n.id, label: n.label, source_id: n.sourceId, source_system: n.sourceSystem, name: n.name, metadata: n.metadata, last_synced_at: n.lastSyncedAt, source_version: n.sourceVersion })),
       edges: graph.edges
     });
     const entry: OutboxProcessorLogEntry = {
-      id: `rebuild_${Date.now().toString(36)}`,
-      eventId: 'CORE_REBUILD',
-      eventType: 'GraphRebuild',
-      outcome: 'REBUILT',
-      target: remoteOk ? 'LADYBUG_API' : 'LOCAL_GRAPH',
-      detail: `${graph.nodes.length} düğüm ve ${graph.edges.length} ilişki Core DB’den yeniden oluşturuldu`,
-      timestamp: new Date().toISOString()
+      id: `rebuild_${Date.now().toString(36)}`, eventId: 'CORE_REBUILD', eventType: 'GraphRebuild', outcome: 'REBUILT',
+      target: remoteOk ? 'LADYBUG_API' : 'LOCAL_GRAPH', detail: `${graph.nodes.length} düğüm ve ${graph.edges.length} ilişki Core DB’den yeniden oluşturuldu`, timestamp: new Date().toISOString()
     };
     this.syncLogs.update(curr => [entry, ...curr].slice(0, 40));
-    this.statusBanner.set(
-      remoteOk
-        ? `LadybugDB Graph API ile ${graph.nodes.length} düğüm ve ${graph.edges.length} ilişki senkronize edildi.`
-        : `Yerel Bilgi Grafı Core DB’den yeniden kuruldu (${graph.nodes.length} düğüm, ${graph.edges.length} ilişki).`
-    );
+    this.statusBanner.set(remoteOk
+      ? `Graph API ile ${graph.nodes.length} düğüm ve ${graph.edges.length} ilişki senkronize edildi.`
+      : `Yerel Bilgi Grafı Core DB’den yeniden kuruldu (${graph.nodes.length} düğüm, ${graph.edges.length} ilişki).`);
   }
 
   private async tryPostGraph(path: string, body: unknown): Promise<boolean> {
@@ -197,17 +194,8 @@ export class AiGraphOutboxService {
     const ctrl = new AbortController();
     const timer = setTimeout(() => ctrl.abort(), 1800);
     try {
-      const res = await fetch(`${base}${path}`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-        signal: ctrl.signal
-      });
+      const res = await fetch(`${base}${path}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: ctrl.signal });
       return res.ok;
-    } catch {
-      return false;
-    } finally {
-      clearTimeout(timer);
-    }
+    } catch { return false; } finally { clearTimeout(timer); }
   }
 }

@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:04:53.877Z",
-    "git_commit": "6fddab9",
+    "generated_at": "2026-12-21T14:08:49.531Z",
+    "git_commit": "1f701b4",
     "mode": "incremental",
-    "duration_ms": 563,
-    "cache_hits": 973,
-    "reparsed_files": 14,
+    "duration_ms": 414,
+    "cache_hits": 982,
+    "reparsed_files": 8,
     "analysis_status": "complete"
   },
   "modules": [
@@ -557,7 +557,7 @@
     },
     {
       "name": "docs",
-      "file_count": 32,
+      "file_count": 35,
       "files": [
         "docs/adr/0001-data-ownership-and-outbox-bridge.md",
         "docs/adr/0002-atomic-stock-commands-and-reconciliation.md",
@@ -573,6 +573,7 @@
         "docs/aisrp/AISRP_ARCHITECTURE.md",
         "docs/aisrp/catalog/catalog-snapshot.json",
         "docs/aisrp/PHASE0_AUDIT_REPORT.md",
+        "docs/architecture/MODULE_OWNERSHIP_AND_SIMPLIFICATION.md",
         "docs/domain/FINANCIAL_DOCUMENTS_AND_CURRENCY.md",
         "docs/domain/STOCK_LIFECYCLE_AND_RECONCILIATION.md",
         "docs/INVENTREE_ARCHITECTURE.md",
@@ -589,7 +590,9 @@
         "docs/product-intelligence/TERMINOLOGY_MODEL.md",
         "docs/runbooks/BACKUP_RESTORE_AND_RECONCILIATION_DRILL.md",
         "docs/runbooks/OUTBOX_DLQ_AND_GRAPH_RECOVERY.md",
+        "docs/runbooks/OUTBOX_DLQ_AND_RECOVERY.md",
         "docs/runbooks/README.md",
+        "docs/runbooks/SECRETS_AND_DEPLOYMENT.md",
         "docs/runbooks/STAGING_SMOKE_AND_ROLLBACK.md"
       ],
       "services": [],

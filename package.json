@@ -28,7 +28,10 @@
     "index:check": "node scripts/run-rust-cli.mjs index-check",
     "index:query": "node scripts/run-rust-cli.mjs index-query",
     "index:test-governance": "node scripts/indexer/test-governance.mjs",
-    "check:all": "bun run typecheck && bun run test:ci && bun run check:rust && bun run check:arch",
+    "test:python": "python3 -m compileall -q services/ai-service services/graph-service services/event-worker && PYTHONPATH=services/ai-service python3 -m unittest discover -s services/ai-service/tests -p \"test_*.py\" -v && PYTHONPATH=services/event-worker python3 -m unittest discover -s services/event-worker/tests -p \"test_*.py\" -v",
+    "verify:compose": "CORE_DB_PASSWORD=ci AI_DB_PASSWORD=ci docker compose --profile ai config -q",
+    "check:all": "bun run typecheck && bun run test:ci && bun run test:python && bun run check:rust && bun run check:arch",
+    "verify:release": "bun run check:all && bun run verify:wasm && bun run index:check && bun run verify:compose && bun run build",
     "compile": "NG_BUILD_MAX_WORKERS=1 NG_PERSISTENT_BUILD_CACHE=0 NODE_OPTIONS=--max-old-space-size=960 ng build --progress=false"
   },
   "dependencies": {

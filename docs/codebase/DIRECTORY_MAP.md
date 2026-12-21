@@ -11,9 +11,10 @@
 | `docs/ai-bi` | 1 |
 | `docs/aisrp` | 3 |
 | `docs/aisrp/catalog` | 1 |
+| `docs/architecture` | 1 |
 | `docs/domain` | 2 |
 | `docs/product-intelligence` | 11 |
-| `docs/runbooks` | 4 |
+| `docs/runbooks` | 6 |
 | `drizzle/meta` | 1 |
 | `rust` | 1 |
 | `rust/crates/aisrp-api` | 1 |

@@ -29,6 +29,9 @@ export class AiGatewayRagService {
   private readonly store = inject(AppStoreService);
   private readonly outbox = inject(OutboxDbService);
 
+  private readonly executedIdempotencyKeys = new Set<string>();
+
+  readonly storageMode = signal<'CANONICAL_API' | 'LOCAL_OFFLINE_CACHE'>('LOCAL_OFFLINE_CACHE');
   readonly roleDefinitions = AI_ROLE_DEFINITIONS;
   readonly activeRole = signal<AiUserRole>(loadStoredJson<AiUserRole>(KEYS.role, 'procurement_manager'));
   readonly approvals = signal<GatewayApprovalRecord[]>(loadStoredJson<GatewayApprovalRecord[]>(KEYS.approvals, []));
@@ -43,10 +46,11 @@ export class AiGatewayRagService {
   readonly pendingApprovalsCount = computed(() => this.approvals().filter(a => a.status === 'PENDING_APPROVAL').length);
   readonly verifiedDocsCount = computed(() => this.documents().filter(d => d.verificationStatus === 'VERIFIED').length);
 
+  /** UI view/demo preference only; never grants server-side authority (ADR-004). */
   setRole(role: AiUserRole): void {
     this.activeRole.set(role);
     saveStoredJson(KEYS.role, role);
-    this.statusBanner.set(`Aktif Gateway rolü '${this.activeRoleDef().label}' olarak güncellendi.`);
+    this.statusBanner.set(`UI görünüm rolü '${this.activeRoleDef().label}' olarak güncellendi (yetki sunucuda doğrulanır).`);
   }
 
   authorizeAction(toolName: string, title: string, description: string, parameters: Record<string, unknown>): GatewayEvalResult {
@@ -160,6 +164,8 @@ export class AiGatewayRagService {
   }
 
   private async executeCoreMutation(record: GatewayApprovalRecord): Promise<void> {
+    const idemKey = `gw:${record.toolName}:${record.id}`;
+    if (this.executedIdempotencyKeys.has(idemKey)) return;
     if (record.toolName === 'approve_purchase_order' || record.toolName === 'submit_supplier_order') {
       const reqItem = createRequisitionFromPayload('req_gw', `Gateway (${record.requestedRole})`, 'Normal', record.description, record.parameters, record.title);
       await this.store.db.saveTalep(reqItem);
@@ -169,8 +175,9 @@ export class AiGatewayRagService {
       aggregateType: 'PurchaseRequest',
       aggregateId: record.id,
       actor: `Gateway (${this.activeRole()})`,
-      payload: { toolName: record.toolName, ...record.parameters }
+      payload: { toolName: record.toolName, idempotencyKey: idemKey, ...record.parameters }
     });
+    this.executedIdempotencyKeys.add(idemKey);
   }
 
   private appendAudit(entry: GatewayAuditEntry): void {

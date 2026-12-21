@@ -18,7 +18,7 @@
 | `core/seed` | 2 | 0 | 0 | 2 | 0 |
 | `core/state` | 2 | 0 | 0 | 0 | 0 |
 | `core/wasm` | 9 | 0 | 0 | 0 | 3 |
-| `docs` | 32 | 0 | 0 | 2 | 0 |
+| `docs` | 35 | 0 | 0 | 2 | 0 |
 | `features` | 1 | 0 | 0 | 0 | 0 |
 | `features/ai-assistant` | 46 | 4 | 19 | 10 | 6 |
 | `features/aisrp` | 15 | 0 | 14 | 0 | 0 |
