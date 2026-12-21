@@ -2,22 +2,43 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:52:51.686Z",
-    "git_commit": "fc5b638",
+    "generated_at": "2026-12-21T14:59:02.510Z",
+    "git_commit": "fbd171a",
     "mode": "incremental",
-    "duration_ms": 233,
-    "cache_hits": 1039,
-    "reparsed_files": 5,
+    "duration_ms": 231,
+    "cache_hits": 1117,
+    "reparsed_files": 2,
     "analysis_status": "complete"
   },
   "modules": [
     {
+      "name": "ai-governance",
+      "file_count": 10,
+      "files": [
+        ".cursor/rules/ai-governance.mdc",
+        ".github/copilot-instructions.md",
+        ".github/workflows/ci.yml",
+        ".kiro/steering/ai-governance.md",
+        "AGENTS.md",
+        "AI_CHANGE_PROTOCOL.md",
+        "AI_INDEX_POLICY.md",
+        "AI_WORKFLOW.md",
+        "CLAUDE.md",
+        "GEMINI.md"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
       "name": "app-entry",
-      "file_count": 5,
+      "file_count": 6,
       "files": [
         "src/assets/catalog/aurolis-reference-catalog.json",
         "src/index.html",
         "src/main.ts",
+        "src/manifest.webmanifest",
         "src/styles.css",
         "src/sw.js"
       ],
@@ -45,11 +66,36 @@
       "test_files": []
     },
     {
-      "name": "ci-cd",
-      "file_count": 2,
+      "name": "backend",
+      "file_count": 1,
       "files": [
-        ".github/copilot-instructions.md",
-        ".github/workflows/ci.yml"
+        "backend/package.json"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
+      "name": "backend/db",
+      "file_count": 5,
+      "files": [
+        "backend/db/ai-schema.ts",
+        "backend/db/drizzle.config.ts",
+        "backend/db/drizzle/meta/_journal.json",
+        "backend/db/index.ts",
+        "backend/db/schema.ts"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
+      "name": "backend/lib",
+      "file_count": 1,
+      "files": [
+        "backend/lib/firebase-admin.ts"
       ],
       "services": [],
       "components": [],
@@ -556,8 +602,59 @@
       ]
     },
     {
+      "name": "database/ai",
+      "file_count": 6,
+      "files": [
+        "database/ai/001_ai_schema.sql",
+        "database/ai/002_product_intelligence_schema.sql",
+        "database/ai/003_gateway_rag_persistence.sql",
+        "database/ai/migrations/env.py",
+        "database/ai/migrations/versions/0001_initial_ai_schema.py",
+        "database/ai/seeds/001_initial_ai_seed.sql"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
+      "name": "database/aisrp",
+      "file_count": 1,
+      "files": [
+        "database/aisrp/001_aisrp_schema.sql"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
+      "name": "database/core",
+      "file_count": 3,
+      "files": [
+        "database/core/001_core_schema.sql",
+        "database/core/002_outbox_bridge_hardening.sql",
+        "database/core/003_consumer_deliveries.sql"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
       "name": "docs",
-      "file_count": 39,
+      "file_count": 1,
+      "files": [
+        "docs/README.md"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
+      "name": "docs/adr",
+      "file_count": 10,
       "files": [
         "docs/adr/0001-data-ownership-and-outbox-bridge.md",
         "docs/adr/0002-atomic-stock-commands-and-reconciliation.md",
@@ -568,43 +665,119 @@
         "docs/adr/ADR-003-graph-engine-mode.md",
         "docs/adr/ADR-004-security-membership-rbac.md",
         "docs/adr/ADR-005-rust-backend-consolidation.md",
-        "docs/adr/README.md",
-        "docs/ai-bi/DATA_OWNERSHIP_MATRIX.md",
+        "docs/adr/README.md"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
+      "name": "docs/ai-bi",
+      "file_count": 1,
+      "files": [
+        "docs/ai-bi/DATA_OWNERSHIP_MATRIX.md"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
+      "name": "docs/aisrp",
+      "file_count": 3,
+      "files": [
         "docs/aisrp/AI_CAMERA_OCR_WORKFLOW.md",
         "docs/aisrp/AISRP_ARCHITECTURE.md",
-        "docs/aisrp/catalog/catalog-snapshot.json",
-        "docs/aisrp/PHASE0_AUDIT_REPORT.md",
+        "docs/aisrp/catalog/catalog-snapshot.json"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
+      "name": "docs/architecture",
+      "file_count": 3,
+      "files": [
         "docs/architecture/INVENTREE_ARCHITECTURE.md",
         "docs/architecture/MODULE_OWNERSHIP_AND_SIMPLIFICATION.md",
-        "docs/architecture/PROJECT_STRUCTURE.md",
+        "docs/architecture/PROJECT_STRUCTURE.md"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
+      "name": "docs/domain",
+      "file_count": 2,
+      "files": [
         "docs/domain/FINANCIAL_DOCUMENTS_AND_CURRENCY.md",
-        "docs/domain/STOCK_LIFECYCLE_AND_RECONCILIATION.md",
+        "docs/domain/STOCK_LIFECYCLE_AND_RECONCILIATION.md"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
+      "name": "docs/product-intelligence",
+      "file_count": 10,
+      "files": [
         "docs/product-intelligence/API_CONTRACTS.md",
         "docs/product-intelligence/ARCHITECTURAL_DECISIONS.md",
         "docs/product-intelligence/CLASSIFICATION_POLICIES.md",
         "docs/product-intelligence/ENGINE_ARCHITECTURE.md",
         "docs/product-intelligence/EVALUATION_FRAMEWORK.md",
-        "docs/product-intelligence/IMPLEMENTATION_PROGRESS.md",
         "docs/product-intelligence/KNOWLEDGE_GRAPH_MODEL.md",
         "docs/product-intelligence/LEARNING_ARCHITECTURE.md",
         "docs/product-intelligence/PRODUCT_DOMAIN_MODEL.md",
         "docs/product-intelligence/PRODUCT_INTELLIGENCE_OVERVIEW.md",
-        "docs/product-intelligence/TERMINOLOGY_MODEL.md",
+        "docs/product-intelligence/TERMINOLOGY_MODEL.md"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
+      "name": "docs/reports",
+      "file_count": 2,
+      "files": [
         "docs/reports/PERFORMANCE_BASELINE.md",
-        "docs/reports/QUALITY_SCORECARD_EVIDENCE.md",
+        "docs/reports/QUALITY_SCORECARD_EVIDENCE.md"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
+      "name": "docs/runbooks",
+      "file_count": 5,
+      "files": [
         "docs/runbooks/BACKUP_RESTORE_AND_RECONCILIATION_DRILL.md",
         "docs/runbooks/OUTBOX_DLQ_AND_GRAPH_RECOVERY.md",
-        "docs/runbooks/OUTBOX_DLQ_AND_RECOVERY.md",
         "docs/runbooks/README.md",
         "docs/runbooks/SECRETS_AND_DEPLOYMENT.md",
         "docs/runbooks/STAGING_SMOKE_AND_ROLLBACK.md"
       ],
       "services": [],
       "components": [],
-      "logic_files": [
-        "docs/domain/FINANCIAL_DOCUMENTS_AND_CURRENCY.md",
-        "docs/domain/STOCK_LIFECYCLE_AND_RECONCILIATION.md"
+      "logic_files": [],
+      "test_files": []
+    },
+    {
+      "name": "docs/security",
+      "file_count": 2,
+      "files": [
+        "docs/security/README.md",
+        "docs/security/SECURITY_SPEC.md"
       ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
       "test_files": []
     },
     {
@@ -620,7 +793,7 @@
     },
     {
       "name": "features/ai-assistant",
-      "file_count": 48,
+      "file_count": 50,
       "files": [
         "src/app/features/ai-assistant/ai-assistant.barrel.ts",
         "src/app/features/ai-assistant/components/ai-analytics-panel.component.html",
@@ -665,6 +838,8 @@
         "src/app/features/ai-assistant/engines/phase8-9-gateway-rag.spec.ts",
         "src/app/features/ai-assistant/engines/rag-document.engine.ts",
         "src/app/features/ai-assistant/engines/rag-policy.utils.ts",
+        "src/app/features/ai-assistant/engines/repo-tree-knowledge.spec.ts",
+        "src/app/features/ai-assistant/engines/repo-tree-knowledge.utils.ts",
         "src/app/features/ai-assistant/engines/wave1-data-safety.spec.ts",
         "src/app/features/ai-assistant/services/ai-analytics-learning.service.ts",
         "src/app/features/ai-assistant/services/ai-assistant.service.ts",
@@ -709,7 +884,8 @@
         "src/app/features/ai-assistant/engines/document-report-export.utils.ts",
         "src/app/features/ai-assistant/engines/gateway-rag-storage.utils.ts",
         "src/app/features/ai-assistant/engines/knowledge-graph-layout.utils.ts",
-        "src/app/features/ai-assistant/engines/rag-policy.utils.ts"
+        "src/app/features/ai-assistant/engines/rag-policy.utils.ts",
+        "src/app/features/ai-assistant/engines/repo-tree-knowledge.utils.ts"
       ],
       "test_files": [
         "src/app/features/ai-assistant/engines/ai-backend-client.spec.ts",
@@ -718,6 +894,7 @@
         "src/app/features/ai-assistant/engines/phase10-12-analytics-learning.spec.ts",
         "src/app/features/ai-assistant/engines/phase6-7-graph-outbox.spec.ts",
         "src/app/features/ai-assistant/engines/phase8-9-gateway-rag.spec.ts",
+        "src/app/features/ai-assistant/engines/repo-tree-knowledge.spec.ts",
         "src/app/features/ai-assistant/engines/wave1-data-safety.spec.ts"
       ]
     },
@@ -2041,6 +2218,18 @@
       "test_files": []
     },
     {
+      "name": "infrastructure",
+      "file_count": 2,
+      "files": [
+        "infrastructure/postgres/ai-init.sql",
+        "infrastructure/postgres/core-init.sql"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
       "name": "models",
       "file_count": 20,
       "files": [
@@ -2072,36 +2261,20 @@
     },
     {
       "name": "root-config",
-      "file_count": 31,
+      "file_count": 15,
       "files": [
-        ".kiro/steering/ai-governance.md",
         ".postcssrc.json",
-        "AGENTS.md",
-        "AI_CHANGE_PROTOCOL.md",
-        "AI_INDEX_POLICY.md",
-        "AI_WORKFLOW.md",
         "angular.json",
-        "backend/db/ai-schema.ts",
-        "backend/db/drizzle.config.ts",
-        "backend/db/index.ts",
-        "backend/db/schema.ts",
-        "backend/lib/firebase-admin.ts",
-        "backend/package.json",
         "Cargo.toml",
-        "CLAUDE.md",
         "docker-compose.yml",
-        "drizzle/meta/_journal.json",
         "eslint.config.mjs",
         "firebase-blueprint.json",
         "firebase.json",
         "firestore.indexes.json",
         "firestore.rules",
-        "GEMINI.md",
-        "metadata.json",
         "package.json",
         "README.md",
         "rust-toolchain.toml",
-        "security_spec.md",
         "tsconfig.app.json",
         "tsconfig.json",
         "vercel.json"
@@ -2124,9 +2297,10 @@
     },
     {
       "name": "rust/ai-platform-api",
-      "file_count": 18,
+      "file_count": 19,
       "files": [
         "rust/crates/ai-platform-api/Cargo.toml",
+        "rust/crates/ai-platform-api/Dockerfile",
         "rust/crates/ai-platform-api/src/analytics.rs",
         "rust/crates/ai-platform-api/src/auth.rs",
         "rust/crates/ai-platform-api/src/crypto.rs",
@@ -2193,9 +2367,10 @@
     },
     {
       "name": "rust/event-worker",
-      "file_count": 11,
+      "file_count": 12,
       "files": [
         "rust/crates/event-worker/Cargo.toml",
+        "rust/crates/event-worker/Dockerfile",
         "rust/crates/event-worker/src/envelope_types.rs",
         "rust/crates/event-worker/src/envelope.rs",
         "rust/crates/event-worker/src/event_router_domain.rs",
@@ -2216,9 +2391,10 @@
     },
     {
       "name": "rust/graph-service",
-      "file_count": 11,
+      "file_count": 12,
       "files": [
         "rust/crates/graph-service/Cargo.toml",
+        "rust/crates/graph-service/Dockerfile",
         "rust/crates/graph-service/src/lib.rs",
         "rust/crates/graph-service/src/main.rs",
         "rust/crates/graph-service/src/queries.rs",
@@ -2280,7 +2456,7 @@
     },
     {
       "name": "rust/siparis-cli",
-      "file_count": 11,
+      "file_count": 12,
       "files": [
         "rust/crates/siparis-cli/Cargo.toml",
         "rust/crates/siparis-cli/src/arch_check.rs",
@@ -2288,6 +2464,7 @@
         "rust/crates/siparis-cli/src/audit.rs",
         "rust/crates/siparis-cli/src/index_check.rs",
         "rust/crates/siparis-cli/src/index_query_catalog.rs",
+        "rust/crates/siparis-cli/src/index_query_tree.rs",
         "rust/crates/siparis-cli/src/index_query.rs",
         "rust/crates/siparis-cli/src/json_mini.rs",
         "rust/crates/siparis-cli/src/main.rs",
@@ -2349,8 +2526,103 @@
       ]
     },
     {
+      "name": "services/ai-service",
+      "file_count": 32,
+      "files": [
+        "services/ai-service/agents/__init__.py",
+        "services/ai-service/agents/bi_agent.py",
+        "services/ai-service/analytics/__init__.py",
+        "services/ai-service/analytics/report_engine.py",
+        "services/ai-service/api/__init__.py",
+        "services/ai-service/api/auth.py",
+        "services/ai-service/api/main.py",
+        "services/ai-service/api/permissions.py",
+        "services/ai-service/api/routes_gateway_rag.py",
+        "services/ai-service/api/routes_ops.py",
+        "services/ai-service/api/schemas.py",
+        "services/ai-service/config.py",
+        "services/ai-service/Dockerfile",
+        "services/ai-service/evaluation/__init__.py",
+        "services/ai-service/evaluation/eval_harness.py",
+        "services/ai-service/gateway/__init__.py",
+        "services/ai-service/gateway/action_gateway.py",
+        "services/ai-service/gateway/catalog.py",
+        "services/ai-service/gateway/persistence_pg.py",
+        "services/ai-service/gateway/persistence_sqlite.py",
+        "services/ai-service/gateway/persistence.py",
+        "services/ai-service/learning/__init__.py",
+        "services/ai-service/learning/learning_engine.py",
+        "services/ai-service/models/__init__.py",
+        "services/ai-service/models/provider.py",
+        "services/ai-service/rag/__init__.py",
+        "services/ai-service/rag/chunker.py",
+        "services/ai-service/rag/document_engine.py",
+        "services/ai-service/tests/test_gateway_rag_d2.py",
+        "services/ai-service/tests/test_security_and_gateway_remediation.py",
+        "services/ai-service/tools/__init__.py",
+        "services/ai-service/tools/business_tools.py"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": [
+        "services/ai-service/tests/test_gateway_rag_d2.py",
+        "services/ai-service/tests/test_security_and_gateway_remediation.py"
+      ]
+    },
+    {
+      "name": "services/event-worker",
+      "file_count": 14,
+      "files": [
+        "services/event-worker/config.py",
+        "services/event-worker/db_ops.py",
+        "services/event-worker/Dockerfile",
+        "services/event-worker/handlers/__init__.py",
+        "services/event-worker/handlers/envelope.py",
+        "services/event-worker/handlers/event_router.py",
+        "services/event-worker/handlers/firestore_bridge.py",
+        "services/event-worker/handlers/firestore_relay.py",
+        "services/event-worker/handlers/retry_policy.py",
+        "services/event-worker/handlers/stock_transition.py",
+        "services/event-worker/tests/fake_pg_helpers.py",
+        "services/event-worker/tests/test_firestore_relay.py",
+        "services/event-worker/tests/test_outbox_bridge_and_graph.py",
+        "services/event-worker/worker.py"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": [
+        "services/event-worker/tests/fake_pg_helpers.py",
+        "services/event-worker/tests/test_firestore_relay.py",
+        "services/event-worker/tests/test_outbox_bridge_and_graph.py"
+      ]
+    },
+    {
+      "name": "services/graph-service",
+      "file_count": 10,
+      "files": [
+        "services/graph-service/api/__init__.py",
+        "services/graph-service/api/main.py",
+        "services/graph-service/config.py",
+        "services/graph-service/Dockerfile",
+        "services/graph-service/engine/__init__.py",
+        "services/graph-service/engine/ladybug_store.py",
+        "services/graph-service/engine/snapshot_io.py",
+        "services/graph-service/schema/__init__.py",
+        "services/graph-service/schema/cypher_schema.py",
+        "services/graph-service/tests/test_snapshot_and_health.py"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": [
+        "services/graph-service/tests/test_snapshot_and_health.py"
+      ]
+    },
+    {
       "name": "tooling",
-      "file_count": 20,
+      "file_count": 21,
       "files": [
         "scripts/benchmark-load-p50-p95.mjs",
         "scripts/benchmark-wasm.mjs",
@@ -2366,6 +2638,7 @@
         "scripts/indexer/query.mjs",
         "scripts/indexer/rust-parser.mjs",
         "scripts/indexer/test-governance.mjs",
+        "scripts/indexer/tree-graph-generator.mjs",
         "scripts/indexer/ts-parser.mjs",
         "scripts/run-rust-cli.mjs",
         "scripts/run-tests-ci.mjs",

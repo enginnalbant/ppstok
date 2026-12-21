@@ -95,6 +95,14 @@ export function runDeterministicBiAnalysis(
   else if (intent === 'cari_balance') result = analyzeCariBalances(snap.cariler, snap.cariMovements);
   else if (intent === 'fason_status') result = analyzeFasonOperations(snap.fasonIsler);
   else if (intent === 'quotes_compare') result = analyzeQuotations(snap);
+  else if (intent === 'repo_architecture') {
+    result = {
+      content: 'Depo ağacı ve mimari graf soruları için `loadRepoTreeIndex()` ile `/assets/ai/repo-tree-index.json` yüklenmelidir.',
+      steps: [{ index: 1, toolName: 'repo_tree_index', label: 'Depo ağacı indeksi beklendi', status: 'done', durationMs: 1 }],
+      kpis: [],
+      citations: ['docs/codebase/AI_ASSISTANT_INDEX.md']
+    };
+  }
   else {
     const crit = snap.stocks.filter(s => Number(s.safetyStock || 0) > 0 && Number(s.initialQty || 0) <= Number(s.safetyStock || 0)).length;
     const openOrd = snap.orders.filter(o => !o.cancelled && o.siparisDurumu !== 'Teslim Edildi').length;

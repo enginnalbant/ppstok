@@ -20,7 +20,8 @@ export const EXCLUDED_DIRS = new Set([
 export const EXCLUDED_FILES = new Set([
   'package-lock.json',
   'Cargo.lock',
-  '.DS_Store'
+  '.DS_Store',
+  'repo-tree-index.json'
 ]);
 
 export const SENSITIVE_PATTERNS = [
@@ -40,11 +41,14 @@ export const BINARY_EXTENSIONS = new Set([
 
 export const SUPPORTED_EXTENSIONS = new Set([
   '.ts', '.tsx', '.js', '.mjs', '.cjs',
-  '.rs', '.html', '.css', '.scss',
-  '.json', '.toml', '.yml', '.yaml', '.md', '.rules', '.sh'
+  '.rs', '.py', '.sql', '.html', '.css', '.scss',
+  '.json', '.toml', '.yml', '.yaml', '.md', '.mdc',
+  '.rules', '.sh', '.webmanifest'
 ]);
 
 export function detectLanguage(relPath) {
+  const base = relPath.split('/').pop() || '';
+  if (base === 'Dockerfile' || base.endsWith('.Dockerfile')) return 'dockerfile';
   const ext = extname(relPath).toLowerCase();
   const map = {
     '.ts': 'typescript',
@@ -53,6 +57,8 @@ export function detectLanguage(relPath) {
     '.mjs': 'javascript',
     '.cjs': 'javascript',
     '.rs': 'rust',
+    '.py': 'python',
+    '.sql': 'sql',
     '.html': 'html',
     '.css': 'css',
     '.scss': 'scss',
@@ -61,8 +67,10 @@ export function detectLanguage(relPath) {
     '.yml': 'yaml',
     '.yaml': 'yaml',
     '.md': 'markdown',
+    '.mdc': 'markdown',
     '.rules': 'firestore-rules',
-    '.sh': 'shell'
+    '.sh': 'shell',
+    '.webmanifest': 'json'
   };
   return map[ext] || 'unknown';
 }
@@ -73,6 +81,19 @@ export function classifyModule(relPath) {
     return crate ? `rust/${crate}` : 'rust-workspace';
   }
   if (relPath.startsWith('rust/')) return 'rust-workspace';
+  if (relPath.startsWith('services/')) {
+    const svc = relPath.split('/')[1];
+    return svc ? `services/${svc}` : 'services';
+  }
+  if (relPath.startsWith('backend/')) {
+    const sub = relPath.split('/')[1];
+    return sub && !sub.includes('.') ? `backend/${sub}` : 'backend';
+  }
+  if (relPath.startsWith('database/')) {
+    const sub = relPath.split('/')[1];
+    return sub ? `database/${sub}` : 'database';
+  }
+  if (relPath.startsWith('infrastructure/')) return 'infrastructure';
   if (relPath.startsWith('src/app/models/')) return 'models';
   if (relPath.startsWith('src/app/core/')) {
     const sub = relPath.split('/')[3];
@@ -85,12 +106,17 @@ export function classifyModule(relPath) {
   if (relPath.startsWith('src/app/')) return 'app-root';
   if (relPath.startsWith('src/')) return 'app-entry';
   if (relPath.startsWith('scripts/')) return 'tooling';
-  if (relPath.startsWith('.github/')) return 'ci-cd';
-  if (relPath.startsWith('docs/')) return 'docs';
+  if (relPath.startsWith('.github/') || relPath.startsWith('.cursor/') || relPath.startsWith('.kiro/')) return 'ai-governance';
+  if (relPath.startsWith('docs/')) {
+    const sub = relPath.split('/')[1];
+    return sub && !sub.endsWith('.md') ? `docs/${sub}` : 'docs';
+  }
+  if (/^(AGENTS|CLAUDE|GEMINI|AI_WORKFLOW|AI_CHANGE_PROTOCOL|AI_INDEX_POLICY)\.md$/.test(relPath)) return 'ai-governance';
   return 'root-config';
 }
 
 export function classifyLayer(relPath) {
+  const base = relPath.split('/').pop() || '';
   if (
     relPath.endsWith('.spec.ts') ||
     relPath.endsWith('/tests.rs') ||
@@ -100,11 +126,15 @@ export function classifyLayer(relPath) {
   ) {
     return 'test';
   }
+  if (base === 'Dockerfile' || base.endsWith('.Dockerfile')) return 'container';
+  if (relPath.endsWith('.sql')) return 'database-schema';
+  if (relPath.endsWith('.py')) return 'python-service';
+  if (relPath.endsWith('.md') || relPath.endsWith('.mdc')) return 'documentation';
   if (relPath.startsWith('rust/crates/siparis-cli/') && relPath.endsWith('.rs')) return 'rust-cli';
   if (relPath.startsWith('rust/crates/siparis-domain/') && relPath.endsWith('.rs')) return 'rust-domain';
   if (relPath.endsWith('.rs')) return 'rust-wasm-engine';
   if (relPath.includes('/models/')) return 'model';
-  if (relPath.includes('/database/')) return 'database';
+  if (relPath.includes('/database/') || relPath.startsWith('backend/db/')) return 'database';
   if (relPath.includes('/state/')) return 'state';
   if (relPath.includes('/wasm/')) return 'wasm-bridge';
   if (relPath.includes('/domain/') || relPath.includes('/logic/')) return 'business-logic';
@@ -113,7 +143,7 @@ export function classifyLayer(relPath) {
   if (relPath.endsWith('.barrel.ts') || relPath.endsWith('/index.ts')) return 'barrel';
   if (relPath.includes('/modals/')) return 'ui-modal';
   if (relPath.endsWith('.component.ts') || relPath.endsWith('.component.html') || relPath === 'src/app/app.ts' || relPath === 'src/app/app.html') return 'ui-component';
-  if (relPath.startsWith('scripts/') || relPath.startsWith('.github/')) return 'infrastructure';
+  if (relPath.startsWith('scripts/') || relPath.startsWith('.github/') || relPath.startsWith('infrastructure/')) return 'infrastructure';
   return 'config';
 }
 

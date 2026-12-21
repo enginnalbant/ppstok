@@ -77,11 +77,12 @@
 | `rust/crates/siparis-cli/src/arch_check.rs` | 175 | `SizeRule`, `classify_file`, `count_effective_lines`, `run` |
 | `rust/crates/siparis-cli/src/arch_graph.rs` | 171 | `normalize_path`, `extract_relative_imports`, `build_import_graph`, `detect_cycles`, `detect_boundary_violations` |
 | `rust/crates/siparis-cli/src/audit.rs` | 84 | `run` |
-| `rust/crates/siparis-cli/src/index_check.rs` | 153 | `run` |
+| `rust/crates/siparis-cli/src/index_check.rs` | 187 | `run` |
 | `rust/crates/siparis-cli/src/index_query_catalog.rs` | 193 | `query_deps`, `query_impact`, `query_db`, `query_api`, `query_tests` |
-| `rust/crates/siparis-cli/src/index_query.rs` | 179 | `load_index`, `matches_term`, `run` |
+| `rust/crates/siparis-cli/src/index_query_tree.rs` | 167 | `query_tree`, `query_docs`, `query_graph`, `query_ai_context` |
+| `rust/crates/siparis-cli/src/index_query.rs` | 184 | `load_index`, `matches_term`, `run` |
 | `rust/crates/siparis-cli/src/json_mini.rs` | 213 | `JsonValue`, `as_str`, `as_f64`, `as_array`, `as_object`, `get`, `get_str`, `get_u64` |
-| `rust/crates/siparis-cli/src/main.rs` | 54 |  |
+| `rust/crates/siparis-cli/src/main.rs` | 55 |  |
 | `rust/crates/siparis-cli/src/sha256.rs` | 89 | `digest_hex`, `short_sha256` |
 | `rust/crates/siparis-cli/src/tests.rs` | 32 |  |
 | `rust/crates/siparis-domain/src/csv_fields.rs` | 115 | `SHIPMENT_OPEN`, `SHIPMENT_PREPARING`, `SHIPMENT_DISPATCHED`, `SHIPMENT_DELIVERED`, `detect_csv_delimiter`, `count_csv_fields`, `is_international_address`, `classify_shipment_delivery_status` |

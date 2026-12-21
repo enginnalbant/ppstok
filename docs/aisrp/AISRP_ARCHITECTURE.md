@@ -1,8 +1,8 @@
 # AISRP Architecture — Aurolis Intelligent Stock Recognition Platform
 
 **Repository:** `enginnalbant/ppstok` (Aurolis / PPStok)  
-**Version:** `1.0` (`2026-12-14`)  
-**Prerequisite Audit:** [`docs/aisrp/PHASE0_AUDIT_REPORT.md`](./PHASE0_AUDIT_REPORT.md)
+**Version:** `1.0` (`2026-12-14`, updated `2026-12-21`)
+**Status:** Active — Phase 0 baseline completed and superseded by current modular architecture.
 
 ---
 
@@ -260,7 +260,7 @@ Implemented in `rust/crates/aisrp-api` (Axum 0.7 router backed by `aisrp-core`):
 
 ---
 
-## 7. PostgreSQL Schema Summary (`migrations/20261214_001_aisrp_schema.sql`)
+## 7. PostgreSQL Schema Summary (`database/aisrp/001_aisrp_schema.sql`)
 
 The schema extends the existing inventory platform **without duplicating** core product master or stock ledger tables (`StokKarti` / `StockReceipt` / `InventoryLedger` remain the sole source of truth for balances).
 
@@ -325,7 +325,7 @@ Additional lexical indexes: Trigram GIN (`gin_trgm_ops`) and full-text GIN (`to_
 ## 10. Acceptance Criteria Checklist
 
 ### Phase 0 & Documentation
-- [x] Real, line-numbered Phase 0 audit completed in [`docs/aisrp/PHASE0_AUDIT_REPORT.md`](./PHASE0_AUDIT_REPORT.md) covering all 8 legacy scanner/OCR/engine files and all callers.
+- [x] Legacy scanner/OCR/engine baseline audit completed and consolidated into the unified `core/aisrp` architecture.
 - [x] Full architecture specification completed in [`docs/aisrp/AISRP_ARCHITECTURE.md`](./AISRP_ARCHITECTURE.md) with valid Mermaid diagrams, API contracts, PostgreSQL schema summary, guardrails, and budgets.
 
 ### Edge Capture, Vision & Recognition (`src/app/core/aisrp/{capture,vision,recognition}`)
@@ -348,7 +348,7 @@ Additional lexical indexes: Trigram GIN (`gin_trgm_ops`) and full-text GIN (`to_
 - [ ] `learning-engine.utils.ts` supports feedback deduplication, verified alias promotion, model registry, and rollback.
 
 ### Rust Backend & PostgreSQL Schema (`migrations/` & `rust/crates/aisrp-*`)
-- [ ] `migrations/20261214_001_aisrp_schema.sql` defines `pg_trgm`, `vector`, all 14 tables, `uq_active_product_identifier`, HNSW `vector_cosine_ops`, graph indexes + recursive CTE, and immutable `scan_events` constraints.
+- [x] `database/aisrp/001_aisrp_schema.sql` defines `pg_trgm`, `vector`, all 14 tables, `uq_active_product_identifier`, HNSW `vector_cosine_ops`, graph indexes + recursive CTE, and immutable `scan_events` constraints.
 - [ ] `aisrp-core` & `aisrp-api` expose all 12 `/api/v1/aisrp/*` endpoints and pass `cargo fmt --check`, `cargo clippy -- -D warnings`, and `cargo test`.
 
 ### Integration, Backward Compatibility & Quality Gates

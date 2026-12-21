@@ -20,11 +20,34 @@ const EXCLUDED_DIRS: &[&str] = &[
     ".playwright-cli",
 ];
 
-const EXCLUDED_FILES: &[&str] = &["package-lock.json", "Cargo.lock", ".DS_Store"];
+const EXCLUDED_FILES: &[&str] = &[
+    "package-lock.json",
+    "Cargo.lock",
+    ".DS_Store",
+    "repo-tree-index.json",
+];
 
 const SUPPORTED_EXTS: &[&str] = &[
-    "ts", "tsx", "js", "mjs", "cjs", "rs", "html", "css", "scss", "json", "toml", "yml", "yaml",
-    "md", "rules", "sh",
+    "ts",
+    "tsx",
+    "js",
+    "mjs",
+    "cjs",
+    "rs",
+    "py",
+    "sql",
+    "html",
+    "css",
+    "scss",
+    "json",
+    "toml",
+    "yml",
+    "yaml",
+    "md",
+    "mdc",
+    "rules",
+    "sh",
+    "webmanifest",
 ];
 
 const REQUIRED_INDEXES: &[&str] = &[
@@ -36,6 +59,9 @@ const REQUIRED_INDEXES: &[&str] = &[
     "database.json",
     "tests.json",
     "graph.json",
+    "tree-index.json",
+    "tree-graph.json",
+    "ai-assistant-context.json",
 ];
 
 fn is_sensitive(name: &str) -> bool {
@@ -47,6 +73,17 @@ fn is_sensitive(name: &str) -> bool {
         || lower.ends_with(".p12")
         || lower == "firebase-applet-config.json"
         || (lower.contains("credentials") && lower.ends_with(".json"))
+}
+
+fn is_indexable_file(path: &Path, name: &str) -> bool {
+    if name == "Dockerfile" || name.ends_with(".Dockerfile") {
+        return true;
+    }
+    if let Some(ext) = path.extension().and_then(|e| e.to_str()) {
+        let ext_lower = ext.to_ascii_lowercase();
+        return SUPPORTED_EXTS.contains(&ext_lower.as_str());
+    }
+    false
 }
 
 fn walk_indexable(root: &Path, dir: &Path, out: &mut Vec<String>) {
@@ -73,11 +110,8 @@ fn walk_indexable(root: &Path, dir: &Path, out: &mut Vec<String>) {
         if EXCLUDED_FILES.contains(&name_str.as_ref()) || is_sensitive(&name_str) {
             continue;
         }
-        if let Some(ext) = path.extension().and_then(|e| e.to_str()) {
-            let ext_lower = ext.to_ascii_lowercase();
-            if SUPPORTED_EXTS.contains(&ext_lower.as_str()) {
-                out.push(rel);
-            }
+        if is_indexable_file(&path, &name_str) {
+            out.push(rel);
         }
     }
 }

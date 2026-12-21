@@ -105,11 +105,12 @@ bun run check:all
 
 ## 6. Mimari, Alan ve İşletim Belgeleri
 
+- **Dokümantasyon Portalı & Güvenlik:** [`docs/README.md`](./docs/README.md), [`docs/security/README.md`](./docs/security/README.md)
 - **Geliştirme Yönetişimi & Mimari Kurallar:** [`AGENTS.md`](./AGENTS.md), [`AI_WORKFLOW.md`](./AI_WORKFLOW.md), [`AI_CHANGE_PROTOCOL.md`](./AI_CHANGE_PROTOCOL.md)
 - **Mimari Karar Kayıtları (ADR):** [`docs/adr/README.md`](./docs/adr/README.md)
 - **Alan Kuralları (Stok & Finans):** [`docs/domain/STOCK_LIFECYCLE_AND_RECONCILIATION.md`](./docs/domain/STOCK_LIFECYCLE_AND_RECONCILIATION.md), [`docs/domain/FINANCIAL_DOCUMENTS_AND_CURRENCY.md`](./docs/domain/FINANCIAL_DOCUMENTS_AND_CURRENCY.md)
 - **İşletim Runbook Seti (DLQ, Graf, Yedekleme/Mutabakat, Rollback):** [`docs/runbooks/README.md`](./docs/runbooks/README.md)
 - **Veri Sahipliği ve Yazma Otoritesi Matrisi:** [`docs/ai-bi/DATA_OWNERSHIP_MATRIX.md`](./docs/ai-bi/DATA_OWNERSHIP_MATRIX.md)
-- **Kod Tabanı İndeks ve Mimari Diyagram Merkezi:** [`docs/codebase/INDEX.md`](./docs/codebase/INDEX.md), [`docs/codebase/ARCHITECTURE.md`](./docs/codebase/ARCHITECTURE.md)
+- **Kod Tabanı İndeks, Tam Ağaç Grafiği ve AI Asistan Merkezi:** [`docs/codebase/INDEX.md`](./docs/codebase/INDEX.md), [`docs/codebase/AI_ASSISTANT_INDEX.md`](./docs/codebase/AI_ASSISTANT_INDEX.md), [`docs/codebase/graphs/REPOSITORY_TREE_GRAPH.md`](./docs/codebase/graphs/REPOSITORY_TREE_GRAPH.md)
 - **Envanter ve AISRP Belgeleri:** [`docs/architecture/INVENTREE_ARCHITECTURE.md`](./docs/architecture/INVENTREE_ARCHITECTURE.md), [`docs/aisrp/AISRP_ARCHITECTURE.md`](./docs/aisrp/AISRP_ARCHITECTURE.md)
 - **Dağıtım ve CI Yapılandırması:** [`.github/workflows/ci.yml`](./.github/workflows/ci.yml), [`vercel.json`](./vercel.json), [`docker-compose.yml`](./docker-compose.yml)

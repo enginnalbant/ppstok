@@ -87,6 +87,30 @@ if (cmd === 'file') {
   );
   console.log(`Tests matching "${query}" (${hits.length}):`);
   for (const t of hits) console.log(`  ${t.file} [${t.framework}] (${t.cases.length} cases)`);
+} else if (cmd === 'tree') {
+  const ti = load('tree-index');
+  const hits = ti.directories.filter(d => !query || d.path.toLowerCase().includes(query));
+  console.log(`Directories (${hits.length}/${ti.summary.total_directories}) | Total files=${ti.summary.total_files}:`);
+  for (const d of hits.slice(0, 45)) {
+    console.log(`  ${d.path === '.' ? 'ppstok/' : d.path + '/'} (${d.file_count} files, ${d.total_lines}L) [${d.languages.join(',')}]`);
+  }
+} else if (cmd === 'docs') {
+  const ti = load('tree-index');
+  const hits = ti.docs.filter(d => !query || d.path.toLowerCase().includes(query) || d.title.toLowerCase().includes(query) || d.group.toLowerCase().includes(query));
+  console.log(`Markdown docs matching "${query}" (${hits.length}/${ti.summary.total_docs}):`);
+  for (const d of hits.slice(0, 40)) {
+    console.log(`  ${d.path} [${d.group}] — ${d.title}`);
+  }
+} else if (cmd === 'graph') {
+  const tg = load('tree-graph');
+  const hits = tg.edges.filter(e => e.from.toLowerCase().includes(query) || e.to.toLowerCase().includes(query));
+  console.log(`Graph edges matching "${query}" (${hits.length}/${tg.summary.total_edges}):`);
+  for (const e of hits.slice(0, 40)) console.log(`  ${e.from} --[${e.relation}]--> ${e.to}`);
+} else if (cmd === 'ai-context') {
+  const ctx = load('ai-assistant-context');
+  const matchingFiles = query ? ctx.files.filter(f => f.p.toLowerCase().includes(query) || f.m.toLowerCase().includes(query) || (f.s || '').toLowerCase().includes(query)).slice(0, 20) : ctx.files.slice(0, 20);
+  const matchingDocs = query ? ctx.docs.filter(d => d.path.toLowerCase().includes(query) || d.title.toLowerCase().includes(query)).slice(0, 15) : ctx.docs.slice(0, 15);
+  console.log(JSON.stringify({ summary: ctx.summary, governance_rules: ctx.governance_rules, relations_summary: ctx.relations_summary, docs: matchingDocs, files: matchingFiles }, null, 2));
 } else {
   const { files } = load('files');
   const { symbols } = load('symbols');

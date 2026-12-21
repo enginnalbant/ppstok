@@ -9,6 +9,7 @@ import { classifyBusinessIntent, type LiveBusinessSnapshot, serializeSnapshotFor
 import { createEmptyAiSession, downloadSessionMarkdown, loadAiRuntime, loadAiSessions, readChatAttachment, saveAiRuntime, saveAiSessions } from '../engines/ai-session-storage.utils';
 import { type AiServiceHealthResult, probeAiServiceHealth, streamRemoteAiChat } from '../engines/ai-sse-client.utils';
 import { appendRagHitsToAnalysis, buildDecisionNotice, createRequisitionFromPayload } from '../engines/gateway-rag-storage.utils';
+import { loadRepoTreeIndex, runRepoTreeBiAnalysis } from '../engines/repo-tree-knowledge.utils';
 import { AiGatewayRagService } from './ai-gateway-rag.service';
 import { AiAnalyticsLearningService } from './ai-analytics-learning.service';
 
@@ -101,7 +102,10 @@ export class AiAssistantService {
       quotations: this.store.invDb.purchaseQuotations(), requisitions: this.store.requisitions()
     };
 
-    const deterministic = runDeterministicBiAnalysis(classifyBusinessIntent(text), snap, attachments);
+    const intent = classifyBusinessIntent(text);
+    const deterministic = intent === 'repo_architecture'
+      ? runRepoTreeBiAnalysis(text, await loadRepoTreeIndex())
+      : runDeterministicBiAnalysis(intent, snap, attachments);
     const activeRules = this.analyticsLearning.approvedRuleTexts();
     const ragHits = this.gatewayRag.searchDocuments(text, 3);
     const merged = appendRagHitsToAnalysis(deterministic.content, deterministic.steps, deterministic.citations ?? [], ragHits);

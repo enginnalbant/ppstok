@@ -6,6 +6,7 @@ mod audit;
 mod index_check;
 mod index_query;
 mod index_query_catalog;
+mod index_query_tree;
 mod json_mini;
 mod sha256;
 #[cfg(test)]
@@ -21,7 +22,7 @@ fn print_usage() {
     );
     eprintln!("  index-check                Verify SHA-256 freshness of docs/codebase/indexes");
     eprintln!(
-        "  index-query <cmd> [term]   Query search|symbol|file|module|deps|impact|db|api|tests"
+        "  index-query <cmd> [term]   Query search|symbol|file|module|deps|impact|db|api|tests|tree|docs|graph|ai-context"
     );
     eprintln!("  audit                      Report effective LOC and Rust adoption share");
 }

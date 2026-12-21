@@ -2,40 +2,57 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:52:51.686Z",
-    "git_commit": "fc5b638",
+    "generated_at": "2026-12-21T14:59:02.510Z",
+    "git_commit": "fbd171a",
     "mode": "incremental",
-    "duration_ms": 233,
-    "cache_hits": 1039,
-    "reparsed_files": 5,
+    "duration_ms": 231,
+    "cache_hits": 1117,
+    "reparsed_files": 2,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1138,
-    "total_indexed": 1044,
-    "total_excluded": 30,
-    "total_unindexed": 87,
+    "total_discovered": 1139,
+    "total_indexed": 1119,
+    "total_excluded": 29,
+    "total_unindexed": 14,
     "by_language": {
       "markdown": 51,
       "yaml": 2,
       "json": 14,
-      "typescript": 613,
+      "typescript": 615,
       "toml": 12,
-      "javascript": 22,
+      "sql": 10,
+      "python": 55,
+      "javascript": 23,
       "firestore-rules": 1,
-      "rust": 97,
+      "dockerfile": 6,
+      "rust": 98,
       "css": 2,
       "html": 230
     }
   },
   "files": [
     {
+      "path": ".cursor/rules/ai-governance.mdc",
+      "name": "ai-governance.mdc",
+      "directory": ".cursor/rules",
+      "language": "markdown",
+      "module": "ai-governance",
+      "layer": "documentation",
+      "lines": 15,
+      "size_bytes": 563,
+      "hash": "1b76832e23f0b833",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
       "path": ".github/copilot-instructions.md",
       "name": "copilot-instructions.md",
       "directory": ".github",
       "language": "markdown",
-      "module": "ci-cd",
-      "layer": "infrastructure",
+      "module": "ai-governance",
+      "layer": "documentation",
       "lines": 10,
       "size_bytes": 604,
       "hash": "c52d4832b2e32b3c",
@@ -48,7 +65,7 @@
       "name": "ci.yml",
       "directory": ".github/workflows",
       "language": "yaml",
-      "module": "ci-cd",
+      "module": "ai-governance",
       "layer": "infrastructure",
       "lines": 106,
       "size_bytes": 3549,
@@ -62,8 +79,8 @@
       "name": "ai-governance.md",
       "directory": ".kiro/steering",
       "language": "markdown",
-      "module": "root-config",
-      "layer": "config",
+      "module": "ai-governance",
+      "layer": "documentation",
       "lines": 10,
       "size_bytes": 561,
       "hash": "981a5b08ffd5fbf1",
@@ -90,8 +107,8 @@
       "name": "AGENTS.md",
       "directory": ".",
       "language": "markdown",
-      "module": "root-config",
-      "layer": "config",
+      "module": "ai-governance",
+      "layer": "documentation",
       "lines": 40,
       "size_bytes": 2568,
       "hash": "4f377b4ebc34888e",
@@ -104,8 +121,8 @@
       "name": "AI_CHANGE_PROTOCOL.md",
       "directory": ".",
       "language": "markdown",
-      "module": "root-config",
-      "layer": "config",
+      "module": "ai-governance",
+      "layer": "documentation",
       "lines": 36,
       "size_bytes": 2354,
       "hash": "b6ad948799c4744d",
@@ -118,8 +135,8 @@
       "name": "AI_INDEX_POLICY.md",
       "directory": ".",
       "language": "markdown",
-      "module": "root-config",
-      "layer": "config",
+      "module": "ai-governance",
+      "layer": "documentation",
       "lines": 29,
       "size_bytes": 2635,
       "hash": "b0863f86093b9735",
@@ -132,8 +149,8 @@
       "name": "AI_WORKFLOW.md",
       "directory": ".",
       "language": "markdown",
-      "module": "root-config",
-      "layer": "config",
+      "module": "ai-governance",
+      "layer": "documentation",
       "lines": 39,
       "size_bytes": 2496,
       "hash": "dfb910afdb85e5c4",
@@ -160,8 +177,8 @@
       "name": "ai-schema.ts",
       "directory": "backend/db",
       "language": "typescript",
-      "module": "root-config",
-      "layer": "config",
+      "module": "backend/db",
+      "layer": "database",
       "lines": 63,
       "size_bytes": 3484,
       "hash": "fa30820c6661880b",
@@ -178,11 +195,25 @@
       "name": "drizzle.config.ts",
       "directory": "backend/db",
       "language": "typescript",
-      "module": "root-config",
-      "layer": "config",
+      "module": "backend/db",
+      "layer": "database",
       "lines": 30,
-      "size_bytes": 891,
-      "hash": "6589bfeb35a04903",
+      "size_bytes": 902,
+      "hash": "ef54bd6a48324fa9",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "backend/db/drizzle/meta/_journal.json",
+      "name": "_journal.json",
+      "directory": "backend/db/drizzle/meta",
+      "language": "json",
+      "module": "backend/db",
+      "layer": "database",
+      "lines": 1,
+      "size_bytes": 51,
+      "hash": "b52519952bdce9df",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -192,8 +223,8 @@
       "name": "index.ts",
       "directory": "backend/db",
       "language": "typescript",
-      "module": "root-config",
-      "layer": "barrel",
+      "module": "backend/db",
+      "layer": "database",
       "lines": 29,
       "size_bytes": 747,
       "hash": "ed7486b70466c6d4",
@@ -211,8 +242,8 @@
       "name": "schema.ts",
       "directory": "backend/db",
       "language": "typescript",
-      "module": "root-config",
-      "layer": "config",
+      "module": "backend/db",
+      "layer": "database",
       "lines": 108,
       "size_bytes": 5111,
       "hash": "3d531a3f50eb491e",
@@ -233,7 +264,7 @@
       "name": "firebase-admin.ts",
       "directory": "backend/lib",
       "language": "typescript",
-      "module": "root-config",
+      "module": "backend/lib",
       "layer": "config",
       "lines": 12,
       "size_bytes": 343,
@@ -249,7 +280,7 @@
       "name": "package.json",
       "directory": "backend",
       "language": "json",
-      "module": "root-config",
+      "module": "backend",
       "layer": "config",
       "lines": 22,
       "size_bytes": 631,
@@ -277,11 +308,151 @@
       "name": "CLAUDE.md",
       "directory": ".",
       "language": "markdown",
-      "module": "root-config",
-      "layer": "config",
+      "module": "ai-governance",
+      "layer": "documentation",
       "lines": 12,
       "size_bytes": 688,
       "hash": "7b5b7dac4838b260",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "database/ai/001_ai_schema.sql",
+      "name": "001_ai_schema.sql",
+      "directory": "database/ai",
+      "language": "sql",
+      "module": "database/ai",
+      "layer": "database-schema",
+      "lines": 334,
+      "size_bytes": 17651,
+      "hash": "9467482cbbfb4afa",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "database/ai/002_product_intelligence_schema.sql",
+      "name": "002_product_intelligence_schema.sql",
+      "directory": "database/ai",
+      "language": "sql",
+      "module": "database/ai",
+      "layer": "database-schema",
+      "lines": 254,
+      "size_bytes": 10614,
+      "hash": "a55849da2fc52283",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "database/ai/003_gateway_rag_persistence.sql",
+      "name": "003_gateway_rag_persistence.sql",
+      "directory": "database/ai",
+      "language": "sql",
+      "module": "database/ai",
+      "layer": "database-schema",
+      "lines": 43,
+      "size_bytes": 1908,
+      "hash": "d82d205f48459373",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "database/ai/migrations/env.py",
+      "name": "env.py",
+      "directory": "database/ai/migrations",
+      "language": "python",
+      "module": "database/ai",
+      "layer": "python-service",
+      "lines": 53,
+      "size_bytes": 1518,
+      "hash": "669f79cda7393650",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "database/ai/migrations/versions/0001_initial_ai_schema.py",
+      "name": "0001_initial_ai_schema.py",
+      "directory": "database/ai/migrations/versions",
+      "language": "python",
+      "module": "database/ai",
+      "layer": "python-service",
+      "lines": 54,
+      "size_bytes": 1450,
+      "hash": "a56ff1fc838e3f3c",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "database/ai/seeds/001_initial_ai_seed.sql",
+      "name": "001_initial_ai_seed.sql",
+      "directory": "database/ai/seeds",
+      "language": "sql",
+      "module": "database/ai",
+      "layer": "database-schema",
+      "lines": 36,
+      "size_bytes": 1578,
+      "hash": "6d13e669f80db35f",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "database/aisrp/001_aisrp_schema.sql",
+      "name": "001_aisrp_schema.sql",
+      "directory": "database/aisrp",
+      "language": "sql",
+      "module": "database/aisrp",
+      "layer": "database-schema",
+      "lines": 496,
+      "size_bytes": 22052,
+      "hash": "7590d9f06fa8d8c5",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "database/core/001_core_schema.sql",
+      "name": "001_core_schema.sql",
+      "directory": "database/core",
+      "language": "sql",
+      "module": "database/core",
+      "layer": "database-schema",
+      "lines": 480,
+      "size_bytes": 26466,
+      "hash": "d0eb0dcb54115917",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "database/core/002_outbox_bridge_hardening.sql",
+      "name": "002_outbox_bridge_hardening.sql",
+      "directory": "database/core",
+      "language": "sql",
+      "module": "database/core",
+      "layer": "database-schema",
+      "lines": 75,
+      "size_bytes": 3644,
+      "hash": "6a9af15a58e46489",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "database/core/003_consumer_deliveries.sql",
+      "name": "003_consumer_deliveries.sql",
+      "directory": "database/core",
+      "language": "sql",
+      "module": "database/core",
+      "layer": "database-schema",
+      "lines": 39,
+      "size_bytes": 1840,
+      "hash": "4b9ca97274e56e98",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -305,8 +476,8 @@
       "name": "0001-data-ownership-and-outbox-bridge.md",
       "directory": "docs/adr",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/adr",
+      "layer": "documentation",
       "lines": 16,
       "size_bytes": 2515,
       "hash": "58a00cfbd8426b0f",
@@ -319,8 +490,8 @@
       "name": "0002-atomic-stock-commands-and-reconciliation.md",
       "directory": "docs/adr",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/adr",
+      "layer": "documentation",
       "lines": 19,
       "size_bytes": 2125,
       "hash": "c91ec9694ccea97e",
@@ -333,8 +504,8 @@
       "name": "0003-financial-finalization-and-fx-lock.md",
       "directory": "docs/adr",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/adr",
+      "layer": "documentation",
       "lines": 15,
       "size_bytes": 1791,
       "hash": "b960455ecb3a552e",
@@ -347,8 +518,8 @@
       "name": "0004-rbac-environment-isolation-and-persistent-ai-gateway.md",
       "directory": "docs/adr",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/adr",
+      "layer": "documentation",
       "lines": 16,
       "size_bytes": 2079,
       "hash": "8c228a76a5e6ca4a",
@@ -361,8 +532,8 @@
       "name": "ADR-001-source-of-truth-phase-a-firestore.md",
       "directory": "docs/adr",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/adr",
+      "layer": "documentation",
       "lines": 20,
       "size_bytes": 1936,
       "hash": "ff7450d19f6f7892",
@@ -375,8 +546,8 @@
       "name": "ADR-002-canonical-rag-store.md",
       "directory": "docs/adr",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/adr",
+      "layer": "documentation",
       "lines": 19,
       "size_bytes": 1512,
       "hash": "4e7c5579a01f86ca",
@@ -389,8 +560,8 @@
       "name": "ADR-003-graph-engine-mode.md",
       "directory": "docs/adr",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/adr",
+      "layer": "documentation",
       "lines": 19,
       "size_bytes": 1252,
       "hash": "d60a2adebbb87321",
@@ -403,8 +574,8 @@
       "name": "ADR-004-security-membership-rbac.md",
       "directory": "docs/adr",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/adr",
+      "layer": "documentation",
       "lines": 19,
       "size_bytes": 1674,
       "hash": "8df24f307c45129b",
@@ -417,8 +588,8 @@
       "name": "ADR-005-rust-backend-consolidation.md",
       "directory": "docs/adr",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/adr",
+      "layer": "documentation",
       "lines": 20,
       "size_bytes": 2457,
       "hash": "5e69471c5eb16bad",
@@ -431,11 +602,11 @@
       "name": "README.md",
       "directory": "docs/adr",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
-      "lines": 16,
-      "size_bytes": 1721,
-      "hash": "bb81e59d2fe4178a",
+      "module": "docs/adr",
+      "layer": "documentation",
+      "lines": 25,
+      "size_bytes": 2590,
+      "hash": "4c1b155715990f0f",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -445,8 +616,8 @@
       "name": "DATA_OWNERSHIP_MATRIX.md",
       "directory": "docs/ai-bi",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/ai-bi",
+      "layer": "documentation",
       "lines": 88,
       "size_bytes": 10880,
       "hash": "ea5814a7c2191756",
@@ -459,8 +630,8 @@
       "name": "AI_CAMERA_OCR_WORKFLOW.md",
       "directory": "docs/aisrp",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/aisrp",
+      "layer": "documentation",
       "lines": 36,
       "size_bytes": 1744,
       "hash": "6d5c15ae555abc60",
@@ -473,11 +644,11 @@
       "name": "AISRP_ARCHITECTURE.md",
       "directory": "docs/aisrp",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/aisrp",
+      "layer": "documentation",
       "lines": 357,
-      "size_bytes": 31972,
-      "hash": "9c917ba46e34e7f2",
+      "size_bytes": 31929,
+      "hash": "d5357cff4c7dfb94",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -487,7 +658,7 @@
       "name": "catalog-snapshot.json",
       "directory": "docs/aisrp/catalog",
       "language": "json",
-      "module": "docs",
+      "module": "docs/aisrp",
       "layer": "config",
       "lines": 1,
       "size_bytes": 257579,
@@ -497,26 +668,12 @@
       "dependencies": []
     },
     {
-      "path": "docs/aisrp/PHASE0_AUDIT_REPORT.md",
-      "name": "PHASE0_AUDIT_REPORT.md",
-      "directory": "docs/aisrp",
-      "language": "markdown",
-      "module": "docs",
-      "layer": "config",
-      "lines": 271,
-      "size_bytes": 30220,
-      "hash": "6b54efea93af64e1",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
       "path": "docs/architecture/INVENTREE_ARCHITECTURE.md",
       "name": "INVENTREE_ARCHITECTURE.md",
       "directory": "docs/architecture",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/architecture",
+      "layer": "documentation",
       "lines": 70,
       "size_bytes": 9977,
       "hash": "48afb87eb311a337",
@@ -529,8 +686,8 @@
       "name": "MODULE_OWNERSHIP_AND_SIMPLIFICATION.md",
       "directory": "docs/architecture",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/architecture",
+      "layer": "documentation",
       "lines": 25,
       "size_bytes": 2444,
       "hash": "a35c1d624ee04d1e",
@@ -543,11 +700,11 @@
       "name": "PROJECT_STRUCTURE.md",
       "directory": "docs/architecture",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
-      "lines": 56,
-      "size_bytes": 4159,
-      "hash": "55230aa858148b09",
+      "module": "docs/architecture",
+      "layer": "documentation",
+      "lines": 60,
+      "size_bytes": 4699,
+      "hash": "5275b3cbb7bb773e",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -557,8 +714,8 @@
       "name": "FINANCIAL_DOCUMENTS_AND_CURRENCY.md",
       "directory": "docs/domain",
       "language": "markdown",
-      "module": "docs",
-      "layer": "business-logic",
+      "module": "docs/domain",
+      "layer": "documentation",
       "lines": 25,
       "size_bytes": 2151,
       "hash": "51dfb94935bab25c",
@@ -571,8 +728,8 @@
       "name": "STOCK_LIFECYCLE_AND_RECONCILIATION.md",
       "directory": "docs/domain",
       "language": "markdown",
-      "module": "docs",
-      "layer": "business-logic",
+      "module": "docs/domain",
+      "layer": "documentation",
       "lines": 37,
       "size_bytes": 2873,
       "hash": "22b3755166472dd9",
@@ -585,8 +742,8 @@
       "name": "API_CONTRACTS.md",
       "directory": "docs/product-intelligence",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/product-intelligence",
+      "layer": "documentation",
       "lines": 26,
       "size_bytes": 2246,
       "hash": "87c6693d5f2db098",
@@ -599,8 +756,8 @@
       "name": "ARCHITECTURAL_DECISIONS.md",
       "directory": "docs/product-intelligence",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/product-intelligence",
+      "layer": "documentation",
       "lines": 22,
       "size_bytes": 2414,
       "hash": "e87d6214261334f0",
@@ -613,8 +770,8 @@
       "name": "CLASSIFICATION_POLICIES.md",
       "directory": "docs/product-intelligence",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/product-intelligence",
+      "layer": "documentation",
       "lines": 19,
       "size_bytes": 1359,
       "hash": "f04fa733ab7fee2f",
@@ -627,8 +784,8 @@
       "name": "ENGINE_ARCHITECTURE.md",
       "directory": "docs/product-intelligence",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/product-intelligence",
+      "layer": "documentation",
       "lines": 26,
       "size_bytes": 2309,
       "hash": "f269bc31363f0477",
@@ -641,25 +798,11 @@
       "name": "EVALUATION_FRAMEWORK.md",
       "directory": "docs/product-intelligence",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/product-intelligence",
+      "layer": "documentation",
       "lines": 17,
       "size_bytes": 1961,
       "hash": "8b7809233bea4eea",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "docs/product-intelligence/IMPLEMENTATION_PROGRESS.md",
-      "name": "IMPLEMENTATION_PROGRESS.md",
-      "directory": "docs/product-intelligence",
-      "language": "markdown",
-      "module": "docs",
-      "layer": "config",
-      "lines": 13,
-      "size_bytes": 1217,
-      "hash": "55f842d9c38a1bd9",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -669,8 +812,8 @@
       "name": "KNOWLEDGE_GRAPH_MODEL.md",
       "directory": "docs/product-intelligence",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/product-intelligence",
+      "layer": "documentation",
       "lines": 24,
       "size_bytes": 1553,
       "hash": "df6131a9c2211fec",
@@ -683,8 +826,8 @@
       "name": "LEARNING_ARCHITECTURE.md",
       "directory": "docs/product-intelligence",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/product-intelligence",
+      "layer": "documentation",
       "lines": 18,
       "size_bytes": 1292,
       "hash": "b3c59db024a7b977",
@@ -697,8 +840,8 @@
       "name": "PRODUCT_DOMAIN_MODEL.md",
       "directory": "docs/product-intelligence",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/product-intelligence",
+      "layer": "documentation",
       "lines": 15,
       "size_bytes": 1430,
       "hash": "fe89e7952a813644",
@@ -711,8 +854,8 @@
       "name": "PRODUCT_INTELLIGENCE_OVERVIEW.md",
       "directory": "docs/product-intelligence",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/product-intelligence",
+      "layer": "documentation",
       "lines": 15,
       "size_bytes": 1479,
       "hash": "7793b84612afc3ac",
@@ -725,11 +868,25 @@
       "name": "TERMINOLOGY_MODEL.md",
       "directory": "docs/product-intelligence",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/product-intelligence",
+      "layer": "documentation",
       "lines": 11,
       "size_bytes": 1207,
       "hash": "225bb58f6e899abb",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/README.md",
+      "name": "README.md",
+      "directory": "docs",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "documentation",
+      "lines": 17,
+      "size_bytes": 2363,
+      "hash": "4d965f4c7a314f34",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -739,8 +896,8 @@
       "name": "PERFORMANCE_BASELINE.md",
       "directory": "docs/reports",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/reports",
+      "layer": "documentation",
       "lines": 33,
       "size_bytes": 2743,
       "hash": "1a2641d594cc11dd",
@@ -753,8 +910,8 @@
       "name": "QUALITY_SCORECARD_EVIDENCE.md",
       "directory": "docs/reports",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/reports",
+      "layer": "documentation",
       "lines": 45,
       "size_bytes": 6461,
       "hash": "25ff19f89b524b90",
@@ -767,8 +924,8 @@
       "name": "BACKUP_RESTORE_AND_RECONCILIATION_DRILL.md",
       "directory": "docs/runbooks",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/runbooks",
+      "layer": "documentation",
       "lines": 38,
       "size_bytes": 2205,
       "hash": "6e585c9c97dc3822",
@@ -781,25 +938,11 @@
       "name": "OUTBOX_DLQ_AND_GRAPH_RECOVERY.md",
       "directory": "docs/runbooks",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
-      "lines": 53,
-      "size_bytes": 2446,
-      "hash": "16b08e422d329f67",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "docs/runbooks/OUTBOX_DLQ_AND_RECOVERY.md",
-      "name": "OUTBOX_DLQ_AND_RECOVERY.md",
-      "directory": "docs/runbooks",
-      "language": "markdown",
-      "module": "docs",
-      "layer": "config",
-      "lines": 30,
-      "size_bytes": 2133,
-      "hash": "4994d6d43f865379",
+      "module": "docs/runbooks",
+      "layer": "documentation",
+      "lines": 60,
+      "size_bytes": 3304,
+      "hash": "ad60d8092de20cbb",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -809,11 +952,11 @@
       "name": "README.md",
       "directory": "docs/runbooks",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
-      "lines": 12,
-      "size_bytes": 1080,
-      "hash": "5a3d78fb3510bf49",
+      "module": "docs/runbooks",
+      "layer": "documentation",
+      "lines": 13,
+      "size_bytes": 1255,
+      "hash": "48911842bb42d5d5",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -823,8 +966,8 @@
       "name": "SECRETS_AND_DEPLOYMENT.md",
       "directory": "docs/runbooks",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/runbooks",
+      "layer": "documentation",
       "lines": 21,
       "size_bytes": 1495,
       "hash": "12f1792a1d7d837b",
@@ -837,8 +980,8 @@
       "name": "STAGING_SMOKE_AND_ROLLBACK.md",
       "directory": "docs/runbooks",
       "language": "markdown",
-      "module": "docs",
-      "layer": "config",
+      "module": "docs/runbooks",
+      "layer": "documentation",
       "lines": 42,
       "size_bytes": 2723,
       "hash": "46d5f1f298517fd4",
@@ -847,15 +990,29 @@
       "dependencies": []
     },
     {
-      "path": "drizzle/meta/_journal.json",
-      "name": "_journal.json",
-      "directory": "drizzle/meta",
-      "language": "json",
-      "module": "root-config",
-      "layer": "config",
-      "lines": 1,
-      "size_bytes": 51,
-      "hash": "b52519952bdce9df",
+      "path": "docs/security/README.md",
+      "name": "README.md",
+      "directory": "docs/security",
+      "language": "markdown",
+      "module": "docs/security",
+      "layer": "documentation",
+      "lines": 7,
+      "size_bytes": 543,
+      "hash": "23706ce384518bb7",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/security/SECURITY_SPEC.md",
+      "name": "SECURITY_SPEC.md",
+      "directory": "docs/security",
+      "language": "markdown",
+      "module": "docs/security",
+      "layer": "documentation",
+      "lines": 26,
+      "size_bytes": 3316,
+      "hash": "40a9d4518c6fadc2",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -935,8 +1092,8 @@
       "name": "GEMINI.md",
       "directory": ".",
       "language": "markdown",
-      "module": "root-config",
-      "layer": "config",
+      "module": "ai-governance",
+      "layer": "documentation",
       "lines": 12,
       "size_bytes": 711,
       "hash": "96075b340c256486",
@@ -945,15 +1102,29 @@
       "dependencies": []
     },
     {
-      "path": "metadata.json",
-      "name": "metadata.json",
-      "directory": ".",
-      "language": "json",
-      "module": "root-config",
-      "layer": "config",
-      "lines": 7,
-      "size_bytes": 292,
-      "hash": "a4eac73694b133c3",
+      "path": "infrastructure/postgres/ai-init.sql",
+      "name": "ai-init.sql",
+      "directory": "infrastructure/postgres",
+      "language": "sql",
+      "module": "infrastructure",
+      "layer": "database-schema",
+      "lines": 14,
+      "size_bytes": 403,
+      "hash": "f1336a1538c5d756",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "infrastructure/postgres/core-init.sql",
+      "name": "core-init.sql",
+      "directory": "infrastructure/postgres",
+      "language": "sql",
+      "module": "infrastructure",
+      "layer": "database-schema",
+      "lines": 13,
+      "size_bytes": 332,
+      "hash": "9b6c8aa08a74db40",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -978,10 +1149,10 @@
       "directory": ".",
       "language": "markdown",
       "module": "root-config",
-      "layer": "config",
-      "lines": 116,
-      "size_bytes": 6339,
-      "hash": "ae6c39f88c9365f9",
+      "layer": "documentation",
+      "lines": 117,
+      "size_bytes": 6603,
+      "hash": "93ebcceda2291a47",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -1006,7 +1177,7 @@
       "directory": "rust",
       "language": "markdown",
       "module": "rust-workspace",
-      "layer": "config",
+      "layer": "documentation",
       "lines": 17,
       "size_bytes": 1760,
       "hash": "bac3a4ba0008edc5",
@@ -1024,6 +1195,20 @@
       "lines": 20,
       "size_bytes": 438,
       "hash": "ed7367e793e676b8",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/ai-platform-api/Dockerfile",
+      "name": "Dockerfile",
+      "directory": "rust/crates/ai-platform-api",
+      "language": "dockerfile",
+      "module": "rust/ai-platform-api",
+      "layer": "container",
+      "lines": 14,
+      "size_bytes": 448,
+      "hash": "87f07bd91f206c46",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -1692,6 +1877,20 @@
       "dependencies": []
     },
     {
+      "path": "rust/crates/event-worker/Dockerfile",
+      "name": "Dockerfile",
+      "directory": "rust/crates/event-worker",
+      "language": "dockerfile",
+      "module": "rust/event-worker",
+      "layer": "container",
+      "lines": 13,
+      "size_bytes": 360,
+      "hash": "c333fdd818ad1f19",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
       "path": "rust/crates/event-worker/src/envelope_types.rs",
       "name": "envelope_types.rs",
       "directory": "rust/crates/event-worker/src",
@@ -1879,6 +2078,20 @@
       "lines": 20,
       "size_bytes": 411,
       "hash": "a4a8b35c05cfc775",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "rust/crates/graph-service/Dockerfile",
+      "name": "Dockerfile",
+      "directory": "rust/crates/graph-service",
+      "language": "dockerfile",
+      "module": "rust/graph-service",
+      "layer": "container",
+      "lines": 14,
+      "size_bytes": 438,
+      "hash": "aa40fed71747242d",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -2497,13 +2710,13 @@
       "language": "rust",
       "module": "rust/siparis-cli",
       "layer": "rust-cli",
-      "lines": 153,
-      "size_bytes": 4480,
-      "hash": "2c69adbe7b949c43",
+      "lines": 187,
+      "size_bytes": 4896,
+      "hash": "4db828754cc5f4e1",
       "exports": [
         "run"
       ],
-      "symbol_count": 7,
+      "symbol_count": 8,
       "dependencies": []
     },
     {
@@ -2527,15 +2740,34 @@
       "dependencies": []
     },
     {
+      "path": "rust/crates/siparis-cli/src/index_query_tree.rs",
+      "name": "index_query_tree.rs",
+      "directory": "rust/crates/siparis-cli/src",
+      "language": "rust",
+      "module": "rust/siparis-cli",
+      "layer": "rust-cli",
+      "lines": 167,
+      "size_bytes": 4918,
+      "hash": "ab18dea1ca8c1824",
+      "exports": [
+        "query_tree",
+        "query_docs",
+        "query_graph",
+        "query_ai_context"
+      ],
+      "symbol_count": 4,
+      "dependencies": []
+    },
+    {
       "path": "rust/crates/siparis-cli/src/index_query.rs",
       "name": "index_query.rs",
       "directory": "rust/crates/siparis-cli/src",
       "language": "rust",
       "module": "rust/siparis-cli",
       "layer": "rust-cli",
-      "lines": 179,
-      "size_bytes": 5138,
-      "hash": "8adea05350adc59c",
+      "lines": 184,
+      "size_bytes": 5433,
+      "hash": "7b0d91d6df7f1086",
       "exports": [
         "load_index",
         "matches_term",
@@ -2575,9 +2807,9 @@
       "language": "rust",
       "module": "rust/siparis-cli",
       "layer": "rust-cli",
-      "lines": 54,
-      "size_bytes": 1482,
-      "hash": "f3a458c6e83a6eb9",
+      "lines": 55,
+      "size_bytes": 1531,
+      "hash": "6022b0d938d74b38",
       "exports": [],
       "symbol_count": 2,
       "dependencies": [
@@ -2587,6 +2819,7 @@
         "rust/crates/siparis-cli/src/index_check.rs",
         "rust/crates/siparis-cli/src/index_query.rs",
         "rust/crates/siparis-cli/src/index_query_catalog.rs",
+        "rust/crates/siparis-cli/src/index_query_tree.rs",
         "rust/crates/siparis-cli/src/json_mini.rs",
         "rust/crates/siparis-cli/src/sha256.rs",
         "rust/crates/siparis-cli/src/tests.rs"
@@ -3171,9 +3404,9 @@
       "language": "javascript",
       "module": "tooling",
       "layer": "infrastructure",
-      "lines": 123,
-      "size_bytes": 3887,
-      "hash": "bcb38e630ac6e708",
+      "lines": 153,
+      "size_bytes": 5358,
+      "hash": "b0c6ccb5fe3aa503",
       "exports": [
         "INDEXER_VERSION",
         "SCHEMA_VERSION",
@@ -3229,9 +3462,9 @@
       "language": "javascript",
       "module": "tooling",
       "layer": "infrastructure",
-      "lines": 446,
-      "size_bytes": 16935,
-      "hash": "8940e8e7662b6ec6",
+      "lines": 449,
+      "size_bytes": 17228,
+      "hash": "166725970b6b6a17",
       "exports": [],
       "symbol_count": 7,
       "dependencies": [
@@ -3240,6 +3473,7 @@
         "scripts/indexer/graph-generator.mjs",
         "scripts/indexer/other-parsers.mjs",
         "scripts/indexer/rust-parser.mjs",
+        "scripts/indexer/tree-graph-generator.mjs",
         "scripts/indexer/ts-parser.mjs"
       ]
     },
@@ -3267,9 +3501,9 @@
       "language": "javascript",
       "module": "tooling",
       "layer": "infrastructure",
-      "lines": 99,
-      "size_bytes": 5168,
-      "hash": "3f853dae2ac148f2",
+      "lines": 123,
+      "size_bytes": 7059,
+      "hash": "cdd17e9ac8434c3a",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -3302,6 +3536,22 @@
       "hash": "763c632b11c2d9e6",
       "exports": [],
       "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "scripts/indexer/tree-graph-generator.mjs",
+      "name": "tree-graph-generator.mjs",
+      "directory": "scripts/indexer",
+      "language": "javascript",
+      "module": "tooling",
+      "layer": "infrastructure",
+      "lines": 281,
+      "size_bytes": 10701,
+      "hash": "d45a22c7fc3e96f1",
+      "exports": [
+        "generateTreeIndexAndGraph"
+      ],
+      "symbol_count": 5,
       "dependencies": []
     },
     {
@@ -3391,15 +3641,785 @@
       "dependencies": []
     },
     {
-      "path": "security_spec.md",
-      "name": "security_spec.md",
-      "directory": ".",
-      "language": "markdown",
-      "module": "root-config",
-      "layer": "config",
-      "lines": 26,
-      "size_bytes": 3316,
-      "hash": "40a9d4518c6fadc2",
+      "path": "services/ai-service/agents/__init__.py",
+      "name": "__init__.py",
+      "directory": "services/ai-service/agents",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 2,
+      "size_bytes": 33,
+      "hash": "c70267f93006b5bc",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/agents/bi_agent.py",
+      "name": "bi_agent.py",
+      "directory": "services/ai-service/agents",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 88,
+      "size_bytes": 3763,
+      "hash": "cc8c0c8373272290",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/analytics/__init__.py",
+      "name": "__init__.py",
+      "directory": "services/ai-service/analytics",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 4,
+      "size_bytes": 200,
+      "hash": "7f8a45c7d31c922a",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/analytics/report_engine.py",
+      "name": "report_engine.py",
+      "directory": "services/ai-service/analytics",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 57,
+      "size_bytes": 2543,
+      "hash": "7a11c6ad9adabb6b",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/api/__init__.py",
+      "name": "__init__.py",
+      "directory": "services/ai-service/api",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 2,
+      "size_bytes": 33,
+      "hash": "75701339492ba1ae",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/api/auth.py",
+      "name": "auth.py",
+      "directory": "services/ai-service/api",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 111,
+      "size_bytes": 5105,
+      "hash": "aea3b889ae9fa25d",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/api/main.py",
+      "name": "main.py",
+      "directory": "services/ai-service/api",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 77,
+      "size_bytes": 3715,
+      "hash": "9e8e05303f4b72aa",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/api/permissions.py",
+      "name": "permissions.py",
+      "directory": "services/ai-service/api",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 40,
+      "size_bytes": 1695,
+      "hash": "8465872998e4312c",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/api/routes_gateway_rag.py",
+      "name": "routes_gateway_rag.py",
+      "directory": "services/ai-service/api",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 82,
+      "size_bytes": 4237,
+      "hash": "0754752fb32dabb5",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/api/routes_ops.py",
+      "name": "routes_ops.py",
+      "directory": "services/ai-service/api",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 91,
+      "size_bytes": 4333,
+      "hash": "f3d21a256292cca9",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/api/schemas.py",
+      "name": "schemas.py",
+      "directory": "services/ai-service/api",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 77,
+      "size_bytes": 2077,
+      "hash": "1b611e8544e9c7c3",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/config.py",
+      "name": "config.py",
+      "directory": "services/ai-service",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 46,
+      "size_bytes": 1702,
+      "hash": "03b941ca1de42e83",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/Dockerfile",
+      "name": "Dockerfile",
+      "directory": "services/ai-service",
+      "language": "dockerfile",
+      "module": "services/ai-service",
+      "layer": "container",
+      "lines": 23,
+      "size_bytes": 575,
+      "hash": "544867ac543738cc",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/evaluation/__init__.py",
+      "name": "__init__.py",
+      "directory": "services/ai-service/evaluation",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 4,
+      "size_bytes": 63,
+      "hash": "6eafbc1df847b427",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/evaluation/eval_harness.py",
+      "name": "eval_harness.py",
+      "directory": "services/ai-service/evaluation",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 128,
+      "size_bytes": 6862,
+      "hash": "8b8eab4baff9e18e",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/gateway/__init__.py",
+      "name": "__init__.py",
+      "directory": "services/ai-service/gateway",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 2,
+      "size_bytes": 38,
+      "hash": "c182d63f437f7081",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/gateway/action_gateway.py",
+      "name": "action_gateway.py",
+      "directory": "services/ai-service/gateway",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 148,
+      "size_bytes": 9044,
+      "hash": "a055fcf215f5cfde",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/gateway/catalog.py",
+      "name": "catalog.py",
+      "directory": "services/ai-service/gateway",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 68,
+      "size_bytes": 3179,
+      "hash": "b88cacd70013848b",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/gateway/persistence_pg.py",
+      "name": "persistence_pg.py",
+      "directory": "services/ai-service/gateway",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 76,
+      "size_bytes": 5063,
+      "hash": "232456785ae0e20d",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/gateway/persistence_sqlite.py",
+      "name": "persistence_sqlite.py",
+      "directory": "services/ai-service/gateway",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 109,
+      "size_bytes": 6542,
+      "hash": "cd700300d85f7f8c",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/gateway/persistence.py",
+      "name": "persistence.py",
+      "directory": "services/ai-service/gateway",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 39,
+      "size_bytes": 1839,
+      "hash": "f05c6a18f123534e",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/learning/__init__.py",
+      "name": "__init__.py",
+      "directory": "services/ai-service/learning",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 4,
+      "size_bytes": 74,
+      "hash": "703efc020e91079b",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/learning/learning_engine.py",
+      "name": "learning_engine.py",
+      "directory": "services/ai-service/learning",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 108,
+      "size_bytes": 4420,
+      "hash": "2bf6c5894e04f22a",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/models/__init__.py",
+      "name": "__init__.py",
+      "directory": "services/ai-service/models",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 2,
+      "size_bytes": 32,
+      "hash": "47a5337fb79ab52b",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/models/provider.py",
+      "name": "provider.py",
+      "directory": "services/ai-service/models",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 85,
+      "size_bytes": 2757,
+      "hash": "d1ab051cd7f42d26",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/rag/__init__.py",
+      "name": "__init__.py",
+      "directory": "services/ai-service/rag",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 2,
+      "size_bytes": 54,
+      "hash": "cf1cb3776ef3625a",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/rag/chunker.py",
+      "name": "chunker.py",
+      "directory": "services/ai-service/rag",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 77,
+      "size_bytes": 3221,
+      "hash": "64e0dab5dce353cf",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/rag/document_engine.py",
+      "name": "document_engine.py",
+      "directory": "services/ai-service/rag",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 121,
+      "size_bytes": 6054,
+      "hash": "1d54fcc51ac78c9a",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/tests/test_gateway_rag_d2.py",
+      "name": "test_gateway_rag_d2.py",
+      "directory": "services/ai-service/tests",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "test",
+      "lines": 215,
+      "size_bytes": 10171,
+      "hash": "96651640b3c559d6",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/tests/test_security_and_gateway_remediation.py",
+      "name": "test_security_and_gateway_remediation.py",
+      "directory": "services/ai-service/tests",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "test",
+      "lines": 147,
+      "size_bytes": 7286,
+      "hash": "9226dae282e96006",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/tools/__init__.py",
+      "name": "__init__.py",
+      "directory": "services/ai-service/tools",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 2,
+      "size_bytes": 30,
+      "hash": "bdca2de89d7b4f83",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/tools/business_tools.py",
+      "name": "business_tools.py",
+      "directory": "services/ai-service/tools",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 124,
+      "size_bytes": 5263,
+      "hash": "cb8d8b6f92c20b64",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/event-worker/config.py",
+      "name": "config.py",
+      "directory": "services/event-worker",
+      "language": "python",
+      "module": "services/event-worker",
+      "layer": "python-service",
+      "lines": 20,
+      "size_bytes": 733,
+      "hash": "7ffadacf72e763b7",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/event-worker/db_ops.py",
+      "name": "db_ops.py",
+      "directory": "services/event-worker",
+      "language": "python",
+      "module": "services/event-worker",
+      "layer": "python-service",
+      "lines": 83,
+      "size_bytes": 3056,
+      "hash": "1b6f35666baf482f",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/event-worker/Dockerfile",
+      "name": "Dockerfile",
+      "directory": "services/event-worker",
+      "language": "dockerfile",
+      "module": "services/event-worker",
+      "layer": "container",
+      "lines": 18,
+      "size_bytes": 321,
+      "hash": "6fa729232f9d9ca7",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/event-worker/handlers/__init__.py",
+      "name": "__init__.py",
+      "directory": "services/event-worker/handlers",
+      "language": "python",
+      "module": "services/event-worker",
+      "layer": "python-service",
+      "lines": 2,
+      "size_bytes": 43,
+      "hash": "fe646558a5cee84c",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/event-worker/handlers/envelope.py",
+      "name": "envelope.py",
+      "directory": "services/event-worker/handlers",
+      "language": "python",
+      "module": "services/event-worker",
+      "layer": "python-service",
+      "lines": 156,
+      "size_bytes": 5986,
+      "hash": "ed1e1da0028fefce",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/event-worker/handlers/event_router.py",
+      "name": "event_router.py",
+      "directory": "services/event-worker/handlers",
+      "language": "python",
+      "module": "services/event-worker",
+      "layer": "python-service",
+      "lines": 171,
+      "size_bytes": 9192,
+      "hash": "eb4f380d3bb0ef22",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/event-worker/handlers/firestore_bridge.py",
+      "name": "firestore_bridge.py",
+      "directory": "services/event-worker/handlers",
+      "language": "python",
+      "module": "services/event-worker",
+      "layer": "python-service",
+      "lines": 137,
+      "size_bytes": 7549,
+      "hash": "ef4f0f5c3317ccf0",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/event-worker/handlers/firestore_relay.py",
+      "name": "firestore_relay.py",
+      "directory": "services/event-worker/handlers",
+      "language": "python",
+      "module": "services/event-worker",
+      "layer": "python-service",
+      "lines": 108,
+      "size_bytes": 4111,
+      "hash": "b06f96679969b61e",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/event-worker/handlers/retry_policy.py",
+      "name": "retry_policy.py",
+      "directory": "services/event-worker/handlers",
+      "language": "python",
+      "module": "services/event-worker",
+      "layer": "python-service",
+      "lines": 60,
+      "size_bytes": 1860,
+      "hash": "35d521825e453913",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/event-worker/handlers/stock_transition.py",
+      "name": "stock_transition.py",
+      "directory": "services/event-worker/handlers",
+      "language": "python",
+      "module": "services/event-worker",
+      "layer": "python-service",
+      "lines": 83,
+      "size_bytes": 3500,
+      "hash": "3d9f24bf1db043e2",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/event-worker/tests/fake_pg_helpers.py",
+      "name": "fake_pg_helpers.py",
+      "directory": "services/event-worker/tests",
+      "language": "python",
+      "module": "services/event-worker",
+      "layer": "test",
+      "lines": 107,
+      "size_bytes": 4553,
+      "hash": "b9482cf9c2f7802b",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/event-worker/tests/test_firestore_relay.py",
+      "name": "test_firestore_relay.py",
+      "directory": "services/event-worker/tests",
+      "language": "python",
+      "module": "services/event-worker",
+      "layer": "test",
+      "lines": 94,
+      "size_bytes": 2997,
+      "hash": "2fb41d0cdddce1be",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/event-worker/tests/test_outbox_bridge_and_graph.py",
+      "name": "test_outbox_bridge_and_graph.py",
+      "directory": "services/event-worker/tests",
+      "language": "python",
+      "module": "services/event-worker",
+      "layer": "test",
+      "lines": 192,
+      "size_bytes": 10473,
+      "hash": "0e5c2c2b4ec6904b",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/event-worker/worker.py",
+      "name": "worker.py",
+      "directory": "services/event-worker",
+      "language": "python",
+      "module": "services/event-worker",
+      "layer": "python-service",
+      "lines": 109,
+      "size_bytes": 5528,
+      "hash": "c3cc602793f476cd",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/graph-service/api/__init__.py",
+      "name": "__init__.py",
+      "directory": "services/graph-service/api",
+      "language": "python",
+      "module": "services/graph-service",
+      "layer": "python-service",
+      "lines": 2,
+      "size_bytes": 32,
+      "hash": "4ccf5642cf824b31",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/graph-service/api/main.py",
+      "name": "main.py",
+      "directory": "services/graph-service/api",
+      "language": "python",
+      "module": "services/graph-service",
+      "layer": "python-service",
+      "lines": 87,
+      "size_bytes": 2702,
+      "hash": "85465e2a322999a8",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/graph-service/config.py",
+      "name": "config.py",
+      "directory": "services/graph-service",
+      "language": "python",
+      "module": "services/graph-service",
+      "layer": "python-service",
+      "lines": 15,
+      "size_bytes": 489,
+      "hash": "3a7aff81a0a6379d",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/graph-service/Dockerfile",
+      "name": "Dockerfile",
+      "directory": "services/graph-service",
+      "language": "dockerfile",
+      "module": "services/graph-service",
+      "layer": "container",
+      "lines": 24,
+      "size_bytes": 652,
+      "hash": "2c1d11a90060bc70",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/graph-service/engine/__init__.py",
+      "name": "__init__.py",
+      "directory": "services/graph-service/engine",
+      "language": "python",
+      "module": "services/graph-service",
+      "layer": "python-service",
+      "lines": 2,
+      "size_bytes": 51,
+      "hash": "703f13c892cb020f",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/graph-service/engine/ladybug_store.py",
+      "name": "ladybug_store.py",
+      "directory": "services/graph-service/engine",
+      "language": "python",
+      "module": "services/graph-service",
+      "layer": "python-service",
+      "lines": 145,
+      "size_bytes": 8632,
+      "hash": "dffa1bd87a92981d",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/graph-service/engine/snapshot_io.py",
+      "name": "snapshot_io.py",
+      "directory": "services/graph-service/engine",
+      "language": "python",
+      "module": "services/graph-service",
+      "layer": "python-service",
+      "lines": 105,
+      "size_bytes": 3807,
+      "hash": "27acb63da3fc0a15",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/graph-service/schema/__init__.py",
+      "name": "__init__.py",
+      "directory": "services/graph-service/schema",
+      "language": "python",
+      "module": "services/graph-service",
+      "layer": "python-service",
+      "lines": 2,
+      "size_bytes": 50,
+      "hash": "a6ab57fc4ef0ce03",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/graph-service/schema/cypher_schema.py",
+      "name": "cypher_schema.py",
+      "directory": "services/graph-service/schema",
+      "language": "python",
+      "module": "services/graph-service",
+      "layer": "python-service",
+      "lines": 103,
+      "size_bytes": 2944,
+      "hash": "b070b6ed11b5c740",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/graph-service/tests/test_snapshot_and_health.py",
+      "name": "test_snapshot_and_health.py",
+      "directory": "services/graph-service/tests",
+      "language": "python",
+      "module": "services/graph-service",
+      "layer": "test",
+      "lines": 49,
+      "size_bytes": 2069,
+      "hash": "d9bb901a5f67a9e6",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -3473,7 +4493,7 @@
       "directory": "src/app/core",
       "language": "markdown",
       "module": "core/AGENTS.md",
-      "layer": "config",
+      "layer": "documentation",
       "lines": 11,
       "size_bytes": 584,
       "hash": "20e5d736bbd7572e",
@@ -8345,9 +9365,9 @@
       "language": "typescript",
       "module": "features/ai-assistant",
       "layer": "utility",
-      "lines": 132,
-      "size_bytes": 7063,
-      "hash": "062f00dfbd06da39",
+      "lines": 140,
+      "size_bytes": 7474,
+      "hash": "817dd927751ac733",
       "exports": [
         "analyzeFasonOperations",
         "analyzeQuotations",
@@ -8387,9 +9407,9 @@
       "language": "typescript",
       "module": "features/ai-assistant",
       "layer": "utility",
-      "lines": 81,
-      "size_bytes": 2711,
-      "hash": "dd477158cf5b6e83",
+      "lines": 86,
+      "size_bytes": 3100,
+      "hash": "31d5aecc8c0567a0",
       "exports": [
         "BiQueryIntent",
         "LiveBusinessSnapshot",
@@ -8697,6 +9717,49 @@
       ]
     },
     {
+      "path": "src/app/features/ai-assistant/engines/repo-tree-knowledge.spec.ts",
+      "name": "repo-tree-knowledge.spec.ts",
+      "directory": "src/app/features/ai-assistant/engines",
+      "language": "typescript",
+      "module": "features/ai-assistant",
+      "layer": "test",
+      "lines": 89,
+      "size_bytes": 4958,
+      "hash": "00afaa838f1c55a2",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/features/ai-assistant/engines/ai-intent-router.utils.ts",
+        "src/app/features/ai-assistant/engines/repo-tree-knowledge.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/ai-assistant/engines/repo-tree-knowledge.utils.ts",
+      "name": "repo-tree-knowledge.utils.ts",
+      "directory": "src/app/features/ai-assistant/engines",
+      "language": "typescript",
+      "module": "features/ai-assistant",
+      "layer": "utility",
+      "lines": 139,
+      "size_bytes": 7243,
+      "hash": "937408f80bcef5c6",
+      "exports": [
+        "RepoTreeIndexBundle",
+        "RepoTreeQueryResult",
+        "foldTr",
+        "resetRepoTreeIndexCache",
+        "loadRepoTreeIndex",
+        "queryRepoTreeIndex",
+        "formatRepoTreeAnswer",
+        "runRepoTreeBiAnalysis"
+      ],
+      "symbol_count": 10,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/features/ai-assistant/engines/ai-bi-analyzers.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/features/ai-assistant/engines/wave1-data-safety.spec.ts",
       "name": "wave1-data-safety.spec.ts",
       "directory": "src/app/features/ai-assistant/engines",
@@ -8746,9 +9809,9 @@
       "language": "typescript",
       "module": "features/ai-assistant",
       "layer": "service",
-      "lines": 185,
-      "size_bytes": 11166,
-      "hash": "1c4978e40c49f645",
+      "lines": 189,
+      "size_bytes": 11392,
+      "hash": "b9c970a9ef6d2fc5",
       "exports": [
         "AiAssistantService"
       ],
@@ -8764,6 +9827,7 @@
         "src/app/features/ai-assistant/engines/ai-session-storage.utils.ts",
         "src/app/features/ai-assistant/engines/ai-sse-client.utils.ts",
         "src/app/features/ai-assistant/engines/gateway-rag-storage.utils.ts",
+        "src/app/features/ai-assistant/engines/repo-tree-knowledge.utils.ts",
         "src/app/features/ai-assistant/services/ai-gateway-rag.service.ts",
         "src/app/features/ai-assistant/services/ai-analytics-learning.service.ts"
       ]
@@ -11141,7 +12205,7 @@
       "directory": "src/app/features/inventory",
       "language": "markdown",
       "module": "features/inventory",
-      "layer": "config",
+      "layer": "documentation",
       "lines": 12,
       "size_bytes": 1676,
       "hash": "85854af67ad72357",
@@ -20116,6 +21180,20 @@
       ]
     },
     {
+      "path": "src/manifest.webmanifest",
+      "name": "manifest.webmanifest",
+      "directory": "src",
+      "language": "json",
+      "module": "app-entry",
+      "layer": "config",
+      "lines": 22,
+      "size_bytes": 536,
+      "hash": "4df4821c52e0acc1",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
       "path": "src/styles.css",
       "name": "styles.css",
       "directory": "src",
@@ -20200,20 +21278,12 @@
       "reason": "excluded-directory"
     },
     {
-      "path": "favicon.ico",
-      "reason": "binary-asset"
-    },
-    {
       "path": "firebase-applet-config.json",
       "reason": "sensitive-security-policy"
     },
     {
       "path": "node_modules/",
       "reason": "excluded-directory"
-    },
-    {
-      "path": "public/favicon.ico",
-      "reason": "binary-asset"
     },
     {
       "path": "services/ai-service/__pycache__/",
@@ -20292,6 +21362,10 @@
       "reason": "excluded-directory"
     },
     {
+      "path": "src/assets/ai/repo-tree-index.json",
+      "reason": "excluded-file"
+    },
+    {
       "path": "src/assets/icons/icon-192.svg",
       "reason": "binary-asset"
     },
@@ -20310,10 +21384,6 @@
   ],
   "unindexed": [
     {
-      "path": ".cursor/rules/ai-governance.mdc",
-      "reason": "unsupported-extension:.mdc"
-    },
-    {
       "path": ".gitignore",
       "reason": "unsupported-extension:none"
     },
@@ -20326,320 +21396,36 @@
       "reason": "unsupported-extension:.lock"
     },
     {
-      "path": "database/ai/001_ai_schema.sql",
-      "reason": "unsupported-extension:.sql"
-    },
-    {
-      "path": "database/ai/002_product_intelligence_schema.sql",
-      "reason": "unsupported-extension:.sql"
-    },
-    {
-      "path": "database/ai/003_gateway_rag_persistence.sql",
-      "reason": "unsupported-extension:.sql"
-    },
-    {
       "path": "database/ai/alembic.ini",
       "reason": "unsupported-extension:.ini"
-    },
-    {
-      "path": "database/ai/migrations/env.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "database/ai/migrations/versions/0001_initial_ai_schema.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "database/ai/seeds/001_initial_ai_seed.sql",
-      "reason": "unsupported-extension:.sql"
-    },
-    {
-      "path": "database/core/001_core_schema.sql",
-      "reason": "unsupported-extension:.sql"
-    },
-    {
-      "path": "database/core/002_outbox_bridge_hardening.sql",
-      "reason": "unsupported-extension:.sql"
-    },
-    {
-      "path": "database/core/003_consumer_deliveries.sql",
-      "reason": "unsupported-extension:.sql"
     },
     {
       "path": "infrastructure/ollama/Modelfile.qwen4b",
       "reason": "unsupported-extension:.qwen4b"
     },
     {
-      "path": "infrastructure/postgres/ai-init.sql",
-      "reason": "unsupported-extension:.sql"
-    },
-    {
-      "path": "infrastructure/postgres/core-init.sql",
-      "reason": "unsupported-extension:.sql"
-    },
-    {
-      "path": "migrations/20261214_001_aisrp_schema.sql",
-      "reason": "unsupported-extension:.sql"
-    },
-    {
-      "path": "rust/crates/ai-platform-api/Dockerfile",
-      "reason": "unsupported-extension:none"
-    },
-    {
-      "path": "rust/crates/event-worker/Dockerfile",
-      "reason": "unsupported-extension:none"
-    },
-    {
-      "path": "rust/crates/graph-service/Dockerfile",
-      "reason": "unsupported-extension:none"
-    },
-    {
       "path": "services/ai-service/.dockerignore",
       "reason": "unsupported-extension:none"
-    },
-    {
-      "path": "services/ai-service/Dockerfile",
-      "reason": "unsupported-extension:none"
-    },
-    {
-      "path": "services/ai-service/agents/__init__.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/agents/bi_agent.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/analytics/__init__.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/analytics/report_engine.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/api/__init__.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/api/auth.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/api/main.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/api/permissions.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/api/routes_gateway_rag.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/api/routes_ops.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/api/schemas.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/config.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/evaluation/__init__.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/evaluation/eval_harness.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/gateway/__init__.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/gateway/action_gateway.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/gateway/catalog.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/gateway/persistence.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/gateway/persistence_pg.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/gateway/persistence_sqlite.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/learning/__init__.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/learning/learning_engine.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/models/__init__.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/models/provider.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/rag/__init__.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/rag/chunker.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/rag/document_engine.py",
-      "reason": "unsupported-extension:.py"
     },
     {
       "path": "services/ai-service/requirements.txt",
       "reason": "unsupported-extension:.txt"
     },
     {
-      "path": "services/ai-service/tests/test_gateway_rag_d2.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/tests/test_security_and_gateway_remediation.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/tools/__init__.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/ai-service/tools/business_tools.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
       "path": "services/event-worker/.dockerignore",
       "reason": "unsupported-extension:none"
-    },
-    {
-      "path": "services/event-worker/Dockerfile",
-      "reason": "unsupported-extension:none"
-    },
-    {
-      "path": "services/event-worker/config.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/event-worker/db_ops.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/event-worker/handlers/__init__.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/event-worker/handlers/envelope.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/event-worker/handlers/event_router.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/event-worker/handlers/firestore_bridge.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/event-worker/handlers/firestore_relay.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/event-worker/handlers/retry_policy.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/event-worker/handlers/stock_transition.py",
-      "reason": "unsupported-extension:.py"
     },
     {
       "path": "services/event-worker/requirements.txt",
       "reason": "unsupported-extension:.txt"
     },
     {
-      "path": "services/event-worker/tests/fake_pg_helpers.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/event-worker/tests/test_firestore_relay.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/event-worker/tests/test_outbox_bridge_and_graph.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/event-worker/worker.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
       "path": "services/graph-service/.dockerignore",
       "reason": "unsupported-extension:none"
     },
     {
-      "path": "services/graph-service/Dockerfile",
-      "reason": "unsupported-extension:none"
-    },
-    {
-      "path": "services/graph-service/api/__init__.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/graph-service/api/main.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/graph-service/config.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/graph-service/engine/__init__.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/graph-service/engine/ladybug_store.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/graph-service/engine/snapshot_io.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
       "path": "services/graph-service/requirements.txt",
       "reason": "unsupported-extension:.txt"
-    },
-    {
-      "path": "services/graph-service/schema/__init__.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/graph-service/schema/cypher_schema.py",
-      "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "services/graph-service/tests/test_snapshot_and_health.py",
-      "reason": "unsupported-extension:.py"
     },
     {
       "path": "src/assets/catalog/Stok_Kategorili_Liste_f2843d45.csv",
@@ -20648,10 +21434,6 @@
     {
       "path": "src/llms.txt",
       "reason": "unsupported-extension:.txt"
-    },
-    {
-      "path": "src/manifest.webmanifest",
-      "reason": "unsupported-extension:.webmanifest"
     },
     {
       "path": "src/robots.txt",

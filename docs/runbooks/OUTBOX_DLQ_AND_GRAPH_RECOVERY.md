@@ -50,3 +50,10 @@
 
 ## 5. Çekirdek ERP Etkisi
 Bu runbook boyunca çekirdek Firestore ERP işlemleri (`ReceiveStock`, stok yaşam döngüsü, sipariş ve cari) kesintisiz çalışmaya devam eder; AI/graf kesintisi çekirdek yazma yolunu bloklamaz.
+
+## 6. Teslimat Sahipliği (ADR-001) & Yedek/RPO/RTO Hedefleri
+- **Core SoT:** Cloud Firestore (`integrationOutbox`).
+- **Relay:** `services/event-worker/handlers/firestore_relay.py` (`--relay-firestore` veya `FIRESTORE_RELAY_ENABLED=true`).
+- **Delivery Worker:** `services/event-worker/worker.py` (`FOR UPDATE SKIP LOCKED`, `consumer_deliveries`, monotonik stok projeksiyonu, `ai_audit_logs`).
+- **Tarayıcı UI (`AiGraphOutboxService`):** Varsayılan salt-okunur (`browserDeliveryEnabled = false`); uzak API hatalarında asla `PUBLISHED` yazmaz.
+- **Yedekleme Hedefleri:** Firestore otomatik GCS dışa aktarım (**RPO ≤ 15 dk, RTO ≤ 60 dk**); PostgreSQL (`siparis_core`, `siparis_ai`) için izole `pg_dump --format=custom` + geri yükleme tatbikatı; graf projeksiyonu `POST /api/graph/rebuild` ile her an çekirdek olaylardan yeniden üretilebilir.

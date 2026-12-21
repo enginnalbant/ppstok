@@ -15,7 +15,7 @@ if (!password) throw new Error('SQL_ADMIN_PASSWORD must be set in environment va
 
 export default defineConfig({
   schema: './backend/db/schema.ts',
-  out: './drizzle',
+  out: './backend/db/drizzle',
   dialect: 'postgresql',
   schemaFilter: ['public'],
   dbCredentials: {

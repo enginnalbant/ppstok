@@ -14,6 +14,7 @@ export type BiQueryIntent =
   | 'cari_balance'
   | 'fason_status'
   | 'quotes_compare'
+  | 'repo_architecture'
   | 'executive_overview';
 
 export interface LiveBusinessSnapshot {
@@ -32,11 +33,15 @@ export const QUICK_OPERATIONAL_PROMPTS: readonly string[] = [
   'Cari hesap bakiyelerini borç/alacak dağılımıyla grafikle göster',
   'Fason işlerin son durumunu ve fasoncudaki bekleyen adetleri raporla',
   'Tedarikçi tekliflerini 3’lü karşılaştırma ile incele',
+  'Proje klasör ağacını, doküman haritasını ve servis ilişkilerini göster',
   'Genel işletme özetini ve acil operasyonel aksiyonları çıkar'
 ] as const;
 
 export function classifyBusinessIntent(rawQuery: string): BiQueryIntent {
   const q = rawQuery.toLocaleLowerCase('tr-TR');
+  if (/(klasör|dizin|dosya ağac|dosya yapıs|hangi dosya|mimari.*(graf|graph|harita)|doküman harita|dokümantasyon|\breadme\b|\badr\b|runbook|rust crate|python servis|tree index|kod taban|proje ağac|proje yapıs|klasör yapıs)/.test(q)) {
+    return 'repo_architecture';
+  }
   if (/(fason|fasoncu|taşeron|subcontract)/.test(q)) return 'fason_status';
   if (/(teklif|rfq|karşılaştır|kıyasla|en uygun tedarikçi)/.test(q)) return 'quotes_compare';
   if (/(cari|bakiye|borç|alacak|ödeme|vade|ekstre|mutabakat)/.test(q)) return 'cari_balance';

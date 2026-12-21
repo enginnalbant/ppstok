@@ -2,26 +2,90 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:52:51.686Z",
-    "git_commit": "fc5b638",
+    "generated_at": "2026-12-21T14:59:02.510Z",
+    "git_commit": "fbd171a",
     "mode": "incremental",
-    "duration_ms": 233,
-    "cache_hits": 1039,
-    "reparsed_files": 5,
+    "duration_ms": 231,
+    "cache_hits": 1117,
+    "reparsed_files": 2,
     "analysis_status": "complete"
   },
   "nodes": [
     {
-      "id": "ci-cd",
-      "file_count": 2
+      "id": "ai-governance",
+      "file_count": 10
     },
     {
       "id": "root-config",
-      "file_count": 31
+      "file_count": 15
+    },
+    {
+      "id": "backend/db",
+      "file_count": 5
+    },
+    {
+      "id": "backend/lib",
+      "file_count": 1
+    },
+    {
+      "id": "backend",
+      "file_count": 1
+    },
+    {
+      "id": "database/ai",
+      "file_count": 6
+    },
+    {
+      "id": "database/aisrp",
+      "file_count": 1
+    },
+    {
+      "id": "database/core",
+      "file_count": 3
+    },
+    {
+      "id": "docs/adr",
+      "file_count": 10
+    },
+    {
+      "id": "docs/ai-bi",
+      "file_count": 1
+    },
+    {
+      "id": "docs/aisrp",
+      "file_count": 3
+    },
+    {
+      "id": "docs/architecture",
+      "file_count": 3
+    },
+    {
+      "id": "docs/domain",
+      "file_count": 2
+    },
+    {
+      "id": "docs/product-intelligence",
+      "file_count": 10
     },
     {
       "id": "docs",
-      "file_count": 39
+      "file_count": 1
+    },
+    {
+      "id": "docs/reports",
+      "file_count": 2
+    },
+    {
+      "id": "docs/runbooks",
+      "file_count": 5
+    },
+    {
+      "id": "docs/security",
+      "file_count": 2
+    },
+    {
+      "id": "infrastructure",
+      "file_count": 2
     },
     {
       "id": "rust-workspace",
@@ -29,7 +93,7 @@
     },
     {
       "id": "rust/ai-platform-api",
-      "file_count": 18
+      "file_count": 19
     },
     {
       "id": "rust/aisrp-api",
@@ -41,11 +105,11 @@
     },
     {
       "id": "rust/event-worker",
-      "file_count": 11
+      "file_count": 12
     },
     {
       "id": "rust/graph-service",
-      "file_count": 11
+      "file_count": 12
     },
     {
       "id": "rust/product-intelligence-api",
@@ -57,7 +121,7 @@
     },
     {
       "id": "rust/siparis-cli",
-      "file_count": 11
+      "file_count": 12
     },
     {
       "id": "rust/siparis-domain",
@@ -69,7 +133,19 @@
     },
     {
       "id": "tooling",
-      "file_count": 20
+      "file_count": 21
+    },
+    {
+      "id": "services/ai-service",
+      "file_count": 32
+    },
+    {
+      "id": "services/event-worker",
+      "file_count": 14
+    },
+    {
+      "id": "services/graph-service",
+      "file_count": 10
     },
     {
       "id": "app-root",
@@ -129,7 +205,7 @@
     },
     {
       "id": "features/ai-assistant",
-      "file_count": 48
+      "file_count": 50
     },
     {
       "id": "features/aisrp",
@@ -197,7 +273,7 @@
     },
     {
       "id": "app-entry",
-      "file_count": 5
+      "file_count": 6
     }
   ],
   "edges": [
@@ -227,14 +303,14 @@
       "count": 79
     },
     {
+      "from": "features/ai-assistant",
+      "to": "features/ai-assistant",
+      "count": 75
+    },
+    {
       "from": "features/inventory",
       "to": "models",
       "count": 73
-    },
-    {
-      "from": "features/ai-assistant",
-      "to": "features/ai-assistant",
-      "count": 71
     },
     {
       "from": "features/orders",
@@ -272,14 +348,14 @@
       "count": 35
     },
     {
-      "from": "models",
+      "from": "features/ai-assistant",
       "to": "models",
       "count": 32
     },
     {
-      "from": "features/ai-assistant",
+      "from": "models",
       "to": "models",
-      "count": 31
+      "count": 32
     },
     {
       "from": "core/database",
@@ -392,6 +468,11 @@
       "count": 11
     },
     {
+      "from": "rust/siparis-cli",
+      "to": "rust/siparis-cli",
+      "count": 10
+    },
+    {
       "from": "features/cari",
       "to": "models",
       "count": 10
@@ -400,11 +481,6 @@
       "from": "features/inventory",
       "to": "core/import-export",
       "count": 10
-    },
-    {
-      "from": "rust/siparis-cli",
-      "to": "rust/siparis-cli",
-      "count": 9
     },
     {
       "from": "core/database",
@@ -462,6 +538,11 @@
       "count": 7
     },
     {
+      "from": "tooling",
+      "to": "tooling",
+      "count": 7
+    },
+    {
       "from": "features/fason",
       "to": "models",
       "count": 7
@@ -489,11 +570,6 @@
     {
       "from": "rust/siparis-wasm",
       "to": "rust/siparis-wasm",
-      "count": 6
-    },
-    {
-      "from": "tooling",
-      "to": "tooling",
       "count": 6
     },
     {
@@ -737,8 +813,8 @@
       "count": 3
     },
     {
-      "from": "root-config",
-      "to": "root-config",
+      "from": "backend/db",
+      "to": "backend/db",
       "count": 2
     },
     {

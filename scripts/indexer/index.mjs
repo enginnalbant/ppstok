@@ -26,6 +26,7 @@ import { generateAllDocs } from './docs-generator.mjs';
 import { generateAllGraphs } from './graph-generator.mjs';
 import { parseGenericFile, parseHtmlFile } from './other-parsers.mjs';
 import { parseRustFile } from './rust-parser.mjs';
+import { generateTreeIndexAndGraph } from './tree-graph-generator.mjs';
 import { parseTypeScriptFile } from './ts-parser.mjs';
 
 const ROOT = process.cwd();
@@ -76,7 +77,8 @@ function walkRepo(dir, state) {
         state.excluded.push({ path: rel, reason: 'binary-asset' });
         continue;
       }
-      if (!SUPPORTED_EXTENSIONS.has(ext)) {
+      const isDockerfile = entry === 'Dockerfile' || entry.endsWith('.Dockerfile');
+      if (!isDockerfile && !SUPPORTED_EXTENSIONS.has(ext)) {
         state.unindexed.push({ path: rel, reason: `unsupported-extension:${ext || 'none'}` });
         continue;
       }
@@ -132,7 +134,7 @@ function run() {
     for (const oldPath of Object.keys(prevCache.entries)) {
       if (!currentSet.has(oldPath)) missing.push(oldPath);
     }
-    const requiredIndexes = ['files.json', 'symbols.json', 'dependencies.json', 'modules.json', 'apis.json', 'database.json', 'tests.json', 'graph.json'];
+    const requiredIndexes = ['files.json', 'symbols.json', 'dependencies.json', 'modules.json', 'apis.json', 'database.json', 'tests.json', 'graph.json', 'tree-index.json', 'tree-graph.json', 'ai-assistant-context.json'];
     const missingArtifacts = requiredIndexes.filter(n => !existsSync(join(INDEX_DIR, n)));
 
     if (stale.length || missing.length || missingArtifacts.length) {
@@ -435,6 +437,7 @@ function run() {
   const payload = { meta, files: filesIndex, symbols: symbolsIndex, dependencies: dependenciesIndex, modules: modulesIndex, apis: apisIndex, database: databaseIndex, tests: testsIndex, health };
   const graphPaths = generateAllGraphs(OUT_DIR, payload);
   generateAllDocs(OUT_DIR, payload, graphPaths);
+  generateTreeIndexAndGraph(ROOT, OUT_DIR, payload);
 
   console.log(`=== CODEBASE INDEXING COMPLETE (${MODE}) ===`);
   console.log(`Discovered : ${walkState.totalDiscovered} | Indexed: ${parsedEntries.length} | Excluded: ${walkState.excluded.length} | Unindexed: ${walkState.unindexed.length}`);

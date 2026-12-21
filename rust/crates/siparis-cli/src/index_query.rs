@@ -1,6 +1,7 @@
 //! Native Rust Codebase Intelligence Query Engine (`siparis-cli index-query`).
 
 use crate::index_query_catalog::{query_api, query_db, query_deps, query_impact, query_tests};
+use crate::index_query_tree::{query_ai_context, query_docs, query_graph, query_tree};
 use crate::json_mini::{self, JsonValue};
 use siparis_domain::search::fold_turkish;
 use std::fs;
@@ -32,8 +33,12 @@ pub fn run(root: &Path, args: &[String]) -> bool {
         "db" => query_db(root, term),
         "api" => query_api(root, term),
         "tests" => query_tests(root, term),
+        "tree" => query_tree(root, term),
+        "docs" => query_docs(root, term),
+        "graph" => query_graph(root, term),
+        "ai-context" => query_ai_context(root, term),
         _ => {
-            eprintln!("Usage: npm run index:query -- <search|symbol|file|module|deps|impact|db|api|tests> <term>");
+            eprintln!("Usage: npm run index:query -- <search|symbol|file|module|deps|impact|db|api|tests|tree|docs|graph|ai-context> <term>");
             false
         }
     }
