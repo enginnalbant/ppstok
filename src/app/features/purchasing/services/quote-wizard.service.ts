@@ -76,45 +76,40 @@ export class QuoteWizardService {
     }, 0);
   }
 
-  saveQuotes(): void {
+  async saveQuotes(): Promise<void> {
     const v1 = this.vendor1();
     const v2 = this.vendor2();
     const v3 = this.vendor3();
     const activeGroup = this.planned.activeQuoteGroup();
     if (!activeGroup) return;
 
-    const updated = this.store.plannedOrders().map(p => {
-      if (p.id !== activeGroup.id) return p;
+    const current = this.store.plannedOrders().find(p => p.id === activeGroup.id) ?? activeGroup;
+    const updatedItems = current.items.map(item => {
+      const validPrices = [
+        { supplier: v1.name, price: v1.prices[item.id] },
+        { supplier: v2.name, price: v2.prices[item.id] },
+        { supplier: v3.name, price: v3.prices[item.id] }
+      ].filter(
+        v => v.price !== null && v.price !== undefined && v.price > 0 && v.supplier.trim() !== ''
+      ) as { supplier: string; price: number }[];
 
-      const updatedItems = p.items.map(item => {
-        const validPrices = [
-          { supplier: v1.name, price: v1.prices[item.id] },
-          { supplier: v2.name, price: v2.prices[item.id] },
-          { supplier: v3.name, price: v3.prices[item.id] }
-        ].filter(
-          v => v.price !== null && v.price !== undefined && v.price > 0 && v.supplier.trim() !== ''
-        ) as { supplier: string; price: number }[];
+      if (validPrices.length === 0) return item;
 
-        if (validPrices.length === 0) return item;
-
-        const best = [...validPrices].sort((a, b) => a.price - b.price)[0];
-        return {
-          ...item,
-          price: best.price,
-          quotes: validPrices,
-          targetCariId: this.store.cariler().find(c => c.name.toLowerCase() === best.supplier.toLowerCase())?.id || ''
-        };
-      });
-
+      const best = [...validPrices].sort((a, b) => a.price - b.price)[0];
       return {
-        ...p,
-        items: updatedItems,
-        stage: 'Onay Bekliyor' as const,
-        notes: `[Teklif Karşılaştırma] ${updatedItems.length} kalem için teklifler güncellendi. ` + (p.notes || '')
+        ...item,
+        price: best.price,
+        quotes: validPrices,
+        targetCariId: this.store.cariler().find(c => c.name.toLowerCase() === best.supplier.toLowerCase())?.id || ''
       };
     });
 
-    this.store.db.savePlannedOrders(updated);
+    await this.store.db.savePlannedOrder({
+      ...current,
+      items: updatedItems,
+      stage: 'Onay Bekliyor',
+      notes: `[Teklif Karşılaştırma] ${updatedItems.length} kalem için teklifler güncellendi. ` + (current.notes || '')
+    });
     this.isQuoteWizardOpen.set(false);
   }
 }

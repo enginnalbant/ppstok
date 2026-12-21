@@ -1,4 +1,5 @@
 import { Injectable, inject } from '@angular/core';
+import { buildFreshActivePartId } from '../../../core/domain/inventory-scope.utils';
 import { AppStoreService } from '../../../core/state/app-store.service';
 import type {
   PartCategory,
@@ -20,6 +21,41 @@ export class InventoryCatalogService {
   private readonly store = inject(AppStoreService);
   private readonly engine = inject(InventoryEngineService);
   private readonly eventBus = inject(InventoryEventBusService);
+
+  async registerMissingPartFromBarcode(input: {
+    productCode: string;
+    productName?: string;
+    barcode?: string;
+    todayIsoDate: string;
+  }): Promise<StokKarti> {
+    const scopeId = this.store.activeInventoryScopeId();
+    const productCode = input.productCode.trim();
+    const card: StokKarti = {
+      id: buildFreshActivePartId(scopeId, productCode, Math.random().toString(36).substring(2, 10)),
+      inventoryScopeId: scopeId,
+      productCode,
+      productName: (input.productName || productCode).trim(),
+      barcode: input.barcode?.trim() || undefined,
+      unit: 'Adet',
+      safetyStock: 0,
+      initialQty: 0,
+      notes: `[Barkod Paneli ${input.todayIsoDate}]: Eşleşmeyen ürün kullanıcı onayıyla eklendi.`
+    };
+    await this.store.db.saveStok(card);
+    this.eventBus.emit({
+      id: `evt_part_${Date.now()}`,
+      type: 'ProductCreated',
+      producer: 'ProductEngine',
+      timestamp: new Date().toISOString(),
+      entityId: card.id,
+      entityCode: card.productCode,
+      summary: `${card.productCode} barkod panelinden aktif kapsama eklendi.`,
+      actor: this.engine.settings().defaultActor,
+      severity: 'success'
+    });
+    this.engine.notify('success', `Yeni stok kartı eklendi: ${card.productCode}`);
+    return card;
+  }
 
   async saveCategory(name: string, parentId?: string | null, description?: string): Promise<void> {
     if (!name.trim()) return;

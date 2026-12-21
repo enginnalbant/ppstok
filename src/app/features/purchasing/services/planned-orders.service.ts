@@ -1,5 +1,6 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { FormControl, FormGroup, Validators } from '@angular/forms';
+import type { AtomicWriteOperation } from '../../../core/database/firestore-helpers';
 import { AppStoreService } from '../../../core/state/app-store.service';
 import { AppUiService } from '../../../core/state/app-ui.service';
 import { PlannedOrder, Requisition } from '../../../models';
@@ -68,7 +69,7 @@ export class PlannedOrdersService {
     this.isPlannedModalOpen.set(true);
   }
 
-  createRequisitionList(name: string): void {
+  async createRequisitionList(name: string): Promise<void> {
     const selectedIds = this.reqs.selectedRequisitionIds();
     const selectedReqs = this.store.requisitions().filter(r => selectedIds.includes(r.id));
     if (selectedReqs.length === 0) return;
@@ -77,8 +78,12 @@ export class PlannedOrdersService {
       ...this.store.requisitionLists(),
       { id: Date.now().toString(), name, items: selectedReqs.map(r => ({ requisitionId: r.id, quantity: r.quantity })) }
     ]);
-    this.store.db.savePlannedOrder(buildGroupedPlannedOrder(selectedReqs, this.ui.todayIsoDate, name, 'Talep listesinden oluşturuldu.'));
-    selectedIds.forEach(id => this.store.db.deleteTalep(id));
+    const grouped = buildGroupedPlannedOrder(selectedReqs, this.ui.todayIsoDate, name, 'Talep listesinden oluşturuldu.');
+    const ops: AtomicWriteOperation[] = [
+      { colName: 'plannedOrders', id: grouped.id, data: grouped as unknown as Record<string, unknown> },
+      ...selectedIds.map(id => ({ colName: 'talepler' as const, id, data: {}, mode: 'delete' as const }))
+    ];
+    await this.store.db.commitAtomic(ops);
     this.reqs.selectedRequisitionIds.set([]);
     this.wizardStep.set(1);
     this.isPlannedModalOpen.set(false);
@@ -92,9 +97,12 @@ export class PlannedOrdersService {
     const urgencies = selectedReqs.map(r => r.urgency);
     const priority: PlannedOrder['priority'] = urgencies.includes('Kritik') ? 'Kritik' : urgencies.includes('Yüksek') ? 'Yüksek' : 'Orta';
     const notes = selectedReqs.map(r => `• ${r.productName} (${r.quantity} Adet)`).join('\n');
-
-    await this.store.db.savePlannedOrder(buildGroupedPlannedOrder(selectedReqs, this.ui.todayIsoDate, `${selectedReqs.length} Kalemlik Satın Alma Grubu`, notes, priority, 'po_'));
-    await Promise.all(selectedIds.map(id => this.store.db.deleteTalep(id)));
+    const grouped = buildGroupedPlannedOrder(selectedReqs, this.ui.todayIsoDate, `${selectedReqs.length} Kalemlik Satın Alma Grubu`, notes, priority, 'po_');
+    const ops: AtomicWriteOperation[] = [
+      { colName: 'plannedOrders', id: grouped.id, data: grouped as unknown as Record<string, unknown> },
+      ...selectedIds.map(id => ({ colName: 'talepler' as const, id, data: {}, mode: 'delete' as const }))
+    ];
+    await this.store.db.commitAtomic(ops);
     this.reqs.selectedRequisitionIds.set([]);
     alert('Seçilen talepler başarıyla Sipariş Planlama sayfasına aktarıldı.');
   }
@@ -187,15 +195,17 @@ export class PlannedOrdersService {
     this.ui.showConfirm('Planlanan Siparişi Sil', 'Bu planlanan siparişi silmek istediğinize emin misiniz?', async () => { await this.store.db.deletePlannedOrder(id); });
   }
 
-  setPlannedStage(pl: PlannedOrder, stage: PlannedOrder['stage']): void {
-    this.store.db.savePlannedOrders(this.store.plannedOrders().map(p => (p.id === pl.id ? { ...p, stage } : p)));
+  async setPlannedStage(pl: PlannedOrder, stage: PlannedOrder['stage']): Promise<void> {
+    await this.store.db.savePlannedOrder({ ...pl, stage });
   }
 
-  placeOrderFromApprovedPlan(pl: PlannedOrder): void {
+  async placeOrderFromApprovedPlan(pl: PlannedOrder): Promise<void> {
     const supplierName = this.store.cariler().find(c => c.id === pl.items[0]?.targetCariId)?.name || 'Bilinmeyen Tedarikçi';
     const newSiparis = buildSiparisFromApprovedPlan(pl, this.store.siparisler().length, this.ui.todayIsoDate);
-    this.store.db.saveSiparis(newSiparis);
-    this.store.db.deletePlannedOrder(pl.id);
+    await this.store.db.commitAtomic([
+      { colName: 'siparisler', id: newSiparis.id, data: newSiparis as unknown as Record<string, unknown> },
+      { colName: 'plannedOrders', id: pl.id, data: {}, mode: 'delete' }
+    ]);
     alert(`${supplierName} adına ${newSiparis.orderNo} numaralı sipariş başarıyla oluşturuldu ve Açık Siparişlere taşındı.`);
   }
 }

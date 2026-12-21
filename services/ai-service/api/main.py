@@ -35,6 +35,8 @@ class ChatRequest(BaseModel):
     message: str = Field(min_length=1, max_length=4000)
     session_id: str = Field(default_factory=lambda: f"sess_{uuid.uuid4().hex[:12]}")
     user_id: str = "operator"
+    role: RoleName = "viewer"
+    scope_id: str = "default"
     provider: ProviderKind | None = None
     model_name: str | None = None
     base_url: str | None = None
@@ -52,6 +54,7 @@ class FeedbackRequest(BaseModel):
 class GatewayAuthorizeRequest(BaseModel):
     user_id: str = "operator"
     role: RoleName = "operator"
+    scope_id: str = "default"
     session_id: str = "gateway"
     tool_name: str
     parameters: dict[str, Any] = Field(default_factory=dict)
@@ -61,6 +64,8 @@ class GatewayDecisionRequest(BaseModel):
     decision: str
     actor_id: str = "procurement_manager"
     actor_role: RoleName = "procurement_manager"
+    scope_id: str | None = None
+    decision_note: str | None = None
 
 
 class DocumentIngestRequest(BaseModel):
@@ -68,6 +73,10 @@ class DocumentIngestRequest(BaseModel):
     mime_type: str = "text/plain"
     raw_text: str
     uploaded_by: str = "operator"
+    scope_id: str = "default"
+    allowed_roles: list[str] | None = None
+    source_version: int = 1
+    expires_at: str | None = None
     related_entity_type: str | None = None
     related_entity_id: str | None = None
 
@@ -91,6 +100,7 @@ async def health_ai(provider: ProviderKind | None = None, base_url: str | None =
         "defaultModel": runtime.model_name,
         "reachable": status.reachable,
         "availableModels": status.available_models,
+        "gatewayPersistence": gateway_store.persistence_backend,
         "error": status.error,
     }
 
@@ -118,6 +128,8 @@ async def stream_chat(req: ChatRequest) -> StreamingResponse:
             user_id=req.user_id,
             session_id=req.session_id,
             correlation_id=corr_id,
+            role=req.role,
+            scope_id=req.scope_id,
             live_snapshot=req.live_snapshot,
         )
         yield _sse("step", {"index": 1, "toolName": "router", "label": "Yerel AI modeli bağlanıyor", "status": "running"})
@@ -155,6 +167,7 @@ async def gateway_authorize(req: GatewayAuthorizeRequest) -> dict[str, Any]:
     return gateway_store.authorize_and_execute(
         user_id=req.user_id,
         role=req.role,
+        scope_id=req.scope_id,
         session_id=req.session_id,
         tool_name=req.tool_name,
         parameters=req.parameters,
@@ -162,8 +175,8 @@ async def gateway_authorize(req: GatewayAuthorizeRequest) -> dict[str, Any]:
 
 
 @app.get("/api/ai/gateway/approvals")
-async def gateway_approvals() -> dict[str, Any]:
-    return {"approvals": gateway_store.list_approvals()}
+async def gateway_approvals(scope_id: str | None = None) -> dict[str, Any]:
+    return {"approvals": gateway_store.list_approvals(scope_id=scope_id)}
 
 
 @app.post("/api/ai/gateway/approvals/{approval_id}/decide")
@@ -171,7 +184,16 @@ async def gateway_decide(approval_id: str, req: GatewayDecisionRequest) -> dict[
     if req.decision not in ("APPROVED", "REJECTED"):
         raise HTTPException(status_code=400, detail="Decision must be APPROVED or REJECTED")
     try:
-        return {"approval": gateway_store.decide_approval(approval_id, req.decision, req.actor_id, req.actor_role)}
+        return {
+            "approval": gateway_store.decide_approval(
+                approval_id,
+                req.decision,
+                req.actor_id,
+                req.actor_role,
+                scope_id=req.scope_id,
+                decision_note=req.decision_note,
+            )
+        }
     except PermissionError as exc:
         raise HTTPException(status_code=403, detail=str(exc)) from exc
     except KeyError as exc:
@@ -179,25 +201,32 @@ async def gateway_decide(approval_id: str, req: GatewayDecisionRequest) -> dict[
 
 
 @app.get("/api/ai/gateway/audit")
-async def gateway_audit(limit: int = 100) -> dict[str, Any]:
-    return {"auditLogs": gateway_store.list_audit_logs(limit=limit)}
+async def gateway_audit(scope_id: str | None = None, limit: int = 100) -> dict[str, Any]:
+    return {"auditLogs": gateway_store.list_audit_logs(scope_id=scope_id, limit=limit)}
 
 
 @app.post("/api/ai/documents/ingest")
 async def rag_ingest(req: DocumentIngestRequest) -> dict[str, Any]:
-    return {"document": rag_store.ingest_document(
-        file_name=req.file_name,
-        mime_type=req.mime_type,
-        raw_text=req.raw_text,
-        uploaded_by=req.uploaded_by,
-        related_entity_type=req.related_entity_type,
-        related_entity_id=req.related_entity_id,
-    )}
+    try:
+        return {"document": rag_store.ingest_document(
+            file_name=req.file_name,
+            mime_type=req.mime_type,
+            raw_text=req.raw_text,
+            uploaded_by=req.uploaded_by,
+            scope_id=req.scope_id,
+            allowed_roles=req.allowed_roles,
+            source_version=req.source_version,
+            expires_at=req.expires_at,
+            related_entity_type=req.related_entity_type,
+            related_entity_id=req.related_entity_id,
+        )}
+    except ValueError as exc:
+        raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.get("/api/ai/documents")
-async def rag_list_documents() -> dict[str, Any]:
-    return {"documents": rag_store.list_documents()}
+async def rag_list_documents(scope_id: str | None = None, role: str | None = None) -> dict[str, Any]:
+    return {"documents": rag_store.list_documents(scope_id=scope_id, role=role)}
 
 
 @app.post("/api/ai/documents/{doc_id}/verify")
@@ -209,8 +238,24 @@ async def rag_verify_document(doc_id: str, req: DocumentVerifyRequest) -> dict[s
 
 
 @app.get("/api/ai/documents/search")
-async def rag_search(query: str, top_k: int = 5) -> dict[str, Any]:
-    return {"matches": rag_store.search(query, top_k=top_k)}
+async def rag_search(
+    query: str,
+    top_k: int = 5,
+    scope_id: str | None = None,
+    role: str | None = None,
+    verified_only: bool = False,
+    max_age_hours: float | None = None,
+) -> dict[str, Any]:
+    return {
+        "matches": rag_store.search(
+            query,
+            top_k=top_k,
+            scope_id=scope_id,
+            role=role,
+            verified_only=verified_only,
+            max_age_hours=max_age_hours,
+        )
+    }
 
 
 class ReportPayloadRequest(BaseModel):

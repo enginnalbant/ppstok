@@ -1,4 +1,9 @@
 import * as XLSX from 'xlsx';
+import {
+  parseLocalizedNumber,
+  type LocalizedNumberParseResult,
+  type NumberLocalePolicy
+} from '../domain/currency.utils';
 import { wasmNormalizeTurkish } from '../wasm/wasm-text';
 
 export interface WizardColumnMap {
@@ -37,31 +42,24 @@ export function normalizeHeaderText(str: string): string {
     .replace(/[^a-z0-9\s]/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
-export function parseStockQuantity(raw: string | number | null | undefined): number | null {
-  if (typeof raw === 'number') return Number.isFinite(raw) ? raw : null;
+export function parseStockQuantityDetailed(
+  raw: string | number | null | undefined,
+  policy: NumberLocalePolicy = 'auto'
+): LocalizedNumberParseResult {
+  if (typeof raw === 'number') return parseLocalizedNumber(raw, policy);
   const text = String(raw ?? '').trim();
-  if (!text) return null;
-  const match = text.match(/-?\d+(?:[.,]\d+)*/);
-  if (!match) return null;
-  let token = match[0];
-  const hasDot = token.includes('.');
-  const hasComma = token.includes(',');
+  if (!text) return { status: 'empty', value: null };
+  const match = text.match(/^[+-]?\d+(?:[.,]\d+)*/);
+  if (!match) return { status: 'invalid', value: null, reason: 'NO_NUMERIC_TOKEN' };
+  return parseLocalizedNumber(match[0], policy);
+}
 
-  if (hasDot && hasComma) {
-    token = token.lastIndexOf(',') > token.lastIndexOf('.')
-      ? token.replace(/\./g, '').replace(',', '.')
-      : token.replace(/,/g, '');
-  } else if (hasComma) {
-    const parts = token.split(',');
-    token = parts.length === 2 && parts[1].length <= 2 ? `${parts[0]}.${parts[1]}` : token.replace(/,/g, '');
-  } else if (hasDot) {
-    const parts = token.split('.');
-    if (parts.length > 2 || (parts.length === 2 && parts[1].length === 3 && parts[0].replace('-', '').length >= 1)) {
-      token = token.replace(/\./g, '');
-    }
-  }
-  const parsed = Number(token);
-  return Number.isFinite(parsed) ? parsed : null;
+export function parseStockQuantity(
+  raw: string | number | null | undefined,
+  policy: NumberLocalePolicy = 'tr'
+): number | null {
+  const res = parseStockQuantityDetailed(raw, policy);
+  return res.status === 'ok' ? res.value : null;
 }
 
 function classifyHeaderCell(norm: string): 'code' | 'name' | 'qty' | 'barcode' | 'unit' | null {

@@ -3,8 +3,7 @@ import { FormControl, FormGroup, Validators } from '@angular/forms';
 import { Cari } from '../../../models';
 import { AppStoreService } from '../../../core/state/app-store.service';
 import { AppUiService } from '../../../core/state/app-ui.service';
-import { convertToTry } from '../../../core/domain/currency.utils';
-import { getOrderTotalWithVat } from '../../../core/domain/order-summary.utils';
+import { computeOrderFinancialSummary, roundKurus } from '../../../core/domain/financial-document.utils';
 import { computeVendorKpis } from '../../../core/domain/vendor-kpi.utils';
 import { computeCariAnalizSummary } from '../logic/cari-analytics.utils';
 import { computeAvgCariVade, computeCariStatements } from '../logic/cari-statements.utils';
@@ -82,7 +81,7 @@ export class CariService {
     return this.store
       .siparisler()
       .filter(s => s.cariId === cariId && !s.cancelled)
-      .reduce((sum, order) => sum + convertToTry(getOrderTotalWithVat(order), order.currency), 0);
+      .reduce((sum, order) => roundKurus(sum + computeOrderFinancialSummary(order).payableTry), 0);
   }
 
   openNewCariModal(): void {

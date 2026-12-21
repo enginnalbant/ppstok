@@ -5,9 +5,23 @@ fn currency_and_number_parsing_matches_turkish_and_us_formats() {
     assert!((currency::convert_to_try(100.0, 0) - 100.0).abs() < 1e-9);
     assert!((currency::convert_to_try(10.0, 1) - 340.0).abs() < 1e-9);
     assert!((currency::convert_to_try(10.0, 2) - 370.0).abs() < 1e-9);
+    assert!(currency::convert_to_try(50.0, 99).is_nan());
     assert!((currency::parse_safe_number("1.250,50", 0.0) - 1250.5).abs() < 1e-9);
-    assert!((currency::parse_safe_number("1,250.50", 0.0) - 1250.5).abs() < 1e-9);
+    assert!((currency::parse_safe_number("1,234.56", 0.0) - 1234.56).abs() < 1e-9);
+    assert!((currency::parse_safe_number("1,234,567.89", 0.0) - 1234567.89).abs() < 1e-9);
+    assert!((currency::parse_safe_number("0,125", 0.0) - 0.125).abs() < 1e-9);
     assert!((currency::parse_safe_number("42,75", 0.0) - 42.75).abs() < 1e-9);
+    assert!((currency::parse_safe_number("1,234", -1.0) - -1.0).abs() < 1e-9);
+    assert!((currency::parse_safe_number("1.234", -1.0) - -1.0).abs() < 1e-9);
+    assert!(
+        (currency::parse_localized_number("1.234", currency::LOCALE_TR, -1.0) - 1234.0).abs()
+            < 1e-9
+    );
+    assert!(
+        (currency::parse_localized_number("1,234", currency::LOCALE_EN, -1.0) - 1234.0).abs()
+            < 1e-9
+    );
+    assert!((currency::parse_safe_number("12abc34", -1.0) - -1.0).abs() < 1e-9);
     assert!((currency::parse_safe_number("abc", 9.5) - 9.5).abs() < 1e-9);
 }
 

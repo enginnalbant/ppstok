@@ -1,4 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
+import type { AtomicWriteOperation } from '../../../core/database/firestore-helpers';
 import { AppStoreService } from '../../../core/state/app-store.service';
 import { AppUiService } from '../../../core/state/app-ui.service';
 import type { StockReceipt, StokKarti } from '../../../models';
@@ -106,12 +107,13 @@ export class StockMovementsService {
   private async revertAndDeleteMovement(
     id: string, productCode: string, type: Parameters<typeof revertMovementQuantityDelta>[1], qty: number, previousQty?: number
   ): Promise<void> {
+    const ops: AtomicWriteOperation[] = [{ colName: 'stokHareketleri', id, data: {}, mode: 'delete' }];
     const stk = this.store.stokKartlari().find(s => s.productCode === productCode);
     if (stk) {
       const revertedQty = revertMovementQuantityDelta(stk.initialQty, type, qty, previousQty);
-      await this.store.db.saveStok({ ...stk, initialQty: revertedQty });
+      ops.unshift({ colName: 'stoklar', id: stk.id, data: { ...stk, initialQty: revertedQty } as unknown as Record<string, unknown> });
     }
-    await this.store.db.deleteStokHareketi(id);
+    await this.store.db.commitAtomic(ops);
   }
 
   openStockMovementsPopup(stok: StokKarti, event?: Event): void {

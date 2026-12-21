@@ -2,32 +2,33 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-16T08:46:35.861Z",
-    "git_commit": "33ae85a",
+    "generated_at": "2026-12-18T12:48:58.082Z",
+    "git_commit": "unknown",
     "mode": "incremental",
-    "duration_ms": 399,
-    "cache_hits": 938,
-    "reparsed_files": 13,
+    "duration_ms": 328,
+    "cache_hits": 973,
+    "reparsed_files": 8,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 50,
-    "total_test_cases": 249
+    "total_test_files": 63,
+    "total_test_cases": 289
   },
   "tested_modules": [
     "core/aisrp",
+    "core/database",
     "core/domain",
     "core/import-export",
     "core/outbox",
+    "core/pdf",
     "core/recognition",
     "core/wasm",
     "features/ai-assistant",
     "features/cari",
     "features/dashboard",
     "features/inventory",
+    "features/mal-kabul",
     "features/purchasing",
-    "features/shell",
-    "features/tools",
     "models",
     "rust/aisrp-api",
     "rust/aisrp-core",
@@ -39,8 +40,6 @@
   "untested_modules": [
     "core/AGENTS.md",
     "core/charts",
-    "core/database",
-    "core/pdf",
     "core/product-intelligence",
     "core/seed",
     "core/state",
@@ -48,10 +47,11 @@
     "features/fason",
     "features/islerim",
     "features/local-db",
-    "features/mal-kabul",
     "features/orders",
     "features/planning",
     "features/product-intelligence",
+    "features/shell",
+    "features/tools",
     "rust/product-intelligence-api"
   ],
   "test_files": [
@@ -165,19 +165,19 @@
         },
         {
           "name": "financial_breakdown_and_batch_aggregation_handle_kdv_and_tevkifat",
-          "line": 15
+          "line": 29
         },
         {
           "name": "order_status_and_fulfillment_prevent_over_delivery_masking",
-          "line": 38
+          "line": 52
         },
         {
           "name": "inventory_valuation_forecast_and_vendor_kpi_calculations",
-          "line": 60
+          "line": 74
         },
         {
           "name": "turkish_search_and_reconciliation_balances_work",
-          "line": 79
+          "line": 93
         }
       ],
       "tested_files": [],
@@ -806,6 +806,50 @@
       ]
     },
     {
+      "file": "src/app/core/domain/tests/access-control-security.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "A3 Environment Isolation & Login Requirement",
+        "A3 Role, Scope, Identity Separation & Audit Sanitization",
+        "A3 Logout Cache Cleanup & Firestore Rules Hardening Contract"
+      ],
+      "cases": [
+        {
+          "name": "separates demo, preview, staging, and production and enforces login in staging/production",
+          "line": 46
+        },
+        {
+          "name": "enforces granular role-action permissions and separates AI / worker / human identities",
+          "line": 62
+        },
+        {
+          "name": "denies anonymous, unverified email, revoked membership, and cross-business access immediately",
+          "line": 93
+        },
+        {
+          "name": "derives verified actor from session and strips PII/secrets from audit payloads",
+          "line": 104
+        },
+        {
+          "name": "purges sensitive local collections, OCR/camera drafts, and export caches on logout",
+          "line": 134
+        },
+        {
+          "name": "enforces non-anonymous verified auth, membership non-self-escalation, Ters Fiş lock, and blueprint coverage in firestore.rules",
+          "line": 158
+        }
+      ],
+      "tested_files": [
+        "src/app/core/domain/access-control.utils.ts",
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/database/session-cleanup.utils.ts"
+      ],
+      "tested_modules": [
+        "core/domain",
+        "core/database"
+      ]
+    },
+    {
       "file": "src/app/core/domain/tests/analytics-kpi.spec.ts",
       "framework": "node:test",
       "suites": [
@@ -842,6 +886,58 @@
         "core/domain",
         "models"
       ]
+    },
+    {
+      "file": "src/app/core/domain/tests/backup-restore-reconciliation-drill.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "Wave E / Paket E1 — Backup/Restore + Reconciliation Drill & Docs Contract"
+      ],
+      "cases": [
+        {
+          "name": "executes synthetic backup -> corruption -> restore -> read-only reconciliation drill with SHA-256 parity",
+          "line": 42
+        },
+        {
+          "name": "verifies all ADR, domain, and runbook documents exist and every relative Markdown link resolves",
+          "line": 120
+        }
+      ],
+      "tested_files": [
+        "src/app/models/index.ts",
+        "src/app/core/outbox/outbox-bridge-envelope.utils.ts",
+        "src/app/core/domain/financial-document.utils.ts",
+        "src/app/core/domain/inventory-reconciliation.utils.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts"
+      ],
+      "tested_modules": [
+        "models",
+        "core/outbox",
+        "core/domain"
+      ]
+    },
+    {
+      "file": "src/app/core/domain/tests/ci-contract.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "CI, Lockfile & Vercel Deployment Contract"
+      ],
+      "cases": [
+        {
+          "name": "enforces bun.lock as the single package lockfile",
+          "line": 6
+        },
+        {
+          "name": "aligns GitHub Actions CI with bun.lock, WASM smoke, and zero-test gate",
+          "line": 18
+        },
+        {
+          "name": "configures Vercel for Bun, dist output, and scoped CSP without unsafe-eval or https wildcard",
+          "line": 27
+        }
+      ],
+      "tested_files": [],
+      "tested_modules": []
     },
     {
       "file": "src/app/core/domain/tests/core-utils.spec.ts",
@@ -896,6 +992,95 @@
       ]
     },
     {
+      "file": "src/app/core/domain/tests/csv-import-review.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "C1 Two-Stage CSV/Excel Numeric Import Review Policy"
+      ],
+      "cases": [
+        {
+          "name": "routes ambiguous TR/EN numbers to review_required instead of silent conversion in auto mode",
+          "line": 15
+        },
+        {
+          "name": "separates ready, review_required, and rejected rows in 2-stage stock CSV preview and requires explicit resolution",
+          "line": 38
+        },
+        {
+          "name": "blocks silent coercion in processBulkImportData and allows commit under explicit TR/EN policy",
+          "line": 66
+        }
+      ],
+      "tested_files": [
+        "src/app/core/domain/csv-import-review.utils.ts",
+        "src/app/core/import-export/bulk-import.utils.ts",
+        "src/app/core/import-export/stock-wizard-xlsx.utils.ts"
+      ],
+      "tested_modules": [
+        "core/domain",
+        "core/import-export"
+      ]
+    },
+    {
+      "file": "src/app/core/domain/tests/docs-compose-contract.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "Documentation, Ownership Matrix & Compose Artifact Contract"
+      ],
+      "cases": [
+        {
+          "name": "provides a complete README with Bun setup, 3 profiles, test commands, and doc links",
+          "line": 13
+        },
+        {
+          "name": "ensures every build context/Dockerfile referenced by docker-compose.yml exists",
+          "line": 25
+        },
+        {
+          "name": "documents all Firestore core, inventory engine, and outbox collections in DATA_OWNERSHIP_MATRIX.md",
+          "line": 38
+        }
+      ],
+      "tested_files": [],
+      "tested_modules": []
+    },
+    {
+      "file": "src/app/core/domain/tests/financial-document.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "C1 Financial Precision, VAT/Discount/Tevkifat & Rounding",
+        "C1 Ordered vs Delivered vs Finalized Payable & FX Lock"
+      ],
+      "cases": [
+        {
+          "name": "applies commercial kurus rounding and keeps KDV dahil base + vat exact to the kurus",
+          "line": 52
+        },
+        {
+          "name": "separates ordered, delivered, and finalized payable amounts and locks FX against later rate changes",
+          "line": 73
+        },
+        {
+          "name": "produces identical approved totals across screen summary, detail PDF, pending PDF, and Excel export row",
+          "line": 134
+        }
+      ],
+      "tested_files": [
+        "src/app/models/order.models.ts",
+        "src/app/core/domain/currency.utils.ts",
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/financial-document.utils.ts",
+        "src/app/core/domain/order-summary.utils.ts",
+        "src/app/core/pdf/order-detail-pdf.utils.ts",
+        "src/app/core/pdf/pending-orders-pdf-rows.utils.ts"
+      ],
+      "tested_modules": [
+        "models",
+        "core/domain",
+        "core/pdf"
+      ]
+    },
+    {
       "file": "src/app/core/domain/tests/order-financial.spec.ts",
       "framework": "node:test",
       "suites": [
@@ -905,28 +1090,32 @@
       ],
       "cases": [
         {
-          "name": "converts TRY, USD, EUR and falls back cleanly",
-          "line": 56
-        },
-        {
-          "name": "parses standard, Turkish decimal, thousands-grouped, and invalid inputs",
+          "name": "normalizes TRY/USD/EUR symbols and ISO codes identically and rejects unknown currencies",
           "line": 63
         },
         {
-          "name": "computes KDV Hariç + discount + 5/10 tevkifat accurately",
-          "line": 74
+          "name": "parses Turkish and English formatted numbers without corrupting 1,234.56",
+          "line": 89
         },
         {
-          "name": "computes KDV Dahil + 9/10 tevkifat and guards invalid fractions",
-          "line": 93
-        },
-        {
-          "name": "prevents over-delivery on line 1 from masking shortage on line 2",
+          "name": "flags ambiguous 3-digit single-separator numbers in auto mode and resolves them under explicit locale policy",
           "line": 108
         },
         {
+          "name": "computes KDV Hariç + discount + 5/10 tevkifat accurately",
+          "line": 124
+        },
+        {
+          "name": "computes KDV Dahil + 9/10 tevkifat and guards invalid fractions",
+          "line": 143
+        },
+        {
+          "name": "prevents over-delivery on line 1 from masking shortage on line 2",
+          "line": 158
+        },
+        {
           "name": "computes due date status and closed order received-qty totals safely",
-          "line": 122
+          "line": 172
         }
       ],
       "tested_files": [
@@ -938,6 +1127,187 @@
       "tested_modules": [
         "core/domain",
         "models"
+      ]
+    },
+    {
+      "file": "src/app/core/domain/tests/receive-stock-command.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "DomainError Contract (MİM-05)",
+        "ReceiveStock Pure Command (DOĞ-01..04)"
+      ],
+      "cases": [
+        {
+          "name": "provides Turkish user messages for all standard codes and maps UnsupportedCurrencyError",
+          "line": 52
+        },
+        {
+          "name": "commits receipt, part balance, multi-location stockItems, ledger, and outbox atomically",
+          "line": 64
+        },
+        {
+          "name": "replays identical idempotencyKey+payload with zero writes and rejects changed payload with IDEMPOTENCY_CONFLICT",
+          "line": 89
+        },
+        {
+          "name": "rejects unsupported currency, legacy scope mutation, missing actor, and stale optimistic version",
+          "line": 108
+        },
+        {
+          "name": "enforces real Firestore transaction write budget on large receipts (112 lines pass, 113 lines fail)",
+          "line": 133
+        },
+        {
+          "name": "rolls back cleanly on partial write failure and preserves balance = ledger sum invariant across 20 receipts",
+          "line": 153
+        }
+      ],
+      "tested_files": [
+        "src/app/core/domain/currency.utils.ts",
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/receive-stock.command.ts",
+        "src/app/core/domain/stock-receipt-command.types.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts"
+      ],
+      "tested_modules": [
+        "core/domain"
+      ]
+    },
+    {
+      "file": "src/app/core/domain/tests/reverse-stock-receipt.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "ReverseStockReceipt Pure Command (Ters Fiş E2E & Concurrency)"
+      ],
+      "cases": [
+        {
+          "name": "reverses a multi-location receipt without deleting history and restores exact initial balances",
+          "line": 46
+        },
+        {
+          "name": "prevents double reversal with ALREADY_REVERSED while supporting idempotent replay and conflict detection",
+          "line": 75
+        },
+        {
+          "name": "blocks reversal when stock was already consumed or reserved (INSUFFICIENT_STOCK)",
+          "line": 106
+        },
+        {
+          "name": "handles parallel reversal race safely and rolls back on mid-transaction partial write failure",
+          "line": 124
+        }
+      ],
+      "tested_files": [
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/stock-receipt-command.types.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts"
+      ],
+      "tested_modules": [
+        "core/domain"
+      ]
+    },
+    {
+      "file": "src/app/core/domain/tests/stock-command-harness.utils.ts",
+      "framework": "node:test",
+      "suites": [],
+      "cases": [],
+      "tested_files": [
+        "src/app/models/index.ts",
+        "src/app/core/domain/receive-stock.command.ts",
+        "src/app/core/domain/reverse-stock-receipt.command.ts",
+        "src/app/core/domain/stock-lifecycle.command.ts",
+        "src/app/core/domain/stock-lifecycle-command.types.ts",
+        "src/app/core/domain/stock-receipt-command.types.ts"
+      ],
+      "tested_modules": [
+        "models",
+        "core/domain"
+      ]
+    },
+    {
+      "file": "src/app/core/domain/tests/stock-lifecycle-commands.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "C2 Stock Lifecycle Commands (Issue, Reserve, Release, Transfer, Adjust, Return)"
+      ],
+      "cases": [
+        {
+          "name": "enforces reservation availability, parallel issue VERSION_CONFLICT, and release bounds",
+          "line": 13
+        },
+        {
+          "name": "transfers across locations preserving total part stock and rejects invalid/same-location transfers",
+          "line": 78
+        },
+        {
+          "name": "handles count adjustments, supplier/customer returns, idempotency, partial-write rollback, and write budget",
+          "line": 104
+        }
+      ],
+      "tested_files": [
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts"
+      ],
+      "tested_modules": [
+        "core/domain"
+      ]
+    },
+    {
+      "file": "src/app/core/domain/tests/stock-reconciliation.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "C2 Read-Only Inventory Reconciliation Report"
+      ],
+      "cases": [
+        {
+          "name": "reports zero findings across a full receive-reserve-transfer-issue-adjust-return lifecycle without mutating inputs",
+          "line": 16
+        },
+        {
+          "name": "detects location mismatch, ledger mismatch, broken receipt-ledger link, and reservation anomalies read-only",
+          "line": 67
+        }
+      ],
+      "tested_files": [
+        "src/app/core/domain/inventory-reconciliation.utils.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts"
+      ],
+      "tested_modules": [
+        "core/domain"
+      ]
+    },
+    {
+      "file": "src/app/core/outbox/outbox-bridge-d1.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "Wave D / Paket D1 — Versioned Outbox Envelope & Bridge Hardening"
+      ],
+      "cases": [
+        {
+          "name": "stamps eventVersion=1 on buildOutboxEvent and rejects invalid versions/payloads",
+          "line": 20
+        },
+        {
+          "name": "serializes C1/C2 stock commands into canonical snake_case bridge envelopes with monotonic & backoff helpers",
+          "line": 37
+        },
+        {
+          "name": "verifies PostgreSQL bridge DDL, schema-aligned ai_audit_logs insert, backoff/DLQ, and graph rebuild verification",
+          "line": 79
+        }
+      ],
+      "tested_files": [
+        "src/app/models/index.ts",
+        "src/app/core/domain/receive-stock.command.ts",
+        "src/app/core/domain/stock-lifecycle.command.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts",
+        "src/app/core/outbox/outbox-bridge-envelope.utils.ts",
+        "src/app/core/outbox/outbox-event.builder.ts"
+      ],
+      "tested_modules": [
+        "models",
+        "core/domain",
+        "core/outbox"
       ]
     },
     {
@@ -1191,6 +1561,37 @@
       ]
     },
     {
+      "file": "src/app/features/ai-assistant/engines/ai-governance-d2.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "Wave D / Paket D2 — RAG Authz/Freshness, Persistent Gateway & AI-Offline Core ERP"
+      ],
+      "cases": [
+        {
+          "name": "enforces scope isolation, role allowlist, verifiedOnly, expiresAt, and maxAgeHours in TS RAG search",
+          "line": 13
+        },
+        {
+          "name": "proves core ERP stock, finance, and reconciliation run cleanly when AI services are completely offline",
+          "line": 66
+        },
+        {
+          "name": "verifies persistent gateway schema, SQLite/PG repository, scoped tools, and RAG filters in Python service",
+          "line": 113
+        }
+      ],
+      "tested_files": [
+        "src/app/core/domain/financial-document.utils.ts",
+        "src/app/core/domain/inventory-reconciliation.utils.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts",
+        "src/app/features/ai-assistant/engines/rag-document.engine.ts"
+      ],
+      "tested_modules": [
+        "core/domain",
+        "features/ai-assistant"
+      ]
+    },
+    {
       "file": "src/app/features/ai-assistant/engines/phase10-12-analytics-learning.spec.ts",
       "framework": "node:test",
       "suites": [
@@ -1298,6 +1699,29 @@
       ],
       "tested_modules": [
         "features/ai-assistant"
+      ]
+    },
+    {
+      "file": "src/app/features/cari/logic/cari-financial-sync.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "C1 Cari Statement Parity with Finalized Payable & Locked FX"
+      ],
+      "cases": [
+        {
+          "name": "credits finalized net payable (after tevkifat) at locked FX rate into cari statement balance",
+          "line": 11
+        }
+      ],
+      "tested_files": [
+        "src/app/models/index.ts",
+        "src/app/core/domain/financial-document.utils.ts",
+        "src/app/features/cari/logic/cari-statements.utils.ts"
+      ],
+      "tested_modules": [
+        "models",
+        "core/domain",
+        "features/cari"
       ]
     },
     {
@@ -1857,6 +2281,38 @@
       ]
     },
     {
+      "file": "src/app/features/mal-kabul/logic/mal-kabul-vertical-slice.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "Paket B2 Mal Kabul Vertical Slice (Siparişli / Fason / Serbest)"
+      ],
+      "cases": [
+        {
+          "name": "routes siparişli mal kabul through ReceiveStock with atomic siparisler op and idempotency",
+          "line": 29
+        },
+        {
+          "name": "routes fason and serbest multi-line mal kabul atomically and rejects missing active stock cards",
+          "line": 69
+        },
+        {
+          "name": "confirms legacy direct stock writers and browser alert() calls are closed in components and mal-kabul",
+          "line": 121
+        }
+      ],
+      "tested_files": [
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts",
+        "src/app/models/index.ts",
+        "src/app/features/mal-kabul/logic/mal-kabul-command.utils.ts"
+      ],
+      "tested_modules": [
+        "core/domain",
+        "models",
+        "features/mal-kabul"
+      ]
+    },
+    {
       "file": "src/app/features/purchasing/tests/requisition-selection.spec.ts",
       "framework": "node:test",
       "suites": [],
@@ -1887,68 +2343,6 @@
       ],
       "tested_modules": [
         "features/purchasing"
-      ]
-    },
-    {
-      "file": "src/app/features/shell/logic/shell-nav.spec.ts",
-      "framework": "node:test",
-      "suites": [
-        "shell-nav.utils"
-      ],
-      "cases": [
-        {
-          "name": "resolves page metadata for main tabs and islerim sub-tabs",
-          "line": 12
-        },
-        {
-          "name": "resolves active quick nav pill id from activeTab and inventory sub-view",
-          "line": 19
-        },
-        {
-          "name": "filters commands across navigation items, stocks, and cariler",
-          "line": 29
-        },
-        {
-          "name": "formats live clock parts cleanly in Turkish",
-          "line": 47
-        },
-        {
-          "name": "computes real pending requisition, reminder, and critical alert counts",
-          "line": 54
-        }
-      ],
-      "tested_files": [
-        "src/app/features/shell/logic/shell-nav.utils.ts"
-      ],
-      "tested_modules": [
-        "features/shell"
-      ]
-    },
-    {
-      "file": "src/app/features/tools/logic/wasm-features.spec.ts",
-      "framework": "node:test",
-      "suites": [
-        "Feature Logic Rust/WASM Integration Parity"
-      ],
-      "cases": [
-        {
-          "name": "verifies Cari, Purchasing, Inventory, and Tools feature utilities execute via WASM",
-          "line": 12
-        }
-      ],
-      "tested_files": [
-        "src/app/core/wasm/wasm-engine.ts",
-        "src/app/features/cari/logic/cari-analytics.utils.ts",
-        "src/app/features/purchasing/logic/auto-reorder.utils.ts",
-        "src/app/features/inventory/logic/stock-indicators.utils.ts",
-        "src/app/features/tools/logic/text-transform.utils.ts"
-      ],
-      "tested_modules": [
-        "core/wasm",
-        "features/cari",
-        "features/purchasing",
-        "features/inventory",
-        "features/tools"
       ]
     }
   ]

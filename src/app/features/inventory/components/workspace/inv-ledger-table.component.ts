@@ -1,5 +1,6 @@
 import { DecimalPipe } from '@angular/common';
-import { ChangeDetectionStrategy, Component, input, signal } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, signal } from '@angular/core';
+import { InventoryDbService } from '../../../../core/database/inventory-db.service';
 import type { InventoryLedgerEntry } from '../../../../models';
 
 @Component({
@@ -9,6 +10,7 @@ import type { InventoryLedgerEntry } from '../../../../models';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class InvLedgerTableComponent {
+  readonly invDb = inject(InventoryDbService);
   readonly entries = input.required<InventoryLedgerEntry[]>();
   readonly inspectedEntry = signal<InventoryLedgerEntry | null>(null);
 }

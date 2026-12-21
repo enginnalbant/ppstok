@@ -3,10 +3,10 @@ import { FormsModule } from '@angular/forms';
 import { MatIconModule } from '@angular/material/icon';
 import { AppStoreService } from '../../../../core/state/app-store.service';
 import { AppUiService } from '../../../../core/state/app-ui.service';
-import type { StokKarti } from '../../../../models';
 import { encodeShortBarcode, generateBarcodeSvgBars } from '../../engines/barcode-engine.utils';
 import { resolveLabelReading, type LabelMatchResult } from '../../engines/barcode-label-ocr.utils';
 import { BarcodeScannerService } from '../../services/barcode-scanner.service';
+import { InventoryCatalogService } from '../../services/inventory-catalog.service';
 import { InventoryEngineService } from '../../services/inventory-engine.service';
 
 @Component({
@@ -18,6 +18,7 @@ import { InventoryEngineService } from '../../services/inventory-engine.service'
 export class InvBarcodePanelComponent {
   readonly engine = inject(InventoryEngineService);
   readonly scanner = inject(BarcodeScannerService);
+  private readonly catalog = inject(InventoryCatalogService);
   private readonly store = inject(AppStoreService);
   private readonly ui = inject(AppUiService);
 
@@ -91,22 +92,18 @@ export class InvBarcodePanelComponent {
     if (!d || !d.productCode.trim() || this.savingMissing()) return;
     this.savingMissing.set(true);
     try {
-      const card: StokKarti = {
-        id: 'stk_brc_' + Math.random().toString(36).substring(2, 11),
-        productCode: d.productCode.trim(),
-        productName: (d.productName || d.productCode).trim(),
-        barcode: d.barcode.trim() || undefined,
-        unit: 'Adet', safetyStock: 0, initialQty: 0,
-        notes: `[Barkod Paneli ${this.ui.todayIsoDate}]: Eşleşmeyen ürün kullanıcı onayıyla eklendi.`
-      };
-      await this.store.db.saveStok(card);
+      const card = await this.catalog.registerMissingPartFromBarcode({
+        productCode: d.productCode,
+        productName: d.productName,
+        barcode: d.barcode,
+        todayIsoDate: this.ui.todayIsoDate
+      });
       this.missingDraft.set(null);
       this.lastLabelMatch.set({
         matched: true, part: card, matchedBy: 'product_code',
         detectedProductCode: card.productCode, detectedBarcode: card.barcode || '', detectedName: card.productName,
         candidates: [card.productCode], summary: `Yeni stok kartı oluşturuldu: ${card.productCode} — ${card.productName}`
       });
-      this.engine.notify('success', `Yeni stok kartı eklendi: ${card.productCode}`);
       this.scannedPart.emit({ partId: card.id, code: card.productCode });
     } finally {
       this.savingMissing.set(false);

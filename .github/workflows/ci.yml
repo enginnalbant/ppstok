@@ -12,32 +12,46 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Setup Node.js
+      - name: Verify single lockfile policy (bun.lock only)
+        run: |
+          test -f bun.lock
+          test ! -f package-lock.json
+          test ! -f pnpm-lock.yaml
+          test ! -f yarn.lock
+
+      - name: Setup Bun
+        uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: "1.4.5"
+
+      - name: Setup Node.js (pinned v22 for test runner & Angular CLI)
         uses: actions/setup-node@v4
         with:
-          node-version: 22
-          cache: npm
+          node-version: "22"
 
-      - name: Setup Rust + wasm32 target
+      - name: Setup Rust + wasm32 target (from rust-toolchain.toml)
         uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy
           targets: wasm32-unknown-unknown
 
-      - name: Install Node dependencies
-        run: npm ci
+      - name: Install dependencies (frozen bun.lock)
+        run: bun install --frozen-lockfile
 
       - name: Rust format, clippy, unit tests, WASM & CLI build
-        run: npm run check:rust && npm run build:wasm && npm run build:cli
+        run: bun run check:rust && bun run build:wasm && bun run build:cli
 
-      - name: TypeScript typecheck & unit tests (including WASM parity)
-        run: npm run typecheck && npm test
+      - name: Real WASM binary smoke & checksum check
+        run: bun run verify:wasm
+
+      - name: TypeScript typecheck & unit tests (zero-test gate + WASM parity)
+        run: bun run typecheck && bun run test:ci
 
       - name: Architecture & file-size enforcement
-        run: npm run check:arch
+        run: bun run check:arch
 
       - name: Codebase index freshness check
-        run: npm run index:check
+        run: bun run index:check
 
       - name: Angular production build
-        run: npm run build
+        run: bun run build && test -f dist/index.html

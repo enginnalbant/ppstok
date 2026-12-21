@@ -1,9 +1,9 @@
 # Test Coverage & Gap Report
 
-- **Confirmed Test Files:** 50
-- **Confirmed Test Cases:** 249
-- **Modules with Confirmed Tests:** 20
-- **Modules Without Direct Unit Tests:** 16
+- **Confirmed Test Files:** 63
+- **Confirmed Test Cases:** 289
+- **Modules with Confirmed Tests:** 21
+- **Modules Without Direct Unit Tests:** 15
 
 ## Priority Gaps
 - Feature services (`features/*/services/*.service.ts`) rely on TypeScript typechecking, `ngc` template checking, and browser E2E smoke tests rather than isolated unit tests.

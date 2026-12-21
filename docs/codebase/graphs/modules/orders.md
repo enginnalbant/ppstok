@@ -16,9 +16,10 @@ flowchart LR
     order_form_utils_ts["order-form.utils.ts"]
     order_stats_utils_ts["order-stats.utils.ts"]
   end
-  features_orders -->|18| core_domain["core/domain"]
-  features_orders -->|12| core_state["core/state"]
+  features_orders -->|20| core_domain["core/domain"]
+  features_orders -->|13| core_state["core/state"]
   features_orders -->|11| models["models"]
+  features_orders -->|1| core_database["core/database"]
   features_orders -->|1| core_pdf["core/pdf"]
   features_shell["features/shell"] -->|2| features_orders
   app_root["app-root"] -->|1| features_orders

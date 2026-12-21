@@ -139,6 +139,40 @@ function detectBoundaryViolations(graph) {
   return violations;
 }
 
+const COMPONENT_FORBIDDEN_WRITE_PATTERNS = [
+  /\bdb\.(?:saveStok|saveStoklar|saveStokHareketi|saveStokHareketleri|deleteStok|commitAtomic)\s*\(/,
+  /\binvDb\.(?:saveStockItem|appendLedger|commitAtomic|executeReceiptTx)\s*\(/
+];
+
+const MAL_KABUL_FORBIDDEN_BYPASS_PATTERNS = [
+  /\bdb\.commitAtomic\s*\(/,
+  /colName:\s*['"]stokHareketleri['"]/
+];
+
+function detectForbiddenDirectWrites(tsFiles) {
+  const violations = [];
+  for (const file of tsFiles) {
+    const rel = relative(process.cwd(), file).replace(/\\/g, '/');
+    if (rel.endsWith('.spec.ts')) continue;
+    const content = readFileSync(file, 'utf8');
+    if (rel.startsWith('src/app/features/') && rel.endsWith('.component.ts')) {
+      for (const pat of COMPONENT_FORBIDDEN_WRITE_PATTERNS) {
+        if (pat.test(content)) {
+          violations.push({ file: rel, rule: `UI components must not invoke direct stock/ledger DB writers (${pat})` });
+        }
+      }
+    }
+    if (rel.startsWith('src/app/features/mal-kabul/services/')) {
+      for (const pat of MAL_KABUL_FORBIDDEN_BYPASS_PATTERNS) {
+        if (pat.test(content)) {
+          violations.push({ file: rel, rule: `mal-kabul services must route stock writes through StockReceiptCommandService (${pat})` });
+        }
+      }
+    }
+  }
+  return violations;
+}
+
 const files = [
   ...walk(resolve('src')),
   ...(statSync(resolve('rust')).isDirectory() ? walk(resolve('rust')) : [])
@@ -170,6 +204,7 @@ const tsFiles = files.filter(f => f.endsWith('.ts'));
 const importGraph = buildImportGraph(tsFiles);
 const cycles = detectCircularDeps(importGraph);
 const boundaryViolations = detectBoundaryViolations(importGraph);
+const directWriteViolations = detectForbiddenDirectWrites(tsFiles);
 
 console.log('=== ARCHITECTURE & FILE-SIZE AUDIT ===');
 console.log(`Modular files checked : ${modularCount}`);
@@ -177,6 +212,7 @@ console.log(`Average modular size  : ${modularCount ? Math.round(modularLinesTot
 console.log(`Modular violations    : ${modularViolations.length}`);
 console.log(`Circular dependencies : ${cycles.length}`);
 console.log(`Boundary violations   : ${boundaryViolations.length}`);
+console.log(`Direct-write bypasses : ${directWriteViolations.length}`);
 console.log(`Legacy monolith debt  : ${legacyViolations.length} (${legacyViolations.map(v => `${v.rel}: ${v.lines}L`).join(', ')})`);
 
 if (modularViolations.length > 0) {
@@ -198,7 +234,14 @@ if (boundaryViolations.length > 0) {
   }
 }
 
-if (modularViolations.length > 0 || cycles.length > 0 || boundaryViolations.length > 0) {
+if (directWriteViolations.length > 0) {
+  console.error('\nFAILED: Forbidden direct stock/ledger write bypasses detected:');
+  for (const d of directWriteViolations) {
+    console.error(`  - ${d.file}: ${d.rule}`);
+  }
+}
+
+if (modularViolations.length > 0 || cycles.length > 0 || boundaryViolations.length > 0 || directWriteViolations.length > 0) {
   process.exit(1);
 }
-console.log('\nPASS: All modular TS & Rust files comply with size limits, layer boundaries, and have 0 circular dependencies.');
+console.log('\nPASS: All modular TS & Rust files comply with size limits, layer boundaries, direct-write gates, and have 0 circular dependencies.');

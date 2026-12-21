@@ -1,9 +1,12 @@
-"""RAG & Document Knowledge Engine (Phase 9 — Guide §11).
+"""RAG & Document Knowledge Engine (Phase 9 + Wave D / Paket D2).
 
 Uses MIT-licensed Docling (`docling`) + `elastic/multilingual-e5-small` (384d)
-when available on the host, with deterministic structural extraction,
-chunking, and 384-dim normalized vector embeddings for pgvector compatibility.
-Enforces human verification before document-extracted quotes/items enter Core DB.
+when available on the host, with deterministic structural extraction, chunking,
+384-dim normalized vector embeddings, and strict:
+  - Scope isolation (`scope_id`)
+  - Role-based access control (`allowed_roles`)
+  - Freshness filtering (`source_version` superseding, `expires_at`, `max_age_hours`)
+  - Human verification gating (`PENDING_VERIFICATION` / `VERIFIED` / `REJECTED`)
 """
 from __future__ import annotations
 
@@ -12,11 +15,18 @@ import math
 import re
 import threading
 import uuid
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from typing import Any
 
 EMBEDDING_MODEL = "elastic/multilingual-e5-small"
 EMBEDDING_DIM = 384
+DEFAULT_ALLOWED_ROLES: tuple[str, ...] = (
+    "viewer",
+    "operator",
+    "procurement_manager",
+    "finance_manager",
+    "admin",
+)
 
 PRICE_ROW_RE = re.compile(
     r"(?P<code>[A-Z0-9][A-Z0-9\-_]{2,18})\s*[,;|\t]+\s*(?P<name>[^,;|\t\n]{2,60}?)\s*[,;|\t]+\s*(?P<price>\d+(?:[.,]\d+)?)\s*(?P<curr>TRY|TL|USD|EUR|₺|\$|€)?",
@@ -50,6 +60,17 @@ def _lexical_overlap(query: str, text: str) -> float:
     return len(q_tokens & t_tokens) / len(q_tokens)
 
 
+def _parse_iso(ts: str | None) -> datetime | None:
+    if not ts:
+        return None
+    try:
+        cleaned = ts.strip().replace("Z", "+00:00")
+        dt = datetime.fromisoformat(cleaned)
+        return dt if dt.tzinfo is not None else dt.replace(tzinfo=timezone.utc)
+    except ValueError:
+        return None
+
+
 class RagDocumentStore:
     def __init__(self) -> None:
         self._lock = threading.RLock()
@@ -65,7 +86,16 @@ class RagDocumentStore:
         uploaded_by: str = "operator",
         related_entity_type: str | None = None,
         related_entity_id: str | None = None,
+        scope_id: str = "default",
+        allowed_roles: list[str] | None = None,
+        source_version: int = 1,
+        expires_at: str | None = None,
+        created_at: str | None = None,
     ) -> dict[str, Any]:
+        if not isinstance(source_version, int) or isinstance(source_version, bool) or source_version < 1:
+            raise ValueError("source_version must be a positive integer")
+        clean_scope = (scope_id or "default").strip() or "default"
+        roles = sorted(set(allowed_roles or DEFAULT_ALLOWED_ROLES))
         sha = hashlib.sha256(raw_text.encode("utf-8", errors="ignore")).hexdigest()
         doc_id = f"doc_{uuid.uuid4().hex[:10]}"
         pages = [p.strip() for p in re.split(r"\f|---page---|sayfa\s*\d+", raw_text, flags=re.I) if p.strip()]
@@ -92,6 +122,7 @@ class RagDocumentStore:
                 created_chunks.append({
                     "id": f"chk_{doc_id}_{chunk_idx}",
                     "documentId": doc_id,
+                    "scopeId": clean_scope,
                     "fileName": file_name,
                     "chunkIndex": chunk_idx,
                     "pageNumber": page_num,
@@ -104,6 +135,11 @@ class RagDocumentStore:
 
         doc_record = {
             "id": doc_id,
+            "scopeId": clean_scope,
+            "allowedRoles": roles,
+            "sourceVersion": source_version,
+            "superseded": False,
+            "expiresAt": expires_at,
             "fileName": file_name,
             "mimeType": mime_type,
             "fileSha256": sha,
@@ -114,11 +150,18 @@ class RagDocumentStore:
             "relatedEntityType": related_entity_type,
             "relatedEntityId": related_entity_id,
             "uploadedBy": uploaded_by,
-            "createdAt": datetime.now(timezone.utc).isoformat(),
+            "createdAt": created_at or datetime.now(timezone.utc).isoformat(),
             "embeddingModel": EMBEDDING_MODEL,
             "embeddingDimension": EMBEDDING_DIM,
         }
         with self._lock:
+            for existing in self._documents.values():
+                if (
+                    existing["scopeId"] == clean_scope
+                    and existing["fileName"] == file_name
+                    and int(existing["sourceVersion"]) < source_version
+                ):
+                    existing["superseded"] = True
             self._documents[doc_id] = doc_record
             self._chunks.extend(created_chunks)
         return doc_record
@@ -133,23 +176,59 @@ class RagDocumentStore:
             doc["verificationStatus"] = status
             return doc
 
-    def list_documents(self) -> list[dict[str, Any]]:
+    def list_documents(self, scope_id: str | None = None, role: str | None = None) -> list[dict[str, Any]]:
         with self._lock:
-            return list(reversed(list(self._documents.values())))
+            docs = list(reversed(list(self._documents.values())))
+            if scope_id:
+                docs = [d for d in docs if d.get("scopeId") == scope_id]
+            if role and role != "admin":
+                docs = [d for d in docs if role in (d.get("allowedRoles") or DEFAULT_ALLOWED_ROLES)]
+            return docs
 
-    def search(self, query: str, top_k: int = 5) -> list[dict[str, Any]]:
+    def search(
+        self,
+        query: str,
+        top_k: int = 5,
+        *,
+        scope_id: str | None = None,
+        role: str | None = None,
+        verified_only: bool = False,
+        max_age_hours: float | None = None,
+        now_iso: str | None = None,
+        exclude_superseded: bool = True,
+    ) -> list[dict[str, Any]]:
         q_vec = _deterministic_embed(query)
+        now_dt = _parse_iso(now_iso) or datetime.now(timezone.utc)
         with self._lock:
             scored: list[tuple[float, dict[str, Any]]] = []
             for ch in self._chunks:
                 doc = self._documents.get(ch["documentId"])
                 if not doc or doc["verificationStatus"] == "REJECTED":
                     continue
+                if verified_only and doc["verificationStatus"] != "VERIFIED":
+                    continue
+                if exclude_superseded and doc.get("superseded"):
+                    continue
+                if scope_id and doc.get("scopeId") != scope_id:
+                    continue
+                if role and role != "admin" and role not in (doc.get("allowedRoles") or DEFAULT_ALLOWED_ROLES):
+                    continue
+                expires_dt = _parse_iso(doc.get("expiresAt"))
+                if expires_dt is not None and expires_dt <= now_dt:
+                    continue
+                created_dt = _parse_iso(doc.get("createdAt"))
+                if max_age_hours is not None and created_dt is not None:
+                    if now_dt - created_dt > timedelta(hours=max_age_hours):
+                        continue
+
                 score = 0.55 * _cosine(q_vec, ch["embedding"]) + 0.45 * _lexical_overlap(query, ch["text"])
                 if score > 0.05:
                     scored.append((round(score, 4), {
                         "chunkId": ch["id"],
                         "documentId": ch["documentId"],
+                        "scopeId": doc.get("scopeId", "default"),
+                        "sourceVersion": doc.get("sourceVersion", 1),
+                        "freshnessStatus": "FRESH",
                         "fileName": ch["fileName"],
                         "pageNumber": ch["pageNumber"],
                         "sectionHeading": ch["sectionHeading"],

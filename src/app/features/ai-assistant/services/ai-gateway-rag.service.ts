@@ -139,8 +139,11 @@ export class AiGatewayRagService {
     this.statusBanner.set(`${target.fileName} durumu '${status}' olarak güncellendi.`);
   }
 
-  searchDocuments(query: string, topK = 5): RagSearchHit[] {
-    const hits = searchRagChunks(this.chunks(), this.documents(), query, topK);
+  searchDocuments(query: string, topK = 5, policy?: { scopeId?: string; verifiedOnly?: boolean; maxAgeHours?: number }): RagSearchHit[] {
+    const hits = searchRagChunks(this.chunks(), this.documents(), query, topK, {
+      role: this.activeRole(),
+      ...policy
+    });
     this.lastSearchQuery.set(query);
     this.lastSearchHits.set(hits);
     return hits;

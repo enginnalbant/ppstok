@@ -24,7 +24,7 @@
       </tr>
     </thead>
     <tbody class="divide-y divide-zinc-100">
-      @for (row of entries().slice(0, 80); track row.id) {
+      @for (row of entries(); track row.id) {
         <tr class="hover:bg-zinc-50/70">
           <td class="py-2 px-3 font-mono tabular-nums text-zinc-500 whitespace-nowrap">{{ row.timestamp.slice(0, 16).replace('T', ' ') }}</td>
           <td class="py-2 px-3 font-mono font-semibold text-zinc-800">{{ row.operationType }}</td>
@@ -42,4 +42,12 @@
       }
     </tbody>
   </table>
+  @if (invDb.hasMore()['inventoryLedger']) {
+    <div class="px-4 py-3 border-t border-zinc-100 bg-zinc-50/50 flex justify-center">
+      <button type="button" (click)="invDb.loadMore('inventoryLedger')" [disabled]="invDb.loadingMore()['inventoryLedger']"
+              class="px-4 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 disabled:opacity-50 text-xs font-semibold text-zinc-700 cursor-pointer">
+        {{ invDb.loadingMore()['inventoryLedger'] ? 'Yükleniyor...' : 'Daha Fazla Defter Kaydı Yükle' }}
+      </button>
+    </div>
+  }
 </div>

@@ -23,6 +23,7 @@ services:
       - core_pgdata:/var/lib/postgresql/data
       - ./infrastructure/postgres/core-init.sql:/docker-entrypoint-initdb.d/01_core_init.sql:ro
       - ./database/core/001_core_schema.sql:/docker-entrypoint-initdb.d/02_core_schema.sql:ro
+      - ./database/core/002_outbox_bridge_hardening.sql:/docker-entrypoint-initdb.d/03_outbox_bridge_hardening.sql:ro
     networks:
       - core-net
     healthcheck:
@@ -46,7 +47,8 @@ services:
       - ai_pgdata:/var/lib/postgresql/data
       - ./infrastructure/postgres/ai-init.sql:/docker-entrypoint-initdb.d/01_ai_init.sql:ro
       - ./database/ai/001_ai_schema.sql:/docker-entrypoint-initdb.d/02_ai_schema.sql:ro
-      - ./database/ai/seeds/001_initial_ai_seed.sql:/docker-entrypoint-initdb.d/03_ai_seed.sql:ro
+      - ./database/ai/003_gateway_rag_persistence.sql:/docker-entrypoint-initdb.d/03_gateway_rag_persistence.sql:ro
+      - ./database/ai/seeds/001_initial_ai_seed.sql:/docker-entrypoint-initdb.d/04_ai_seed.sql:ro
     networks:
       - ai-net
     healthcheck:

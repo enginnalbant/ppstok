@@ -17,11 +17,10 @@ flowchart LR
     cari_view_helpers_utils_ts["cari-view-helpers.utils.ts"]
   end
   features_cari -->|13| core_state["core/state"]
-  features_cari -->|9| models["models"]
-  features_cari -->|9| core_domain["core/domain"]
+  features_cari -->|10| models["models"]
+  features_cari -->|8| core_domain["core/domain"]
   features_cari -->|3| core_wasm["core/wasm"]
   features_dashboard["features/dashboard"] -->|2| features_cari
   features_shell["features/shell"] -->|2| features_cari
   app_root["app-root"] -->|1| features_cari
-  features_tools["features/tools"] -->|1| features_cari
 ```

@@ -1,12 +1,24 @@
-import type { PartAttachment, PartAttribute } from './inventory-engine.models';
+export type StokHareketiType = 'Giriş' | 'Çıkış' | 'Transfer' | 'Fire/Hurda' | 'İade' | 'Düzeltme';
+export type DuplicateScanPolicy = 'ignore' | 'warn' | 'confirm';
+export type DuplicatePolicy = DuplicateScanPolicy | 'allow' | 'increment' | 'block' | string;
+export type InventorySubView =
+  | 'overview' | 'products' | 'receipts' | 'warehouses' | 'locations' | 'categories'
+  | 'suppliers' | 'quotations' | 'movements' | 'ledger' | 'events' | 'barcodes' | 'reconciliation' | 'settings' | string;
+export type InventoryOperationType =
+  | 'RECEIVE' | 'ISSUE' | 'ADJUST' | 'TRANSFER' | 'RESERVE' | 'RELEASE_RESERVE' | 'RECONCILE';
+export type InventoryEventType = string;
+export type BarcodeEntityType = 'part' | 'stock_item' | 'location' | 'warehouse' | 'receipt' | string;
+export type DashboardWidgetId = string;
 
 export interface StokKarti {
   id: string;
+  ownerId?: string;
+  inventoryScopeId?: string;
   productCode: string;
   productName: string;
   unit: string;
   safetyStock: number;
-  initialQty: number;
+  initialQty?: number;
   notes?: string;
   barcode?: string;
   image?: string;
@@ -14,129 +26,101 @@ export interface StokKarti {
   purchasePrice?: number;
   sellingPrice?: number;
   category?: string;
-  tags?: string[];
-  sku?: string;
-  manufacturer?: string;
-  mpn?: string;
-  description?: string;
   categoryId?: string;
-  variantOfId?: string;
-  maxStock?: number;
-  archived?: boolean;
-  reservedQty?: number;
-  defaultLocationId?: string;
-  specs?: string;
-  customAttributes?: PartAttribute[];
-  attachments?: PartAttachment[];
-  relatedPartIds?: string[];
-  /** True when stored purely as an AI/OCR/Camera reference catalog entry (hidden from active Stock page). */
-  catalogOnly?: boolean;
-  /** True once activated into live inventory via camera scan or explicit stock creation. */
-  enteredViaCamera?: boolean;
-  /** ISO timestamp when this stock card was activated into live inventory. */
-  activatedAt?: string;
-  /** Explicit active inventory scope ID (separates fresh camera inventory from untouched legacy stock). */
-  inventoryScopeId?: string;
+  warehouseId?: string;
+  locationId?: string;
+  tags?: string[];
+  active?: boolean;
+  [key: string]: any;
 }
-
-export type StokHareketiType = 'Giriş' | 'Çıkış' | 'Transfer' | 'Fire/Hurda' | 'İade' | 'Düzeltme';
 
 export interface StokHareketi {
   id: string;
+  ownerId?: string;
+  inventoryScopeId?: string;
   date: string;
   fisNo: string;
-  type: StokHareketiType;
+  type: StokHareketiType | string;
   productCode: string;
   productName: string;
   quantity: number;
-  location: string;
-  personel: string;
+  location?: string;
+  warehouseId?: string;
+  personel?: string;
   notes?: string;
   receiptId?: string;
-  transactionAt?: string;
-  direction?: 'IN' | 'OUT' | 'ADJUST';
-  previousQty?: number;
-  resultingQty?: number;
-  unit?: string;
-  lineIndex?: number;
-  status?: 'COMPLETED' | 'REVERSED';
-  inventoryScopeId?: string;
-}
-
-export interface StockReceiptLine {
-  id: string;
-  receiptId: string;
-  partId: string;
-  productCode: string;
-  productName: string;
-  barcode?: string;
-  quantity: number;
-  countedQty?: number;
-  unit: string;
-  movementDirection: 'IN' | 'OUT' | 'ADJUST';
-  previousBalance: number;
-  resultingBalance: number;
-  quantityDelta: number;
-  unitCost?: number;
-  movementId: string;
-  ledgerEntryId: string;
-  createdAt: string;
-}
-
-export interface StockReceipt {
-  id: string;
-  receiptNumber: string;
-  movementType: StokHareketiType;
-  transactionDate: string;
-  displayDateTime: string;
-  description: string;
-  status: 'COMPLETED' | 'REVERSED';
-  warehouseId: string | null;
-  warehouseDisabled: boolean;
-  responsiblePersonnelId: string | null;
-  personnelDisabled: boolean;
-  itemCount: number;
-  totalQuantity: number;
-  idempotencyKey: string;
-  lines: StockReceiptLine[];
-  createdAt: string;
-  createdBy: string;
-  inventoryScopeId?: string;
-}
-
-export interface InventoryCounter {
-  id: string;
-  year: number;
-  lastSeq: number;
-  updatedAt: string;
-}
-
-export interface AutoReorderItem {
-  productName: string;
-  productCode?: string;
-  currentStock: number;
-  safetyStock: number;
-  requisitionQty: number;
-  plannedQty: number;
-  pendingOrderQty: number;
-  totalCoverage: number;
-  shortageQty: number;
-  suggestedQty: number;
-  urgency: 'Kritik' | 'Yüksek' | 'Normal';
-  requestor: string;
-  notes: string;
-  selected: boolean;
+  [key: string]: any;
 }
 
 export interface StokSayimRapor {
   id: string;
+  ownerId?: string;
   date: string;
-  items: {
-    id: string;
-    productCode: string;
-    productName: string;
-    previousQty: number;
-    newQty: number;
-  }[];
+  personel?: string;
   notes?: string;
+  updatedCount?: number;
+  createdCount?: number;
+  items?: any[];
+  [key: string]: any;
+}
+
+export interface PartCategory {
+  id: string;
+  ownerId?: string;
+  name: string;
+  parentId?: string | null;
+  pathString: string;
+  description?: string;
+  code?: string;
+  [key: string]: any;
+}
+
+export interface Warehouse {
+  id: string;
+  ownerId?: string;
+  code?: string;
+  name?: string;
+  address?: string;
+  manager?: string;
+  totalCapacity?: number;
+  active?: boolean;
+  notes?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  [key: string]: any;
+}
+
+export interface StockLocation {
+  id: string;
+  ownerId?: string;
+  warehouseId: string;
+  parentId?: string | null;
+  code: string;
+  name: string;
+  pathString: string;
+  locationType: 'zone' | 'aisle' | 'rack' | 'shelf' | 'bin' | 'staging' | string;
+  capacity: number;
+  barcode?: string;
+  structural?: boolean;
+  [key: string]: any;
+}
+
+export interface StockItem {
+  id: string;
+  ownerId?: string;
+  inventoryScopeId?: string;
+  partId: string;
+  productCode: string;
+  productName?: string;
+  warehouseId: string;
+  locationId: string;
+  quantity: number;
+  reservedQty: number;
+  status: 'OK' | 'ATTENTION' | 'DAMAGED' | 'QUARANTINED' | 'RETURNED' | string;
+  unitCost?: number;
+  barcode?: string;
+  batchCode?: string;
+  serial?: string;
+  updatedAt: string;
+  [key: string]: any;
 }

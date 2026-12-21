@@ -1,189 +1,433 @@
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
-    // Default deny-all fallback
-    match /{document=**} {
-      allow read, write: if false;
-    }
 
-    // -------------------------------------------------------------------------
-    // Authentication & RBAC Helper Functions
-    // -------------------------------------------------------------------------
-    // Roles: 'admin', 'inventory_manager', 'operator', 'viewer', 'restricted'
-    // Non-anonymous authenticated users are required for all write operations and identity/audit access.
-    // Anonymous (guest) users are permitted read-only access to application collections via isViewer().
+    // =========================================================================
+    // Core Identity, Ownership, and Hygiene Helpers
+    // =========================================================================
     function isSignedIn() {
       return request.auth != null
         && request.auth.uid != null
-        && (!('firebase' in request.auth.token)
-            || !('sign_in_provider' in request.auth.token.firebase)
-            || request.auth.token.firebase.sign_in_provider != 'anonymous');
+        && request.auth.token.email_verified == true
+        && request.auth.token.firebase.sign_in_provider != 'anonymous';
     }
 
-    function isAnonymousGuest() {
-      return request.auth != null
-        && request.auth.uid != null
-        && 'firebase' in request.auth.token
-        && 'sign_in_provider' in request.auth.token.firebase
-        && request.auth.token.firebase.sign_in_provider == 'anonymous';
+    function existing() {
+      return resource.data;
     }
 
-    function userRole() {
-      return ('role' in request.auth.token
-              && request.auth.token.role is string
-              && request.auth.token.role.size() > 0)
-        ? request.auth.token.role
-        : (exists(/databases/$(database)/documents/users/$(request.auth.uid))
-            ? get(/databases/$(database)/documents/users/$(request.auth.uid)).data.get('role', 'viewer')
-            : 'viewer');
+    function incoming() {
+      return request.resource.data;
     }
 
-    function isAdmin() {
-      return isSignedIn() && userRole() == 'admin';
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
     }
 
-    function isManager() {
-      return isSignedIn() && userRole() in ['admin', 'inventory_manager'];
+    function hasActiveMemberRole(targetOwnerId, allowedRoles) {
+      return isSignedIn()
+        && targetOwnerId is string
+        && exists(/databases/$(database)/documents/memberships/$(targetOwnerId + '_' + request.auth.uid))
+        && get(/databases/$(database)/documents/memberships/$(targetOwnerId + '_' + request.auth.uid)).data.active == true
+        && get(/databases/$(database)/documents/memberships/$(targetOwnerId + '_' + request.auth.uid)).data.ownerId == targetOwnerId
+        && get(/databases/$(database)/documents/memberships/$(targetOwnerId + '_' + request.auth.uid)).data.uid == request.auth.uid
+        && get(/databases/$(database)/documents/memberships/$(targetOwnerId + '_' + request.auth.uid)).data.role in allowedRoles;
     }
 
-    function isOperator() {
-      return isSignedIn() && userRole() in ['admin', 'inventory_manager', 'operator'];
+    function isDocOwner() {
+      return isSignedIn()
+        && existing().ownerId is string
+        && existing().ownerId == request.auth.uid;
     }
 
-    function isViewer() {
-      return isAnonymousGuest()
-        || (isSignedIn() && userRole() in ['admin', 'inventory_manager', 'operator', 'viewer']);
+    function isIncomingOwner() {
+      return isSignedIn()
+        && incoming().ownerId is string
+        && incoming().ownerId == request.auth.uid;
     }
 
-    // -------------------------------------------------------------------------
-    // Schema & Field Validators
-    // -------------------------------------------------------------------------
+    function canManageRoles(targetOwnerId) {
+      return isOwner(targetOwnerId) || hasActiveMemberRole(targetOwnerId, ['owner', 'admin']);
+    }
+
+    function canWriteStock(targetOwnerId) {
+      return isOwner(targetOwnerId) || hasActiveMemberRole(targetOwnerId, ['owner', 'admin', 'warehouse_operator']);
+    }
+
+    function canReverseReceipt(targetOwnerId) {
+      return isOwner(targetOwnerId) || hasActiveMemberRole(targetOwnerId, ['owner', 'admin', 'finance']);
+    }
+
+    function canApproveOrder(targetOwnerId) {
+      return isOwner(targetOwnerId) || hasActiveMemberRole(targetOwnerId, ['owner', 'admin', 'purchasing']);
+    }
+
+    function canReadWorkspaceDoc() {
+      return isDocOwner()
+        || hasActiveMemberRole(existing().ownerId, ['owner', 'admin', 'warehouse_operator', 'purchasing', 'finance', 'viewer']);
+    }
+
+    function ownerUnchanged() {
+      return incoming().ownerId == existing().ownerId;
+    }
+
     function isValidId(id) {
-      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-\\.]+$');
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && !id.matches('.*(\\.\\.|/|\\\\).*');
     }
 
-    function isStr(v, maxLen) {
-      return v is string && v.size() <= maxLen;
+    function isNonEmptyString(val, maxLen) {
+      return val is string && val.size() >= 1 && val.size() <= maxLen;
     }
 
-    function isValidUserProfile(d) {
-      return d.keys().hasAll(['role'])
-        && d.role in ['admin', 'inventory_manager', 'operator', 'viewer', 'restricted']
-        && (!('email' in d) || d.email == null || isStr(d.email, 254))
-        && (!('displayName' in d) || d.displayName == null || isStr(d.displayName, 160))
-        && (!('photoURL' in d) || d.photoURL == null || isStr(d.photoURL, 512))
-        && (!('phoneNumber' in d) || d.phoneNumber == null || isStr(d.phoneNumber, 40))
-        && (!('lastLoginAt' in d) || d.lastLoginAt == null || isStr(d.lastLoginAt, 64) || d.lastLoginAt is timestamp);
+    function isOptString(d, field, maxLen) {
+      return !(field in d) || d[field] == null || (d[field] is string && d[field].size() <= maxLen);
     }
 
-    function isValidPartCategory(d) {
-      return d.keys().hasAll(['id', 'name', 'pathString'])
-        && isStr(d.id, 128) && isStr(d.name, 160) && isStr(d.pathString, 400);
+    function isOptNumber(d, field) {
+      return !(field in d) || d[field] == null || d[field] is number;
     }
 
-    function isValidWarehouse(d) {
-      return d.keys().hasAll(['id', 'code', 'name', 'totalCapacity', 'active'])
-        && isStr(d.id, 128) && isStr(d.code, 64) && isStr(d.name, 160)
+    function isOptBool(d, field) {
+      return !(field in d) || d[field] == null || d[field] is bool;
+    }
+
+    function isValidCurrency(val) {
+      return val in ['₺', '$', '€', 'TRY', 'USD', 'EUR'];
+    }
+
+    function hasValidBaseDoc(d, id) {
+      return d.keys().size() <= 60
+        && isNonEmptyString(d.ownerId, 128)
+        && (d.ownerId == request.auth.uid || hasActiveMemberRole(d.ownerId, ['owner', 'admin', 'warehouse_operator', 'purchasing', 'finance']))
+        && (!('id' in d) || (d.id is string && d.id == id && d.id.size() <= 128));
+    }
+
+    function isValidMembership(d, id) {
+      return d.keys().hasAll(['id', 'ownerId', 'uid', 'businessScopeId', 'role', 'active', 'grantedBy', 'createdAt', 'updatedAt'])
+        && d.keys().hasOnly(['id', 'ownerId', 'uid', 'businessScopeId', 'role', 'active', 'grantedBy', 'createdAt', 'updatedAt'])
+        && d.id == id
+        && id == (d.ownerId + '_' + d.uid)
+        && isNonEmptyString(d.ownerId, 128)
+        && isNonEmptyString(d.uid, 128)
+        && isNonEmptyString(d.businessScopeId, 128)
+        && d.role in ['owner', 'admin', 'warehouse_operator', 'purchasing', 'finance', 'viewer']
+        && d.active is bool
+        && d.grantedBy == request.auth.uid
+        && isNonEmptyString(d.createdAt, 64)
+        && isNonEmptyString(d.updatedAt, 64);
+    }
+
+    // =========================================================================
+    // Entity Validators
+    // =========================================================================
+    function isValidUserProfile(d, userId) {
+      return d.keys().hasOnly(['uid', 'ownerId', 'email', 'displayName', 'photoURL', 'lastLoginAt', 'updatedAt'])
+        && d.ownerId == userId
+        && (!('uid' in d) || d.uid == userId)
+        && isOptString(d, 'email', 254)
+        && isOptString(d, 'displayName', 160)
+        && isOptString(d, 'photoURL', 512)
+        && (!('lastLoginAt' in d) || d.lastLoginAt == null || d.lastLoginAt is timestamp)
+        && (!('updatedAt' in d) || d.updatedAt == null || d.updatedAt is timestamp || (d.updatedAt is string && d.updatedAt.size() <= 64));
+    }
+
+    function isValidAuditLog(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.action, 120)
+        && isNonEmptyString(d.timestamp, 64)
+        && isOptString(d, 'entityType', 80)
+        && isOptString(d, 'entityId', 128);
+    }
+
+    function isValidCari(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.name, 200)
+        && isOptString(d, 'phone', 64)
+        && isOptString(d, 'address', 500)
+        && isOptString(d, 'taxNo', 64)
+        && isOptString(d, 'authorizedPerson', 160);
+    }
+
+    function isValidSiparis(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.cariId, 128)
+        && isNonEmptyString(d.date, 64)
+        && isNonEmptyString(d.orderNo, 64)
+        && d.items is list && d.items.size() <= 200
+        && isOptString(d, 'cariOrderNo', 64)
+        && isOptNumber(d, 'vadeDays')
+        && (!('currency' in d) || d.currency == null || isValidCurrency(d.currency))
+        && isOptString(d, 'notes', 2000)
+        && isOptString(d, 'siparisDurumu', 64)
+        && isOptBool(d, 'cancelled');
+    }
+
+    function isValidStokKarti(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.productCode, 128)
+        && isNonEmptyString(d.productName, 240)
+        && isOptString(d, 'unit', 32)
+        && isOptNumber(d, 'safetyStock')
+        && isOptNumber(d, 'initialQty')
+        && isOptNumber(d, 'purchasePrice')
+        && isOptNumber(d, 'sellingPrice')
+        && isOptString(d, 'notes', 2000)
+        && isOptString(d, 'barcode', 128)
+        && isOptString(d, 'image', 100000)
+        && isOptString(d, 'targetCariId', 128)
+        && isOptString(d, 'category', 160)
+        && isOptString(d, 'inventoryScopeId', 128);
+    }
+
+    function isValidPlannedOrder(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.title, 240)
+        && d.items is list && d.items.size() <= 200
+        && isOptString(d, 'plannedDate', 64)
+        && isOptString(d, 'notes', 2000)
+        && (!('currency' in d) || d.currency == null || isValidCurrency(d.currency))
+        && (!('priority' in d) || d.priority in ['Düşük', 'Orta', 'Yüksek', 'Kritik'])
+        && (!('stage' in d) || d.stage in ['Draft', 'Onay Bekliyor', 'Onaylandı', 'Siparişe Dönüştürüldü']);
+    }
+
+    function isValidRequisition(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.productName, 240)
+        && d.quantity is number && d.quantity >= 0
+        && isNonEmptyString(d.date, 64)
+        && isOptString(d, 'productCode', 128)
+        && isOptString(d, 'requestor', 160)
+        && isOptString(d, 'notes', 2000)
+        && (!('urgency' in d) || d.urgency in ['Kritik', 'Yüksek', 'Normal'])
+        && (!('status' in d) || d.status in ['Beklemede', 'Sipariş Geçildi', 'İptal']);
+    }
+
+    function isValidCariMovement(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.cariId, 128)
+        && isNonEmptyString(d.date, 64)
+        && d.amount is number && d.amount >= 0
+        && d.direction in ['A', 'B']
+        && (!('currency' in d) || d.currency == null || isValidCurrency(d.currency))
+        && isOptString(d, 'dueDate', 64)
+        && isOptString(d, 'type', 80)
+        && isOptString(d, 'description', 1000)
+        && isOptString(d, 'documentNo', 128);
+    }
+
+    function isValidSubcontractingWork(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.productName, 240)
+        && d.quantity is number && d.quantity >= 0
+        && isNonEmptyString(d.subcontractorId, 128)
+        && d.status in ['GÖNDERİLDİ', 'İŞLEMEDE', 'TESLİM ALINDI', 'İPTAL']
+        && isOptNumber(d, 'receivedQty')
+        && isOptString(d, 'fasonNo', 64)
+        && isOptString(d, 'cariFasonNo', 64)
+        && isOptString(d, 'productCode', 128)
+        && isOptString(d, 'sentDate', 64)
+        && isOptString(d, 'expectedDate', 64)
+        && isOptString(d, 'receivedDate', 64)
+        && isOptString(d, 'notes', 2000);
+    }
+
+    function isValidMutabakat(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.cariId, 128)
+        && isNonEmptyString(d.period, 64)
+        && d.ourBalance is number
+        && d.supplierBalance is number
+        && d.status in ['MUTABIK', 'FARK VAR', 'BEKLEMEDE']
+        && isNonEmptyString(d.updateDate, 64)
+        && isOptString(d, 'notes', 2000);
+    }
+
+    function isValidStokHareketi(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.date, 64)
+        && isNonEmptyString(d.fisNo, 64)
+        && d.type in ['Giriş', 'Çıkış', 'Transfer', 'Fire/Hurda', 'İade', 'Düzeltme']
+        && isNonEmptyString(d.productCode, 128)
+        && isNonEmptyString(d.productName, 240)
+        && d.quantity is number
+        && isOptString(d, 'location', 160)
+        && isOptString(d, 'personel', 160)
+        && isOptString(d, 'notes', 2000)
+        && isOptString(d, 'inventoryScopeId', 128);
+    }
+
+    function isValidStokSayimRapor(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.date, 64)
+        && isOptString(d, 'personel', 160)
+        && isOptString(d, 'notes', 2000);
+    }
+
+    function isValidCariFasonFiyat(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.cariId, 128)
+        && isNonEmptyString(d.cariName, 200)
+        && isNonEmptyString(d.productCode, 128)
+        && isNonEmptyString(d.productName, 240)
+        && d.price is number && d.price >= 0
+        && isValidCurrency(d.currency)
+        && isNonEmptyString(d.lastUpdated, 64)
+        && (!('history' in d) || (d.history is list && d.history.size() <= 50));
+    }
+
+    function isValidWorkspaceDoc(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isOptString(d, 'title', 240)
+        && isOptString(d, 'name', 200)
+        && isOptString(d, 'notes', 2000)
+        && isOptString(d, 'content', 20000)
+        && isOptString(d, 'url', 1000)
+        && isOptString(d, 'date', 64)
+        && isOptString(d, 'createdAt', 64);
+    }
+
+    function isValidPartCategory(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.name, 160)
+        && isNonEmptyString(d.pathString, 400)
+        && isOptString(d, 'parentId', 128)
+        && isOptString(d, 'description', 500);
+    }
+
+    function isValidWarehouse(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.code, 64)
+        && isNonEmptyString(d.name, 160)
         && d.totalCapacity is number && d.totalCapacity >= 0
-        && d.active is bool;
+        && d.active is bool
+        && isOptString(d, 'address', 400)
+        && isOptString(d, 'manager', 120)
+        && isOptString(d, 'notes', 500);
     }
 
-    function isValidStockLocation(d) {
-      return d.keys().hasAll(['id', 'warehouseId', 'code', 'name', 'pathString', 'locationType', 'capacity'])
-        && isStr(d.id, 128) && isStr(d.warehouseId, 128) && isStr(d.code, 64)
-        && isStr(d.name, 160) && isStr(d.pathString, 400)
+    function isValidStockLocation(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.warehouseId, 128)
+        && isNonEmptyString(d.code, 64)
+        && isNonEmptyString(d.name, 160)
+        && isNonEmptyString(d.pathString, 400)
         && d.locationType in ['zone', 'aisle', 'rack', 'shelf', 'bin', 'staging']
-        && d.capacity is number && d.capacity >= 0;
+        && d.capacity is number && d.capacity >= 0
+        && isOptString(d, 'parentId', 128)
+        && isOptString(d, 'barcode', 128)
+        && isOptBool(d, 'structural');
     }
 
-    function isValidStockItem(d) {
-      return d.keys().hasAll(['id', 'partId', 'productCode', 'warehouseId', 'locationId', 'quantity', 'reservedQty', 'status', 'updatedAt'])
-        && isStr(d.id, 128) && isStr(d.partId, 128) && isStr(d.productCode, 128)
-        && isStr(d.warehouseId, 128) && isStr(d.locationId, 128)
-        && d.quantity is number && d.reservedQty is number && d.reservedQty >= 0
+    function isValidStockItem(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.partId, 128)
+        && isNonEmptyString(d.productCode, 128)
+        && isNonEmptyString(d.warehouseId, 128)
+        && isNonEmptyString(d.locationId, 128)
+        && d.quantity is number && d.quantity >= 0
+        && d.reservedQty is number && d.reservedQty >= 0
         && d.status in ['OK', 'ATTENTION', 'DAMAGED', 'QUARANTINED', 'RETURNED']
-        && isStr(d.updatedAt, 64);
+        && isNonEmptyString(d.updatedAt, 64)
+        && isOptString(d, 'productName', 240)
+        && isOptString(d, 'barcode', 128)
+        && isOptString(d, 'inventoryScopeId', 128);
     }
 
-    function isValidSupplierPart(d) {
-      return d.keys().hasAll(['id', 'cariId', 'partId', 'productCode', 'supplierSku', 'unitPrice', 'currency', 'leadTimeDays'])
-        && isStr(d.id, 128) && isStr(d.cariId, 128) && isStr(d.partId, 128)
-        && isStr(d.productCode, 128) && isStr(d.supplierSku, 128)
+    function isValidSupplierPart(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.cariId, 128)
+        && isNonEmptyString(d.partId, 128)
+        && isNonEmptyString(d.productCode, 128)
+        && isNonEmptyString(d.supplierSku, 128)
         && d.unitPrice is number && d.unitPrice >= 0
-        && d.currency in ['₺', '$', '€']
-        && d.leadTimeDays is number && d.leadTimeDays >= 0;
+        && isValidCurrency(d.currency)
+        && d.leadTimeDays is number && d.leadTimeDays >= 0
+        && isOptString(d, 'cariName', 200)
+        && isOptString(d, 'productName', 240)
+        && isOptString(d, 'lastUpdated', 64);
     }
 
-    function isValidPurchaseQuotation(d) {
-      return d.keys().hasAll(['id', 'partId', 'productCode', 'productName', 'requestedQty', 'status', 'quotes', 'createdAt', 'updatedAt'])
-        && isStr(d.id, 128) && isStr(d.partId, 128) && isStr(d.productCode, 128)
-        && isStr(d.productName, 240) && d.requestedQty is number && d.requestedQty > 0
+    function isValidQuotation(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.partId, 128)
+        && isNonEmptyString(d.productCode, 128)
+        && isNonEmptyString(d.productName, 240)
+        && d.requestedQty is number && d.requestedQty > 0
         && d.status in ['Taslak', 'Değerlendirmede', 'Onaylandı', 'Siparişe Dönüştü']
-        && d.quotes is list && d.quotes.size() <= 3;
+        && isNonEmptyString(d.createdAt, 64)
+        && isNonEmptyString(d.updatedAt, 64);
     }
 
-    function isValidLedgerEntry(d) {
-      return d.keys().hasAll(['id', 'transactionId', 'idempotencyKey', 'operationType', 'partId', 'productCode', 'quantityDelta', 'previousQty', 'resultingQty', 'timestamp', 'actor'])
-        && isStr(d.id, 128) && isStr(d.transactionId, 128) && isStr(d.idempotencyKey, 160)
+    function isValidLedgerEntry(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.transactionId, 128)
+        && isNonEmptyString(d.idempotencyKey, 160)
         && d.operationType in ['RECEIVE', 'ISSUE', 'ADJUST', 'TRANSFER', 'RESERVE', 'RELEASE_RESERVE', 'RECONCILE']
-        && isStr(d.partId, 128) && isStr(d.productCode, 128)
-        && d.quantityDelta is number && d.previousQty is number && d.resultingQty is number
-        && isStr(d.timestamp, 64) && isStr(d.actor, 120);
+        && isNonEmptyString(d.partId, 128)
+        && isNonEmptyString(d.productCode, 128)
+        && d.quantityDelta is number
+        && d.previousQty is number
+        && d.resultingQty is number
+        && isNonEmptyString(d.timestamp, 64)
+        && isNonEmptyString(d.actor, 120)
+        && isOptString(d, 'inventoryScopeId', 128);
     }
 
-    function isValidInventoryEvent(d) {
-      return d.keys().hasAll(['id', 'type', 'producer', 'timestamp', 'entityId', 'summary', 'actor', 'severity'])
-        && isStr(d.id, 128) && isStr(d.type, 64) && isStr(d.producer, 120)
-        && isStr(d.timestamp, 64) && isStr(d.entityId, 128)
-        && isStr(d.summary, 400) && isStr(d.actor, 120)
-        && d.severity in ['info', 'warning', 'critical', 'success'];
+    function isValidDomainEvent(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.type, 64)
+        && isNonEmptyString(d.producer, 120)
+        && isNonEmptyString(d.timestamp, 64)
+        && isNonEmptyString(d.entityId, 128)
+        && isNonEmptyString(d.summary, 400)
+        && isNonEmptyString(d.actor, 120)
+        && d.severity in ['info', 'warning', 'critical', 'success']
+        && isOptString(d, 'inventoryScopeId', 128);
     }
 
-    function isValidInventorySettings(d) {
-      return d.keys().hasAll(['id', 'allowNegativeStock', 'defaultSafetyStock', 'barcodePrefix'])
-        && isStr(d.id, 64) && d.allowNegativeStock is bool
+    function isValidInventorySettings(d, id) {
+      return hasValidBaseDoc(d, id)
+        && d.allowNegativeStock is bool
         && d.defaultSafetyStock is number && d.defaultSafetyStock >= 0
-        && isStr(d.barcodePrefix, 16);
+        && isNonEmptyString(d.barcodePrefix, 16)
+        && isOptString(d, 'defaultActor', 120)
+        && isOptString(d, 'activeInventoryScopeId', 128);
     }
 
-    function isValidStockReceipt(d) {
-      return d.keys().hasAll([
-          'id', 'receiptNumber', 'movementType', 'transactionDate', 'status',
-          'itemCount', 'totalQuantity', 'idempotencyKey', 'lines', 'createdAt', 'createdBy'
-        ])
-        && isValidId(d.id)
-        && isStr(d.receiptNumber, 64) && d.receiptNumber.size() > 0
-        && d.movementType in ['Giriş', 'Çıkış', 'Transfer', 'Fire/Hurda', 'İade', 'Düzeltme']
-        && isStr(d.transactionDate, 64)
+    function isValidStockReceipt(d, id) {
+      return hasValidBaseDoc(d, id)
+        && isNonEmptyString(d.receiptNumber, 64)
+        && d.movementType in ['Giriş', 'Çıkış', 'Transfer', 'Fire/Hurda', 'İade', 'Düzeltme', 'Ters Fiş']
+        && isNonEmptyString(d.transactionDate, 64)
         && d.status in ['COMPLETED', 'REVERSED']
-        && d.itemCount is number && d.itemCount > 0 && d.itemCount <= 200
-        && d.totalQuantity is number && d.totalQuantity >= 0
-        && isStr(d.idempotencyKey, 160)
-        && d.lines is list && d.lines.size() > 0 && d.lines.size() <= 200
-        && isStr(d.createdAt, 64) && isStr(d.createdBy, 120);
+        && d.itemCount is number && d.itemCount >= 1
+        && d.totalQuantity is number && d.totalQuantity > 0
+        && isNonEmptyString(d.idempotencyKey, 160)
+        && isNonEmptyString(d.createdAt, 64)
+        && isNonEmptyString(d.createdBy, 120)
+        && isOptString(d, 'description', 500)
+        && isOptString(d, 'inventoryScopeId', 128)
+        && isOptString(d, 'payloadFingerprint', 128)
+        && isOptString(d, 'reversesReceiptId', 128)
+        && isOptString(d, 'reversedByReceiptId', 128)
+        && isOptString(d, 'reversalReason', 500);
     }
 
-    function isValidInventoryCounter(d) {
-      return d.keys().hasAll(['id', 'year', 'lastSeq', 'updatedAt'])
-        && isValidId(d.id)
+    function isValidInventoryCounter(d, id) {
+      return hasValidBaseDoc(d, id)
         && d.year is number && d.year >= 2020 && d.year <= 2100
-        && d.lastSeq is number && d.lastSeq >= 0
-        && isStr(d.updatedAt, 64);
+        && d.lastSeq is number && d.lastSeq >= 1
+        && isNonEmptyString(d.updatedAt, 64);
     }
 
     function isValidIntegrationOutboxEvent(d) {
-      return d.keys().hasAll([
-          'id', 'eventId', 'eventType', 'aggregateType', 'aggregateId',
-          'sourceSystem', 'sourceVersion', 'idempotencyKey', 'correlationId',
-          'actor', 'payload', 'occurredAt', 'attemptCount', 'processingStatus'
-        ])
-        && d.keys().hasOnly([
-          'id', 'eventId', 'eventType', 'aggregateType', 'aggregateId',
-          'sourceSystem', 'sourceVersion', 'idempotencyKey', 'correlationId',
-          'actor', 'payload', 'occurredAt', 'publishedAt', 'attemptCount',
-          'processingStatus', 'lastError'
-        ])
-        && isValidId(d.id) && d.eventId == d.id
+      return d.keys().size() <= 32
+        && d.ownerId == request.auth.uid
+        && isNonEmptyString(d.id, 128)
+        && isNonEmptyString(d.eventId, 128)
         && d.eventType in [
           'StockReceived', 'StockIssued', 'StockTransferred', 'StockAdjusted', 'StockReserved', 'StockReleased',
           'PurchaseRequestCreated', 'SupplierQuoteReceived', 'SupplierQuoteUpdated',
@@ -196,230 +440,363 @@ service cloud.firestore {
           'Product', 'StockItem', 'StockMovement', 'PurchaseRequest', 'SupplierQuote',
           'PurchaseOrder', 'SubcontractOrder', 'CurrentAccount', 'Invoice', 'Payment'
         ]
-        && isStr(d.aggregateId, 128) && d.aggregateId.size() > 0
+        && isNonEmptyString(d.aggregateId, 128)
         && d.sourceSystem in ['CORE_FIRESTORE', 'CORE_POSTGRES']
         && d.sourceVersion is number && d.sourceVersion >= 1
-        && isStr(d.idempotencyKey, 160) && d.idempotencyKey.size() > 0
-        && isStr(d.correlationId, 128) && d.correlationId.size() > 0
-        && isStr(d.actor, 120) && d.actor.size() > 0
+        && isNonEmptyString(d.idempotencyKey, 160)
+        && isNonEmptyString(d.correlationId, 128)
+        && isNonEmptyString(d.actor, 120)
         && d.payload is map
-        && isStr(d.occurredAt, 64) && d.occurredAt.size() > 0
-        && (!('publishedAt' in d) || d.publishedAt == null || isStr(d.publishedAt, 64))
-        && d.attemptCount is number && d.attemptCount >= 0 && d.attemptCount <= 10
+        && isNonEmptyString(d.occurredAt, 64)
+        && d.attemptCount is number && d.attemptCount >= 0
         && d.processingStatus in ['PENDING', 'PROCESSING', 'PUBLISHED', 'FAILED', 'DEAD_LETTER']
-        && (!('lastError' in d) || d.lastError == null || isStr(d.lastError, 500));
+        && isOptString(d, 'publishedAt', 64)
+        && isOptString(d, 'lastError', 500);
     }
 
-    // -------------------------------------------------------------------------
-    // Identity & Audit Collections
-    // -------------------------------------------------------------------------
-    match /users/{uid} {
-      allow read: if isSignedIn() && (request.auth.uid == uid || isAdmin());
-      allow create: if isValidId(uid)
-        && isValidUserProfile(request.resource.data)
-        && (isAdmin()
-            || (isSignedIn()
-                && request.auth.uid == uid
-                && request.resource.data.role == 'viewer'));
-      allow update: if isValidId(uid)
-        && isValidUserProfile(request.resource.data)
-        && (isAdmin()
-            || (isSignedIn()
-                && request.auth.uid == uid
-                && request.resource.data.role == resource.data.role
-                && request.resource.data.diff(resource.data).affectedKeys()
-                    .hasOnly(['displayName', 'photoURL', 'lastLoginAt', 'email', 'phoneNumber'])));
-      allow delete: if isAdmin() && isValidId(uid);
+    function isValidOutboxTransition() {
+      return existing().processingStatus != 'PUBLISHED'
+        && ownerUnchanged()
+        && incoming().id == existing().id
+        && incoming().eventId == existing().eventId
+        && incoming().eventType == existing().eventType
+        && incoming().aggregateType == existing().aggregateType
+        && incoming().aggregateId == existing().aggregateId
+        && incoming().sourceSystem == existing().sourceSystem
+        && incoming().sourceVersion == existing().sourceVersion
+        && incoming().idempotencyKey == existing().idempotencyKey
+        && incoming().correlationId == existing().correlationId
+        && incoming().actor == existing().actor
+        && incoming().payload == existing().payload
+        && incoming().occurredAt == existing().occurredAt
+        && incoming().attemptCount >= existing().attemptCount
+        && isValidIntegrationOutboxEvent(incoming());
+    }
+
+    // =========================================================================
+    // User Profile & Audit Collections
+    // =========================================================================
+    match /users/{userId} {
+      allow get: if isValidId(userId) && isOwner(userId);
+      allow list: if false;
+      allow create, update: if isValidId(userId) && isOwner(userId) && isValidUserProfile(incoming(), userId);
+      allow delete: if false;
+    }
+
+    match /memberships/{membershipId} {
+      allow get: if isValidId(membershipId)
+        && (isOwner(existing().uid) || canManageRoles(existing().ownerId));
+      allow list: if isSignedIn() && (existing().uid == request.auth.uid || existing().ownerId == request.auth.uid);
+      allow create: if isValidId(membershipId)
+        && isValidMembership(incoming(), membershipId)
+        && canManageRoles(incoming().ownerId)
+        && incoming().uid != request.auth.uid;
+      allow update: if isValidId(membershipId)
+        && isValidMembership(incoming(), membershipId)
+        && ownerUnchanged()
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && canManageRoles(existing().ownerId)
+        && existing().uid != request.auth.uid;
+      allow delete: if false; // Revoke by setting active = false to preserve audit trail
     }
 
     match /auditLogs/{id} {
-      allow read: if isManager();
-      allow create: if isOperator() && isValidId(id);
-      allow update, delete: if false; // Immutable audit log
+      allow get: if isValidId(id) && canReadWorkspaceDoc();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidAuditLog(incoming(), id);
+      allow update, delete: if false;
     }
 
-    // -------------------------------------------------------------------------
-    // Existing Application Collections (RBAC-enforced)
-    // -------------------------------------------------------------------------
+    // =========================================================================
+    // Core ERP Collections (Strict Per-User Ownership)
+    // =========================================================================
     match /cariler/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /siparisler/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /stoklar/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /plannedOrders/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /talepler/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /cariHareketleri/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /fasonIsler/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /mutabakatlar/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /stokHareketleri/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /stokSayimRaporlar/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /cariFasonFiyatlar/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /jobShipments/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /sablonlar/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /notebooks/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /notes/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /todos/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /events/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /reminders/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
-    }
-    match /bookmarks/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator();
-      allow delete: if isManager();
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidCari(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidCari(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
     }
 
-    // -------------------------------------------------------------------------
-    // InvenTree-powered Inventory Engine Collections (RBAC + Schema Validation)
-    // -------------------------------------------------------------------------
+    match /siparisler/{id} {
+      allow get: if isValidId(id) && canReadWorkspaceDoc();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && canApproveOrder(incoming().ownerId) && isValidSiparis(incoming(), id);
+      allow update: if isValidId(id) && canApproveOrder(existing().ownerId) && ownerUnchanged() && isValidSiparis(incoming(), id);
+      allow delete: if isValidId(id) && canManageRoles(existing().ownerId);
+    }
+
+    match /stoklar/{id} {
+      allow get: if isValidId(id) && canReadWorkspaceDoc();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && canWriteStock(incoming().ownerId) && isValidStokKarti(incoming(), id);
+      allow update: if isValidId(id) && canWriteStock(existing().ownerId) && ownerUnchanged() && isValidStokKarti(incoming(), id);
+      allow delete: if isValidId(id) && canManageRoles(existing().ownerId);
+    }
+
+    match /plannedOrders/{id} {
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidPlannedOrder(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidPlannedOrder(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
+    }
+
+    match /talepler/{id} {
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidRequisition(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidRequisition(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
+    }
+
+    match /cariHareketleri/{id} {
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidCariMovement(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidCariMovement(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
+    }
+
+    match /fasonIsler/{id} {
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidSubcontractingWork(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidSubcontractingWork(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
+    }
+
+    match /mutabakatlar/{id} {
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidMutabakat(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidMutabakat(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
+    }
+
+    match /stokHareketleri/{id} {
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidStokHareketi(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidStokHareketi(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
+    }
+
+    match /stokSayimRaporlar/{id} {
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidStokSayimRapor(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidStokSayimRapor(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
+    }
+
+    match /cariFasonFiyatlar/{id} {
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidCariFasonFiyat(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidCariFasonFiyat(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
+    }
+
+    // =========================================================================
+    // Personal Workspace Collections (Strict Per-User Ownership)
+    // =========================================================================
+    match /notebooks/{id} {
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidWorkspaceDoc(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidWorkspaceDoc(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
+    }
+
+    match /notes/{id} {
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidWorkspaceDoc(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidWorkspaceDoc(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
+    }
+
+    match /todos/{id} {
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidWorkspaceDoc(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidWorkspaceDoc(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
+    }
+
+    match /events/{id} {
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidWorkspaceDoc(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidWorkspaceDoc(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
+    }
+
+    match /reminders/{id} {
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidWorkspaceDoc(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidWorkspaceDoc(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
+    }
+
+    match /bookmarks/{id} {
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidWorkspaceDoc(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidWorkspaceDoc(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
+    }
+
+    match /jobShipments/{id} {
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidWorkspaceDoc(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidWorkspaceDoc(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
+    }
+
+    match /sablonlar/{id} {
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidWorkspaceDoc(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidWorkspaceDoc(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
+    }
+
+    // =========================================================================
+    // Inventory Engine Collections (Strict Per-User Ownership + Audit Locks)
+    // =========================================================================
     match /partCategories/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator() && isValidId(id) && isValidPartCategory(request.resource.data);
-      allow delete: if isManager() && isValidId(id);
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidPartCategory(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidPartCategory(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
     }
+
     match /warehouses/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator() && isValidId(id) && isValidWarehouse(request.resource.data);
-      allow delete: if isManager() && isValidId(id);
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidWarehouse(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidWarehouse(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
     }
+
     match /stockLocations/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator() && isValidId(id) && isValidStockLocation(request.resource.data);
-      allow delete: if isManager() && isValidId(id);
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidStockLocation(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidStockLocation(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
     }
+
     match /stockItems/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator() && isValidId(id) && isValidStockItem(request.resource.data);
-      allow delete: if isManager() && isValidId(id);
+      allow get: if isValidId(id) && canReadWorkspaceDoc();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && canWriteStock(incoming().ownerId) && isValidStockItem(incoming(), id);
+      allow update: if isValidId(id) && canWriteStock(existing().ownerId) && ownerUnchanged() && isValidStockItem(incoming(), id);
+      allow delete: if isValidId(id) && canManageRoles(existing().ownerId);
     }
+
     match /supplierParts/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator() && isValidId(id) && isValidSupplierPart(request.resource.data);
-      allow delete: if isManager() && isValidId(id);
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidSupplierPart(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidSupplierPart(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
     }
+
     match /purchaseQuotations/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator() && isValidId(id) && isValidPurchaseQuotation(request.resource.data);
-      allow delete: if isManager() && isValidId(id);
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidQuotation(incoming(), id);
+      allow update: if isValidId(id) && isDocOwner() && isIncomingOwner() && ownerUnchanged() && isValidQuotation(incoming(), id);
+      allow delete: if isValidId(id) && isDocOwner();
+    }
+
+    match /inventoryLedger/{id} {
+      allow get: if isValidId(id) && canReadWorkspaceDoc();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && (canWriteStock(incoming().ownerId) || canReverseReceipt(incoming().ownerId)) && isValidLedgerEntry(incoming(), id);
+      allow update, delete: if false;
+    }
+
+    match /inventoryEvents/{id} {
+      allow get: if isValidId(id) && canReadWorkspaceDoc();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidDomainEvent(incoming(), id);
+      allow update, delete: if false;
     }
 
     match /inventorySettings/{id} {
-      allow read: if isViewer();
-      allow create, update: if isAdmin() && isValidId(id) && isValidInventorySettings(request.resource.data);
-      allow delete: if false;
+      allow get: if isValidId(id) && canReadWorkspaceDoc();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && canManageRoles(incoming().ownerId) && isValidInventorySettings(incoming(), id);
+      allow update: if isValidId(id) && canManageRoles(existing().ownerId) && ownerUnchanged() && isValidInventorySettings(incoming(), id);
+      allow delete: if isValidId(id) && canManageRoles(existing().ownerId);
     }
 
-    // -------------------------------------------------------------------------
-    // Immutable / Append-Only Collections
-    // -------------------------------------------------------------------------
-    match /inventoryLedger/{id} {
-      allow read: if isViewer();
-      allow create: if isOperator() && isValidId(id) && isValidLedgerEntry(request.resource.data);
-      allow update, delete: if false; // Immutable audit trail
-    }
-    match /inventoryEvents/{id} {
-      allow read: if isViewer();
-      allow create: if isOperator() && isValidId(id) && isValidInventoryEvent(request.resource.data);
-      allow update, delete: if false; // Immutable event log
-    }
     match /stockReceipts/{id} {
-      allow read: if isViewer();
-      allow create: if isOperator() && isValidId(id) && isValidStockReceipt(request.resource.data);
-      allow update: if isOperator()
-        && isValidId(id)
-        && isValidStockReceipt(request.resource.data)
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['status']);
-      allow delete: if false;
-    }
-    match /inventoryCounters/{id} {
-      allow read: if isViewer();
-      allow create, update: if isOperator() && isValidId(id) && isValidInventoryCounter(request.resource.data);
+      allow get: if isValidId(id) && canReadWorkspaceDoc();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id)
+        && ((incoming().movementType == 'Ters Fiş' && canReverseReceipt(incoming().ownerId))
+          || (incoming().movementType != 'Ters Fiş' && canWriteStock(incoming().ownerId)))
+        && incoming().status == 'COMPLETED'
+        && isValidStockReceipt(incoming(), id);
+      allow update: if isValidId(id)
+        && canReverseReceipt(existing().ownerId)
+        && ownerUnchanged()
+        && existing().status == 'COMPLETED'
+        && incoming().status == 'REVERSED'
+        && incoming().receiptNumber == existing().receiptNumber
+        && incoming().idempotencyKey == existing().idempotencyKey
+        && incoming().createdAt == existing().createdAt
+        && incoming().createdBy == existing().createdBy
+        && incoming().inventoryScopeId == existing().inventoryScopeId
+        && isValidStockReceipt(incoming(), id);
       allow delete: if false;
     }
 
-    // Transactional Outbox Bridge (Phase 2 — AI DB & LadybugDB sync; append-only, terminal-state locked)
+    match /inventoryCounters/{id} {
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id) && isIncomingOwner() && isValidInventoryCounter(incoming(), id);
+      allow update: if isValidId(id)
+        && isDocOwner()
+        && isIncomingOwner()
+        && ownerUnchanged()
+        && incoming().year == existing().year
+        && incoming().lastSeq > existing().lastSeq
+        && isValidInventoryCounter(incoming(), id);
+      allow delete: if false;
+    }
+
+    // =========================================================================
+    // Transactional Outbox Queue (Immutable Identity + Terminal Lock)
+    // =========================================================================
     match /integrationOutbox/{id} {
-      allow read: if isViewer();
-      allow create: if isOperator()
-        && isValidId(id)
-        && isValidIntegrationOutboxEvent(request.resource.data)
-        && request.resource.data.id == id
-        && request.resource.data.processingStatus == 'PENDING'
-        && request.resource.data.attemptCount == 0;
-      allow update: if isOperator()
-        && isValidId(id)
-        && isValidIntegrationOutboxEvent(request.resource.data)
-        && resource.data.processingStatus != 'PUBLISHED'
-        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['processingStatus', 'attemptCount', 'publishedAt', 'lastError']);
-      allow delete: if false; // Event history must never be deleted (Guide §5.3)
+      allow get: if isValidId(id) && isDocOwner();
+      allow list: if isDocOwner();
+      allow create: if isValidId(id)
+        && isIncomingOwner()
+        && incoming().id == id
+        && incoming().processingStatus == 'PENDING'
+        && incoming().attemptCount == 0
+        && isValidIntegrationOutboxEvent(incoming());
+      allow update: if isValidId(id)
+        && isDocOwner()
+        && isIncomingOwner()
+        && isValidOutboxTransition();
+      allow delete: if false; // Event history must never be deleted
+    }
+
+    // Default deny-all fallback for any unspecified path
+    match /{document=**} {
+      allow read, write: if false;
     }
   }
 }

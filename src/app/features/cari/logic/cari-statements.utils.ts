@@ -1,7 +1,6 @@
-import { Cari, CariMovement, MutabakatRecord, Siparis, SubcontractingWork } from '../../../models';
-import { convertToTry } from '../../../core/domain/currency.utils';
+import type { Cari, CariMovement, MutabakatRecord, Siparis, SubcontractingWork } from '../../../models';
+import { computeOrderFinancialSummary, roundKurus } from '../../../core/domain/financial-document.utils';
 import { isOrderFullyDelivered } from '../../../core/domain/order-status.utils';
-import { getOrderTotalWithVat } from '../../../core/domain/order-summary.utils';
 import { getNextUpcomingDueMovement } from '../../../core/domain/vendor-kpi.utils';
 import { wasmComputeReconciliation } from '../../../core/wasm/wasm-engine';
 
@@ -53,7 +52,7 @@ export function computeCariStatements(
     const openOrders = cariOrders.filter(o => !isOrderFullyDelivered(o));
     const completedOrders = cariOrders.filter(o => isOrderFullyDelivered(o));
     const completedOrdersTotal = completedOrders.reduce(
-      (sum, o) => sum + convertToTry(getOrderTotalWithVat(o), o.currency),
+      (sum, o) => roundKurus(sum + computeOrderFinancialSummary(o).payableTry),
       0
     );
 

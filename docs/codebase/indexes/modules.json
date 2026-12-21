@@ -2,21 +2,26 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-16T08:46:35.861Z",
-    "git_commit": "33ae85a",
+    "generated_at": "2026-12-18T12:48:58.082Z",
+    "git_commit": "unknown",
     "mode": "incremental",
-    "duration_ms": 399,
-    "cache_hits": 938,
-    "reparsed_files": 13,
+    "duration_ms": 328,
+    "cache_hits": 973,
+    "reparsed_files": 8,
     "analysis_status": "complete"
   },
   "modules": [
     {
       "name": "app-entry",
-      "file_count": 5,
+      "file_count": 10,
       "files": [
         "src/assets/catalog/aurolis-reference-catalog.json",
+        "src/db/ai-schema.ts",
+        "src/db/drizzle.config.ts",
+        "src/db/index.ts",
+        "src/db/schema.ts",
         "src/index.html",
+        "src/lib/firebase-admin.ts",
         "src/main.ts",
         "src/styles.css",
         "src/sw.js"
@@ -28,14 +33,13 @@
     },
     {
       "name": "app-root",
-      "file_count": 6,
+      "file_count": 5,
       "files": [
         "src/app/app.css",
         "src/app/app.html",
         "src/app/app.ts",
         "src/app/db.ts",
-        "src/app/domain-utils.ts",
-        "src/app/types.ts"
+        "src/app/domain-utils.ts"
       ],
       "services": [],
       "components": [
@@ -232,15 +236,21 @@
     },
     {
       "name": "core/database",
-      "file_count": 7,
+      "file_count": 13,
       "files": [
+        "src/app/core/database/auth.service.ts",
         "src/app/core/database/db-audit.utils.ts",
         "src/app/core/database/db.service.ts",
         "src/app/core/database/firebase.config.ts",
         "src/app/core/database/firestore-helpers.ts",
+        "src/app/core/database/firestore-pagination.utils.ts",
+        "src/app/core/database/firestore-query-specs.utils.ts",
         "src/app/core/database/firestore-receipt-tx.utils.ts",
         "src/app/core/database/inventory-db.service.ts",
-        "src/app/core/database/local-migration.utils.ts"
+        "src/app/core/database/local-fallback-store.utils.ts",
+        "src/app/core/database/local-migration.utils.ts",
+        "src/app/core/database/session-cleanup.utils.ts",
+        "src/app/core/database/stock-receipt-command.service.ts"
       ],
       "services": [],
       "components": [],
@@ -249,10 +259,14 @@
     },
     {
       "name": "core/domain",
-      "file_count": 29,
+      "file_count": 50,
       "files": [
+        "src/app/core/domain/access-control.utils.ts",
+        "src/app/core/domain/csv-import-review.utils.ts",
         "src/app/core/domain/currency.utils.ts",
         "src/app/core/domain/data-quality.utils.ts",
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/financial-document.utils.ts",
         "src/app/core/domain/index.ts",
         "src/app/core/domain/inventory-reconciliation.utils.ts",
         "src/app/core/domain/inventory-scope.utils.ts",
@@ -274,18 +288,39 @@
         "src/app/core/domain/product-intelligence/pi-terminology.ts",
         "src/app/core/domain/product-intelligence/pi-understanding.ts",
         "src/app/core/domain/product-intelligence/product-intelligence.spec.ts",
+        "src/app/core/domain/receive-stock.command.ts",
+        "src/app/core/domain/reverse-stock-receipt.command.ts",
         "src/app/core/domain/stock-analytics.utils.ts",
         "src/app/core/domain/stock-enrichment.utils.ts",
+        "src/app/core/domain/stock-lifecycle-command.types.ts",
+        "src/app/core/domain/stock-lifecycle-line.utils.ts",
+        "src/app/core/domain/stock-lifecycle.command.ts",
+        "src/app/core/domain/stock-receipt-command.types.ts",
+        "src/app/core/domain/tests/access-control-security.spec.ts",
         "src/app/core/domain/tests/analytics-kpi.spec.ts",
+        "src/app/core/domain/tests/backup-restore-reconciliation-drill.spec.ts",
+        "src/app/core/domain/tests/ci-contract.spec.ts",
         "src/app/core/domain/tests/core-utils.spec.ts",
+        "src/app/core/domain/tests/csv-import-review.spec.ts",
+        "src/app/core/domain/tests/docs-compose-contract.spec.ts",
+        "src/app/core/domain/tests/financial-document.spec.ts",
         "src/app/core/domain/tests/order-financial.spec.ts",
+        "src/app/core/domain/tests/receive-stock-command.spec.ts",
+        "src/app/core/domain/tests/reverse-stock-receipt.spec.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts",
+        "src/app/core/domain/tests/stock-lifecycle-commands.spec.ts",
+        "src/app/core/domain/tests/stock-reconciliation.spec.ts",
         "src/app/core/domain/vendor-kpi.utils.ts"
       ],
       "services": [],
       "components": [],
       "logic_files": [
+        "src/app/core/domain/access-control.utils.ts",
+        "src/app/core/domain/csv-import-review.utils.ts",
         "src/app/core/domain/currency.utils.ts",
         "src/app/core/domain/data-quality.utils.ts",
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/financial-document.utils.ts",
         "src/app/core/domain/index.ts",
         "src/app/core/domain/inventory-reconciliation.utils.ts",
         "src/app/core/domain/inventory-scope.utils.ts",
@@ -305,16 +340,33 @@
         "src/app/core/domain/product-intelligence/pi-semantic.ts",
         "src/app/core/domain/product-intelligence/pi-terminology.ts",
         "src/app/core/domain/product-intelligence/pi-understanding.ts",
+        "src/app/core/domain/receive-stock.command.ts",
+        "src/app/core/domain/reverse-stock-receipt.command.ts",
         "src/app/core/domain/stock-analytics.utils.ts",
         "src/app/core/domain/stock-enrichment.utils.ts",
+        "src/app/core/domain/stock-lifecycle-command.types.ts",
+        "src/app/core/domain/stock-lifecycle-line.utils.ts",
+        "src/app/core/domain/stock-lifecycle.command.ts",
+        "src/app/core/domain/stock-receipt-command.types.ts",
         "src/app/core/domain/vendor-kpi.utils.ts"
       ],
       "test_files": [
         "src/app/core/domain/product-intelligence/pi-port-classifier.spec.ts",
         "src/app/core/domain/product-intelligence/product-intelligence.spec.ts",
+        "src/app/core/domain/tests/access-control-security.spec.ts",
         "src/app/core/domain/tests/analytics-kpi.spec.ts",
+        "src/app/core/domain/tests/backup-restore-reconciliation-drill.spec.ts",
+        "src/app/core/domain/tests/ci-contract.spec.ts",
         "src/app/core/domain/tests/core-utils.spec.ts",
-        "src/app/core/domain/tests/order-financial.spec.ts"
+        "src/app/core/domain/tests/csv-import-review.spec.ts",
+        "src/app/core/domain/tests/docs-compose-contract.spec.ts",
+        "src/app/core/domain/tests/financial-document.spec.ts",
+        "src/app/core/domain/tests/order-financial.spec.ts",
+        "src/app/core/domain/tests/receive-stock-command.spec.ts",
+        "src/app/core/domain/tests/reverse-stock-receipt.spec.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts",
+        "src/app/core/domain/tests/stock-lifecycle-commands.spec.ts",
+        "src/app/core/domain/tests/stock-reconciliation.spec.ts"
       ]
     },
     {
@@ -342,8 +394,10 @@
     },
     {
       "name": "core/outbox",
-      "file_count": 4,
+      "file_count": 6,
       "files": [
+        "src/app/core/outbox/outbox-bridge-d1.spec.ts",
+        "src/app/core/outbox/outbox-bridge-envelope.utils.ts",
         "src/app/core/outbox/outbox-db.service.ts",
         "src/app/core/outbox/outbox-event.builder.spec.ts",
         "src/app/core/outbox/outbox-event.builder.ts",
@@ -353,8 +407,11 @@
         "src/app/core/outbox/outbox-db.service.ts"
       ],
       "components": [],
-      "logic_files": [],
+      "logic_files": [
+        "src/app/core/outbox/outbox-bridge-envelope.utils.ts"
+      ],
       "test_files": [
+        "src/app/core/outbox/outbox-bridge-d1.spec.ts",
         "src/app/core/outbox/outbox-event.builder.spec.ts",
         "src/app/core/outbox/phase1-3-contracts.spec.ts"
       ]
@@ -498,13 +555,20 @@
     },
     {
       "name": "docs",
-      "file_count": 17,
+      "file_count": 28,
       "files": [
+        "docs/adr/0001-data-ownership-and-outbox-bridge.md",
+        "docs/adr/0002-atomic-stock-commands-and-reconciliation.md",
+        "docs/adr/0003-financial-finalization-and-fx-lock.md",
+        "docs/adr/0004-rbac-environment-isolation-and-persistent-ai-gateway.md",
+        "docs/adr/README.md",
         "docs/ai-bi/DATA_OWNERSHIP_MATRIX.md",
         "docs/aisrp/AI_CAMERA_OCR_WORKFLOW.md",
         "docs/aisrp/AISRP_ARCHITECTURE.md",
         "docs/aisrp/catalog/catalog-snapshot.json",
         "docs/aisrp/PHASE0_AUDIT_REPORT.md",
+        "docs/domain/FINANCIAL_DOCUMENTS_AND_CURRENCY.md",
+        "docs/domain/STOCK_LIFECYCLE_AND_RECONCILIATION.md",
         "docs/INVENTREE_ARCHITECTURE.md",
         "docs/product-intelligence/API_CONTRACTS.md",
         "docs/product-intelligence/ARCHITECTURAL_DECISIONS.md",
@@ -516,11 +580,18 @@
         "docs/product-intelligence/LEARNING_ARCHITECTURE.md",
         "docs/product-intelligence/PRODUCT_DOMAIN_MODEL.md",
         "docs/product-intelligence/PRODUCT_INTELLIGENCE_OVERVIEW.md",
-        "docs/product-intelligence/TERMINOLOGY_MODEL.md"
+        "docs/product-intelligence/TERMINOLOGY_MODEL.md",
+        "docs/runbooks/BACKUP_RESTORE_AND_RECONCILIATION_DRILL.md",
+        "docs/runbooks/OUTBOX_DLQ_AND_GRAPH_RECOVERY.md",
+        "docs/runbooks/README.md",
+        "docs/runbooks/STAGING_SMOKE_AND_ROLLBACK.md"
       ],
       "services": [],
       "components": [],
-      "logic_files": [],
+      "logic_files": [
+        "docs/domain/FINANCIAL_DOCUMENTS_AND_CURRENCY.md",
+        "docs/domain/STOCK_LIFECYCLE_AND_RECONCILIATION.md"
+      ],
       "test_files": []
     },
     {
@@ -536,7 +607,7 @@
     },
     {
       "name": "features/ai-assistant",
-      "file_count": 43,
+      "file_count": 45,
       "files": [
         "src/app/features/ai-assistant/ai-assistant.barrel.ts",
         "src/app/features/ai-assistant/components/ai-analytics-panel.component.html",
@@ -563,6 +634,7 @@
         "src/app/features/ai-assistant/engines/ai-bi-analyzers.utils.ts",
         "src/app/features/ai-assistant/engines/ai-bi-orders-cari.utils.ts",
         "src/app/features/ai-assistant/engines/ai-bi-secondary.utils.ts",
+        "src/app/features/ai-assistant/engines/ai-governance-d2.spec.ts",
         "src/app/features/ai-assistant/engines/ai-intent-router.utils.ts",
         "src/app/features/ai-assistant/engines/ai-session-storage.utils.ts",
         "src/app/features/ai-assistant/engines/ai-sse-client.utils.ts",
@@ -577,6 +649,7 @@
         "src/app/features/ai-assistant/engines/phase6-7-graph-outbox.spec.ts",
         "src/app/features/ai-assistant/engines/phase8-9-gateway-rag.spec.ts",
         "src/app/features/ai-assistant/engines/rag-document.engine.ts",
+        "src/app/features/ai-assistant/engines/rag-policy.utils.ts",
         "src/app/features/ai-assistant/services/ai-analytics-learning.service.ts",
         "src/app/features/ai-assistant/services/ai-assistant.service.ts",
         "src/app/features/ai-assistant/services/ai-gateway-rag.service.ts",
@@ -618,10 +691,12 @@
         "src/app/features/ai-assistant/engines/ai-sse-client.utils.ts",
         "src/app/features/ai-assistant/engines/document-report-export.utils.ts",
         "src/app/features/ai-assistant/engines/gateway-rag-storage.utils.ts",
-        "src/app/features/ai-assistant/engines/knowledge-graph-layout.utils.ts"
+        "src/app/features/ai-assistant/engines/knowledge-graph-layout.utils.ts",
+        "src/app/features/ai-assistant/engines/rag-policy.utils.ts"
       ],
       "test_files": [
         "src/app/features/ai-assistant/engines/ai-bi-analyzers.spec.ts",
+        "src/app/features/ai-assistant/engines/ai-governance-d2.spec.ts",
         "src/app/features/ai-assistant/engines/phase10-12-analytics-learning.spec.ts",
         "src/app/features/ai-assistant/engines/phase6-7-graph-outbox.spec.ts",
         "src/app/features/ai-assistant/engines/phase8-9-gateway-rag.spec.ts"
@@ -669,7 +744,7 @@
     },
     {
       "name": "features/cari",
-      "file_count": 50,
+      "file_count": 51,
       "files": [
         "src/app/features/cari/cari.barrel.ts",
         "src/app/features/cari/components/cari-analiz-stats.component.html",
@@ -711,6 +786,7 @@
         "src/app/features/cari/logic/cari-activities.utils.ts",
         "src/app/features/cari/logic/cari-activity-filter.utils.ts",
         "src/app/features/cari/logic/cari-analytics.utils.ts",
+        "src/app/features/cari/logic/cari-financial-sync.spec.ts",
         "src/app/features/cari/logic/cari-statements.utils.ts",
         "src/app/features/cari/logic/cari-view-helpers.spec.ts",
         "src/app/features/cari/logic/cari-view-helpers.utils.ts",
@@ -777,6 +853,7 @@
         "src/app/features/cari/logic/cari-view-helpers.utils.ts"
       ],
       "test_files": [
+        "src/app/features/cari/logic/cari-financial-sync.spec.ts",
         "src/app/features/cari/logic/cari-view-helpers.spec.ts"
       ]
     },
@@ -1475,7 +1552,7 @@
     },
     {
       "name": "features/mal-kabul",
-      "file_count": 16,
+      "file_count": 18,
       "files": [
         "src/app/features/mal-kabul/components/mal-kabul-fason.component.html",
         "src/app/features/mal-kabul/components/mal-kabul-fason.component.ts",
@@ -1489,8 +1566,10 @@
         "src/app/features/mal-kabul/components/mal-kabul-siparis.component.ts",
         "src/app/features/mal-kabul/components/mal-kabul-tab.component.html",
         "src/app/features/mal-kabul/components/mal-kabul-tab.component.ts",
+        "src/app/features/mal-kabul/logic/mal-kabul-command.utils.ts",
         "src/app/features/mal-kabul/logic/mal-kabul-serbest.utils.ts",
         "src/app/features/mal-kabul/logic/mal-kabul-submit.utils.ts",
+        "src/app/features/mal-kabul/logic/mal-kabul-vertical-slice.spec.ts",
         "src/app/features/mal-kabul/mal-kabul.barrel.ts",
         "src/app/features/mal-kabul/services/mal-kabul.service.ts"
       ],
@@ -1512,10 +1591,13 @@
         "src/app/features/mal-kabul/components/mal-kabul-tab.component.ts"
       ],
       "logic_files": [
+        "src/app/features/mal-kabul/logic/mal-kabul-command.utils.ts",
         "src/app/features/mal-kabul/logic/mal-kabul-serbest.utils.ts",
         "src/app/features/mal-kabul/logic/mal-kabul-submit.utils.ts"
       ],
-      "test_files": []
+      "test_files": [
+        "src/app/features/mal-kabul/logic/mal-kabul-vertical-slice.spec.ts"
+      ]
     },
     {
       "name": "features/orders",
@@ -1871,7 +1953,7 @@
     },
     {
       "name": "features/shell",
-      "file_count": 31,
+      "file_count": 21,
       "files": [
         "src/app/features/shell/components/app-header.component.html",
         "src/app/features/shell/components/app-header.component.ts",
@@ -1890,19 +1972,9 @@
         "src/app/features/shell/components/sidebar-satinalma-submenus.component.html",
         "src/app/features/shell/components/sidebar-satinalma-submenus.component.ts",
         "src/app/features/shell/logic/shell-catalog.utils.ts",
-        "src/app/features/shell/logic/shell-nav.spec.ts",
         "src/app/features/shell/logic/shell-nav.utils.ts",
-        "src/app/features/shell/modals/custom-confirm-modal.component.html",
         "src/app/features/shell/modals/custom-confirm-modal.component.ts",
-        "src/app/features/shell/modals/print-fason.component.html",
-        "src/app/features/shell/modals/print-fason.component.ts",
-        "src/app/features/shell/modals/print-mutabakat.component.html",
-        "src/app/features/shell/modals/print-mutabakat.component.ts",
-        "src/app/features/shell/modals/print-preview-modal.component.html",
         "src/app/features/shell/modals/print-preview-modal.component.ts",
-        "src/app/features/shell/modals/print-siparis.component.html",
-        "src/app/features/shell/modals/print-siparis.component.ts",
-        "src/app/features/shell/modals/shell-modals.barrel.ts",
         "src/app/features/shell/shell.barrel.ts"
       ],
       "services": [],
@@ -1923,43 +1995,20 @@
         "src/app/features/shell/components/sidebar-satinalma-menu.component.ts",
         "src/app/features/shell/components/sidebar-satinalma-submenus.component.html",
         "src/app/features/shell/components/sidebar-satinalma-submenus.component.ts",
-        "src/app/features/shell/modals/custom-confirm-modal.component.html",
         "src/app/features/shell/modals/custom-confirm-modal.component.ts",
-        "src/app/features/shell/modals/print-fason.component.html",
-        "src/app/features/shell/modals/print-fason.component.ts",
-        "src/app/features/shell/modals/print-mutabakat.component.html",
-        "src/app/features/shell/modals/print-mutabakat.component.ts",
-        "src/app/features/shell/modals/print-preview-modal.component.html",
-        "src/app/features/shell/modals/print-preview-modal.component.ts",
-        "src/app/features/shell/modals/print-siparis.component.html",
-        "src/app/features/shell/modals/print-siparis.component.ts"
+        "src/app/features/shell/modals/print-preview-modal.component.ts"
       ],
       "logic_files": [
         "src/app/features/shell/logic/shell-catalog.utils.ts",
         "src/app/features/shell/logic/shell-nav.utils.ts"
       ],
-      "test_files": [
-        "src/app/features/shell/logic/shell-nav.spec.ts"
-      ]
+      "test_files": []
     },
     {
       "name": "features/tools",
-      "file_count": 16,
+      "file_count": 3,
       "files": [
-        "src/app/features/tools/components/tools-bookmarks.component.html",
-        "src/app/features/tools/components/tools-bookmarks.component.ts",
-        "src/app/features/tools/components/tools-dashboard.component.html",
-        "src/app/features/tools/components/tools-dashboard.component.ts",
-        "src/app/features/tools/components/tools-tab.component.html",
         "src/app/features/tools/components/tools-tab.component.ts",
-        "src/app/features/tools/components/tools-text.component.html",
-        "src/app/features/tools/components/tools-text.component.ts",
-        "src/app/features/tools/components/tools-translate.component.html",
-        "src/app/features/tools/components/tools-translate.component.ts",
-        "src/app/features/tools/logic/text-transform.utils.ts",
-        "src/app/features/tools/logic/wasm-features.spec.ts",
-        "src/app/features/tools/modals/bookmark-modal.component.html",
-        "src/app/features/tools/modals/bookmark-modal.component.ts",
         "src/app/features/tools/services/tools.service.ts",
         "src/app/features/tools/tools.barrel.ts"
       ],
@@ -1967,49 +2016,33 @@
         "src/app/features/tools/services/tools.service.ts"
       ],
       "components": [
-        "src/app/features/tools/components/tools-bookmarks.component.html",
-        "src/app/features/tools/components/tools-bookmarks.component.ts",
-        "src/app/features/tools/components/tools-dashboard.component.html",
-        "src/app/features/tools/components/tools-dashboard.component.ts",
-        "src/app/features/tools/components/tools-tab.component.html",
-        "src/app/features/tools/components/tools-tab.component.ts",
-        "src/app/features/tools/components/tools-text.component.html",
-        "src/app/features/tools/components/tools-text.component.ts",
-        "src/app/features/tools/components/tools-translate.component.html",
-        "src/app/features/tools/components/tools-translate.component.ts",
-        "src/app/features/tools/modals/bookmark-modal.component.html",
-        "src/app/features/tools/modals/bookmark-modal.component.ts"
+        "src/app/features/tools/components/tools-tab.component.ts"
       ],
-      "logic_files": [
-        "src/app/features/tools/logic/text-transform.utils.ts"
-      ],
-      "test_files": [
-        "src/app/features/tools/logic/wasm-features.spec.ts"
-      ]
+      "logic_files": [],
+      "test_files": []
     },
     {
       "name": "models",
-      "file_count": 21,
+      "file_count": 20,
       "files": [
-        "src/app/models/ai-analytics-learning.models.ts",
         "src/app/models/ai-assistant.models.ts",
-        "src/app/models/ai-governance-rag.models.ts",
-        "src/app/models/aisrp-identity.models.ts",
+        "src/app/models/ai-governance.models.ts",
+        "src/app/models/ai-learning.models.ts",
+        "src/app/models/aisrp-catalog.models.ts",
         "src/app/models/aisrp-recognition.models.ts",
         "src/app/models/aisrp-session.models.ts",
+        "src/app/models/aisrp.models.ts",
         "src/app/models/cari.models.ts",
-        "src/app/models/data-ownership.models.ts",
+        "src/app/models/graph.models.ts",
         "src/app/models/index.ts",
-        "src/app/models/inventory-dashboard.models.ts",
+        "src/app/models/inventory-analytics.models.ts",
         "src/app/models/inventory-engine.models.ts",
         "src/app/models/inventory.models.ts",
-        "src/app/models/knowledge-graph.models.ts",
         "src/app/models/order.models.ts",
         "src/app/models/outbox.models.ts",
-        "src/app/models/product-intelligence-governance.models.ts",
-        "src/app/models/product-intelligence-taxonomy.models.ts",
+        "src/app/models/product-intelligence-gov.models.ts",
+        "src/app/models/product-intelligence-port.models.ts",
         "src/app/models/product-intelligence.models.ts",
-        "src/app/models/recognition.models.ts",
         "src/app/models/subcontracting.models.ts",
         "src/app/models/workspace.models.ts"
       ],
@@ -2020,10 +2053,8 @@
     },
     {
       "name": "root-config",
-      "file_count": 22,
+      "file_count": 25,
       "files": [
-        ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/implementation_plan.md",
-        ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/implementation_plan.md.metadata.json",
         ".kiro/steering/ai-governance.md",
         ".postcssrc.json",
         "AGENTS.md",
@@ -2034,13 +2065,18 @@
         "Cargo.toml",
         "CLAUDE.md",
         "docker-compose.yml",
+        "drizzle/meta/_journal.json",
+        "eslint.config.mjs",
         "firebase-blueprint.json",
+        "firebase.json",
+        "firestore.indexes.json",
         "firestore.rules",
         "GEMINI.md",
         "metadata.json",
         "package.json",
         "README.md",
         "rust-toolchain.toml",
+        "security_spec.md",
         "tsconfig.app.json",
         "tsconfig.json",
         "vercel.json"
@@ -2211,7 +2247,7 @@
     },
     {
       "name": "tooling",
-      "file_count": 15,
+      "file_count": 17,
       "files": [
         "scripts/benchmark-wasm.mjs",
         "scripts/build-catalog-snapshot.mjs",
@@ -2227,7 +2263,9 @@
         "scripts/indexer/test-governance.mjs",
         "scripts/indexer/ts-parser.mjs",
         "scripts/run-rust-cli.mjs",
-        "scripts/ts-resolve-hook.mjs"
+        "scripts/run-tests-ci.mjs",
+        "scripts/ts-resolve-hook.mjs",
+        "scripts/verify-wasm-smoke.mjs"
       ],
       "services": [],
       "components": [],

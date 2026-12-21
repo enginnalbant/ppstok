@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-16T08:46:35.861Z",
-    "git_commit": "33ae85a",
+    "generated_at": "2026-12-18T12:48:58.082Z",
+    "git_commit": "unknown",
     "mode": "incremental",
-    "duration_ms": 399,
-    "cache_hits": 938,
-    "reparsed_files": 13,
+    "duration_ms": 328,
+    "cache_hits": 973,
+    "reparsed_files": 8,
     "analysis_status": "complete"
   },
   "architecture_note": "Client-side Angular SPA with Firebase Cloud Firestore and local Rust/WASM engine; no custom HTTP backend server.",
@@ -367,367 +367,402 @@
     {
       "symbol": "initData",
       "file": "src/app/core/database/db.service.ts",
-      "start_line": 67
+      "start_line": 41
+    },
+    {
+      "symbol": "ensureGroupLoaded",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 48
+    },
+    {
+      "symbol": "ensureAllLoaded",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 49
+    },
+    {
+      "symbol": "ensureCollectionsLoaded",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 51
+    },
+    {
+      "symbol": "loadMore",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 80
     },
     {
       "symbol": "destroyListeners",
       "file": "src/app/core/database/db.service.ts",
-      "start_line": 88
-    },
-    {
-      "symbol": "clearCollection",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 94
-    },
-    {
-      "symbol": "clearAllData",
-      "file": "src/app/core/database/db.service.ts",
       "start_line": 98
     },
     {
-      "symbol": "getCariler",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 105
-    },
-    {
-      "symbol": "getSiparisler",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 106
-    },
-    {
-      "symbol": "getStoklar",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 107
-    },
-    {
-      "symbol": "getPlannedOrders",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 108
-    },
-    {
-      "symbol": "getTalepler",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 109
-    },
-    {
-      "symbol": "getCariHareketleri",
+      "symbol": "setCollectionError",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 110
     },
     {
-      "symbol": "getFasonIsler",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 111
-    },
-    {
-      "symbol": "getMutabakatlar",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 112
-    },
-    {
-      "symbol": "getStokHareketleri",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 113
-    },
-    {
-      "symbol": "getStokSayimRaporlar",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 114
-    },
-    {
-      "symbol": "getCariFasonFiyatlar",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 115
-    },
-    {
-      "symbol": "getJobShipments",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 116
-    },
-    {
-      "symbol": "getSablonlar",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 117
-    },
-    {
-      "symbol": "getNotebooks",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 118
-    },
-    {
-      "symbol": "getNotes",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 119
-    },
-    {
-      "symbol": "getTodos",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 120
-    },
-    {
-      "symbol": "getEvents",
+      "symbol": "clearCollection",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 121
     },
     {
-      "symbol": "getReminders",
+      "symbol": "clearAllData",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 122
     },
     {
-      "symbol": "getBookmarks",
+      "symbol": "commitAtomic",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 123
     },
     {
-      "symbol": "saveCari",
+      "symbol": "getCariler",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 126
     },
     {
-      "symbol": "saveSiparis",
+      "symbol": "getSiparisler",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 127
     },
     {
-      "symbol": "saveStok",
+      "symbol": "getStoklar",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 128
     },
     {
-      "symbol": "savePlannedOrder",
+      "symbol": "getPlannedOrders",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 129
     },
     {
-      "symbol": "saveTalep",
+      "symbol": "getTalepler",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 130
     },
     {
-      "symbol": "saveCariHareketi",
+      "symbol": "getCariHareketleri",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 131
     },
     {
-      "symbol": "saveFasonIs",
+      "symbol": "getFasonIsler",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 132
     },
     {
-      "symbol": "saveMutabakat",
+      "symbol": "getMutabakatlar",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 133
     },
     {
-      "symbol": "saveStokHareketi",
+      "symbol": "getStokHareketleri",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 134
     },
     {
-      "symbol": "saveStokSayimRapor",
+      "symbol": "getStokSayimRaporlar",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 135
     },
     {
-      "symbol": "saveCariFasonFiyat",
+      "symbol": "getCariFasonFiyatlar",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 136
     },
     {
-      "symbol": "saveJobShipment",
+      "symbol": "getJobShipments",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 137
     },
     {
-      "symbol": "saveSablon",
+      "symbol": "getSablonlar",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 138
     },
     {
-      "symbol": "saveNotebook",
+      "symbol": "getNotebooks",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 139
     },
     {
-      "symbol": "saveNote",
+      "symbol": "getNotes",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 140
     },
     {
-      "symbol": "saveTodo",
+      "symbol": "getTodos",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 141
     },
     {
-      "symbol": "saveEvent",
+      "symbol": "getEvents",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 142
     },
     {
-      "symbol": "saveReminder",
+      "symbol": "getReminders",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 143
     },
     {
-      "symbol": "saveBookmark",
+      "symbol": "getBookmarks",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 144
     },
     {
-      "symbol": "saveCariler",
+      "symbol": "saveCari",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 147
     },
     {
-      "symbol": "saveSiparisler",
+      "symbol": "saveSiparis",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 148
     },
     {
-      "symbol": "saveStoklar",
+      "symbol": "saveStok",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 149
     },
     {
-      "symbol": "savePlannedOrders",
+      "symbol": "savePlannedOrder",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 150
     },
     {
-      "symbol": "saveTalepler",
+      "symbol": "saveTalep",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 151
     },
     {
-      "symbol": "saveFasonIsler",
+      "symbol": "saveCariHareketi",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 152
     },
     {
-      "symbol": "saveCariHareketleri",
+      "symbol": "saveFasonIs",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 153
     },
     {
-      "symbol": "saveMutabakatlar",
+      "symbol": "saveMutabakat",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 154
     },
     {
-      "symbol": "saveStokHareketleri",
+      "symbol": "saveStokHareketi",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 155
     },
     {
-      "symbol": "saveCariFasonFiyatlar",
+      "symbol": "saveStokSayimRapor",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 156
     },
     {
-      "symbol": "saveJobShipments",
+      "symbol": "saveCariFasonFiyat",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 157
     },
     {
-      "symbol": "deleteCari",
+      "symbol": "saveJobShipment",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 158
+    },
+    {
+      "symbol": "saveSablon",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 159
+    },
+    {
+      "symbol": "saveNotebook",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 160
     },
     {
-      "symbol": "deleteSiparis",
+      "symbol": "saveNote",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 161
     },
     {
-      "symbol": "deleteStok",
+      "symbol": "saveTodo",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 162
     },
     {
-      "symbol": "deleteStoklar",
+      "symbol": "saveEvent",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 163
     },
     {
-      "symbol": "deletePlannedOrder",
+      "symbol": "saveReminder",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 164
     },
     {
-      "symbol": "deleteTalep",
+      "symbol": "saveBookmark",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 165
     },
     {
-      "symbol": "deleteTalepler",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 166
-    },
-    {
-      "symbol": "deleteCariHareketi",
-      "file": "src/app/core/database/db.service.ts",
-      "start_line": 167
-    },
-    {
-      "symbol": "deleteFasonIs",
+      "symbol": "saveCariler",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 168
     },
     {
-      "symbol": "deleteMutabakat",
+      "symbol": "saveSiparisler",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 169
     },
     {
-      "symbol": "deleteStokHareketi",
+      "symbol": "saveStoklar",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 170
     },
     {
-      "symbol": "deleteCariFasonFiyat",
+      "symbol": "savePlannedOrders",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 171
     },
     {
-      "symbol": "deleteJobShipment",
+      "symbol": "saveTalepler",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 172
     },
     {
-      "symbol": "deleteSablon",
+      "symbol": "saveFasonIsler",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 173
     },
     {
-      "symbol": "deleteNotebook",
+      "symbol": "saveCariHareketleri",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 174
     },
     {
-      "symbol": "deleteNote",
+      "symbol": "saveMutabakatlar",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 175
     },
     {
-      "symbol": "deleteTodo",
+      "symbol": "saveStokHareketleri",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 176
     },
     {
-      "symbol": "deleteEvent",
+      "symbol": "saveCariFasonFiyatlar",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 177
     },
     {
-      "symbol": "deleteReminder",
+      "symbol": "saveJobShipments",
       "file": "src/app/core/database/db.service.ts",
       "start_line": 178
     },
     {
+      "symbol": "deleteCari",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 180
+    },
+    {
+      "symbol": "deleteSiparis",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 181
+    },
+    {
+      "symbol": "deleteSiparisler",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 182
+    },
+    {
+      "symbol": "deleteStok",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 183
+    },
+    {
+      "symbol": "deleteStoklar",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 184
+    },
+    {
+      "symbol": "deletePlannedOrder",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 185
+    },
+    {
+      "symbol": "deleteTalep",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 186
+    },
+    {
+      "symbol": "deleteTalepler",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 187
+    },
+    {
+      "symbol": "deleteCariHareketi",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 188
+    },
+    {
+      "symbol": "deleteFasonIs",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 189
+    },
+    {
+      "symbol": "deleteMutabakat",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 190
+    },
+    {
+      "symbol": "deleteStokHareketi",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 191
+    },
+    {
+      "symbol": "deleteCariFasonFiyat",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 192
+    },
+    {
+      "symbol": "deleteJobShipment",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 193
+    },
+    {
+      "symbol": "deleteSablon",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 194
+    },
+    {
+      "symbol": "deleteNotebook",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 195
+    },
+    {
+      "symbol": "deleteNote",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 196
+    },
+    {
+      "symbol": "deleteTodo",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 197
+    },
+    {
+      "symbol": "deleteEvent",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 198
+    },
+    {
+      "symbol": "deleteReminder",
+      "file": "src/app/core/database/db.service.ts",
+      "start_line": 199
+    },
+    {
       "symbol": "deleteBookmark",
       "file": "src/app/core/database/db.service.ts",
-      "start_line": 179
+      "start_line": 200
     }
   ],
   "external_calls": [
@@ -754,24 +789,6 @@
       "call": "fetch",
       "target": "url",
       "line": 67
-    },
-    {
-      "file": "src/app/features/tools/logic/text-transform.utils.ts",
-      "call": "fetch",
-      "target": "url",
-      "line": 129
-    },
-    {
-      "file": "src/sw.js",
-      "call": "fetch",
-      "target": "req",
-      "line": 28
-    },
-    {
-      "file": "src/sw.js",
-      "call": "fetch",
-      "target": "req",
-      "line": 35
     }
   ]
 }

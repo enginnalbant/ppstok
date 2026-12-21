@@ -26,6 +26,7 @@ app.add_middleware(
 
 class GraphBatchPayload(BaseModel):
     event_id: str | None = None
+    idempotency_key: str | None = None
     nodes: list[dict[str, Any]] = Field(default_factory=list)
     edges: list[dict[str, Any]] = Field(default_factory=list)
 
@@ -40,10 +41,20 @@ async def graph_stats() -> dict[str, Any]:
     return store.stats()
 
 
+@app.get("/api/graph/verify")
+async def graph_verify() -> dict[str, Any]:
+    return store.verify_integrity()
+
+
 @app.post("/api/graph/upsert")
 async def graph_upsert(body: GraphBatchPayload) -> dict[str, Any]:
     try:
-        return store.upsert_batch(body.nodes, body.edges, event_id=body.event_id)
+        return store.upsert_batch(
+            body.nodes,
+            body.edges,
+            event_id=body.event_id,
+            idempotency_key=body.idempotency_key,
+        )
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
@@ -51,7 +62,7 @@ async def graph_upsert(body: GraphBatchPayload) -> dict[str, Any]:
 @app.post("/api/graph/rebuild")
 async def graph_rebuild(body: GraphBatchPayload) -> dict[str, Any]:
     try:
-        return store.rebuild(body.nodes, body.edges)
+        return store.rebuild_and_verify(body.nodes, body.edges)
     except ValueError as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 

@@ -1,0 +1,165 @@
+Plan 1 — Mimari ve modülerlik
+Hedef mimari
+PPStok tek repo ve modüler bir çekirdek olarak kalmalı. Angular ekranları iş komutu göndermeli; stok ve finans kararlarını arayüz bileşenleri, AI veya doğrudan veri tabanı çağrıları vermemeli. Faz A’da güvenilen komut katmanı Firestore’a; Faz B gerçekten yapılırsa aynı sözleşmenin ayrı adaptörü PostgreSQL’e yazmalı. İki çekirdek veri tabanına aynı anda operasyon kaydı yazmak hedef mimari olmasın. Veri sahipliği belgesi zaten ikinci bir InvenTree sunucusu veya paralel stok motoru kurulmasını dışlıyor. [GitHub: docs/ai-bi/DATA_OWNERSHIP_MATRIX.md, src/app/core/database, src/app/features]
+
+text
+Angular ekranı → İş komutu → Yetki + domain kuralları
+                           → Yetkili veri adaptörü
+                           → Ana kayıt + hareket defteri + outbox
+
+Angular ekranı ← Sorgu sözleşmesi ← Operasyonel okuma modeli
+
+Outbox → Olay tüketicileri → AI analitiği / grafik / diğer projeksiyonlar
+Geliştirme işleri
+İş	Yapılacak değişiklik	Teslimat ve kabul ölçütü
+MİM-01 — Veri sahipliği envanteri	Mevcut matrise her kritik koleksiyon için yetkili yazıcı, okuma kapsamı, türetilen kayıt, saklama ve geri yükleme sorumlusu ekle. Önce stok, sipariş, satın alma, cari, fason ve outbox.	Bir geliştirici stoklar, stockItems, inventoryLedger ve stokHareketleri arasındaki farkı ve hangisine kimlerin yazabildiğini tek tablodan anlayabiliyor.
+MİM-02 — Modül sözleşmeleri	inventory, purchasing, orders, cari ve fason için dışarıya açılan komut, sorgu ve olay arayüzlerini tanımla. Özellikler başka bir modülün iç servislerine ve bileşenlerine doğrudan bağlanmasın.	Örneğin satın alma, stok belgesi yazmak yerine ReceiveAgainstPurchaseOrder iş komutunu çağırıyor. Hangi modülün teslimat ve bakiye sahibi olduğu açık.
+MİM-03 — Angular sınırları	Ekran, durum yönetimi, uygulama servisi ve domain hesabını ayır. core altında yalnız gerçekten ortak altyapı kalsın. Özelliklere özgü hesaplar kendi modülüne taşınsın; ortak bir klasör yeni bir bağımlılık merkezine dönüşmesin.	Yeni bir stok kuralı Angular bileşeni veya Firebase başlatmadan test edilebiliyor. UI bileşenleri kritik koleksiyonlara doğrudan yazmıyor.
+MİM-04 — Yazma otoritesi	İlk olarak mal kabul komutunu güvenilen sunucu tarafı katmana taşı. Komut aktörü, üyeliği, işlem anahtarını ve geçişi doğrulasın; bakiye, fiş, defter ve outbox tek işlem sınırında güncellensin. Ardından çıkış, transfer, rezervasyon ve ters fişi taşı.	Aynı kayda eski ve yeni yol üzerinden bağımsız yazılamıyor. Kapatılan eski yol ve onu kullanan ekranlar envanterde işaretli.
+MİM-05 — Hata sözleşmesi	INSUFFICIENT_STOCK, ALREADY_REVERSED, VALIDATION_ERROR, VERSION_CONFLICT gibi kararlı iş hataları tanımla. UI bunları kullanıcıya anlamlı Türkçe metinle göstersin; teknik ayrıntı kontrollü kayda gitsin.	Aynı hata web, içe aktarım ve ilerideki API tüketicisinde aynı anlama geliyor. Kullanıcı yeniden deneme ile veri düzeltme arasındaki farkı anlayabiliyor.
+MİM-06 — Mimari denetim	Mevcut check:arch kontrolüne modül sınırlarını, döngüsel bağımlılıkları ve kritik yazıcıların izinli konumlarını ekle. Geçici istisnaya sahip, gerekçe ve kaldırma şartı yaz.	Yeni ihlal PR’ı durduruyor. Eski istisnalar sayılıyor ve yeni istisnalar sessizce birikmiyor.
+MİM-07 — Faz B karar kapısı	PostgreSQL’e geçişi ayrı bir ADR’ye bağla: çevrimdışı çalışma, işlem hacmi, maliyet veya yönetim ihtiyacı ne? Önce örnek veri aktarımı ve salt okunur karşılaştırma; sonra mutabakat, tek yazıcıya geçiş ve geri dönüş provası.	Faz B ertelense bile ürün eksik sayılmıyor. Geçiş yapılırsa hiçbir anda iki ayrı çekirdek veri tabanı aynı işlemin sahibi değil.
+Kaynak dayanakları: [GitHub: docs/ai-bi/DATA_OWNERSHIP_MATRIX.md, src/app/core/database/firestore-receipt-tx.utils.ts, package.json, .github/workflows/ci.yml]
+
+Geçiş sırası ve bitiş koşulu
+Mevcut yazma noktalarını haritala; şimdilik dosyaları topluca taşıma.
+
+Mal kabul için yeni komutu, adaptörü ve testleri çıkar.
+
+Yeni ve eski davranışı sentetik veriyle karşılaştır; aynı canlı kayda iki kez yazma.
+
+Yeni yolu devreye al, eski doğrudan yazma yolunu kapat.
+
+Öğrenilenleri çıkış, transfer, rezervasyon ve ters fişe uygula.
+
+Satın alma ve fason modüllerini aynı komutlara bağla; en son kullanım dışı kalan servisleri kaldır.
+
+95 puan için kritik yazma yollarının tamamı sahiplik matrisinde yer almalı ve mimari denetimden geçmeli. 100 puan için ayrıca yeni bir modülün veya adaptörün bu sınırlar bozulmadan eklendiği gerçek bir değişiklik gösterilmeli. Mimari belge ile çalışan kod farklı şeyler söylüyorsa puan verilmemeli.
+
+Plan 2 — Stok ve finans doğruluğu
+Hedef
+Her stok hareketi neyi, ne zaman, kimin, hangi belgeye dayanarak değiştirdiğini açıklayabilmeli. Her finansal toplam aynı giriş, kur ve yuvarlama kurallarıyla yeniden üretilebilmeli. Önceki izole çalıştırmada USD ve EUR TypeScript fallback’inde 1 çarpanına düştü; 1,234.56 ise 1.23456 olarak yorumlandı. Bunlar bu planın ilk regresyon vakaları olmalı. [GitHub: src/app/core/domain/currency.utils.ts, src/app/core/domain/order-math.utils.ts]
+
+Stok işleri
+İş	Geliştirme	Kabul senaryosu
+DOĞ-01 — Miktar sözleşmesi	Stok miktarı, rezerve miktar ve kullanılabilir miktarı tanımla. Adet ile kesirli ölçü birimlerini ayır. Negatif stok politikasının nerede uygulandığını belirle. Fiziksel bakiyeyi sipariş veya planlanan miktarla karıştırma.	Fiziksel 10, rezerve 4: kullanılabilir 6. Negatif stok kapalıysa 7 adet serbest çıkış reddediliyor.
+DOĞ-02 — Hareket defteri	Her harekete işlem kimliği, ürün, depo/lokasyon, birim, miktar farkı, gerekçe, belge referansı ve doğrulanmış aktör ekle. Mevcut kayıtları güncelleyerek geçmişi düzeltme; karşı hareket üret.	Ürün veya lokasyon bakiyesi başlangıç kaydı ve hareketlerden tekrar hesaplanabiliyor. Fark varsa somut hareket ve belgeye inilebiliyor.
+DOĞ-03 — Tekrar güvenliği	İstek anahtarını iş komutu düzeyinde sakla. Aynı anahtar ve aynı içerik ilk sonucu döndürsün; aynı anahtar ve farklı içerik çakışma sayılıp reddedilsin.	Kullanıcı kayıt düğmesine iki kez bastığında veya yanıtı alamayıp yeniden denediğinde ikinci fiş ve ikinci bakiye değişimi oluşmuyor.
+DOĞ-04 — Geçiş kuralları	Mal kabul, çıkış, depo transferi, rezervasyon, rezervasyon çözme, sayım farkı, fire, iade ve ters fiş için ayrı izinli geçişler tanımla. Her harekette zorunlu sebep ve belgeyi belirle.	Transfer toplam stoğu değiştirmiyor; rezervasyon fiziksel stoğu değiştirmiyor; ters fiş yalnızca bir kez ve karşı hareketle uygulanıyor.
+DOĞ-05 — Eşzamanlılık ve işlem boyutu	Aynı üründe paralel çıkış, aynı fişin tekrarı, farklı lokasyonlara transfer ve büyük fişleri test et. Yıllık fiş sayacını beklenen eşzamanlı yük altında ölç.	Başarısız işlem yarım kayıt bırakmıyor. 200 satır destekleniyorsa en pahalı geçerli fiş tüm kayıtlarıyla denenmiş; desteklenmiyorsa belgelenen alt sınır aşılmadan erken ret veriliyor.
+DOĞ-06 — Mutabakat ve eski kayıtlar	Salt okunur bir mutabakat aracı yaz: ürün/lokasyon bakiyesi, rezervasyon, defter ve fişi karşılaştır. Eski veri farklarını kategorize et; otomatik silme veya üzerine yazma yapma.	Her fark için kaynak, fark miktarı ve önerilen düzeltme var. Onaylı düzeltme bir hareket olarak geçmişte izlenebiliyor.
+Kaynak dayanakları: [GitHub: firestore.rules, src/app/core/database/firestore-receipt-tx.utils.ts, docs/ai-bi/DATA_OWNERSHIP_MATRIX.md]
+
+Finans işleri
+Para biriminde tek sözleşme kullan. ₺/TRY, $/USD, €/EUR içeri alınırken standart koda çevrilsin. Bilinmeyen kod reddedilsin. İşlemde kullanılan kur, kurun tarihi, kaynağı ve varsa manuel override gerekçesi saklansın. Yeni kur, kesinleşmiş eski belgeyi değiştirmesin. [GitHub: currency.utils.ts]
+
+Para ve miktarın hassasiyetini ayrı belirle. Para tutarlarında ölçekli tamsayı veya sabit hassasiyetli decimal yaklaşımını seç; kesirli miktar ve döviz kuru için gerekli ölçeği ayrıca tanımla. İskonto, KDV dahil/hariç, tevkifat ve toplamda hangi adımda yuvarlama yapıldığını yazılı kural haline getir. Kuralı gerçek belge örnekleriyle muhasebe süreç sahibine doğrulat. [GitHub: order-math.utils.ts]
+
+İçe aktarımı iki aşamaya ayır. Önce önizlemede yerel biçimi, kolon eşlemesini ve dönüşen değeri göster; sonra onaylı satırları işle. Belirsiz veya geçersiz sayıyı, hatalı para birimini ve yinelenen satırı satır numarasıyla bildir. Bir CSV’nin kısmen mi tamamen mi içe alınabileceği süreç bazında açık olsun. [GitHub: src/app/core/import-export, currency.utils.ts]
+
+Bir siparişin üç parasal görünümünü ayır: sipariş edilen tutar, fiilen teslim alınan tutar, kesinleşmiş ödenecek tutar. Kapanış siparişin geçmiş değerini değiştirmesin. Ekran, PDF, Excel ve cari hareket aynı onaylı hesap çıktısını kullansın; her ekran kendi toplam formülünü yazmasın. [GitHub: order-math.utils.ts, docs/ai-bi/DATA_OWNERSHIP_MATRIX.md]
+
+WASM için iki yol arasında tercih yap. Ölçülebilir fayda varsa gerçek WASM ikilisiyle TypeScript’e aynı test vektörlerini ver. Fayda zayıfsa finans hesaplarını tek yetkili uygulamada tut, WASM’ı toplu analiz veya arama gibi ölçülen kullanım alanlarına ayır. WASM yüklenmemesi kesinleşen tutarı değiştirmemeli. [GitHub: src/app/core/wasm/wasm-engine.ts, order-math.utils.ts]
+
+95 puan için kritik stok senaryoları, finans örnekleri ve mutabakat testleri geçmeli; pilot veride açıklanamayan fark kalmamalı. 100 puan için kapanmış bir sipariş, kısmi teslim, iade, kur değişikliği ve ters kayıt içeren gerçekçi bir dönem baştan sona yeniden hesaplanabilmeli; ekran, çıktı ve defter aynı sonucu vermeli.
+
+Plan 3 — Yetkilendirme ve veri koruma
+Hedef
+Kimliği doğrulanmış olmak, işletme verisini görmeye yeterli sayılmamalı. Karar en azından kullanıcı, üyelik, rol, veri kapsamı ve eylem üzerinden verilmeli. Repodaki isViewer() anonim oturumu da kabul ediyor; rol veya profil bulunmayan oturumların varsayılanı ise viewer olabiliyor. İlk adım canlı yapılandırmayı doğrulamak ve üretim erişimini kapalı varsayıma taşımak. Bu, canlı ortamda bir veri ihlalinin gerçekleştiği anlamına gelmiyor. [GitHub: firestore.rules]
+
+İş	Uygulama	Bitiş kanıtı
+YET-01 — Ortam ayrımı	Demo, preview, staging ve üretim veri alanlarını ayır. Demo anonim kullanılacaksa yalnız sentetik veri içersin. Preview üretim kimlik bilgileriyle çalışmasın.	Bir demo veya preview oturumu gerçek stok, cari, fiyat, not veya belge kayıtlarına erişemiyor.
+YET-02 — Üyelik yaşam döngüsü	Davet, kabul, aktif üyelik, askıya alma ve iptali tanımla. Üyelik yoksa erişim yok. Rol değişikliği ve erişim iptalinin etkinleşme süresini ölç.	Yeni kullanıcı açıkça yetkilendirilmeden veri göremiyor; üyeliği kaldırılan kullanıcı için eski oturum davranışı test edilmiş.
+YET-03 — İzin matrisi	Görüntüle, oluştur, onayla, ters çevir, dışa aktar, rol değiştir ve AI aracı çalıştır eylemlerini ayrı yaz. Gerekli olmayan rol veya özellik ekleme. Çok şirketli kullanım varsa üyelik ve kayıt kapsamı zorunlu; tek şirketli kullanımda bile işletme sınırı belgeli olsun.	Bir envanter operatörü işini yapabiliyor ama rol yükseltemiyor, yetkisiz cari rapor alamıyor veya işçiye ait outbox durumunu değiştiremiyor.
+YET-04 — Güvenilen yazıcılar	Kritik işletme verisi için tarayıcıdan gelen doğrudan yazmaları kademeli kapat. Sunucu tarafı komutlar kullanıcıyı ve kapsamı her istekte doğrulasın. İşçi, AI ve dağıtım kimliklerini birbirinden ayır.	Her hizmet görevine gereken erişimle çalışıyor. AI hesabı veya tarayıcı, stok bakiyesinin ve hareket defterinin genel yazıcısı değil.
+YET-05 — Audit ve onay	Aktör, eylem, hedef, sonuç, işlem kimliği ve gerekiyorsa gerekçe tut. Aktörü oturumdan türet. Hassas alanın tamamını loga kopyalama. Yüksek etkili işlem için gerekiyorsa ayrı onay veya limit uygula.	Yetki değişikliği, kritik dışa aktarım ve ters fiş kimlik ve işlem bazında takip ediliyor; audit’te gereksiz finans veya kişisel veri yok.
+YET-06 — Veri yaşam döngüsü	Cari iletişim, belge, OCR görüntüsü, not, sohbet ve vektör içeriğini sınıflandır. Saklama, erişim, silme ve yedek davranışını veri türü bazında belirle. İşletme defteriyle sıradan uygulama verisine aynı silme politikası uygulama.	Bir kayıt türünün hangi sistemlerde kopyası olduğu, nasıl kaldırıldığı ve yedek geri yüklenince ne olacağı biliniyor.
+YET-07 — Sırlar ve bağımlılıklar	Sunucu sırlarını istemci paketinden ayır; ortam bazlı sır yönetimi ve rotasyon sahibi ata. CI’da bağımlılık ve sır kontrollerini çalıştır; istisnaları süreli ve sorumlu kişili tut.	Dağıtım için kişisel geliştirici anahtarına ihtiyaç yok. Bir hizmet sırrı diğer ortamları veya tüm altyapıyı açmıyor.
+YET-08 — Tarayıcı veri yüzeyi	Service worker, çevrimdışı veri, kamera, OCR ve dosya yükleme davranışını incele. Çıkış sonrası hassas verinin istemci tarafında kalmadığını test et. CSP değişikliklerini gereken bağlantıyla sınırla.	Ortak cihazda oturum kapatınca işletme verisi korunuyor; kamera ve dış bağlantı izinleri yalnız gereken akışta çalışıyor.
+Kaynak dayanakları: [GitHub: firestore.rules, vercel.json, src/sw.js, docker-compose.yml, docs/ai-bi/DATA_OWNERSHIP_MATRIX.md]
+
+95 puan için Emulator’da anonim, üye olmayan, görüntüleyici, operatör, yönetici ve hizmet kimliği senaryoları kapsanmalı. Her kritik eylem için yalnız başarılı yol değil, ret yolu da test edilmeli. Çözümsüz kritik erişim bulgusu varsa ortalama puanla kapatılmamalı. 100 puan için aynı matrisin staging’de geçmesi, erişim iptali ve sır rotasyonu provasının yapılması ve ikinci göz incelemesi gerekir.
+
+Plan 4 — Test ve dağıtım güveni
+Hedef
+Bir Git commit’inden hangi bağımlılıklarla, hangi araç sürümleriyle, hangi WASM artefaktıyla ve hangi yapılandırma profiliyle uygulama çıktığı bilinsin. Yayından önce yapılan testlerle yayınlanan uygulama farklı üretim yollarından gelmesin. Mevcut CI’da Rust, TypeScript, mimari ve indeks kontrolleri var. Önceki incelemede npm tabanlı CI ile görünen bun.lock ve CI’da üretilen WASM ile Vercel derleme yolu arasında uyuşmazlıklar tespit edildi; ilk iş güncel checkout’ta bunları doğrulayıp tekleştirmek. [GitHub: package.json, .github/workflows/ci.yml, vercel.json, rust-toolchain.toml]
+
+Test portföyü
+Seviye	Çalıştırılacaklar	Kapı
+Birim	KDV, iskonto, tevkifat, kuruş yuvarlama, para birimi, miktar, stok geçişleri, hata eşleme	Her PR; kritik kurallar için pozitif, negatif ve sınır vakaları.
+Özellik tabanlı	Transfer toplamı korur; tekrar işlem bakiyeyi değiştirmez; geçerli ters işlem bakiyeyi geri getirir	Her PR; hata durumunda tekrar çalıştırılabilir giriş veya seed kaydedilir.
+Sözleşme	TypeScript–WASM eşdeğerliği, komut ve olay şemaları, eski olay sürümü uyumu	Üretici veya tüketici değişen her PR’da; gerçek WASM ikilisiyle.
+Veri entegrasyonu	Firestore kuralları ve transaction’lar; PostgreSQL migration, işçi, audit ve yeniden deneme	İlgili PR’larda ve ana dalda; bağımsız, sıfırdan oluşturulan test verisiyle.
+Uçtan uca	Oturum aç → barkod veya manuel ürün seç → mal kabul → stok ekranı → hareket defteri → ters fiş; ayrıca kısmi sipariş teslimi	Staging yayın kapısı; kamera akışına ek olarak manuel alternatif de test edilir.
+Dayanıklılık	İşçi durması, AI kapalıyken stok kaydı, grafik ve audit kesintisi, geri yükleme ve sürüm geri alma	Yayın öncesi veya planlı prova; sonucu ve düzeltme işleri kayda girer.
+Performans	Zayıf bağlantıda başlangıç, büyük stok listesi, OCR, toplu içe aktarım, eşzamanlı fiş ve olay birikimi	Önce tipik pilot yükü ölçülür; sonra cihaz, veri hacmi ve işlem bazında bütçe konur.
+Dağıtım işleri
+Tek paket yöneticisi, tek kilit dosyası ve belgelenmiş Node/Rust sürümleri seç. Geliştirici makinesi, CI ve Vercel aynı kurulum sözleşmesini kullansın. Temiz checkout’tan önbelleksiz kurulum, ilk kabul testi olsun.
+
+Test dosyası keşfini doğrula. CI çalıştırılan testleri raporlasın. Kritik dizinlerin kapsam dışı kalması veya bir işin sıfır test çalıştırması başarısızlık saysın. Her modüle aynı kapsama yüzdesini dayatmak yerine, stok, finans ve izin kurallarının kabul matrisi eksiksiz olsun.
+
+WASM ve Angular üretimini tek sürüm girdisine bağla. Vercel yeniden derliyorsa aynı sürüm sabitlemeleri ve aynı build adımları geçerli olsun; hazır artefakt kullanıyorsa commit ve checksum izlenebilsin. Dağıtım smoke testi dosyanın yalnızca bulunduğunu değil, başlatılıp doğru hesap yaptığını da kontrol etsin.
+
+Ortamlar için geçiş kuralları belirle. Preview sentetik veriyle; staging üretime benzer ama ayrı veriyle; üretim onaylı sürümle çalışsın. Firestore kuralları, indeksler ve ilgili migration sürümü uygulama yayınıyla birlikte izlenebilsin.
+
+Şema değişikliklerini kademeli yap. Önce yeni alanı ekle, eski ve yeni sürüm birlikte çalışsın; veriyi taşı ve doğrula; eski alanı sonraki yayında kaldır. Uygulama rollback’i ile veri düzeltilmesini aynı işlem sanma. Tersine çevrilemeyen değişiklik için yedek ve ileri düzeltme planı gerekli.
+
+Yayın kaydına commit, migration, kural sürümü, WASM durumu, smoke sonucu ve geri alma kararı ekle. Kırık veya istikrarsız testi süresiz kapatma; sahibini ve yeniden açılma koşulunu kaydet.
+
+95 puan için temiz kurulum, üretim derlemesi, kritik senaryolar ve bir rollback provası kanıtlanmalı. 100 puan için aynı süreç birden fazla gerçek sürümde tekrarlanmalı; en az bir sürüm, önceki uygulama sürümü ve yeni şema geçici olarak birlikte çalışırken doğrulanmalı. [GitHub: package.json, .github/workflows/ci.yml, vercel.json]
+
+Plan 5 — AI ve olay işleme
+Hedef
+İlk teslimat, bütün AI özelliklerinin açılması değil: bir mal kabul olayının, tek kimlikle ve tekrar güvenli biçimde, Firestore’dan analitik depoya ve grafiğe ulaşması. Mevcut işçi PostgreSQL outbox tablosunu okuyor; Firestore fiş yardımcısı Firestore üzerinde çalışıyor. Bu ayrım açıkça çözülmeden Firestore kullanıcılarına AI görünümünün güncel olduğu söylenmemeli. Ayrıca AI ve grafik kapalıyken stok kaydı başarılı olmaya devam etmeli. [GitHub: services/event-worker/worker.py, firestore-receipt-tx.utils.ts, docker-compose.yml, docs/ai-bi/DATA_OWNERSHIP_MATRIX.md]
+
+İş	Uygulama	Kabul ölçütü
+AI-01 — Kaynak adaptörü	Faz A’da Firestore outbox’ı için açık bir tüketici veya doğrulanmış Firestore → PostgreSQL köprüsü seç. Faz B’de PostgreSQL tablosunu doğrudan işle. İkisini aynı olayın bağımsız işleyicileri yapma.	StockReceived olayının Firestore belgesinden hedef projeksiyona kadar her adımı aynı event_id ile izlenebiliyor.
+AI-02 — Olay sözleşmesi	event_id, olay tipi, şema sürümü, kaynak sistem, işletme kapsamı, aggregate kimliği/sürümü, işlem zamanı ve korelasyon kimliği tanımla. Payload’a yalnız tüketicinin gerektirdiği veriyi koy.	Eski ve yeni olay sürümleri için sözleşme testli. Bilinmeyen sürüm sessizce yanlış dönüştürülmüyor.
+AI-03 — Tüketici tekilleştirme	Teslimatın tekrarlanabileceğini varsay. Her tüketici işlediği olayı kendi etki alanında tekilleştirsin. Grafik güncellemesi, daha yeni varlık sürümünün daha eski olayla ezilmesini önlesin.	Aynı olay tekrar geldiğinde tek mantıksal etki var. Sürüm 8’den sonra sürüm 7 gelirse görünüm sürüm 7’ye dönmüyor.
+AI-04 — Kısmi başarının yönetimi	Grafik, audit ve Core durum yazımı ayrı işlemler olduğu için aralarındaki hata noktalarını test et. Başarısız DB işlemini temizle veya bağlantıyı yenile. HTTP çağrısı boyunca kilit tutma maliyetini ölç; gerekirse kısa sahiplenme ve süreli işleme modeline geç.	Grafik başarılı, audit başarısız olsa bile yeniden deneme yanlış ikinci etki oluşturmuyor. Bir başarısız olay sonraki sağlıklı olayları durdurmuyor.
+AI-05 — Retry ve terminal hata	Geçici hatalar için artan bekleme; şema ve doğrulama hataları için açık terminal durum kullan. Dead-letter yeniden işleme yetkili, gerekçeli ve kayıtlı olsun.	Hatalı olay döngüyü kilitlemiyor. İşçi yeniden başladığında işlenebilir olaylar devam ediyor; kalıcı hatalar ayrı kuyrukta görülebiliyor.
+AI-06 — Projeksiyonu yeniden kurma	Grafiği ve türetilmiş analitiği ana veriden yeniden üret. Yüksek su seviyesi işareti veya eşdeğer bir devam noktası kaydet; canlı olaylarla yeniden kurulan görünümü karşılaştırıp sonra değiştir.	Boş grafik deposu doldurulabiliyor; yeniden kurma sırasında oluşturulan yeni stok olayı kaybolmuyor.
+AI-07 — AI yetki sınırı	İlk sürümde salt okunur, kullanıcı kapsamına bağlı araçlar aç. Taslak üretme ile gerçek işlem yürütmeyi ayır. Gerçek işlem gerekiyorsa kullanıcı önizlemeyi onaylar; çekirdek uygulama komutu yetkiyi ve güncel veriyi tekrar doğrular.	Model, kullanıcı veya belge içindeki talimatla doğrudan stok, cari ya da yetki kaydı değiştiremiyor. Son karar model metninden değil, komut katmanından geçiyor.
+AI-08 — RAG ve cevap kalitesi	Belge parçalarını işletme, erişim, kaynak sürümü ve güncellik bilgisiyle indeksle. Varlık arama, stok özeti, cari soru ve bilgi yokken çekimser kalma için ayrı değerlendirme seti kur.	Yanıt denetlenebilir kaynak ve güncellik bilgisi veriyor. Yetkisiz veya silinmiş içerik yeni aramada dönmüyor.
+AI-09 — İşletim ölçümleri	En eski bekleyen olayın yaşı, sıradaki olay sayısı, deneme oranı, dead-letter, grafik gecikmesi, model hata oranı ve onaylı araç çağrılarını izle. İlk eşikleri pilot veriden çıkar.	Yapay zekâ görünümü güncel değilse UI bunu gösteriyor. Kuyruk büyümesi kullanıcı şikâyetinden önce fark ediliyor.
+Kaynak dayanakları: [GitHub: services/event-worker/worker.py, services/ai-service, docker-compose.yml, docs/ai-bi/DATA_OWNERSHIP_MATRIX.md]
+
+Önerilen sıra: StockReceived → StockTransferred → satın alma teslimi → cari olaylar. Doğruluk ve kapsam riski daha yüksek olduğu için cari ve finans verisini erken aşamada genel amaçlı AI aracına bağlama. Puanlamada, 95 için tekrar, sıra dışı geliş, grafik kesintisi ve yeniden oluşturma testleri geçmeli. 100 için bunlara izin sınırı ve cevap kalitesi değerlendirmeleri, ayrıca AI/graph tamamen kapalıyken tamamlanan gerçekçi operasyon provası eklenmeli.
+
+Plan 6 — Dokümantasyon ve işletilebilirlik
+Hedef
+Projeye yeni giren geliştirici, yalnızca repo dokümanlarıyla kurulum ve ilk pilot işlemi yapabilmeli. İşletmeci ise üretimde sorun olduğunda hangi veriye bakacağını, neyi geri alabileceğini ve ne zaman yazmayı durdurması gerektiğini bilmeli. Önceki incelemede README boştu; buna karşın veri sahipliği ve mimari belgeleri repo içinde bulunuyor. Amaç yeni belge yığını oluşturmak değil, doğru belgeye girilen tek kapı ve her prosedür için denenmiş adımlar oluşturmak. [GitHub: README.md, docs, docs/ai-bi/DATA_OWNERSHIP_MATRIX.md, docker-compose.yml]
+
+Belge ve operasyon paketi
+Belge / çıktı	İçerik	Doğrulama
+README.md	Ürün kapsamı, ön koşullar, tek paket yöneticisi, örnek ortam, yerel başlatma, test, ilk sentetik mal kabul ve diğer belgelere bağlantılar.	Temiz ortamda yalnız README ile başlatılmış; eksik veya örtük adım kalmamış.
+docs/architecture/	Sistem bağlamı, veri akışı, erişim sınırları, modül sahipleri, tek yazıcılar, Faz A/Faz B ve dağıtım profilleri.	Diyagramdaki her veri deposu ve bağlantı gerçek yapılandırmayla eşleşiyor. Planlanan bileşen açıkça ayrı işaretli.
+docs/adr/	Firestore seçimi, yetkili yazıcı, para hesap modeli, WASM kararı, outbox köprüsü, Faz B’ye geçiş ve yedekleme kararları.	Her kayıtta bağlam, alternatifler, karar, sonuç ve tekrar gözden geçirme koşulu var.
+docs/domain/	Ürün kartı, stok bakiyesi, rezervasyon, fiş, sipariş, cari, KDV ve kur kuralları. Her önemli iş kuralı bir örnek ve ilgili testle bağlı.	Bir kullanıcı “kısmi sipariş kapanınca rapor neden değişti?” sorusuna kod okumadan yanıt bulabiliyor.
+docs/runbooks/	Stok farkı, kuyruk geriliği, AI kesintisi, Firestore erişim hatası, bozuk dağıtım, WASM hatası ve hatalı toplu içe aktarım prosedürleri.	Her runbook belirti, ilk kontrol, güvenli müdahale, veri kaybı riski, geri dönüş ve kapanış koşulu içeriyor.
+Yedekleme ve geri yükleme planı	Firestore/Core, AI sohbet ve onaylı kurallar, yeniden üretilebilir grafik, gerekiyorsa dosya depoları; kapsam, periyot ve sorumlu.	Ayrı test ortamına geri yükleme yapılmış; stok defteri, lokasyon bakiyesi ve seçili finans belgeleri mutabık.
+Operasyon panosu ve uyarılar	Fiş hataları, mutabakat farkı, yetki sorunları, başarısız dağıtım, kuyruk yaşı, eski analitik görünüm ve yedek durumu.	Her uyarının anlamı, ilgili runbook’u ve sorumlusu belli. Sıradan kullanıcı hataları kritik üretim alarmı üretmiyor.
+Sürüm ve olay kayıtları	Kullanıcıya etkisi olan değişiklikler, migration etkisi, sürüm doğrulaması, bilinen sorunlar ve olay sonrası düzeltmeler.	Bir stok farkının veya dağıtım sorununun hangi sürümden itibaren ortaya çıktığı izlenebiliyor.
+Dosya ve klasör adları önerilen teslimat yapısıdır; mevcut olduklarına dair bir iddia değildir. Mevcut veri sahipliği belgesi ve AI çalışma protokolleri korunup bunlara bağlantı verilmeli. [GitHub: docs, AGENTS.md, AI_WORKFLOW.md, docker-compose.yml]
+
+İşletim pratiği
+Üç çalışma profili belgele: yalnız çekirdek operasyon, çekirdek + yerel AI, demo/önizleme. Her biri için hangi servislerin zorunlu olduğunu, .env değişkenlerinin sahibini, veri kaynağını ve sağlıklı çalışmanın nasıl doğrulanacağını yaz. Yerel AI olmadan çekirdek işlemler çalışmalı.
+
+Geri yükleme hedefini iş ihtiyacına göre seç. RPO kabul edilen veri kaybı süresi, RTO kabul edilen yeniden hizmete dönüş süresidir. Örneğin işletme en fazla 24 saatlik kayıt kaybını kabul ediyorsa yalnız günlük yedek bir başlangıç olabilir; daha sık kayıt güvencesi isteniyorsa günlük kopya tek başına yeterli değildir. Hedefi ölçülmüş prova sonucuyla karşılaştır.
+
+En az bir operasyon provasını yeni bir gözle yap. Bir geliştirici README’den kurar ve ilk fişi işler. Diğeri, aynı kişi farklı bir oturumda bile olsa, runbook üzerinden bozuk dağıtımı geri alır veya test yedeğini geri yükler. Takıldığı adımlar doğrudan belgeye işlenir.
+
+İşletme kayıtlarını analitik kopyalardan ayır. Grafik yeniden oluşturulabilir; sohbet, onaylı AI kuralları veya geri bildirimler aynı şekilde yeniden üretilemeyebilir. Yedek kapsamını bir veri tabanı adına göre değil, içindeki veri türüne göre belirle. [GitHub: docs/ai-bi/DATA_OWNERSHIP_MATRIX.md]
+
+95 puan için kurulum, yayın ve geri yükleme prosedürlerinin uygulanmış kanıtı olmalı. 100 puan için bunların yalnız proje sahibinin bildiği adımlar olmadan tekrarlanabilmesi ve kabul edilen kurtarma hedeflerinin prova verisiyle karşılanması gerekir.
+
+Altı planın uygulama sırası
+Bunları birbirinden bağımsız altı büyük refactor olarak yürütme. PPStok için en düşük riskli yaklaşım, her teslimatta çalışan bir iş akışını iyileştirmek ve kanıtını aynı PR zincirinde toplamaktır.
+
+Dalga	Birlikte yürütülecek işler	Sonraki dalganın kapısı
+Dalga	Birlikte yürütülecek işler	Sonraki dalganın kapısı
+A — Güvenli başlangıç	Üretim/demo ayrımı, mevcut canlı erişimin doğrulanması, temiz CI kurulumu, finans için önceki üç sapmanın regresyon testleri, kısa kurulum README’si	Üretim erişim politikası açık, demo verisi ayrı, kurulum tekrarlanabilir, bilinen üç finans sapması testte yakalanıyor.
+B — Mal kabul dikey dilimi	Yetkili komut, stok/fiş/defter/outbox transaction’ı, idempotency, ters fiş, hata sözleşmesi ve uçtan uca test	Tekrar, paralel işlem, ters kayıt ve 200 satıra ilişkin sınır kararı doğrulanmış. Eski doğrudan yazma yolu kapalı.
+C — Operasyonel genişleme	Çıkış, transfer, rezervasyon, cari ve satın alma entegrasyonu; kesinleşmiş finans hesapları, mutabakat aracı ve yayın provası	Pilot veri tutarlı; finans çıktıları eşit; staging’de rol matrisi, rollback ve geri yükleme geçmiş.
+D — AI ve yeniden oluşturma	Firestore olay köprüsü, işçi dayanıklılığı, grafik yeniden kurma, kaynaklı salt okunur AI ve kesinti provası	Olay bir kez mantıksal etki yaratıyor; grafik yeniden kuruluyor; AI devre dışı olsa da operasyon sürüyor.
+E — 95–100 kanıtı	Ölçümlü pilot, ikinci göz incelemesi, sürüm tekrarları, gerçekçi dönem mutabakatı ve operasyon devir provası	Her planın kanıt dosyaları bağlı; kritik açık kalmamış; puan tekrar hesaplanmış.

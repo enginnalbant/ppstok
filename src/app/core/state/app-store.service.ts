@@ -1,31 +1,18 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import { Subscription } from 'rxjs';
+import { AuthService } from '../database/auth.service';
 import { Db } from '../database/db.service';
 import { InventoryDbService } from '../database/inventory-db.service';
+import { resolveGroupsForTab } from '../database/firestore-query-specs.utils';
+import { LOCAL_SESSION_UID } from '../database/local-fallback-store.utils';
 import { migrateLocalDataToFirestore } from '../database/local-migration.utils';
 import { computeEnrichedStocks } from '../domain/stock-enrichment.utils';
 import { getCariAbbreviationFromList } from '../domain/order-summary.utils';
 import { filterActiveInventoryScope } from '../domain/inventory-scope.utils';
 import {
-  Bookmark,
-  CalendarEvent,
-  Cari,
-  CariFasonFiyat,
-  CariMovement,
-  JobShipment,
-  MutabakatRecord,
-  NoteNotebook,
-  PlannedOrder,
-  PlanningNote,
-  PlanningReminder,
-  PlanningTodo,
-  Requisition,
-  RequisitionList,
-  Siparis,
-  StokHareketi,
-  StokKarti,
-  StokSayimRapor,
-  SubcontractingWork
+  Bookmark, CalendarEvent, Cari, CariFasonFiyat, CariMovement, JobShipment, MutabakatRecord,
+  NoteNotebook, PlannedOrder, PlanningNote, PlanningReminder, PlanningTodo, Requisition,
+  RequisitionList, Siparis, StokHareketi, StokKarti, StokSayimRapor, SubcontractingWork
 } from '../../models';
 
 export interface ResponseTemplate {
@@ -37,19 +24,19 @@ export interface ResponseTemplate {
 
 @Injectable({ providedIn: 'root' })
 export class AppStoreService {
+  readonly auth = inject(AuthService);
   readonly db = inject(Db);
   readonly invDb = inject(InventoryDbService);
   readonly collectionErrors = this.db.collectionErrors.asReadonly();
   readonly activeInventoryScopeId = this.invDb.activeInventoryScopeId;
   private subscriptions: Subscription[] = [];
-  private initialized = false;
+  private activeUid: string | null = null;
+  private currentTab = 'dashboard';
 
   readonly cariler = signal<Cari[]>([]);
   readonly siparisler = signal<Siparis[]>([]);
-  /** Raw Firestore `stoklar` & `stokHareketleri` (read-only audit reference; untouched by cutover). */
   readonly allFirestoreStokKartlari = signal<StokKarti[]>([]);
   readonly allFirestoreStokHareketleri = signal<StokHareketi[]>([]);
-  /** Active operational stock cards & movements strictly isolated to activeInventoryScopeId. */
   readonly stokKartlari = computed<StokKarti[]>(() =>
     filterActiveInventoryScope(this.allFirestoreStokKartlari(), this.activeInventoryScopeId())
   );
@@ -76,11 +63,22 @@ export class AppStoreService {
   readonly stoklar = computed(() => computeEnrichedStocks(this.stokKartlari(), this.siparisler()));
   readonly kritikStoklarList = computed(() => this.stoklar().filter(s => s.isCritical));
 
-  initSubscriptions(): void {
-    if (this.initialized) return;
-    this.initialized = true;
-    this.invDb.init();
-    void migrateLocalDataToFirestore(this.db);
+  initSubscriptions(uid?: string | null): void {
+    const targetUid = uid ?? this.auth.uid();
+    if (!targetUid) {
+      this.destroySubscriptions();
+      return;
+    }
+    if (this.activeUid === targetUid) return;
+    this.destroySubscriptions();
+    this.activeUid = targetUid;
+    this.db.initData(targetUid);
+    this.invDb.init(targetUid);
+    this.ensureTabCollections(this.currentTab);
+    if (targetUid !== LOCAL_SESSION_UID) {
+      void migrateLocalDataToFirestore(this.db);
+    }
+
     this.subscriptions.push(
       this.db.getCariler().subscribe(data => this.cariler.set(data)),
       this.db.getSiparisler().subscribe(data => this.siparisler.set(data)),
@@ -104,11 +102,26 @@ export class AppStoreService {
     );
   }
 
+  ensureTabCollections(tab: string): void {
+    this.currentTab = tab;
+    if (!this.activeUid) return;
+    const { dbGroups, needsInventoryEngine } = resolveGroupsForTab(tab);
+    for (const group of dbGroups) this.db.ensureGroupLoaded(group);
+    if (needsInventoryEngine) this.invDb.ensureOperationalLoaded();
+  }
+
+  ensureAllCollectionsLoaded(): void {
+    if (!this.activeUid) return;
+    this.db.ensureAllLoaded();
+    this.invDb.ensureOperationalLoaded();
+  }
+
   destroySubscriptions(): void {
     this.subscriptions.forEach(s => s.unsubscribe());
     this.subscriptions = [];
+    this.db.destroyListeners();
     this.invDb.destroy();
-    this.initialized = false;
+    this.activeUid = null;
   }
 
   getCariName(id: string): string {

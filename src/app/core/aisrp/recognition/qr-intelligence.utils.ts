@@ -20,7 +20,7 @@ function flattenJsonPrimitives(
   const out: Record<string, string | number | boolean | null> = {};
   for (const [k, v] of Object.entries(obj)) {
     if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean' || v === null) {
-      out[k] = v;
+      out[k] = v as string | number | boolean | null;
     }
   }
   return out;

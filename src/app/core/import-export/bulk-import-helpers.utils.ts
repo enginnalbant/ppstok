@@ -1,4 +1,5 @@
-import { Cari, StokKarti } from '../../models';
+import type { Cari, StokKarti } from '../../models';
+import type { CsvImportPreviewResult, ReviewedStockCsvRow } from '../domain/csv-import-review.utils';
 import { parseSafeNumber } from '../domain/currency.utils';
 
 export type BulkImportType = 'stok' | 'cari';
@@ -9,12 +10,15 @@ export interface BulkImportFeedback {
   addedCount: number;
   updatedCount: number;
   progress: number;
+  reviewRequiredCount?: number;
+  rejectedCount?: number;
 }
 
 export interface BulkImportResult {
   feedback: BulkImportFeedback;
   stocks?: StokKarti[];
   cariler?: Cari[];
+  stockPreview?: CsvImportPreviewResult<ReviewedStockCsvRow>;
 }
 
 export interface BulkStockInput {

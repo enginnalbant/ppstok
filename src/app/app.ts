@@ -1,4 +1,5 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, inject } from '@angular/core';
+import { AuthService } from './core/database/auth.service';
 import { AppStoreService } from './core/state/app-store.service';
 import { AppUiService } from './core/state/app-ui.service';
 import { CARI_FEATURE_COMPONENTS } from './features/cari/cari.barrel';
@@ -42,6 +43,7 @@ import { PRODUCT_INTELLIGENCE_FEATURE_COMPONENTS } from './features/product-inte
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class App implements OnInit, OnDestroy {
+  readonly auth = inject(AuthService);
   readonly store = inject(AppStoreService);
   readonly ui = inject(AppUiService);
   private readonly orders = inject(OrdersService);
@@ -56,14 +58,25 @@ export class App implements OnInit, OnDestroy {
 
   constructor() {
     this.ui.initResizeListener();
+    effect(() => {
+      if (this.auth.loginRequired() && !this.auth.authReady()) return;
+      const uid = this.auth.effectiveUid();
+      if (uid) this.store.initSubscriptions(uid);
+      else this.store.destroySubscriptions();
+    });
+    effect(() => {
+      const tab = this.ui.activeTab();
+      if (this.auth.canEnterApp()) this.store.ensureTabCollections(tab);
+    });
   }
 
   ngOnInit(): void {
-    this.store.initSubscriptions();
+    this.auth.init();
   }
 
   ngOnDestroy(): void {
     this.store.destroySubscriptions();
+    this.auth.destroy();
     this.ui.destroyResizeListener();
   }
 

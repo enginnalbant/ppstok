@@ -1,6 +1,6 @@
 # Dependency Catalog
 
-- **Confirmed Static File Edges:** 1972
+- **Confirmed Static File Edges:** 2098
 - **Runtime Dynamic Edges:** 9
 - **Circular Dependencies:** 0
 - **Layer Boundary Violations:** 0
@@ -8,18 +8,18 @@
 ## Most Depended-On Internal Files (Fan-In)
 | File | Incoming Static Imports |
 |---|---:|
-| `src/app/models/index.ts` | 258 |
-| `src/app/core/state/app-store.service.ts` | 82 |
+| `src/app/models/index.ts` | 268 |
+| `src/app/core/state/app-store.service.ts` | 83 |
 | `src/app/core/state/app-ui.service.ts` | 58 |
 | `src/app/features/inventory/services/inventory-dashboard.service.ts` | 39 |
-| `src/app/core/domain/order-math.utils.ts` | 24 |
-| `src/app/core/wasm/wasm-engine.ts` | 19 |
+| `src/app/core/database/firestore-helpers.ts` | 23 |
+| `src/app/core/domain/order-math.utils.ts` | 23 |
 | `src/app/features/inventory/services/inventory.service.ts` | 18 |
+| `src/app/core/domain/currency.utils.ts` | 17 |
+| `src/app/core/wasm/wasm-engine.ts` | 17 |
 | `src/app/features/inventory/engines/stock-engine.utils.ts` | 17 |
 | `src/app/features/purchasing/services/requisitions.service.ts` | 17 |
 | `src/app/features/inventory/services/stock-movements.service.ts` | 16 |
 | `src/app/features/inventory/services/inventory-engine.service.ts` | 16 |
-| `src/app/core/domain/order-summary.utils.ts` | 15 |
+| `src/app/core/domain/domain-errors.utils.ts` | 15 |
 | `src/app/core/pdf/pdf-font.utils.ts` | 15 |
-| `src/app/features/purchasing/services/planned-orders.service.ts` | 15 |
-| `src/app/core/product-intelligence/product-intelligence.service.ts` | 14 |

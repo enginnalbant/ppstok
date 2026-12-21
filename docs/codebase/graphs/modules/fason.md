@@ -17,6 +17,7 @@ flowchart LR
   features_fason -->|8| core_state["core/state"]
   features_fason -->|7| models["models"]
   features_fason -->|2| core_domain["core/domain"]
+  features_fason -->|1| core_database["core/database"]
   features_fason -->|1| core_pdf["core/pdf"]
   features_dashboard["features/dashboard"] -->|2| features_fason
   app_root["app-root"] -->|1| features_fason

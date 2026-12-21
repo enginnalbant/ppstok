@@ -1,3 +1,4 @@
+import type { AtomicWriteOperation, CollectionName } from './firestore-helpers';
 import { Db } from './db.service';
 import {
   Cari,
@@ -24,43 +25,31 @@ export interface BackupPayload {
 
 export async function migrateLocalDataToFirestore(db: Db): Promise<void> {
   try {
-    const todosData = localStorage.getItem('port_pilates_todos') || localStorage.getItem('todos');
-    if (todosData) {
-      const parsed = JSON.parse(todosData);
+    const specs: Array<{ keys: string[]; colName: CollectionName }> = [
+      { keys: ['port_pilates_todos', 'todos'], colName: 'todos' },
+      { keys: ['port_pilates_events', 'events'], colName: 'events' },
+      { keys: ['port_pilates_sablonlar'], colName: 'sablonlar' },
+      { keys: ['port_pilates_shipments'], colName: 'jobShipments' }
+    ];
+    const ops: AtomicWriteOperation[] = [];
+    const keysToClear: string[] = [];
+
+    for (const spec of specs) {
+      const raw = spec.keys.map(k => localStorage.getItem(k)).find(Boolean);
+      if (!raw) continue;
+      const parsed = JSON.parse(raw);
       if (Array.isArray(parsed)) {
-        for (const item of parsed) await db.saveTodo(item);
+        for (const item of parsed) {
+          if (item && typeof item === 'object' && typeof item.id === 'string' && item.id) {
+            ops.push({ colName: spec.colName, id: item.id, data: item as Record<string, unknown> });
+          }
+        }
       }
-      localStorage.removeItem('port_pilates_todos');
-      localStorage.removeItem('todos');
+      keysToClear.push(...spec.keys);
     }
 
-    const eventsData = localStorage.getItem('port_pilates_events') || localStorage.getItem('events');
-    if (eventsData) {
-      const parsed = JSON.parse(eventsData);
-      if (Array.isArray(parsed)) {
-        for (const item of parsed) await db.saveEvent(item);
-      }
-      localStorage.removeItem('port_pilates_events');
-      localStorage.removeItem('events');
-    }
-
-    const sablonlarData = localStorage.getItem('port_pilates_sablonlar');
-    if (sablonlarData) {
-      const parsed = JSON.parse(sablonlarData);
-      if (Array.isArray(parsed)) {
-        for (const item of parsed) await db.saveSablon(item);
-      }
-      localStorage.removeItem('port_pilates_sablonlar');
-    }
-
-    const shipmentsData = localStorage.getItem('port_pilates_shipments');
-    if (shipmentsData) {
-      const parsed = JSON.parse(shipmentsData);
-      if (Array.isArray(parsed)) {
-        for (const item of parsed) await db.saveJobShipment(item);
-      }
-      localStorage.removeItem('port_pilates_shipments');
-    }
+    if (ops.length > 0) await db.commitAtomic(ops);
+    for (const key of keysToClear) localStorage.removeItem(key);
   } catch (e) {
     console.error('Error migrating local data:', e);
   }
@@ -82,18 +71,21 @@ export function importBackupFromJsonEvent(event: Event, db: Db): void {
 
   const file = input.files[0];
   const reader = new FileReader();
-  reader.onload = e => {
+  reader.onload = async e => {
     try {
       const parsed = JSON.parse(e.target?.result as string);
       if (parsed.cariler && Array.isArray(parsed.cariler) && parsed.siparisler && Array.isArray(parsed.siparisler)) {
-        db.saveCariler(parsed.cariler);
-        db.saveSiparisler(parsed.siparisler);
-        if (Array.isArray(parsed.stokKartlari)) db.saveStoklar(parsed.stokKartlari);
-        if (Array.isArray(parsed.plannedOrders)) db.savePlannedOrders(parsed.plannedOrders);
-        if (Array.isArray(parsed.requisitions)) db.saveTalepler(parsed.requisitions);
-        if (Array.isArray(parsed.subcontractingWorks)) db.saveFasonIsler(parsed.subcontractingWorks);
-        if (Array.isArray(parsed.cariMovements)) db.saveCariHareketleri(parsed.cariMovements);
-        if (Array.isArray(parsed.mutabakatRecords)) db.saveMutabakatlar(parsed.mutabakatRecords);
+        const tasks: Promise<void>[] = [
+          db.saveCariler(parsed.cariler),
+          db.saveSiparisler(parsed.siparisler)
+        ];
+        if (Array.isArray(parsed.stokKartlari)) tasks.push(db.saveStoklar(parsed.stokKartlari));
+        if (Array.isArray(parsed.plannedOrders)) tasks.push(db.savePlannedOrders(parsed.plannedOrders));
+        if (Array.isArray(parsed.requisitions)) tasks.push(db.saveTalepler(parsed.requisitions));
+        if (Array.isArray(parsed.subcontractingWorks)) tasks.push(db.saveFasonIsler(parsed.subcontractingWorks));
+        if (Array.isArray(parsed.cariMovements)) tasks.push(db.saveCariHareketleri(parsed.cariMovements));
+        if (Array.isArray(parsed.mutabakatRecords)) tasks.push(db.saveMutabakatlar(parsed.mutabakatRecords));
+        await Promise.all(tasks);
         alert('Harika! Tüm yerel veriler ve 8 ana tablo başarıyla doğrulanıp içe aktarıldı.');
       } else {
         alert('Hata: Geçersiz yedek dosyası içeriği. En azından cariler ve siparisler dizilerini içermelidir.');

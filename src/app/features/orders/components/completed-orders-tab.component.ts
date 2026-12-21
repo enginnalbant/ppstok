@@ -1,7 +1,8 @@
 import { DecimalPipe } from '@angular/common';
 import { ChangeDetectionStrategy, Component, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
-import { getItemReceivedQty, getOrderTotalWithVat } from '../../../core/domain/order-math.utils';
+import { getItemReceivedQty } from '../../../core/domain/order-math.utils';
+import { getOrderTotalNetPayable } from '../../../core/domain/order-summary.utils';
 import { AppStoreService } from '../../../core/state/app-store.service';
 import { getItemEffectiveTotal } from '../logic/order-filter.utils';
 import { OrdersService } from '../services/orders.service';
@@ -18,5 +19,5 @@ export class CompletedOrdersTabComponent {
 
   readonly getItemReceivedQty = getItemReceivedQty;
   readonly getItemEffectiveTotal = getItemEffectiveTotal;
-  readonly getOrderTotalWithVat = getOrderTotalWithVat;
+  readonly getOrderTotalNetPayable = getOrderTotalNetPayable;
 }

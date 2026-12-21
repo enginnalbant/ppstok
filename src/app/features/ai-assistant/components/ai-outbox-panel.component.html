@@ -95,6 +95,14 @@
             </tbody>
           </table>
         </div>
+        @if (svc.hasMoreOutbox()) {
+          <div class="px-4 py-2.5 border-t border-zinc-100 bg-zinc-50/50 flex justify-center">
+            <button type="button" (click)="svc.loadMoreOutbox()" [disabled]="svc.isLoading()"
+                    class="px-4 py-1.5 rounded-lg border border-zinc-200 bg-white hover:bg-zinc-50 disabled:opacity-50 text-xs font-semibold text-zinc-700 cursor-pointer">
+              {{ svc.isLoading() ? 'Yükleniyor...' : 'Daha Fazla Event Yükle' }}
+            </button>
+          </div>
+        }
       }
     </div>
 

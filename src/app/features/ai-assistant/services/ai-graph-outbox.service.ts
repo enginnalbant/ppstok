@@ -1,21 +1,9 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
-import { OutboxDbService } from '../../../core/outbox/outbox-db.service';
+import { OutboxDbService, type OutboxTransitionPatch } from '../../../core/outbox/outbox-db.service';
 import { AppStoreService } from '../../../core/state/app-store.service';
-import type {
-  GraphNodeLabel,
-  IntegrationOutboxEvent,
-  OutboxProcessorLogEntry
-} from '../../../models';
-import {
-  buildBusinessKnowledgeGraph,
-  computeGraphLayout,
-  findNodeNeighborhood
-} from '../engines/knowledge-graph.engine';
-import {
-  computeEventTransition,
-  projectOutboxEventToGraphDelta,
-  summarizeOutboxQueue
-} from '../engines/outbox-sync.engine';
+import type { GraphNodeLabel, IntegrationOutboxEvent, OutboxProcessorLogEntry } from '../../../models';
+import { buildBusinessKnowledgeGraph, computeGraphLayout, findNodeNeighborhood } from '../engines/knowledge-graph.engine';
+import { computeEventTransition, projectOutboxEventToGraphDelta, summarizeOutboxQueue } from '../engines/outbox-sync.engine';
 
 @Injectable({ providedIn: 'root' })
 export class AiGraphOutboxService {
@@ -83,11 +71,27 @@ export class AiGraphOutboxService {
 
   readonly coveredLabelCount = computed(() => Object.keys(this.knowledgeGraph().countsByLabel).length);
 
+  readonly hasMoreOutbox = this.outboxDb.hasMoreEvents;
+
   async refreshOutbox(): Promise<void> {
     this.isLoading.set(true);
     try {
-      const list = await this.outboxDb.fetchRecentEvents(100);
+      const list = await this.outboxDb.fetchRecentEvents(50, false);
       this.outboxEvents.set(list);
+    } finally {
+      this.isLoading.set(false);
+    }
+  }
+
+  async loadMoreOutbox(): Promise<void> {
+    if (this.isLoading() || !this.hasMoreOutbox()) return;
+    this.isLoading.set(true);
+    try {
+      const more = await this.outboxDb.fetchRecentEvents(50, true);
+      if (more.length > 0) {
+        const seen = new Set(this.outboxEvents().map(e => e.id));
+        this.outboxEvents.update(curr => [...curr, ...more.filter(e => !seen.has(e.id))]);
+      }
     } finally {
       this.isLoading.set(false);
     }
@@ -113,8 +117,8 @@ export class AiGraphOutboxService {
   async processPendingEvents(): Promise<void> {
     if (this.isProcessing()) return;
     this.isProcessing.set(true);
-    let publishedCount = 0;
     const newLogs: OutboxProcessorLogEntry[] = [];
+    const batchUpdates: { event: IntegrationOutboxEvent; patch: OutboxTransitionPatch }[] = [];
     try {
       const pending = this.outboxEvents().filter(e => e.processingStatus === 'PENDING' || e.processingStatus === 'FAILED');
       if (pending.length === 0) {
@@ -126,29 +130,26 @@ export class AiGraphOutboxService {
         const remoteOk = await this.tryPostGraph('/api/graph/upsert', delta);
         const decision = computeEventTransition(ev, this.seenEventIds);
         if (decision.shouldUpdate) {
-          await this.outboxDb.updateEventTransition(ev, {
-            processingStatus: decision.nextStatus,
-            attemptCount: decision.nextAttemptCount,
-            publishedAt: decision.publishedAt,
-            lastError: decision.lastError
+          batchUpdates.push({
+            event: ev,
+            patch: {
+              processingStatus: decision.nextStatus, attemptCount: decision.nextAttemptCount,
+              publishedAt: decision.publishedAt ?? null, lastError: decision.lastError ?? null
+            }
           });
           this.seenEventIds.add(ev.eventId);
-          publishedCount++;
         }
         newLogs.push({
-          id: `log_${ev.id}_${Date.now().toString(36)}`,
-          eventId: ev.eventId,
-          eventType: ev.eventType,
-          outcome: decision.outcome,
-          target: remoteOk ? 'LADYBUG_API' : 'LOCAL_GRAPH',
-          detail: `${delta.nodes.length} düğüm, ${delta.edges.length} ilişki işlendi`,
-          timestamp: new Date().toISOString()
+          id: `log_${ev.id}_${Date.now().toString(36)}`, eventId: ev.eventId, eventType: ev.eventType,
+          outcome: decision.outcome, target: remoteOk ? 'LADYBUG_API' : 'LOCAL_GRAPH',
+          detail: `${delta.nodes.length} düğüm, ${delta.edges.length} ilişki işlendi`, timestamp: new Date().toISOString()
         });
       }
+      await this.outboxDb.batchUpdateEventTransitions(batchUpdates);
       this.syncLogs.update(curr => [...newLogs, ...curr].slice(0, 40));
       this.graphRebuildTick.update(v => v + 1);
       await this.refreshOutbox();
-      this.statusBanner.set(`${publishedCount} outbox kaydı idempotent olarak işlendi ve PUBLISHED durumuna alındı.`);
+      this.statusBanner.set(`${batchUpdates.length} outbox kaydı tek toplu işlemle PUBLISHED durumuna alındı.`);
     } finally {
       this.isProcessing.set(false);
     }

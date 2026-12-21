@@ -6,6 +6,7 @@ import type {
 } from '../../models';
 import {
   OUTBOX_AGGREGATE_TYPES,
+  OUTBOX_ENVELOPE_VERSION,
   OUTBOX_EVENT_TYPES,
   OUTBOX_FIELD_LIMITS,
   OUTBOX_STATUSES
@@ -23,6 +24,7 @@ export interface BuildOutboxEventInput {
   idempotencyKey?: string;
   correlationId?: string;
   sourceVersion?: number;
+  eventVersion?: number;
   occurredAt?: string;
 }
 
@@ -73,9 +75,13 @@ export function buildOutboxEvent(input: BuildOutboxEventInput): IntegrationOutbo
   const sourceVersion = Number.isInteger(input.sourceVersion) && (input.sourceVersion ?? 0) >= 1
     ? (input.sourceVersion as number)
     : 1;
+  const eventVersion = Number.isInteger(input.eventVersion) && (input.eventVersion ?? 0) >= 1
+    ? (input.eventVersion as number)
+    : OUTBOX_ENVELOPE_VERSION;
 
   return {
     id: eventId,
+    eventVersion,
     eventId,
     eventType: input.eventType,
     aggregateType: input.aggregateType,
@@ -100,6 +106,12 @@ export function validateOutboxEvent(ev: IntegrationOutboxEvent): OutboxValidatio
     errors.push('Invalid outbox id');
   }
   if (ev.eventId !== ev.id) errors.push('eventId must match id');
+  if (ev.eventVersion !== undefined && (!Number.isInteger(ev.eventVersion) || ev.eventVersion < 1 || ev.eventVersion > OUTBOX_ENVELOPE_VERSION)) {
+    errors.push('Unsupported eventVersion');
+  }
+  if (!Number.isInteger(ev.sourceVersion) || ev.sourceVersion < 1) {
+    errors.push('Invalid sourceVersion');
+  }
   if (!OUTBOX_EVENT_TYPES.includes(ev.eventType)) errors.push('Unsupported eventType');
   if (!OUTBOX_AGGREGATE_TYPES.includes(ev.aggregateType)) errors.push('Unsupported aggregateType');
   if (!ev.aggregateId || ev.aggregateId.length > OUTBOX_FIELD_LIMITS.aggregateIdMaxLen) {
@@ -113,6 +125,9 @@ export function validateOutboxEvent(ev: IntegrationOutboxEvent): OutboxValidatio
   }
   if (!ev.actor || ev.actor.length > OUTBOX_FIELD_LIMITS.actorMaxLen) errors.push('Invalid actor');
   if (!ev.occurredAt || ev.occurredAt.length > OUTBOX_FIELD_LIMITS.timestampMaxLen) errors.push('Invalid occurredAt');
+  if (!ev.payload || typeof ev.payload !== 'object' || Array.isArray(ev.payload)) {
+    errors.push('Invalid payload');
+  }
   if (!OUTBOX_STATUSES.includes(ev.processingStatus)) errors.push('Invalid processingStatus');
   if (!Number.isInteger(ev.attemptCount) || ev.attemptCount < 0 || ev.attemptCount > OUTBOX_FIELD_LIMITS.maxAttempts) {
     errors.push('Invalid attemptCount');

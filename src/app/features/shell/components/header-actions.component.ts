@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, computed, inject, signal } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import { AuthService } from '../../../core/database/auth.service';
 import { AppStoreService } from '../../../core/state/app-store.service';
 import { AppUiService } from '../../../core/state/app-ui.service';
 import { CariMovementsService, CariService } from '../../cari/cari.barrel';
@@ -19,6 +20,7 @@ import { computeShellAlertSummary, formatLiveClockParts, type ShellAlertEntry } 
   host: { class: 'contents' }
 })
 export class HeaderActionsComponent implements OnDestroy {
+  readonly auth = inject(AuthService);
   readonly ui = inject(AppUiService);
   readonly store = inject(AppStoreService);
   readonly planning = inject(PlanningWorkspaceService);
@@ -54,6 +56,22 @@ export class HeaderActionsComponent implements OnDestroy {
 
   toggle(menu: 'alerts' | 'quick' | 'profile'): void {
     this.openMenu.update(cur => (cur === menu ? null : menu));
+  }
+
+  openLocalDb(): void {
+    this.store.ensureAllCollectionsLoaded();
+    this.localDb.isLocalDbModalOpen.set(true);
+    this.openMenu.set(null);
+  }
+
+  async signIn(): Promise<void> {
+    this.openMenu.set(null);
+    await this.auth.signInWithGoogle();
+  }
+
+  async signOut(): Promise<void> {
+    this.openMenu.set(null);
+    await this.auth.logOut();
   }
 
   openAlert(alert: ShellAlertEntry): void {

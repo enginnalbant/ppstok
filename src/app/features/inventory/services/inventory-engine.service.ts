@@ -32,7 +32,9 @@ export class InventoryEngineService {
   readonly settings = computed<InventorySettings>(() => {
     const local = this.localSettingsOverride();
     if (local) return local;
-    const saved = this.store.invDb.inventorySettingsList().find(s => s.id === 'default');
+    const list = this.store.invDb.inventorySettingsList();
+    const userDocId = this.store.invDb.resolveUserSettingsDocId();
+    const saved = list.find(s => s.id === userDocId) ?? list.find(s => s.id === 'default') ?? list[0];
     return saved ? { ...DEFAULT_INVENTORY_SETTINGS, ...saved } : DEFAULT_INVENTORY_SETTINGS;
   });
 
@@ -61,11 +63,30 @@ export class InventoryEngineService {
   async initializeStarterStructure(): Promise<void> {
     this.busy.set(true);
     try {
+      const settingsId = this.store.invDb.resolveUserSettingsDocId();
+      const uidPrefix = settingsId.endsWith('_default') ? `${settingsId.slice(0, 8)}_` : '';
+      const scopeId = (raw: string) => (uidPrefix ? `${uidPrefix}${raw}` : raw);
       const ops: AtomicWriteOperation[] = [
-        ...STARTER_WAREHOUSES.map(w => ({ colName: 'warehouses' as const, id: w.id, data: w as unknown as Record<string, unknown> })),
-        ...STARTER_LOCATIONS.map(l => ({ colName: 'stockLocations' as const, id: l.id, data: l as unknown as Record<string, unknown> })),
-        ...STARTER_CATEGORIES.map(c => ({ colName: 'partCategories' as const, id: c.id, data: c as unknown as Record<string, unknown> })),
-        { colName: 'inventorySettings', id: 'default', data: this.settings() as unknown as Record<string, unknown> }
+        ...STARTER_WAREHOUSES.map(w => ({
+          colName: 'warehouses' as const,
+          id: scopeId(w.id),
+          data: { ...w, id: scopeId(w.id) } as unknown as Record<string, unknown>
+        })),
+        ...STARTER_LOCATIONS.map(l => ({
+          colName: 'stockLocations' as const,
+          id: scopeId(l.id),
+          data: { ...l, id: scopeId(l.id), warehouseId: scopeId(l.warehouseId) } as unknown as Record<string, unknown>
+        })),
+        ...STARTER_CATEGORIES.map(c => ({
+          colName: 'partCategories' as const,
+          id: scopeId(c.id),
+          data: { ...c, id: scopeId(c.id) } as unknown as Record<string, unknown>
+        })),
+        {
+          colName: 'inventorySettings',
+          id: settingsId,
+          data: { ...this.settings(), id: settingsId } as unknown as Record<string, unknown>
+        }
       ];
       await this.store.invDb.commitAtomic(ops);
       this.notify('success', 'Varsayılan depolar, raf konumları ve kategoriler Firestore veritabanına kaydedildi.');
