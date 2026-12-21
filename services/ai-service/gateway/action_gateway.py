@@ -85,11 +85,15 @@ def _default_repository() -> GatewayRepository:
 class ActionGatewayStore:
     limits: GatewayLimits = field(default_factory=GatewayLimits)
     repository: GatewayRepository = field(default_factory=_default_repository)
+    executor_registry: dict[str, Any] = field(default_factory=dict)
     _lock: threading.RLock = field(default_factory=threading.RLock)
 
     @property
     def persistence_backend(self) -> str:
         return self.repository.backend_name
+
+    def register_executor(self, tool_name: str, handler: Any) -> None:
+        self.executor_registry[tool_name] = handler
 
     def authorize_and_execute(
         self,
@@ -146,8 +150,14 @@ class ActionGatewayStore:
             self._append_audit(clean_scope, user_id, session_id, tool_name, "QUEUE_APPROVAL", parameters, "PENDING", f"Onay kaydı açıldı: {apr_id}", corr_id)
             return {"allowed": True, "status": "PENDING_APPROVAL", "approval": record, "correlationId": corr_id}
 
-        self._append_audit(clean_scope, user_id, session_id, tool_name, "EXECUTE", parameters, "NOT_REQUIRED", f"{tier} aracı doğrulandı", corr_id)
-        return {"allowed": True, "status": "EXECUTED", "tier": tier, "scopeId": clean_scope, "correlationId": corr_id}
+        executor = self.executor_registry.get(tool_name)
+        if executor is not None:
+            result = executor(scope_id=clean_scope, user_id=user_id, role=role, parameters=parameters, correlation_id=corr_id)
+            self._append_audit(clean_scope, user_id, session_id, tool_name, "EXECUTE", parameters, "NOT_REQUIRED", f"{tier} aracı yürütüldü", corr_id)
+            return {"allowed": True, "status": "EXECUTED", "executed": True, "tier": tier, "scopeId": clean_scope, "result": result, "correlationId": corr_id}
+
+        self._append_audit(clean_scope, user_id, session_id, tool_name, "AUTHORIZE", parameters, "NOT_REQUIRED", f"{tier} aracı yetkilendirildi (executor yok)", corr_id)
+        return {"allowed": True, "status": "AUTHORIZED", "executed": False, "tier": tier, "scopeId": clean_scope, "correlationId": corr_id}
 
     def decide_approval(
         self,

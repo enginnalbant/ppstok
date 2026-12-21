@@ -83,6 +83,11 @@ services:
       - "127.0.0.1:8010:8010"
     networks:
       - ai-net
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8010/api/health/ai', timeout=3)\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
 
   graph-service:
     build:
@@ -100,6 +105,11 @@ services:
       - "127.0.0.1:8020:8020"
     networks:
       - ai-net
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request; urllib.request.urlopen('http://127.0.0.1:8020/api/health/graph', timeout=3)\""]
+      interval: 15s
+      timeout: 5s
+      retries: 5
 
   event-worker:
     build:
@@ -114,7 +124,7 @@ services:
       ai-postgres:
         condition: service_healthy
       graph-service:
-        condition: service_started
+        condition: service_healthy
     environment:
       CORE_DATABASE_URL: postgresql://${CORE_DB_USER:-core_app_user}:${CORE_DB_PASSWORD}@core-postgres:5432/${CORE_DB_NAME:-siparis_core}
       AI_DATABASE_URL: postgresql://${AI_DB_USER:-ai_service_user}:${AI_DB_PASSWORD}@ai-postgres:5432/${AI_DB_NAME:-siparis_ai}

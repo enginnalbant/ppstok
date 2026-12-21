@@ -7,7 +7,7 @@
 | `.github/workflows` | 1 |
 | `.kiro/steering` | 1 |
 | `docs` | 1 |
-| `docs/adr` | 5 |
+| `docs/adr` | 9 |
 | `docs/ai-bi` | 1 |
 | `docs/aisrp` | 3 |
 | `docs/aisrp/catalog` | 1 |
@@ -60,7 +60,7 @@
 | `src/app/core/aisrp/vision` | 9 |
 | `src/app/core/charts` | 1 |
 | `src/app/core/database` | 13 |
-| `src/app/core/domain` | 22 |
+| `src/app/core/domain` | 23 |
 | `src/app/core/domain/product-intelligence` | 14 |
 | `src/app/core/domain/tests` | 14 |
 | `src/app/core/import-export` | 6 |
@@ -75,7 +75,7 @@
 | `src/app/features` | 1 |
 | `src/app/features/ai-assistant` | 1 |
 | `src/app/features/ai-assistant/components` | 19 |
-| `src/app/features/ai-assistant/engines` | 21 |
+| `src/app/features/ai-assistant/engines` | 22 |
 | `src/app/features/ai-assistant/services` | 4 |
 | `src/app/features/aisrp` | 1 |
 | `src/app/features/aisrp/components` | 14 |

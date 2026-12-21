@@ -86,7 +86,17 @@ export class AiGatewayRagService {
       this.statusBanner.set(msg);
       return;
     }
-    if (decision === 'APPROVED') await this.executeCoreMutation(target);
+    if (decision === 'APPROVED') {
+      try {
+        await this.executeCoreMutation(target);
+      } catch (err) {
+        const errMsg = err instanceof Error ? err.message : 'Core DB yazma hatası';
+        const failMsg = `Onay işlenemedi (${target.id}): ${errMsg}. Kayıt yeniden denenebilir durumda bırakıldı.`;
+        this.recordExternalAudit(target.toolName, 'APPROVAL_EXECUTION_FAILED', 'DENIED', failMsg, target.parameters);
+        this.statusBanner.set(failMsg);
+        return;
+      }
+    }
 
     const updated = this.approvals().map(a =>
       a.id === id ? { ...a, status: decision, decidedAt: new Date().toISOString(), decidedBy: `user_${this.activeRole()}` } : a
@@ -150,19 +160,17 @@ export class AiGatewayRagService {
   }
 
   private async executeCoreMutation(record: GatewayApprovalRecord): Promise<void> {
-    try {
-      if (record.toolName === 'approve_purchase_order' || record.toolName === 'submit_supplier_order') {
-        const reqItem = createRequisitionFromPayload('req_gw', `Gateway (${record.requestedRole})`, 'Normal', record.description, record.parameters, record.title);
-        await this.store.db.saveTalep(reqItem);
-      }
-      await this.outbox.emitStandalone({
-        eventType: 'PurchaseRequestCreated',
-        aggregateType: 'PurchaseRequest',
-        aggregateId: record.id,
-        actor: `Gateway (${this.activeRole()})`,
-        payload: { toolName: record.toolName, ...record.parameters }
-      });
-    } catch { /* preserve UI decision when offline */ }
+    if (record.toolName === 'approve_purchase_order' || record.toolName === 'submit_supplier_order') {
+      const reqItem = createRequisitionFromPayload('req_gw', `Gateway (${record.requestedRole})`, 'Normal', record.description, record.parameters, record.title);
+      await this.store.db.saveTalep(reqItem);
+    }
+    await this.outbox.emitStandalone({
+      eventType: 'PurchaseRequestCreated',
+      aggregateType: 'PurchaseRequest',
+      aggregateId: record.id,
+      actor: `Gateway (${this.activeRole()})`,
+      payload: { toolName: record.toolName, ...record.parameters }
+    });
   }
 
   private appendAudit(entry: GatewayAuditEntry): void {

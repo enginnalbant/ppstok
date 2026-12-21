@@ -26,8 +26,9 @@ export class AuthService {
   );
   readonly loginRequired = signal<boolean>(shouldRequireLogin(this.runtimeEnvironment()));
   readonly user = signal<User | null>(null);
-  readonly activeRole = signal<AppRole>('owner');
-  readonly membershipActive = signal<boolean>(true);
+  readonly activeRole = signal<AppRole | null>(null);
+  readonly membershipActive = signal<boolean>(false);
+  readonly activeScopeId = signal<string | null>(null);
   readonly authReady = signal<boolean>(false);
   readonly authError = signal<string | null>(null);
   readonly isSigningIn = signal<boolean>(false);
@@ -38,7 +39,7 @@ export class AuthService {
     return Boolean(u && !u.isAnonymous && (!this.loginRequired() || u.emailVerified));
   });
   readonly effectiveUid = computed(() => this.uid() ?? (this.loginRequired() ? null : LOCAL_SESSION_UID));
-  readonly canEnterApp = computed(() => !this.loginRequired() || this.isAuthenticated());
+  readonly canEnterApp = computed(() => this.authReady() && (!this.loginRequired() || (this.isAuthenticated() && this.membershipActive())));
   readonly displayName = computed(() => this.user()?.displayName || this.user()?.email || 'Yerel Demo Kullanıcı');
   readonly initials = computed(() => {
     const name = this.displayName().trim();
@@ -62,15 +63,17 @@ export class AuthService {
     const u = this.user();
     const env = this.runtimeEnvironment();
     const uid = u && !u.isAnonymous ? u.uid : (shouldRequireLogin(env) ? null : LOCAL_SESSION_UID);
+    const active = uid ? (shouldRequireLogin(env) ? this.membershipActive() : true) : false;
+    const role = uid ? (this.activeRole() ?? (shouldRequireLogin(env) ? null : 'owner')) : null;
     return {
       uid,
       email: u?.email ?? null,
       emailVerified: Boolean(u?.emailVerified) || !shouldRequireLogin(env),
       isAnonymous: Boolean(u?.isAnonymous),
       environment: env,
-      role: uid ? this.activeRole() : null,
-      active: uid ? this.membershipActive() : false,
-      businessScopeId: targetBusinessScopeId,
+      role,
+      active,
+      businessScopeId: this.activeScopeId() ?? targetBusinessScopeId,
       targetBusinessScopeId
     };
   }
@@ -83,20 +86,38 @@ export class AuthService {
       return;
     }
     if (!this.loginRequired()) {
+      this.activeRole.set('owner');
+      this.membershipActive.set(true);
       this.authReady.set(true);
     }
     void testFirestoreConnection();
     this.unsubscribeAuth = onAuthStateChanged(
       firebaseAuth,
       user => {
-        this.user.set(user && !user.isAnonymous ? user : null);
-        this.authReady.set(true);
-        if (user && !user.isAnonymous) {
-          void this.syncUserProfile(user);
+        const prevUid = this.user()?.uid ?? null;
+        const nextUser = user && !user.isAnonymous ? user : null;
+        if (prevUid && prevUid !== (nextUser?.uid ?? null)) {
+          purgeSensitiveBrowserState();
         }
+        this.user.set(nextUser);
+        if (nextUser) {
+          this.activeRole.set('owner');
+          this.membershipActive.set(true);
+          this.activeScopeId.set(nextUser.uid);
+          void this.syncUserProfile(nextUser);
+        } else if (this.loginRequired()) {
+          this.activeRole.set(null);
+          this.membershipActive.set(false);
+          this.activeScopeId.set(null);
+        }
+        this.authReady.set(true);
       },
       err => {
         this.authError.set(err.message || 'Oturum durumu doğrulanamadı.');
+        if (this.loginRequired()) {
+          this.activeRole.set(null);
+          this.membershipActive.set(false);
+        }
         this.authReady.set(true);
       }
     );

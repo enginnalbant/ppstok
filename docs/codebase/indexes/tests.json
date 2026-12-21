@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-18T12:48:58.082Z",
-    "git_commit": "unknown",
+    "generated_at": "2026-12-21T14:04:53.877Z",
+    "git_commit": "6fddab9",
     "mode": "incremental",
-    "duration_ms": 328,
+    "duration_ms": 563,
     "cache_hits": 973,
-    "reparsed_files": 8,
+    "reparsed_files": 14,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 63,
-    "total_test_cases": 289
+    "total_test_files": 65,
+    "total_test_cases": 294
   },
   "tested_modules": [
     "core/aisrp",
@@ -745,6 +745,31 @@
       "tested_modules": [
         "models",
         "core/aisrp"
+      ]
+    },
+    {
+      "file": "src/app/core/domain/inventory-reconciliation.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "Wave 2 — Inventory Ledger vs StockItems Reconciliation"
+      ],
+      "cases": [
+        {
+          "name": "reports balanced when ledger net delta matches stockItems quantity",
+          "line": 7
+        },
+        {
+          "name": "detects drift without mutating inputs",
+          "line": 35
+        }
+      ],
+      "tested_files": [
+        "src/app/models/index.ts",
+        "src/app/core/domain/inventory-reconciliation.utils.ts"
+      ],
+      "tested_modules": [
+        "models",
+        "core/domain"
       ]
     },
     {
@@ -1698,6 +1723,36 @@
         "src/app/features/ai-assistant/engines/rag-document.engine.ts"
       ],
       "tested_modules": [
+        "features/ai-assistant"
+      ]
+    },
+    {
+      "file": "src/app/features/ai-assistant/engines/wave1-data-safety.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "Wave 1 — Critical Data Safety Fixes"
+      ],
+      "cases": [
+        {
+          "name": "generates collision-resistant unique requisition IDs across rapid calls",
+          "line": 8
+        },
+        {
+          "name": "produces deterministic idempotency keys per proposal, action, and scope",
+          "line": 18
+        },
+        {
+          "name": "marks remote Graph API failure as FAILED/DEAD_LETTER and never PUBLISHED",
+          "line": 26
+        }
+      ],
+      "tested_files": [
+        "src/app/models/index.ts",
+        "src/app/features/ai-assistant/engines/gateway-rag-storage.utils.ts",
+        "src/app/features/ai-assistant/engines/outbox-sync.engine.ts"
+      ],
+      "tested_modules": [
+        "models",
         "features/ai-assistant"
       ]
     },

@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 63
-- **Total Test Cases:** 289
+- **Test Files:** 65
+- **Total Test Cases:** 294
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -26,6 +26,7 @@
 | `src/app/core/aisrp/tests/scan-popup-multiscan.spec.ts` | node:test | 5 | models, core/aisrp |
 | `src/app/core/aisrp/tests/session-engine.spec.ts` | node:test | 6 | models, core/aisrp |
 | `src/app/core/aisrp/tests/visual-recognition.spec.ts` | node:test | 5 | models, core/aisrp |
+| `src/app/core/domain/inventory-reconciliation.spec.ts` | node:test | 2 | models, core/domain |
 | `src/app/core/domain/product-intelligence/pi-port-classifier.spec.ts` | node:test | 3 | core/domain |
 | `src/app/core/domain/product-intelligence/product-intelligence.spec.ts` | node:test | 5 | core/domain |
 | `src/app/core/domain/tests/access-control-security.spec.ts` | node:test | 6 | core/domain, core/database |
@@ -54,6 +55,7 @@
 | `src/app/features/ai-assistant/engines/phase10-12-analytics-learning.spec.ts` | node:test | 4 | features/ai-assistant |
 | `src/app/features/ai-assistant/engines/phase6-7-graph-outbox.spec.ts` | node:test | 4 | models, features/ai-assistant |
 | `src/app/features/ai-assistant/engines/phase8-9-gateway-rag.spec.ts` | node:test | 6 | features/ai-assistant |
+| `src/app/features/ai-assistant/engines/wave1-data-safety.spec.ts` | node:test | 3 | models, features/ai-assistant |
 | `src/app/features/cari/logic/cari-financial-sync.spec.ts` | node:test | 1 | models, core/domain, features/cari |
 | `src/app/features/cari/logic/cari-view-helpers.spec.ts` | node:test | 3 | models, features/cari |
 | `src/app/features/dashboard/tests/dashboard-view.spec.ts` | node:test | 3 | features/dashboard |

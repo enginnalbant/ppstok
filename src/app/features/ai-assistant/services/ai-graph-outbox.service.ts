@@ -128,7 +128,7 @@ export class AiGraphOutboxService {
       for (const ev of pending) {
         const delta = projectOutboxEventToGraphDelta(ev);
         const remoteOk = await this.tryPostGraph('/api/graph/upsert', delta);
-        const decision = computeEventTransition(ev, this.seenEventIds);
+        const decision = computeEventTransition(ev, this.seenEventIds, remoteOk ? null : 'Graph API request failed');
         if (decision.shouldUpdate) {
           batchUpdates.push({
             event: ev,
@@ -137,19 +137,28 @@ export class AiGraphOutboxService {
               publishedAt: decision.publishedAt ?? null, lastError: decision.lastError ?? null
             }
           });
-          this.seenEventIds.add(ev.eventId);
+          if (decision.outcome === 'PUBLISHED') this.seenEventIds.add(ev.eventId);
         }
         newLogs.push({
           id: `log_${ev.id}_${Date.now().toString(36)}`, eventId: ev.eventId, eventType: ev.eventType,
           outcome: decision.outcome, target: remoteOk ? 'LADYBUG_API' : 'LOCAL_GRAPH',
-          detail: `${delta.nodes.length} düğüm, ${delta.edges.length} ilişki işlendi`, timestamp: new Date().toISOString()
+          detail: remoteOk
+            ? `${delta.nodes.length} düğüm, ${delta.edges.length} ilişki uzak Graph API'ye iletildi`
+            : `Uzak Graph API teslimatı başarısız (${decision.nextStatus})`,
+          timestamp: new Date().toISOString()
         });
       }
       await this.outboxDb.batchUpdateEventTransitions(batchUpdates);
       this.syncLogs.update(curr => [...newLogs, ...curr].slice(0, 40));
       this.graphRebuildTick.update(v => v + 1);
       await this.refreshOutbox();
-      this.statusBanner.set(`${batchUpdates.length} outbox kaydı tek toplu işlemle PUBLISHED durumuna alındı.`);
+      const publishedCount = batchUpdates.filter(u => u.patch.processingStatus === 'PUBLISHED').length;
+      const failedCount = batchUpdates.length - publishedCount;
+      this.statusBanner.set(
+        failedCount > 0
+          ? `${publishedCount} kayıt PUBLISHED, ${failedCount} kayıt FAILED/DEAD_LETTER olarak güncellendi.`
+          : `${publishedCount} outbox kaydı uzak Graph API onayıyla PUBLISHED durumuna alındı.`
+      );
     } finally {
       this.isProcessing.set(false);
     }

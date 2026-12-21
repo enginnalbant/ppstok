@@ -2,21 +2,21 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-18T12:48:58.082Z",
-    "git_commit": "unknown",
+    "generated_at": "2026-12-21T14:04:53.877Z",
+    "git_commit": "6fddab9",
     "mode": "incremental",
-    "duration_ms": 328,
+    "duration_ms": 563,
     "cache_hits": 973,
-    "reparsed_files": 8,
+    "reparsed_files": 14,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1072,
-    "total_indexed": 981,
-    "total_excluded": 24,
-    "total_unindexed": 69,
+    "total_discovered": 1085,
+    "total_indexed": 987,
+    "total_excluded": 42,
+    "total_unindexed": 76,
     "by_language": {
-      "markdown": 40,
+      "markdown": 44,
       "yaml": 2,
       "json": 13,
       "toml": 9,
@@ -25,7 +25,7 @@
       "rust": 58,
       "css": 2,
       "html": 230,
-      "typescript": 607
+      "typescript": 609
     }
   },
   "files": [
@@ -50,9 +50,9 @@
       "language": "yaml",
       "module": "ci-cd",
       "layer": "infrastructure",
-      "lines": 58,
-      "size_bytes": 1578,
-      "hash": "f5ddf8981cbb9226",
+      "lines": 94,
+      "size_bytes": 2804,
+      "hash": "a0c467abe7903796",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -190,9 +190,9 @@
       "language": "yaml",
       "module": "root-config",
       "layer": "config",
-      "lines": 141,
-      "size_bytes": 5127,
-      "hash": "9a48964e0bbac09f",
+      "lines": 151,
+      "size_bytes": 5552,
+      "hash": "da936ea6c307d1ac",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -249,6 +249,62 @@
       "lines": 16,
       "size_bytes": 2079,
       "hash": "8c228a76a5e6ca4a",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/adr/ADR-001-source-of-truth-phase-a-firestore.md",
+      "name": "ADR-001-source-of-truth-phase-a-firestore.md",
+      "directory": "docs/adr",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 20,
+      "size_bytes": 1936,
+      "hash": "ff7450d19f6f7892",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/adr/ADR-002-canonical-rag-store.md",
+      "name": "ADR-002-canonical-rag-store.md",
+      "directory": "docs/adr",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 19,
+      "size_bytes": 1512,
+      "hash": "4e7c5579a01f86ca",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/adr/ADR-003-graph-engine-mode.md",
+      "name": "ADR-003-graph-engine-mode.md",
+      "directory": "docs/adr",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 19,
+      "size_bytes": 1252,
+      "hash": "d60a2adebbb87321",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/adr/ADR-004-security-membership-rbac.md",
+      "name": "ADR-004-security-membership-rbac.md",
+      "directory": "docs/adr",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 19,
+      "size_bytes": 1656,
+      "hash": "062336a96536b690",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -4168,13 +4224,13 @@
       "language": "typescript",
       "module": "core/database",
       "layer": "database",
-      "lines": 157,
-      "size_bytes": 5446,
-      "hash": "237cb07dc11a246a",
+      "lines": 178,
+      "size_bytes": 6382,
+      "hash": "1b7058820b8bffb7",
       "exports": [
         "AuthService"
       ],
-      "symbol_count": 22,
+      "symbol_count": 23,
       "dependencies": [
         "src/app/core/domain/access-control.utils.ts",
         "src/app/core/database/firebase.config.ts",
@@ -4671,24 +4727,38 @@
       ]
     },
     {
+      "path": "src/app/core/domain/inventory-reconciliation.spec.ts",
+      "name": "inventory-reconciliation.spec.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "test",
+      "lines": 59,
+      "size_bytes": 2424,
+      "hash": "61424242deb0b5b2",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/domain/inventory-reconciliation.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/core/domain/inventory-reconciliation.utils.ts",
       "name": "inventory-reconciliation.utils.ts",
       "directory": "src/app/core/domain",
       "language": "typescript",
       "module": "core/domain",
       "layer": "business-logic",
-      "lines": 143,
-      "size_bytes": 6384,
-      "hash": "a2053d7c374fe348",
+      "lines": 117,
+      "size_bytes": 3814,
+      "hash": "54022a3d08d47010",
       "exports": [
-        "ReconciliationStatus",
-        "ReconciliationFinding",
-        "ReconciliationReport",
-        "ReconciliationSummary",
-        "summarizeReconciliationReport",
-        "buildInventoryReconciliationReport"
+        "InventoryReconciliationMismatch",
+        "InventoryReconciliationReport",
+        "reconcileInventoryLedgerWithBalances"
       ],
-      "symbol_count": 6,
+      "symbol_count": 4,
       "dependencies": [
         "src/app/models/index.ts"
       ]
@@ -7334,19 +7404,21 @@
       "language": "typescript",
       "module": "features/ai-assistant",
       "layer": "utility",
-      "lines": 81,
-      "size_bytes": 3254,
-      "hash": "14dffd0125780a43",
+      "lines": 93,
+      "size_bytes": 3798,
+      "hash": "1753b102cff9477f",
       "exports": [
         "GATEWAY_RAG_STORAGE_KEYS",
         "SAMPLE_SUPPLIER_QUOTE_DOC",
         "loadStoredJson",
         "saveStoredJson",
+        "generateUniqueId",
+        "buildApprovalIdempotencyKey",
         "createRequisitionFromPayload",
         "appendRagHitsToAnalysis",
         "buildDecisionNotice"
       ],
-      "symbol_count": 7,
+      "symbol_count": 9,
       "dependencies": [
         "src/app/models/index.ts"
       ]
@@ -7534,6 +7606,24 @@
       ]
     },
     {
+      "path": "src/app/features/ai-assistant/engines/wave1-data-safety.spec.ts",
+      "name": "wave1-data-safety.spec.ts",
+      "directory": "src/app/features/ai-assistant/engines",
+      "language": "typescript",
+      "module": "features/ai-assistant",
+      "layer": "test",
+      "lines": 42,
+      "size_bytes": 2042,
+      "hash": "94858a524f0ceed3",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/features/ai-assistant/engines/gateway-rag-storage.utils.ts",
+        "src/app/features/ai-assistant/engines/outbox-sync.engine.ts"
+      ]
+    },
+    {
       "path": "src/app/features/ai-assistant/services/ai-analytics-learning.service.ts",
       "name": "ai-analytics-learning.service.ts",
       "directory": "src/app/features/ai-assistant/services",
@@ -7565,9 +7655,9 @@
       "language": "typescript",
       "module": "features/ai-assistant",
       "layer": "service",
-      "lines": 180,
-      "size_bytes": 10815,
-      "hash": "16646959d60a384c",
+      "lines": 185,
+      "size_bytes": 11166,
+      "hash": "1c4978e40c49f645",
       "exports": [
         "AiAssistantService"
       ],
@@ -7594,9 +7684,9 @@
       "language": "typescript",
       "module": "features/ai-assistant",
       "layer": "service",
-      "lines": 174,
-      "size_bytes": 8131,
-      "hash": "11971028a706f620",
+      "lines": 182,
+      "size_bytes": 8480,
+      "hash": "1896770b9df0a13a",
       "exports": [
         "AiGatewayRagService"
       ],
@@ -7617,9 +7707,9 @@
       "language": "typescript",
       "module": "features/ai-assistant",
       "layer": "service",
-      "lines": 205,
-      "size_bytes": 8474,
-      "hash": "72db81222375de24",
+      "lines": 214,
+      "size_bytes": 9014,
+      "hash": "75b382666703fa19",
       "exports": [
         "AiGraphOutboxService"
       ],
@@ -19098,7 +19188,7 @@
       "reason": "sensitive-security-policy"
     },
     {
-      "path": "dist/",
+      "path": ".git/",
       "reason": "excluded-directory"
     },
     {
@@ -19180,6 +19270,78 @@
     {
       "path": "public/favicon.ico",
       "reason": "binary-asset"
+    },
+    {
+      "path": "services/ai-service/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
+      "path": "services/ai-service/agents/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
+      "path": "services/ai-service/analytics/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
+      "path": "services/ai-service/api/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
+      "path": "services/ai-service/evaluation/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
+      "path": "services/ai-service/gateway/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
+      "path": "services/ai-service/learning/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
+      "path": "services/ai-service/models/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
+      "path": "services/ai-service/rag/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
+      "path": "services/ai-service/tests/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
+      "path": "services/ai-service/tools/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
+      "path": "services/event-worker/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
+      "path": "services/event-worker/handlers/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
+      "path": "services/event-worker/tests/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
+      "path": "services/graph-service/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
+      "path": "services/graph-service/api/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
+      "path": "services/graph-service/engine/__pycache__/",
+      "reason": "excluded-directory"
+    },
+    {
+      "path": "services/graph-service/schema/__pycache__/",
+      "reason": "excluded-directory"
     },
     {
       "path": "src/assets/icons/icon-192.svg",
@@ -19284,6 +19446,10 @@
       "reason": "unsupported-extension:.csv"
     },
     {
+      "path": "services/ai-service/.dockerignore",
+      "reason": "unsupported-extension:none"
+    },
+    {
       "path": "services/ai-service/Dockerfile",
       "reason": "unsupported-extension:none"
     },
@@ -19305,6 +19471,10 @@
     },
     {
       "path": "services/ai-service/api/__init__.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
+      "path": "services/ai-service/api/auth.py",
       "reason": "unsupported-extension:.py"
     },
     {
@@ -19368,12 +19538,20 @@
       "reason": "unsupported-extension:.py"
     },
     {
+      "path": "services/ai-service/tests/test_security_and_gateway_remediation.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
       "path": "services/ai-service/tools/__init__.py",
       "reason": "unsupported-extension:.py"
     },
     {
       "path": "services/ai-service/tools/business_tools.py",
       "reason": "unsupported-extension:.py"
+    },
+    {
+      "path": "services/event-worker/.dockerignore",
+      "reason": "unsupported-extension:none"
     },
     {
       "path": "services/event-worker/Dockerfile",
@@ -19400,6 +19578,10 @@
       "reason": "unsupported-extension:.py"
     },
     {
+      "path": "services/event-worker/handlers/firestore_relay.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
       "path": "services/event-worker/handlers/retry_policy.py",
       "reason": "unsupported-extension:.py"
     },
@@ -19408,12 +19590,20 @@
       "reason": "unsupported-extension:.txt"
     },
     {
+      "path": "services/event-worker/tests/test_firestore_relay.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
       "path": "services/event-worker/tests/test_outbox_bridge_and_graph.py",
       "reason": "unsupported-extension:.py"
     },
     {
       "path": "services/event-worker/worker.py",
       "reason": "unsupported-extension:.py"
+    },
+    {
+      "path": "services/graph-service/.dockerignore",
+      "reason": "unsupported-extension:none"
     },
     {
       "path": "services/graph-service/Dockerfile",

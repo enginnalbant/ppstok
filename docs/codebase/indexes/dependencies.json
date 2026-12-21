@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-18T12:48:58.082Z",
-    "git_commit": "unknown",
+    "generated_at": "2026-12-21T14:04:53.877Z",
+    "git_commit": "6fddab9",
     "mode": "incremental",
-    "duration_ms": 328,
+    "duration_ms": 563,
     "cache_hits": 973,
-    "reparsed_files": 8,
+    "reparsed_files": 14,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 2098,
+    "confirmed_static_edges": 2103,
     "runtime_dynamic_edges": 9,
     "circular_dependencies": 0,
     "boundary_violations": 0
@@ -30,7 +30,7 @@
     {
       "from": "core/domain",
       "to": "core/domain",
-      "count": 102
+      "count": 103
     },
     {
       "from": "features/purchasing",
@@ -50,7 +50,7 @@
     {
       "from": "features/ai-assistant",
       "to": "features/ai-assistant",
-      "count": 67
+      "count": 69
     },
     {
       "from": "features/orders",
@@ -78,14 +78,14 @@
       "count": 36
     },
     {
-      "from": "features/inventory",
-      "to": "core/state",
+      "from": "core/domain",
+      "to": "models",
       "count": 35
     },
     {
-      "from": "core/domain",
-      "to": "models",
-      "count": 34
+      "from": "features/inventory",
+      "to": "core/state",
+      "count": 35
     },
     {
       "from": "models",
@@ -93,13 +93,13 @@
       "count": 32
     },
     {
-      "from": "core/database",
-      "to": "core/database",
-      "count": 29
-    },
-    {
       "from": "features/ai-assistant",
       "to": "models",
+      "count": 30
+    },
+    {
+      "from": "core/database",
+      "to": "core/database",
       "count": 29
     },
     {
@@ -3454,6 +3454,18 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/core/domain/inventory-reconciliation.spec.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/domain/inventory-reconciliation.spec.ts",
+      "to": "src/app/core/domain/inventory-reconciliation.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/core/domain/inventory-reconciliation.utils.ts",
       "to": "src/app/models/index.ts",
       "kind": "confirmed_static",
@@ -5564,6 +5576,24 @@
       "to": "src/app/models/index.ts",
       "kind": "confirmed_static",
       "is_type_only": true
+    },
+    {
+      "from": "src/app/features/ai-assistant/engines/wave1-data-safety.spec.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/ai-assistant/engines/wave1-data-safety.spec.ts",
+      "to": "src/app/features/ai-assistant/engines/gateway-rag-storage.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/ai-assistant/engines/wave1-data-safety.spec.ts",
+      "to": "src/app/features/ai-assistant/engines/outbox-sync.engine.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
     },
     {
       "from": "src/app/features/ai-assistant/services/ai-analytics-learning.service.ts",
@@ -13520,7 +13550,7 @@
   "high_coupling": [
     {
       "file": "src/app/models/index.ts",
-      "fan_in": 268
+      "fan_in": 270
     },
     {
       "file": "src/app/core/state/app-store.service.ts",

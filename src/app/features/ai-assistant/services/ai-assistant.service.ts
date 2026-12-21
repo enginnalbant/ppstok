@@ -151,7 +151,12 @@ export class AiAssistantService {
       try {
         await this.store.db.saveTalep(reqItem);
         await this.outbox.emitStandalone({ eventType: 'PurchaseRequestCreated', aggregateType: 'PurchaseRequest', aggregateId: reqItem.id, actor: 'AI Asistan (Onaylı)', payload: reqItem as unknown as Record<string, unknown> });
-      } catch { /* keep UI decision consistent even offline */ }
+      } catch (err) {
+        const errMsg = err instanceof Error ? err.message : 'Kalıcı kayıt hatası';
+        this.gatewayRag.recordExternalAudit('approve_purchase_order', 'CHAT_APPROVAL_FAILED', 'DENIED', `Kalıcı kayıt başarısız (${reqItem.id}): ${errMsg}`, target.payload);
+        this.actionNotice.set(`Onay işlenemedi (${reqItem.id}): ${errMsg}. Lütfen tekrar deneyin.`);
+        return;
+      }
     }
     this.gatewayRag.recordExternalAudit('approve_purchase_order', `CHAT_${decision}`, decision, `${decision}: ${target.title}`, target.payload);
     this.actionNotice.set(buildDecisionNotice(target, decision, reqItem.productCode || 'AI-GENEL'));

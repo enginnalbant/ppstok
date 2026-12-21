@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-18T12:48:58.082Z",
-    "git_commit": "unknown",
+    "generated_at": "2026-12-21T14:04:53.877Z",
+    "git_commit": "6fddab9",
     "mode": "incremental",
-    "duration_ms": 328,
+    "duration_ms": 563,
     "cache_hits": 973,
-    "reparsed_files": 8,
+    "reparsed_files": 14,
     "analysis_status": "complete"
   },
   "nodes": [
@@ -21,7 +21,7 @@
     },
     {
       "id": "docs",
-      "file_count": 28
+      "file_count": 32
     },
     {
       "id": "rust-workspace",
@@ -81,7 +81,7 @@
     },
     {
       "id": "core/domain",
-      "file_count": 50
+      "file_count": 51
     },
     {
       "id": "core/import-export",
@@ -117,7 +117,7 @@
     },
     {
       "id": "features/ai-assistant",
-      "file_count": 45
+      "file_count": 46
     },
     {
       "id": "features/aisrp",
@@ -202,7 +202,7 @@
     {
       "from": "core/domain",
       "to": "core/domain",
-      "count": 102
+      "count": 103
     },
     {
       "from": "features/purchasing",
@@ -222,7 +222,7 @@
     {
       "from": "features/ai-assistant",
       "to": "features/ai-assistant",
-      "count": 67
+      "count": 69
     },
     {
       "from": "features/orders",
@@ -250,14 +250,14 @@
       "count": 36
     },
     {
-      "from": "features/inventory",
-      "to": "core/state",
+      "from": "core/domain",
+      "to": "models",
       "count": 35
     },
     {
-      "from": "core/domain",
-      "to": "models",
-      "count": 34
+      "from": "features/inventory",
+      "to": "core/state",
+      "count": 35
     },
     {
       "from": "models",
@@ -265,13 +265,13 @@
       "count": 32
     },
     {
-      "from": "core/database",
-      "to": "core/database",
-      "count": 29
-    },
-    {
       "from": "features/ai-assistant",
       "to": "models",
+      "count": 30
+    },
+    {
+      "from": "core/database",
+      "to": "core/database",
       "count": 29
     },
     {

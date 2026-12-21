@@ -55,3 +55,39 @@ jobs:
 
       - name: Angular production build
         run: bun run build && test -f dist/index.html
+
+  python-services:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Compile Python services
+        run: python3 -m compileall -q services/ai-service services/graph-service services/event-worker
+
+      - name: Run Python unit & security tests
+        run: |
+          PYTHONPATH=services/ai-service python3 -m unittest discover -s services/ai-service/tests -p "test_*.py" -v
+          PYTHONPATH=services/event-worker python3 -m unittest discover -s services/event-worker/tests -p "test_*.py" -v
+
+  containers:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate Docker Compose configuration
+        env:
+          CORE_DB_PASSWORD: ci_core_password
+          AI_DB_PASSWORD: ci_ai_password
+        run: docker compose --profile ai config -q
+
+      - name: Build Python service Docker images
+        run: |
+          docker build -t ppstok-ai-service:ci ./services/ai-service
+          docker build -t ppstok-graph-service:ci ./services/graph-service
+          docker build -t ppstok-event-worker:ci ./services/event-worker
+

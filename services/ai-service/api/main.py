@@ -5,13 +5,14 @@ import json
 import uuid
 from typing import Any, AsyncIterator
 
-from fastapi import FastAPI, HTTPException
+from fastapi import Depends, FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import StreamingResponse
 from pydantic import BaseModel, Field
 
 from agents.bi_agent import build_bi_agent
 from analytics.report_engine import build_analytics_kpi_snapshot, build_excel_report_spec, build_pdf_report_spec
+from api.auth import VerifiedPrincipal, require_permission, require_verified_principal
 from config import ProviderKind, settings
 from evaluation.eval_harness import eval_store
 from gateway.action_gateway import RoleName, gateway_store
@@ -121,15 +122,18 @@ async def list_providers() -> dict[str, Any]:
 
 
 @app.post("/api/ai/chat")
-async def stream_chat(req: ChatRequest) -> StreamingResponse:
+async def stream_chat(
+    req: ChatRequest,
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> StreamingResponse:
     async def event_stream() -> AsyncIterator[str]:
         corr_id = f"corr_{uuid.uuid4().hex[:10]}"
         ctx = AgentRuntimeContext(
-            user_id=req.user_id,
+            user_id=principal.uid,
             session_id=req.session_id,
             correlation_id=corr_id,
-            role=req.role,
-            scope_id=req.scope_id,
+            role=principal.role,
+            scope_id=principal.scope_id,
             live_snapshot=req.live_snapshot,
         )
         yield _sse("step", {"index": 1, "toolName": "router", "label": "Yerel AI modeli bağlanıyor", "status": "running"})
@@ -158,16 +162,22 @@ async def stream_chat(req: ChatRequest) -> StreamingResponse:
 
 
 @app.post("/api/ai/feedback")
-async def record_feedback(req: FeedbackRequest) -> dict[str, Any]:
-    return {"ok": True, **learning_store.record_feedback(message_id=req.message_id, decision=req.decision, reason=req.reason, user_id=req.user_id)}
+async def record_feedback(
+    req: FeedbackRequest,
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
+    return {"ok": True, **learning_store.record_feedback(message_id=req.message_id, decision=req.decision, reason=req.reason, user_id=principal.uid)}
 
 
 @app.post("/api/ai/gateway/authorize")
-async def gateway_authorize(req: GatewayAuthorizeRequest) -> dict[str, Any]:
+async def gateway_authorize(
+    req: GatewayAuthorizeRequest,
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
     return gateway_store.authorize_and_execute(
-        user_id=req.user_id,
-        role=req.role,
-        scope_id=req.scope_id,
+        user_id=principal.uid,
+        role=principal.role,
+        scope_id=principal.scope_id,
         session_id=req.session_id,
         tool_name=req.tool_name,
         parameters=req.parameters,
@@ -175,12 +185,19 @@ async def gateway_authorize(req: GatewayAuthorizeRequest) -> dict[str, Any]:
 
 
 @app.get("/api/ai/gateway/approvals")
-async def gateway_approvals(scope_id: str | None = None) -> dict[str, Any]:
-    return {"approvals": gateway_store.list_approvals(scope_id=scope_id)}
+async def gateway_approvals(
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
+    return {"approvals": gateway_store.list_approvals(scope_id=principal.scope_id)}
 
 
 @app.post("/api/ai/gateway/approvals/{approval_id}/decide")
-async def gateway_decide(approval_id: str, req: GatewayDecisionRequest) -> dict[str, Any]:
+async def gateway_decide(
+    approval_id: str,
+    req: GatewayDecisionRequest,
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
+    require_permission(principal, "ai.action.approve")
     if req.decision not in ("APPROVED", "REJECTED"):
         raise HTTPException(status_code=400, detail="Decision must be APPROVED or REJECTED")
     try:
@@ -188,9 +205,9 @@ async def gateway_decide(approval_id: str, req: GatewayDecisionRequest) -> dict[
             "approval": gateway_store.decide_approval(
                 approval_id,
                 req.decision,
-                req.actor_id,
-                req.actor_role,
-                scope_id=req.scope_id,
+                principal.uid,
+                principal.role,
+                scope_id=principal.scope_id,
                 decision_note=req.decision_note,
             )
         }
@@ -201,19 +218,26 @@ async def gateway_decide(approval_id: str, req: GatewayDecisionRequest) -> dict[
 
 
 @app.get("/api/ai/gateway/audit")
-async def gateway_audit(scope_id: str | None = None, limit: int = 100) -> dict[str, Any]:
-    return {"auditLogs": gateway_store.list_audit_logs(scope_id=scope_id, limit=limit)}
+async def gateway_audit(
+    limit: int = 100,
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
+    return {"auditLogs": gateway_store.list_audit_logs(scope_id=principal.scope_id, limit=limit)}
 
 
 @app.post("/api/ai/documents/ingest")
-async def rag_ingest(req: DocumentIngestRequest) -> dict[str, Any]:
+async def rag_ingest(
+    req: DocumentIngestRequest,
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
+    require_permission(principal, "ai.document.read")
     try:
         return {"document": rag_store.ingest_document(
             file_name=req.file_name,
             mime_type=req.mime_type,
             raw_text=req.raw_text,
-            uploaded_by=req.uploaded_by,
-            scope_id=req.scope_id,
+            uploaded_by=principal.uid,
+            scope_id=principal.scope_id,
             allowed_roles=req.allowed_roles,
             source_version=req.source_version,
             expires_at=req.expires_at,
@@ -225,12 +249,20 @@ async def rag_ingest(req: DocumentIngestRequest) -> dict[str, Any]:
 
 
 @app.get("/api/ai/documents")
-async def rag_list_documents(scope_id: str | None = None, role: str | None = None) -> dict[str, Any]:
-    return {"documents": rag_store.list_documents(scope_id=scope_id, role=role)}
+async def rag_list_documents(
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
+    require_permission(principal, "ai.document.read")
+    return {"documents": rag_store.list_documents(scope_id=principal.scope_id, role=principal.role)}
 
 
 @app.post("/api/ai/documents/{doc_id}/verify")
-async def rag_verify_document(doc_id: str, req: DocumentVerifyRequest) -> dict[str, Any]:
+async def rag_verify_document(
+    doc_id: str,
+    req: DocumentVerifyRequest,
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
+    require_permission(principal, "ai.document.verify")
     try:
         return {"document": rag_store.verify_document(doc_id, req.status)}
     except (KeyError, ValueError) as exc:
@@ -241,17 +273,17 @@ async def rag_verify_document(doc_id: str, req: DocumentVerifyRequest) -> dict[s
 async def rag_search(
     query: str,
     top_k: int = 5,
-    scope_id: str | None = None,
-    role: str | None = None,
     verified_only: bool = False,
     max_age_hours: float | None = None,
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
 ) -> dict[str, Any]:
+    require_permission(principal, "ai.document.read")
     return {
         "matches": rag_store.search(
             query,
             top_k=top_k,
-            scope_id=scope_id,
-            role=role,
+            scope_id=principal.scope_id,
+            role=principal.role,
             verified_only=verified_only,
             max_age_hours=max_age_hours,
         )
@@ -271,60 +303,94 @@ class RuleStatusRequest(BaseModel):
 
 
 @app.post("/api/reports/kpi-snapshot")
-async def reports_kpi_snapshot(snapshot: dict[str, Any]) -> dict[str, Any]:
+async def reports_kpi_snapshot(
+    snapshot: dict[str, Any],
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
     return build_analytics_kpi_snapshot(snapshot)
 
 
 @app.post("/api/reports/pdf")
-async def reports_pdf(req: ReportPayloadRequest) -> dict[str, Any]:
+async def reports_pdf(
+    req: ReportPayloadRequest,
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
     return build_pdf_report_spec(req.report_type, req.title, req.columns, req.rows)
 
 
 @app.post("/api/reports/excel")
-async def reports_excel(req: ReportPayloadRequest) -> dict[str, Any]:
+async def reports_excel(
+    req: ReportPayloadRequest,
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
     return build_excel_report_spec(req.report_type, req.title, req.columns, req.rows)
 
 
 @app.get("/api/ai/learning")
-async def get_learning_snapshot() -> dict[str, Any]:
+async def get_learning_snapshot(
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
     return learning_store.snapshot()
 
 
 @app.get("/api/ai/memory")
-async def get_ai_memory() -> dict[str, Any]:
+async def get_ai_memory(
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
     return {"memory": learning_store.snapshot()["memory"]}
 
 
 @app.delete("/api/ai/memory/{mem_id}")
-async def delete_ai_memory(mem_id: str) -> dict[str, Any]:
+async def delete_ai_memory(
+    mem_id: str,
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
     return {"deleted": learning_store.delete_memory(mem_id)}
 
 
 @app.post("/api/ai/learning/rules/{rule_id}/status")
-async def update_rule_status(rule_id: str, req: RuleStatusRequest) -> dict[str, Any]:
+async def update_rule_status(
+    rule_id: str,
+    req: RuleStatusRequest,
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
+    require_permission(principal, "ai.action.approve")
     try:
-        return {"rule": learning_store.set_rule_status(rule_id, req.status, req.actor)}
+        return {"rule": learning_store.set_rule_status(rule_id, req.status, principal.uid)}
     except (KeyError, ValueError) as exc:
         raise HTTPException(status_code=400, detail=str(exc)) from exc
 
 
 @app.get("/api/ai/learning/dataset.jsonl")
-async def download_qlora_dataset() -> dict[str, Any]:
+async def download_qlora_dataset(
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
+    require_permission(principal, "admin.membership.manage")
     return {"jsonl": learning_store.export_qlora_jsonl()}
 
 
 @app.get("/api/ai/evaluation")
-async def get_evaluation_state() -> dict[str, Any]:
+async def get_evaluation_state(
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
     return eval_store.state()
 
 
 @app.post("/api/ai/evaluation/run/{model_version_id}")
-async def run_evaluation(model_version_id: str) -> dict[str, Any]:
+async def run_evaluation(
+    model_version_id: str,
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
+    require_permission(principal, "ai.action.approve")
     return {"run": eval_store.run_benchmark(model_version_id)}
 
 
 @app.post("/api/ai/evaluation/activate/{model_version_id}")
-async def activate_model_version(model_version_id: str) -> dict[str, Any]:
+async def activate_model_version(
+    model_version_id: str,
+    principal: VerifiedPrincipal = Depends(require_verified_principal),
+) -> dict[str, Any]:
+    require_permission(principal, "admin.membership.manage")
     try:
         return {"models": eval_store.promote_or_rollback(model_version_id)}
     except KeyError as exc:

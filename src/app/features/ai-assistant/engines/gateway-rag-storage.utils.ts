@@ -37,6 +37,18 @@ export function saveStoredJson(key: string, val: unknown): void {
   try { localStorage.setItem(key, JSON.stringify(val)); } catch { /* ignore quota */ }
 }
 
+export function generateUniqueId(prefix: string): string {
+  const rand = typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function'
+    ? crypto.randomUUID().replace(/-/g, '').slice(0, 16)
+    : `${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 10)}`;
+  return `${prefix}_${rand}`;
+}
+
+export function buildApprovalIdempotencyKey(proposalId: string, actionType: string, scopeId = 'default'): string {
+  const cleanScope = (scopeId || 'default').trim() || 'default';
+  return `idem:${cleanScope}:${actionType}:${proposalId}`;
+}
+
 export function createRequisitionFromPayload(
   prefix: string,
   requestor: string,
@@ -46,7 +58,7 @@ export function createRequisitionFromPayload(
   fallbackTitle: string
 ): Requisition {
   return {
-    id: `${prefix}_${Date.now().toString(36)}`,
+    id: generateUniqueId(prefix),
     productCode: String(payload['productCode'] || 'AI-GENEL'),
     productName: String(payload['productName'] || fallbackTitle),
     quantity: Number(payload['quantity'] || 1),

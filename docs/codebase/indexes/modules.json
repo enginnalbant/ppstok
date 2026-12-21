@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-18T12:48:58.082Z",
-    "git_commit": "unknown",
+    "generated_at": "2026-12-21T14:04:53.877Z",
+    "git_commit": "6fddab9",
     "mode": "incremental",
-    "duration_ms": 328,
+    "duration_ms": 563,
     "cache_hits": 973,
-    "reparsed_files": 8,
+    "reparsed_files": 14,
     "analysis_status": "complete"
   },
   "modules": [
@@ -259,7 +259,7 @@
     },
     {
       "name": "core/domain",
-      "file_count": 50,
+      "file_count": 51,
       "files": [
         "src/app/core/domain/access-control.utils.ts",
         "src/app/core/domain/csv-import-review.utils.ts",
@@ -268,6 +268,7 @@
         "src/app/core/domain/domain-errors.utils.ts",
         "src/app/core/domain/financial-document.utils.ts",
         "src/app/core/domain/index.ts",
+        "src/app/core/domain/inventory-reconciliation.spec.ts",
         "src/app/core/domain/inventory-reconciliation.utils.ts",
         "src/app/core/domain/inventory-scope.utils.ts",
         "src/app/core/domain/inventory-stats.utils.ts",
@@ -351,6 +352,7 @@
         "src/app/core/domain/vendor-kpi.utils.ts"
       ],
       "test_files": [
+        "src/app/core/domain/inventory-reconciliation.spec.ts",
         "src/app/core/domain/product-intelligence/pi-port-classifier.spec.ts",
         "src/app/core/domain/product-intelligence/product-intelligence.spec.ts",
         "src/app/core/domain/tests/access-control-security.spec.ts",
@@ -555,12 +557,16 @@
     },
     {
       "name": "docs",
-      "file_count": 28,
+      "file_count": 32,
       "files": [
         "docs/adr/0001-data-ownership-and-outbox-bridge.md",
         "docs/adr/0002-atomic-stock-commands-and-reconciliation.md",
         "docs/adr/0003-financial-finalization-and-fx-lock.md",
         "docs/adr/0004-rbac-environment-isolation-and-persistent-ai-gateway.md",
+        "docs/adr/ADR-001-source-of-truth-phase-a-firestore.md",
+        "docs/adr/ADR-002-canonical-rag-store.md",
+        "docs/adr/ADR-003-graph-engine-mode.md",
+        "docs/adr/ADR-004-security-membership-rbac.md",
         "docs/adr/README.md",
         "docs/ai-bi/DATA_OWNERSHIP_MATRIX.md",
         "docs/aisrp/AI_CAMERA_OCR_WORKFLOW.md",
@@ -607,7 +613,7 @@
     },
     {
       "name": "features/ai-assistant",
-      "file_count": 45,
+      "file_count": 46,
       "files": [
         "src/app/features/ai-assistant/ai-assistant.barrel.ts",
         "src/app/features/ai-assistant/components/ai-analytics-panel.component.html",
@@ -650,6 +656,7 @@
         "src/app/features/ai-assistant/engines/phase8-9-gateway-rag.spec.ts",
         "src/app/features/ai-assistant/engines/rag-document.engine.ts",
         "src/app/features/ai-assistant/engines/rag-policy.utils.ts",
+        "src/app/features/ai-assistant/engines/wave1-data-safety.spec.ts",
         "src/app/features/ai-assistant/services/ai-analytics-learning.service.ts",
         "src/app/features/ai-assistant/services/ai-assistant.service.ts",
         "src/app/features/ai-assistant/services/ai-gateway-rag.service.ts",
@@ -699,7 +706,8 @@
         "src/app/features/ai-assistant/engines/ai-governance-d2.spec.ts",
         "src/app/features/ai-assistant/engines/phase10-12-analytics-learning.spec.ts",
         "src/app/features/ai-assistant/engines/phase6-7-graph-outbox.spec.ts",
-        "src/app/features/ai-assistant/engines/phase8-9-gateway-rag.spec.ts"
+        "src/app/features/ai-assistant/engines/phase8-9-gateway-rag.spec.ts",
+        "src/app/features/ai-assistant/engines/wave1-data-safety.spec.ts"
       ]
     },
     {

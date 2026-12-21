@@ -205,9 +205,23 @@ def process_batch_once(
 
 
 def main() -> None:
+    import os
+    from handlers.firestore_relay import FirestoreOutboxRelay, build_firebase_admin_fetcher
+
     parser = argparse.ArgumentParser(description="Siparis Takip Transactional Outbox Event Worker")
     parser.add_argument("--once", action="store_true", help="Process a single batch and exit")
+    parser.add_argument(
+        "--relay-firestore",
+        action="store_true",
+        default=os.getenv("FIRESTORE_RELAY_ENABLED", "").lower() in ("1", "true", "yes"),
+        help="Relay Firestore integrationOutbox documents into PostgreSQL before dispatching",
+    )
     args = parser.parse_args()
+
+    relay: FirestoreOutboxRelay | None = None
+    if args.relay_firestore:
+        relay = FirestoreOutboxRelay(build_firebase_admin_fetcher(), batch_size=settings.outbox_batch_size)
+        logger.info("FirestoreOutboxRelay enabled (collection=integrationOutbox)")
 
     logger.info("Starting Outbox Event Worker (graph=%s)", settings.graph_api_url)
     with (
@@ -216,9 +230,13 @@ def main() -> None:
         httpx.Client() as http_client,
     ):
         while True:
+            if relay is not None:
+                relay_res = relay.relay_once(core_conn)
+                if relay_res["fetched"] > 0:
+                    logger.info("Relayed Firestore batch: %s", relay_res)
             count = process_batch_once(core_conn, ai_conn, http_client)
             if count > 0:
-                logger.info("Published %d outbox event(s) to LadybugDB + AI DB", count)
+                logger.info("Published %d outbox event(s) to Graph + AI DB", count)
             if args.once:
                 break
             time.sleep(settings.outbox_poll_interval_seconds)

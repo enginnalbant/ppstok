@@ -9,7 +9,7 @@
 | `core/aisrp` | 69 | 6 | 0 | 50 | 11 |
 | `core/charts` | 1 | 0 | 0 | 1 | 0 |
 | `core/database` | 13 | 0 | 0 | 0 | 0 |
-| `core/domain` | 50 | 0 | 0 | 34 | 16 |
+| `core/domain` | 51 | 0 | 0 | 34 | 17 |
 | `core/import-export` | 6 | 0 | 0 | 6 | 0 |
 | `core/outbox` | 6 | 1 | 0 | 1 | 3 |
 | `core/pdf` | 13 | 0 | 0 | 13 | 0 |
@@ -18,9 +18,9 @@
 | `core/seed` | 2 | 0 | 0 | 2 | 0 |
 | `core/state` | 2 | 0 | 0 | 0 | 0 |
 | `core/wasm` | 9 | 0 | 0 | 0 | 3 |
-| `docs` | 28 | 0 | 0 | 2 | 0 |
+| `docs` | 32 | 0 | 0 | 2 | 0 |
 | `features` | 1 | 0 | 0 | 0 | 0 |
-| `features/ai-assistant` | 45 | 4 | 19 | 10 | 5 |
+| `features/ai-assistant` | 46 | 4 | 19 | 10 | 6 |
 | `features/aisrp` | 15 | 0 | 14 | 0 | 0 |
 | `features/cari` | 51 | 3 | 40 | 5 | 2 |
 | `features/dashboard` | 23 | 1 | 16 | 4 | 1 |
