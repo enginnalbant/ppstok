@@ -2,10 +2,10 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:59:02.510Z",
-    "git_commit": "fbd171a",
+    "generated_at": "2026-12-21T15:01:57.073Z",
+    "git_commit": "9b71e0c",
     "mode": "incremental",
-    "duration_ms": 231,
+    "duration_ms": 264,
     "cache_hits": 1117,
     "reparsed_files": 2,
     "analysis_status": "complete"
@@ -9723,9 +9723,9 @@
       "language": "typescript",
       "module": "features/ai-assistant",
       "layer": "test",
-      "lines": 89,
-      "size_bytes": 4958,
-      "hash": "00afaa838f1c55a2",
+      "lines": 93,
+      "size_bytes": 5462,
+      "hash": "eef109a2c3d258ec",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
@@ -9740,9 +9740,9 @@
       "language": "typescript",
       "module": "features/ai-assistant",
       "layer": "utility",
-      "lines": 139,
-      "size_bytes": 7243,
-      "hash": "937408f80bcef5c6",
+      "lines": 138,
+      "size_bytes": 7750,
+      "hash": "98c760b1338289fb",
       "exports": [
         "RepoTreeIndexBundle",
         "RepoTreeQueryResult",
@@ -9753,7 +9753,7 @@
         "formatRepoTreeAnswer",
         "runRepoTreeBiAnalysis"
       ],
-      "symbol_count": 10,
+      "symbol_count": 9,
       "dependencies": [
         "src/app/models/index.ts",
         "src/app/features/ai-assistant/engines/ai-bi-analyzers.utils.ts"

@@ -2,10 +2,10 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:59:02.510Z",
-    "git_commit": "fbd171a",
+    "generated_at": "2026-12-21T15:01:57.073Z",
+    "git_commit": "9b71e0c",
     "mode": "incremental",
-    "duration_ms": 231,
+    "duration_ms": 264,
     "cache_hits": 1117,
     "reparsed_files": 2,
     "analysis_status": "complete"
@@ -1915,19 +1915,19 @@
       "cases": [
         {
           "name": "routes folder tree, docs, crate, service, and graph questions to repo_architecture",
-          "line": 49
+          "line": 51
         },
         {
           "name": "keeps business ERP queries and document uploads away from repo_architecture",
-          "line": 58
+          "line": 60
         },
         {
-          "name": "matches Turkish folded queries against modules, docs, files, and edges",
-          "line": 65
+          "name": "matches Turkish folded queries against modules, docs, files, and edges with module diversity",
+          "line": 67
         },
         {
-          "name": "returns an honest overview and graceful offline fallback",
-          "line": 79
+          "name": "returns an honest overview for the Turkish quick prompt and graceful offline fallback",
+          "line": 83
         }
       ],
       "tested_files": [

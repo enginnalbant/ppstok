@@ -145,4 +145,4 @@
 - `src/app/features/ai-assistant/engines/ai-backend-client.utils.ts`:L31 — `fetch(`${base}${path}`)`
 - `src/app/features/ai-assistant/engines/ai-sse-client.utils.ts`:L28 — `fetch(url)`
 - `src/app/features/ai-assistant/engines/ai-sse-client.utils.ts`:L67 — `fetch(url)`
-- `src/app/features/ai-assistant/engines/repo-tree-knowledge.utils.ts`:L58 — `fetch(url)`
+- `src/app/features/ai-assistant/engines/repo-tree-knowledge.utils.ts`:L56 — `fetch(url)`
