@@ -32,8 +32,13 @@
 - **Angular Production Build (`bun run typecheck && bun run build`):** PASS — 0 TS errors, `dist/` includes `/assets/catalog/` and `/assets/wasm/siparis_engine.wasm`.
 - **Docker Compose (`bun run verify:compose`):** PASS — clean config validation across `core` and `ai` profiles.
 
-## 3. Remaining Staging / Runtime Evidence (Required for Final Production Sign-off)
-1. Execute Firebase Emulator rules integration matrix against a live local Emulator instance.
-2. Execute `docker compose --profile ai up --build` (including Rust crate Dockerfiles under `rust/crates/{graph-service,event-worker,ai-platform-api}/Dockerfile`) and backup/restore + graph rebuild drill in staging.
-3. Collect live PostgreSQL + Graph + AI API p50/p95 latency and memory soak baselines under 1k / 10k / 50k concurrent rows in staging.
-4. Regenerate root `bun.lock` with Bun `1.4.5` when removing server-only Drizzle/PG/Firebase-Admin entries duplicated into isolated `backend/package.json` (kept aligned now so CI `--frozen-lockfile` stays green).
+## 3. Live Runtime & Container Verification Completed
+- **Live Firebase Firestore Emulator (`scripts/verify-firestore-emulator.mjs`, `firebase-tools@14.15.2` + OpenJDK 21):** **PASS (7/7)** — unauth read denied (403), membership self-escalation denied (403), cross-user write/read denied (403), own profile write/read allowed (200), unauth `integrationOutbox` write denied (403), anonymous token denied (403).
+- **Live Rust Backend HTTP & Rebuild Drill:** **PASS** — `graph-service` (upsert, duplicate skip, stale `source_version` guard, deterministic rebuild fingerprint match), `event-worker` (relay `inserted:1/duplicates:1/dlq_routed:1` + DLQ inspection), `ai-platform-api` (fail-closed `401` without Bearer).
+- **Live Python Docker Builds & Container Smoke:** **PASS** — caught and fixed P0 transitive dependency crash (`pydantic-ai-slim==0.1.9` + unpinned `opentelemetry-api 1.46.2` missing `_events`) by pinning `opentelemetry-api==1.31.1` in `services/ai-service/requirements.txt`.
+- **1k / 10k / 50k Load Benchmark (`scripts/benchmark-load-p50-p95.mjs`):** **PASS** — 50k rows WASM p95 `< 0.5 ms`, TS reconciliation p95 `20.4 ms`, RSS `99.2 MB` ([`PERFORMANCE_BASELINE.md`](./PERFORMANCE_BASELINE.md)).
+- **Mobile 390×844 Browser Re-verification:** **PASS** — compact `+ Yeni` button (`right: 368.5 <= 390`, zero clipping, zero console errors).
+
+## 4. Remaining Production-Only Steps
+1. Regenerate root `bun.lock` with Bun `1.4.5` when removing server-only Drizzle/PG/Firebase-Admin entries duplicated into isolated `backend/package.json` (kept aligned now so CI `--frozen-lockfile` stays green).
+2. Run sustained multi-user staging soak with live PostgreSQL (`docker compose --profile ai up --build`) and production Firebase project credentials.

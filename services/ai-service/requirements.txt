@@ -4,6 +4,7 @@ uvicorn[standard]==0.34.0
 pydantic==2.10.6
 pydantic-settings==2.7.1
 pydantic-ai-slim[openai]==0.1.9
+opentelemetry-api==1.31.1
 httpx==0.28.1
 psycopg[binary]==3.2.6
 pgvector==0.3.6

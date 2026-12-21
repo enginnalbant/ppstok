@@ -38,6 +38,11 @@ jobs:
       - name: Install dependencies (frozen bun.lock)
         run: bun install --frozen-lockfile
 
+      - name: Verify wasm32-unknown-unknown target is installed
+        run: |
+          rustup target add wasm32-unknown-unknown
+          rustup target list --installed | grep -qx wasm32-unknown-unknown
+
       - name: Rust format, clippy, unit tests, WASM & CLI build
         run: bun run check:rust && bun run build:wasm && bun run build:cli
 
