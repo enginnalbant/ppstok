@@ -1,4 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
+import type { AtomicWriteOperation } from '../../../core/database/firestore-helpers';
 import { AppStoreService } from '../../../core/state/app-store.service';
 import { AppUiService } from '../../../core/state/app-ui.service';
 import { CalendarEvent, PlanningReminder, PlanningTodo } from '../../../models';
@@ -88,8 +89,11 @@ export class PlanningWorkspaceService {
       'Bu klasörü ve içindeki tüm notları silmek istediğinize emin misiniz?',
       async () => {
         const childNotes = this.notes().filter(n => n.notebookId === id);
-        await Promise.all(childNotes.map(n => this.store.db.deleteNote(n.id)));
-        await this.store.db.deleteNotebook(id);
+        const ops: AtomicWriteOperation[] = [
+          ...childNotes.map(n => ({ colName: 'notes' as const, id: n.id, data: {}, mode: 'delete' as const })),
+          { colName: 'notebooks', id, data: {}, mode: 'delete' }
+        ];
+        await this.store.db.commitAtomic(ops);
         if (this.selectedNotebookId() === id) this.selectedNotebookId.set('ALL');
         this.selectedNoteId.set(null);
       }

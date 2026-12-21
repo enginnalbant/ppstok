@@ -1,5 +1,6 @@
 import { DestroyRef, Injectable, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
+import type { AtomicWriteOperation } from '../../../core/database/firestore-helpers';
 import { AppStoreService } from '../../../core/state/app-store.service';
 import { AppUiService } from '../../../core/state/app-ui.service';
 import { getNextCariFasonNo, getNextGeneralFasonNo } from '../../../core/domain/order-summary.utils';
@@ -112,10 +113,13 @@ export class FasonService {
     const items = this.selectedSubcontractingItems();
     if (items.length === 0) { alert('Lütfen sol taraftaki ürün listesinden en az bir ürün seçiniz.'); return; }
     const p = buildSubcontractingSubmission({ formValue: this.subcontractingForm.getRawValue(), items, cariler: this.store.cariler(), works: this.store.subcontractingWorks(), cariFasonFiyatlar: this.store.cariFasonFiyatlar(), stokKartlari: this.store.stokKartlari(), today: this.ui.todayIsoDate });
-    for (const f of p.priceUpdates) await this.store.db.saveCariFasonFiyat(f);
-    for (const w of p.newWorks) await this.store.db.saveFasonIs(w);
-    for (const s of p.stockUpdates) await this.store.db.saveStok(s);
-    for (const m of p.stockMovements) await this.store.db.saveStokHareketi(m);
+    const ops: AtomicWriteOperation[] = [
+      ...p.priceUpdates.map(f => ({ colName: 'cariFasonFiyatlar' as const, id: f.id, data: f as unknown as Record<string, unknown> })),
+      ...p.newWorks.map(w => ({ colName: 'fasonIsler' as const, id: w.id, data: w as unknown as Record<string, unknown> })),
+      ...p.stockUpdates.map(s => ({ colName: 'stoklar' as const, id: s.id, data: s as unknown as Record<string, unknown> })),
+      ...p.stockMovements.map(m => ({ colName: 'stokHareketleri' as const, id: m.id, data: m as unknown as Record<string, unknown> }))
+    ];
+    await this.store.db.commitAtomic(ops);
     this.isSubcontractingModalOpen.set(false); this.selectedSubcontractingItems.set([]);
     alert(`${p.newWorks.length} adet fason iş kaydı sıralı seri numaralarıyla başarıyla oluşturuldu ve fasoncu için stok çıkışı yapıldı.`);
   }
@@ -135,9 +139,10 @@ export class FasonService {
     if (!w) return;
     const qty = Number(val.receivedQty || 0);
     const p = buildReceiveSubcontractingPayload(w, qty, val.receivedDate || this.ui.todayIsoDate, val.notes || '', this.store.stokKartlari());
-    await this.store.db.saveFasonIs(p.updatedWork);
-    if (p.updatedStock) await this.store.db.saveStok(p.updatedStock);
-    if (p.stockMovement) await this.store.db.saveStokHareketi(p.stockMovement);
+    const ops: AtomicWriteOperation[] = [{ colName: 'fasonIsler', id: p.updatedWork.id, data: p.updatedWork as unknown as Record<string, unknown> }];
+    if (p.updatedStock) ops.push({ colName: 'stoklar', id: p.updatedStock.id, data: p.updatedStock as unknown as Record<string, unknown> });
+    if (p.stockMovement) ops.push({ colName: 'stokHareketleri', id: p.stockMovement.id, data: p.stockMovement as unknown as Record<string, unknown> });
+    await this.store.db.commitAtomic(ops);
     this.isReceiveModalOpen.set(false);
     alert(`${w.productName} fasoncudan teslim alındı, ${qty} adet ürün stok kartına eklendi.`);
   }
@@ -164,20 +169,20 @@ export class FasonService {
     if (!w) return;
     this.ui.showConfirm('Fason Kaydını Sil', 'Bu fason kaydını silmek istediğinize emin misiniz?', async () => {
       const ret = buildDeleteReturnStockPayload(w, this.ui.todayIsoDate, this.store.stokKartlari());
-      if (ret) {
-        if (ret.updatedStock) await this.store.db.saveStok(ret.updatedStock);
-        await this.store.db.saveStokHareketi(ret.stockMovement);
-      }
-      await this.store.db.deleteFasonIs(id);
+      const ops: AtomicWriteOperation[] = [{ colName: 'fasonIsler', id, data: {}, mode: 'delete' }];
+      if (ret?.updatedStock) ops.unshift({ colName: 'stoklar', id: ret.updatedStock.id, data: ret.updatedStock as unknown as Record<string, unknown> });
+      if (ret?.stockMovement) ops.unshift({ colName: 'stokHareketleri', id: ret.stockMovement.id, data: ret.stockMovement as unknown as Record<string, unknown> });
+      await this.store.db.commitAtomic(ops);
       alert('Fason iş kaydı silindi ve stok kartı güncellendi.');
     });
   }
 
   async markAsDeliveredSubWork(w: SubcontractingWork): Promise<void> {
     const p = buildMarkDeliveredPayload(w, this.ui.todayIsoDate, this.store.stokKartlari());
-    await this.store.db.saveFasonIs(p.updatedWork);
-    if (p.updatedStock) await this.store.db.saveStok(p.updatedStock);
-    if (p.stockMovement) await this.store.db.saveStokHareketi(p.stockMovement);
+    const ops: AtomicWriteOperation[] = [{ colName: 'fasonIsler', id: p.updatedWork.id, data: p.updatedWork as unknown as Record<string, unknown> }];
+    if (p.updatedStock) ops.push({ colName: 'stoklar', id: p.updatedStock.id, data: p.updatedStock as unknown as Record<string, unknown> });
+    if (p.stockMovement) ops.push({ colName: 'stokHareketleri', id: p.stockMovement.id, data: p.stockMovement as unknown as Record<string, unknown> });
+    await this.store.db.commitAtomic(ops);
   }
 
   async exportFasonPdf(): Promise<void> { await this.exportFasonListToPdf(); }

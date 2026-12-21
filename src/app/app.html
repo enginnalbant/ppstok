@@ -1,3 +1,23 @@
+@if (auth.loginRequired() && !auth.authReady()) {
+  <div class="min-h-screen flex items-center justify-center layer-bg text-slate-600 text-sm">Oturum doğrulanıyor...</div>
+} @else if (!auth.canEnterApp()) {
+  <div class="min-h-screen flex items-center justify-center layer-bg p-6">
+    <div class="w-full max-w-md rounded-2xl border border-slate-200 bg-white shadow-sm p-8 text-center space-y-5">
+      <div class="w-12 h-12 rounded-2xl bg-emerald-50 border border-emerald-200 text-emerald-700 font-bold text-lg flex items-center justify-center mx-auto">ST</div>
+      <div class="space-y-1.5">
+        <h1 class="text-lg font-bold text-slate-900">Sipariş &amp; Stok Takip</h1>
+        <p class="text-xs text-slate-500">Verileriniz kullanıcı hesabınıza özel olarak izole edilmiştir. Devam etmek için Google hesabınızla giriş yapın.</p>
+      </div>
+      @if (auth.authError()) {
+        <div class="px-3 py-2 rounded-xl bg-rose-50 border border-rose-200 text-xs text-rose-700">{{ auth.authError() }}</div>
+      }
+      <button type="button" (click)="auth.signInWithGoogle()" [disabled]="auth.isSigningIn()"
+              class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white text-xs font-semibold cursor-pointer transition-colors">
+        {{ auth.isSigningIn() ? 'Giriş yapılıyor...' : 'Google ile Giriş Yap' }}
+      </button>
+    </div>
+  </div>
+} @else {
 <div class="min-h-screen flex flex-col lg:flex-row layer-bg text-slate-900 antialiased font-sans pb-20 lg:pb-0 relative overflow-x-clip">
   <!-- GLOBAL SHELL NAVIGATION -->
   <app-mobile-dock />
@@ -150,3 +170,4 @@
     }
   </datalist>
 </div>
+}

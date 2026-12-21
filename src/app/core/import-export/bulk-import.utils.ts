@@ -1,15 +1,16 @@
-import { Cari, StokKarti } from '../../models';
+import type { Cari, StokKarti } from '../../models';
 import {
-  BulkCariInput,
-  BulkImportFeedback,
-  BulkImportResult,
-  BulkImportType,
-  BulkStockInput,
+  type BulkCariInput,
+  type BulkImportFeedback,
+  type BulkImportResult,
+  type BulkImportType,
+  type BulkStockInput,
   parseBulkCsvTable,
   upsertCariRecords,
   upsertStockRecords
 } from './bulk-import-helpers.utils';
-import { parseSafeNumber } from '../domain/currency.utils';
+import { previewStockCsvImport } from '../domain/csv-import-review.utils';
+import type { NumberLocalePolicy } from '../domain/currency.utils';
 
 export type { BulkImportFeedback, BulkImportResult, BulkImportType };
 
@@ -21,33 +22,6 @@ function buildSuccessFeedback(addedCount: number, updatedCount: number): BulkImp
     updatedCount,
     progress: 100
   };
-}
-
-function parseStockCsvRecords(headers: string[], rows: string[][]): BulkStockInput[] {
-  const lowerHeaders = headers.map(h => h.toLowerCase());
-  const nameIdx = lowerHeaders.findIndex(
-    h => h.includes('name') || h.includes('tanim') || h.includes('ürün_adi') || h.includes('urunadi') || h.includes('baslik')
-  );
-  const codeIdx = lowerHeaders.findIndex(h => h.includes('code') || h.includes('kod'));
-  const unitIdx = lowerHeaders.findIndex(h => h.includes('unit') || h.includes('birim'));
-  const safetyIdx = lowerHeaders.findIndex(h => h.includes('safety') || h.includes('emniyet'));
-  const qtyIdx = lowerHeaders.findIndex(
-    h => h.includes('qty') || h.includes('miktar') || h.includes('acilis') || h.includes('initial')
-  );
-  const notesIdx = lowerHeaders.findIndex(h => h.includes('note') || h.includes('aciklama') || h.includes('not'));
-
-  if (nameIdx === -1) {
-    throw new Error('CSV başlıklarında ürün adı/tanımı (name veya productName) bulunamadı.');
-  }
-
-  return rows.map(cols => ({
-    productCode: codeIdx !== -1 && cols[codeIdx] ? cols[codeIdx] : `STK-${Math.floor(Math.random() * 10000)}`,
-    productName: cols[nameIdx] || '',
-    unit: unitIdx !== -1 && cols[unitIdx] ? cols[unitIdx] : 'Adet',
-    safetyStock: safetyIdx !== -1 ? parseSafeNumber(cols[safetyIdx], 0) : 0,
-    initialQty: qtyIdx !== -1 ? parseSafeNumber(cols[qtyIdx], 0) : 0,
-    notes: notesIdx !== -1 ? cols[notesIdx] : ''
-  }));
 }
 
 function parseCariCsvRecords(headers: string[], rows: string[][]): BulkCariInput[] {
@@ -75,7 +49,8 @@ export function processBulkImportData(
   rawInputText: string,
   type: BulkImportType,
   existingStocks: StokKarti[],
-  existingCariler: Cari[]
+  existingCariler: Cari[],
+  numberPolicy: NumberLocalePolicy = 'auto'
 ): BulkImportResult {
   const rawInput = rawInputText.trim();
   if (!rawInput) {
@@ -108,8 +83,28 @@ export function processBulkImportData(
 
     const { headers, rows } = parseBulkCsvTable(rawInput);
     if (type === 'stok') {
-      const result = upsertStockRecords(existingStocks, parseStockCsvRecords(headers, rows), true);
-      return { stocks: result.stocks, feedback: buildSuccessFeedback(result.addedCount, result.updatedCount) };
+      const preview = previewStockCsvImport(headers, rows, numberPolicy);
+      if (!preview.canCommitDirectly) {
+        return {
+          stockPreview: preview,
+          feedback: {
+            success: false,
+            message: `Sayı biçimi incelemesi gerekli: ${preview.reviewRows.length} belirsiz, ${preview.rejectedRows.length} geçersiz satır tespit edildi. Açık sayı politikası (TR/EN) seçin veya satırları düzeltin.`,
+            addedCount: 0,
+            updatedCount: 0,
+            progress: 0,
+            reviewRequiredCount: preview.reviewRows.length,
+            rejectedCount: preview.rejectedRows.length
+          }
+        };
+      }
+      const readyInputs: BulkStockInput[] = preview.readyRows.map(r => r.data!);
+      const result = upsertStockRecords(existingStocks, readyInputs, true);
+      return {
+        stocks: result.stocks,
+        stockPreview: preview,
+        feedback: buildSuccessFeedback(result.addedCount, result.updatedCount)
+      };
     }
 
     const result = upsertCariRecords(existingCariler, parseCariCsvRecords(headers, rows));

@@ -1,57 +1,89 @@
 {
   "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Kimliği doğrulanmış kullanıcı profili (sadece kendi UID belgesi)",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "email": { "type": "string", "maxLength": 254 },
+        "displayName": { "type": "string", "maxLength": 160 },
+        "photoURL": { "type": "string", "maxLength": 512 },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "ownerId"]
+    },
+    "AuditLog": {
+      "title": "AuditLog",
+      "description": "Kullanıcıya ait değiştirilemez sistem denetim kaydı",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "action": { "type": "string", "maxLength": 120 },
+        "entityType": { "type": "string", "maxLength": 80 },
+        "entityId": { "type": "string", "maxLength": 128 },
+        "timestamp": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "ownerId", "action", "timestamp"]
+    },
     "Cari": {
       "title": "Cari",
       "description": "Tedarikçi veya müşteri cari kartı",
       "type": "object",
       "properties": {
-        "id": { "type": "string" },
-        "name": { "type": "string" },
-        "phone": { "type": "string" },
-        "address": { "type": "string" },
-        "taxNo": { "type": "string" },
-        "authorizedPerson": { "type": "string" }
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 200 },
+        "phone": { "type": "string", "maxLength": 64 },
+        "address": { "type": "string", "maxLength": 500 },
+        "taxNo": { "type": "string", "maxLength": 64 },
+        "authorizedPerson": { "type": "string", "maxLength": 160 }
       },
-      "required": ["id", "name"]
+      "required": ["id", "ownerId", "name"]
     },
     "Siparis": {
       "title": "Siparis",
       "description": "Satınalma siparişi",
       "type": "object",
       "properties": {
-        "id": { "type": "string" },
-        "cariId": { "type": "string" },
-        "date": { "type": "string", "format": "date" },
-        "orderNo": { "type": "string" },
-        "cariOrderNo": { "type": "string" },
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "cariId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "format": "date", "maxLength": 64 },
+        "orderNo": { "type": "string", "maxLength": 64 },
+        "cariOrderNo": { "type": "string", "maxLength": 64 },
         "vadeDays": { "type": "number" },
         "currency": { "type": "string", "enum": ["₺", "$", "€"] },
-        "notes": { "type": "string" },
-        "siparisDurumu": { "type": "string" },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "siparisDurumu": { "type": "string", "maxLength": 64 },
         "cancelled": { "type": "boolean" },
         "items": {
           "type": "array",
+          "maxItems": 200,
           "items": {
             "type": "object",
             "properties": {
-              "id": { "type": "string" },
-              "productCode": { "type": "string" },
-              "productName": { "type": "string" },
+              "id": { "type": "string", "maxLength": 128 },
+              "productCode": { "type": "string", "maxLength": 128 },
+              "productName": { "type": "string", "maxLength": 240 },
               "quantity": { "type": "number" },
               "price": { "type": "number" },
               "vatRate": { "type": "number" },
               "vatType": { "type": "string", "enum": ["excluding", "including"] },
               "discountRate": { "type": "number" },
-              "tevkifatRate": { "type": "string" },
+              "tevkifatRate": { "type": "string", "maxLength": 32 },
               "deliveries": {
                 "type": "array",
+                "maxItems": 100,
                 "items": {
                   "type": "object",
                   "properties": {
-                    "id": { "type": "string" },
-                    "date": { "type": "string", "format": "date" },
+                    "id": { "type": "string", "maxLength": 128 },
+                    "date": { "type": "string", "format": "date", "maxLength": 64 },
                     "quantity": { "type": "number" },
-                    "note": { "type": "string" }
+                    "note": { "type": "string", "maxLength": 500 }
                   }
                 }
               }
@@ -59,186 +91,318 @@
           }
         }
       },
-      "required": ["id", "cariId", "date", "orderNo", "items"]
+      "required": ["id", "ownerId", "cariId", "date", "orderNo", "items"]
     },
     "StokKarti": {
       "title": "StokKarti",
       "description": "Stok/Malzeme kartı",
       "type": "object",
       "properties": {
-        "id": { "type": "string" },
-        "productCode": { "type": "string" },
-        "productName": { "type": "string" },
-        "unit": { "type": "string" },
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "inventoryScopeId": { "type": "string", "maxLength": 128 },
+        "productCode": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 240 },
+        "unit": { "type": "string", "maxLength": 32 },
         "safetyStock": { "type": "number" },
         "initialQty": { "type": "number" },
-        "notes": { "type": "string" },
-        "barcode": { "type": "string" },
-        "image": { "type": "string" },
-        "targetCariId": { "type": "string" },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "barcode": { "type": "string", "maxLength": 128 },
+        "image": { "type": "string", "maxLength": 2000 },
+        "targetCariId": { "type": "string", "maxLength": 128 },
         "purchasePrice": { "type": "number" },
         "sellingPrice": { "type": "number" },
-        "category": { "type": "string" }
+        "category": { "type": "string", "maxLength": 160 }
       },
-      "required": ["id", "productCode", "productName"]
+      "required": ["id", "ownerId", "productCode", "productName"]
     },
     "PlannedOrder": {
       "title": "PlannedOrder",
       "description": "Planlanan satınalma siparişi",
       "type": "object",
       "properties": {
-        "id": { "type": "string" },
-        "title": { "type": "string" },
-        "plannedDate": { "type": "string", "format": "date" },
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 240 },
+        "plannedDate": { "type": "string", "format": "date", "maxLength": 64 },
         "priority": { "type": "string", "enum": ["Düşük", "Orta", "Yüksek", "Kritik"] },
         "currency": { "type": "string", "enum": ["₺", "$", "€"] },
-        "notes": { "type": "string" },
+        "notes": { "type": "string", "maxLength": 2000 },
         "stage": { "type": "string", "enum": ["Draft", "Onay Bekliyor", "Onaylandı", "Siparişe Dönüştürüldü"] },
         "items": {
           "type": "array",
+          "maxItems": 200,
           "items": {
             "type": "object",
             "properties": {
-              "id": { "type": "string" },
-              "productName": { "type": "string" },
-              "productCode": { "type": "string" },
+              "id": { "type": "string", "maxLength": 128 },
+              "productName": { "type": "string", "maxLength": 240 },
+              "productCode": { "type": "string", "maxLength": 128 },
               "quantity": { "type": "number" },
               "price": { "type": "number" },
               "quotes": {
                 "type": "array",
+                "maxItems": 20,
                 "items": {
                   "type": "object",
                   "properties": {
-                    "supplier": { "type": "string" },
+                    "supplier": { "type": "string", "maxLength": 200 },
                     "price": { "type": "number" }
                   }
                 }
               },
-              "targetCariId": { "type": "string" }
+              "targetCariId": { "type": "string", "maxLength": 128 }
             }
           }
         }
       },
-      "required": ["id", "title", "items"]
+      "required": ["id", "ownerId", "title", "items"]
     },
     "Requisition": {
       "title": "Requisition",
       "description": "Satınalma talebi",
       "type": "object",
       "properties": {
-        "id": { "type": "string" },
-        "productName": { "type": "string" },
-        "productCode": { "type": "string" },
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 240 },
+        "productCode": { "type": "string", "maxLength": 128 },
         "quantity": { "type": "number" },
         "urgency": { "type": "string", "enum": ["Kritik", "Yüksek", "Normal"] },
-        "requestor": { "type": "string" },
-        "notes": { "type": "string" },
-        "date": { "type": "string", "format": "date" },
+        "requestor": { "type": "string", "maxLength": 160 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "date": { "type": "string", "format": "date", "maxLength": 64 },
         "status": { "type": "string", "enum": ["Beklemede", "Sipariş Geçildi", "İptal"] }
       },
-      "required": ["id", "productName", "quantity", "date"]
+      "required": ["id", "ownerId", "productName", "quantity", "date"]
     },
     "CariMovement": {
       "title": "CariMovement",
       "description": "Cari hesap hareketi",
       "type": "object",
       "properties": {
-        "id": { "type": "string" },
-        "cariId": { "type": "string" },
-        "date": { "type": "string", "format": "date" },
-        "dueDate": { "type": "string", "format": "date" },
-        "type": { "type": "string" },
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "cariId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "format": "date", "maxLength": 64 },
+        "dueDate": { "type": "string", "format": "date", "maxLength": 64 },
+        "type": { "type": "string", "maxLength": 80 },
         "amount": { "type": "number" },
         "currency": { "type": "string", "enum": ["₺", "$", "€"] },
-        "description": { "type": "string" },
-        "documentNo": { "type": "string" },
+        "description": { "type": "string", "maxLength": 1000 },
+        "documentNo": { "type": "string", "maxLength": 128 },
         "direction": { "type": "string", "enum": ["A", "B"] }
       },
-      "required": ["id", "cariId", "date", "amount", "direction"]
+      "required": ["id", "ownerId", "cariId", "date", "amount", "direction"]
     },
     "SubcontractingWork": {
       "title": "SubcontractingWork",
       "description": "Fason üretim işi",
       "type": "object",
       "properties": {
-        "id": { "type": "string" },
-        "fasonNo": { "type": "string" },
-        "cariFasonNo": { "type": "string" },
-        "productName": { "type": "string" },
-        "productCode": { "type": "string" },
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "fasonNo": { "type": "string", "maxLength": 64 },
+        "cariFasonNo": { "type": "string", "maxLength": 64 },
+        "productName": { "type": "string", "maxLength": 240 },
+        "productCode": { "type": "string", "maxLength": 128 },
         "quantity": { "type": "number" },
         "receivedQty": { "type": "number" },
-        "subcontractorId": { "type": "string" },
-        "subcontractorName": { "type": "string" },
-        "sentDate": { "type": "string", "format": "date" },
-        "expectedDate": { "type": "string", "format": "date" },
-        "receivedDate": { "type": "string", "format": "date" },
+        "subcontractorId": { "type": "string", "maxLength": 128 },
+        "subcontractorName": { "type": "string", "maxLength": 200 },
+        "sentDate": { "type": "string", "format": "date", "maxLength": 64 },
+        "expectedDate": { "type": "string", "format": "date", "maxLength": 64 },
+        "receivedDate": { "type": "string", "format": "date", "maxLength": 64 },
         "status": { "type": "string", "enum": ["GÖNDERİLDİ", "İŞLEMEDE", "TESLİM ALINDI", "İPTAL"] },
-        "notes": { "type": "string" }
+        "notes": { "type": "string", "maxLength": 2000 }
       },
-      "required": ["id", "productName", "quantity", "subcontractorId", "status"]
+      "required": ["id", "ownerId", "productName", "quantity", "subcontractorId", "status"]
     },
     "MutabakatRecord": {
       "title": "MutabakatRecord",
       "description": "Cari mutabakat kaydı",
       "type": "object",
       "properties": {
-        "id": { "type": "string" },
-        "cariId": { "type": "string" },
-        "period": { "type": "string" },
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "cariId": { "type": "string", "maxLength": 128 },
+        "period": { "type": "string", "maxLength": 64 },
         "ourBalance": { "type": "number" },
         "supplierBalance": { "type": "number" },
         "status": { "type": "string", "enum": ["MUTABIK", "FARK VAR", "BEKLEMEDE"] },
-        "notes": { "type": "string" },
-        "updateDate": { "type": "string", "format": "date" }
+        "notes": { "type": "string", "maxLength": 2000 },
+        "updateDate": { "type": "string", "format": "date", "maxLength": 64 }
       },
-      "required": ["id", "cariId", "period", "ourBalance", "supplierBalance", "status", "updateDate"]
+      "required": ["id", "ownerId", "cariId", "period", "ourBalance", "supplierBalance", "status", "updateDate"]
     },
     "StokHareketi": {
       "title": "StokHareketi",
       "description": "Stok hareket kaydı",
       "type": "object",
       "properties": {
-        "id": { "type": "string" },
-        "date": { "type": "string", "format": "date" },
-        "fisNo": { "type": "string" },
-        "type": { "type": "string", "enum": ["Giriş", "Çıkış", "Transfer", "Fire/Hurda", "İade"] },
-        "productCode": { "type": "string" },
-        "productName": { "type": "string" },
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "inventoryScopeId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "format": "date", "maxLength": 64 },
+        "fisNo": { "type": "string", "maxLength": 64 },
+        "type": { "type": "string", "enum": ["Giriş", "Çıkış", "Transfer", "Fire/Hurda", "İade", "Düzeltme"] },
+        "productCode": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 240 },
         "quantity": { "type": "number" },
-        "location": { "type": "string" },
-        "personel": { "type": "string" },
-        "notes": { "type": "string" }
+        "location": { "type": "string", "maxLength": 160 },
+        "personel": { "type": "string", "maxLength": 160 },
+        "notes": { "type": "string", "maxLength": 2000 }
       },
-      "required": ["id", "date", "fisNo", "type", "productCode", "productName", "quantity"]
+      "required": ["id", "ownerId", "date", "fisNo", "type", "productCode", "productName", "quantity"]
+    },
+    "StokSayimRapor": {
+      "title": "StokSayimRapor",
+      "description": "Toplu stok sayım ve güncelleme raporu",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "date": { "type": "string", "maxLength": 64 },
+        "personel": { "type": "string", "maxLength": 160 },
+        "notes": { "type": "string", "maxLength": 2000 },
+        "updatedCount": { "type": "number" },
+        "createdCount": { "type": "number" }
+      },
+      "required": ["id", "ownerId", "date"]
     },
     "CariFasonFiyat": {
       "title": "CariFasonFiyat",
-      "description": "Fasoncu cari fiyat ve geçmişi",
+      "description": "Fasoncu cari fiyat ve geçmişi (en fazla son 50 değişiklik)",
       "type": "object",
       "properties": {
-        "id": { "type": "string" },
-        "cariId": { "type": "string" },
-        "cariName": { "type": "string" },
-        "productCode": { "type": "string" },
-        "productName": { "type": "string" },
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "cariId": { "type": "string", "maxLength": 128 },
+        "cariName": { "type": "string", "maxLength": 200 },
+        "productCode": { "type": "string", "maxLength": 128 },
+        "productName": { "type": "string", "maxLength": 240 },
         "price": { "type": "number" },
         "currency": { "type": "string", "enum": ["₺", "$", "€"] },
-        "lastUpdated": { "type": "string", "format": "date" },
+        "lastUpdated": { "type": "string", "format": "date", "maxLength": 64 },
         "history": {
           "type": "array",
+          "maxItems": 50,
           "items": {
             "type": "object",
             "properties": {
               "price": { "type": "number" },
               "currency": { "type": "string", "enum": ["₺", "$", "€"] },
-              "date": { "type": "string", "format": "date" },
-              "note": { "type": "string" }
+              "date": { "type": "string", "format": "date", "maxLength": 64 },
+              "note": { "type": "string", "maxLength": 500 }
             }
           }
         }
       },
-      "required": ["id", "cariId", "cariName", "productCode", "productName", "price", "currency", "lastUpdated"]
+      "required": ["id", "ownerId", "cariId", "cariName", "productCode", "productName", "price", "currency", "lastUpdated"]
+    },
+    "JobShipment": {
+      "title": "JobShipment",
+      "description": "İş sevkiyat takip kaydı",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 240 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 2000 }
+      },
+      "required": ["id", "ownerId"]
+    },
+    "Sablon": {
+      "title": "Sablon",
+      "description": "Kullanıcı şablon tanımı",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 200 },
+        "content": { "type": "string", "maxLength": 10000 }
+      },
+      "required": ["id", "ownerId"]
+    },
+    "NoteNotebook": {
+      "title": "NoteNotebook",
+      "description": "Kişisel not klasörü",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 160 },
+        "color": { "type": "string", "maxLength": 32 }
+      },
+      "required": ["id", "ownerId", "name"]
+    },
+    "PlanningNote": {
+      "title": "PlanningNote",
+      "description": "Kişisel planlama notu",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "notebookId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 240 },
+        "content": { "type": "string", "maxLength": 20000 },
+        "date": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "ownerId", "title"]
+    },
+    "PlanningTodo": {
+      "title": "PlanningTodo",
+      "description": "Yapılacak görev kaydı",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 240 },
+        "checked": { "type": "boolean" },
+        "priority": { "type": "string", "maxLength": 32 },
+        "category": { "type": "string", "maxLength": 80 }
+      },
+      "required": ["id", "ownerId", "title"]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "Takvim etkinliği",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 240 },
+        "date": { "type": "string", "maxLength": 64 },
+        "notes": { "type": "string", "maxLength": 2000 }
+      },
+      "required": ["id", "ownerId", "title", "date"]
+    },
+    "PlanningReminder": {
+      "title": "PlanningReminder",
+      "description": "Hatırlatıcı kaydı",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 240 },
+        "date": { "type": "string", "maxLength": 64 },
+        "status": { "type": "string", "enum": ["Active", "Completed"] }
+      },
+      "required": ["id", "ownerId", "title", "date"]
+    },
+    "Bookmark": {
+      "title": "Bookmark",
+      "description": "Hızlı erişim yer imi",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "title": { "type": "string", "maxLength": 200 },
+        "url": { "type": "string", "maxLength": 1000 }
+      },
+      "required": ["id", "ownerId", "title", "url"]
     },
     "PartCategory": {
       "title": "PartCategory",
@@ -246,12 +410,13 @@
       "type": "object",
       "properties": {
         "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
         "name": { "type": "string", "maxLength": 160 },
         "parentId": { "type": "string", "maxLength": 128 },
         "pathString": { "type": "string", "maxLength": 400 },
         "description": { "type": "string", "maxLength": 500 }
       },
-      "required": ["id", "name", "pathString"]
+      "required": ["id", "ownerId", "name", "pathString"]
     },
     "Warehouse": {
       "title": "Warehouse",
@@ -259,6 +424,7 @@
       "type": "object",
       "properties": {
         "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
         "code": { "type": "string", "maxLength": 64 },
         "name": { "type": "string", "maxLength": 160 },
         "address": { "type": "string", "maxLength": 400 },
@@ -267,7 +433,7 @@
         "active": { "type": "boolean" },
         "notes": { "type": "string", "maxLength": 500 }
       },
-      "required": ["id", "code", "name", "totalCapacity", "active"]
+      "required": ["id", "ownerId", "code", "name", "totalCapacity", "active"]
     },
     "StockLocation": {
       "title": "StockLocation",
@@ -275,6 +441,7 @@
       "type": "object",
       "properties": {
         "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
         "warehouseId": { "type": "string", "maxLength": 128 },
         "parentId": { "type": "string", "maxLength": 128 },
         "code": { "type": "string", "maxLength": 64 },
@@ -285,7 +452,7 @@
         "barcode": { "type": "string", "maxLength": 128 },
         "structural": { "type": "boolean" }
       },
-      "required": ["id", "warehouseId", "code", "name", "pathString", "locationType", "capacity"]
+      "required": ["id", "ownerId", "warehouseId", "code", "name", "pathString", "locationType", "capacity"]
     },
     "StockItem": {
       "title": "StockItem",
@@ -293,6 +460,8 @@
       "type": "object",
       "properties": {
         "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "inventoryScopeId": { "type": "string", "maxLength": 128 },
         "partId": { "type": "string", "maxLength": 128 },
         "productCode": { "type": "string", "maxLength": 128 },
         "productName": { "type": "string", "maxLength": 240 },
@@ -305,7 +474,7 @@
         "barcode": { "type": "string", "maxLength": 128 },
         "updatedAt": { "type": "string", "maxLength": 64 }
       },
-      "required": ["id", "partId", "productCode", "warehouseId", "locationId", "quantity", "reservedQty", "status", "updatedAt"]
+      "required": ["id", "ownerId", "partId", "productCode", "warehouseId", "locationId", "quantity", "reservedQty", "status", "updatedAt"]
     },
     "SupplierPart": {
       "title": "SupplierPart",
@@ -313,6 +482,7 @@
       "type": "object",
       "properties": {
         "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
         "cariId": { "type": "string", "maxLength": 128 },
         "cariName": { "type": "string", "maxLength": 200 },
         "partId": { "type": "string", "maxLength": 128 },
@@ -324,7 +494,7 @@
         "leadTimeDays": { "type": "number" },
         "lastUpdated": { "type": "string", "maxLength": 64 }
       },
-      "required": ["id", "cariId", "partId", "productCode", "supplierSku", "unitPrice", "currency", "leadTimeDays"]
+      "required": ["id", "ownerId", "cariId", "partId", "productCode", "supplierSku", "unitPrice", "currency", "leadTimeDays"]
     },
     "PurchaseQuotationComparison": {
       "title": "PurchaseQuotationComparison",
@@ -332,6 +502,7 @@
       "type": "object",
       "properties": {
         "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
         "partId": { "type": "string", "maxLength": 128 },
         "productCode": { "type": "string", "maxLength": 128 },
         "productName": { "type": "string", "maxLength": 240 },
@@ -340,7 +511,7 @@
         "createdAt": { "type": "string", "maxLength": 64 },
         "updatedAt": { "type": "string", "maxLength": 64 }
       },
-      "required": ["id", "partId", "productCode", "productName", "requestedQty", "status", "createdAt", "updatedAt"]
+      "required": ["id", "ownerId", "partId", "productCode", "productName", "requestedQty", "status", "createdAt", "updatedAt"]
     },
     "InventoryLedgerEntry": {
       "title": "InventoryLedgerEntry",
@@ -348,6 +519,8 @@
       "type": "object",
       "properties": {
         "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "inventoryScopeId": { "type": "string", "maxLength": 128 },
         "transactionId": { "type": "string", "maxLength": 128 },
         "idempotencyKey": { "type": "string", "maxLength": 160 },
         "operationType": { "type": "string", "enum": ["RECEIVE", "ISSUE", "ADJUST", "TRANSFER", "RESERVE", "RELEASE_RESERVE", "RECONCILE"] },
@@ -360,7 +533,7 @@
         "timestamp": { "type": "string", "maxLength": 64 },
         "actor": { "type": "string", "maxLength": 120 }
       },
-      "required": ["id", "transactionId", "idempotencyKey", "operationType", "partId", "productCode", "quantityDelta", "previousQty", "resultingQty", "timestamp", "actor"]
+      "required": ["id", "ownerId", "transactionId", "idempotencyKey", "operationType", "partId", "productCode", "quantityDelta", "previousQty", "resultingQty", "timestamp", "actor"]
     },
     "InventoryDomainEvent": {
       "title": "InventoryDomainEvent",
@@ -368,6 +541,8 @@
       "type": "object",
       "properties": {
         "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "inventoryScopeId": { "type": "string", "maxLength": 128 },
         "type": { "type": "string", "maxLength": 64 },
         "producer": { "type": "string", "maxLength": 120 },
         "timestamp": { "type": "string", "maxLength": 64 },
@@ -376,14 +551,16 @@
         "actor": { "type": "string", "maxLength": 120 },
         "severity": { "type": "string", "enum": ["info", "warning", "critical", "success"] }
       },
-      "required": ["id", "type", "producer", "timestamp", "entityId", "summary", "actor", "severity"]
+      "required": ["id", "ownerId", "type", "producer", "timestamp", "entityId", "summary", "actor", "severity"]
     },
     "InventorySettings": {
       "title": "InventorySettings",
       "description": "Envanter motoru kurumsal ayarları ve pano widget dizilimi",
       "type": "object",
       "properties": {
-        "id": { "type": "string", "maxLength": 64 },
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "activeInventoryScopeId": { "type": "string", "maxLength": 128 },
         "allowNegativeStock": { "type": "boolean" },
         "defaultSafetyStock": { "type": "number" },
         "lowStockWarningRatio": { "type": "number" },
@@ -391,7 +568,7 @@
         "barcodePrefix": { "type": "string", "maxLength": 16 },
         "defaultActor": { "type": "string", "maxLength": 120 }
       },
-      "required": ["id", "allowNegativeStock", "defaultSafetyStock", "barcodePrefix"]
+      "required": ["id", "ownerId", "allowNegativeStock", "defaultSafetyStock", "barcodePrefix"]
     },
     "IntegrationOutboxEvent": {
       "title": "IntegrationOutboxEvent",
@@ -399,6 +576,8 @@
       "type": "object",
       "properties": {
         "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "eventVersion": { "type": "integer", "minimum": 1 },
         "eventId": { "type": "string", "maxLength": 128 },
         "eventType": {
           "type": "string",
@@ -426,7 +605,7 @@
         "processingStatus": { "type": "string", "enum": ["PENDING", "PROCESSING", "PUBLISHED", "FAILED", "DEAD_LETTER"] },
         "lastError": { "type": "string", "maxLength": 500 }
       },
-      "required": ["id", "eventId", "eventType", "aggregateType", "aggregateId", "sourceSystem", "sourceVersion", "idempotencyKey", "correlationId", "actor", "payload", "occurredAt", "attemptCount", "processingStatus"]
+      "required": ["id", "ownerId", "eventId", "eventType", "aggregateType", "aggregateId", "sourceSystem", "sourceVersion", "idempotencyKey", "correlationId", "actor", "payload", "occurredAt", "attemptCount", "processingStatus"]
     },
     "StockReceipt": {
       "title": "StockReceipt",
@@ -434,8 +613,10 @@
       "type": "object",
       "properties": {
         "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "inventoryScopeId": { "type": "string", "maxLength": 128 },
         "receiptNumber": { "type": "string", "maxLength": 64 },
-        "movementType": { "type": "string", "enum": ["Giriş", "Çıkış", "Transfer", "Fire/Hurda", "İade", "Düzeltme"] },
+        "movementType": { "type": "string", "enum": ["Giriş", "Çıkış", "Transfer", "Fire/Hurda", "İade", "Düzeltme", "Ters Fiş"] },
         "transactionDate": { "type": "string", "maxLength": 64 },
         "description": { "type": "string", "maxLength": 500 },
         "status": { "type": "string", "enum": ["COMPLETED", "REVERSED"] },
@@ -445,109 +626,73 @@
         "createdAt": { "type": "string", "maxLength": 64 },
         "createdBy": { "type": "string", "maxLength": 120 }
       },
-      "required": ["id", "receiptNumber", "movementType", "transactionDate", "status", "itemCount", "totalQuantity", "idempotencyKey", "createdAt", "createdBy"]
+      "required": ["id", "ownerId", "receiptNumber", "movementType", "transactionDate", "status", "itemCount", "totalQuantity", "idempotencyKey", "createdAt", "createdBy"]
     },
     "InventoryCounter": {
       "title": "InventoryCounter",
-      "description": "Sunucu taraflı atomik fiş sıra numarası sayacı",
+      "description": "Sunucu taraflı kullanıcıya özel atomik fiş sıra numarası sayacı",
       "type": "object",
       "properties": {
         "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
         "year": { "type": "number" },
         "lastSeq": { "type": "number" },
         "updatedAt": { "type": "string", "maxLength": 64 }
       },
-      "required": ["id", "year", "lastSeq", "updatedAt"]
+      "required": ["id", "ownerId", "year", "lastSeq", "updatedAt"]
+    },
+    "WorkspaceMembership": {
+      "title": "WorkspaceMembership",
+      "description": "İşletme kapsamı ve rol bazlı erişim üyelik kaydı (self-escalation engelli)",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "maxLength": 128 },
+        "ownerId": { "type": "string", "maxLength": 128 },
+        "uid": { "type": "string", "maxLength": 128 },
+        "businessScopeId": { "type": "string", "maxLength": 128 },
+        "role": { "type": "string", "enum": ["owner", "admin", "warehouse_operator", "purchasing", "finance", "viewer"] },
+        "active": { "type": "boolean" },
+        "grantedBy": { "type": "string", "maxLength": 128 },
+        "createdAt": { "type": "string", "maxLength": 64 },
+        "updatedAt": { "type": "string", "maxLength": 64 }
+      },
+      "required": ["id", "ownerId", "uid", "businessScopeId", "role", "active", "grantedBy", "createdAt", "updatedAt"]
     }
   },
   "firestore": {
-    "cariler": {
-      "schema": { "$ref": "#/entities/Cari" },
-      "description": "Cari kartlar koleksiyonu"
-    },
-    "siparisler": {
-      "schema": { "$ref": "#/entities/Siparis" },
-      "description": "Siparişler koleksiyonu"
-    },
-    "stoklar": {
-      "schema": { "$ref": "#/entities/StokKarti" },
-      "description": "Stok kartları koleksiyonu"
-    },
-    "plannedOrders": {
-      "schema": { "$ref": "#/entities/PlannedOrder" },
-      "description": "Planlanan siparişler koleksiyonu"
-    },
-    "talepler": {
-      "schema": { "$ref": "#/entities/Requisition" },
-      "description": "Satınalma talepleri koleksiyonu"
-    },
-    "cariHareketleri": {
-      "schema": { "$ref": "#/entities/CariMovement" },
-      "description": "Cari hareketler koleksiyonu"
-    },
-    "fasonIsler": {
-      "schema": { "$ref": "#/entities/SubcontractingWork" },
-      "description": "Fason işler koleksiyonu"
-    },
-    "mutabakatlar": {
-      "schema": { "$ref": "#/entities/MutabakatRecord" },
-      "description": "Cari mutabakatlar koleksiyonu"
-    },
-    "stokHareketleri": {
-      "schema": { "$ref": "#/entities/StokHareketi" },
-      "description": "Stok hareketleri koleksiyonu"
-    },
-    "cariFasonFiyatlar": {
-      "schema": { "$ref": "#/entities/CariFasonFiyat" },
-      "description": "Fasoncu cari fiyat tanımları"
-    },
-    "partCategories": {
-      "schema": { "$ref": "#/entities/PartCategory" },
-      "description": "Hiyerarşik ürün kategori ağacı"
-    },
-    "warehouses": {
-      "schema": { "$ref": "#/entities/Warehouse" },
-      "description": "Fiziksel depolar"
-    },
-    "stockLocations": {
-      "schema": { "$ref": "#/entities/StockLocation" },
-      "description": "Depo içi raf/bölge konumları"
-    },
-    "stockItems": {
-      "schema": { "$ref": "#/entities/StockItem" },
-      "description": "Lokasyon bazlı fiziksel stok kalemleri"
-    },
-    "supplierParts": {
-      "schema": { "$ref": "#/entities/SupplierPart" },
-      "description": "Tedarikçi ürün SKU ve fiyat geçmişi"
-    },
-    "purchaseQuotations": {
-      "schema": { "$ref": "#/entities/PurchaseQuotationComparison" },
-      "description": "Ürün bazlı 3 tedarikçi teklif karşılaştırmaları"
-    },
-    "inventoryLedger": {
-      "schema": { "$ref": "#/entities/InventoryLedgerEntry" },
-      "description": "Değiştirilemez envanter denetim defteri"
-    },
-    "inventoryEvents": {
-      "schema": { "$ref": "#/entities/InventoryDomainEvent" },
-      "description": "Reaktif envanter alan olay akışı"
-    },
-    "inventorySettings": {
-      "schema": { "$ref": "#/entities/InventorySettings" },
-      "description": "Envanter kuralları ve canlı pano widget ayarları"
-    },
-    "integrationOutbox": {
-      "schema": { "$ref": "#/entities/IntegrationOutboxEvent" },
-      "description": "AI Database ve Graph senkronizasyonu için silinemez transactional outbox olay kuyruğu"
-    },
-    "stockReceipts": {
-      "schema": { "$ref": "#/entities/StockReceipt" },
-      "description": "Çok ürünlü stok hareket fişleri"
-    },
-    "inventoryCounters": {
-      "schema": { "$ref": "#/entities/InventoryCounter" },
-      "description": "Fiş numarası atomik sıra sayaçları"
-    }
+    "users": { "schema": { "$ref": "#/entities/UserProfile" }, "description": "Kimliği doğrulanmış kullanıcı profilleri" },
+    "memberships": { "schema": { "$ref": "#/entities/WorkspaceMembership" }, "description": "İşletme üyelikleri ve rol matrisi" },
+    "auditLogs": { "schema": { "$ref": "#/entities/AuditLog" }, "description": "Kullanıcıya ait silinemez denetim günlükleri" },
+    "cariler": { "schema": { "$ref": "#/entities/Cari" }, "description": "Cari kartlar koleksiyonu" },
+    "siparisler": { "schema": { "$ref": "#/entities/Siparis" }, "description": "Siparişler koleksiyonu" },
+    "stoklar": { "schema": { "$ref": "#/entities/StokKarti" }, "description": "Stok kartları koleksiyonu" },
+    "plannedOrders": { "schema": { "$ref": "#/entities/PlannedOrder" }, "description": "Planlanan siparişler koleksiyonu" },
+    "talepler": { "schema": { "$ref": "#/entities/Requisition" }, "description": "Satınalma talepleri koleksiyonu" },
+    "cariHareketleri": { "schema": { "$ref": "#/entities/CariMovement" }, "description": "Cari hareketler koleksiyonu" },
+    "fasonIsler": { "schema": { "$ref": "#/entities/SubcontractingWork" }, "description": "Fason işler koleksiyonu" },
+    "mutabakatlar": { "schema": { "$ref": "#/entities/MutabakatRecord" }, "description": "Cari mutabakatlar koleksiyonu" },
+    "stokHareketleri": { "schema": { "$ref": "#/entities/StokHareketi" }, "description": "Stok hareketleri koleksiyonu" },
+    "stokSayimRaporlar": { "schema": { "$ref": "#/entities/StokSayimRapor" }, "description": "Toplu stok sayım raporları" },
+    "cariFasonFiyatlar": { "schema": { "$ref": "#/entities/CariFasonFiyat" }, "description": "Fasoncu cari fiyat tanımları" },
+    "jobShipments": { "schema": { "$ref": "#/entities/JobShipment" }, "description": "İş sevkiyat takip kayıtları" },
+    "sablonlar": { "schema": { "$ref": "#/entities/Sablon" }, "description": "Kullanıcı şablonları" },
+    "notebooks": { "schema": { "$ref": "#/entities/NoteNotebook" }, "description": "Kişisel not klasörleri" },
+    "notes": { "schema": { "$ref": "#/entities/PlanningNote" }, "description": "Kişisel planlama notları" },
+    "todos": { "schema": { "$ref": "#/entities/PlanningTodo" }, "description": "Yapılacak görevler" },
+    "events": { "schema": { "$ref": "#/entities/CalendarEvent" }, "description": "Takvim etkinlikleri" },
+    "reminders": { "schema": { "$ref": "#/entities/PlanningReminder" }, "description": "Hatırlatıcılar" },
+    "bookmarks": { "schema": { "$ref": "#/entities/Bookmark" }, "description": "Yer imleri" },
+    "partCategories": { "schema": { "$ref": "#/entities/PartCategory" }, "description": "Hiyerarşik ürün kategori ağacı" },
+    "warehouses": { "schema": { "$ref": "#/entities/Warehouse" }, "description": "Fiziksel depolar" },
+    "stockLocations": { "schema": { "$ref": "#/entities/StockLocation" }, "description": "Depo içi raf/bölge konumları" },
+    "stockItems": { "schema": { "$ref": "#/entities/StockItem" }, "description": "Lokasyon bazlı fiziksel stok kalemleri" },
+    "supplierParts": { "schema": { "$ref": "#/entities/SupplierPart" }, "description": "Tedarikçi ürün SKU ve fiyat geçmişi" },
+    "purchaseQuotations": { "schema": { "$ref": "#/entities/PurchaseQuotationComparison" }, "description": "Ürün bazlı 3 tedarikçi teklif karşılaştırmaları" },
+    "inventoryLedger": { "schema": { "$ref": "#/entities/InventoryLedgerEntry" }, "description": "Değiştirilemez envanter denetim defteri" },
+    "inventoryEvents": { "schema": { "$ref": "#/entities/InventoryDomainEvent" }, "description": "Reaktif envanter alan olay akışı" },
+    "inventorySettings": { "schema": { "$ref": "#/entities/InventorySettings" }, "description": "Envanter kuralları ve canlı pano widget ayarları" },
+    "integrationOutbox": { "schema": { "$ref": "#/entities/IntegrationOutboxEvent" }, "description": "AI Database ve Graph senkronizasyonu için silinemez transactional outbox olay kuyruğu" },
+    "stockReceipts": { "schema": { "$ref": "#/entities/StockReceipt" }, "description": "Çok ürünlü stok hareket fişleri" },
+    "inventoryCounters": { "schema": { "$ref": "#/entities/InventoryCounter" }, "description": "Fiş numarası atomik sıra sayaçları" }
   }
 }

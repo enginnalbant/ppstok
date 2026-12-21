@@ -73,6 +73,7 @@ export class LocalDbService {
   }
 
   exportToJson(): void {
+    this.store.ensureAllCollectionsLoaded();
     const s = this.snapshot();
     downloadBackupJson({
       version: '2.0',

@@ -1,5 +1,6 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
 import type { Siparis } from '../../../models';
+import { finalizeOrderFinancials } from '../../../core/domain/financial-document.utils';
 import { isOrderFullyDelivered } from '../../../core/domain/order-status.utils';
 import { getCleanOrderNotes } from '../../../core/domain/order-summary.utils';
 import { generatePendingOrdersPdf } from '../../../core/pdf/pending-orders-pdf.utils';
@@ -110,7 +111,7 @@ export class OrdersService {
       'Seçilenleri Toplu Sil',
       `Seçilen ${selected.length} adet sipariş kaydını ve altındaki tüm teslimatları kalıcı olarak silmek istediğinize emin misiniz?`,
       async () => {
-        await Promise.all(selected.map(id => this.store.db.deleteSiparis(id)));
+        await this.store.db.deleteSiparisler(selected);
         this.selectedOrderIds.set([]);
       }
     );
@@ -136,7 +137,13 @@ export class OrdersService {
       async () => {
         const order = this.store.siparisler().find(o => o.id === id);
         if (order) {
-          const updatedOrder: Siparis = { ...order, isClosed: true, siparisDurumu: 'Tamamlandı' };
+          const updatedOrder: Siparis = order.finalizedAt
+            ? { ...order, isClosed: true, siparisDurumu: 'Tamamlandı' }
+            : finalizeOrderFinancials(order, {
+                fxDate: this.ui.todayIsoDate,
+                fxSource: 'SYSTEM_DEFAULT',
+                finalizedAt: new Date().toISOString()
+              });
           await this.store.db.saveSiparis(updatedOrder);
           this.store.siparisler.update(current =>
             current.map(o => (o.id === id ? updatedOrder : o))

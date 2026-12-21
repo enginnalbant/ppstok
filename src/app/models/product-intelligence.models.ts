@@ -1,147 +1,137 @@
-import type { PiPortClassification } from './product-intelligence-taxonomy.models';
-
-export type PiDecisionAction =
-  | 'AUTO_APPROVAL_ELIGIBLE'
-  | 'RECOMMENDATION'
-  | 'HUMAN_REVIEW_REQUIRED'
-  | 'UNCLASSIFIED';
-
-export type PiCategoryLifecycleState =
-  | 'DISCOVERED'
-  | 'PROPOSED'
-  | 'VALIDATING'
-  | 'APPROVED'
-  | 'ACTIVE'
-  | 'MONITORED'
-  | 'REJECTED'
-  | 'MERGE_PENDING'
-  | 'SPLIT_PENDING'
-  | 'ARCHIVED'
-  | 'RESTORED';
-
-export type PiKnowledgeStatus = 'VERIFIED' | 'UNVERIFIED_AI' | 'REJECTED' | 'EXPERIMENTAL';
-
-export type PiRelationType =
-  | 'IS_A'
-  | 'BELONGS_TO'
-  | 'HAS_ATTRIBUTE'
-  | 'HAS_STANDARD'
-  | 'MADE_OF'
-  | 'HAS_VARIANT'
-  | 'RELATED_TO'
-  | 'SYNONYM_OF'
-  | 'PARENT_OF'
-  | 'COMPATIBLE_WITH'
-  | 'REPLACES'
-  | 'DERIVED_FROM';
-
-export interface PiProductInput {
-  productId: string;
-  productName: string;
-  description?: string;
-  sku?: string;
-  barcode?: string;
-  brand?: string;
-  manufacturer?: string;
-  existingCategory?: string;
-  stockQty?: number;
-}
-
-export interface PiExtractedExpression {
-  text: string;
-  semanticType: string;
-  canonical: string;
-  confidence: number;
-}
-
-export interface PiExtractedAttribute {
-  key: string;
-  value: string;
-  unit?: string;
-  confidence: number;
-  provenance: string;
-}
-
-export interface PiProductAnalysis {
-  productId: string;
-  originalName: string;
-  normalizedName: string;
-  detectedLanguage: 'tr' | 'en' | 'mixed-tr-en' | 'unknown';
-  productIdentity: string;
-  productFamily: string;
-  productSubtype: string | null;
-  expressions: PiExtractedExpression[];
-  attributes: PiExtractedAttribute[];
-  unknownTerms: string[];
-  hasContextConflict: boolean;
-  conflictReason: string | null;
-}
+export type PiConfidenceBand = 'HIGH' | 'MEDIUM' | 'LOW' | 'VERY_LOW' | string;
+export type PiDecisionAction = 'AUTO_ACCEPT' | 'REVIEW' | 'SUGGEST_NEW_CATEGORY' | 'REJECT' | string;
+export type PiRelationType = string;
+export type PiAuditFlagType = string;
 
 export interface PiConfidenceBreakdown {
   overall: number;
   identity: number;
   categoryMatch: number;
   attributeExtraction: number;
+  [key: string]: any;
 }
 
-export interface PiCategoryCandidateScore {
-  categoryId: string;
-  categoryName: string;
-  categoryPath: string[];
-  score: number;
-  matchedSignals: string[];
-  rejectionReason: string | null;
-}
-
-export interface PiClassificationResult {
-  productId: string;
-  productName: string;
+export interface PiProductInput {
+  id?: string;
+  productId?: string;
+  productCode?: string;
   sku?: string;
-  productIdentity: string;
-  productFamily: string;
-  productSubtype: string | null;
-  proposedCategoryId: string | null;
-  proposedCategory: string | null;
-  categoryPath: string[];
-  attributes: PiExtractedAttribute[];
-  confidence: PiConfidenceBreakdown;
-  decision: PiDecisionAction;
-  requiresReview: boolean;
-  conflictDetected: boolean;
-  conflictReason: string | null;
-  evidence: string[];
-  alternatives: PiCategoryCandidateScore[];
-  modelVersion: string;
-  ruleVersion: string;
-  inferenceTier: string;
-  approvalState: 'PENDING' | 'APPROVED' | 'CORRECTED' | 'REJECTED';
-  approvedCategory?: string;
-  analyzedAt: string;
-  portTaxonomy?: PiPortClassification;
+  productName: string;
+  description?: string;
+  barcode?: string;
+  manufacturer?: string;
+  unit?: string;
+  currentCategory?: string;
+  existingCategory?: string;
+  category?: string;
+  stockQty?: number;
+  notes?: string;
+  [key: string]: any;
+}
+
+export interface PiExtractedExpression {
+  raw?: string;
+  text?: string;
+  normalized?: string;
+  canonical?: string;
+  kind?: string;
+  semanticType?: string;
+  confidence?: number;
+  [key: string]: any;
+}
+
+export interface PiExtractedAttribute {
+  key: string;
+  value: string;
+  unit?: string;
+  confidence?: number;
+  [key: string]: any;
 }
 
 export interface PiCategoryNode {
   id: string;
   name: string;
-  parentId: string | null;
-  path: string[];
-  description: string;
-  lifecycleState: PiCategoryLifecycleState;
-  expectedIdentities: string[];
-  expectedFamily: string;
-  version: number;
-  productCount?: number;
+  code?: string;
+  parentId?: string | null;
+  path?: string[];
+  level?: number;
+  keywords?: string[];
+  description?: string;
+  lifecycleState?: string;
+  expectedIdentities?: string[];
+  expectedFamily?: string;
+  version?: number;
+  active?: boolean;
+  [key: string]: any;
 }
 
-export interface PiKnowledgeEdge {
+export interface PiCategoryCandidateScore {
+  categoryId: string;
+  categoryName: string;
+  score: number;
+  reasons?: string[];
+  [key: string]: any;
+}
+
+export interface PiClassificationResult {
+  productId: string;
+  productCode?: string;
+  productName?: string;
+  predictedCategoryId?: string;
+  predictedCategoryName?: string;
+  confidence: PiConfidenceBreakdown;
+  confidenceBand?: PiConfidenceBand;
+  action?: PiDecisionAction;
+  decision?: PiDecisionAction;
+  candidates?: PiCategoryCandidateScore[];
+  explanation?: string;
+  [key: string]: any;
+}
+
+export interface PiProductAnalysis {
+  input?: PiProductInput;
+  productId?: string;
+  originalName?: string;
+  normalizedName?: string;
+  detectedLanguage?: 'unknown' | 'tr' | 'en' | 'mixed-tr-en' | string;
+  productIdentity?: string;
+  productFamily?: string;
+  productSubtype?: string;
+  tokens?: string[];
+  expressions?: PiExtractedExpression[];
+  attributes?: PiExtractedAttribute[];
+  classification?: PiClassificationResult;
+  conflictReason?: string;
+  [key: string]: any;
+}
+
+export interface PiTerminologyRule {
   id: string;
-  sourceId: string;
-  sourceType: string;
-  targetId: string;
-  targetType: string;
-  relation: PiRelationType;
-  confidence: number;
-  provenance: string;
-  validationStatus: PiKnowledgeStatus;
-  version: number;
+  sourceTerm?: string;
+  canonicalTerm?: string;
+  alias?: string;
+  canonical?: string;
+  semanticType?: string;
+  family?: string;
+  language?: string;
+  kind?: string;
+  status?: string;
+  active?: boolean;
+  [key: string]: any;
+}
+
+export interface PiVerifiedExample {
+  id: string;
+  productId?: string;
+  productCode?: string;
+  productName: string;
+  productIdentity?: string;
+  categoryId?: string;
+  categoryName?: string;
+  status?: string;
+  sourceFeedbackId?: string;
+  verifiedBy?: string;
+  verifiedAt?: string;
+  timestamp?: string;
+  [key: string]: any;
 }

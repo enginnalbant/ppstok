@@ -46,7 +46,7 @@
 | `rust/crates/siparis-cli/src/sha256.rs` | 89 | `digest_hex`, `short_sha256` |
 | `rust/crates/siparis-cli/src/tests.rs` | 32 |  |
 | `rust/crates/siparis-domain/src/csv_fields.rs` | 115 | `SHIPMENT_OPEN`, `SHIPMENT_PREPARING`, `SHIPMENT_DISPATCHED`, `SHIPMENT_DELIVERED`, `detect_csv_delimiter`, `count_csv_fields`, `is_international_address`, `classify_shipment_delivery_status` |
-| `rust/crates/siparis-domain/src/currency.rs` | 57 | `USD_TO_TRY`, `EUR_TO_TRY`, `convert_to_try`, `parse_safe_number` |
+| `rust/crates/siparis-domain/src/currency.rs` | 142 | `USD_TO_TRY`, `EUR_TO_TRY`, `LOCALE_AUTO`, `LOCALE_TR`, `LOCALE_EN`, `convert_to_try`, `parse_localized_number`, `parse_safe_number` |
 | `rust/crates/siparis-domain/src/financial.rs` | 99 | `ItemFinancials`, `BatchFinancialSummary`, `compute_item_financials`, `compute_batch_financials` |
 | `rust/crates/siparis-domain/src/inventory.rs` | 99 | `compute_inventory_valuation`, `compute_consumption_forecast`, `compute_trend_heights`, `compute_recommended_reorder_qty`, `compute_auto_reorder_batch` |
 | `rust/crates/siparis-domain/src/lib.rs` | 18 |  |
@@ -54,7 +54,7 @@
 | `rust/crates/siparis-domain/src/purchasing.rs` | 74 | `find_cheapest_quote_index`, `select_best_single_supplier` |
 | `rust/crates/siparis-domain/src/reconciliation.rs` | 139 | `ReconciliationSummary`, `MutabakatResult`, `CariReportingSummary`, `compute_running_balances`, `compute_mutabakat`, `compute_cari_reporting_summary` |
 | `rust/crates/siparis-domain/src/search.rs` | 128 | `fold_turkish`, `normalize_turkish_string`, `score_match`, `clean_turkish_mojibake` |
-| `rust/crates/siparis-domain/src/tests_core.rs` | 92 |  |
+| `rust/crates/siparis-domain/src/tests_core.rs` | 106 |  |
 | `rust/crates/siparis-domain/src/tests_extended.rs` | 107 |  |
 | `rust/crates/siparis-domain/src/text_tools.rs` | 177 | `TextStats`, `MODE_UPPERCASE`, `MODE_LOWERCASE`, `MODE_TITLECASE`, `MODE_TRIM_LINES`, `MODE_SORT_LINES`, `MODE_REVERSE`, `MODE_SLUGIFY` |
 | `rust/crates/siparis-domain/src/vendor_kpi.rs` | 117 | `VendorPortfolioSummary`, `compute_otif_score`, `compute_avg_delay`, `classify_vendor_grade`, `compute_vendor_portfolio_summary` |

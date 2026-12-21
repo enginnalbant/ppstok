@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 50
-- **Total Test Cases:** 249
+- **Test Files:** 63
+- **Total Test Cases:** 289
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -28,9 +28,21 @@
 | `src/app/core/aisrp/tests/visual-recognition.spec.ts` | node:test | 5 | models, core/aisrp |
 | `src/app/core/domain/product-intelligence/pi-port-classifier.spec.ts` | node:test | 3 | core/domain |
 | `src/app/core/domain/product-intelligence/product-intelligence.spec.ts` | node:test | 5 | core/domain |
+| `src/app/core/domain/tests/access-control-security.spec.ts` | node:test | 6 | core/domain, core/database |
 | `src/app/core/domain/tests/analytics-kpi.spec.ts` | node:test | 4 | core/domain, models |
+| `src/app/core/domain/tests/backup-restore-reconciliation-drill.spec.ts` | node:test | 2 | models, core/outbox, core/domain |
+| `src/app/core/domain/tests/ci-contract.spec.ts` | node:test | 3 | inferred |
 | `src/app/core/domain/tests/core-utils.spec.ts` | node:test | 7 | core/domain, core/import-export, core/wasm, models |
-| `src/app/core/domain/tests/order-financial.spec.ts` | node:test | 6 | core/domain, models |
+| `src/app/core/domain/tests/csv-import-review.spec.ts` | node:test | 3 | core/domain, core/import-export |
+| `src/app/core/domain/tests/docs-compose-contract.spec.ts` | node:test | 3 | inferred |
+| `src/app/core/domain/tests/financial-document.spec.ts` | node:test | 3 | models, core/domain, core/pdf |
+| `src/app/core/domain/tests/order-financial.spec.ts` | node:test | 7 | core/domain, models |
+| `src/app/core/domain/tests/receive-stock-command.spec.ts` | node:test | 6 | core/domain |
+| `src/app/core/domain/tests/reverse-stock-receipt.spec.ts` | node:test | 4 | core/domain |
+| `src/app/core/domain/tests/stock-command-harness.utils.ts` | node:test | 0 | models, core/domain |
+| `src/app/core/domain/tests/stock-lifecycle-commands.spec.ts` | node:test | 3 | core/domain |
+| `src/app/core/domain/tests/stock-reconciliation.spec.ts` | node:test | 2 | core/domain |
+| `src/app/core/outbox/outbox-bridge-d1.spec.ts` | node:test | 3 | models, core/domain, core/outbox |
 | `src/app/core/outbox/outbox-event.builder.spec.ts` | node:test | 7 | models, core/outbox |
 | `src/app/core/outbox/phase1-3-contracts.spec.ts` | node:test | 5 | inferred |
 | `src/app/core/recognition/tests/recognition-intelligence.spec.ts` | node:test | 8 | models, core/recognition |
@@ -38,9 +50,11 @@
 | `src/app/core/wasm/wasm-extended.spec.ts` | node:test | 3 | core/wasm |
 | `src/app/core/wasm/wasm-reconciliation.spec.ts` | node:test | 2 | core/wasm |
 | `src/app/features/ai-assistant/engines/ai-bi-analyzers.spec.ts` | node:test | 5 | models, features/ai-assistant |
+| `src/app/features/ai-assistant/engines/ai-governance-d2.spec.ts` | node:test | 3 | core/domain, features/ai-assistant |
 | `src/app/features/ai-assistant/engines/phase10-12-analytics-learning.spec.ts` | node:test | 4 | features/ai-assistant |
 | `src/app/features/ai-assistant/engines/phase6-7-graph-outbox.spec.ts` | node:test | 4 | models, features/ai-assistant |
 | `src/app/features/ai-assistant/engines/phase8-9-gateway-rag.spec.ts` | node:test | 6 | features/ai-assistant |
+| `src/app/features/cari/logic/cari-financial-sync.spec.ts` | node:test | 1 | models, core/domain, features/cari |
 | `src/app/features/cari/logic/cari-view-helpers.spec.ts` | node:test | 3 | models, features/cari |
 | `src/app/features/dashboard/tests/dashboard-view.spec.ts` | node:test | 3 | features/dashboard |
 | `src/app/features/inventory/tests/barcode-label-ocr.spec.ts` | node:test | 11 | models, features/inventory |
@@ -55,15 +69,12 @@
 | `src/app/features/inventory/tests/stock-selection.spec.ts` | node:test | 7 | features/inventory |
 | `src/app/features/inventory/tests/stock-wizard-grouping.spec.ts` | node:test | 2 | core/import-export, features/inventory |
 | `src/app/features/inventory/tests/stock-wizard-view.spec.ts` | node:test | 6 | models, core/import-export, features/inventory |
+| `src/app/features/mal-kabul/logic/mal-kabul-vertical-slice.spec.ts` | node:test | 3 | core/domain, models, features/mal-kabul |
 | `src/app/features/purchasing/tests/requisition-selection.spec.ts` | node:test | 5 | features/purchasing |
-| `src/app/features/shell/logic/shell-nav.spec.ts` | node:test | 5 | features/shell |
-| `src/app/features/tools/logic/wasm-features.spec.ts` | node:test | 1 | core/wasm, features/cari, features/purchasing, features/inventory, features/tools |
 
 ## Modules Without Direct Unit Tests
 - `core/AGENTS.md`
 - `core/charts`
-- `core/database`
-- `core/pdf`
 - `core/product-intelligence`
 - `core/seed`
 - `core/state`
@@ -71,8 +82,9 @@
 - `features/fason`
 - `features/islerim`
 - `features/local-db`
-- `features/mal-kabul`
 - `features/orders`
 - `features/planning`
 - `features/product-intelligence`
+- `features/shell`
+- `features/tools`
 - `rust/product-intelligence-api`

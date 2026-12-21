@@ -1,4 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
+import type { AtomicWriteOperation } from '../../../core/database/firestore-helpers';
 import type { Siparis, SiparisKalem } from '../../../models';
 import { getItemRemainingQty } from '../../../core/domain/order-math.utils';
 import { AppStoreService } from '../../../core/state/app-store.service';
@@ -50,22 +51,20 @@ export class OrderDeliveryService {
 
     const limit = getItemRemainingQty(item);
 
-    const saveFn = () => {
+    const saveFn = async () => {
       const res = buildAddDeliveryPayload({
-        order,
-        item,
-        qty,
-        date,
-        note,
+        order, item, qty, date, note,
         stokKartlari: this.store.stokKartlari(),
         siparisler: this.store.siparisler()
       });
-
+      const ops: AtomicWriteOperation[] = [
+        { colName: 'stokHareketleri', id: res.stockMovement.id, data: res.stockMovement as unknown as Record<string, unknown> },
+        { colName: 'siparisler', id: res.updatedOrder.id, data: res.updatedOrder as unknown as Record<string, unknown> }
+      ];
       if (res.updatedStok) {
-        this.store.db.saveStok(res.updatedStok);
+        ops.unshift({ colName: 'stoklar', id: res.updatedStok.id, data: res.updatedStok as unknown as Record<string, unknown> });
       }
-      this.store.db.saveStokHareketi(res.stockMovement);
-      this.store.db.saveSiparis(res.updatedOrder);
+      await this.store.db.commitAtomic(ops);
       this.selectedOrderForDelivery.set(res.updatedOrder);
       this.selectedItemForDelivery.set(res.updatedItem);
       this.deliveryQty.set(getItemRemainingQty(res.updatedItem));
@@ -81,7 +80,7 @@ export class OrderDeliveryService {
         'Vazgeç'
       );
     } else {
-      saveFn();
+      void saveFn();
     }
   }
 
@@ -93,23 +92,23 @@ export class OrderDeliveryService {
     this.ui.showConfirm(
       'Teslimatı Sil',
       'Bu teslimat kaydını silmek istediğinize emin misiniz?',
-      () => {
+      async () => {
         const res = buildDeleteDeliveryPayload({
-          order,
-          item,
-          delId,
+          order, item, delId,
           stokKartlari: this.store.stokKartlari(),
           stokHareketleri: this.store.stokHareketleri(),
           siparisler: this.store.siparisler()
         });
-
+        const ops: AtomicWriteOperation[] = [
+          { colName: 'siparisler', id: res.updatedOrder.id, data: res.updatedOrder as unknown as Record<string, unknown> }
+        ];
         if (res.updatedStok) {
-          this.store.db.saveStok(res.updatedStok);
+          ops.unshift({ colName: 'stoklar', id: res.updatedStok.id, data: res.updatedStok as unknown as Record<string, unknown> });
         }
         if (res.movementToDeleteId) {
-          this.store.db.deleteStokHareketi(res.movementToDeleteId);
+          ops.push({ colName: 'stokHareketleri', id: res.movementToDeleteId, data: {}, mode: 'delete' });
         }
-        this.store.db.saveSiparis(res.updatedOrder);
+        await this.store.db.commitAtomic(ops);
         this.store.siparisler.set(res.updatedSiparisler);
         this.selectedOrderForDelivery.set(res.updatedOrder);
         this.selectedItemForDelivery.set(res.updatedItem);

@@ -10,6 +10,10 @@ class WorkerSettings(BaseSettings):
     outbox_poll_interval_seconds: float = 2.0
     outbox_batch_size: int = 25
     outbox_max_attempts: int = 10
+    outbox_backoff_base_seconds: float = 2.0
+    outbox_backoff_max_seconds: float = 300.0
+    firestore_project_id: str = ""
+    firestore_database_id: str = "(default)"
 
 
 settings = WorkerSettings()

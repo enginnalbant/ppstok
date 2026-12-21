@@ -76,7 +76,7 @@
             <tfoot>
               <tr class="bg-slate-50/80 border-t border-slate-200/80 font-bold text-slate-900">
                 <td class="px-3.5 py-3 text-right text-xs text-slate-600" colspan="4">Arşivlenen Net Toplam:</td>
-                <td class="px-3.5 py-3 text-right font-mono text-sm text-emerald-700 tabular-nums">{{ getOrderTotalWithVat(order) | number:'1.2-2' }} {{ order.currency }}</td>
+                <td class="px-3.5 py-3 text-right font-mono text-sm text-emerald-700 tabular-nums">{{ getOrderTotalNetPayable(order) | number:'1.2-2' }} {{ order.currency }}</td>
               </tr>
             </tfoot>
           </table>

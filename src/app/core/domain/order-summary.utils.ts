@@ -1,45 +1,29 @@
 import type { Cari, Siparis, SubcontractingWork } from '../../models';
 import { wasmCariAbbreviation } from '../wasm/wasm-text';
-import {
-  getItemDiscountAmount,
-  getItemDiscountedTotal,
-  getItemNetPayable,
-  getItemReceivedQty,
-  getItemTevkifatAmount,
-  getItemTotalWithVat,
-  getItemVatAmount
-} from './order-math.utils';
-
-function sumOrderItems(order: Siparis, fn: (item: Siparis['items'][number]) => number): number {
-  const useReceived = order.siparisDurumu === 'Tamamlandı' || order.isClosed;
-  return (order.items || []).reduce((sum, item) => {
-    const q = useReceived ? getItemReceivedQty(item) : (item.quantity ?? 0);
-    return sum + fn({ ...item, quantity: q });
-  }, 0);
-}
+import { computeOrderFinancialSummary } from './financial-document.utils';
 
 export function getOrderTotalWithoutVat(order: Siparis): number {
-  return sumOrderItems(order, getItemDiscountedTotal);
+  return computeOrderFinancialSummary(order).payable.vatBaseTotal;
 }
 
 export function getOrderTotalDiscount(order: Siparis): number {
-  return sumOrderItems(order, getItemDiscountAmount);
+  return computeOrderFinancialSummary(order).payable.discountTotal;
 }
 
 export function getOrderTotalTevkifat(order: Siparis): number {
-  return sumOrderItems(order, getItemTevkifatAmount);
+  return computeOrderFinancialSummary(order).payable.tevkifatTotal;
 }
 
 export function getOrderTotalNetPayable(order: Siparis): number {
-  return sumOrderItems(order, getItemNetPayable);
+  return computeOrderFinancialSummary(order).payable.netPayable;
 }
 
 export function getOrderTotalVat(order: Siparis): number {
-  return sumOrderItems(order, getItemVatAmount);
+  return computeOrderFinancialSummary(order).payable.vatTotal;
 }
 
 export function getOrderTotalWithVat(order: Siparis): number {
-  return sumOrderItems(order, getItemTotalWithVat);
+  return computeOrderFinancialSummary(order).payable.totalWithVat;
 }
 
 export function getCleanOrderNotes(notes: string | null | undefined): string {

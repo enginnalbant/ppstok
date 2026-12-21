@@ -1,115 +1,109 @@
-import type { ProductResolutionResult, ResolutionStatus } from './aisrp-identity.models';
+import type { AisrpInputChannel } from './aisrp.models';
+import type { ProductResolutionResult } from './aisrp-catalog.models';
 import type { RecognitionEvent } from './aisrp-recognition.models';
+import type { DuplicatePolicy, DuplicateScanPolicy } from './inventory.models';
 
 export type ScanSessionMode = 'single' | 'sequential';
-
-export type ScanSessionState =
-  | 'IDLE'
-  | 'INITIALIZING'
-  | 'ACTIVE'
-  | 'PAUSED'
-  | 'RECOGNIZING'
-  | 'RESOLVING'
-  | 'MATCHED'
-  | 'UNRESOLVED'
-  | 'REVIEW'
-  | 'READY_FOR_OPERATION'
-  | 'COMPLETED';
-
-export type DuplicatePolicy = 'quantity_accumulation' | 'unique_product' | 'serialized_item';
-
-export type ScanPresencePhase = 'ABSENT' | 'PRESENT_EMITTED' | 'REARMING';
+export type ScanSessionState = 'OPEN' | 'PAUSED' | 'COMPLETED' | 'CANCELLED' | string;
 
 export interface ScanPresenceState {
-  phase: ScanPresencePhase;
+  phase: string;
   activeSignature: string | null;
   lastEmittedAt: number;
   absentFrameStreak: number;
   suppressedCount: number;
+  [key: string]: any;
 }
 
 export interface ScanSessionItem {
   id: string;
-  productId?: string;
+  partId?: string;
+  productId?: any;
   productCode: string;
   productName: string;
   quantity: number;
-  unit: string;
-  serialNumbers: string[];
-  batchNumber?: string;
-  expirationDate?: string;
-  resolutionStatus: ResolutionStatus;
-  confidence: number;
-  lastEventId: string;
-  scannedAt: string;
-  matchExplanation: string;
+  unit?: any;
+  serialNumbers?: string[];
+  batchNumber?: any;
+  expirationDate?: any;
+  resolutionStatus?: string;
+  scanCount?: number;
+  lastScannedAt?: string;
+  scannedAt?: string;
+  lastEventId?: any;
+  matchExplanation?: any;
   resolution?: ProductResolutionResult;
+  confidence?: number;
+  [key: string]: any;
 }
 
 export interface ScanSessionRecord {
   id: string;
-  tenantId: string;
+  tenantId?: string;
   mode: ScanSessionMode;
   state: ScanSessionState;
-  duplicatePolicy: DuplicatePolicy;
-  createdAt: string;
-  updatedAt: string;
-  lastSequence: number;
-  processedEventIds: string[];
-  events: RecognitionEvent[];
+  duplicatePolicy?: DuplicatePolicy | DuplicateScanPolicy;
+  startedAt?: string;
+  createdAt?: string;
+  updatedAt?: string;
+  endedAt?: string;
+  lastSequence?: number;
+  processedEventIds?: string[];
+  events?: RecognitionEvent[];
   items: ScanSessionItem[];
-  lastResolution?: ProductResolutionResult;
-  draftOperationType?: 'RECEIVE' | 'ISSUE' | 'ADJUST' | 'TRANSFER';
-  completedAt?: string;
+  [key: string]: any;
 }
 
-export interface AisrpTelemetrySpan {
-  name: string;
-  durationMs: number;
-  timestamp: number;
-  attributes: Record<string, string | number | boolean>;
-}
-
-export interface AisrpTelemetrySnapshot {
-  cameraInitMs: number;
-  avgDecodeMs: number;
-  avgExactLookupMs: number;
-  avgAiResolveMs: number;
-  totalEvents: number;
-  exactMatches: number;
-  probableMatches: number;
-  ambiguousMatches: number;
-  unmatched: number;
-  invalidInputs: number;
-  duplicateSuppressed: number;
-  staleEventsRejected: number;
-  feedbackCount: number;
-  offlinePendingOps: number;
-  recentSpans: AisrpTelemetrySpan[];
+export interface AisrpFeedbackRecord {
+  id: string;
+  tenantId: string;
+  eventId?: string;
+  recognitionId?: string;
+  originalInput: string;
+  recognitionOutput?: string;
+  candidateProductIds?: string[];
+  selectedProductId?: string;
+  addedAlias?: string;
+  correctedAttributes?: Record<string, string>;
+  reason?: string;
+  rawInput?: string;
+  predictedCode?: string;
+  acceptedCode?: string;
+  accepted?: boolean;
+  timestamp?: string;
+  [key: string]: any;
 }
 
 export interface AisrpModelRegistryEntry {
   id: string;
   name: string;
   version: string;
-  runtime: 'native_api' | 'zxing_browser' | 'onnx_wasm' | 'onnx_webgpu' | 'rust_native' | 'paddle_ocr';
-  task: 'barcode' | 'qr_gs1' | 'ocr_label' | 'embedding' | 'reranker';
-  status: 'active' | 'shadow' | 'rolled_back' | 'disabled';
-  active: boolean;
-  rollbackVersion?: string;
-  updatedAt: string;
+  channel?: AisrpInputChannel;
+  active?: boolean;
+  [key: string]: any;
 }
 
-export interface AisrpLocalCatalogEntry {
-  productId: string;
-  productCode: string;
-  productName: string;
-  barcode?: string;
-  sku?: string;
-  category?: string;
-  unit: string;
-  safetyStock: number;
-  initialQty: number;
-  aliases: string[];
-  updatedAt: string;
+export interface AisrpTelemetrySpan {
+  name: string;
+  durationMs: number;
+  ok?: boolean;
+  timestamp?: string | number;
+  [key: string]: any;
+}
+
+export interface AisrpTelemetrySnapshot {
+  cameraInitMs?: number;
+  avgDecodeMs?: number;
+  avgExactLookupMs?: number;
+  avgAiResolveMs?: number;
+  totalEvents?: number;
+  exactMatches?: number;
+  probableMatches?: number;
+  ambiguousMatches?: number;
+  totalScans?: number;
+  autoMatchRate?: number;
+  avgLatencyMs?: number;
+  recentSpans?: AisrpTelemetrySpan[];
+  spans?: AisrpTelemetrySpan[];
+  [key: string]: any;
 }

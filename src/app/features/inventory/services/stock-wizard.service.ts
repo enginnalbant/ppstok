@@ -1,4 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
+import type { AtomicWriteOperation } from '../../../core/database/firestore-helpers';
 import type { StockWizardParsedItem } from '../../../core/import-export/stock-wizard-analyzer.utils';
 import { isSpreadsheetFileName, parseXlsxBufferToText } from '../../../core/import-export/stock-wizard-xlsx.utils';
 import { generateStockWizardPdf } from '../../../core/pdf/stock-wizard-pdf.utils';
@@ -73,8 +74,9 @@ export class StockWizardService {
     const actualStock = stk ? stk.initialQty || 0 : 0;
     if (this.stockWizardType() === 'Çıkış' && qty > actualStock) { alert(`Yetersiz stok! Mevcut: ${actualStock} ${product.unit}`); return; }
     const newMovement = buildQuickWizardMovement(product, this.stockWizardType(), qty, this.ui.todayIsoDate, this.stockWizardLocation(), this.stockWizardPersonel(), this.stockWizardNotes());
-    if (stk) await this.store.db.saveStok({ ...stk, initialQty: this.stockWizardType() === 'Giriş' ? actualStock + qty : Math.max(0, actualStock - qty) });
-    await this.store.db.saveStokHareketi(newMovement);
+    const ops: AtomicWriteOperation[] = [{ colName: 'stokHareketleri', id: newMovement.id, data: newMovement as unknown as Record<string, unknown> }];
+    if (stk) ops.unshift({ colName: 'stoklar', id: stk.id, data: { ...stk, initialQty: this.stockWizardType() === 'Giriş' ? actualStock + qty : Math.max(0, actualStock - qty) } as unknown as Record<string, unknown> });
+    await this.store.db.commitAtomic(ops);
     this.stockWizardStep.set(3);
   }
 
@@ -129,11 +131,13 @@ export class StockWizardService {
       const personnel = this.bulkStockWizardPersonel().trim() || 'Sistem Sihirbazı';
       const plan = buildStockWizardSavePlan(actionable, this.ui.todayIsoDate, personnel, this.bulkStockWizardNotes().trim(), this.getTotalWizardDelta(), { createMissing: this.getNewWizardItemsCount() > 0 });
       const movements = this.bulkStockWizardCreateMovement() ? plan.steps.map(s => s.movement).filter((m): m is StokHareketi => m !== null) : [];
-      await this.store.db.saveStoklar(plan.steps.map(s => s.updatedCard));
-      this.bulkUpdateProgress.set(65);
-      if (movements.length > 0) await this.store.db.saveStokHareketleri(movements);
-      this.bulkUpdateProgress.set(90);
-      await this.store.db.saveStokSayimRapor(plan.report);
+      const ops: AtomicWriteOperation[] = [
+        ...plan.steps.map(s => ({ colName: 'stoklar' as const, id: s.updatedCard.id, data: s.updatedCard as unknown as Record<string, unknown> })),
+        ...movements.map(m => ({ colName: 'stokHareketleri' as const, id: m.id, data: m as unknown as Record<string, unknown> })),
+        { colName: 'stokSayimRaporlar', id: plan.report.id, data: plan.report as unknown as Record<string, unknown> }
+      ];
+      this.bulkUpdateProgress.set(55);
+      await this.store.db.commitAtomic(ops);
       this.bulkUpdateProgress.set(100);
       this.lastSaveSummary.set({ updatedCount: plan.updatedCount, createdCount: plan.createdCount, skippedCount: Math.max(0, allItems.length - plan.updatedCount - plan.createdCount) });
       this.bulkStockWizardStep.set(5);

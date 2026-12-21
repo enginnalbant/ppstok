@@ -23,10 +23,10 @@ flowchart LR
   features_purchasing -->|11| models["models"]
   features_purchasing -->|4| core_domain["core/domain"]
   features_purchasing -->|3| core_pdf["core/pdf"]
+  features_purchasing -->|2| core_database["core/database"]
   features_purchasing -->|1| core_wasm["core/wasm"]
   features_purchasing -->|1| core_aisrp["core/aisrp"]
   features_dashboard["features/dashboard"] -->|3| features_purchasing
   app_root["app-root"] -->|1| features_purchasing
   features_shell["features/shell"] -->|1| features_purchasing
-  features_tools["features/tools"] -->|1| features_purchasing
 ```

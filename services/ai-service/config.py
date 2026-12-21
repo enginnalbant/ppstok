@@ -24,6 +24,7 @@ class AiServiceSettings(BaseSettings):
     local_api_key: str = "local-no-key-required"
 
     ai_database_url: str = ""
+    gateway_sqlite_path: str = "/tmp/siparis_ai_gateway.db"
     core_api_url: str = "http://core-api:8000"
     graph_service_url: str = "http://graph-service:8020"
     ai_tool_approval_required: bool = True

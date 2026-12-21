@@ -1,14 +1,17 @@
-"""Single-Writer LadybugDB Graph Engine (Guide §4.3).
+"""Single-Writer LadybugDB Graph Engine (Guide §4.3 + Wave D / Paket D1).
 
-Enforces a single READ_WRITE owner lock so embedded LadybugDB database files
-are never corrupted by concurrent independent writers. When the native
-`ladybug` Python package is installed on the host, schema DDL and Cypher MERGE
-operations execute directly against LadybugDB alongside an indexed snapshot
-cache; otherwise it runs in deterministic persisted property-graph mode.
+Enforces:
+  1. Single READ_WRITE owner lock so embedded LadybugDB files are never corrupted.
+  2. Consumer idempotency by both `event_id` and `idempotency_key`.
+  3. Strict monotonic `source_version` guard (stale out-of-order updates cannot
+     overwrite newer node state).
+  4. Deterministic graph rebuild + integrity verification (zero orphan edges,
+     100% Core `source_id` provenance, reproducible SHA-256 graph fingerprint).
 """
 
 from __future__ import annotations
 
+import hashlib
 import json
 import threading
 from datetime import datetime, timezone
@@ -39,6 +42,7 @@ class LadybugGraphStore:
         self._nodes: dict[str, dict[str, Any]] = {}
         self._edges: dict[str, dict[str, Any]] = {}
         self._processed_events: set[str] = set()
+        self._processed_keys: set[str] = set()
         self._engine_mode = "persisted-property-graph"
         self._lb_db: Any | None = None
         self._lb_conn: Any | None = None
@@ -70,6 +74,7 @@ class LadybugGraphStore:
             self._nodes = raw.get("nodes", {})
             self._edges = raw.get("edges", {})
             self._processed_events = set(raw.get("processed_events", []))
+            self._processed_keys = set(raw.get("processed_keys", []))
         except Exception:
             pass
 
@@ -82,6 +87,7 @@ class LadybugGraphStore:
                 "nodes": self._nodes,
                 "edges": self._edges,
                 "processed_events": sorted(self._processed_events)[-5000:],
+                "processed_keys": sorted(self._processed_keys)[-5000:],
             }
             self._snapshot_path.write_text(
                 json.dumps(payload, ensure_ascii=False), encoding="utf-8"
@@ -96,6 +102,9 @@ class LadybugGraphStore:
         source_id = str(node.get("source_id", "")).strip()
         if not source_id:
             raise ValueError("Graph node must carry Core DB source_id (Guide §4.3)")
+        raw_version = node.get("source_version", 1)
+        if isinstance(raw_version, bool) or not isinstance(raw_version, int) or raw_version < 1:
+            raise ValueError(f"Invalid node source_version: {raw_version!r}")
         node_id = str(node.get("id") or f"{label.upper()}-{source_id}")
         return {
             "id": node_id,
@@ -107,7 +116,7 @@ class LadybugGraphStore:
             "last_synced_at": str(
                 node.get("last_synced_at") or datetime.now(timezone.utc).isoformat()
             ),
-            "source_version": int(node.get("source_version") or 1),
+            "source_version": raw_version,
         }
 
     def upsert_batch(
@@ -115,14 +124,26 @@ class LadybugGraphStore:
         nodes: list[dict[str, Any]],
         edges: list[dict[str, Any]],
         event_id: str | None = None,
+        idempotency_key: str | None = None,
     ) -> dict[str, Any]:
         with self._lock:
-            if event_id and event_id in self._processed_events:
-                return {"status": "duplicate_skipped", "event_id": event_id}
+            if (event_id and event_id in self._processed_events) or (
+                idempotency_key and idempotency_key in self._processed_keys
+            ):
+                return {
+                    "status": "duplicate_skipped",
+                    "event_id": event_id,
+                    "idempotency_key": idempotency_key,
+                }
 
             upserted_nodes = 0
+            stale_nodes_skipped = 0
             for raw_node in nodes:
                 clean = self._validate_node(raw_node)
+                existing = self._nodes.get(clean["id"])
+                if existing is not None and int(clean["source_version"]) < int(existing.get("source_version", 1)):
+                    stale_nodes_skipped += 1
+                    continue
                 self._nodes[clean["id"]] = clean
                 upserted_nodes += 1
                 self._sync_node_to_ladybug(clean)
@@ -151,12 +172,16 @@ class LadybugGraphStore:
 
             if event_id:
                 self._processed_events.add(event_id)
+            if idempotency_key:
+                self._processed_keys.add(idempotency_key)
             self._save_snapshot()
             return {
                 "status": "applied",
                 "upserted_nodes": upserted_nodes,
+                "stale_nodes_skipped": stale_nodes_skipped,
                 "upserted_edges": upserted_edges,
                 "event_id": event_id,
+                "idempotency_key": idempotency_key,
             }
 
     def _sync_node_to_ladybug(self, node: dict[str, Any]) -> None:
@@ -184,6 +209,60 @@ class LadybugGraphStore:
         except Exception:
             pass
 
+    def compute_fingerprint(self) -> str:
+        """Deterministic SHA-256 fingerprint of graph topology and node versions (timestamp-free)."""
+        with self._lock:
+            canonical_nodes = [
+                {
+                    "id": n["id"],
+                    "label": n["label"],
+                    "source_id": n["source_id"],
+                    "source_version": n["source_version"],
+                    "name": n["name"],
+                }
+                for _, n in sorted(self._nodes.items())
+            ]
+            canonical_edges = [
+                {
+                    "id": e["id"],
+                    "source": e["source"],
+                    "target": e["target"],
+                    "type": e["type"],
+                }
+                for _, e in sorted(self._edges.items())
+            ]
+            blob = json.dumps({"nodes": canonical_nodes, "edges": canonical_edges}, sort_keys=True)
+            return hashlib.sha256(blob.encode("utf-8")).hexdigest()
+
+    def verify_integrity(self) -> dict[str, Any]:
+        with self._lock:
+            invalid_nodes: list[str] = []
+            for nid, node in self._nodes.items():
+                if (
+                    node.get("label") not in NODE_LABELS
+                    or not str(node.get("source_id", "")).strip()
+                    or int(node.get("source_version", 0)) < 1
+                ):
+                    invalid_nodes.append(nid)
+
+            orphan_edges: list[str] = []
+            invalid_edges: list[str] = []
+            for eid, edge in self._edges.items():
+                if edge.get("type") not in RELATIONSHIP_TYPES:
+                    invalid_edges.append(eid)
+                if edge.get("source") not in self._nodes or edge.get("target") not in self._nodes:
+                    orphan_edges.append(eid)
+
+            return {
+                "verified": len(invalid_nodes) == 0 and len(orphan_edges) == 0 and len(invalid_edges) == 0,
+                "node_count": len(self._nodes),
+                "edge_count": len(self._edges),
+                "invalid_nodes": invalid_nodes,
+                "orphan_edges": orphan_edges,
+                "invalid_edges": invalid_edges,
+                "fingerprint": self.compute_fingerprint(),
+            }
+
     def rebuild(
         self, nodes: list[dict[str, Any]], edges: list[dict[str, Any]]
     ) -> dict[str, Any]:
@@ -191,8 +270,17 @@ class LadybugGraphStore:
             self._nodes.clear()
             self._edges.clear()
             self._processed_events.clear()
+            self._processed_keys.clear()
             result = self.upsert_batch(nodes, edges, event_id=None)
             return {**result, "status": "rebuilt"}
+
+    def rebuild_and_verify(
+        self, nodes: list[dict[str, Any]], edges: list[dict[str, Any]]
+    ) -> dict[str, Any]:
+        with self._lock:
+            rebuilt = self.rebuild(nodes, edges)
+            integrity = self.verify_integrity()
+            return {**rebuilt, **integrity, "status": "rebuilt"}
 
     def get_neighbors(self, node_id: str) -> dict[str, Any]:
         with self._lock:
@@ -246,6 +334,7 @@ class LadybugGraphStore:
                 "node_count": len(self._nodes),
                 "edge_count": len(self._edges),
                 "processed_events": len(self._processed_events),
+                "processed_keys": len(self._processed_keys),
                 "nodes_by_label": by_label,
                 "supported_labels": list(NODE_LABELS),
                 "supported_relationships": list(RELATIONSHIP_TYPES),

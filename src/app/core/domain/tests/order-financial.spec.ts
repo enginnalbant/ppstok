@@ -1,6 +1,13 @@
 import { describe, it } from 'node:test';
 import assert from 'node:assert/strict';
-import { CURRENCY_RATES_TO_TRY, convertToTry, parseSafeNumber } from '../currency.utils';
+import {
+  CURRENCY_RATES_TO_TRY,
+  UnsupportedCurrencyError,
+  convertToTry,
+  normalizeCurrency,
+  parseLocalizedNumber,
+  parseSafeNumber
+} from '../currency.utils';
 import {
   getItemDiscountAmount,
   getItemDiscountedTotal,
@@ -53,20 +60,63 @@ function makeOrder(overrides: Partial<Siparis> = {}): Siparis {
 }
 
 describe('Currency & Number Parsing', () => {
-  it('converts TRY, USD, EUR and falls back cleanly', () => {
+  it('normalizes TRY/USD/EUR symbols and ISO codes identically and rejects unknown currencies', () => {
+    assert.equal(normalizeCurrency('₺'), 'TRY');
+    assert.equal(normalizeCurrency('TRY'), 'TRY');
+    assert.equal(normalizeCurrency(' tl '), 'TRY');
+    assert.equal(normalizeCurrency('$'), 'USD');
+    assert.equal(normalizeCurrency('USD'), 'USD');
+    assert.equal(normalizeCurrency('usd'), 'USD');
+    assert.equal(normalizeCurrency('€'), 'EUR');
+    assert.equal(normalizeCurrency('EUR'), 'EUR');
+    assert.equal(normalizeCurrency('GBP'), null);
+    assert.equal(normalizeCurrency('CHF'), null);
+
     assert.equal(convertToTry(100, '₺'), 100);
-    assert.equal(convertToTry(10, '$'), 10 * CURRENCY_RATES_TO_TRY['$']);
-    assert.equal(convertToTry(10, '€'), 10 * CURRENCY_RATES_TO_TRY['€']);
-    assert.equal(convertToTry(50, 'GBP'), 50);
+    assert.equal(convertToTry(100, 'TRY'), 100);
+    assert.equal(convertToTry(100, ''), 100);
+    assert.equal(convertToTry(100, undefined), 100);
+    assert.equal(convertToTry(10, '$'), 10 * CURRENCY_RATES_TO_TRY['USD']);
+    assert.equal(convertToTry(10, 'USD'), 10 * CURRENCY_RATES_TO_TRY['$']);
+    assert.equal(convertToTry(10, '€'), 10 * CURRENCY_RATES_TO_TRY['EUR']);
+    assert.equal(convertToTry(10, 'EUR'), 10 * CURRENCY_RATES_TO_TRY['€']);
+    assert.throws(() => convertToTry(50, 'GBP'), (err: unknown) => {
+      return err instanceof UnsupportedCurrencyError && err.code === 'UNSUPPORTED_CURRENCY';
+    });
+    assert.throws(() => convertToTry(50, 'CHF'), UnsupportedCurrencyError);
   });
 
-  it('parses standard, Turkish decimal, thousands-grouped, and invalid inputs', () => {
+  it('parses Turkish and English formatted numbers without corrupting 1,234.56', () => {
     assert.equal(parseSafeNumber(42.5), 42.5);
     assert.equal(parseSafeNumber('10,5'), 10.5);
+    assert.equal(parseSafeNumber('10.5'), 10.5);
+    assert.equal(parseSafeNumber('0,125'), 0.125);
+    assert.equal(parseSafeNumber('0.125'), 0.125);
     assert.equal(parseSafeNumber('1.250,50'), 1250.5);
     assert.equal(parseSafeNumber('2.500.000,75'), 2500000.75);
+    assert.equal(parseSafeNumber('1,234.56'), 1234.56);
+    assert.equal(parseSafeNumber('1,234,567.89'), 1234567.89);
+    assert.equal(parseSafeNumber('-1,234.56'), -1234.56);
+    assert.equal(parseSafeNumber('1.250.000'), 1250000);
+    assert.equal(parseSafeNumber('1,250,000'), 1250000);
     assert.equal(parseSafeNumber('abc', -1), -1);
+    assert.equal(parseSafeNumber('12abc34', -1), -1);
+    assert.equal(parseSafeNumber('1.25.00', -1), -1);
     assert.equal(parseSafeNumber(Number.NaN, 5), 5);
+  });
+
+  it('flags ambiguous 3-digit single-separator numbers in auto mode and resolves them under explicit locale policy', () => {
+    assert.equal(parseLocalizedNumber('1,234', 'auto').status, 'ambiguous');
+    assert.equal(parseLocalizedNumber('1.234', 'auto').status, 'ambiguous');
+    assert.equal(parseSafeNumber('1,234', -1), -1);
+    assert.equal(parseSafeNumber('1.234', -1), -1);
+
+    assert.deepEqual(parseLocalizedNumber('1,234', 'tr'), { status: 'ok', value: 1.234 });
+    assert.deepEqual(parseLocalizedNumber('1.234', 'tr'), { status: 'ok', value: 1234 });
+    assert.deepEqual(parseLocalizedNumber('1,234', 'en'), { status: 'ok', value: 1234 });
+    assert.deepEqual(parseLocalizedNumber('1.234', 'en'), { status: 'ok', value: 1.234 });
+    assert.equal(parseSafeNumber('1,234', 0, 'en'), 1234);
+    assert.equal(parseSafeNumber('1.234', 0, 'tr'), 1234);
   });
 });
 

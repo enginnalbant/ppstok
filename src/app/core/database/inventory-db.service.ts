@@ -1,47 +1,33 @@
 import { Injectable, computed, signal } from '@angular/core';
 import { BehaviorSubject } from 'rxjs';
+import type { QueryDocumentSnapshot } from 'firebase/firestore';
 import { filterActiveInventoryScope, resolveActiveInventoryScopeId } from '../domain/inventory-scope.utils';
 import type {
-  InventoryCounter,
-  InventoryDomainEvent,
-  InventoryLedgerEntry,
-  InventorySettings,
-  PartCategory,
-  PurchaseQuotationComparison,
-  StockItem,
-  StockLocation,
-  StockReceipt,
-  SupplierPart,
-  Warehouse
+  InventoryCounter, InventoryDomainEvent, InventoryLedgerEntry, InventorySettings,
+  PartCategory, PurchaseQuotationComparison, StockItem, StockLocation, StockReceipt, SupplierPart, Warehouse
 } from '../../models';
 import {
   type AtomicWriteOperation,
+  type InventoryCollectionName,
   batchDeleteChunks,
   commitAtomicOperations,
   deleteDocument,
-  INVENTORY_ENGINE_COLLECTIONS,
+  getCurrentAuthUid,
   saveDocument,
-  subscribeFirestoreCollection,
   testFirestoreConnection
 } from './firestore-helpers';
+import {
+  type CollectionQuerySpec,
+  fetchOwnerCollectionPage,
+  mergeUniqueById,
+  subscribeOwnerCollection
+} from './firestore-pagination.utils';
+import { INVENTORY_QUERY_SPECS, SCOPED_INVENTORY_COLLECTIONS } from './firestore-query-specs.utils';
 import { type ReceiptTransactionContext, runAtomicReceiptTransaction } from './firestore-receipt-tx.utils';
+import { LOCAL_SESSION_UID, subscribeLocalCollection } from './local-fallback-store.utils';
 
 @Injectable({ providedIn: 'root' })
 export class InventoryDbService {
-  private readonly subjects = {
-    partCategories: new BehaviorSubject<PartCategory[]>([]),
-    warehouses: new BehaviorSubject<Warehouse[]>([]),
-    stockLocations: new BehaviorSubject<StockLocation[]>([]),
-    stockItems: new BehaviorSubject<StockItem[]>([]),
-    supplierParts: new BehaviorSubject<SupplierPart[]>([]),
-    purchaseQuotations: new BehaviorSubject<PurchaseQuotationComparison[]>([]),
-    inventoryLedger: new BehaviorSubject<InventoryLedgerEntry[]>([]),
-    inventoryEvents: new BehaviorSubject<InventoryDomainEvent[]>([]),
-    inventorySettings: new BehaviorSubject<InventorySettings[]>([]),
-    stockReceipts: new BehaviorSubject<StockReceipt[]>([]),
-    inventoryCounters: new BehaviorSubject<InventoryCounter[]>([])
-  };
-
   readonly partCategories = signal<PartCategory[]>([]);
   readonly warehouses = signal<Warehouse[]>([]);
   readonly stockLocations = signal<StockLocation[]>([]);
@@ -55,54 +41,124 @@ export class InventoryDbService {
   readonly inventoryCounters = signal<InventoryCounter[]>([]);
   readonly isConnected = signal<boolean>(true);
   readonly lastSyncError = signal<string | null>(null);
+  readonly hasMore = signal<Partial<Record<InventoryCollectionName, boolean>>>({});
+  readonly loadingMore = signal<Partial<Record<InventoryCollectionName, boolean>>>({});
 
-  /** Authoritative active inventory scope ID (idempotent, never unscoped). */
   readonly activeInventoryScopeId = computed(() => resolveActiveInventoryScopeId(this.inventorySettingsList()));
-
-  /** Strictly active-scope operational inventory views (legacy records are never exposed here). */
   readonly stockItems = computed(() => filterActiveInventoryScope(this.rawStockItems(), this.activeInventoryScopeId()));
   readonly inventoryLedger = computed(() => filterActiveInventoryScope(this.rawInventoryLedger(), this.activeInventoryScopeId()));
   readonly inventoryEvents = computed(() => filterActiveInventoryScope(this.rawInventoryEvents(), this.activeInventoryScopeId()));
   readonly stockReceipts = computed(() => filterActiveInventoryScope(this.rawStockReceipts(), this.activeInventoryScopeId()));
 
-  private unsubscribers: (() => void)[] = [];
-  private initialized = false;
+  private activeUid: string | null = null;
+  private operationalLoaded = false;
+  private readonly unsubscribers = new Map<InventoryCollectionName, () => void>();
+  private readonly cursors = new Map<InventoryCollectionName, QueryDocumentSnapshot | null>();
+  private readonly extraPages = new Map<InventoryCollectionName, { id: string }[]>();
 
-  init(): void {
-    if (this.initialized) return;
-    this.initialized = true;
+  private readonly signalMap = {
+    partCategories: this.partCategories,
+    warehouses: this.warehouses,
+    stockLocations: this.stockLocations,
+    stockItems: this.rawStockItems,
+    supplierParts: this.supplierParts,
+    purchaseQuotations: this.purchaseQuotations,
+    inventoryLedger: this.rawInventoryLedger,
+    inventoryEvents: this.rawInventoryEvents,
+    inventorySettings: this.inventorySettingsList,
+    stockReceipts: this.rawStockReceipts,
+    inventoryCounters: this.inventoryCounters
+  } as const;
+
+  init(uid: string): void {
+    if (!uid) return;
+    if (this.activeUid === uid && this.unsubscribers.has('inventorySettings')) return;
+    this.destroy();
+    this.activeUid = uid;
     void testFirestoreConnection().then(ok => this.isConnected.set(ok));
+    this.bindCollection('inventorySettings');
+  }
 
-    const bind = <T>(
-      col: (typeof INVENTORY_ENGINE_COLLECTIONS)[number],
-      subj: BehaviorSubject<T[]>,
-      target: ReturnType<typeof signal<T[]>>
-    ) => {
-      const unsub = subscribeFirestoreCollection<T>(col, subj);
-      const sub = subj.subscribe(items => target.set(items));
-      this.unsubscribers.push(() => {
-        unsub();
-        sub.unsubscribe();
-      });
-    };
+  ensureOperationalLoaded(): void {
+    if (!this.activeUid || this.operationalLoaded) return;
+    this.operationalLoaded = true;
+    const cols: InventoryCollectionName[] = [
+      'partCategories', 'warehouses', 'stockLocations', 'stockItems', 'supplierParts',
+      'purchaseQuotations', 'inventoryLedger', 'inventoryEvents', 'stockReceipts', 'inventoryCounters'
+    ];
+    for (const col of cols) this.bindCollection(col);
+  }
 
-    bind('partCategories', this.subjects.partCategories, this.partCategories);
-    bind('warehouses', this.subjects.warehouses, this.warehouses);
-    bind('stockLocations', this.subjects.stockLocations, this.stockLocations);
-    bind('stockItems', this.subjects.stockItems, this.rawStockItems);
-    bind('supplierParts', this.subjects.supplierParts, this.supplierParts);
-    bind('purchaseQuotations', this.subjects.purchaseQuotations, this.purchaseQuotations);
-    bind('inventoryLedger', this.subjects.inventoryLedger, this.rawInventoryLedger);
-    bind('inventoryEvents', this.subjects.inventoryEvents, this.rawInventoryEvents);
-    bind('inventorySettings', this.subjects.inventorySettings, this.inventorySettingsList);
-    bind('stockReceipts', this.subjects.stockReceipts, this.rawStockReceipts);
-    bind('inventoryCounters', this.subjects.inventoryCounters, this.inventoryCounters);
+  private buildSpec(col: InventoryCollectionName): CollectionQuerySpec {
+    const base = INVENTORY_QUERY_SPECS[col];
+    if (!SCOPED_INVENTORY_COLLECTIONS.has(col)) return base;
+    return { ...base, extraWhere: [{ field: 'inventoryScopeId', value: this.activeInventoryScopeId() }] };
+  }
+
+  private bindCollection(col: InventoryCollectionName): void {
+    const uid = this.activeUid;
+    if (!uid || this.unsubscribers.has(col)) return;
+    const target = this.signalMap[col] as ReturnType<typeof signal<{ id: string }[]>>;
+    if (uid === LOCAL_SESSION_UID) {
+      this.unsubscribers.set(col, subscribeLocalCollection<{ id: string }>(col, items => target.set(items)));
+      return;
+    }
+    const spec = this.buildSpec(col);
+    const liveProxy = new BehaviorSubject<{ id: string }[]>([]);
+    const liveSub = liveProxy.subscribe(firstPage => {
+      const extra = this.extraPages.get(col) ?? [];
+      target.set(extra.length > 0 ? mergeUniqueById(firstPage, extra) : firstPage);
+    });
+    const unsub = subscribeOwnerCollection(
+      col,
+      uid,
+      spec,
+      liveProxy,
+      meta => {
+        if (!this.extraPages.has(col)) {
+          this.cursors.set(col, meta.lastDoc);
+          this.hasMore.update(prev => ({ ...prev, [col]: meta.hasMore }));
+        }
+      },
+      err => { if (err) this.lastSyncError.set(err.message); }
+    );
+    this.unsubscribers.set(col, () => { unsub(); liveSub.unsubscribe(); });
+  }
+
+  async loadMore(col: InventoryCollectionName): Promise<number> {
+    if (!this.activeUid || this.loadingMore()[col] || !this.hasMore()[col]) return 0;
+    const cursor = this.cursors.get(col) ?? null;
+    if (!cursor) return 0;
+    this.loadingMore.update(prev => ({ ...prev, [col]: true }));
+    try {
+      const page = await fetchOwnerCollectionPage<{ id: string }>(col, this.buildSpec(col), cursor);
+      const nextExtra = mergeUniqueById(this.extraPages.get(col) ?? [], page.items);
+      this.extraPages.set(col, nextExtra);
+      this.cursors.set(col, page.lastDoc);
+      this.hasMore.update(prev => ({ ...prev, [col]: page.hasMore }));
+      const target = this.signalMap[col] as ReturnType<typeof signal<{ id: string }[]>>;
+      target.set(mergeUniqueById(target(), page.items));
+      return page.items.length;
+    } finally {
+      this.loadingMore.update(prev => ({ ...prev, [col]: false }));
+    }
   }
 
   destroy(): void {
     this.unsubscribers.forEach(fn => fn());
-    this.unsubscribers = [];
-    this.initialized = false;
+    this.unsubscribers.clear();
+    this.cursors.clear();
+    this.extraPages.clear();
+    this.activeUid = null;
+    this.operationalLoaded = false;
+    this.hasMore.set({});
+    this.loadingMore.set({});
+    for (const sig of Object.values(this.signalMap)) (sig as ReturnType<typeof signal<unknown[]>>).set([]);
+  }
+
+  resolveUserSettingsDocId(): string {
+    const uid = getCurrentAuthUid();
+    return uid ? `${uid}_default` : 'default';
   }
 
   saveCategory(item: PartCategory): Promise<void> { return saveDocument('partCategories', item); }
@@ -120,15 +176,16 @@ export class InventoryDbService {
   deleteQuotation(id: string): Promise<void> { return deleteDocument('purchaseQuotations', id); }
   appendLedger(entry: InventoryLedgerEntry): Promise<void> { return saveDocument('inventoryLedger', entry); }
   appendEvent(event: InventoryDomainEvent): Promise<void> { return saveDocument('inventoryEvents', event); }
-  saveSettings(settings: InventorySettings): Promise<void> { return saveDocument('inventorySettings', settings); }
+  saveSettings(settings: InventorySettings): Promise<void> {
+    return saveDocument('inventorySettings', { ...settings, id: this.resolveUserSettingsDocId() });
+  }
 
   async commitAtomic(ops: AtomicWriteOperation[]): Promise<void> {
     try {
       this.lastSyncError.set(null);
       await commitAtomicOperations(ops);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      this.lastSyncError.set(msg);
+      this.lastSyncError.set(err instanceof Error ? err.message : String(err));
       throw err;
     }
   }
@@ -138,8 +195,7 @@ export class InventoryDbService {
       this.lastSyncError.set(null);
       return await runAtomicReceiptTransaction(ctx);
     } catch (err) {
-      const msg = err instanceof Error ? err.message : String(err);
-      this.lastSyncError.set(msg);
+      this.lastSyncError.set(err instanceof Error ? err.message : String(err));
       throw err;
     }
   }

@@ -4,7 +4,9 @@ import type {
   RagExtractedQuoteRow,
   RagSearchHit
 } from '../../../models';
+import { DEFAULT_RAG_ALLOWED_ROLES, passesRagPolicy, type RagSearchPolicy } from './rag-policy.utils';
 
+export type { RagSearchPolicy };
 export const RAG_EMBEDDING_MODEL = 'elastic/multilingual-e5-small';
 export const RAG_EMBEDDING_DIM = 384;
 
@@ -30,9 +32,7 @@ export function computeDeterministicEmbedding(text: string, dim = RAG_EMBEDDING_
   if (tokens.length === 0) return vec;
   for (const tok of tokens) {
     const h = fnvHash(tok, 2166136261);
-    const idx = h % dim;
-    const sign = (h & 1) === 0 ? 1 : -1;
-    vec[idx] += sign;
+    vec[h % dim] += (h & 1) === 0 ? 1 : -1;
   }
   const norm = Math.sqrt(vec.reduce((sum, v) => sum + v * v, 0)) || 1;
   return vec.map(v => Number((v / norm).toFixed(6)));
@@ -65,14 +65,15 @@ export function parseAndChunkDocument(input: {
   mimeType: string;
   rawText: string;
   uploadedBy?: string;
+  scopeId?: string;
+  allowedRoles?: string[];
+  sourceVersion?: number;
+  expiresAt?: string | null;
+  createdAt?: string;
 }): { document: RagDocumentRecord; chunks: RagDocumentChunk[] } {
   const docId = `doc_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 6)}`;
-  const rawPages = input.rawText
-    .split(/\f|---page---|^sayfa\s*\d+[^\n]*/gim)
-    .map(p => p.trim())
-    .filter(Boolean);
+  const rawPages = input.rawText.split(/\f|---page---|^sayfa\s*\d+[^\n]*/gim).map(p => p.trim()).filter(Boolean);
   const pages = rawPages.length > 0 ? rawPages : [input.rawText.trim() || '(Boş belge içeriği)'];
-
   const extractedRows: RagExtractedQuoteRow[] = [];
   const chunks: RagDocumentChunk[] = [];
   let chunkIndex = 0;
@@ -90,7 +91,6 @@ export function parseAndChunkDocument(input: {
         pageNumber
       });
     }
-
     for (let start = 0; start < pageText.length; start += 520) {
       const piece = pageText.slice(start, start + 520).trim();
       if (!piece) continue;
@@ -110,6 +110,11 @@ export function parseAndChunkDocument(input: {
 
   const document: RagDocumentRecord = {
     id: docId,
+    scopeId: (input.scopeId || 'default').trim() || 'default',
+    allowedRoles: input.allowedRoles ?? [...DEFAULT_RAG_ALLOWED_ROLES],
+    sourceVersion: input.sourceVersion ?? 1,
+    superseded: false,
+    expiresAt: input.expiresAt ?? null,
     fileName: input.fileName,
     mimeType: input.mimeType || 'text/plain',
     fileSha256: quickShaHex(input.rawText),
@@ -120,7 +125,7 @@ export function parseAndChunkDocument(input: {
     embeddingModel: RAG_EMBEDDING_MODEL,
     embeddingDimension: RAG_EMBEDDING_DIM,
     uploadedBy: input.uploadedBy || 'operator',
-    createdAt: new Date().toISOString()
+    createdAt: input.createdAt || new Date().toISOString()
   };
 
   return { document, chunks };
@@ -130,28 +135,24 @@ export function searchRagChunks(
   chunks: readonly RagDocumentChunk[],
   documents: readonly RagDocumentRecord[],
   query: string,
-  topK = 5
+  topK = 5,
+  policy?: RagSearchPolicy
 ): RagSearchHit[] {
   const trimmed = query.trim();
   if (!trimmed || chunks.length === 0) return [];
   const docMap = new Map(documents.map(d => [d.id, d]));
   const qVec = computeDeterministicEmbedding(trimmed);
-
   const scored: RagSearchHit[] = [];
   for (const ch of chunks) {
     const doc = docMap.get(ch.documentId);
-    if (!doc || doc.verificationStatus === 'REJECTED') continue;
-    const score = 0.55 * cosineSim(qVec, ch.vector) + 0.45 * lexicalOverlap(trimmed, ch.text);
+    if (!doc || !passesRagPolicy(doc, policy)) continue;
+    const score = 0.55 * cosineSim(qVec, ch['vector']) + 0.45 * lexicalOverlap(trimmed, ch.text || '');
     if (score > 0.08) {
       scored.push({
-        chunkId: ch.id,
-        documentId: ch.documentId,
-        fileName: ch.fileName,
-        pageNumber: ch.pageNumber,
-        sectionHeading: ch.sectionHeading,
-        score: Number(score.toFixed(4)),
-        excerpt: ch.text.slice(0, 280),
-        verificationStatus: doc.verificationStatus
+        chunkId: ch.id, documentId: ch.documentId, scopeId: doc['scopeId'] || 'default',
+        sourceVersion: doc['sourceVersion'] || 1, fileName: ch['fileName'], pageNumber: ch['pageNumber'],
+        sectionHeading: ch['sectionHeading'], score: Number(score.toFixed(4)),
+        excerpt: (ch.text || '').slice(0, 280), verificationStatus: doc['verificationStatus']
       });
     }
   }

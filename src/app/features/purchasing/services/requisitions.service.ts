@@ -110,7 +110,7 @@ export class RequisitionsService {
   async saveBulkAutoReorderRequisitions(): Promise<void> {
     const selected = this.autoReorderProposedItems().filter(item => item.selected && item.suggestedQty > 0);
     if (selected.length === 0) { alert("Lütfen en az bir adet seçili ve miktarı 0'dan büyük ürün belirtin."); return; }
-    for (const item of selected) await this.store.db.saveTalep(buildAutoReorderRequisition(item, this.ui.todayIsoDate));
+    await this.store.db.saveTalepler(selected.map(item => buildAutoReorderRequisition(item, this.ui.todayIsoDate)));
     alert(`${selected.length} adet yeni satın alma talebi başarıyla oluşturuldu ve sisteme kaydedildi.`);
     this.isAutoReorderModalOpen.set(false);
   }
@@ -160,9 +160,12 @@ export class RequisitionsService {
     }
     const finalBasket = this.reqBasket();
     if (finalBasket.length === 0) { alert('Lütfen en az bir ürün adı doldurun veya listeye ekleyin.'); return; }
-    for (const item of finalBasket) {
-      await this.store.db.saveTalep({ id: 're_' + Math.random().toString(36).substring(2, 9), productName: item.productName!, productCode: item.productCode, quantity: item.quantity!, urgency: (item.urgency || 'Normal') as any, requestor: item.requestor || 'Birim Belirtilmedi', date: item.date || this.ui.todayIsoDate, status: 'Beklemede', notes: item.notes || undefined });
-    }
+    const toCreate: Requisition[] = finalBasket.map(item => ({
+      id: 're_' + Math.random().toString(36).substring(2, 9), productName: item.productName!, productCode: item.productCode,
+      quantity: item.quantity!, urgency: (item.urgency || 'Normal') as any, requestor: item.requestor || 'Birim Belirtilmedi',
+      date: item.date || this.ui.todayIsoDate, status: 'Beklemede', notes: item.notes || undefined
+    }));
+    await this.store.db.saveTalepler(toCreate);
     this.reqBasket.set([]); this.isRequisitionModalOpen.set(false);
     alert(`${finalBasket.length} adet satın alma talebi başarıyla oluşturuldu.`);
   }
@@ -206,13 +209,11 @@ export class RequisitionsService {
   async autoCreateRequisitionsFromCriticalStocks(): Promise<void> {
     const criticals = this.store.stoklar().filter(s => s.isCritical);
     if (criticals.length === 0) { alert('Emniyet stoğu limitinin altında olan herhangi bir ürün bulunamadı.'); return; }
-    let createdCount = 0;
-    for (const s of criticals) {
-      if (!this.store.requisitions().some(r => r.productName.toLowerCase() === s.productName.toLowerCase() && r.status === 'Beklemede')) {
-        await this.store.db.saveTalep(buildQuickCriticalRequisition(s, this.ui.todayIsoDate, 'Envanter Alarmları', 'Depo stok seviyesi emniyet sınırının altına düştüğü için otomatik oluşturuldu.', s.safetyStock > 0 ? s.safetyStock * 2 : 100));
-        createdCount++;
-      }
-    }
-    alert(createdCount > 0 ? `${createdCount} kritik stok ürünü için otomatik satın alma talebi başarıyla oluşturuldu.` : 'Kritik seviyedeki tüm ürünler için zaten aktif açık talepler mevcuttur.');
+    const existingNames = new Set(this.store.requisitions().filter(r => r.status === 'Beklemede').map(r => r.productName.toLowerCase()));
+    const toCreate = criticals
+      .filter(s => !existingNames.has(s.productName.toLowerCase()))
+      .map(s => buildQuickCriticalRequisition(s, this.ui.todayIsoDate, 'Envanter Alarmları', 'Depo stok seviyesi emniyet sınırının altına düştüğü için otomatik oluşturuldu.', s.safetyStock > 0 ? s.safetyStock * 2 : 100));
+    if (toCreate.length > 0) await this.store.db.saveTalepler(toCreate);
+    alert(toCreate.length > 0 ? `${toCreate.length} kritik stok ürünü için otomatik satın alma talebi başarıyla oluşturuldu.` : 'Kritik seviyedeki tüm ürünler için zaten aktif açık talepler mevcuttur.');
   }
 }

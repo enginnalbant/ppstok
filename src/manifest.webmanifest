@@ -1,26 +1,21 @@
 {
-  "name": "PPSTOK — Aurolis Envanter ve Stok Takip",
+  "name": "Sipariş Takip Uygulaması",
   "short_name": "PPSTOK",
-  "description": "Güvenli envanter, depo, barkod/AISRP tarama ve sipariş takip uygulaması.",
+  "description": "Gelişmiş Stok, Cari, Sipariş takibi, sevkiyat kontrol paneli, analiz ve raporlama uygulaması.",
   "start_url": "/",
-  "scope": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
-  "theme_color": "#0f172a",
   "background_color": "#f8fafc",
-  "lang": "tr",
+  "theme_color": "#0f172a",
   "icons": [
     {
       "src": "/assets/icons/icon-192.svg",
       "sizes": "192x192",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/svg+xml"
     },
     {
       "src": "/assets/icons/icon-512.svg",
       "sizes": "512x512",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "type": "image/svg+xml"
     }
   ]
 }

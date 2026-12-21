@@ -10,16 +10,16 @@
 - **Files (1):** `src/app/core/charts/dashboard-charts.utils.ts`
 
 ## `core/database`
-- **Files (7):** `src/app/core/database/db-audit.utils.ts`, `src/app/core/database/db.service.ts`, `src/app/core/database/firebase.config.ts`, `src/app/core/database/firestore-helpers.ts`, `src/app/core/database/firestore-receipt-tx.utils.ts`, `src/app/core/database/inventory-db.service.ts`, `src/app/core/database/local-migration.utils.ts`
+- **Files (13):** `src/app/core/database/auth.service.ts`, `src/app/core/database/db-audit.utils.ts`, `src/app/core/database/db.service.ts`, `src/app/core/database/firebase.config.ts`, `src/app/core/database/firestore-helpers.ts`, `src/app/core/database/firestore-pagination.utils.ts`, `src/app/core/database/firestore-query-specs.utils.ts`, `src/app/core/database/firestore-receipt-tx.utils.ts`, `src/app/core/database/inventory-db.service.ts`, `src/app/core/database/local-fallback-store.utils.ts`, `src/app/core/database/local-migration.utils.ts`, `src/app/core/database/session-cleanup.utils.ts` (+1 more)
 
 ## `core/domain`
-- **Files (29):** `src/app/core/domain/currency.utils.ts`, `src/app/core/domain/data-quality.utils.ts`, `src/app/core/domain/index.ts`, `src/app/core/domain/inventory-reconciliation.utils.ts`, `src/app/core/domain/inventory-scope.utils.ts`, `src/app/core/domain/inventory-stats.utils.ts`, `src/app/core/domain/order-math.utils.ts`, `src/app/core/domain/order-status.utils.ts`, `src/app/core/domain/order-summary.utils.ts`, `src/app/core/domain/product-intelligence/index.ts`, `src/app/core/domain/product-intelligence/pi-classification.ts`, `src/app/core/domain/product-intelligence/pi-discovery-graph.ts` (+17 more)
+- **Files (50):** `src/app/core/domain/access-control.utils.ts`, `src/app/core/domain/csv-import-review.utils.ts`, `src/app/core/domain/currency.utils.ts`, `src/app/core/domain/data-quality.utils.ts`, `src/app/core/domain/domain-errors.utils.ts`, `src/app/core/domain/financial-document.utils.ts`, `src/app/core/domain/index.ts`, `src/app/core/domain/inventory-reconciliation.utils.ts`, `src/app/core/domain/inventory-scope.utils.ts`, `src/app/core/domain/inventory-stats.utils.ts`, `src/app/core/domain/order-math.utils.ts`, `src/app/core/domain/order-status.utils.ts` (+38 more)
 
 ## `core/import-export`
 - **Files (6):** `src/app/core/import-export/bulk-import-helpers.utils.ts`, `src/app/core/import-export/bulk-import.utils.ts`, `src/app/core/import-export/csv-shipment-parser.utils.ts`, `src/app/core/import-export/stock-wizard-analyzer.utils.ts`, `src/app/core/import-export/stock-wizard-xlsx.utils.ts`, `src/app/core/import-export/turkish-text.utils.ts`
 
 ## `core/outbox`
-- **Files (4):** `src/app/core/outbox/outbox-db.service.ts`, `src/app/core/outbox/outbox-event.builder.spec.ts`, `src/app/core/outbox/outbox-event.builder.ts`, `src/app/core/outbox/phase1-3-contracts.spec.ts`
+- **Files (6):** `src/app/core/outbox/outbox-bridge-d1.spec.ts`, `src/app/core/outbox/outbox-bridge-envelope.utils.ts`, `src/app/core/outbox/outbox-db.service.ts`, `src/app/core/outbox/outbox-event.builder.spec.ts`, `src/app/core/outbox/outbox-event.builder.ts`, `src/app/core/outbox/phase1-3-contracts.spec.ts`
 
 ## `core/pdf`
 - **Files (13):** `src/app/core/pdf/fason-pdf.utils.ts`, `src/app/core/pdf/order-detail-pdf-builders.utils.ts`, `src/app/core/pdf/order-detail-pdf.utils.ts`, `src/app/core/pdf/pdf-font.utils.ts`, `src/app/core/pdf/pending-orders-pdf-rows.utils.ts`, `src/app/core/pdf/pending-orders-pdf.utils.ts`, `src/app/core/pdf/planning-form-pdf-sections.utils.ts`, `src/app/core/pdf/planning-form-pdf.utils.ts`, `src/app/core/pdf/planning-matrix-pdf-rows.utils.ts`, `src/app/core/pdf/planning-matrix-pdf.utils.ts`, `src/app/core/pdf/stock-entry-report-pdf.utils.ts`, `src/app/core/pdf/stock-pdf.utils.ts` (+1 more)

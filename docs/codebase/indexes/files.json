@@ -2,61 +2,33 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-16T08:46:35.861Z",
-    "git_commit": "33ae85a",
+    "generated_at": "2026-12-18T12:48:58.082Z",
+    "git_commit": "unknown",
     "mode": "incremental",
-    "duration_ms": 399,
-    "cache_hits": 938,
-    "reparsed_files": 13,
+    "duration_ms": 328,
+    "cache_hits": 973,
+    "reparsed_files": 8,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1182,
-    "total_indexed": 951,
-    "total_excluded": 170,
-    "total_unindexed": 66,
+    "total_discovered": 1072,
+    "total_indexed": 981,
+    "total_excluded": 24,
+    "total_unindexed": 69,
     "by_language": {
-      "markdown": 29,
-      "json": 11,
+      "markdown": 40,
       "yaml": 2,
+      "json": 13,
       "toml": 9,
+      "javascript": 19,
       "firestore-rules": 1,
       "rust": 58,
-      "javascript": 16,
       "css": 2,
-      "html": 241,
-      "typescript": 582
+      "html": 230,
+      "typescript": 607
     }
   },
   "files": [
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/implementation_plan.md",
-      "name": "implementation_plan.md",
-      "directory": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1",
-      "language": "markdown",
-      "module": "root-config",
-      "layer": "config",
-      "lines": 228,
-      "size_bytes": 32644,
-      "hash": "49ed43e4b374dc0f",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/implementation_plan.md.metadata.json",
-      "name": "implementation_plan.md.metadata.json",
-      "directory": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1",
-      "language": "json",
-      "module": "root-config",
-      "layer": "config",
-      "lines": 6,
-      "size_bytes": 549,
-      "hash": "7d47596b87767fc5",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
     {
       "path": ".github/copilot-instructions.md",
       "name": "copilot-instructions.md",
@@ -78,9 +50,9 @@
       "language": "yaml",
       "module": "ci-cd",
       "layer": "infrastructure",
-      "lines": 44,
-      "size_bytes": 1051,
-      "hash": "2f6071da576bb1cf",
+      "lines": 58,
+      "size_bytes": 1578,
+      "hash": "f5ddf8981cbb9226",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -176,9 +148,9 @@
       "language": "json",
       "module": "root-config",
       "layer": "config",
-      "lines": 85,
-      "size_bytes": 2300,
-      "hash": "f9ae18123845cf77",
+      "lines": 103,
+      "size_bytes": 2737,
+      "hash": "f5d0b801f47dde4d",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -218,9 +190,79 @@
       "language": "yaml",
       "module": "root-config",
       "layer": "config",
-      "lines": 139,
-      "size_bytes": 4893,
-      "hash": "eab17b7abe51d398",
+      "lines": 141,
+      "size_bytes": 5127,
+      "hash": "9a48964e0bbac09f",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/adr/0001-data-ownership-and-outbox-bridge.md",
+      "name": "0001-data-ownership-and-outbox-bridge.md",
+      "directory": "docs/adr",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 16,
+      "size_bytes": 2515,
+      "hash": "58a00cfbd8426b0f",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/adr/0002-atomic-stock-commands-and-reconciliation.md",
+      "name": "0002-atomic-stock-commands-and-reconciliation.md",
+      "directory": "docs/adr",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 19,
+      "size_bytes": 2125,
+      "hash": "c91ec9694ccea97e",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/adr/0003-financial-finalization-and-fx-lock.md",
+      "name": "0003-financial-finalization-and-fx-lock.md",
+      "directory": "docs/adr",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 15,
+      "size_bytes": 1791,
+      "hash": "b960455ecb3a552e",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/adr/0004-rbac-environment-isolation-and-persistent-ai-gateway.md",
+      "name": "0004-rbac-environment-isolation-and-persistent-ai-gateway.md",
+      "directory": "docs/adr",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 16,
+      "size_bytes": 2079,
+      "hash": "8c228a76a5e6ca4a",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/adr/README.md",
+      "name": "README.md",
+      "directory": "docs/adr",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 16,
+      "size_bytes": 1721,
+      "hash": "bb81e59d2fe4178a",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -232,9 +274,9 @@
       "language": "markdown",
       "module": "docs",
       "layer": "config",
-      "lines": 73,
-      "size_bytes": 6634,
-      "hash": "bc62cf7b9a5a2afa",
+      "lines": 88,
+      "size_bytes": 10880,
+      "hash": "ea5814a7c2191756",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -291,6 +333,34 @@
       "lines": 271,
       "size_bytes": 30220,
       "hash": "6b54efea93af64e1",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/domain/FINANCIAL_DOCUMENTS_AND_CURRENCY.md",
+      "name": "FINANCIAL_DOCUMENTS_AND_CURRENCY.md",
+      "directory": "docs/domain",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "business-logic",
+      "lines": 25,
+      "size_bytes": 2151,
+      "hash": "51dfb94935bab25c",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/domain/STOCK_LIFECYCLE_AND_RECONCILIATION.md",
+      "name": "STOCK_LIFECYCLE_AND_RECONCILIATION.md",
+      "directory": "docs/domain",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "business-logic",
+      "lines": 37,
+      "size_bytes": 2873,
+      "hash": "22b3755166472dd9",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -464,17 +534,129 @@
       "dependencies": []
     },
     {
+      "path": "docs/runbooks/BACKUP_RESTORE_AND_RECONCILIATION_DRILL.md",
+      "name": "BACKUP_RESTORE_AND_RECONCILIATION_DRILL.md",
+      "directory": "docs/runbooks",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 38,
+      "size_bytes": 2205,
+      "hash": "6e585c9c97dc3822",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/runbooks/OUTBOX_DLQ_AND_GRAPH_RECOVERY.md",
+      "name": "OUTBOX_DLQ_AND_GRAPH_RECOVERY.md",
+      "directory": "docs/runbooks",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 53,
+      "size_bytes": 2446,
+      "hash": "16b08e422d329f67",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/runbooks/README.md",
+      "name": "README.md",
+      "directory": "docs/runbooks",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 12,
+      "size_bytes": 1080,
+      "hash": "5a3d78fb3510bf49",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/runbooks/STAGING_SMOKE_AND_ROLLBACK.md",
+      "name": "STAGING_SMOKE_AND_ROLLBACK.md",
+      "directory": "docs/runbooks",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 42,
+      "size_bytes": 2723,
+      "hash": "46d5f1f298517fd4",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "drizzle/meta/_journal.json",
+      "name": "_journal.json",
+      "directory": "drizzle/meta",
+      "language": "json",
+      "module": "root-config",
+      "layer": "config",
+      "lines": 1,
+      "size_bytes": 51,
+      "hash": "b52519952bdce9df",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "eslint.config.mjs",
+      "name": "eslint.config.mjs",
+      "directory": ".",
+      "language": "javascript",
+      "module": "root-config",
+      "layer": "config",
+      "lines": 7,
+      "size_bytes": 214,
+      "hash": "a5520f4480074367",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
       "path": "firebase-blueprint.json",
       "name": "firebase-blueprint.json",
       "directory": ".",
       "language": "json",
       "module": "root-config",
       "layer": "config",
-      "lines": 554,
-      "size_bytes": 23777,
-      "hash": "6e6d74cb1c98b546",
+      "lines": 699,
+      "size_bytes": 35273,
+      "hash": "a376b9b2c2dc02e5",
       "exports": [],
-      "symbol_count": 22,
+      "symbol_count": 34,
+      "dependencies": []
+    },
+    {
+      "path": "firebase.json",
+      "name": "firebase.json",
+      "directory": ".",
+      "language": "json",
+      "module": "root-config",
+      "layer": "config",
+      "lines": 7,
+      "size_bytes": 97,
+      "hash": "e817f89d2f9776ba",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "firestore.indexes.json",
+      "name": "firestore.indexes.json",
+      "directory": ".",
+      "language": "json",
+      "module": "root-config",
+      "layer": "config",
+      "lines": 167,
+      "size_bytes": 5012,
+      "hash": "77d6b6d27061eb18",
+      "exports": [],
+      "symbol_count": 0,
       "dependencies": []
     },
     {
@@ -484,9 +666,9 @@
       "language": "firestore-rules",
       "module": "root-config",
       "layer": "config",
-      "lines": 426,
-      "size_bytes": 18748,
-      "hash": "55deff395927a64b",
+      "lines": 803,
+      "size_bytes": 35692,
+      "hash": "460cc399898f2181",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -526,9 +708,9 @@
       "language": "json",
       "module": "root-config",
       "layer": "config",
-      "lines": 57,
-      "size_bytes": 2332,
-      "hash": "f186555a124f1cca",
+      "lines": 72,
+      "size_bytes": 3318,
+      "hash": "a9bdb8dcfd050c62",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -540,9 +722,9 @@
       "language": "markdown",
       "module": "root-config",
       "layer": "config",
-      "lines": 2,
-      "size_bytes": 1,
-      "hash": "01ba4719c80b6fe9",
+      "lines": 116,
+      "size_bytes": 6313,
+      "hash": "07e1f248784831bd",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -1457,16 +1639,20 @@
       "language": "rust",
       "module": "rust/siparis-domain",
       "layer": "rust-domain",
-      "lines": 57,
-      "size_bytes": 1527,
-      "hash": "e80de7b95d37c12f",
+      "lines": 142,
+      "size_bytes": 4692,
+      "hash": "77490500091445cc",
       "exports": [
         "USD_TO_TRY",
         "EUR_TO_TRY",
+        "LOCALE_AUTO",
+        "LOCALE_TR",
+        "LOCALE_EN",
         "convert_to_try",
+        "parse_localized_number",
         "parse_safe_number"
       ],
-      "symbol_count": 4,
+      "symbol_count": 10,
       "dependencies": []
     },
     {
@@ -1621,9 +1807,9 @@
       "language": "rust",
       "module": "rust/siparis-domain",
       "layer": "test",
-      "lines": 92,
-      "size_bytes": 3871,
-      "hash": "7c12cecaee60fc2b",
+      "lines": 106,
+      "size_bytes": 4605,
+      "hash": "10f5b6f64211b765",
       "exports": [],
       "symbol_count": 5,
       "dependencies": []
@@ -1915,11 +2101,11 @@
       "language": "javascript",
       "module": "tooling",
       "layer": "infrastructure",
-      "lines": 205,
-      "size_bytes": 6892,
-      "hash": "edcb66f4746363e1",
+      "lines": 248,
+      "size_bytes": 8594,
+      "hash": "8e05fe3fdb26b442",
       "exports": [],
-      "symbol_count": 7,
+      "symbol_count": 8,
       "dependencies": []
     },
     {
@@ -2093,6 +2279,20 @@
       "dependencies": []
     },
     {
+      "path": "scripts/run-tests-ci.mjs",
+      "name": "run-tests-ci.mjs",
+      "directory": "scripts",
+      "language": "javascript",
+      "module": "tooling",
+      "layer": "infrastructure",
+      "lines": 60,
+      "size_bytes": 2081,
+      "hash": "f7c9576829c0518f",
+      "exports": [],
+      "symbol_count": 1,
+      "dependencies": []
+    },
+    {
       "path": "scripts/ts-resolve-hook.mjs",
       "name": "ts-resolve-hook.mjs",
       "directory": "scripts",
@@ -2102,6 +2302,34 @@
       "lines": 25,
       "size_bytes": 964,
       "hash": "d6153aab3fb626bd",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "scripts/verify-wasm-smoke.mjs",
+      "name": "verify-wasm-smoke.mjs",
+      "directory": "scripts",
+      "language": "javascript",
+      "module": "tooling",
+      "layer": "infrastructure",
+      "lines": 66,
+      "size_bytes": 2229,
+      "hash": "037feabfc5e1ab04",
+      "exports": [],
+      "symbol_count": 1,
+      "dependencies": []
+    },
+    {
+      "path": "security_spec.md",
+      "name": "security_spec.md",
+      "directory": ".",
+      "language": "markdown",
+      "module": "root-config",
+      "layer": "config",
+      "lines": 26,
+      "size_bytes": 3316,
+      "hash": "40a9d4518c6fadc2",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -2127,9 +2355,9 @@
       "language": "html",
       "module": "app-root",
       "layer": "ui-component",
-      "lines": 153,
-      "size_bytes": 4310,
-      "hash": "4e3ce766af7e85eb",
+      "lines": 174,
+      "size_bytes": 5737,
+      "hash": "6f99db19e1ffc44b",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -2141,14 +2369,15 @@
       "language": "typescript",
       "module": "app-root",
       "layer": "ui-component",
-      "lines": 99,
-      "size_bytes": 4353,
-      "hash": "58243fd4327144aa",
+      "lines": 112,
+      "size_bytes": 4848,
+      "hash": "38222e80da196904",
       "exports": [
         "App"
       ],
       "symbol_count": 8,
       "dependencies": [
+        "src/app/core/database/auth.service.ts",
         "src/app/core/state/app-store.service.ts",
         "src/app/core/state/app-ui.service.ts",
         "src/app/features/cari/cari.barrel.ts",
@@ -3036,8 +3265,8 @@
       "module": "core/aisrp",
       "layer": "utility",
       "lines": 132,
-      "size_bytes": 4537,
-      "hash": "1f683899a267895b",
+      "size_bytes": 4573,
+      "hash": "070ed435d7b51aca",
       "exports": [
         "classifyQrPayload"
       ],
@@ -3933,6 +4162,28 @@
       "dependencies": []
     },
     {
+      "path": "src/app/core/database/auth.service.ts",
+      "name": "auth.service.ts",
+      "directory": "src/app/core/database",
+      "language": "typescript",
+      "module": "core/database",
+      "layer": "database",
+      "lines": 157,
+      "size_bytes": 5446,
+      "hash": "237cb07dc11a246a",
+      "exports": [
+        "AuthService"
+      ],
+      "symbol_count": 22,
+      "dependencies": [
+        "src/app/core/domain/access-control.utils.ts",
+        "src/app/core/database/firebase.config.ts",
+        "src/app/core/database/firestore-helpers.ts",
+        "src/app/core/database/local-fallback-store.utils.ts",
+        "src/app/core/database/session-cleanup.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/core/database/db-audit.utils.ts",
       "name": "db-audit.utils.ts",
       "directory": "src/app/core/database",
@@ -3962,16 +4213,19 @@
       "language": "typescript",
       "module": "core/database",
       "layer": "database",
-      "lines": 181,
-      "size_bytes": 9099,
-      "hash": "8ebc719d3698aec1",
+      "lines": 202,
+      "size_bytes": 12359,
+      "hash": "ae02e9c03cd55ea8",
       "exports": [
         "Db"
       ],
-      "symbol_count": 75,
+      "symbol_count": 84,
       "dependencies": [
         "src/app/models/index.ts",
-        "src/app/core/database/firestore-helpers.ts"
+        "src/app/core/database/firestore-helpers.ts",
+        "src/app/core/database/firestore-pagination.utils.ts",
+        "src/app/core/database/firestore-query-specs.utils.ts",
+        "src/app/core/database/local-fallback-store.utils.ts"
       ]
     },
     {
@@ -3981,15 +4235,17 @@
       "language": "typescript",
       "module": "core/database",
       "layer": "database",
-      "lines": 16,
-      "size_bytes": 724,
-      "hash": "7dc32681c7143288",
+      "lines": 12,
+      "size_bytes": 588,
+      "hash": "9017fc778dfe18d6",
       "exports": [
         "FIREBASE_CONFIG",
         "firebaseApp",
-        "firestore"
+        "firestore",
+        "firebaseAuth",
+        "googleAuthProvider"
       ],
-      "symbol_count": 3,
+      "symbol_count": 5,
       "dependencies": []
     },
     {
@@ -3999,9 +4255,9 @@
       "language": "typescript",
       "module": "core/database",
       "layer": "database",
-      "lines": 197,
-      "size_bytes": 6120,
-      "hash": "f08ffc13db56aba0",
+      "lines": 201,
+      "size_bytes": 8069,
+      "hash": "4c83a760cbf08d73",
       "exports": [
         "ALL_COLLECTIONS",
         "INVENTORY_ENGINE_COLLECTIONS",
@@ -4010,10 +4266,12 @@
         "OutboxCollectionName",
         "AnyCollectionName",
         "FirestoreErrorInfo",
+        "getCurrentAuthUid",
+        "requireAuthUid",
         "handleFirestoreError",
         "testFirestoreConnection",
         "cleanUndefined",
-        "subscribeFirestoreCollection",
+        "stampOwner",
         "saveDocument",
         "deleteDocument",
         "AtomicWriteOperation",
@@ -4022,9 +4280,59 @@
         "batchDeleteChunks",
         "clearFirestoreCollection"
       ],
-      "symbol_count": 18,
+      "symbol_count": 20,
       "dependencies": [
-        "src/app/core/database/firebase.config.ts"
+        "src/app/core/database/firebase.config.ts",
+        "src/app/core/database/local-fallback-store.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/database/firestore-pagination.utils.ts",
+      "name": "firestore-pagination.utils.ts",
+      "directory": "src/app/core/database",
+      "language": "typescript",
+      "module": "core/database",
+      "layer": "database",
+      "lines": 118,
+      "size_bytes": 3717,
+      "hash": "12bd67b227c48632",
+      "exports": [
+        "CollectionQuerySpec",
+        "PaginatedSliceState",
+        "buildOwnerScopedConstraints",
+        "subscribeOwnerCollection",
+        "fetchOwnerCollectionPage",
+        "mergeUniqueById"
+      ],
+      "symbol_count": 6,
+      "dependencies": [
+        "src/app/core/database/firebase.config.ts",
+        "src/app/core/database/firestore-helpers.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/database/firestore-query-specs.utils.ts",
+      "name": "firestore-query-specs.utils.ts",
+      "directory": "src/app/core/database",
+      "language": "typescript",
+      "module": "core/database",
+      "layer": "database",
+      "lines": 101,
+      "size_bytes": 4339,
+      "hash": "c542c17e3cd8abf8",
+      "exports": [
+        "CollectionGroupId",
+        "CORE_COLLECTIONS",
+        "GROUP_COLLECTIONS",
+        "COLLECTION_QUERY_SPECS",
+        "INVENTORY_QUERY_SPECS",
+        "SCOPED_INVENTORY_COLLECTIONS",
+        "resolveGroupsForTab"
+      ],
+      "symbol_count": 7,
+      "dependencies": [
+        "src/app/core/database/firestore-helpers.ts",
+        "src/app/core/database/firestore-pagination.utils.ts"
       ]
     },
     {
@@ -4034,18 +4342,22 @@
       "language": "typescript",
       "module": "core/database",
       "layer": "database",
-      "lines": 78,
-      "size_bytes": 2882,
-      "hash": "1bf4d3c83d29bdcd",
+      "lines": 157,
+      "size_bytes": 7602,
+      "hash": "6fd182167fed1d64",
       "exports": [
         "ReceiptTransactionContext",
-        "runAtomicReceiptTransaction"
+        "DomainCommandTxContext",
+        "runAtomicReceiptTransaction",
+        "runAtomicDomainCommandTx"
       ],
-      "symbol_count": 2,
+      "symbol_count": 4,
       "dependencies": [
         "src/app/models/index.ts",
+        "src/app/core/domain/stock-receipt-command.types.ts",
         "src/app/core/database/firebase.config.ts",
-        "src/app/core/database/firestore-helpers.ts"
+        "src/app/core/database/firestore-helpers.ts",
+        "src/app/core/database/local-fallback-store.utils.ts"
       ]
     },
     {
@@ -4055,19 +4367,46 @@
       "language": "typescript",
       "module": "core/database",
       "layer": "database",
-      "lines": 147,
-      "size_bytes": 7082,
-      "hash": "8155ae9ff6390f2a",
+      "lines": 203,
+      "size_bytes": 9532,
+      "hash": "ebf4e12913d6a4f6",
       "exports": [
         "InventoryDbService"
       ],
-      "symbol_count": 39,
+      "symbol_count": 46,
       "dependencies": [
         "src/app/core/domain/inventory-scope.utils.ts",
         "src/app/models/index.ts",
         "src/app/core/database/firestore-helpers.ts",
-        "src/app/core/database/firestore-receipt-tx.utils.ts"
+        "src/app/core/database/firestore-pagination.utils.ts",
+        "src/app/core/database/firestore-query-specs.utils.ts",
+        "src/app/core/database/firestore-receipt-tx.utils.ts",
+        "src/app/core/database/local-fallback-store.utils.ts"
       ]
+    },
+    {
+      "path": "src/app/core/database/local-fallback-store.utils.ts",
+      "name": "local-fallback-store.utils.ts",
+      "directory": "src/app/core/database",
+      "language": "typescript",
+      "module": "core/database",
+      "layer": "database",
+      "lines": 125,
+      "size_bytes": 3672,
+      "hash": "3b279e8f5856ba5a",
+      "exports": [
+        "LocalAtomicWriteOp",
+        "LOCAL_SESSION_UID",
+        "readLocalCollection",
+        "subscribeLocalCollection",
+        "upsertLocalDocuments",
+        "deleteLocalDocuments",
+        "clearLocalCollection",
+        "clearAllLocalCollections",
+        "commitLocalAtomicOperations"
+      ],
+      "symbol_count": 12,
+      "dependencies": []
     },
     {
       "path": "src/app/core/database/local-migration.utils.ts",
@@ -4076,9 +4415,9 @@
       "language": "typescript",
       "module": "core/database",
       "layer": "database",
-      "lines": 108,
-      "size_bytes": 3926,
-      "hash": "be4a782a912721ce",
+      "lines": 100,
+      "size_bytes": 3859,
+      "hash": "128960c4a318d1ca",
       "exports": [
         "BackupPayload",
         "migrateLocalDataToFirestore",
@@ -4087,8 +4426,115 @@
       ],
       "symbol_count": 4,
       "dependencies": [
+        "src/app/core/database/firestore-helpers.ts",
         "src/app/core/database/db.service.ts",
         "src/app/models/index.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/database/session-cleanup.utils.ts",
+      "name": "session-cleanup.utils.ts",
+      "directory": "src/app/core/database",
+      "language": "typescript",
+      "module": "core/database",
+      "layer": "database",
+      "lines": 59,
+      "size_bytes": 1607,
+      "hash": "fe88dea931f2aef6",
+      "exports": [
+        "StorageLike",
+        "purgeSensitiveBrowserState"
+      ],
+      "symbol_count": 3,
+      "dependencies": [
+        "src/app/core/database/local-fallback-store.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/database/stock-receipt-command.service.ts",
+      "name": "stock-receipt-command.service.ts",
+      "directory": "src/app/core/database",
+      "language": "typescript",
+      "module": "core/database",
+      "layer": "database",
+      "lines": 160,
+      "size_bytes": 7849,
+      "hash": "1fb283ba31c32e00",
+      "exports": [
+        "ExecuteReceiveStockRequest",
+        "ExecuteReverseReceiptRequest",
+        "ExecuteStockLifecycleRequest",
+        "StockReceiptCommandService"
+      ],
+      "symbol_count": 8,
+      "dependencies": [
+        "src/app/core/domain/access-control.utils.ts",
+        "src/app/core/domain/receive-stock.command.ts",
+        "src/app/core/domain/reverse-stock-receipt.command.ts",
+        "src/app/core/domain/stock-lifecycle.command.ts",
+        "src/app/core/domain/stock-lifecycle-command.types.ts",
+        "src/app/core/domain/stock-receipt-command.types.ts",
+        "src/app/core/database/auth.service.ts",
+        "src/app/core/database/firestore-helpers.ts",
+        "src/app/core/database/firestore-receipt-tx.utils.ts",
+        "src/app/core/database/inventory-db.service.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/access-control.utils.ts",
+      "name": "access-control.utils.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 149,
+      "size_bytes": 5451,
+      "hash": "f50030121df5cdce",
+      "exports": [
+        "RuntimeEnvironment",
+        "AppRole",
+        "AppPermissionAction",
+        "AccessContext",
+        "AccessDecision",
+        "ROLE_PERMISSION_MATRIX",
+        "resolveRuntimeEnvironment",
+        "shouldRequireLogin",
+        "evaluateAccess",
+        "assertAccess",
+        "deriveVerifiedActor",
+        "sanitizeAuditPayload"
+      ],
+      "symbol_count": 12,
+      "dependencies": [
+        "src/app/core/domain/domain-errors.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/csv-import-review.utils.ts",
+      "name": "csv-import-review.utils.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 203,
+      "size_bytes": 7619,
+      "hash": "92dac9c90587449c",
+      "exports": [
+        "ImportCellStatus",
+        "ImportRowDecision",
+        "ImportReviewResolutionAction",
+        "ImportFieldIssue",
+        "NumericFieldEvaluation",
+        "CsvImportReviewRow",
+        "CsvImportPreviewResult",
+        "ReviewedStockCsvRow",
+        "evaluateNumericImportField",
+        "previewStockCsvImport",
+        "resolveReviewedStockImport"
+      ],
+      "symbol_count": 11,
+      "dependencies": [
+        "src/app/core/domain/currency.utils.ts"
       ]
     },
     {
@@ -4098,15 +4544,22 @@
       "language": "typescript",
       "module": "core/domain",
       "layer": "business-logic",
-      "lines": 42,
-      "size_bytes": 1259,
-      "hash": "6fd8f9453607a8eb",
+      "lines": 172,
+      "size_bytes": 6483,
+      "hash": "315bcf184461eb75",
       "exports": [
+        "NormalizedCurrency",
+        "NumberLocalePolicy",
+        "NumberParseStatus",
+        "LocalizedNumberParseResult",
+        "UnsupportedCurrencyError",
         "CURRENCY_RATES_TO_TRY",
+        "normalizeCurrency",
         "convertToTry",
+        "parseLocalizedNumber",
         "parseSafeNumber"
       ],
-      "symbol_count": 4,
+      "symbol_count": 14,
       "dependencies": [
         "src/app/core/wasm/wasm-engine.ts"
       ]
@@ -4133,22 +4586,87 @@
       ]
     },
     {
+      "path": "src/app/core/domain/domain-errors.utils.ts",
+      "name": "domain-errors.utils.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 86,
+      "size_bytes": 3080,
+      "hash": "3a57556e9dc1faf4",
+      "exports": [
+        "DOMAIN_ERROR_CODES",
+        "DomainErrorCode",
+        "DEFAULT_DOMAIN_ERROR_MESSAGES",
+        "DomainError",
+        "createDomainError",
+        "isDomainError",
+        "isDomainErrorCode",
+        "toDomainError"
+      ],
+      "symbol_count": 8,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/core/domain/financial-document.utils.ts",
+      "name": "financial-document.utils.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 191,
+      "size_bytes": 8286,
+      "hash": "4d60a38569a7aaac",
+      "exports": [
+        "LineFinancialBreakdown",
+        "FinancialTotals",
+        "ResolvedExchangeRate",
+        "OrderFinancialSummary",
+        "OrderFinancialExportRow",
+        "roundKurus",
+        "computeLineFinancials",
+        "isOrderFinalized",
+        "resolveOrderFxRate",
+        "computeOrderFinancialSummary",
+        "finalizeOrderFinancials",
+        "buildOrderFinancialExportRow"
+      ],
+      "symbol_count": 15,
+      "dependencies": [
+        "src/app/models/order.models.ts",
+        "src/app/core/domain/currency.utils.ts",
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/order-math.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/core/domain/index.ts",
       "name": "index.ts",
       "directory": "src/app/core/domain",
       "language": "typescript",
       "module": "core/domain",
       "layer": "business-logic",
-      "lines": 6,
-      "size_bytes": 185,
-      "hash": "a918cc2cfb2ebe67",
+      "lines": 16,
+      "size_bytes": 630,
+      "hash": "a226e95d9bb88ffe",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
+        "src/app/core/domain/access-control.utils.ts",
+        "src/app/core/domain/csv-import-review.utils.ts",
         "src/app/core/domain/currency.utils.ts",
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/financial-document.utils.ts",
+        "src/app/core/domain/inventory-reconciliation.utils.ts",
         "src/app/core/domain/order-math.utils.ts",
         "src/app/core/domain/order-status.utils.ts",
+        "src/app/core/domain/receive-stock.command.ts",
+        "src/app/core/domain/reverse-stock-receipt.command.ts",
         "src/app/core/domain/stock-analytics.utils.ts",
+        "src/app/core/domain/stock-lifecycle-command.types.ts",
+        "src/app/core/domain/stock-lifecycle.command.ts",
+        "src/app/core/domain/stock-receipt-command.types.ts",
         "src/app/core/domain/vendor-kpi.utils.ts"
       ]
     },
@@ -4159,16 +4677,18 @@
       "language": "typescript",
       "module": "core/domain",
       "layer": "business-logic",
-      "lines": 81,
-      "size_bytes": 3244,
-      "hash": "6c972a7a3acc6e17",
+      "lines": 143,
+      "size_bytes": 6384,
+      "hash": "a2053d7c374fe348",
       "exports": [
         "ReconciliationStatus",
         "ReconciliationFinding",
         "ReconciliationReport",
+        "ReconciliationSummary",
+        "summarizeReconciliationReport",
         "buildInventoryReconciliationReport"
       ],
-      "symbol_count": 4,
+      "symbol_count": 6,
       "dependencies": [
         "src/app/models/index.ts"
       ]
@@ -4275,9 +4795,9 @@
       "language": "typescript",
       "module": "core/domain",
       "layer": "business-logic",
-      "lines": 146,
-      "size_bytes": 5451,
-      "hash": "0c1540082219eff0",
+      "lines": 130,
+      "size_bytes": 5046,
+      "hash": "6fd86dbef9b86d0c",
       "exports": [
         "getOrderTotalWithoutVat",
         "getOrderTotalDiscount",
@@ -4293,11 +4813,11 @@
         "getNextCariFasonNo",
         "getElapsedDays"
       ],
-      "symbol_count": 14,
+      "symbol_count": 13,
       "dependencies": [
         "src/app/models/index.ts",
         "src/app/core/wasm/wasm-text.ts",
-        "src/app/core/domain/order-math.utils.ts"
+        "src/app/core/domain/financial-document.utils.ts"
       ]
     },
     {
@@ -4597,6 +5117,49 @@
       ]
     },
     {
+      "path": "src/app/core/domain/receive-stock.command.ts",
+      "name": "receive-stock.command.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 194,
+      "size_bytes": 10821,
+      "hash": "a613854c5b6b1a7f",
+      "exports": [
+        "planReceiveStockCommand"
+      ],
+      "symbol_count": 3,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/outbox/outbox-event.builder.ts",
+        "src/app/core/domain/currency.utils.ts",
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/stock-receipt-command.types.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/reverse-stock-receipt.command.ts",
+      "name": "reverse-stock-receipt.command.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 198,
+      "size_bytes": 11311,
+      "hash": "96937279bf0717a5",
+      "exports": [
+        "planReverseStockReceiptCommand"
+      ],
+      "symbol_count": 2,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/outbox/outbox-event.builder.ts",
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/stock-receipt-command.types.ts"
+      ]
+    },
+    {
       "path": "src/app/core/domain/stock-analytics.utils.ts",
       "name": "stock-analytics.utils.ts",
       "directory": "src/app/core/domain",
@@ -4640,6 +5203,132 @@
       ]
     },
     {
+      "path": "src/app/core/domain/stock-lifecycle-command.types.ts",
+      "name": "stock-lifecycle-command.types.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 66,
+      "size_bytes": 1900,
+      "hash": "ef632223b7ee257b",
+      "exports": [
+        "StockLifecycleKind",
+        "StockReturnDirection",
+        "StockLifecycleLineInput",
+        "StockLifecycleCommand",
+        "StockLifecycleCommandResult"
+      ],
+      "symbol_count": 5,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/domain/stock-receipt-command.types.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/stock-lifecycle-line.utils.ts",
+      "name": "stock-lifecycle-line.utils.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 140,
+      "size_bytes": 7958,
+      "hash": "d654d6672547cd59",
+      "exports": [
+        "LifecycleLineMutation",
+        "reqLifecycleText",
+        "movementTypeForLifecycle",
+        "validateLifecycleLines",
+        "applyLifecycleLineMutation"
+      ],
+      "symbol_count": 6,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/stock-receipt-command.types.ts",
+        "src/app/core/domain/stock-lifecycle-command.types.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/stock-lifecycle.command.ts",
+      "name": "stock-lifecycle.command.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 138,
+      "size_bytes": 7968,
+      "hash": "fba8ac27c260378f",
+      "exports": [
+        "planStockLifecycleCommand"
+      ],
+      "symbol_count": 1,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/outbox/outbox-event.builder.ts",
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/stock-lifecycle-line.utils.ts",
+        "src/app/core/domain/stock-receipt-command.types.ts",
+        "src/app/core/domain/stock-lifecycle-command.types.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/stock-receipt-command.types.ts",
+      "name": "stock-receipt-command.types.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 160,
+      "size_bytes": 5059,
+      "hash": "fafd4d9e9244fdab",
+      "exports": [
+        "FIRESTORE_TX_MAX_WRITES",
+        "SAFE_TX_WRITE_BUDGET",
+        "WRITES_PER_DISTINCT_RECEIPT_LINE",
+        "MAX_DISTINCT_RECEIPT_LINES",
+        "StockCommandCollectionName",
+        "DomainWriteOp",
+        "ReceiveSourceKind",
+        "ReceiveStockLineInput",
+        "ReceiveStockCommand",
+        "ReverseStockReceiptCommand",
+        "StockCommandState",
+        "CommandExecutionStatus",
+        "ReceiveStockCommandResult",
+        "ReverseStockReceiptResult",
+        "NormalizedReceiveLine",
+        "buildStockItemDocId",
+        "readRecordVersion",
+        "computeCommandFingerprint",
+        "findReceiptByIdempotencyKey"
+      ],
+      "symbol_count": 20,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/domain/currency.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/tests/access-control-security.spec.ts",
+      "name": "access-control-security.spec.ts",
+      "directory": "src/app/core/domain/tests",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "test",
+      "lines": 177,
+      "size_bytes": 7749,
+      "hash": "24ebdaa9435a5370",
+      "exports": [],
+      "symbol_count": 2,
+      "dependencies": [
+        "src/app/core/domain/access-control.utils.ts",
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/database/session-cleanup.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/core/domain/tests/analytics-kpi.spec.ts",
       "name": "analytics-kpi.spec.ts",
       "directory": "src/app/core/domain/tests",
@@ -4659,6 +5348,40 @@
         "src/app/models/inventory.models.ts",
         "src/app/models/order.models.ts"
       ]
+    },
+    {
+      "path": "src/app/core/domain/tests/backup-restore-reconciliation-drill.spec.ts",
+      "name": "backup-restore-reconciliation-drill.spec.ts",
+      "directory": "src/app/core/domain/tests",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "test",
+      "lines": 139,
+      "size_bytes": 7370,
+      "hash": "b548c2e11be8fda2",
+      "exports": [],
+      "symbol_count": 2,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/outbox/outbox-bridge-envelope.utils.ts",
+        "src/app/core/domain/financial-document.utils.ts",
+        "src/app/core/domain/inventory-reconciliation.utils.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/tests/ci-contract.spec.ts",
+      "name": "ci-contract.spec.ts",
+      "directory": "src/app/core/domain/tests",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "test",
+      "lines": 43,
+      "size_bytes": 2692,
+      "hash": "83dec2c45830efe3",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
     },
     {
       "path": "src/app/core/domain/tests/core-utils.spec.ts",
@@ -4681,15 +5404,69 @@
       ]
     },
     {
+      "path": "src/app/core/domain/tests/csv-import-review.spec.ts",
+      "name": "csv-import-review.spec.ts",
+      "directory": "src/app/core/domain/tests",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "test",
+      "lines": 91,
+      "size_bytes": 4291,
+      "hash": "2e8fb14938de6b1f",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/core/domain/csv-import-review.utils.ts",
+        "src/app/core/import-export/bulk-import.utils.ts",
+        "src/app/core/import-export/stock-wizard-xlsx.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/tests/docs-compose-contract.spec.ts",
+      "name": "docs-compose-contract.spec.ts",
+      "directory": "src/app/core/domain/tests",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "test",
+      "lines": 55,
+      "size_bytes": 3204,
+      "hash": "92be6dbf43aee0e2",
+      "exports": [],
+      "symbol_count": 1,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/core/domain/tests/financial-document.spec.ts",
+      "name": "financial-document.spec.ts",
+      "directory": "src/app/core/domain/tests",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "test",
+      "lines": 179,
+      "size_bytes": 6913,
+      "hash": "3c622b4489bfd97e",
+      "exports": [],
+      "symbol_count": 2,
+      "dependencies": [
+        "src/app/models/order.models.ts",
+        "src/app/core/domain/currency.utils.ts",
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/financial-document.utils.ts",
+        "src/app/core/domain/order-summary.utils.ts",
+        "src/app/core/pdf/order-detail-pdf.utils.ts",
+        "src/app/core/pdf/pending-orders-pdf-rows.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/core/domain/tests/order-financial.spec.ts",
       "name": "order-financial.spec.ts",
       "directory": "src/app/core/domain/tests",
       "language": "typescript",
       "module": "core/domain",
       "layer": "test",
-      "lines": 139,
-      "size_bytes": 4695,
-      "hash": "fa99aec4318b28b5",
+      "lines": 189,
+      "size_bytes": 7249,
+      "hash": "0bdd28ba6bfb71ab",
       "exports": [],
       "symbol_count": 2,
       "dependencies": [
@@ -4697,6 +5474,105 @@
         "src/app/core/domain/order-math.utils.ts",
         "src/app/core/domain/order-status.utils.ts",
         "src/app/models/order.models.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/tests/receive-stock-command.spec.ts",
+      "name": "receive-stock-command.spec.ts",
+      "directory": "src/app/core/domain/tests",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "test",
+      "lines": 175,
+      "size_bytes": 7916,
+      "hash": "6f8f1694baae9a12",
+      "exports": [],
+      "symbol_count": 1,
+      "dependencies": [
+        "src/app/core/domain/currency.utils.ts",
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/receive-stock.command.ts",
+        "src/app/core/domain/stock-receipt-command.types.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/tests/reverse-stock-receipt.spec.ts",
+      "name": "reverse-stock-receipt.spec.ts",
+      "directory": "src/app/core/domain/tests",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "test",
+      "lines": 152,
+      "size_bytes": 7080,
+      "hash": "5a69d28d231f461c",
+      "exports": [],
+      "symbol_count": 2,
+      "dependencies": [
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/stock-receipt-command.types.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/tests/stock-command-harness.utils.ts",
+      "name": "stock-command-harness.utils.ts",
+      "directory": "src/app/core/domain/tests",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "test",
+      "lines": 133,
+      "size_bytes": 4515,
+      "hash": "ca13147a1ffb7d94",
+      "exports": [
+        "TEST_SCOPE_ID",
+        "TEST_NOW_ISO",
+        "makeSyntheticPart",
+        "makeSyntheticStockItem",
+        "InMemoryAtomicStockStore"
+      ],
+      "symbol_count": 10,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/domain/receive-stock.command.ts",
+        "src/app/core/domain/reverse-stock-receipt.command.ts",
+        "src/app/core/domain/stock-lifecycle.command.ts",
+        "src/app/core/domain/stock-lifecycle-command.types.ts",
+        "src/app/core/domain/stock-receipt-command.types.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/tests/stock-lifecycle-commands.spec.ts",
+      "name": "stock-lifecycle-commands.spec.ts",
+      "directory": "src/app/core/domain/tests",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "test",
+      "lines": 182,
+      "size_bytes": 10373,
+      "hash": "61b4d07e28e6590d",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/domain/tests/stock-reconciliation.spec.ts",
+      "name": "stock-reconciliation.spec.ts",
+      "directory": "src/app/core/domain/tests",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "test",
+      "lines": 104,
+      "size_bytes": 5595,
+      "hash": "6ab9d5a220f71075",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/core/domain/inventory-reconciliation.utils.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts"
       ]
     },
     {
@@ -4729,9 +5605,9 @@
       "language": "typescript",
       "module": "core/import-export",
       "layer": "utility",
-      "lines": 152,
-      "size_bytes": 4434,
-      "hash": "a36581742a3832a4",
+      "lines": 156,
+      "size_bytes": 4661,
+      "hash": "822fbbe104794b74",
       "exports": [
         "BulkImportType",
         "BulkImportFeedback",
@@ -4745,6 +5621,7 @@
       "symbol_count": 8,
       "dependencies": [
         "src/app/models/index.ts",
+        "src/app/core/domain/csv-import-review.utils.ts",
         "src/app/core/domain/currency.utils.ts"
       ]
     },
@@ -4755,16 +5632,17 @@
       "language": "typescript",
       "module": "core/import-export",
       "layer": "utility",
-      "lines": 130,
-      "size_bytes": 5115,
-      "hash": "b6e3e6b1a8525502",
+      "lines": 125,
+      "size_bytes": 4612,
+      "hash": "52034a7ad6f59043",
       "exports": [
         "processBulkImportData"
       ],
-      "symbol_count": 4,
+      "symbol_count": 3,
       "dependencies": [
         "src/app/models/index.ts",
         "src/app/core/import-export/bulk-import-helpers.utils.ts",
+        "src/app/core/domain/csv-import-review.utils.ts",
         "src/app/core/domain/currency.utils.ts"
       ]
     },
@@ -4822,21 +5700,23 @@
       "language": "typescript",
       "module": "core/import-export",
       "layer": "utility",
-      "lines": 136,
-      "size_bytes": 5531,
-      "hash": "e736e531a6e81adb",
+      "lines": 134,
+      "size_bytes": 5349,
+      "hash": "eccca5793094e3a7",
       "exports": [
         "WizardColumnMap",
         "ParsedXlsxResult",
         "isSpreadsheetFileName",
         "normalizeHeaderText",
+        "parseStockQuantityDetailed",
         "parseStockQuantity",
         "detectHeaderColumns",
         "isMetadataOrBannerRow",
         "parseXlsxBufferToText"
       ],
-      "symbol_count": 10,
+      "symbol_count": 11,
       "dependencies": [
+        "src/app/core/domain/currency.utils.ts",
         "src/app/core/wasm/wasm-text.ts"
       ]
     },
@@ -4859,24 +5739,71 @@
       ]
     },
     {
+      "path": "src/app/core/outbox/outbox-bridge-d1.spec.ts",
+      "name": "outbox-bridge-d1.spec.ts",
+      "directory": "src/app/core/outbox",
+      "language": "typescript",
+      "module": "core/outbox",
+      "layer": "test",
+      "lines": 99,
+      "size_bytes": 5345,
+      "hash": "bf7d15052862fe85",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/domain/receive-stock.command.ts",
+        "src/app/core/domain/stock-lifecycle.command.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts",
+        "src/app/core/outbox/outbox-bridge-envelope.utils.ts",
+        "src/app/core/outbox/outbox-event.builder.ts"
+      ]
+    },
+    {
+      "path": "src/app/core/outbox/outbox-bridge-envelope.utils.ts",
+      "name": "outbox-bridge-envelope.utils.ts",
+      "directory": "src/app/core/outbox",
+      "language": "typescript",
+      "module": "core/outbox",
+      "layer": "utility",
+      "lines": 93,
+      "size_bytes": 2971,
+      "hash": "aaa907f22cd57361",
+      "exports": [
+        "CanonicalBridgeEnvelope",
+        "MonotonicDecision",
+        "evaluateMonotonicVersion",
+        "computeExponentialBackoffSeconds",
+        "computeNextAttemptIso",
+        "toCanonicalBridgeEnvelope"
+      ],
+      "symbol_count": 6,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/outbox/outbox-event.builder.ts"
+      ]
+    },
+    {
       "path": "src/app/core/outbox/outbox-db.service.ts",
       "name": "outbox-db.service.ts",
       "directory": "src/app/core/outbox",
       "language": "typescript",
       "module": "core/outbox",
       "layer": "service",
-      "lines": 92,
-      "size_bytes": 2814,
-      "hash": "ab76009573f193cd",
+      "lines": 132,
+      "size_bytes": 4676,
+      "hash": "814d50cd8ad9bfd8",
       "exports": [
         "OutboxTransitionPatch",
         "OutboxDbService"
       ],
-      "symbol_count": 8,
+      "symbol_count": 10,
       "dependencies": [
         "src/app/models/index.ts",
         "src/app/core/database/firebase.config.ts",
         "src/app/core/database/firestore-helpers.ts",
+        "src/app/core/database/local-fallback-store.utils.ts",
+        "src/app/core/database/firestore-pagination.utils.ts",
         "src/app/core/outbox/outbox-event.builder.ts"
       ]
     },
@@ -4904,9 +5831,9 @@
       "language": "typescript",
       "module": "core/outbox",
       "layer": "config",
-      "lines": 138,
-      "size_bytes": 5092,
-      "hash": "156f4a528fbc336d",
+      "lines": 153,
+      "size_bytes": 5759,
+      "hash": "6e6a5f885590a008",
       "exports": [
         "BuildOutboxEventInput",
         "OutboxValidationResult",
@@ -4988,14 +5915,18 @@
       "language": "typescript",
       "module": "core/pdf",
       "layer": "utility",
-      "lines": 127,
-      "size_bytes": 4298,
-      "hash": "28439c283dd6d937",
+      "lines": 151,
+      "size_bytes": 5117,
+      "hash": "e68c3a31713f0091",
       "exports": [
+        "buildSiparisDetailPdfData",
         "generateOrderDetailPdf"
       ],
-      "symbol_count": 2,
+      "symbol_count": 3,
       "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/domain/financial-document.utils.ts",
+        "src/app/core/domain/order-math.utils.ts",
         "src/app/core/pdf/pdf-font.utils.ts",
         "src/app/core/pdf/order-detail-pdf-builders.utils.ts",
         "src/app/core/pdf/order-detail-pdf-builders.utils.ts"
@@ -5026,9 +5957,9 @@
       "language": "typescript",
       "module": "core/pdf",
       "layer": "utility",
-      "lines": 159,
-      "size_bytes": 5196,
-      "hash": "dc707ce1d3533225",
+      "lines": 130,
+      "size_bytes": 4454,
+      "hash": "db5bb5e5d5dcc280",
       "exports": [
         "PendingOrdersPdfInput",
         "PendingOrderRowsResult",
@@ -5039,6 +5970,7 @@
       "symbol_count": 7,
       "dependencies": [
         "src/app/models/index.ts",
+        "src/app/core/domain/financial-document.utils.ts",
         "src/app/core/domain/order-math.utils.ts",
         "src/app/core/pdf/pdf-font.utils.ts"
       ]
@@ -5551,17 +6483,20 @@
       "language": "typescript",
       "module": "core/state",
       "layer": "state",
-      "lines": 140,
-      "size_bytes": 5947,
-      "hash": "b05ea40e2a168e58",
+      "lines": 153,
+      "size_bytes": 6841,
+      "hash": "d0c84bbbee03a0e1",
       "exports": [
         "ResponseTemplate",
         "AppStoreService"
       ],
-      "symbol_count": 32,
+      "symbol_count": 34,
       "dependencies": [
+        "src/app/core/database/auth.service.ts",
         "src/app/core/database/db.service.ts",
         "src/app/core/database/inventory-db.service.ts",
+        "src/app/core/database/firestore-query-specs.utils.ts",
+        "src/app/core/database/local-fallback-store.utils.ts",
         "src/app/core/database/local-migration.utils.ts",
         "src/app/core/domain/stock-enrichment.utils.ts",
         "src/app/core/domain/order-summary.utils.ts",
@@ -6069,9 +7004,9 @@
       "language": "html",
       "module": "features/ai-assistant",
       "layer": "ui-component",
-      "lines": 123,
-      "size_bytes": 6714,
-      "hash": "bafd08b86de53385",
+      "lines": 131,
+      "size_bytes": 7243,
+      "hash": "3d77e81e437a6109",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -6263,6 +7198,25 @@
         "src/app/features/ai-assistant/engines/ai-bi-analyzers.utils.ts",
         "src/app/features/ai-assistant/engines/ai-bi-orders-cari.utils.ts",
         "src/app/features/ai-assistant/engines/ai-intent-router.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/ai-assistant/engines/ai-governance-d2.spec.ts",
+      "name": "ai-governance-d2.spec.ts",
+      "directory": "src/app/features/ai-assistant/engines",
+      "language": "typescript",
+      "module": "features/ai-assistant",
+      "layer": "test",
+      "lines": 134,
+      "size_bytes": 6511,
+      "hash": "8db8704a17a87a41",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/core/domain/financial-document.utils.ts",
+        "src/app/core/domain/inventory-reconciliation.utils.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts",
+        "src/app/features/ai-assistant/engines/rag-document.engine.ts"
       ]
     },
     {
@@ -6543,9 +7497,9 @@
       "language": "typescript",
       "module": "features/ai-assistant",
       "layer": "config",
-      "lines": 160,
-      "size_bytes": 5124,
-      "hash": "2f647754f3ad281a",
+      "lines": 161,
+      "size_bytes": 5681,
+      "hash": "3f459cdb4579a953",
       "exports": [
         "RAG_EMBEDDING_MODEL",
         "RAG_EMBEDDING_DIM",
@@ -6554,6 +7508,27 @@
         "searchRagChunks"
       ],
       "symbol_count": 10,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/features/ai-assistant/engines/rag-policy.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/ai-assistant/engines/rag-policy.utils.ts",
+      "name": "rag-policy.utils.ts",
+      "directory": "src/app/features/ai-assistant/engines",
+      "language": "typescript",
+      "module": "features/ai-assistant",
+      "layer": "utility",
+      "lines": 41,
+      "size_bytes": 1514,
+      "hash": "3056c4700eee0741",
+      "exports": [
+        "RagSearchPolicy",
+        "DEFAULT_RAG_ALLOWED_ROLES",
+        "passesRagPolicy"
+      ],
+      "symbol_count": 3,
       "dependencies": [
         "src/app/models/index.ts"
       ]
@@ -6619,9 +7594,9 @@
       "language": "typescript",
       "module": "features/ai-assistant",
       "layer": "service",
-      "lines": 171,
-      "size_bytes": 7998,
-      "hash": "4fd54b7904c8ea8a",
+      "lines": 174,
+      "size_bytes": 8131,
+      "hash": "11971028a706f620",
       "exports": [
         "AiGatewayRagService"
       ],
@@ -6642,13 +7617,13 @@
       "language": "typescript",
       "module": "features/ai-assistant",
       "layer": "service",
-      "lines": 204,
-      "size_bytes": 7849,
-      "hash": "d29c35616b7af2b5",
+      "lines": 205,
+      "size_bytes": 8474,
+      "hash": "72db81222375de24",
       "exports": [
         "AiGraphOutboxService"
       ],
-      "symbol_count": 24,
+      "symbol_count": 25,
       "dependencies": [
         "src/app/core/outbox/outbox-db.service.ts",
         "src/app/core/state/app-store.service.ts",
@@ -7230,9 +8205,9 @@
       "language": "html",
       "module": "features/cari",
       "layer": "ui-component",
-      "lines": 83,
-      "size_bytes": 5124,
-      "hash": "d5dad9b19783a932",
+      "lines": 91,
+      "size_bytes": 5702,
+      "hash": "27614048c7e9b0b2",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -7631,15 +8606,33 @@
       ]
     },
     {
+      "path": "src/app/features/cari/logic/cari-financial-sync.spec.ts",
+      "name": "cari-financial-sync.spec.ts",
+      "directory": "src/app/features/cari/logic",
+      "language": "typescript",
+      "module": "features/cari",
+      "layer": "test",
+      "lines": 52,
+      "size_bytes": 1815,
+      "hash": "e2a7852801ef6b96",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/models/index.ts",
+        "src/app/core/domain/financial-document.utils.ts",
+        "src/app/features/cari/logic/cari-statements.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/features/cari/logic/cari-statements.utils.ts",
       "name": "cari-statements.utils.ts",
       "directory": "src/app/features/cari/logic",
       "language": "typescript",
       "module": "features/cari",
       "layer": "business-logic",
-      "lines": 102,
-      "size_bytes": 3615,
-      "hash": "9308eae761c370c1",
+      "lines": 101,
+      "size_bytes": 3582,
+      "hash": "8a4cb9a45d637f47",
       "exports": [
         "CariStatementMovement",
         "CariStatement",
@@ -7650,9 +8643,8 @@
       "symbol_count": 5,
       "dependencies": [
         "src/app/models/index.ts",
-        "src/app/core/domain/currency.utils.ts",
+        "src/app/core/domain/financial-document.utils.ts",
         "src/app/core/domain/order-status.utils.ts",
-        "src/app/core/domain/order-summary.utils.ts",
         "src/app/core/domain/vendor-kpi.utils.ts",
         "src/app/core/wasm/wasm-engine.ts"
       ]
@@ -7804,9 +8796,9 @@
       "language": "typescript",
       "module": "features/cari",
       "layer": "service",
-      "lines": 148,
-      "size_bytes": 4863,
-      "hash": "751caab562b70c56",
+      "lines": 147,
+      "size_bytes": 4821,
+      "hash": "1b0ff090e975da2a",
       "exports": [
         "CariService"
       ],
@@ -7815,8 +8807,7 @@
         "src/app/models/index.ts",
         "src/app/core/state/app-store.service.ts",
         "src/app/core/state/app-ui.service.ts",
-        "src/app/core/domain/currency.utils.ts",
-        "src/app/core/domain/order-summary.utils.ts",
+        "src/app/core/domain/financial-document.utils.ts",
         "src/app/core/domain/vendor-kpi.utils.ts",
         "src/app/features/cari/logic/cari-analytics.utils.ts",
         "src/app/features/cari/logic/cari-statements.utils.ts"
@@ -8922,9 +9913,9 @@
       "language": "typescript",
       "module": "features/fason",
       "layer": "service",
-      "lines": 165,
-      "size_bytes": 6086,
-      "hash": "d0913b189f8c4f7c",
+      "lines": 161,
+      "size_bytes": 6159,
+      "hash": "2927989bd3be1760",
       "exports": [
         "FasonPricingService"
       ],
@@ -8942,14 +9933,15 @@
       "language": "typescript",
       "module": "features/fason",
       "layer": "service",
-      "lines": 198,
-      "size_bytes": 13782,
-      "hash": "2477c3a57edddc51",
+      "lines": 203,
+      "size_bytes": 15005,
+      "hash": "02aad488ee7dd7dd",
       "exports": [
         "FasonService"
       ],
       "symbol_count": 57,
       "dependencies": [
+        "src/app/core/database/firestore-helpers.ts",
         "src/app/core/state/app-store.service.ts",
         "src/app/core/state/app-ui.service.ts",
         "src/app/core/domain/order-summary.utils.ts",
@@ -9060,9 +10052,9 @@
       "language": "html",
       "module": "features/inventory",
       "layer": "ui-component",
-      "lines": 82,
-      "size_bytes": 4248,
-      "hash": "49efc51154d418cf",
+      "lines": 90,
+      "size_bytes": 4826,
+      "hash": "987f0c38d372af7c",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -9074,14 +10066,15 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "ui-component",
-      "lines": 23,
-      "size_bytes": 876,
-      "hash": "eb1a64bd6e63c4ab",
+      "lines": 25,
+      "size_bytes": 993,
+      "hash": "11f1341fc144a744",
       "exports": [
         "StokHareketleriTableComponent"
       ],
       "symbol_count": 4,
       "dependencies": [
+        "src/app/core/state/app-store.service.ts",
         "src/app/models/index.ts",
         "src/app/features/inventory/engines/inventory-view-helpers.utils.ts",
         "src/app/features/inventory/services/stock-movements.service.ts"
@@ -9435,9 +10428,9 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "ui-component",
-      "lines": 126,
-      "size_bytes": 5721,
-      "hash": "3efc15d79331a736",
+      "lines": 123,
+      "size_bytes": 5484,
+      "hash": "e6846eee9068facb",
       "exports": [
         "InvBarcodePanelComponent"
       ],
@@ -9445,10 +10438,10 @@
       "dependencies": [
         "src/app/core/state/app-store.service.ts",
         "src/app/core/state/app-ui.service.ts",
-        "src/app/models/index.ts",
         "src/app/features/inventory/engines/barcode-engine.utils.ts",
         "src/app/features/inventory/engines/barcode-label-ocr.utils.ts",
         "src/app/features/inventory/services/barcode-scanner.service.ts",
+        "src/app/features/inventory/services/inventory-catalog.service.ts",
         "src/app/features/inventory/services/inventory-engine.service.ts"
       ]
     },
@@ -9459,9 +10452,9 @@
       "language": "html",
       "module": "features/inventory",
       "layer": "ui-component",
-      "lines": 46,
-      "size_bytes": 3401,
-      "hash": "65fe22db2043af7a",
+      "lines": 54,
+      "size_bytes": 3949,
+      "hash": "1ae54e892221f531",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -9473,14 +10466,15 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "ui-component",
-      "lines": 15,
-      "size_bytes": 550,
-      "hash": "1e2166e74fc75932",
+      "lines": 17,
+      "size_bytes": 690,
+      "hash": "3a71ac45e2c995f4",
       "exports": [
         "InvLedgerTableComponent"
       ],
       "symbol_count": 3,
       "dependencies": [
+        "src/app/core/database/inventory-db.service.ts",
         "src/app/models/index.ts"
       ]
     },
@@ -11480,18 +12474,22 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "business-logic",
-      "lines": 88,
-      "size_bytes": 2796,
-      "hash": "2cb8df4d725422ce",
+      "lines": 137,
+      "size_bytes": 4503,
+      "hash": "0993de67b1734652",
       "exports": [
         "BulkCountPreviewRow",
+        "BulkCountIssueRow",
+        "BulkCountWorkbookReviewResult",
         "BulkCountCommitPayload",
+        "parseBulkCountWorkbookWithReview",
         "parseBulkCountWorkbook",
         "buildBulkCountCommitPayload"
       ],
-      "symbol_count": 4,
+      "symbol_count": 7,
       "dependencies": [
         "src/app/models/index.ts",
+        "src/app/core/domain/csv-import-review.utils.ts",
         "src/app/core/domain/currency.utils.ts"
       ]
     },
@@ -12275,14 +13273,17 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "service",
-      "lines": 70,
-      "size_bytes": 2091,
-      "hash": "9a4b0d0061c9baca",
+      "lines": 101,
+      "size_bytes": 3705,
+      "hash": "8a17d90027ded45c",
       "exports": [
         "BulkCountService"
       ],
-      "symbol_count": 8,
+      "symbol_count": 10,
       "dependencies": [
+        "src/app/core/database/firestore-helpers.ts",
+        "src/app/core/database/stock-receipt-command.service.ts",
+        "src/app/core/domain/stock-lifecycle-command.types.ts",
         "src/app/core/state/app-store.service.ts",
         "src/app/core/state/app-ui.service.ts",
         "src/app/features/inventory/logic/bulk-count-ops.utils.ts"
@@ -12295,14 +13296,15 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "service",
-      "lines": 133,
-      "size_bytes": 5601,
-      "hash": "fd9fe1672a2acdd5",
+      "lines": 169,
+      "size_bytes": 6975,
+      "hash": "fec2486467df20e6",
       "exports": [
         "InventoryCatalogService"
       ],
-      "symbol_count": 7,
+      "symbol_count": 8,
       "dependencies": [
+        "src/app/core/domain/inventory-scope.utils.ts",
         "src/app/core/state/app-store.service.ts",
         "src/app/models/index.ts",
         "src/app/features/inventory/engines/product-engine.utils.ts",
@@ -12349,9 +13351,9 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "service",
-      "lines": 188,
-      "size_bytes": 8314,
-      "hash": "78539b3d78599222",
+      "lines": 209,
+      "size_bytes": 9015,
+      "hash": "4cc34a70460e49be",
       "exports": [
         "InventoryEngineService"
       ],
@@ -12374,14 +13376,15 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "service",
-      "lines": 215,
-      "size_bytes": 7581,
-      "hash": "390d3bdf421b9d49",
+      "lines": 219,
+      "size_bytes": 7925,
+      "hash": "8fc9c20904e75c2c",
       "exports": [
         "InventoryService"
       ],
       "symbol_count": 34,
       "dependencies": [
+        "src/app/core/database/firestore-helpers.ts",
         "src/app/core/domain/stock-analytics.utils.ts",
         "src/app/core/domain/stock-enrichment.utils.ts",
         "src/app/core/pdf/stock-pdf.utils.ts",
@@ -12453,14 +13456,15 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "service",
-      "lines": 142,
-      "size_bytes": 5412,
-      "hash": "6d0f916d859d6d01",
+      "lines": 144,
+      "size_bytes": 5660,
+      "hash": "e75f14a19fda690d",
       "exports": [
         "StockMovementsService"
       ],
       "symbol_count": 24,
       "dependencies": [
+        "src/app/core/database/firestore-helpers.ts",
         "src/app/core/state/app-store.service.ts",
         "src/app/core/state/app-ui.service.ts",
         "src/app/models/index.ts",
@@ -12477,14 +13481,15 @@
       "language": "typescript",
       "module": "features/inventory",
       "layer": "service",
-      "lines": 199,
-      "size_bytes": 13108,
-      "hash": "799e1c8ad0c3f0dd",
+      "lines": 203,
+      "size_bytes": 13634,
+      "hash": "1a54430b3c8eb9c9",
       "exports": [
         "StockWizardService"
       ],
       "symbol_count": 65,
       "dependencies": [
+        "src/app/core/database/firestore-helpers.ts",
         "src/app/core/import-export/stock-wizard-analyzer.utils.ts",
         "src/app/core/import-export/stock-wizard-xlsx.utils.ts",
         "src/app/core/pdf/stock-wizard-pdf.utils.ts",
@@ -13432,15 +14437,16 @@
       "language": "typescript",
       "module": "features/islerim",
       "layer": "service",
-      "lines": 213,
-      "size_bytes": 8137,
-      "hash": "84cc4bd5adab2ed1",
+      "lines": 217,
+      "size_bytes": 8376,
+      "hash": "c2609a54f9bada6a",
       "exports": [
         "IslerimSubTab",
         "PlanningWorkspaceService"
       ],
       "symbol_count": 50,
       "dependencies": [
+        "src/app/core/database/firestore-helpers.ts",
         "src/app/core/state/app-store.service.ts",
         "src/app/core/state/app-ui.service.ts",
         "src/app/models/index.ts",
@@ -13824,9 +14830,9 @@
       "language": "typescript",
       "module": "features/local-db",
       "layer": "service",
-      "lines": 177,
-      "size_bytes": 6384,
-      "hash": "9ca16baf8d8d12c2",
+      "lines": 178,
+      "size_bytes": 6429,
+      "hash": "d5502c8a13ac2758",
       "exports": [
         "LocalDbService"
       ],
@@ -14014,9 +15020,9 @@
       "language": "html",
       "module": "features/mal-kabul",
       "layer": "ui-component",
-      "lines": 45,
-      "size_bytes": 2666,
-      "hash": "2d87d988e216f1b3",
+      "lines": 56,
+      "size_bytes": 3288,
+      "hash": "29d737e3c7dfebbb",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -14040,6 +15046,32 @@
         "src/app/features/mal-kabul/components/mal-kabul-siparis.component.ts",
         "src/app/features/mal-kabul/components/mal-kabul-fason.component.ts",
         "src/app/features/mal-kabul/components/mal-kabul-serbest.component.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/mal-kabul/logic/mal-kabul-command.utils.ts",
+      "name": "mal-kabul-command.utils.ts",
+      "directory": "src/app/features/mal-kabul/logic",
+      "language": "typescript",
+      "module": "features/mal-kabul",
+      "layer": "business-logic",
+      "lines": 119,
+      "size_bytes": 6566,
+      "hash": "02d0bda92c7bc928",
+      "exports": [
+        "MalKabulReceivePlan",
+        "buildSiparisReceivePlan",
+        "buildFasonReceivePlan",
+        "buildSerbestReceivePlan"
+      ],
+      "symbol_count": 6,
+      "dependencies": [
+        "src/app/core/database/firestore-helpers.ts",
+        "src/app/core/database/stock-receipt-command.service.ts",
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/stock-receipt-command.types.ts",
+        "src/app/models/index.ts",
+        "src/app/features/mal-kabul/logic/mal-kabul-serbest.utils.ts"
       ]
     },
     {
@@ -14085,6 +15117,25 @@
       ]
     },
     {
+      "path": "src/app/features/mal-kabul/logic/mal-kabul-vertical-slice.spec.ts",
+      "name": "mal-kabul-vertical-slice.spec.ts",
+      "directory": "src/app/features/mal-kabul/logic",
+      "language": "typescript",
+      "module": "features/mal-kabul",
+      "layer": "test",
+      "lines": 137,
+      "size_bytes": 6649,
+      "hash": "b22e71708772c360",
+      "exports": [],
+      "symbol_count": 1,
+      "dependencies": [
+        "src/app/core/domain/domain-errors.utils.ts",
+        "src/app/core/domain/tests/stock-command-harness.utils.ts",
+        "src/app/models/index.ts",
+        "src/app/features/mal-kabul/logic/mal-kabul-command.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/features/mal-kabul/mal-kabul.barrel.ts",
       "name": "mal-kabul.barrel.ts",
       "directory": "src/app/features/mal-kabul",
@@ -14110,20 +15161,22 @@
       "language": "typescript",
       "module": "features/mal-kabul",
       "layer": "service",
-      "lines": 206,
-      "size_bytes": 8974,
-      "hash": "b7448b8954720c16",
+      "lines": 203,
+      "size_bytes": 10666,
+      "hash": "c661066313e1a6aa",
       "exports": [
         "MalKabulService"
       ],
-      "symbol_count": 35,
+      "symbol_count": 41,
       "dependencies": [
-        "src/app/core/state/app-store.service.ts",
-        "src/app/core/state/app-ui.service.ts",
+        "src/app/core/database/stock-receipt-command.service.ts",
+        "src/app/core/domain/domain-errors.utils.ts",
         "src/app/core/domain/order-math.utils.ts",
         "src/app/core/domain/order-status.utils.ts",
+        "src/app/core/state/app-store.service.ts",
+        "src/app/core/state/app-ui.service.ts",
         "src/app/models/index.ts",
-        "src/app/features/mal-kabul/logic/mal-kabul-submit.utils.ts",
+        "src/app/features/mal-kabul/logic/mal-kabul-command.utils.ts",
         "src/app/features/mal-kabul/logic/mal-kabul-serbest.utils.ts"
       ]
     },
@@ -14157,8 +15210,8 @@
       "module": "features/orders",
       "layer": "ui-component",
       "lines": 98,
-      "size_bytes": 6458,
-      "hash": "ff284944bf224855",
+      "size_bytes": 6461,
+      "hash": "6e34aafb8b0a474f",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -14170,15 +15223,16 @@
       "language": "typescript",
       "module": "features/orders",
       "layer": "ui-component",
-      "lines": 23,
-      "size_bytes": 982,
-      "hash": "3b6cc83960ca30b0",
+      "lines": 24,
+      "size_bytes": 1050,
+      "hash": "f8ecd02546bc589c",
       "exports": [
         "CompletedOrdersTabComponent"
       ],
       "symbol_count": 1,
       "dependencies": [
         "src/app/core/domain/order-math.utils.ts",
+        "src/app/core/domain/order-summary.utils.ts",
         "src/app/core/state/app-store.service.ts",
         "src/app/features/orders/logic/order-filter.utils.ts",
         "src/app/features/orders/services/orders.service.ts"
@@ -14396,9 +15450,9 @@
       "language": "html",
       "module": "features/orders",
       "layer": "ui-component",
-      "lines": 46,
-      "size_bytes": 2771,
-      "hash": "42f231cc10ee4222",
+      "lines": 54,
+      "size_bytes": 3299,
+      "hash": "e6eef2c2d61621e0",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -14410,14 +15464,15 @@
       "language": "typescript",
       "module": "features/orders",
       "layer": "ui-component",
-      "lines": 22,
-      "size_bytes": 880,
-      "hash": "fc8e70df1e55c218",
+      "lines": 24,
+      "size_bytes": 997,
+      "hash": "d0b5c7b25a4cfdd9",
       "exports": [
         "SiparislerListComponent"
       ],
       "symbol_count": 2,
       "dependencies": [
+        "src/app/core/state/app-store.service.ts",
         "src/app/features/orders/services/order-form.service.ts",
         "src/app/features/orders/services/orders.service.ts",
         "src/app/features/orders/components/siparisler-card.component.ts"
@@ -14821,14 +15876,15 @@
       "language": "typescript",
       "module": "features/orders",
       "layer": "service",
-      "lines": 127,
-      "size_bytes": 4100,
-      "hash": "49991b90290d4187",
+      "lines": 126,
+      "size_bytes": 4763,
+      "hash": "fb6297c5d45fbe06",
       "exports": [
         "OrderDeliveryService"
       ],
       "symbol_count": 11,
       "dependencies": [
+        "src/app/core/database/firestore-helpers.ts",
         "src/app/models/index.ts",
         "src/app/core/domain/order-math.utils.ts",
         "src/app/core/state/app-store.service.ts",
@@ -14884,15 +15940,16 @@
       "language": "typescript",
       "module": "features/orders",
       "layer": "service",
-      "lines": 176,
-      "size_bytes": 6341,
-      "hash": "d7f4c628d98769b5",
+      "lines": 183,
+      "size_bytes": 6646,
+      "hash": "6b8bfada0193f6b3",
       "exports": [
         "OrdersService"
       ],
       "symbol_count": 28,
       "dependencies": [
         "src/app/models/index.ts",
+        "src/app/core/domain/financial-document.utils.ts",
         "src/app/core/domain/order-status.utils.ts",
         "src/app/core/domain/order-summary.utils.ts",
         "src/app/core/pdf/pending-orders-pdf.utils.ts",
@@ -16736,14 +17793,15 @@
       "language": "typescript",
       "module": "features/purchasing",
       "layer": "service",
-      "lines": 163,
-      "size_bytes": 7138,
-      "hash": "71746c6155c0b02d",
+      "lines": 171,
+      "size_bytes": 7777,
+      "hash": "47ba072250dd6fd2",
       "exports": [
         "ApprovalWizardService"
       ],
       "symbol_count": 26,
       "dependencies": [
+        "src/app/core/database/firestore-helpers.ts",
         "src/app/core/pdf/planning-form-pdf.utils.ts",
         "src/app/core/pdf/planning-matrix-pdf.utils.ts",
         "src/app/core/state/app-store.service.ts",
@@ -16762,14 +17820,15 @@
       "language": "typescript",
       "module": "features/purchasing",
       "layer": "service",
-      "lines": 202,
-      "size_bytes": 10330,
-      "hash": "a881505b2feec15a",
+      "lines": 212,
+      "size_bytes": 10974,
+      "hash": "a0966ec9f43db723",
       "exports": [
         "PlannedOrdersService"
       ],
       "symbol_count": 30,
       "dependencies": [
+        "src/app/core/database/firestore-helpers.ts",
         "src/app/core/state/app-store.service.ts",
         "src/app/core/state/app-ui.service.ts",
         "src/app/models/index.ts",
@@ -16784,9 +17843,9 @@
       "language": "typescript",
       "module": "features/purchasing",
       "layer": "service",
-      "lines": 121,
-      "size_bytes": 4828,
-      "hash": "129a55b6eaf5e816",
+      "lines": 116,
+      "size_bytes": 4776,
+      "hash": "8a04743f42d8f0fb",
       "exports": [
         "VendorQuoteState",
         "QuoteWizardService"
@@ -16805,9 +17864,9 @@
       "language": "typescript",
       "module": "features/purchasing",
       "layer": "service",
-      "lines": 219,
-      "size_bytes": 13911,
-      "hash": "594ba1fc904d6b4f",
+      "lines": 220,
+      "size_bytes": 14017,
+      "hash": "0143275b55c2414c",
       "exports": [
         "RequisitionsService"
       ],
@@ -16928,9 +17987,9 @@
       "language": "html",
       "module": "features/shell",
       "layer": "ui-component",
-      "lines": 133,
-      "size_bytes": 9468,
-      "hash": "2516af8ae3a4d06e",
+      "lines": 142,
+      "size_bytes": 10197,
+      "hash": "2ac3016308fe452a",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -16942,14 +18001,15 @@
       "language": "typescript",
       "module": "features/shell",
       "layer": "ui-component",
-      "lines": 80,
-      "size_bytes": 3207,
-      "hash": "60534fef07d59d5d",
+      "lines": 98,
+      "size_bytes": 3670,
+      "hash": "37c19757980ff317",
       "exports": [
         "HeaderActionsComponent"
       ],
-      "symbol_count": 10,
+      "symbol_count": 13,
       "dependencies": [
+        "src/app/core/database/auth.service.ts",
         "src/app/core/state/app-store.service.ts",
         "src/app/core/state/app-ui.service.ts",
         "src/app/features/cari/cari.barrel.ts",
@@ -17157,60 +18217,31 @@
       ]
     },
     {
-      "path": "src/app/features/shell/logic/shell-nav.spec.ts",
-      "name": "shell-nav.spec.ts",
-      "directory": "src/app/features/shell/logic",
-      "language": "typescript",
-      "module": "features/shell",
-      "layer": "test",
-      "lines": 68,
-      "size_bytes": 3044,
-      "hash": "96537c201ea4705d",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": [
-        "src/app/features/shell/logic/shell-nav.utils.ts"
-      ]
-    },
-    {
       "path": "src/app/features/shell/logic/shell-nav.utils.ts",
       "name": "shell-nav.utils.ts",
       "directory": "src/app/features/shell/logic",
       "language": "typescript",
       "module": "features/shell",
       "layer": "business-logic",
-      "lines": 133,
-      "size_bytes": 5461,
-      "hash": "cf5e3c8bd7ef687d",
+      "lines": 130,
+      "size_bytes": 5236,
+      "hash": "23515be45b61053b",
       "exports": [
         "ShellAlertEntry",
         "ShellAlertSummary",
+        "LiveClockParts",
         "resolveShellPageMeta",
         "resolveActiveQuickNavId",
-        "filterShellCommands",
         "formatLiveClockParts",
-        "computeShellAlertSummary"
+        "computeShellAlertSummary",
+        "filterShellCommands"
       ],
-      "symbol_count": 7,
+      "symbol_count": 8,
       "dependencies": [
         "src/app/core/state/app-ui.service.ts",
         "src/app/models/index.ts",
         "src/app/features/shell/logic/shell-catalog.utils.ts"
       ]
-    },
-    {
-      "path": "src/app/features/shell/modals/custom-confirm-modal.component.html",
-      "name": "custom-confirm-modal.component.html",
-      "directory": "src/app/features/shell/modals",
-      "language": "html",
-      "module": "features/shell",
-      "layer": "ui-modal",
-      "lines": 35,
-      "size_bytes": 1486,
-      "hash": "b8c19127354bcf61",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
     },
     {
       "path": "src/app/features/shell/modals/custom-confirm-modal.component.ts",
@@ -17219,9 +18250,9 @@
       "language": "typescript",
       "module": "features/shell",
       "layer": "ui-modal",
-      "lines": 14,
-      "size_bytes": 473,
-      "hash": "014b39ae823bfc38",
+      "lines": 34,
+      "size_bytes": 1602,
+      "hash": "b614b80880282bdb",
       "exports": [
         "CustomConfirmModalComponent"
       ],
@@ -17231,164 +18262,21 @@
       ]
     },
     {
-      "path": "src/app/features/shell/modals/print-fason.component.html",
-      "name": "print-fason.component.html",
-      "directory": "src/app/features/shell/modals",
-      "language": "html",
-      "module": "features/shell",
-      "layer": "ui-modal",
-      "lines": 73,
-      "size_bytes": 3411,
-      "hash": "87b336047e0ccc77",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "src/app/features/shell/modals/print-fason.component.ts",
-      "name": "print-fason.component.ts",
-      "directory": "src/app/features/shell/modals",
-      "language": "typescript",
-      "module": "features/shell",
-      "layer": "ui-modal",
-      "lines": 12,
-      "size_bytes": 367,
-      "hash": "e2dbff62a93bf231",
-      "exports": [
-        "PrintFasonComponent"
-      ],
-      "symbol_count": 2,
-      "dependencies": [
-        "src/app/models/index.ts"
-      ]
-    },
-    {
-      "path": "src/app/features/shell/modals/print-mutabakat.component.html",
-      "name": "print-mutabakat.component.html",
-      "directory": "src/app/features/shell/modals",
-      "language": "html",
-      "module": "features/shell",
-      "layer": "ui-modal",
-      "lines": 75,
-      "size_bytes": 3752,
-      "hash": "4c97afbb758b486c",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "src/app/features/shell/modals/print-mutabakat.component.ts",
-      "name": "print-mutabakat.component.ts",
-      "directory": "src/app/features/shell/modals",
-      "language": "typescript",
-      "module": "features/shell",
-      "layer": "ui-modal",
-      "lines": 18,
-      "size_bytes": 501,
-      "hash": "25ae3b05bcd3f9c3",
-      "exports": [
-        "PrintMutabakatData",
-        "PrintMutabakatComponent"
-      ],
-      "symbol_count": 3,
-      "dependencies": [
-        "src/app/models/index.ts"
-      ]
-    },
-    {
-      "path": "src/app/features/shell/modals/print-preview-modal.component.html",
-      "name": "print-preview-modal.component.html",
-      "directory": "src/app/features/shell/modals",
-      "language": "html",
-      "module": "features/shell",
-      "layer": "ui-modal",
-      "lines": 42,
-      "size_bytes": 2281,
-      "hash": "3c28975579b1b256",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
       "path": "src/app/features/shell/modals/print-preview-modal.component.ts",
       "name": "print-preview-modal.component.ts",
       "directory": "src/app/features/shell/modals",
       "language": "typescript",
       "module": "features/shell",
       "layer": "ui-modal",
-      "lines": 55,
-      "size_bytes": 2033,
-      "hash": "76a825c65c79c399",
+      "lines": 86,
+      "size_bytes": 4324,
+      "hash": "4a1a4a84d4bc8372",
       "exports": [
         "PrintPreviewModalComponent"
       ],
-      "symbol_count": 2,
-      "dependencies": [
-        "src/app/core/domain/order-math.utils.ts",
-        "src/app/core/domain/order-summary.utils.ts",
-        "src/app/core/pdf/order-detail-pdf.utils.ts",
-        "src/app/core/state/app-store.service.ts",
-        "src/app/core/state/app-ui.service.ts",
-        "src/app/features/shell/modals/print-fason.component.ts",
-        "src/app/features/shell/modals/print-mutabakat.component.ts",
-        "src/app/features/shell/modals/print-siparis.component.ts"
-      ]
-    },
-    {
-      "path": "src/app/features/shell/modals/print-siparis.component.html",
-      "name": "print-siparis.component.html",
-      "directory": "src/app/features/shell/modals",
-      "language": "html",
-      "module": "features/shell",
-      "layer": "ui-modal",
-      "lines": 107,
-      "size_bytes": 5370,
-      "hash": "f48dfb82a9984a42",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "src/app/features/shell/modals/print-siparis.component.ts",
-      "name": "print-siparis.component.ts",
-      "directory": "src/app/features/shell/modals",
-      "language": "typescript",
-      "module": "features/shell",
-      "layer": "ui-modal",
-      "lines": 45,
-      "size_bytes": 1199,
-      "hash": "d8d17957b09e71e0",
-      "exports": [
-        "PrintSiparisData",
-        "PrintSiparisComponent"
-      ],
-      "symbol_count": 8,
-      "dependencies": [
-        "src/app/core/domain/order-math.utils.ts",
-        "src/app/core/domain/order-summary.utils.ts",
-        "src/app/models/index.ts"
-      ]
-    },
-    {
-      "path": "src/app/features/shell/modals/shell-modals.barrel.ts",
-      "name": "shell-modals.barrel.ts",
-      "directory": "src/app/features/shell/modals",
-      "language": "typescript",
-      "module": "features/shell",
-      "layer": "barrel",
-      "lines": 22,
-      "size_bytes": 695,
-      "hash": "943792a7fb1c475e",
-      "exports": [
-        "SHELL_MODAL_COMPONENTS"
-      ],
       "symbol_count": 1,
       "dependencies": [
-        "src/app/features/shell/modals/custom-confirm-modal.component.ts",
-        "src/app/features/shell/modals/print-fason.component.ts",
-        "src/app/features/shell/modals/print-mutabakat.component.ts",
-        "src/app/features/shell/modals/print-preview-modal.component.ts",
-        "src/app/features/shell/modals/print-siparis.component.ts"
+        "src/app/core/state/app-ui.service.ts"
       ]
     },
     {
@@ -17398,103 +18286,21 @@
       "language": "typescript",
       "module": "features/shell",
       "layer": "barrel",
-      "lines": 33,
-      "size_bytes": 1221,
-      "hash": "660ada3ae24185f7",
+      "lines": 25,
+      "size_bytes": 764,
+      "hash": "a1aa116751a548a0",
       "exports": [
-        "SHELL_NAV_COMPONENTS"
+        "SHELL_NAV_COMPONENTS",
+        "SHELL_MODAL_COMPONENTS"
       ],
-      "symbol_count": 1,
+      "symbol_count": 2,
       "dependencies": [
         "src/app/features/shell/components/app-header.component.ts",
         "src/app/features/shell/components/app-sidebar.component.ts",
-        "src/app/features/shell/components/header-actions.component.ts",
-        "src/app/features/shell/components/header-quick-bar.component.ts",
         "src/app/features/shell/components/mobile-dock.component.ts",
-        "src/app/features/shell/components/sidebar-other-menus.component.ts",
-        "src/app/features/shell/components/sidebar-satinalma-menu.component.ts",
-        "src/app/features/shell/components/sidebar-satinalma-submenus.component.ts",
-        "src/app/features/shell/modals/shell-modals.barrel.ts"
+        "src/app/features/shell/modals/custom-confirm-modal.component.ts",
+        "src/app/features/shell/modals/print-preview-modal.component.ts"
       ]
-    },
-    {
-      "path": "src/app/features/tools/components/tools-bookmarks.component.html",
-      "name": "tools-bookmarks.component.html",
-      "directory": "src/app/features/tools/components",
-      "language": "html",
-      "module": "features/tools",
-      "layer": "ui-component",
-      "lines": 49,
-      "size_bytes": 2995,
-      "hash": "17dd6a3307d2761c",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "src/app/features/tools/components/tools-bookmarks.component.ts",
-      "name": "tools-bookmarks.component.ts",
-      "directory": "src/app/features/tools/components",
-      "language": "typescript",
-      "module": "features/tools",
-      "layer": "ui-component",
-      "lines": 15,
-      "size_bytes": 554,
-      "hash": "aeca5553ee6cac78",
-      "exports": [
-        "ToolsBookmarksComponent"
-      ],
-      "symbol_count": 1,
-      "dependencies": [
-        "src/app/features/tools/modals/bookmark-modal.component.ts",
-        "src/app/features/tools/services/tools.service.ts"
-      ]
-    },
-    {
-      "path": "src/app/features/tools/components/tools-dashboard.component.html",
-      "name": "tools-dashboard.component.html",
-      "directory": "src/app/features/tools/components",
-      "language": "html",
-      "module": "features/tools",
-      "layer": "ui-component",
-      "lines": 57,
-      "size_bytes": 3485,
-      "hash": "bcfe4aa462c3165e",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "src/app/features/tools/components/tools-dashboard.component.ts",
-      "name": "tools-dashboard.component.ts",
-      "directory": "src/app/features/tools/components",
-      "language": "typescript",
-      "module": "features/tools",
-      "layer": "ui-component",
-      "lines": 14,
-      "size_bytes": 453,
-      "hash": "b588178d10c75f8f",
-      "exports": [
-        "ToolsDashboardComponent"
-      ],
-      "symbol_count": 1,
-      "dependencies": [
-        "src/app/features/tools/services/tools.service.ts"
-      ]
-    },
-    {
-      "path": "src/app/features/tools/components/tools-tab.component.html",
-      "name": "tools-tab.component.html",
-      "directory": "src/app/features/tools/components",
-      "language": "html",
-      "module": "features/tools",
-      "layer": "ui-component",
-      "lines": 66,
-      "size_bytes": 3217,
-      "hash": "1ada257a743ce127",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
     },
     {
       "path": "src/app/features/tools/components/tools-tab.component.ts",
@@ -17503,159 +18309,15 @@
       "language": "typescript",
       "module": "features/tools",
       "layer": "ui-component",
-      "lines": 26,
-      "size_bytes": 933,
-      "hash": "387d9c86e8d1eada",
+      "lines": 113,
+      "size_bytes": 7984,
+      "hash": "c7b5530d2f14f986",
       "exports": [
         "ToolsTabComponent"
       ],
       "symbol_count": 1,
       "dependencies": [
         "src/app/core/state/app-ui.service.ts",
-        "src/app/features/tools/services/tools.service.ts",
-        "src/app/features/tools/components/tools-bookmarks.component.ts",
-        "src/app/features/tools/components/tools-dashboard.component.ts",
-        "src/app/features/tools/components/tools-text.component.ts",
-        "src/app/features/tools/components/tools-translate.component.ts"
-      ]
-    },
-    {
-      "path": "src/app/features/tools/components/tools-text.component.html",
-      "name": "tools-text.component.html",
-      "directory": "src/app/features/tools/components",
-      "language": "html",
-      "module": "features/tools",
-      "layer": "ui-component",
-      "lines": 64,
-      "size_bytes": 4577,
-      "hash": "a64343e9568a54ef",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "src/app/features/tools/components/tools-text.component.ts",
-      "name": "tools-text.component.ts",
-      "directory": "src/app/features/tools/components",
-      "language": "typescript",
-      "module": "features/tools",
-      "layer": "ui-component",
-      "lines": 14,
-      "size_bytes": 438,
-      "hash": "15cbbf96b9c9141a",
-      "exports": [
-        "ToolsTextComponent"
-      ],
-      "symbol_count": 1,
-      "dependencies": [
-        "src/app/features/tools/services/tools.service.ts"
-      ]
-    },
-    {
-      "path": "src/app/features/tools/components/tools-translate.component.html",
-      "name": "tools-translate.component.html",
-      "directory": "src/app/features/tools/components",
-      "language": "html",
-      "module": "features/tools",
-      "layer": "ui-component",
-      "lines": 73,
-      "size_bytes": 3972,
-      "hash": "76d3dcbce86081ea",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "src/app/features/tools/components/tools-translate.component.ts",
-      "name": "tools-translate.component.ts",
-      "directory": "src/app/features/tools/components",
-      "language": "typescript",
-      "module": "features/tools",
-      "layer": "ui-component",
-      "lines": 14,
-      "size_bytes": 453,
-      "hash": "82b536bbfb5116eb",
-      "exports": [
-        "ToolsTranslateComponent"
-      ],
-      "symbol_count": 1,
-      "dependencies": [
-        "src/app/features/tools/services/tools.service.ts"
-      ]
-    },
-    {
-      "path": "src/app/features/tools/logic/text-transform.utils.ts",
-      "name": "text-transform.utils.ts",
-      "directory": "src/app/features/tools/logic",
-      "language": "typescript",
-      "module": "features/tools",
-      "layer": "business-logic",
-      "lines": 142,
-      "size_bytes": 4681,
-      "hash": "17ed3c54f98c9eba",
-      "exports": [
-        "TextStats",
-        "applyTextTransform",
-        "computeTextStats",
-        "normalizeBookmarkUrl",
-        "inferBookmarkIcon",
-        "simulateIndustrialTranslation",
-        "callGeminiTranslateApi"
-      ],
-      "symbol_count": 7,
-      "dependencies": [
-        "src/app/core/wasm/wasm-text.ts"
-      ]
-    },
-    {
-      "path": "src/app/features/tools/logic/wasm-features.spec.ts",
-      "name": "wasm-features.spec.ts",
-      "directory": "src/app/features/tools/logic",
-      "language": "typescript",
-      "module": "features/tools",
-      "layer": "test",
-      "lines": 61,
-      "size_bytes": 2765,
-      "hash": "3b25e24dcff4702a",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": [
-        "src/app/core/wasm/wasm-engine.ts",
-        "src/app/features/cari/logic/cari-analytics.utils.ts",
-        "src/app/features/purchasing/logic/auto-reorder.utils.ts",
-        "src/app/features/inventory/logic/stock-indicators.utils.ts",
-        "src/app/features/tools/logic/text-transform.utils.ts"
-      ]
-    },
-    {
-      "path": "src/app/features/tools/modals/bookmark-modal.component.html",
-      "name": "bookmark-modal.component.html",
-      "directory": "src/app/features/tools/modals",
-      "language": "html",
-      "module": "features/tools",
-      "layer": "ui-modal",
-      "lines": 51,
-      "size_bytes": 3442,
-      "hash": "2577cefbb846c686",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": []
-    },
-    {
-      "path": "src/app/features/tools/modals/bookmark-modal.component.ts",
-      "name": "bookmark-modal.component.ts",
-      "directory": "src/app/features/tools/modals",
-      "language": "typescript",
-      "module": "features/tools",
-      "layer": "ui-modal",
-      "lines": 14,
-      "size_bytes": 450,
-      "hash": "a78f7fad2fb37905",
-      "exports": [
-        "BookmarkModalComponent"
-      ],
-      "symbol_count": 1,
-      "dependencies": [
         "src/app/features/tools/services/tools.service.ts"
       ]
     },
@@ -17666,18 +18328,18 @@
       "language": "typescript",
       "module": "features/tools",
       "layer": "service",
-      "lines": 109,
-      "size_bytes": 3615,
-      "hash": "cab7bbf3e1ab1991",
+      "lines": 48,
+      "size_bytes": 1771,
+      "hash": "7e6f1a7fd480345f",
       "exports": [
         "ToolsSubTab",
         "ToolsService"
       ],
-      "symbol_count": 21,
+      "symbol_count": 11,
       "dependencies": [
+        "src/app/core/database/db.service.ts",
         "src/app/core/state/app-store.service.ts",
-        "src/app/models/index.ts",
-        "src/app/features/tools/logic/text-transform.utils.ts"
+        "src/app/models/index.ts"
       ]
     },
     {
@@ -17687,50 +18349,17 @@
       "language": "typescript",
       "module": "features/tools",
       "layer": "barrel",
-      "lines": 26,
-      "size_bytes": 887,
-      "hash": "a4a18d9d9008fbd9",
+      "lines": 8,
+      "size_bytes": 290,
+      "hash": "3cb13b44b6c943fb",
       "exports": [
         "TOOLS_FEATURE_COMPONENTS"
       ],
       "symbol_count": 1,
       "dependencies": [
-        "src/app/features/tools/components/tools-bookmarks.component.ts",
-        "src/app/features/tools/components/tools-dashboard.component.ts",
         "src/app/features/tools/components/tools-tab.component.ts",
-        "src/app/features/tools/components/tools-text.component.ts",
-        "src/app/features/tools/components/tools-translate.component.ts",
-        "src/app/features/tools/modals/bookmark-modal.component.ts",
         "src/app/features/tools/services/tools.service.ts"
       ]
-    },
-    {
-      "path": "src/app/models/ai-analytics-learning.models.ts",
-      "name": "ai-analytics-learning.models.ts",
-      "directory": "src/app/models",
-      "language": "typescript",
-      "module": "models",
-      "layer": "model",
-      "lines": 137,
-      "size_bytes": 3079,
-      "hash": "99e15609fb52c223",
-      "exports": [
-        "ReportTemplateId",
-        "StockCoverageForecastRow",
-        "AnalyticsDashboardSummary",
-        "StructuredReportDataset",
-        "GeneratedReportRecord",
-        "AiMemoryLayer",
-        "LearnedRuleStatus",
-        "AiMemoryRecord",
-        "AiFeedbackLogRecord",
-        "AiLearnedRuleRecord",
-        "AiModelVersionRecord",
-        "EvalCaseResult",
-        "AiEvaluationRunRecord"
-      ],
-      "symbol_count": 13,
-      "dependencies": []
     },
     {
       "path": "src/app/models/ai-assistant.models.ts",
@@ -17740,82 +18369,102 @@
       "module": "models",
       "layer": "model",
       "lines": 148,
-      "size_bytes": 3776,
-      "hash": "6fa5966390b110e7",
+      "size_bytes": 3720,
+      "hash": "0fa3d6b9067c5675",
       "exports": [
         "AiRuntimeProviderId",
         "AiProviderPreset",
         "AI_PROVIDER_PRESETS",
         "AiRuntimeConfig",
-        "AiExecutionStep",
+        "AiChatAttachment",
         "AiKpiItem",
         "AiTablePayload",
         "AiChartPayload",
         "AiApprovalAction",
-        "AiMessageFeedback",
-        "AiChatAttachment",
+        "AiExecutionStep",
         "AiChatMessage",
         "AiConversationSession"
       ],
-      "symbol_count": 13,
+      "symbol_count": 12,
       "dependencies": []
     },
     {
-      "path": "src/app/models/ai-governance-rag.models.ts",
-      "name": "ai-governance-rag.models.ts",
+      "path": "src/app/models/ai-governance.models.ts",
+      "name": "ai-governance.models.ts",
       "directory": "src/app/models",
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 104,
-      "size_bytes": 2491,
-      "hash": "bf778464b496441f",
+      "lines": 102,
+      "size_bytes": 2303,
+      "hash": "391a86a425c7fa89",
       "exports": [
         "AiUserRole",
-        "AiToolPermissionTier",
+        "GatewayDecisionStatus",
+        "ReportTemplateId",
+        "LearnedRuleStatus",
         "AiRoleDefinition",
         "AiToolPolicyEntry",
-        "GatewayDecisionStatus",
-        "GatewayApprovalStatus",
         "GatewayApprovalRecord",
         "GatewayAuditEntry",
-        "RagDocumentVerificationStatus",
-        "RagExtractedQuoteRow",
         "RagDocumentChunk",
+        "RagExtractedQuoteRow",
         "RagDocumentRecord",
         "RagSearchHit"
       ],
-      "symbol_count": 13,
+      "symbol_count": 12,
       "dependencies": []
     },
     {
-      "path": "src/app/models/aisrp-identity.models.ts",
-      "name": "aisrp-identity.models.ts",
+      "path": "src/app/models/ai-learning.models.ts",
+      "name": "ai-learning.models.ts",
       "directory": "src/app/models",
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 148,
-      "size_bytes": 3153,
-      "hash": "01e4b131a220a39d",
+      "lines": 98,
+      "size_bytes": 2026,
+      "hash": "4463853f439b5cd5",
       "exports": [
-        "IdentifierScheme",
-        "VerificationStatus",
+        "StructuredReportDataset",
+        "GeneratedReportRecord",
+        "AiMemoryRecord",
+        "AiFeedbackLogRecord",
+        "AiLearnedRuleRecord",
+        "AiModelVersionRecord",
+        "EvalCaseResult",
+        "AiEvaluationRunRecord"
+      ],
+      "symbol_count": 8,
+      "dependencies": [
+        "src/app/models/ai-governance.models.ts"
+      ]
+    },
+    {
+      "path": "src/app/models/aisrp-catalog.models.ts",
+      "name": "aisrp-catalog.models.ts",
+      "directory": "src/app/models",
+      "language": "typescript",
+      "module": "models",
+      "layer": "model",
+      "lines": 150,
+      "size_bytes": 3193,
+      "hash": "b3bb289fd2d4fdbf",
+      "exports": [
         "ProductIdentifierRecord",
-        "ResolutionStatus",
-        "MatchStage",
         "ResolutionEvidence",
         "ResolutionCandidate",
         "ProductResolutionResult",
-        "AisrpGraphNodeType",
-        "AisrpGraphRelationType",
+        "CodeDiffSegment",
+        "TechnicalAttributeConflict",
+        "ConfirmedAliasEntry",
+        "AisrpLocalCatalogEntry",
         "AisrpGraphNode",
-        "AisrpGraphEdge",
-        "AisrpFeedbackRecord"
+        "AisrpGraphEdge"
       ],
-      "symbol_count": 13,
+      "symbol_count": 10,
       "dependencies": [
-        "src/app/models/aisrp-recognition.models.ts"
+        "src/app/models/aisrp.models.ts"
       ]
     },
     {
@@ -17825,25 +18474,27 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 154,
-      "size_bytes": 3166,
-      "hash": "8664a999245ede07",
+      "lines": 146,
+      "size_bytes": 3744,
+      "hash": "abc3602011dfdd58",
       "exports": [
-        "AisrpInputChannel",
-        "BarcodeSymbology",
-        "QrPayloadKind",
-        "Gs1ParsedData",
-        "QrIntelligenceResult",
-        "BarcodeValidationResult",
-        "BoundingBox",
-        "LabelFieldKey",
-        "ExtractedLabelField",
-        "LabelUnderstandingResult",
-        "ImageQualityReport",
-        "RecognitionEvent"
+        "RecognitionDecisionCode",
+        "RecognitionLifecycleState",
+        "RecognitionOperationContext",
+        "RecognitionEvidenceItem",
+        "RecognitionCandidate",
+        "RecognitionObservationInput",
+        "UnifiedRecognitionResult",
+        "RecognitionEvent",
+        "RecognitionHistoryEntry",
+        "UnmatchedRecognitionEntry"
       ],
-      "symbol_count": 12,
-      "dependencies": []
+      "symbol_count": 10,
+      "dependencies": [
+        "src/app/models/aisrp.models.ts",
+        "src/app/models/aisrp-catalog.models.ts",
+        "src/app/models/inventory.models.ts"
+      ]
     },
     {
       "path": "src/app/models/aisrp-session.models.ts",
@@ -17852,27 +18503,59 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 116,
-      "size_bytes": 2910,
-      "hash": "a1fd83d201f439b6",
+      "lines": 110,
+      "size_bytes": 2704,
+      "hash": "36f0313e9ebfa90d",
       "exports": [
         "ScanSessionMode",
         "ScanSessionState",
-        "DuplicatePolicy",
-        "ScanPresencePhase",
         "ScanPresenceState",
         "ScanSessionItem",
         "ScanSessionRecord",
-        "AisrpTelemetrySpan",
-        "AisrpTelemetrySnapshot",
+        "AisrpFeedbackRecord",
         "AisrpModelRegistryEntry",
-        "AisrpLocalCatalogEntry"
+        "AisrpTelemetrySpan",
+        "AisrpTelemetrySnapshot"
       ],
-      "symbol_count": 11,
+      "symbol_count": 9,
       "dependencies": [
-        "src/app/models/aisrp-identity.models.ts",
-        "src/app/models/aisrp-recognition.models.ts"
+        "src/app/models/aisrp.models.ts",
+        "src/app/models/aisrp-catalog.models.ts",
+        "src/app/models/aisrp-recognition.models.ts",
+        "src/app/models/inventory.models.ts"
       ]
+    },
+    {
+      "path": "src/app/models/aisrp.models.ts",
+      "name": "aisrp.models.ts",
+      "directory": "src/app/models",
+      "language": "typescript",
+      "module": "models",
+      "layer": "model",
+      "lines": 89,
+      "size_bytes": 2887,
+      "hash": "d6c99a3c6f25560c",
+      "exports": [
+        "AisrpInputChannel",
+        "BarcodeSymbology",
+        "IdentifierScheme",
+        "VerificationStatus",
+        "MatchStage",
+        "MatchRiskLevel",
+        "ResolutionStatus",
+        "QrPayloadKind",
+        "LabelFieldKey",
+        "AisrpGraphNodeType",
+        "AisrpGraphRelationType",
+        "BoundingBox",
+        "Gs1ParsedData",
+        "QrIntelligenceResult",
+        "ExtractedLabelField",
+        "LabelUnderstandingResult",
+        "ImageQualityReport"
+      ],
+      "symbol_count": 17,
+      "dependencies": []
     },
     {
       "path": "src/app/models/cari.models.ts",
@@ -17881,37 +18564,39 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 65,
-      "size_bytes": 1252,
-      "hash": "23ee6e5634c6e7fb",
+      "lines": 55,
+      "size_bytes": 1098,
+      "hash": "0703df187cbe54b2",
       "exports": [
         "Cari",
         "CariMovement",
-        "MutabakatRecord",
-        "CariFasonFiyatHistory",
-        "CariFasonFiyat"
+        "MutabakatRecord"
       ],
-      "symbol_count": 5,
+      "symbol_count": 3,
       "dependencies": []
     },
     {
-      "path": "src/app/models/data-ownership.models.ts",
-      "name": "data-ownership.models.ts",
+      "path": "src/app/models/graph.models.ts",
+      "name": "graph.models.ts",
       "directory": "src/app/models",
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 58,
-      "size_bytes": 6385,
-      "hash": "e29956a73500c2b7",
+      "lines": 85,
+      "size_bytes": 1634,
+      "hash": "26d905fb0fe538f4",
       "exports": [
-        "DataDomainOwner",
-        "ProjectionTarget",
-        "EntityOwnershipContract",
-        "DATA_OWNERSHIP_REGISTRY",
-        "getOwnershipContract"
+        "GRAPH_NODE_LABELS",
+        "GraphNodeLabel",
+        "GRAPH_RELATIONSHIP_TYPES",
+        "GraphRelationshipType",
+        "GraphNode",
+        "GraphEdge",
+        "BusinessKnowledgeGraph",
+        "PositionedGraphNode",
+        "GraphNodeNeighborhood"
       ],
-      "symbol_count": 5,
+      "symbol_count": 9,
       "dependencies": []
     },
     {
@@ -17921,61 +18606,56 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 21,
-      "size_bytes": 836,
-      "hash": "8e394807e67ac7c3",
+      "lines": 20,
+      "size_bytes": 753,
+      "hash": "f52aa8d468a994ae",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
         "src/app/models/cari.models.ts",
         "src/app/models/order.models.ts",
+        "src/app/models/subcontracting.models.ts",
         "src/app/models/inventory.models.ts",
         "src/app/models/inventory-engine.models.ts",
-        "src/app/models/inventory-dashboard.models.ts",
-        "src/app/models/subcontracting.models.ts",
+        "src/app/models/inventory-analytics.models.ts",
         "src/app/models/workspace.models.ts",
-        "src/app/models/data-ownership.models.ts",
         "src/app/models/outbox.models.ts",
+        "src/app/models/graph.models.ts",
         "src/app/models/ai-assistant.models.ts",
-        "src/app/models/knowledge-graph.models.ts",
-        "src/app/models/ai-governance-rag.models.ts",
-        "src/app/models/ai-analytics-learning.models.ts",
+        "src/app/models/ai-governance.models.ts",
+        "src/app/models/ai-learning.models.ts",
         "src/app/models/product-intelligence.models.ts",
-        "src/app/models/product-intelligence-governance.models.ts",
-        "src/app/models/product-intelligence-taxonomy.models.ts",
+        "src/app/models/product-intelligence-gov.models.ts",
+        "src/app/models/product-intelligence-port.models.ts",
+        "src/app/models/aisrp.models.ts",
+        "src/app/models/aisrp-catalog.models.ts",
         "src/app/models/aisrp-recognition.models.ts",
-        "src/app/models/aisrp-identity.models.ts",
-        "src/app/models/aisrp-session.models.ts",
-        "src/app/models/recognition.models.ts"
+        "src/app/models/aisrp-session.models.ts"
       ]
     },
     {
-      "path": "src/app/models/inventory-dashboard.models.ts",
-      "name": "inventory-dashboard.models.ts",
+      "path": "src/app/models/inventory-analytics.models.ts",
+      "name": "inventory-analytics.models.ts",
       "directory": "src/app/models",
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 111,
-      "size_bytes": 2950,
-      "hash": "c10e5994a5f4e028",
+      "lines": 74,
+      "size_bytes": 1592,
+      "hash": "ce860da7bb0c83e0",
       "exports": [
-        "InventorySubView",
-        "InventoryEventType",
-        "InventoryDomainEvent",
-        "DashboardWidgetId",
-        "DashboardWidgetConfig",
-        "DuplicateScanPolicy",
-        "InventorySettings",
-        "IntelligenceCategory",
-        "IntelligenceSeverity",
-        "IntelligenceInsight",
-        "BarcodeEntityType",
+        "InventoryCounter",
         "InventoryBarcodePayload",
+        "BarcodeValidationResult",
+        "StockCoverageForecastRow",
+        "IntelligenceInsight",
+        "AnalyticsDashboardSummary",
         "InventoryIntelligenceExtensionPoint"
       ],
-      "symbol_count": 13,
-      "dependencies": []
+      "symbol_count": 7,
+      "dependencies": [
+        "src/app/models/inventory.models.ts"
+      ]
     },
     {
       "path": "src/app/models/inventory-engine.models.ts",
@@ -17984,26 +18664,25 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 159,
-      "size_bytes": 3557,
-      "hash": "57389b3ab0f1ebf2",
+      "lines": 161,
+      "size_bytes": 3588,
+      "hash": "a1047865fbbd1ef2",
       "exports": [
-        "PartCategory",
-        "PartAttribute",
-        "PartAttachment",
-        "StockItemStatus",
-        "Warehouse",
-        "StockLocation",
-        "StockItem",
         "SupplierPricePoint",
         "SupplierPart",
         "PurchaseQuotationSlot",
         "PurchaseQuotationComparison",
-        "InventoryOperationType",
-        "InventoryLedgerEntry"
+        "InventoryLedgerEntry",
+        "InventoryDomainEvent",
+        "DashboardWidgetConfig",
+        "InventorySettings",
+        "StockReceiptLine",
+        "StockReceipt"
       ],
-      "symbol_count": 13,
-      "dependencies": []
+      "symbol_count": 10,
+      "dependencies": [
+        "src/app/models/inventory.models.ts"
+      ]
     },
     {
       "path": "src/app/models/inventory.models.ts",
@@ -18012,48 +18691,27 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 143,
-      "size_bytes": 3489,
-      "hash": "bda96099d407e7bc",
+      "lines": 127,
+      "size_bytes": 3146,
+      "hash": "873de3821e41893e",
       "exports": [
-        "StokKarti",
         "StokHareketiType",
+        "DuplicateScanPolicy",
+        "DuplicatePolicy",
+        "InventorySubView",
+        "InventoryOperationType",
+        "InventoryEventType",
+        "BarcodeEntityType",
+        "DashboardWidgetId",
+        "StokKarti",
         "StokHareketi",
-        "StockReceiptLine",
-        "StockReceipt",
-        "InventoryCounter",
-        "AutoReorderItem",
-        "StokSayimRapor"
+        "StokSayimRapor",
+        "PartCategory",
+        "Warehouse",
+        "StockLocation",
+        "StockItem"
       ],
-      "symbol_count": 8,
-      "dependencies": [
-        "src/app/models/inventory-engine.models.ts"
-      ]
-    },
-    {
-      "path": "src/app/models/knowledge-graph.models.ts",
-      "name": "knowledge-graph.models.ts",
-      "directory": "src/app/models",
-      "language": "typescript",
-      "module": "models",
-      "layer": "model",
-      "lines": 101,
-      "size_bytes": 2055,
-      "hash": "3ab8d8a6c692eb36",
-      "exports": [
-        "GRAPH_NODE_LABELS",
-        "GraphNodeLabel",
-        "GRAPH_RELATIONSHIP_TYPES",
-        "GraphRelationshipType",
-        "GraphNode",
-        "GraphEdge",
-        "PositionedGraphNode",
-        "BusinessKnowledgeGraph",
-        "GraphNodeNeighborhood",
-        "OutboxQueueStats",
-        "OutboxProcessorLogEntry"
-      ],
-      "symbol_count": 11,
+      "symbol_count": 15,
       "dependencies": []
     },
     {
@@ -18063,19 +18721,21 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 77,
-      "size_bytes": 1671,
-      "hash": "69c070c825b85cad",
+      "lines": 133,
+      "size_bytes": 2998,
+      "hash": "95917430352d7548",
       "exports": [
         "Delivery",
         "SiparisKalem",
+        "ExchangeRateSnapshot",
         "Siparis",
         "PlannedOrderItem",
         "PlannedOrder",
         "Requisition",
-        "RequisitionList"
+        "RequisitionList",
+        "AutoReorderItem"
       ],
-      "symbol_count": 7,
+      "symbol_count": 9,
       "dependencies": []
     },
     {
@@ -18085,9 +18745,9 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 81,
-      "size_bytes": 1865,
-      "hash": "4fa153ce70898634",
+      "lines": 104,
+      "size_bytes": 3578,
+      "hash": "5a9a042732a537ef",
       "exports": [
         "OUTBOX_EVENT_TYPES",
         "OutboxEventType",
@@ -18095,62 +18755,67 @@
         "OutboxAggregateType",
         "OUTBOX_STATUSES",
         "OutboxProcessingStatus",
+        "OUTBOX_ENVELOPE_VERSION",
         "OUTBOX_FIELD_LIMITS",
-        "IntegrationOutboxEvent"
+        "IntegrationOutboxEvent",
+        "OutboxProcessorLogEntry",
+        "OutboxQueueStats",
+        "DataOwnershipContract",
+        "DATA_OWNERSHIP_REGISTRY",
+        "getOwnershipContract"
       ],
-      "symbol_count": 8,
+      "symbol_count": 14,
       "dependencies": []
     },
     {
-      "path": "src/app/models/product-intelligence-governance.models.ts",
-      "name": "product-intelligence-governance.models.ts",
+      "path": "src/app/models/product-intelligence-gov.models.ts",
+      "name": "product-intelligence-gov.models.ts",
       "directory": "src/app/models",
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 144,
-      "size_bytes": 3421,
-      "hash": "389f78e8d99392ae",
+      "lines": 125,
+      "size_bytes": 2750,
+      "hash": "0e31f78a15edc64f",
       "exports": [
-        "PiPolicyConfig",
-        "PiTerminologyRule",
         "PiDiscoveredFamily",
         "PiDuplicateCategoryAlert",
-        "PiCategoryVersionSnapshot",
         "PiCategoryChangePreview",
+        "PiCategoryVersionSnapshot",
+        "PiKnowledgeEdge",
+        "PiPolicyConfig",
         "PiFeedbackEvent",
-        "PiVerifiedExample",
-        "PiScenarioCheck",
-        "PiEvaluationReport",
-        "PiAuditEvent",
-        "PiModelEntry"
+        "PiAuditEvent"
       ],
-      "symbol_count": 12,
+      "symbol_count": 8,
       "dependencies": [
         "src/app/models/product-intelligence.models.ts"
       ]
     },
     {
-      "path": "src/app/models/product-intelligence-taxonomy.models.ts",
-      "name": "product-intelligence-taxonomy.models.ts",
+      "path": "src/app/models/product-intelligence-port.models.ts",
+      "name": "product-intelligence-port.models.ts",
       "directory": "src/app/models",
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 54,
-      "size_bytes": 1072,
-      "hash": "a4c2c539a4f6827b",
+      "lines": 99,
+      "size_bytes": 1960,
+      "hash": "1ed4a618b94886dd",
       "exports": [
-        "PiConfidenceBand",
-        "PiAuditFlagType",
+        "PiModelEntry",
+        "PiScenarioCheck",
+        "PiEvaluationReport",
         "PiPortCsvRowInput",
-        "PiPortClassification",
         "PiPortAuditFlag",
+        "PiPortClassification",
         "PiPortSummaryRow",
         "PiPortDeepBreakdownRow"
       ],
-      "symbol_count": 7,
-      "dependencies": []
+      "symbol_count": 8,
+      "dependencies": [
+        "src/app/models/product-intelligence.models.ts"
+      ]
     },
     {
       "path": "src/app/models/product-intelligence.models.ts",
@@ -18159,61 +18824,27 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 148,
-      "size_bytes": 3346,
-      "hash": "9d741822e5e5ce36",
+      "lines": 138,
+      "size_bytes": 3136,
+      "hash": "96b3189ffe1f1f1d",
       "exports": [
+        "PiConfidenceBand",
         "PiDecisionAction",
-        "PiCategoryLifecycleState",
-        "PiKnowledgeStatus",
         "PiRelationType",
+        "PiAuditFlagType",
+        "PiConfidenceBreakdown",
         "PiProductInput",
         "PiExtractedExpression",
         "PiExtractedAttribute",
-        "PiProductAnalysis",
-        "PiConfidenceBreakdown",
+        "PiCategoryNode",
         "PiCategoryCandidateScore",
         "PiClassificationResult",
-        "PiCategoryNode",
-        "PiKnowledgeEdge"
+        "PiProductAnalysis",
+        "PiTerminologyRule",
+        "PiVerifiedExample"
       ],
-      "symbol_count": 13,
-      "dependencies": [
-        "src/app/models/product-intelligence-taxonomy.models.ts"
-      ]
-    },
-    {
-      "path": "src/app/models/recognition.models.ts",
-      "name": "recognition.models.ts",
-      "directory": "src/app/models",
-      "language": "typescript",
-      "module": "models",
-      "layer": "model",
-      "lines": 157,
-      "size_bytes": 4585,
-      "hash": "71bd647f44cd5c23",
-      "exports": [
-        "RecognitionLifecycleState",
-        "MatchRiskLevel",
-        "RecognitionDecisionCode",
-        "RecognitionEvidenceType",
-        "EvidenceIndependentGroup",
-        "RecognitionEvidenceItem",
-        "CodeDiffSegment",
-        "TechnicalAttributeConflict",
-        "RecognitionCandidate",
-        "RecognitionOperationType",
-        "RecognitionOperationContext",
-        "RecognitionObservationInput",
-        "UnifiedRecognitionResult",
-        "ConfirmedAliasEntry",
-        "UnmatchedRecognitionEntry",
-        "RecognitionHistoryEntry"
-      ],
-      "symbol_count": 16,
-      "dependencies": [
-        "src/app/models/inventory.models.ts"
-      ]
+      "symbol_count": 14,
+      "dependencies": []
     },
     {
       "path": "src/app/models/subcontracting.models.ts",
@@ -18222,14 +18853,16 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 26,
-      "size_bytes": 600,
-      "hash": "ee3f88df0cb0649b",
+      "lines": 53,
+      "size_bytes": 1156,
+      "hash": "e053ab6ae7209384",
       "exports": [
         "SubcontractingWork",
-        "SubcontractingOrder"
+        "SubcontractingOrder",
+        "CariFasonFiyatHistory",
+        "CariFasonFiyat"
       ],
-      "symbol_count": 2,
+      "symbol_count": 4,
       "dependencies": []
     },
     {
@@ -18239,37 +18872,21 @@
       "language": "typescript",
       "module": "models",
       "layer": "model",
-      "lines": 90,
-      "size_bytes": 1872,
-      "hash": "05cde7b917404984",
+      "lines": 97,
+      "size_bytes": 1728,
+      "hash": "cd86a7da3ae48bf5",
       "exports": [
+        "JobShipment",
+        "Sablon",
         "NoteNotebook",
         "PlanningNote",
         "PlanningTodo",
         "CalendarEvent",
         "PlanningReminder",
-        "Bookmark",
-        "JobShipment",
-        "Sablon"
+        "Bookmark"
       ],
       "symbol_count": 8,
       "dependencies": []
-    },
-    {
-      "path": "src/app/types.ts",
-      "name": "types.ts",
-      "directory": "src/app",
-      "language": "typescript",
-      "module": "app-root",
-      "layer": "config",
-      "lines": 2,
-      "size_bytes": 32,
-      "hash": "a0cc0092ab34b0dc",
-      "exports": [],
-      "symbol_count": 0,
-      "dependencies": [
-        "src/app/models/index.ts"
-      ]
     },
     {
       "path": "src/assets/catalog/aurolis-reference-catalog.json",
@@ -18279,11 +18896,84 @@
       "module": "app-entry",
       "layer": "config",
       "lines": 1,
-      "size_bytes": 209596,
-      "hash": "bd651bc887faaf0b",
+      "size_bytes": 173319,
+      "hash": "30716202b98f74dc",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
+    },
+    {
+      "path": "src/db/ai-schema.ts",
+      "name": "ai-schema.ts",
+      "directory": "src/db",
+      "language": "typescript",
+      "module": "app-entry",
+      "layer": "config",
+      "lines": 63,
+      "size_bytes": 3484,
+      "hash": "fa30820c6661880b",
+      "exports": [
+        "aiGatewayApprovals",
+        "aiDocuments",
+        "aiAuditLogs"
+      ],
+      "symbol_count": 3,
+      "dependencies": []
+    },
+    {
+      "path": "src/db/drizzle.config.ts",
+      "name": "drizzle.config.ts",
+      "directory": "src/db",
+      "language": "typescript",
+      "module": "app-entry",
+      "layer": "config",
+      "lines": 30,
+      "size_bytes": 887,
+      "hash": "afebab276defab6a",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "src/db/index.ts",
+      "name": "index.ts",
+      "directory": "src/db",
+      "language": "typescript",
+      "module": "app-entry",
+      "layer": "barrel",
+      "lines": 29,
+      "size_bytes": 747,
+      "hash": "ed7486b70466c6d4",
+      "exports": [
+        "createPool",
+        "db"
+      ],
+      "symbol_count": 2,
+      "dependencies": [
+        "src/db/schema.ts"
+      ]
+    },
+    {
+      "path": "src/db/schema.ts",
+      "name": "schema.ts",
+      "directory": "src/db",
+      "language": "typescript",
+      "module": "app-entry",
+      "layer": "config",
+      "lines": 108,
+      "size_bytes": 5111,
+      "hash": "3d531a3f50eb491e",
+      "exports": [
+        "users",
+        "integrationOutbox",
+        "outboxConsumerReceipts",
+        "stockProjectionState",
+        "integrationOutboxDlq"
+      ],
+      "symbol_count": 5,
+      "dependencies": [
+        "src/db/ai-schema.ts"
+      ]
     },
     {
       "path": "src/index.html",
@@ -18293,10 +18983,26 @@
       "module": "app-entry",
       "layer": "config",
       "lines": 22,
-      "size_bytes": 1186,
-      "hash": "e496f796cc67e60b",
+      "size_bytes": 1170,
+      "hash": "1b47c0315d798fa2",
       "exports": [],
       "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "src/lib/firebase-admin.ts",
+      "name": "firebase-admin.ts",
+      "directory": "src/lib",
+      "language": "typescript",
+      "module": "app-entry",
+      "layer": "config",
+      "lines": 12,
+      "size_bytes": 343,
+      "hash": "493f904970c2a556",
+      "exports": [
+        "adminAuth"
+      ],
+      "symbol_count": 1,
       "dependencies": []
     },
     {
@@ -18306,14 +19012,13 @@
       "language": "typescript",
       "module": "app-entry",
       "layer": "config",
-      "lines": 17,
-      "size_bytes": 579,
-      "hash": "89bb314cbbf62a94",
+      "lines": 10,
+      "size_bytes": 316,
+      "hash": "3812d7d2fb3c975b",
       "exports": [],
       "symbol_count": 0,
       "dependencies": [
-        "src/app/app.ts",
-        "src/app/core/wasm/wasm-engine.ts"
+        "src/app/app.ts"
       ]
     },
     {
@@ -18323,9 +19028,9 @@
       "language": "css",
       "module": "app-entry",
       "layer": "config",
-      "lines": 123,
-      "size_bytes": 3522,
-      "hash": "f2ac2a862de17710",
+      "lines": 62,
+      "size_bytes": 1326,
+      "hash": "6acfdeee02d6f4eb",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -18337,9 +19042,9 @@
       "language": "javascript",
       "module": "app-entry",
       "layer": "config",
-      "lines": 45,
-      "size_bytes": 1498,
-      "hash": "1ee8e51b4b03afb2",
+      "lines": 8,
+      "size_bytes": 160,
+      "hash": "3f4309c4f6034e50",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -18351,9 +19056,9 @@
       "language": "json",
       "module": "root-config",
       "layer": "config",
-      "lines": 18,
-      "size_bytes": 248,
-      "hash": "f22bd93684f8d17f",
+      "lines": 11,
+      "size_bytes": 267,
+      "hash": "425c002d654e5e38",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -18365,9 +19070,9 @@
       "language": "json",
       "module": "root-config",
       "layer": "config",
-      "lines": 33,
-      "size_bytes": 829,
-      "hash": "06f34b86a17fdcc1",
+      "lines": 29,
+      "size_bytes": 807,
+      "hash": "5f85185d52fee6ae",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -18379,9 +19084,9 @@
       "language": "json",
       "module": "root-config",
       "layer": "config",
-      "lines": 43,
-      "size_bytes": 2358,
-      "hash": "0d80d5c3b23ca443",
+      "lines": 28,
+      "size_bytes": 1546,
+      "hash": "a7709e22c7692d5b",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -18389,596 +19094,16 @@
   ],
   "excluded": [
     {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.system_generated/logs/media/step_499_media_1.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.system_generated/logs/media/step_499_media_2.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.system_generated/logs/media/step_499_media_3.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.system_generated/logs/media/step_807_media_3.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.system_generated/logs/media/step_807_media_4.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.system_generated/logs/media/step_807_media_5.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/final-1366-empty.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/final-1366-loaded.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/final-1440-loaded.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/media_1796977072584_16e07f7e.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/media_1796977073460_efcf9551.jpg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/opt-1366-raw.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/opt-1366-table.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/opt-1440-table.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/r1-desktop-home.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/r1-desktop-pi-overview.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/step3-1366-fixed.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/verify-mobile-390.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/verify-pi-2439.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/verify-pi-overview.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/verify-wizard-fixed.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.tempmediaStorage/verify-wizard-step2.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.system_generated/logs/media/step_1423_media_0.jpg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.system_generated/logs/media/step_1423_media_1.jpg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.system_generated/logs/media/step_1423_media_2.jpg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.system_generated/logs/media/step_1423_media_3.jpg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.system_generated/logs/media/step_1491_media_0.jpg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.system_generated/logs/media/step_1612_media_0.jpg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.system_generated/logs/media/step_1680_media_0.jpg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.system_generated/logs/media/step_1778_media_0.jpg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.system_generated/logs/media/step_1845_media_0.jpg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/analiz-desktop-bottom-v2.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/analiz-desktop-bottom.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/analiz-desktop-top-v2.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/analiz-desktop-top.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/analiz-mobile-v2.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/analiz-mobile.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/m2b-step2.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/m3-step3.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/m4-mobile.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/m4-step4.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/media_1796891477654_79393ba1.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/media_1796891478435_7a6cf375.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/media_1796893633997_703281f2.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/media_1796893634699_c99d90ec.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/media_1796897642231_ba30943e.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/media_1796897643518_b83512a4.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/media_1796897646015_840671fe.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/media_1796897831945_bf744350.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/media_1796897832269_62613902.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/p10-analytics.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/p11-learning-eval.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/p8-gateway.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/p9-chat-rag.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/p9-rag.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/r1-unified-products.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/r2-cards.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/r2-mobile.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/r2-movements.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/r2-overview.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/rapor-desktop-bottom.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/rapor-desktop-top.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/rapor-desktop-v2.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/rapor-mobile.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/stok-defteri-cards-inspector.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/stok-defteri-initial.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/stok-defteri-overview.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/stok-desktop-bottom.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/stok-desktop-top.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/stok-desktop-v2.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/stok-mobile-v2.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/stok-mobile.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/v3-mobile-products.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/v3-wizard-step2.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/v3-wizard-step4.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/wiz-mobile.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/wiz-step1-empty.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/wiz-step1-filled.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/wiz-step2.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.tempmediaStorage/wiz-step4.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.tempmediaStorage/p6-graph-r2.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.tempmediaStorage/p6-graph.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.tempmediaStorage/p7-outbox-initial.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.tempmediaStorage/p7-outbox-processed.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.tempmediaStorage/r1-ai-active.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.tempmediaStorage/r1-ai-bottom.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.tempmediaStorage/r1-ai-empty.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.tempmediaStorage/r1-ai-runtime.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.tempmediaStorage/r1-overview-top.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.tempmediaStorage/r1-overview.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.tempmediaStorage/r1-quotations.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.tempmediaStorage/r1-stock.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.tempmediaStorage/r1-warehouses.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.tempmediaStorage/r2-ai-chart.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.tempmediaStorage/r2-ai-empty.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.tempmediaStorage/r2-overview.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.tempmediaStorage/r2-stock.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.system_generated/logs/media/step_808_media_0.jpg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.system_generated/logs/media/step_808_media_1.jpg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/bulk-confirm.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/bulk-selected-fixed.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/bulk-selected.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/cari_hareketleri_fixed.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/media_1796907533852_c39ce445.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/media_1796907534532_72918c5a.jpg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/media_1796907534806_feae78a6.jpg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/media_1796907535198_3d3c88cb.jpg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/media_1796907589306_50e62da8.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/media_1796907589889_d279c0c2.jpg",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/media_1796907590508_667cb2f8.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/media_1796907590857_16c3dbaf.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/media_1796907591212_b63f343a.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/media_1796907591635_aca806ab.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/media_1796909083467_9dfddc63.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/media_1796909084855_df84c8c9.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/media_1796971736693_4b9e49b1.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/media_1796971780344_9efa39cb.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/media_1796971780763_23f06902.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/media_1796971781159_3903412b.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/media_1796971781560_79ab4c02.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/mutabakat_fixed.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/ops_mobile.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/r1-satinalma-fason.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/r1-satinalma-planlama.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/r1-satinalma-siparisler.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/r1-satinalma-talepler.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/r1-shell-collapsed.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/r1-shell-mobile.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/r2-mal-kabul.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/r2-planlama.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/r2-shell-bell-open.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/r2-shell-desktop.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/r2-siparisler-modal.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/r2-talepler.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/receipts_desktop.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/stock_barcode_desktop.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/warehouses_desktop.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/xlsx-step1.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/xlsx-step2.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/xlsx-step3.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/xlsx-v2-step1.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/xlsx-v2-step2.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.tempmediaStorage/xlsx-v2-step3.png",
-      "reason": "binary-asset"
-    },
-    {
-      "path": ".angular/",
-      "reason": "excluded-directory"
-    },
-    {
       "path": ".env.example",
       "reason": "sensitive-security-policy"
     },
     {
-      "path": ".git/",
-      "reason": "excluded-directory"
-    },
-    {
-      "path": "Cargo.lock",
-      "reason": "excluded-file"
-    },
-    {
       "path": "dist/",
       "reason": "excluded-directory"
+    },
+    {
+      "path": "favicon.ico",
+      "reason": "binary-asset"
     },
     {
       "path": "firebase-applet-config.json",
@@ -19053,59 +19178,19 @@
       "reason": "binary-asset"
     },
     {
+      "path": "public/favicon.ico",
+      "reason": "binary-asset"
+    },
+    {
       "path": "src/assets/icons/icon-192.svg",
       "reason": "binary-asset"
     },
     {
       "path": "src/assets/icons/icon-512.svg",
       "reason": "binary-asset"
-    },
-    {
-      "path": "src/assets/wasm/siparis_engine.wasm",
-      "reason": "binary-asset"
-    },
-    {
-      "path": "target/",
-      "reason": "excluded-directory"
     }
   ],
   "unindexed": [
-    {
-      "path": " (2).gitignore",
-      "reason": "unsupported-extension:.gitignore"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.system_generated/logs/media/step_499_media_0.csv",
-      "reason": "unsupported-extension:.csv"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.system_generated/logs/media/step_499_media_4.txt",
-      "reason": "unsupported-extension:.txt"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.system_generated/logs/media/step_807_media_0.csv",
-      "reason": "unsupported-extension:.csv"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.system_generated/logs/media/step_807_media_1.txt",
-      "reason": "unsupported-extension:.txt"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/08066636-b98c-4ca1-bc03-53037f418b78/.system_generated/logs/media/step_807_media_2.csv",
-      "reason": "unsupported-extension:.csv"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/586ff097-66af-4337-bad6-cef585c9a5b9/.system_generated/logs/media/step_975_media_0.txt",
-      "reason": "unsupported-extension:.txt"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/9dd6813e-1b12-4e8a-80b0-d672ae1bbae2/.system_generated/logs/media/step_762_media_0.txt",
-      "reason": "unsupported-extension:.txt"
-    },
-    {
-      "path": ".aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1/.system_generated/logs/media/step_1540_media_0.txt",
-      "reason": "unsupported-extension:.txt"
-    },
     {
       "path": ".cursor/rules/ai-governance.mdc",
       "reason": "unsupported-extension:.mdc"
@@ -19131,6 +19216,10 @@
       "reason": "unsupported-extension:.sql"
     },
     {
+      "path": "database/ai/003_gateway_rag_persistence.sql",
+      "reason": "unsupported-extension:.sql"
+    },
+    {
       "path": "database/ai/alembic.ini",
       "reason": "unsupported-extension:.ini"
     },
@@ -19148,6 +19237,10 @@
     },
     {
       "path": "database/core/001_core_schema.sql",
+      "reason": "unsupported-extension:.sql"
+    },
+    {
+      "path": "database/core/002_outbox_bridge_hardening.sql",
       "reason": "unsupported-extension:.sql"
     },
     {
@@ -19183,8 +19276,16 @@
       "reason": "unsupported-extension:none"
     },
     {
+      "path": "public/assets/aistudio/Paste_December_18__2026_-_8_21AM_d6b5a7a8",
+      "reason": "unsupported-extension:none"
+    },
+    {
       "path": "public/assets/aistudio/Stok_Kategorili_Liste_f2843d45.csv",
       "reason": "unsupported-extension:.csv"
+    },
+    {
+      "path": "services/ai-service/Dockerfile",
+      "reason": "unsupported-extension:none"
     },
     {
       "path": "services/ai-service/agents/__init__.py",
@@ -19231,6 +19332,10 @@
       "reason": "unsupported-extension:.py"
     },
     {
+      "path": "services/ai-service/gateway/persistence.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
       "path": "services/ai-service/learning/__init__.py",
       "reason": "unsupported-extension:.py"
     },
@@ -19259,12 +19364,20 @@
       "reason": "unsupported-extension:.txt"
     },
     {
+      "path": "services/ai-service/tests/test_gateway_rag_d2.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
       "path": "services/ai-service/tools/__init__.py",
       "reason": "unsupported-extension:.py"
     },
     {
       "path": "services/ai-service/tools/business_tools.py",
       "reason": "unsupported-extension:.py"
+    },
+    {
+      "path": "services/event-worker/Dockerfile",
+      "reason": "unsupported-extension:none"
     },
     {
       "path": "services/event-worker/config.py",
@@ -19275,7 +19388,19 @@
       "reason": "unsupported-extension:.py"
     },
     {
+      "path": "services/event-worker/handlers/envelope.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
       "path": "services/event-worker/handlers/event_router.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
+      "path": "services/event-worker/handlers/firestore_bridge.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
+      "path": "services/event-worker/handlers/retry_policy.py",
       "reason": "unsupported-extension:.py"
     },
     {
@@ -19283,8 +19408,16 @@
       "reason": "unsupported-extension:.txt"
     },
     {
+      "path": "services/event-worker/tests/test_outbox_bridge_and_graph.py",
+      "reason": "unsupported-extension:.py"
+    },
+    {
       "path": "services/event-worker/worker.py",
       "reason": "unsupported-extension:.py"
+    },
+    {
+      "path": "services/graph-service/Dockerfile",
+      "reason": "unsupported-extension:none"
     },
     {
       "path": "services/graph-service/api/__init__.py",

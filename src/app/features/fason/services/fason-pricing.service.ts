@@ -69,7 +69,7 @@ export class FasonPricingService {
     const updatedHistory: CariFasonFiyatHistory[] = [
       ...(fiyat.history || []),
       { price: priceVal, currency: curVal, date: today, note: noteVal }
-    ];
+    ].slice(-50);
     await this.store.db.saveCariFasonFiyat({
       ...fiyat,
       price: priceVal,
@@ -129,6 +129,7 @@ export class FasonPricingService {
     const today = this.ui.todayIsoDate;
     const currency = this.wizardCurrency();
 
+    const batchItems: CariFasonFiyat[] = [];
     for (const stockId of this.wizardSelectedStockIds()) {
       const stock = this.store.stokKartlari().find(s => s.id === stockId);
       if (!stock) continue;
@@ -137,28 +138,23 @@ export class FasonPricingService {
       const existing = this.store.cariFasonFiyatlar().find(f => f.id === id);
       const historyRecord: CariFasonFiyatHistory = { price, currency, date: today, note: 'Fiyat Listesi Sihirbazı' };
 
-      if (existing) {
-        await this.store.db.saveCariFasonFiyat({
-          ...existing,
-          price,
-          currency,
-          lastUpdated: today,
-          history: [...existing.history, historyRecord]
-        });
-      } else {
-        await this.store.db.saveCariFasonFiyat({
-          id,
-          cariId: cari.id,
-          cariName: cari.name,
-          productCode: stock.productCode,
-          productName: stock.productName,
-          price,
-          currency,
-          lastUpdated: today,
-          history: [historyRecord]
-        });
-      }
+      batchItems.push(
+        existing
+          ? { ...existing, price, currency, lastUpdated: today, history: [...(existing.history || []), historyRecord].slice(-50) }
+          : {
+              id,
+              cariId: cari.id,
+              cariName: cari.name,
+              productCode: stock.productCode,
+              productName: stock.productName,
+              price,
+              currency,
+              lastUpdated: today,
+              history: [historyRecord]
+            }
+      );
     }
+    if (batchItems.length > 0) await this.store.db.saveCariFasonFiyatlar(batchItems);
     this.closePriceListWizard();
   }
 }

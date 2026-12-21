@@ -1,4 +1,5 @@
 import { Injectable, computed, inject, signal } from '@angular/core';
+import type { AtomicWriteOperation } from '../../../core/database/firestore-helpers';
 import { computeStockConsumptionTrend, computeStockReportSummary } from '../../../core/domain/stock-analytics.utils';
 import type { EnrichedStock } from '../../../core/domain/stock-enrichment.utils';
 import { generateStockReportPdf } from '../../../core/pdf/stock-pdf.utils';
@@ -176,21 +177,24 @@ export class InventoryService {
       this.isBulkDeleting.set(true);
       try {
         const relatedItems = resolveRelatedStockItemIds(targets, this.store.invDb.stockItems());
-        await this.store.db.deleteStoklar(targets);
-        if (relatedItems.length > 0) await this.store.invDb.deleteStockItems(relatedItems);
+        const ops: AtomicWriteOperation[] = [
+          ...targets.map(id => ({ colName: 'stoklar' as const, id, data: {}, mode: 'delete' as const })),
+          ...relatedItems.map(id => ({ colName: 'stockItems' as const, id, data: {}, mode: 'delete' as const }))
+        ];
+        await this.store.db.commitAtomic(ops);
         this.selectedStockIds.update(prev => pruneDeletedStockSelection(prev, targets));
       } finally { this.isBulkDeleting.set(false); }
     });
   }
 
-  applyBulkTags(): void {
+  async applyBulkTags(): Promise<void> {
     const { category, tags } = this.bulkTaggingForm.value;
     const ids = this.selectedStockIds();
-    this.store.allFirestoreStokKartlari.update(stocks => applyBulkTagsToList(stocks, ids, category, tags));
-    ids.forEach(id => {
-      const stok = this.store.stokKartlari().find(s => s.id === id);
-      if (stok) void this.store.db.saveStok(stok);
-    });
+    const idSet = new Set(ids);
+    const updatedAll = applyBulkTagsToList(this.store.allFirestoreStokKartlari(), ids, category, tags);
+    this.store.allFirestoreStokKartlari.set(updatedAll);
+    const changed = updatedAll.filter(s => idSet.has(s.id));
+    if (changed.length > 0) await this.store.db.saveStoklar(changed);
     this.isBulkTaggingModalOpen.set(false);
     this.bulkTaggingForm.reset();
     this.selectedStockIds.set([]);

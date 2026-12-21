@@ -1,4 +1,5 @@
 import type { Siparis, SiparisKalem } from '../../models';
+import { computeLineFinancials, computeOrderFinancialSummary } from '../domain/financial-document.utils';
 import { getItemReceivedQty, getItemRemainingQty } from '../domain/order-math.utils';
 import { formatDateTr, pdfSafe } from './pdf-font.utils';
 
@@ -31,38 +32,19 @@ export const PENDING_ORDER_COLUMNS: readonly string[] = [
   'NOT'
 ];
 
-function formatMoney(val: number, currency: string): string {
-  return `${val.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency}`;
+function formatMoney(val: number, currency: string | undefined): string {
+  return `${val.toLocaleString('tr-TR', { minimumFractionDigits: 2, maximumFractionDigits: 2 })} ${currency || '₺'}`;
 }
 
 export function calcPendingItemTotals(item: SiparisKalem, qty: number) {
-  const rawTotal = qty * (item.price ?? 0);
-  const discount = rawTotal * ((item.discountRate ?? 0) / 100);
-  const discTotal = rawTotal - discount;
-  const vr = item.vatRate ?? 0;
-
-  const vatBase = item.vatType === 'including' ? discTotal / (1 + vr / 100) : discTotal;
-  const vatAmount = item.vatType === 'including' ? discTotal - vatBase : discTotal * (vr / 100);
-
-  let tevkifatAmount = 0;
-  if (item.tevkifatRate && item.tevkifatRate !== 'none') {
-    const parts = item.tevkifatRate.split('/');
-    if (parts.length === 2) {
-      const num = parseFloat(parts[0]);
-      const den = parseFloat(parts[1]);
-      if (!isNaN(num) && !isNaN(den) && den !== 0) {
-        tevkifatAmount = vatAmount * (num / den);
-      }
-    }
-  }
-
+  const b = computeLineFinancials(item, qty);
   return {
-    rawTotal,
-    discount,
-    vatBase,
-    vatAmount,
-    tevkifatAmount,
-    netTotal: vatBase + vatAmount - tevkifatAmount
+    rawTotal: b.rawTotal,
+    discount: b.discountAmount,
+    vatBase: b.vatBase,
+    vatAmount: b.vatAmount,
+    tevkifatAmount: b.tevkifatAmount,
+    netTotal: b.netPayable
   };
 }
 
@@ -92,12 +74,8 @@ export function buildPendingOrderRows(
     const displayItems = order.items || [];
     if (displayItems.length === 0) return;
 
-    let accumRawTotal = 0;
-    let accumDiscount = 0;
-    let accumVatBase = 0;
-    let accumVatAmount = 0;
-    let accumTevkifatAmount = 0;
-    let accumNetTotal = 0;
+    const summary = computeOrderFinancialSummary(order);
+    const orderedTotals = summary.ordered;
 
     displayItems.forEach(item => {
       pendingKalemCount++;
@@ -105,13 +83,6 @@ export function buildPendingOrderRows(
       const ordered = item.quantity || 0;
       const received = getItemReceivedQty(item);
       const calcs = calcPendingItemTotals(item, ordered);
-
-      accumRawTotal += calcs.rawTotal;
-      accumDiscount += calcs.discount;
-      accumVatBase += calcs.vatBase;
-      accumVatAmount += calcs.vatAmount;
-      accumTevkifatAmount += calcs.tevkifatAmount;
-      accumNetTotal += calcs.netTotal;
 
       const productDesc = (item.productCode ? `[${item.productCode}] ` : '') + item.productName;
       const vatTypeSuffix = item.vatType === 'including' ? 'Dahil' : '+KDV';
@@ -138,16 +109,16 @@ export function buildPendingOrderRows(
       rawRows.push(['', '', '', s(label), '', '', '', '', '', '', formatMoney(val, order.currency), '']);
     };
 
-    addSummaryRow('Sipariş Toplamı (Tam Liste):', accumRawTotal);
-    if (accumDiscount > 0) {
-      addSummaryRow('(-) İskonto Toplamı:', accumDiscount);
-      addSummaryRow('KDV Matrahı:', accumVatBase);
+    addSummaryRow('Sipariş Toplamı (Tam Liste):', orderedTotals.rawTotal);
+    if (orderedTotals.discountTotal > 0) {
+      addSummaryRow('(-) İskonto Toplamı:', orderedTotals.discountTotal);
+      addSummaryRow('KDV Matrahı:', orderedTotals.vatBaseTotal);
     }
-    addSummaryRow('Hesaplanan KDV:', accumVatAmount);
-    if (accumTevkifatAmount > 0) {
-      addSummaryRow('(-) Tevkifat Toplamı:', accumTevkifatAmount);
+    addSummaryRow('Hesaplanan KDV:', orderedTotals.vatTotal);
+    if (orderedTotals.tevkifatTotal > 0) {
+      addSummaryRow('(-) Tevkifat Toplamı:', orderedTotals.tevkifatTotal);
     }
-    addSummaryRow('SİPARİŞ NET TOPLAMI:', accumNetTotal);
+    addSummaryRow('SİPARİŞ NET TOPLAMI:', orderedTotals.netPayable);
 
     if (orderIdx < sortedOrders.length - 1) {
       rawRows.push(['', '', '', '', '', '', '', '', '', '', '', '']);

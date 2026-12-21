@@ -28,6 +28,14 @@
   @for (order of orders.activeFilteredSiparisler(); track order.id) {
     <app-siparisler-card [order]="order" />
   }
+  @if (store.db.hasMore()['siparisler']) {
+    <div class="flex justify-center pt-1">
+      <button type="button" (click)="store.db.loadMore('siparisler')" [disabled]="store.db.loadingMore()['siparisler']"
+              class="px-5 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 disabled:opacity-50 text-xs font-semibold text-slate-700 shadow-2xs cursor-pointer">
+        {{ store.db.loadingMore()['siparisler'] ? 'Siparişler Yükleniyor...' : 'Daha Fazla Sipariş Yükle' }}
+      </button>
+    </div>
+  }
 </div>
 
 @if (orders.activeFilteredSiparisler().length === 0) {

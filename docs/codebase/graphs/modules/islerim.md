@@ -16,6 +16,7 @@ flowchart LR
   features_islerim -->|7| models["models"]
   features_islerim -->|7| core_state["core/state"]
   features_islerim -->|2| core_import_export["core/import-export"]
+  features_islerim -->|1| core_database["core/database"]
   features_islerim -->|1| core_domain["core/domain"]
   features_planning["features/planning"] -->|5| features_islerim
   features_shell["features/shell"] -->|5| features_islerim

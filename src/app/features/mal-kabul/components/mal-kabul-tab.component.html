@@ -34,6 +34,17 @@
     </div>
   </div>
 
+  @if (mk.feedback(); as fb) {
+    <div role="status"
+         [class]="fb.type === 'error' ? 'bg-rose-50 border-rose-200 text-rose-800' : fb.type === 'success' ? 'bg-emerald-50 border-emerald-200 text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-700'"
+         class="rounded-xl border px-4 py-3 text-xs font-medium flex items-center justify-between gap-3">
+      <span>{{ fb.text }}</span>
+      <button type="button" (click)="mk.clearFeedback()" class="text-current opacity-70 hover:opacity-100 cursor-pointer shrink-0">
+        <mat-icon class="text-[16px]">close</mat-icon>
+      </button>
+    </div>
+  }
+
   @if (mk.malKabulTab() === 'siparis') {
     <app-mal-kabul-siparis />
   } @else if (mk.malKabulTab() === 'fason') {

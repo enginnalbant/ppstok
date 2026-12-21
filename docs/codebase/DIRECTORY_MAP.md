@@ -2,16 +2,19 @@
 
 | Directory | Indexed Files |
 |---|---:|
-| `.` | 19 |
-| `.aistudio/artifacts/brain/cb0acedc-26a0-44cf-bca8-e7f91a60bee1` | 2 |
+| `.` | 23 |
 | `.github` | 1 |
 | `.github/workflows` | 1 |
 | `.kiro/steering` | 1 |
 | `docs` | 1 |
+| `docs/adr` | 5 |
 | `docs/ai-bi` | 1 |
 | `docs/aisrp` | 3 |
 | `docs/aisrp/catalog` | 1 |
+| `docs/domain` | 2 |
 | `docs/product-intelligence` | 11 |
+| `docs/runbooks` | 4 |
+| `drizzle/meta` | 1 |
 | `rust` | 1 |
 | `rust/crates/aisrp-api` | 1 |
 | `rust/crates/aisrp-api/src` | 5 |
@@ -27,10 +30,10 @@
 | `rust/crates/siparis-domain/src` | 13 |
 | `rust/crates/siparis-wasm` | 1 |
 | `rust/crates/siparis-wasm/src` | 7 |
-| `scripts` | 6 |
+| `scripts` | 8 |
 | `scripts/indexer` | 9 |
 | `src` | 4 |
-| `src/app` | 6 |
+| `src/app` | 5 |
 | `src/app/core` | 1 |
 | `src/app/core/aisrp` | 1 |
 | `src/app/core/aisrp/capture` | 3 |
@@ -56,12 +59,12 @@
 | `src/app/core/aisrp/tests` | 9 |
 | `src/app/core/aisrp/vision` | 9 |
 | `src/app/core/charts` | 1 |
-| `src/app/core/database` | 7 |
-| `src/app/core/domain` | 12 |
+| `src/app/core/database` | 13 |
+| `src/app/core/domain` | 22 |
 | `src/app/core/domain/product-intelligence` | 14 |
-| `src/app/core/domain/tests` | 3 |
+| `src/app/core/domain/tests` | 14 |
 | `src/app/core/import-export` | 6 |
-| `src/app/core/outbox` | 4 |
+| `src/app/core/outbox` | 6 |
 | `src/app/core/pdf` | 13 |
 | `src/app/core/product-intelligence` | 4 |
 | `src/app/core/recognition` | 8 |
@@ -72,13 +75,13 @@
 | `src/app/features` | 1 |
 | `src/app/features/ai-assistant` | 1 |
 | `src/app/features/ai-assistant/components` | 19 |
-| `src/app/features/ai-assistant/engines` | 19 |
+| `src/app/features/ai-assistant/engines` | 21 |
 | `src/app/features/ai-assistant/services` | 4 |
 | `src/app/features/aisrp` | 1 |
 | `src/app/features/aisrp/components` | 14 |
 | `src/app/features/cari` | 1 |
 | `src/app/features/cari/components` | 36 |
-| `src/app/features/cari/logic` | 6 |
+| `src/app/features/cari/logic` | 7 |
 | `src/app/features/cari/modals` | 4 |
 | `src/app/features/cari/services` | 3 |
 | `src/app/features/dashboard` | 1 |
@@ -113,7 +116,7 @@
 | `src/app/features/local-db/services` | 2 |
 | `src/app/features/mal-kabul` | 1 |
 | `src/app/features/mal-kabul/components` | 12 |
-| `src/app/features/mal-kabul/logic` | 2 |
+| `src/app/features/mal-kabul/logic` | 4 |
 | `src/app/features/mal-kabul/services` | 1 |
 | `src/app/features/orders` | 1 |
 | `src/app/features/orders/components` | 20 |
@@ -131,12 +134,12 @@
 | `src/app/features/purchasing/tests` | 1 |
 | `src/app/features/shell` | 1 |
 | `src/app/features/shell/components` | 16 |
-| `src/app/features/shell/logic` | 3 |
-| `src/app/features/shell/modals` | 11 |
+| `src/app/features/shell/logic` | 2 |
+| `src/app/features/shell/modals` | 2 |
 | `src/app/features/tools` | 1 |
-| `src/app/features/tools/components` | 10 |
-| `src/app/features/tools/logic` | 2 |
-| `src/app/features/tools/modals` | 2 |
+| `src/app/features/tools/components` | 1 |
 | `src/app/features/tools/services` | 1 |
-| `src/app/models` | 21 |
+| `src/app/models` | 20 |
 | `src/assets/catalog` | 1 |
+| `src/db` | 4 |
+| `src/lib` | 1 |

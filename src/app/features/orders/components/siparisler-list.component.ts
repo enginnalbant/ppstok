@@ -1,5 +1,6 @@
 import { ChangeDetectionStrategy, Component, computed, inject } from '@angular/core';
 import { MatIconModule } from '@angular/material/icon';
+import { AppStoreService } from '../../../core/state/app-store.service';
 import { OrderFormService } from '../services/order-form.service';
 import { OrdersService } from '../services/orders.service';
 import { SiparislerCardComponent } from './siparisler-card.component';
@@ -11,6 +12,7 @@ import { SiparislerCardComponent } from './siparisler-card.component';
   changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class SiparislerListComponent {
+  readonly store = inject(AppStoreService);
   readonly orders = inject(OrdersService);
   readonly orderForm = inject(OrderFormService);
 

@@ -1,4 +1,5 @@
 import { Injectable, inject, signal } from '@angular/core';
+import type { AtomicWriteOperation } from '../../../core/database/firestore-helpers';
 import { generatePlanningFormPdf } from '../../../core/pdf/planning-form-pdf.utils';
 import { generatePlanningMatrixPdf } from '../../../core/pdf/planning-matrix-pdf.utils';
 import { AppStoreService } from '../../../core/state/app-store.service';
@@ -54,20 +55,24 @@ export class ApprovalWizardService {
     if (q) this.selectedSupplierForForm.set(q.supplier);
   }
 
-  removeApprovalItemToRequisitions(itemToRemove: PlannedOrderItem): void {
+  async removeApprovalItemToRequisitions(itemToRemove: PlannedOrderItem): Promise<void> {
     const activeGroup = this.activeApprovalGroup();
     if (!activeGroup) return;
     const today = new Date().toISOString().split('T')[0];
-    this.store.db.saveTalep(buildRestoredRequisition(itemToRemove.productName, itemToRemove.productCode, itemToRemove.quantity, today));
-
+    const restored = buildRestoredRequisition(itemToRemove.productName, itemToRemove.productCode, itemToRemove.quantity, today);
     const remainingItems = activeGroup.items.filter(i => i.id !== itemToRemove.id);
+    const ops: AtomicWriteOperation[] = [
+      { colName: 'talepler', id: restored.id, data: restored as unknown as Record<string, unknown> }
+    ];
     if (remainingItems.length === 0) {
-      this.store.db.deletePlannedOrder(activeGroup.id);
+      ops.push({ colName: 'plannedOrders', id: activeGroup.id, data: {}, mode: 'delete' });
+      await this.store.db.commitAtomic(ops);
       this.isApprovalWizardOpen.set(false);
       this.activeApprovalGroup.set(null);
     } else {
       const updatedGroup = { ...activeGroup, items: remainingItems };
-      this.store.db.savePlannedOrder(updatedGroup);
+      ops.push({ colName: 'plannedOrders', id: updatedGroup.id, data: updatedGroup as unknown as Record<string, unknown> });
+      await this.store.db.commitAtomic(ops);
       this.activeApprovalGroup.set(updatedGroup);
     }
   }
@@ -151,12 +156,15 @@ export class ApprovalWizardService {
     await generatePlanningFormPdf({ supplier, groupId: activeGroup.id, currency: activeGroup.currency, items, subtotal, vat, grandTotal: subtotal + vat });
   }
 
-  confirmFinalApprovals(): void {
+  async confirmFinalApprovals(): Promise<void> {
     const activeGroup = this.activeApprovalGroup();
     if (!activeGroup) return;
     const newlyApprovedPlans = buildApprovedVendorPlans(activeGroup, this.selectedQuotes(), this.store.cariler());
-    newlyApprovedPlans.forEach(p => this.store.db.savePlannedOrder(p));
-    this.store.db.deletePlannedOrder(activeGroup.id);
+    const ops: AtomicWriteOperation[] = [
+      ...newlyApprovedPlans.map(p => ({ colName: 'plannedOrders' as const, id: p.id, data: p as unknown as Record<string, unknown> })),
+      { colName: 'plannedOrders', id: activeGroup.id, data: {}, mode: 'delete' }
+    ];
+    await this.store.db.commitAtomic(ops);
     this.isApprovalWizardOpen.set(false);
   }
 }

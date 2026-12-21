@@ -1,5 +1,8 @@
 import { jsPDF } from 'jspdf';
 import autoTable from 'jspdf-autotable';
+import type { Cari, Siparis } from '../../models';
+import { computeLineFinancials, computeOrderFinancialSummary } from '../domain/financial-document.utils';
+import { getItemReceivedQty } from '../domain/order-math.utils';
 import { loadPdfUnicodeFont, pdfSafe } from './pdf-font.utils';
 import {
   renderFasonDetailPdf,
@@ -14,6 +17,27 @@ export type {
   OrderDetailPdfInput,
   SiparisDetailPdfData
 } from './order-detail-pdf-builders.utils';
+
+export function buildSiparisDetailPdfData(
+  order: Siparis,
+  cariName: string,
+  cari?: Partial<Cari> | null,
+  cleanNotes?: string
+): SiparisDetailPdfData {
+  const summary = computeOrderFinancialSummary(order);
+  return {
+    order,
+    cariName,
+    cari,
+    getItemTotalWithVat: it =>
+      computeLineFinancials(it, summary.isFinalized ? getItemReceivedQty(it) : it.quantity).netPayable,
+    grossTotal: summary.payable.vatBaseTotal,
+    vatTotal: summary.payable.vatTotal,
+    tevkifatTotal: summary.payable.tevkifatTotal,
+    netTotal: summary.payable.netPayable,
+    cleanNotes
+  };
+}
 
 function renderSiparisDetailPdf(
   doc: jsPDF,
