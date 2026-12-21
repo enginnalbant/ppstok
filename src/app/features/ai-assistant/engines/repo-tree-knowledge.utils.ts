@@ -29,9 +29,10 @@ export interface RepoTreeQueryResult {
 }
 
 const STOP_WORDS = new Set([
-  've', 'ile', 'icin', 'bir', 'bu', 'su', 'ne', 'nerede', 'hangi', 'goster', 'listele', 'ozetle', 'raporla',
-  'proje', 'klasor', 'dizin', 'dosya', 'agac', 'agaci', 'yapisi', 'haritasi', 'harita', 'iliski', 'iliskileri',
-  'tabani', 'kod', 'var', 'nedir', 'nasil'
+  've', 'ile', 'icin', 'bir', 'bu', 'su', 'ne', 'nerede', 'hangi', 'dosyada', 'goster', 'listele', 'ozetle',
+  'raporla', 'proje', 'klasor', 'dizin', 'dosya', 'agac', 'agaci', 'agacini', 'yapi', 'yapisi', 'yapisini',
+  'harita', 'haritasi', 'haritasini', 'iliski', 'iliskileri', 'iliskilerini', 'dokuman', 'dokumanlari',
+  'servis', 'servisleri', 'tabani', 'kod', 'var', 'nedir', 'nasil'
 ]);
 
 export function foldTr(value: string): string {
@@ -62,6 +63,31 @@ export function loadRepoTreeIndex(url = '/assets/ai/repo-tree-index.json'): Prom
   return cachedPromise;
 }
 
+function pickDiverseFiles(items: RepoTreeIndexBundle['files'], limit: number): RepoTreeIndexBundle['files'] {
+  const out: RepoTreeIndexBundle['files'] = [];
+  const used = new Set<string>();
+  const buckets = new Map<string, RepoTreeIndexBundle['files']>();
+  for (const f of items) {
+    const arr = buckets.get(f.m) || [];
+    arr.push(f);
+    buckets.set(f.m, arr);
+  }
+  let round = 0;
+  while (out.length < limit && out.length < items.length) {
+    let added = false;
+    for (const arr of buckets.values()) {
+      if (round < arr.length && out.length < limit && !used.has(arr[round].p)) {
+        out.push(arr[round]);
+        used.add(arr[round].p);
+        added = true;
+      }
+    }
+    if (!added) break;
+    round++;
+  }
+  return out;
+}
+
 export function queryRepoTreeIndex(bundle: RepoTreeIndexBundle, query: string): RepoTreeQueryResult {
   const tokens = tokenizeQuery(query);
   const rank = <T>(items: T[], textFn: (item: T) => string, limit: number): T[] => {
@@ -69,13 +95,20 @@ export function queryRepoTreeIndex(bundle: RepoTreeIndexBundle, query: string): 
     return items.map(item => ({ item, score: scoreText(textFn(item), tokens) }))
       .filter(x => x.score > 0).sort((a, b) => b.score - a.score).slice(0, limit).map(x => x.item);
   };
+  const rankedFiles = tokens.length === 0 ? [] : rank(bundle.files, f => `${f.p} ${f.m} ${f.l} ${f.g} ${f.s || ''}`, 40);
+  const rootFirstDirs = tokens.length === 0
+    ? [...bundle.top_directories].filter(d => d.path === '.' || !d.path.includes('/')).slice(0, 12)
+    : rank(bundle.top_directories, d => `${d.path} ${d.modules.join(' ')} ${d.languages.join(' ')}`, 10);
+  const topDocs = tokens.length === 0
+    ? bundle.docs.filter(d => /(^docs\/README\.md$|README\.md$)/.test(d.path)).slice(0, 6)
+    : rank(bundle.docs, d => `${d.path} ${d.group} ${d.title}`, 10);
   return {
     query,
     tokens,
-    matchedDirs: rank(bundle.top_directories, d => `${d.path} ${d.modules.join(' ')} ${d.languages.join(' ')}`, 10),
+    matchedDirs: rootFirstDirs,
     matchedModules: rank(bundle.modules, m => `${m.name} ${m.services.join(' ')}`, 10),
-    matchedDocs: rank(bundle.docs, d => `${d.path} ${d.group} ${d.title}`, 10),
-    matchedFiles: rank(bundle.files, f => `${f.p} ${f.m} ${f.l} ${f.g} ${f.s || ''}`, 12),
+    matchedDocs: topDocs,
+    matchedFiles: pickDiverseFiles(rankedFiles, 10),
     matchedEdges: rank(bundle.sample_edges, e => `${e.from} ${e.to}`, 8),
     summary: bundle.summary,
     relationsSummary: bundle.relations_summary,
