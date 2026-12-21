@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 65
-- **Total Test Cases:** 294
+- **Test Files:** 66
+- **Total Test Cases:** 298
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -26,6 +26,7 @@
 | `src/app/core/aisrp/tests/scan-popup-multiscan.spec.ts` | node:test | 5 | models, core/aisrp |
 | `src/app/core/aisrp/tests/session-engine.spec.ts` | node:test | 6 | models, core/aisrp |
 | `src/app/core/aisrp/tests/visual-recognition.spec.ts` | node:test | 5 | models, core/aisrp |
+| `src/app/core/database/firestore-rules-matrix.spec.ts` | node:test | 4 | inferred |
 | `src/app/core/domain/inventory-reconciliation.spec.ts` | node:test | 2 | models, core/domain |
 | `src/app/core/domain/product-intelligence/pi-port-classifier.spec.ts` | node:test | 3 | core/domain |
 | `src/app/core/domain/product-intelligence/product-intelligence.spec.ts` | node:test | 5 | core/domain |

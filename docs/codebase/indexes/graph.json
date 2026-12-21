@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:08:49.531Z",
-    "git_commit": "1f701b4",
+    "generated_at": "2026-12-21T14:11:43.316Z",
+    "git_commit": "b192241",
     "mode": "incremental",
-    "duration_ms": 414,
-    "cache_hits": 982,
-    "reparsed_files": 8,
+    "duration_ms": 223,
+    "cache_hits": 990,
+    "reparsed_files": 2,
     "analysis_status": "complete"
   },
   "nodes": [
@@ -21,7 +21,7 @@
     },
     {
       "id": "docs",
-      "file_count": 35
+      "file_count": 36
     },
     {
       "id": "rust-workspace",
@@ -77,7 +77,7 @@
     },
     {
       "id": "core/database",
-      "file_count": 13
+      "file_count": 14
     },
     {
       "id": "core/domain",

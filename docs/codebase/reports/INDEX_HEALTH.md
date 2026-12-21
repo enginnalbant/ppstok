@@ -6,7 +6,7 @@
 - **Parsing Failures:** 0
 - **Circular Dependencies:** 0
 - **Boundary Violations:** 0
-- **Unsupported / Unindexed Files:** 77
+- **Unsupported / Unindexed Files:** 76
 
 ## Exclusion Policy Summary
 - Excluded directories: `node_modules`, `dist`, `.angular`, `.git`, `target`, `build`, `coverage`

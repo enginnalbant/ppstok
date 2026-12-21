@@ -14,6 +14,7 @@
 | `docs/architecture` | 1 |
 | `docs/domain` | 2 |
 | `docs/product-intelligence` | 11 |
+| `docs/reports` | 1 |
 | `docs/runbooks` | 6 |
 | `drizzle/meta` | 1 |
 | `rust` | 1 |
@@ -60,7 +61,7 @@
 | `src/app/core/aisrp/tests` | 9 |
 | `src/app/core/aisrp/vision` | 9 |
 | `src/app/core/charts` | 1 |
-| `src/app/core/database` | 13 |
+| `src/app/core/database` | 14 |
 | `src/app/core/domain` | 23 |
 | `src/app/core/domain/product-intelligence` | 14 |
 | `src/app/core/domain/tests` | 14 |

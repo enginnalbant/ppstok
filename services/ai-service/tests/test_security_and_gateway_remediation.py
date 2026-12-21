@@ -85,6 +85,17 @@ class TestActionGatewayHonestyAndAuth(unittest.TestCase):
         finally:
             os.environ.pop("AI_SERVICE_AUTH_SECRET", None)
 
+    def test_golden_evaluation_harness_enforces_zero_leakage_and_injection_guard(self) -> None:
+        from evaluation.eval_harness import EvaluationStore
+
+        store = EvaluationStore()
+        run = store.run_benchmark("mv_base")
+        self.assertEqual(run["totalCases"], 10)
+        self.assertEqual(run["passedCases"], 10)
+        self.assertEqual(run["permissionLeakage"], 0)
+        self.assertEqual(run["unsupportedActionExecution"], 0)
+        self.assertTrue(run["meetsGate"])
+
 
 if __name__ == "__main__":
     unittest.main()

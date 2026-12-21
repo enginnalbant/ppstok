@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:08:49.531Z",
-    "git_commit": "1f701b4",
+    "generated_at": "2026-12-21T14:11:43.316Z",
+    "git_commit": "b192241",
     "mode": "incremental",
-    "duration_ms": 414,
-    "cache_hits": 982,
-    "reparsed_files": 8,
+    "duration_ms": 223,
+    "cache_hits": 990,
+    "reparsed_files": 2,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 65,
-    "total_test_cases": 294
+    "total_test_files": 66,
+    "total_test_cases": 298
   },
   "tested_modules": [
     "core/aisrp",
@@ -746,6 +746,33 @@
         "models",
         "core/aisrp"
       ]
+    },
+    {
+      "file": "src/app/core/database/firestore-rules-matrix.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "Wave 4 — Firestore Security Rules Matrix (Guide §15.5)"
+      ],
+      "cases": [
+        {
+          "name": "denies update and delete on append-only inventoryLedger",
+          "line": 9
+        },
+        {
+          "name": "denies delete on stockReceipts, inventoryCounters, and integrationOutbox",
+          "line": 14
+        },
+        {
+          "name": "enforces ownerUnchanged() across protected business collections to block cross-tenant moves",
+          "line": 23
+        },
+        {
+          "name": "enforces businessMemberships delete denial and role management guards",
+          "line": 28
+        }
+      ],
+      "tested_files": [],
+      "tested_modules": []
     },
     {
       "file": "src/app/core/domain/inventory-reconciliation.spec.ts",

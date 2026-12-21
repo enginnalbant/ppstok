@@ -2,21 +2,21 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:08:49.531Z",
-    "git_commit": "1f701b4",
+    "generated_at": "2026-12-21T14:11:43.316Z",
+    "git_commit": "b192241",
     "mode": "incremental",
-    "duration_ms": 414,
-    "cache_hits": 982,
-    "reparsed_files": 8,
+    "duration_ms": 223,
+    "cache_hits": 990,
+    "reparsed_files": 2,
     "analysis_status": "complete"
   },
   "summary": {
     "total_discovered": 1090,
-    "total_indexed": 990,
+    "total_indexed": 992,
     "total_excluded": 44,
-    "total_unindexed": 77,
+    "total_unindexed": 76,
     "by_language": {
-      "markdown": 47,
+      "markdown": 48,
       "yaml": 2,
       "json": 13,
       "toml": 9,
@@ -25,7 +25,7 @@
       "rust": 58,
       "css": 2,
       "html": 230,
-      "typescript": 609
+      "typescript": 610
     }
   },
   "files": [
@@ -599,6 +599,20 @@
       "lines": 11,
       "size_bytes": 1207,
       "hash": "225bb58f6e899abb",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/reports/QUALITY_SCORECARD_EVIDENCE.md",
+      "name": "QUALITY_SCORECARD_EVIDENCE.md",
+      "directory": "docs/reports",
+      "language": "markdown",
+      "module": "docs",
+      "layer": "config",
+      "lines": 36,
+      "size_bytes": 4120,
+      "hash": "8470baca5d50e2d3",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -4457,6 +4471,20 @@
         "src/app/core/database/firestore-helpers.ts",
         "src/app/core/database/local-fallback-store.utils.ts"
       ]
+    },
+    {
+      "path": "src/app/core/database/firestore-rules-matrix.spec.ts",
+      "name": "firestore-rules-matrix.spec.ts",
+      "directory": "src/app/core/database",
+      "language": "typescript",
+      "module": "core/database",
+      "layer": "test",
+      "lines": 34,
+      "size_bytes": 1748,
+      "hash": "f8aeaeec90a69938",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
     },
     {
       "path": "src/app/core/database/inventory-db.service.ts",
@@ -19234,8 +19262,8 @@
       "reason": "excluded-directory"
     },
     {
-      "path": "Cargo.lock",
-      "reason": "excluded-file"
+      "path": "dist/",
+      "reason": "excluded-directory"
     },
     {
       "path": "favicon.ico",
@@ -19694,10 +19722,6 @@
     {
       "path": "services/graph-service/schema/cypher_schema.py",
       "reason": "unsupported-extension:.py"
-    },
-    {
-      "path": "src/assets/aistudio/Stok_Kategorili_Liste_f2843d45.csv",
-      "reason": "unsupported-extension:.csv"
     },
     {
       "path": "src/llms.txt",

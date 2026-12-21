@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T14:08:49.531Z",
-    "git_commit": "1f701b4",
+    "generated_at": "2026-12-21T14:11:43.316Z",
+    "git_commit": "b192241",
     "mode": "incremental",
-    "duration_ms": 414,
-    "cache_hits": 982,
-    "reparsed_files": 8,
+    "duration_ms": 223,
+    "cache_hits": 990,
+    "reparsed_files": 2,
     "analysis_status": "complete"
   },
   "modules": [
@@ -236,7 +236,7 @@
     },
     {
       "name": "core/database",
-      "file_count": 13,
+      "file_count": 14,
       "files": [
         "src/app/core/database/auth.service.ts",
         "src/app/core/database/db-audit.utils.ts",
@@ -246,6 +246,7 @@
         "src/app/core/database/firestore-pagination.utils.ts",
         "src/app/core/database/firestore-query-specs.utils.ts",
         "src/app/core/database/firestore-receipt-tx.utils.ts",
+        "src/app/core/database/firestore-rules-matrix.spec.ts",
         "src/app/core/database/inventory-db.service.ts",
         "src/app/core/database/local-fallback-store.utils.ts",
         "src/app/core/database/local-migration.utils.ts",
@@ -255,7 +256,9 @@
       "services": [],
       "components": [],
       "logic_files": [],
-      "test_files": []
+      "test_files": [
+        "src/app/core/database/firestore-rules-matrix.spec.ts"
+      ]
     },
     {
       "name": "core/domain",
@@ -557,7 +560,7 @@
     },
     {
       "name": "docs",
-      "file_count": 35,
+      "file_count": 36,
       "files": [
         "docs/adr/0001-data-ownership-and-outbox-bridge.md",
         "docs/adr/0002-atomic-stock-commands-and-reconciliation.md",
@@ -588,6 +591,7 @@
         "docs/product-intelligence/PRODUCT_DOMAIN_MODEL.md",
         "docs/product-intelligence/PRODUCT_INTELLIGENCE_OVERVIEW.md",
         "docs/product-intelligence/TERMINOLOGY_MODEL.md",
+        "docs/reports/QUALITY_SCORECARD_EVIDENCE.md",
         "docs/runbooks/BACKUP_RESTORE_AND_RECONCILIATION_DRILL.md",
         "docs/runbooks/OUTBOX_DLQ_AND_GRAPH_RECOVERY.md",
         "docs/runbooks/OUTBOX_DLQ_AND_RECOVERY.md",
