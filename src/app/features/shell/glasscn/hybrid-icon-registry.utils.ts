@@ -35,8 +35,14 @@ export const HYBRID_ICON_REGISTRY: Readonly<Record<string, HybridIconDefinition>
   shield: { name: 'shield', source: 'lucide-svg', category: 'erp', paths: ['M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z'] },
   database: { name: 'database', source: 'lucide-svg', category: 'erp', paths: ['M12 8c4.97 0 9-1.34 9-3s-4.03-3-9-3-9 1.34-9 3 4.03 3 9 3Z', 'M3 5v14c0 1.66 4.03 3 9 3s9-1.34 9-3V5', 'M3 12c0 1.66 4.03 3 9 3s9-1.34 9-3'] },
   'file-text': { name: 'file-text', source: 'lucide-svg', category: 'erp', paths: ['M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z', 'M14 2v4a2 2 0 0 0 2 2h4', 'M10 9H8', 'M16 13H8', 'M16 17H8'] },
-  'arrow-up-right': { name: 'arrow-up-right', source: 'lucide-svg', category: 'action', paths: ['M7 7h10v10', 'M7 17 17 7'] }
+  'arrow-up-right': { name: 'arrow-up-right', source: 'lucide-svg', category: 'action', paths: ['M7 7h10v10', 'M7 17 17 7'] },
+  minus: { name: 'minus', source: 'lucide-svg', category: 'action', paths: ['M5 12h14'] },
+  maximize: { name: 'maximize', source: 'lucide-svg', category: 'workspace', paths: ['M8 3H5a2 2 0 0 0-2 2v3', 'M21 8V5a2 2 0 0 0-2-2h-3', 'M3 16v3a2 2 0 0 0 2 2h3', 'M16 21h3a2 2 0 0 0 2-2v-3'] },
+  calendar: { name: 'calendar', source: 'lucide-svg', category: 'action', paths: ['M8 2v4', 'M16 2v4', 'M3 10h18', 'M5 4h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z'] },
+  filter: { name: 'filter', source: 'lucide-svg', category: 'action', paths: ['M22 3H2l8 9.46V19l4 2v-8.54L22 3z'] }
 };
+
+export type HybridIconName = string;
 
 export function resolveHybridIcon(name: string): HybridIconDefinition {
   return HYBRID_ICON_REGISTRY[name] ?? HYBRID_ICON_REGISTRY['info'];

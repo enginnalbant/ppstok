@@ -11,6 +11,8 @@ import { GlassSwitchComponent } from '../glasscn/glass-switch.component';
 import { GlassTabsComponent, type GlassTabItem } from '../glasscn/glass-tabs.component';
 import { GlassToastHostComponent } from '../glasscn/glass-toast-host.component';
 import { GlassToastService } from '../glasscn/glass-toast.service';
+import { GlassCatalogStockDemoComponent } from '../glasscn/glass-catalog-stock-demo.component';
+import { AccessibilityEngine } from './accessibility.engine';
 import { GlassSurfaceDirective } from './glass-surface.directive';
 import { GlassThemeEngine } from './glass-theme.engine';
 import { VALID_GLASS_PROFILES, type GlassDensityMode, type GlassMaterialProfile } from './liquid-glass-tokens.utils';
@@ -26,7 +28,8 @@ import type { Z0WallpaperPresetId } from './wallpaper-presets.utils';
     Z0EnvironmentComponent, GlassSurfaceDirective, GlassIconComponent, GlassCardComponent,
     GlassInputComponent, GlassSelectComponent, GlassSwitchComponent, GlassTabsComponent,
     GlassDialogComponent, GlassPopoverComponent, GlassToastHostComponent,
-    GlassProgressComponent, GlassSkeletonComponent, GlassAlertComponent
+    GlassProgressComponent, GlassSkeletonComponent, GlassAlertComponent,
+    GlassCatalogStockDemoComponent
   ],
   changeDetection: ChangeDetectionStrategy.OnPush,
   templateUrl: './glass-catalog-preview.component.html'
@@ -35,6 +38,7 @@ export class GlassCatalogPreviewComponent {
   readonly theme = inject(GlassThemeEngine);
   readonly wallpaper = inject(WallpaperEngine);
   readonly layers = inject(SurfaceLayerService);
+  readonly a11y = inject(AccessibilityEngine);
   private readonly toast = inject(GlassToastService);
 
   readonly profiles: readonly GlassMaterialProfile[] = VALID_GLASS_PROFILES;
@@ -42,7 +46,8 @@ export class GlassCatalogPreviewComponent {
   readonly catalogTabs: readonly GlassTabItem[] = [
     { id: 'all', label: 'Tümü' },
     { id: 'profiles', label: '9 Malzeme Profili' },
-    { id: 'components', label: 'Glasscn Bileşen Kiti' }
+    { id: 'components', label: 'Glasscn Bileşen Kiti' },
+    { id: 'stock-demo', label: 'Stok Ekranı Demosu' }
   ];
   readonly fontOptions = [
     { id: 'inter', label: 'Inter', stack: "'Inter Variable', ui-sans-serif, system-ui, sans-serif" },
@@ -68,6 +73,10 @@ export class GlassCatalogPreviewComponent {
 
   toggleTheme(): void {
     this.theme.setTheme(this.theme.activeTheme() === 'light-soft' ? 'dark-graphite' : 'light-soft');
+  }
+
+  toggleHighContrast(): void {
+    this.a11y.setHighContrastOverride(!this.a11y.highContrast());
   }
 
   selectFont(id: string, stack: string): void {

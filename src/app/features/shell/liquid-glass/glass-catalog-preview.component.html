@@ -25,6 +25,10 @@
               class="px-2.5 py-1.5 rounded-[var(--lg-radius-control)] font-medium cursor-pointer" (click)="theme.setReducedEffects(!theme.reducedEffects())">
         Reduced Effects: {{ theme.reducedEffects() ? 'Açık' : 'Kapalı' }}
       </button>
+      <button type="button" ppGlassSurface="glass-control" surfaceLayer="Z5"
+              class="px-2.5 py-1.5 rounded-[var(--lg-radius-control)] font-medium cursor-pointer" (click)="toggleHighContrast()">
+        Yüksek Kontrast: {{ a11y.highContrast() ? 'Açık' : 'Kapalı' }}
+      </button>
     </div>
   </header>
 
@@ -129,6 +133,10 @@
       </table>
     </div>
   </section>
+
+  @if (activeSection() === 'all' || activeSection() === 'stock-demo') {
+    <pp-glass-catalog-stock-demo />
+  }
 </div>
 
 <app-glass-dialog [open]="dialogOpen()" title="GlassModal Önizlemesi (Z8)" (closed)="dialogOpen.set(false)">

@@ -27,7 +27,7 @@
 | `docs/frontend-design` | 12 |
 | `docs/liquid-glass/01-audit` | 8 |
 | `docs/liquid-glass/02-foundation` | 1 |
-| `docs/liquid-glass/03-glasscn-kit` | 1 |
+| `docs/liquid-glass/03-glasscn-kit` | 2 |
 | `docs/operations` | 2 |
 | `docs/product-intelligence` | 10 |
 | `docs/reports` | 7 |
@@ -536,7 +536,7 @@
 | `rust/crates/siparis-domain/src` | 13 |
 | `rust/crates/siparis-wasm` | 1 |
 | `rust/crates/siparis-wasm/src` | 7 |
-| `scripts` | 16 |
+| `scripts` | 17 |
 | `scripts/indexer` | 10 |
 | `services/ai-service` | 3 |
 | `services/ai-service/agents` | 2 |
@@ -663,8 +663,8 @@
 | `src/app/features/shell/components` | 23 |
 | `src/app/features/shell/delivery` | 3 |
 | `src/app/features/shell/design-system` | 3 |
-| `src/app/features/shell/glasscn` | 13 |
-| `src/app/features/shell/liquid-glass` | 14 |
+| `src/app/features/shell/glasscn` | 31 |
+| `src/app/features/shell/liquid-glass` | 15 |
 | `src/app/features/shell/logic` | 19 |
 | `src/app/features/shell/modals` | 2 |
 | `src/app/features/shell/quality` | 4 |
@@ -679,3 +679,4 @@
 | `src/assets/catalog` | 1 |
 | `src/assets/fonts` | 1 |
 | `src/styles` | 4 |
+| `src/tests` | 1 |

@@ -46,6 +46,7 @@ export class LiquidGlassRuntimeEngine {
         engine: 'auto',
         snapshot: '#pp-z0-env',
         target: selector,
+        content: false,
         resolution: 1.25,
         zIndex: options.zIndex,
         refraction: token.refraction,

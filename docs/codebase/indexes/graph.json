@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T11:38:44.959Z",
-    "git_commit": "da5a1c1",
-    "mode": "full",
-    "duration_ms": 2189,
-    "cache_hits": 0,
-    "reparsed_files": 4472,
+    "generated_at": "2026-12-22T11:56:48.563Z",
+    "git_commit": "9ef0435",
+    "mode": "incremental",
+    "duration_ms": 1049,
+    "cache_hits": 4466,
+    "reparsed_files": 28,
     "analysis_status": "complete"
   },
   "nodes": [
@@ -69,7 +69,7 @@
     },
     {
       "id": "docs/liquid-glass",
-      "file_count": 10
+      "file_count": 11
     },
     {
       "id": "docs/operations",
@@ -169,7 +169,7 @@
     },
     {
       "id": "tooling",
-      "file_count": 26
+      "file_count": 27
     },
     {
       "id": "services/ai-service",
@@ -297,7 +297,7 @@
     },
     {
       "id": "features/shell",
-      "file_count": 107
+      "file_count": 126
     },
     {
       "id": "features/tools",
@@ -309,7 +309,7 @@
     },
     {
       "id": "app-entry",
-      "file_count": 11
+      "file_count": 12
     }
   ],
   "edges": [
@@ -326,7 +326,7 @@
     {
       "from": "features/shell",
       "to": "features/shell",
-      "count": 174
+      "count": 234
     },
     {
       "from": "core/domain",

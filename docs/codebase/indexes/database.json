@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T11:38:44.959Z",
-    "git_commit": "da5a1c1",
-    "mode": "full",
-    "duration_ms": 2189,
-    "cache_hits": 0,
-    "reparsed_files": 4472,
+    "generated_at": "2026-12-22T11:56:48.563Z",
+    "git_commit": "9ef0435",
+    "mode": "incremental",
+    "duration_ms": 1049,
+    "cache_hits": 4466,
+    "reparsed_files": 28,
     "analysis_status": "complete"
   },
   "database_technology": "Firebase Cloud Firestore (NoSQL document store)",

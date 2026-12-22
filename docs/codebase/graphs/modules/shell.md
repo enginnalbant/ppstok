@@ -2,7 +2,7 @@
 
 - **Services (3):** `glass-toast.service.ts`, `surface-layer.service.ts`, `workspace-platform.service.ts`
 - **Logic / Utils (45):** `adaptive-personalization.utils.ts`, `ai-action-safety.utils.ts`, `ai-workspace-orchestrator.utils.ts`, `delivery-roadmap-risk.utils.ts`, `reference-graph-query.utils.ts`, `rollout-rollback-safety.utils.ts`, `design-tokens.utils.ts`, `liquid-lens-adapter.utils.ts`, `typography-icons.utils.ts`, `hybrid-icon-registry.utils.ts`, `glass-theme-state.utils.ts`, `liquid-glass-tokens.utils.ts`, `surface-layer.utils.ts`, `wallpaper-presets.utils.ts`, `appearance-studio.utils.ts`, `command-registry.utils.ts`, `routing-overlay-focus.utils.ts`, `shell-catalog.utils.ts`, `shell-governance-guard.utils.ts`, `shell-migration-registry.utils.ts`, `shell-nav.utils.ts`, `shell-reference-routing.utils.ts`, `workspace-app-catalog.types.ts`, `workspace-app-catalog.utils.ts`, `workspace-context-menu.utils.ts`, `workspace-experience.utils.ts`, `workspace-geometry.utils.ts`, `workspace-interaction.types.ts`, `workspace-layout.utils.ts`, `workspace-persistence.utils.ts`, `workspace-state-machine.utils.ts`, `z-layer-composition.utils.ts`, `z0-wallpaper-engine.utils.ts`, `accessibility-interaction.utils.ts`, `design-quality-scorecard.utils.ts`, `responsive-adaptation.utils.ts`, `security-privacy-boundary.utils.ts`, `liquid-a11y-policy.utils.ts`, `liquid-lens-manager.utils.ts`, `motion-policy.utils.ts`, `render-capability-budget.utils.ts`, `scene-host-registry.utils.ts`, `ai-suggestion.utils.ts`, `operational-data-grid.utils.ts`, `wizard-feedback.utils.ts`
-- **UI Components & Modals (31):** 31 TypeScript components
+- **UI Components & Modals (46):** 46 TypeScript components
 
 ```mermaid
 flowchart LR

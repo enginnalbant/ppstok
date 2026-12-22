@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 95
-- **Total Test Cases:** 385
+- **Test Files:** 96
+- **Total Test Cases:** 389
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -103,6 +103,7 @@
 | `src/app/features/shell/tests/shell-governance.spec.ts` | node:test | 8 | core/state, features/shell |
 | `src/app/features/shell/tests/workspace-interaction-model.spec.ts` | node:test | 6 | features/shell |
 | `src/app/features/shell/tests/workspace-product-catalog.spec.ts` | node:test | 6 | core/domain, features/shell |
+| `src/tests/phase3-glasscn-accessibility.spec.ts` | node:test | 4 | inferred |
 
 ## Modules Without Direct Unit Tests
 - `core/AGENTS.md`

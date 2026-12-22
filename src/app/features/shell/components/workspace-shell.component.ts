@@ -1,4 +1,5 @@
-import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { NgTemplateOutlet } from '@angular/common';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, TemplateRef, inject, input } from '@angular/core';
 import { AppStoreService } from '../../../core/state/app-store.service';
 import { GlassToastHostComponent } from '../glasscn/glass-toast-host.component';
 import { GlassMotionRuntimeEngine } from '../liquid-glass/glass-motion-runtime.engine';
@@ -17,6 +18,7 @@ import { WorkspaceAppLauncherComponent } from './workspace-app-launcher.componen
   selector: 'app-workspace-shell',
   standalone: true,
   imports: [
+    NgTemplateOutlet,
     Z0EnvironmentComponent,
     CommandPaletteComponent,
     AppearanceStudioComponent,
@@ -32,6 +34,8 @@ import { WorkspaceAppLauncherComponent } from './workspace-app-launcher.componen
   }
 })
 export class WorkspaceShellComponent implements OnInit, AfterViewInit, OnDestroy {
+  readonly activeAppTemplate = input<TemplateRef<unknown> | null>(null);
+  readonly globalModalsTemplate = input<TemplateRef<unknown> | null>(null);
   readonly platform = inject(WorkspacePlatformService);
   readonly store = inject(AppStoreService);
   readonly liquidGl = inject(LiquidGlassRuntimeEngine);
@@ -57,8 +61,8 @@ export class WorkspaceShellComponent implements OnInit, AfterViewInit, OnDestroy
   }
 
   ngAfterViewInit(): void {
-    void this.liquidGl.attachSurface('shell-header', '#pp-lg-header', 'glass-toolbar', { zIndex: 400 });
-    void this.liquidGl.attachSurface('shell-dock', '#pp-lg-dock', 'glass-floating', { zIndex: 400 });
+    void this.liquidGl.attachSurface('shell-header', '#pp-lg-header-lens', 'glass-toolbar', { zIndex: 399 });
+    void this.liquidGl.attachSurface('shell-dock', '#pp-lg-dock-lens', 'glass-floating', { zIndex: 399 });
   }
 
   ngOnDestroy(): void {
@@ -80,8 +84,8 @@ export class WorkspaceShellComponent implements OnInit, AfterViewInit, OnDestroy
     const next = !this.liquidGl.gpuEnabled();
     this.liquidGl.setGpuEnabled(next);
     if (next) {
-      void this.liquidGl.attachSurface('shell-header', '#pp-lg-header', 'glass-toolbar', { zIndex: 400 });
-      void this.liquidGl.attachSurface('shell-dock', '#pp-lg-dock', 'glass-floating', { zIndex: 400 });
+      void this.liquidGl.attachSurface('shell-header', '#pp-lg-header-lens', 'glass-toolbar', { zIndex: 399 });
+      void this.liquidGl.attachSurface('shell-dock', '#pp-lg-dock-lens', 'glass-floating', { zIndex: 399 });
     }
   }
 

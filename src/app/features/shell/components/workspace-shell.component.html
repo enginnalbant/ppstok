@@ -8,15 +8,16 @@
   (click)="platform.dismissContextMenu()">
   <app-z0-environment />
 
-  <!-- Z4: Structural Chrome Layer (pointer-events: none; Colorless Liquid Glass on mounted components) -->
+  <!-- Z4: Structural Chrome Layer (pointer-events: none; interactive controls stay clickable above pointer-transparent LiquidGL lens) -->
   <div class="pp-layer-chrome fixed top-3 inset-x-3 flex items-center justify-between gap-2" data-layer="Z4">
-    <header id="pp-lg-header" class="pp-glass-liquid pointer-events-auto flex items-center gap-1.5 px-2.5 py-1.5 rounded-full min-w-0 shrink overflow-hidden">
-      <span class="font-bold text-xs tracking-wide px-1.5 whitespace-nowrap">PPSTOK</span>
+    <header class="relative pp-glass-liquid pointer-events-auto flex items-center gap-1.5 px-2.5 py-1.5 rounded-full min-w-0 shrink overflow-hidden">
+      <span id="pp-lg-header-lens" aria-hidden="true" class="absolute inset-0 rounded-full pointer-events-none"></span>
+      <span class="relative z-10 font-bold text-xs tracking-wide px-1.5 whitespace-nowrap">PPSTOK</span>
       <button type="button" (click)="platform.isAppLauncherOpen.set(!platform.isAppLauncherOpen())"
-              class="px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap pp-glass-subtle inline-flex items-center gap-1">
+              class="relative z-10 px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap pp-glass-subtle inline-flex items-center gap-1">
         <span class="material-icons text-sm" aria-hidden="true">apps</span><span>Menüler</span>
       </button>
-      <div class="hidden md:flex items-center gap-1">
+      <div class="relative z-10 hidden md:flex items-center gap-1">
         @for (ws of platform.shellState().workspaces; track ws.id) {
           <button type="button" (click)="platform.switchDesktop(ws.id)"
                   class="px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap transition-colors"
@@ -53,7 +54,7 @@
               <button type="button" (click)="platform.isAppLauncherOpen.set(true)" class="px-2.5 py-1 rounded-lg text-xs pp-glass-subtle">Menüler</button>
             </header>
             <div class="pp-liquid-workspace-host flex-1 p-3 overflow-auto select-text">
-              <ng-content select="[workspaceActiveApp]" />
+              @if (activeAppTemplate(); as appTpl) { <ng-container *ngTemplateOutlet="appTpl" /> }
             </div>
           </article>
         }
@@ -83,7 +84,7 @@
 
             @if (win.id === platform.focusedWindowId()) {
               <div class="pp-liquid-workspace-host flex-1 p-3 sm:p-4 overflow-auto select-text">
-                <ng-content select="[workspaceActiveApp]" />
+                @if (activeAppTemplate(); as appTpl) { <ng-container *ngTemplateOutlet="appTpl" /> }
               </div>
             } @else {
               <div class="flex-1 p-4 flex flex-col items-center justify-center gap-2 text-center">
@@ -99,12 +100,13 @@
     }
   </section>
 
-  <!-- Z4: Floating Colorless Liquid Glass Dock -->
+  <!-- Z4: Floating Colorless Liquid Glass Dock (interactive buttons stay z-10 above pointer-transparent LiquidGL lens) -->
   <div class="pp-layer-chrome fixed bottom-3 inset-x-3 flex justify-center" data-layer="Z4">
-    <nav id="pp-lg-dock" aria-label="Uygulama Dock" class="pp-glass-liquid pointer-events-auto flex items-center gap-1.5 px-3 py-2 rounded-2xl max-w-full overflow-x-auto">
+    <nav aria-label="Uygulama Dock" class="relative pp-glass-liquid pointer-events-auto flex items-center gap-1.5 px-3 py-2 rounded-2xl max-w-full overflow-x-auto">
+      <span id="pp-lg-dock-lens" aria-hidden="true" class="absolute inset-0 rounded-2xl pointer-events-none"></span>
       @for (item of platform.dockItems(); track item.appId) {
         <button type="button" (click)="platform.openApp(item.appId)"
-                class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium cursor-pointer shrink-0 transition-colors"
+                class="relative z-10 flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium cursor-pointer shrink-0 transition-colors"
                 [style.background]="item.isFocused ? 'var(--pp-accent)' : 'transparent'"
                 [style.color]="item.isFocused ? 'var(--pp-accent-fg)' : 'var(--pp-text-primary)'">
           <span class="material-icons text-base" aria-hidden="true">{{ item.icon }}</span>
@@ -136,5 +138,5 @@
   <app-command-palette [open]="platform.isCommandPaletteOpen()" (closed)="platform.toggleCommandPalette(false)" (commandSelected)="runPaletteCommand($event)" />
   <app-appearance-studio [open]="platform.isAppearanceStudioOpen()" [draft]="platform.appearanceSession().draft" (patch)="platform.previewAppearance($event)" (applied)="platform.applyAppearance()" (cancelled)="platform.cancelAppearance()" (resetRequested)="platform.resetAppearance()" />
   <app-glass-toast-host />
-  <div class="pp-liquid-workspace-host"><ng-content select="[workspaceGlobalModals]" /></div>
+  <div class="pp-liquid-workspace-host">@if (globalModalsTemplate(); as modalsTpl) { <ng-container *ngTemplateOutlet="modalsTpl" /> }</div>
 </div>

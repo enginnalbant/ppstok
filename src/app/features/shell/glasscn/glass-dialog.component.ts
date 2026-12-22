@@ -14,9 +14,8 @@ import { GlassIconComponent } from './glass-icon.component';
   template: `
     @if (open()) {
       <div
-        class="fixed inset-0 flex items-center justify-center p-4"
+        class="fixed inset-0 flex items-center justify-center p-4 bg-black/20"
         [style.z-index]="layers.resolveOverlay('modal').zIndex"
-        style="background: rgba(15, 23, 42, 0.18);"
         (click)="closed.emit()">
         <div
           ppGlassSurface="glass-modal"

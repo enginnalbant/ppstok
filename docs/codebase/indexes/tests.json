@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T11:38:44.959Z",
-    "git_commit": "da5a1c1",
-    "mode": "full",
-    "duration_ms": 2189,
-    "cache_hits": 0,
-    "reparsed_files": 4472,
+    "generated_at": "2026-12-22T11:56:48.563Z",
+    "git_commit": "9ef0435",
+    "mode": "incremental",
+    "duration_ms": 1049,
+    "cache_hits": 4466,
+    "reparsed_files": 28,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 95,
-    "total_test_cases": 385
+    "total_test_files": 96,
+    "total_test_cases": 389
   },
   "tested_modules": [
     "core/aisrp",
@@ -3194,6 +3194,33 @@
         "core/domain",
         "features/shell"
       ]
+    },
+    {
+      "file": "src/tests/phase3-glasscn-accessibility.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "Phase 3 Glasscn Component Kit & AccessibilityEngine"
+      ],
+      "cases": [
+        {
+          "name": "enforces token-only styling across all Glasscn components (zero hardcoded hex/rgba/blur/shadow)",
+          "line": 10
+        },
+        {
+          "name": "implements AccessibilityEngine with media queries, overrides, high-contrast opaque mode, and focus stack",
+          "line": 21
+        },
+        {
+          "name": "implements Wave A, B, C, D, and E component contracts with WAI-ARIA roles and keyboard handlers",
+          "line": 37
+        },
+        {
+          "name": "proves a complete stock screen can be built with zero custom styles using only Glasscn components",
+          "line": 60
+        }
+      ],
+      "tested_files": [],
+      "tested_modules": []
     }
   ]
 }
