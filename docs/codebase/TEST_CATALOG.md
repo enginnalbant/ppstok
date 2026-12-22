@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 89
-- **Total Test Cases:** 360
+- **Test Files:** 92
+- **Total Test Cases:** 374
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -92,8 +92,11 @@
 | `src/app/features/inventory/tests/stock-wizard-view.spec.ts` | node:test | 6 | models, core/import-export, features/inventory |
 | `src/app/features/mal-kabul/logic/mal-kabul-vertical-slice.spec.ts` | node:test | 3 | core/domain, models, features/mal-kabul |
 | `src/app/features/purchasing/tests/requisition-selection.spec.ts` | node:test | 5 | features/purchasing |
+| `src/app/features/shell/tests/ai-experience-and-safety.spec.ts` | node:test | 3 | features/shell |
 | `src/app/features/shell/tests/architecture-design-system.spec.ts` | node:test | 6 | features/shell |
 | `src/app/features/shell/tests/components-and-shell-subsystems.spec.ts` | node:test | 6 | core/domain, features/shell |
+| `src/app/features/shell/tests/quality-security-scorecard.spec.ts` | node:test | 5 | features/shell |
+| `src/app/features/shell/tests/rendering-engines.spec.ts` | node:test | 6 | features/shell |
 | `src/app/features/shell/tests/shell-governance.spec.ts` | node:test | 8 | core/state, features/shell |
 | `src/app/features/shell/tests/workspace-interaction-model.spec.ts` | node:test | 6 | features/shell |
 | `src/app/features/shell/tests/workspace-product-catalog.spec.ts` | node:test | 6 | core/domain, features/shell |

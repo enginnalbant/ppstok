@@ -2,23 +2,23 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T10:48:20.174Z",
-    "git_commit": "cabdbba",
+    "generated_at": "2026-12-22T11:00:40.147Z",
+    "git_commit": "06af617",
     "mode": "full",
-    "duration_ms": 2518,
+    "duration_ms": 2122,
     "cache_hits": 0,
-    "reparsed_files": 4407,
+    "reparsed_files": 4423,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_directories": 707,
-    "total_files": 4407,
-    "total_docs": 594,
+    "total_directories": 710,
+    "total_files": 4423,
+    "total_docs": 595,
     "by_language": {
-      "markdown": 594,
+      "markdown": 595,
       "yaml": 23,
       "json": 470,
-      "typescript": 844,
+      "typescript": 859,
       "toml": 12,
       "sql": 11,
       "python": 257,
@@ -50,9 +50,9 @@
         "src"
       ],
       "file_count": 21,
-      "subtree_file_count": 4407,
+      "subtree_file_count": 4423,
       "total_lines": 2400,
-      "subtree_lines": 939288,
+      "subtree_lines": 941255,
       "total_bytes": 110837,
       "modules": [
         "ai-governance",
@@ -453,9 +453,9 @@
         "docs/security"
       ],
       "file_count": 1,
-      "subtree_file_count": 58,
+      "subtree_file_count": 59,
       "total_lines": 18,
-      "subtree_lines": 2299,
+      "subtree_lines": 2347,
       "total_bytes": 2711,
       "modules": [
         "docs"
@@ -589,11 +589,11 @@
       "path": "docs/frontend-design",
       "parent": "docs",
       "children": [],
-      "file_count": 8,
-      "subtree_file_count": 8,
-      "total_lines": 531,
-      "subtree_lines": 531,
-      "total_bytes": 38833,
+      "file_count": 9,
+      "subtree_file_count": 9,
+      "total_lines": 579,
+      "subtree_lines": 579,
+      "total_bytes": 44339,
       "modules": [
         "docs/frontend-design"
       ],
@@ -13208,9 +13208,9 @@
         "src/styles"
       ],
       "file_count": 5,
-      "subtree_file_count": 897,
+      "subtree_file_count": 912,
       "total_lines": 175,
-      "subtree_lines": 80406,
+      "subtree_lines": 82325,
       "total_bytes": 4709,
       "modules": [
         "app-entry"
@@ -13240,9 +13240,9 @@
         "src/app/models"
       ],
       "file_count": 5,
-      "subtree_file_count": 888,
+      "subtree_file_count": 903,
       "total_lines": 315,
-      "subtree_lines": 79972,
+      "subtree_lines": 81891,
       "total_bytes": 11279,
       "modules": [
         "app-root"
@@ -14065,9 +14065,9 @@
         "src/app/features/tools"
       ],
       "file_count": 1,
-      "subtree_file_count": 665,
+      "subtree_file_count": 680,
       "total_lines": 22,
-      "subtree_lines": 52675,
+      "subtree_lines": 54594,
       "total_bytes": 708,
       "modules": [
         "features"
@@ -15342,18 +15342,21 @@
       "path": "src/app/features/shell",
       "parent": "src/app/features",
       "children": [
+        "src/app/features/shell/ai-experience",
         "src/app/features/shell/components",
         "src/app/features/shell/design-system",
         "src/app/features/shell/logic",
         "src/app/features/shell/modals",
+        "src/app/features/shell/quality",
+        "src/app/features/shell/rendering",
         "src/app/features/shell/services",
         "src/app/features/shell/tests",
         "src/app/features/shell/ui"
       ],
       "file_count": 1,
-      "subtree_file_count": 58,
+      "subtree_file_count": 73,
       "total_lines": 39,
-      "subtree_lines": 5916,
+      "subtree_lines": 7835,
       "total_bytes": 1338,
       "modules": [
         "features/shell"
@@ -15363,6 +15366,25 @@
       ],
       "subtree_languages": [
         "html",
+        "typescript"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/ai-experience",
+      "parent": "src/app/features/shell",
+      "children": [],
+      "file_count": 3,
+      "subtree_file_count": 3,
+      "total_lines": 400,
+      "subtree_lines": 400,
+      "total_bytes": 14352,
+      "modules": [
+        "features/shell"
+      ],
+      "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -15445,6 +15467,44 @@
       ]
     },
     {
+      "path": "src/app/features/shell/quality",
+      "parent": "src/app/features/shell",
+      "children": [],
+      "file_count": 4,
+      "subtree_file_count": 4,
+      "total_lines": 420,
+      "subtree_lines": 420,
+      "total_bytes": 13292,
+      "modules": [
+        "features/shell"
+      ],
+      "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "typescript"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/rendering",
+      "parent": "src/app/features/shell",
+      "children": [],
+      "file_count": 5,
+      "subtree_file_count": 5,
+      "total_lines": 639,
+      "subtree_lines": 639,
+      "total_bytes": 23640,
+      "modules": [
+        "features/shell"
+      ],
+      "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "typescript"
+      ]
+    },
+    {
       "path": "src/app/features/shell/services",
       "parent": "src/app/features/shell",
       "children": [],
@@ -15467,11 +15527,11 @@
       "path": "src/app/features/shell/tests",
       "parent": "src/app/features/shell",
       "children": [],
-      "file_count": 5,
-      "subtree_file_count": 5,
-      "total_lines": 882,
-      "subtree_lines": 882,
-      "total_bytes": 40694,
+      "file_count": 8,
+      "subtree_file_count": 8,
+      "total_lines": 1342,
+      "subtree_lines": 1342,
+      "total_bytes": 58636,
       "modules": [
         "features/shell"
       ],
@@ -15866,6 +15926,12 @@
       "group": "docs/frontend-design",
       "title": "Frontend Design Reference Catalog",
       "lines": 63
+    },
+    {
+      "path": "docs/frontend-design/RENDERING_AI_AND_QUALITY_GATES.md",
+      "group": "docs/frontend-design",
+      "title": "Rendering, AI Experience, and Quality Release Gates",
+      "lines": 48
     },
     {
       "path": "docs/frontend-design/THIRD_PARTY_NOTICES.md",
@@ -19755,6 +19821,15 @@
       "layer": "config",
       "lang": "json",
       "lines": 124
+    },
+    {
+      "path": "docs/frontend-design/RENDERING_AI_AND_QUALITY_GATES.md",
+      "dir": "docs/frontend-design",
+      "module": "docs/frontend-design",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 48,
+      "summary": "Rendering, AI Experience, and Quality Release Gates"
     },
     {
       "path": "docs/frontend-design/THIRD_PARTY_NOTICES.md",
@@ -54668,6 +54743,30 @@
       "lines": 49
     },
     {
+      "path": "src/app/features/shell/ai-experience/adaptive-personalization.utils.ts",
+      "dir": "src/app/features/shell/ai-experience",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 157
+    },
+    {
+      "path": "src/app/features/shell/ai-experience/ai-action-safety.utils.ts",
+      "dir": "src/app/features/shell/ai-experience",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 125
+    },
+    {
+      "path": "src/app/features/shell/ai-experience/ai-workspace-orchestrator.utils.ts",
+      "dir": "src/app/features/shell/ai-experience",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 118
+    },
+    {
       "path": "src/app/features/shell/components/app-header.component.html",
       "dir": "src/app/features/shell/components",
       "module": "features/shell",
@@ -55036,6 +55135,78 @@
       "lines": 86
     },
     {
+      "path": "src/app/features/shell/quality/accessibility-interaction.utils.ts",
+      "dir": "src/app/features/shell/quality",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 104
+    },
+    {
+      "path": "src/app/features/shell/quality/design-quality-scorecard.utils.ts",
+      "dir": "src/app/features/shell/quality",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 105
+    },
+    {
+      "path": "src/app/features/shell/quality/responsive-adaptation.utils.ts",
+      "dir": "src/app/features/shell/quality",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 81
+    },
+    {
+      "path": "src/app/features/shell/quality/security-privacy-boundary.utils.ts",
+      "dir": "src/app/features/shell/quality",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 130
+    },
+    {
+      "path": "src/app/features/shell/rendering/liquid-a11y-policy.utils.ts",
+      "dir": "src/app/features/shell/rendering",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 90
+    },
+    {
+      "path": "src/app/features/shell/rendering/liquid-lens-manager.utils.ts",
+      "dir": "src/app/features/shell/rendering",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 168
+    },
+    {
+      "path": "src/app/features/shell/rendering/motion-policy.utils.ts",
+      "dir": "src/app/features/shell/rendering",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 127
+    },
+    {
+      "path": "src/app/features/shell/rendering/render-capability-budget.utils.ts",
+      "dir": "src/app/features/shell/rendering",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 111
+    },
+    {
+      "path": "src/app/features/shell/rendering/scene-host-registry.utils.ts",
+      "dir": "src/app/features/shell/rendering",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 143
+    },
+    {
       "path": "src/app/features/shell/services/workspace-platform.service.ts",
       "dir": "src/app/features/shell/services",
       "module": "features/shell",
@@ -55052,6 +55223,14 @@
       "lines": 39
     },
     {
+      "path": "src/app/features/shell/tests/ai-experience-and-safety.spec.ts",
+      "dir": "src/app/features/shell/tests",
+      "module": "features/shell",
+      "layer": "test",
+      "lang": "typescript",
+      "lines": 167
+    },
+    {
       "path": "src/app/features/shell/tests/architecture-design-system.spec.ts",
       "dir": "src/app/features/shell/tests",
       "module": "features/shell",
@@ -55066,6 +55245,22 @@
       "layer": "test",
       "lang": "typescript",
       "lines": 191
+    },
+    {
+      "path": "src/app/features/shell/tests/quality-security-scorecard.spec.ts",
+      "dir": "src/app/features/shell/tests",
+      "module": "features/shell",
+      "layer": "test",
+      "lang": "typescript",
+      "lines": 117
+    },
+    {
+      "path": "src/app/features/shell/tests/rendering-engines.spec.ts",
+      "dir": "src/app/features/shell/tests",
+      "module": "features/shell",
+      "layer": "test",
+      "lang": "typescript",
+      "lines": 176
     },
     {
       "path": "src/app/features/shell/tests/shell-governance.spec.ts",

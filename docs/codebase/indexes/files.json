@@ -2,24 +2,24 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T10:48:20.174Z",
-    "git_commit": "cabdbba",
+    "generated_at": "2026-12-22T11:00:40.147Z",
+    "git_commit": "06af617",
     "mode": "full",
-    "duration_ms": 2518,
+    "duration_ms": 2122,
     "cache_hits": 0,
-    "reparsed_files": 4407,
+    "reparsed_files": 4423,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 6636,
-    "total_indexed": 4407,
+    "total_discovered": 6652,
+    "total_indexed": 4423,
     "total_excluded": 1995,
     "total_unindexed": 257,
     "by_language": {
-      "markdown": 594,
+      "markdown": 595,
       "yaml": 23,
       "json": 470,
-      "typescript": 844,
+      "typescript": 859,
       "toml": 12,
       "sql": 11,
       "python": 257,
@@ -916,6 +916,20 @@
       "lines": 124,
       "size_bytes": 5547,
       "hash": "5e50fe90fc27ae9a",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/frontend-design/RENDERING_AI_AND_QUALITY_GATES.md",
+      "name": "RENDERING_AI_AND_QUALITY_GATES.md",
+      "directory": "docs/frontend-design",
+      "language": "markdown",
+      "module": "docs/frontend-design",
+      "layer": "documentation",
+      "lines": 48,
+      "size_bytes": 5506,
+      "hash": "74d6f8a3d7161222",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -65690,6 +65704,79 @@
       ]
     },
     {
+      "path": "src/app/features/shell/ai-experience/adaptive-personalization.utils.ts",
+      "name": "adaptive-personalization.utils.ts",
+      "directory": "src/app/features/shell/ai-experience",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 157,
+      "size_bytes": 5099,
+      "hash": "0d9ca3ed278b0b96",
+      "exports": [
+        "ConfidenceBand",
+        "AdaptivePersonalizationProfile",
+        "AdaptiveRecommendation",
+        "createDefaultPersonalizationProfile",
+        "validateSignalPatch",
+        "recordAppOpenSignal",
+        "recordSplitPairSignal",
+        "generateOptInRecommendations",
+        "dismissRecommendation",
+        "clearPersonalizationHistory"
+      ],
+      "symbol_count": 10,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/ai-experience/ai-action-safety.utils.ts",
+      "name": "ai-action-safety.utils.ts",
+      "directory": "src/app/features/shell/ai-experience",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 125,
+      "size_bytes": 3859,
+      "hash": "18df26871a1b4edd",
+      "exports": [
+        "AiBusinessActionStatus",
+        "AiActionParameterSnapshot",
+        "AiBusinessActionRecord",
+        "computeApprovalSnapshotHash",
+        "createPendingConfirmationAction",
+        "verifyApprovedParametersUnchanged",
+        "transitionActionStatus"
+      ],
+      "symbol_count": 7,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/ai-experience/ai-workspace-orchestrator.utils.ts",
+      "name": "ai-workspace-orchestrator.utils.ts",
+      "directory": "src/app/features/shell/ai-experience",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 118,
+      "size_bytes": 5394,
+      "hash": "6d4c22a01d2af261",
+      "exports": [
+        "WorkspaceIntentKind",
+        "WorkspaceIntentProposal",
+        "WorkspaceIntentContext",
+        "WorkspaceIntentDecision",
+        "validateWorkspaceIntent",
+        "WorkspaceUndoRecord",
+        "createIntentUndoRecord"
+      ],
+      "symbol_count": 7,
+      "dependencies": [
+        "src/app/core/domain/access-control.utils.ts",
+        "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
+        "src/app/features/shell/ui/ai-suggestion.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/features/shell/components/app-header.component.html",
       "name": "app-header.component.html",
       "directory": "src/app/features/shell/components",
@@ -66719,6 +66806,217 @@
       ]
     },
     {
+      "path": "src/app/features/shell/quality/accessibility-interaction.utils.ts",
+      "name": "accessibility-interaction.utils.ts",
+      "directory": "src/app/features/shell/quality",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 104,
+      "size_bytes": 3288,
+      "hash": "13df763348a44754",
+      "exports": [
+        "PointerOperationId",
+        "KeyboardAlternativeContract",
+        "POINTER_KEYBOARD_ALTERNATIVES",
+        "TargetSizeAuditInput",
+        "evaluateTouchTargetCompliance",
+        "LiveAnnouncementEvent",
+        "shouldAnnounceLiveRegion",
+        "hasCompleteKeyboardAlternatives"
+      ],
+      "symbol_count": 8,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/quality/design-quality-scorecard.utils.ts",
+      "name": "design-quality-scorecard.utils.ts",
+      "directory": "src/app/features/shell/quality",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 105,
+      "size_bytes": 3043,
+      "hash": "79d8d60a9b1e4817",
+      "exports": [
+        "QualityDimensionId",
+        "CriticalReleaseGateId",
+        "DimensionScoreEntry",
+        "CriticalGateWaiver",
+        "CriticalGateEntry",
+        "ReleaseScorecardEvaluation",
+        "DEFAULT_DIMENSION_WEIGHTS",
+        "evaluateReleaseScorecard"
+      ],
+      "symbol_count": 9,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/quality/responsive-adaptation.utils.ts",
+      "name": "responsive-adaptation.utils.ts",
+      "directory": "src/app/features/shell/quality",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 81,
+      "size_bytes": 3192,
+      "hash": "bcc452b40dd7447a",
+      "exports": [
+        "ViewportClass",
+        "WindowContainerClass",
+        "InputCapabilityClass",
+        "PresentationBehavior",
+        "CanonicalViewportSpec",
+        "CANONICAL_VIEWPORT_MATRIX",
+        "classifyViewportWidth",
+        "classifyWindowContainerWidth",
+        "resolveInputCapability",
+        "resolvePresentationBehavior"
+      ],
+      "symbol_count": 10,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/quality/security-privacy-boundary.utils.ts",
+      "name": "security-privacy-boundary.utils.ts",
+      "directory": "src/app/features/shell/quality",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 130,
+      "size_bytes": 3769,
+      "hash": "60262f013c52968f",
+      "exports": [
+        "ExternalNavigationDecision",
+        "evaluateExternalNavigation",
+        "sanitizeWorkspaceStoragePayload",
+        "SessionBoundaryCleanupPlan",
+        "planAccountOrScopeSwitchCleanup",
+        "formatNonEnumeratingPermissionDenied",
+        "redactTelemetryFields"
+      ],
+      "symbol_count": 7,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/rendering/liquid-a11y-policy.utils.ts",
+      "name": "liquid-a11y-policy.utils.ts",
+      "directory": "src/app/features/shell/rendering",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 90,
+      "size_bytes": 3171,
+      "hash": "417e5c9ea259e03a",
+      "exports": [
+        "ResolvedGlassMaterialMode",
+        "OsAccessibilityPreferences",
+        "UserVisualPreferences",
+        "GlassAccessibilityResolution",
+        "resolveGlassAccessibilityPolicy"
+      ],
+      "symbol_count": 5,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/rendering/liquid-lens-manager.utils.ts",
+      "name": "liquid-lens-manager.utils.ts",
+      "directory": "src/app/features/shell/rendering",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 168,
+      "size_bytes": 6712,
+      "hash": "d76f6898355faa78",
+      "exports": [
+        "LiquidRenderModeSetting",
+        "LiquidLifecycleStatus",
+        "LIQUID_SURFACE_ALLOWLIST",
+        "LiquidLensConfig",
+        "LiquidLensState",
+        "LiquidLensManager"
+      ],
+      "symbol_count": 17,
+      "dependencies": [
+        "src/app/features/shell/design-system/liquid-lens-adapter.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/rendering/motion-policy.utils.ts",
+      "name": "motion-policy.utils.ts",
+      "directory": "src/app/features/shell/rendering",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 127,
+      "size_bytes": 4967,
+      "hash": "427f820c24ab06ee",
+      "exports": [
+        "MotionEngineKind",
+        "MotionDurationToken",
+        "MotionEasingToken",
+        "SemanticMotionEvent",
+        "MotionPreset",
+        "MotionPolicyContext",
+        "ResolvedMotionPlan",
+        "MOTION_DURATION_MS",
+        "MOTION_EASING_CSS",
+        "ANIMATION_REGISTRY",
+        "resolveMotionPlan",
+        "MotionOwnerRegistry"
+      ],
+      "symbol_count": 16,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/rendering/render-capability-budget.utils.ts",
+      "name": "render-capability-budget.utils.ts",
+      "directory": "src/app/features/shell/rendering",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 111,
+      "size_bytes": 4231,
+      "hash": "c0d6633a5fe1ad8e",
+      "exports": [
+        "CapabilityTier",
+        "CapabilityProbeInput",
+        "GpuSurfaceBudget",
+        "PerformanceBudgetSpec",
+        "RENDER_PERFORMANCE_BUDGETS",
+        "CAPABILITY_TIER_BUDGETS",
+        "resolveCapabilityTier",
+        "demoteCapabilityTierOnLongTask",
+        "evaluateBudgetCompliance"
+      ],
+      "symbol_count": 9,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/rendering/scene-host-registry.utils.ts",
+      "name": "scene-host-registry.utils.ts",
+      "directory": "src/app/features/shell/rendering",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 143,
+      "size_bytes": 4559,
+      "hash": "c5e9a8c2ce67dd18",
+      "exports": [
+        "SceneBackendKind",
+        "SceneHostBoundary",
+        "SceneDescriptor",
+        "SceneRuntimeContext",
+        "MountedSceneHandle",
+        "SceneRegistry",
+        "resolveSceneBackend",
+        "clampScenePixelRatio",
+        "SceneHostController"
+      ],
+      "symbol_count": 17,
+      "dependencies": []
+    },
+    {
       "path": "src/app/features/shell/services/workspace-platform.service.ts",
       "name": "workspace-platform.service.ts",
       "directory": "src/app/features/shell/services",
@@ -66774,6 +67072,24 @@
       ]
     },
     {
+      "path": "src/app/features/shell/tests/ai-experience-and-safety.spec.ts",
+      "name": "ai-experience-and-safety.spec.ts",
+      "directory": "src/app/features/shell/tests",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "test",
+      "lines": 167,
+      "size_bytes": 5830,
+      "hash": "0bc9afcaae6c9ed9",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/features/shell/ai-experience/ai-workspace-orchestrator.utils.ts",
+        "src/app/features/shell/ai-experience/adaptive-personalization.utils.ts",
+        "src/app/features/shell/ai-experience/ai-action-safety.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/features/shell/tests/architecture-design-system.spec.ts",
       "name": "architecture-design-system.spec.ts",
       "directory": "src/app/features/shell/tests",
@@ -66815,6 +67131,45 @@
         "src/app/features/shell/logic/z0-wallpaper-engine.utils.ts",
         "src/app/features/shell/logic/command-registry.utils.ts",
         "src/app/features/shell/logic/appearance-studio.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/tests/quality-security-scorecard.spec.ts",
+      "name": "quality-security-scorecard.spec.ts",
+      "directory": "src/app/features/shell/tests",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "test",
+      "lines": 117,
+      "size_bytes": 5490,
+      "hash": "0206e308898e1cd8",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/features/shell/quality/accessibility-interaction.utils.ts",
+        "src/app/features/shell/quality/responsive-adaptation.utils.ts",
+        "src/app/features/shell/quality/security-privacy-boundary.utils.ts",
+        "src/app/features/shell/quality/design-quality-scorecard.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/tests/rendering-engines.spec.ts",
+      "name": "rendering-engines.spec.ts",
+      "directory": "src/app/features/shell/tests",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "test",
+      "lines": 176,
+      "size_bytes": 6622,
+      "hash": "7b4af48691ee22e5",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/features/shell/rendering/liquid-lens-manager.utils.ts",
+        "src/app/features/shell/rendering/motion-policy.utils.ts",
+        "src/app/features/shell/rendering/scene-host-registry.utils.ts",
+        "src/app/features/shell/rendering/render-capability-budget.utils.ts",
+        "src/app/features/shell/rendering/liquid-a11y-policy.utils.ts"
       ]
     },
     {

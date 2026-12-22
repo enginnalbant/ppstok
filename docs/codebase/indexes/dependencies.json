@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T10:48:20.174Z",
-    "git_commit": "cabdbba",
+    "generated_at": "2026-12-22T11:00:40.147Z",
+    "git_commit": "06af617",
     "mode": "full",
-    "duration_ms": 2518,
+    "duration_ms": 2122,
     "cache_hits": 0,
-    "reparsed_files": 4407,
+    "reparsed_files": 4423,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 2237,
+    "confirmed_static_edges": 2253,
     "runtime_dynamic_edges": 9,
     "circular_dependencies": 0,
     "boundary_violations": 0
@@ -33,14 +33,14 @@
       "count": 110
     },
     {
+      "from": "features/shell",
+      "to": "features/shell",
+      "count": 100
+    },
+    {
       "from": "features/purchasing",
       "to": "features/purchasing",
       "count": 88
-    },
-    {
-      "from": "features/shell",
-      "to": "features/shell",
-      "count": 85
     },
     {
       "from": "features/cari",
@@ -328,6 +328,11 @@
       "count": 6
     },
     {
+      "from": "features/shell",
+      "to": "core/domain",
+      "count": 6
+    },
+    {
       "from": "core/import-export",
       "to": "core/domain",
       "count": 5
@@ -395,11 +400,6 @@
     {
       "from": "features/shell",
       "to": "features/islerim",
-      "count": 5
-    },
-    {
-      "from": "features/shell",
-      "to": "core/domain",
       "count": 5
     },
     {
@@ -13260,6 +13260,24 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/features/shell/ai-experience/ai-workspace-orchestrator.utils.ts",
+      "to": "src/app/core/domain/access-control.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/ai-experience/ai-workspace-orchestrator.utils.ts",
+      "to": "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/ai-experience/ai-workspace-orchestrator.utils.ts",
+      "to": "src/app/features/shell/ui/ai-suggestion.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/features/shell/components/app-header.component.ts",
       "to": "src/app/core/state/app-store.service.ts",
       "kind": "confirmed_static",
@@ -13818,6 +13836,12 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/features/shell/rendering/liquid-lens-manager.utils.ts",
+      "to": "src/app/features/shell/design-system/liquid-lens-adapter.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/features/shell/services/workspace-platform.service.ts",
       "to": "src/app/features/shell/logic/shell-migration-registry.utils.ts",
       "kind": "confirmed_static",
@@ -13926,6 +13950,24 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/features/shell/tests/ai-experience-and-safety.spec.ts",
+      "to": "src/app/features/shell/ai-experience/ai-workspace-orchestrator.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/ai-experience-and-safety.spec.ts",
+      "to": "src/app/features/shell/ai-experience/adaptive-personalization.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/ai-experience-and-safety.spec.ts",
+      "to": "src/app/features/shell/ai-experience/ai-action-safety.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/features/shell/tests/architecture-design-system.spec.ts",
       "to": "src/app/features/shell/logic/z-layer-composition.utils.ts",
       "kind": "confirmed_static",
@@ -14006,6 +14048,60 @@
     {
       "from": "src/app/features/shell/tests/components-and-shell-subsystems.spec.ts",
       "to": "src/app/features/shell/logic/appearance-studio.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/quality-security-scorecard.spec.ts",
+      "to": "src/app/features/shell/quality/accessibility-interaction.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/quality-security-scorecard.spec.ts",
+      "to": "src/app/features/shell/quality/responsive-adaptation.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/quality-security-scorecard.spec.ts",
+      "to": "src/app/features/shell/quality/security-privacy-boundary.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/quality-security-scorecard.spec.ts",
+      "to": "src/app/features/shell/quality/design-quality-scorecard.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/rendering-engines.spec.ts",
+      "to": "src/app/features/shell/rendering/liquid-lens-manager.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/rendering-engines.spec.ts",
+      "to": "src/app/features/shell/rendering/motion-policy.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/rendering-engines.spec.ts",
+      "to": "src/app/features/shell/rendering/scene-host-registry.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/rendering-engines.spec.ts",
+      "to": "src/app/features/shell/rendering/render-capability-budget.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/rendering-engines.spec.ts",
+      "to": "src/app/features/shell/rendering/liquid-a11y-policy.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -14489,7 +14585,7 @@
       "fan_in": 11
     },
     {
-      "file": "src/app/core/domain/financial-document.utils.ts",
+      "file": "src/app/core/domain/access-control.utils.ts",
       "fan_in": 11
     }
   ]

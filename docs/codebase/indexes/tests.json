@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T10:48:20.174Z",
-    "git_commit": "cabdbba",
+    "generated_at": "2026-12-22T11:00:40.147Z",
+    "git_commit": "06af617",
     "mode": "full",
-    "duration_ms": 2518,
+    "duration_ms": 2122,
     "cache_hits": 0,
-    "reparsed_files": 4407,
+    "reparsed_files": 4423,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 89,
-    "total_test_cases": 360
+    "total_test_files": 92,
+    "total_test_cases": 374
   },
   "tested_modules": [
     "core/aisrp",
@@ -2754,6 +2754,37 @@
       ]
     },
     {
+      "file": "src/app/features/shell/tests/ai-experience-and-safety.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "07-ai-experience: Workspace Orchestrator",
+        "07-ai-experience: Adaptive Personalization",
+        "07-ai-experience: AI Business Action Safety Boundaries"
+      ],
+      "cases": [
+        {
+          "name": "validates valid split intent and rejects unknown apps, stale versions, and offline drafts",
+          "line": 47
+        },
+        {
+          "name": "rejects forbidden business/credential signals and generates opt-in recommendations",
+          "line": 107
+        },
+        {
+          "name": "invalidates approval if parameters mutate and blocks unverified execution or blind retry",
+          "line": 142
+        }
+      ],
+      "tested_files": [
+        "src/app/features/shell/ai-experience/ai-workspace-orchestrator.utils.ts",
+        "src/app/features/shell/ai-experience/adaptive-personalization.utils.ts",
+        "src/app/features/shell/ai-experience/ai-action-safety.utils.ts"
+      ],
+      "tested_modules": [
+        "features/shell"
+      ]
+    },
+    {
       "file": "src/app/features/shell/tests/architecture-design-system.spec.ts",
       "framework": "node:test",
       "suites": [
@@ -2843,6 +2874,91 @@
       ],
       "tested_modules": [
         "core/domain",
+        "features/shell"
+      ]
+    },
+    {
+      "file": "src/app/features/shell/tests/quality-security-scorecard.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "08-quality: Accessibility & Responsive Adaptation",
+        "08-quality: Security, Privacy & Tenant Boundaries",
+        "08-quality: Design Quality Scorecard & Release Gates"
+      ],
+      "cases": [
+        {
+          "name": "verifies complete keyboard alternatives, touch targets, and live-region throttling",
+          "line": 30
+        },
+        {
+          "name": "classifies all 7 canonical viewports and converts overflowing windows to single-app-sheet",
+          "line": 43
+        },
+        {
+          "name": "blocks unsafe URL schemes, sanitizes workspace storage, plans logout cleanup, and redacts telemetry",
+          "line": 59
+        },
+        {
+          "name": "passes release readiness when all 10 dimensions have evidence and all 5 critical gates pass",
+          "line": 101
+        },
+        {
+          "name": "blocks release if any critical gate fails without a valid unexpired waiver",
+          "line": 108
+        }
+      ],
+      "tested_files": [
+        "src/app/features/shell/quality/accessibility-interaction.utils.ts",
+        "src/app/features/shell/quality/responsive-adaptation.utils.ts",
+        "src/app/features/shell/quality/security-privacy-boundary.utils.ts",
+        "src/app/features/shell/quality/design-quality-scorecard.utils.ts"
+      ],
+      "tested_modules": [
+        "features/shell"
+      ]
+    },
+    {
+      "file": "src/app/features/shell/tests/rendering-engines.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "06-rendering: LiquidLensManager",
+        "06-rendering: MotionPolicy & Owner Registry",
+        "06-rendering: SceneHostController, Capability Budgets & A11y Policy"
+      ],
+      "cases": [
+        {
+          "name": "rejects structural layers and unregistered surfaces",
+          "line": 23
+        },
+        {
+          "name": "caps concurrent GPU lenses, defaults aberration off, and degrades on context lost",
+          "line": 39
+        },
+        {
+          "name": "keeps window-drag immediate and respects reduced motion and hidden tab",
+          "line": 70
+        },
+        {
+          "name": "enforces single animation owner per element property and cancels stale timelines",
+          "line": 85
+        },
+        {
+          "name": "enforces accessible text summary, 2D fallback, DPR cap, device-loss fallback, and disposal",
+          "line": 100
+        },
+        {
+          "name": "resolves capability tiers, demotes on >100ms long tasks, and enforces OS a11y precedence",
+          "line": 146
+        }
+      ],
+      "tested_files": [
+        "src/app/features/shell/rendering/liquid-lens-manager.utils.ts",
+        "src/app/features/shell/rendering/motion-policy.utils.ts",
+        "src/app/features/shell/rendering/scene-host-registry.utils.ts",
+        "src/app/features/shell/rendering/render-capability-budget.utils.ts",
+        "src/app/features/shell/rendering/liquid-a11y-policy.utils.ts"
+      ],
+      "tested_modules": [
         "features/shell"
       ]
     },
