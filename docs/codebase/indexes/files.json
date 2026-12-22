@@ -2,30 +2,30 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T11:04:57.942Z",
-    "git_commit": "166363d",
+    "generated_at": "2026-12-22T11:14:56.326Z",
+    "git_commit": "d53ac53",
     "mode": "full",
-    "duration_ms": 2081,
+    "duration_ms": 2177,
     "cache_hits": 0,
-    "reparsed_files": 4430,
+    "reparsed_files": 4451,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 6659,
-    "total_indexed": 4430,
+    "total_discovered": 6681,
+    "total_indexed": 4451,
     "total_excluded": 1995,
-    "total_unindexed": 257,
+    "total_unindexed": 258,
     "by_language": {
-      "markdown": 598,
+      "markdown": 607,
       "yaml": 23,
       "json": 470,
-      "typescript": 863,
+      "typescript": 874,
       "toml": 12,
       "sql": 11,
       "python": 257,
       "javascript": 800,
       "firestore-rules": 1,
-      "css": 192,
+      "css": 193,
       "html": 1040,
       "shell": 59,
       "dockerfile": 6,
@@ -986,6 +986,132 @@
       "lines": 49,
       "size_bytes": 5367,
       "hash": "b105e9b0b3e3010d",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/01-environment-and-submodules.md",
+      "name": "01-environment-and-submodules.md",
+      "directory": "docs/liquid-glass/01-audit",
+      "language": "markdown",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lines": 32,
+      "size_bytes": 3132,
+      "hash": "3e0c9d7258e8d411",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/02-glasscn-deep-audit.md",
+      "name": "02-glasscn-deep-audit.md",
+      "directory": "docs/liquid-glass/01-audit",
+      "language": "markdown",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lines": 44,
+      "size_bytes": 6221,
+      "hash": "34a75efba3c1d4b9",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/03-liquidgl-deep-audit.md",
+      "name": "03-liquidgl-deep-audit.md",
+      "directory": "docs/liquid-glass/01-audit",
+      "language": "markdown",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lines": 51,
+      "size_bytes": 8042,
+      "hash": "6e09b44733455281",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/04-license-and-distribution.md",
+      "name": "04-license-and-distribution.md",
+      "directory": "docs/liquid-glass/01-audit",
+      "language": "markdown",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lines": 35,
+      "size_bytes": 3208,
+      "hash": "1908f8cec6e59887",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/05-ppstok-current-state.md",
+      "name": "05-ppstok-current-state.md",
+      "directory": "docs/liquid-glass/01-audit",
+      "language": "markdown",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lines": 33,
+      "size_bytes": 3973,
+      "hash": "34ac67bc3c1ab56f",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/06-component-inventory.md",
+      "name": "06-component-inventory.md",
+      "directory": "docs/liquid-glass/01-audit",
+      "language": "markdown",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lines": 34,
+      "size_bytes": 3379,
+      "hash": "bcbeb4d41eafa13c",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/07-subsystem-mapping-and-engines.md",
+      "name": "07-subsystem-mapping-and-engines.md",
+      "directory": "docs/liquid-glass/01-audit",
+      "language": "markdown",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lines": 81,
+      "size_bytes": 4533,
+      "hash": "cc44a88e060e7f4d",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/08-performance-baseline-and-risks.md",
+      "name": "08-performance-baseline-and-risks.md",
+      "directory": "docs/liquid-glass/01-audit",
+      "language": "markdown",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lines": 37,
+      "size_bytes": 4885,
+      "hash": "dd36338ad6e5f95a",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/liquid-glass/02-foundation/DESIGN_FOUNDATION_AND_CONTRAST_REPORT.md",
+      "name": "DESIGN_FOUNDATION_AND_CONTRAST_REPORT.md",
+      "directory": "docs/liquid-glass/02-foundation",
+      "language": "markdown",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lines": 36,
+      "size_bytes": 3738,
+      "hash": "ef55d9d6e36a893b",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -49837,9 +49963,9 @@
       "language": "html",
       "module": "app-root",
       "layer": "ui-component",
-      "lines": 176,
-      "size_bytes": 5816,
-      "hash": "e9cac7def5297a9f",
+      "lines": 178,
+      "size_bytes": 5882,
+      "hash": "b81e0b17694ce1a2",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -49851,9 +49977,9 @@
       "language": "typescript",
       "module": "app-root",
       "layer": "ui-component",
-      "lines": 113,
-      "size_bytes": 4931,
-      "hash": "1d21a5f2f635d8bd",
+      "lines": 115,
+      "size_bytes": 5072,
+      "hash": "44632ded0e697853",
       "exports": [
         "App"
       ],
@@ -66372,6 +66498,227 @@
       "dependencies": []
     },
     {
+      "path": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
+      "name": "glass-catalog-preview.component.ts",
+      "directory": "src/app/features/shell/liquid-glass",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 104,
+      "size_bytes": 5624,
+      "hash": "45624f5724a49771",
+      "exports": [
+        "GlassCatalogPreviewComponent"
+      ],
+      "symbol_count": 5,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+        "src/app/features/shell/liquid-glass/glass-theme.engine.ts",
+        "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
+        "src/app/features/shell/liquid-glass/surface-layer.service.ts",
+        "src/app/features/shell/liquid-glass/wallpaper.engine.ts",
+        "src/app/features/shell/liquid-glass/z0-environment.component.ts",
+        "src/app/features/shell/liquid-glass/wallpaper-presets.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+      "name": "glass-surface.directive.ts",
+      "directory": "src/app/features/shell/liquid-glass",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "config",
+      "lines": 66,
+      "size_bytes": 2301,
+      "hash": "f5829672d19adfd1",
+      "exports": [
+        "GlassSurfaceDirective"
+      ],
+      "symbol_count": 10,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
+        "src/app/features/shell/liquid-glass/surface-layer.service.ts",
+        "src/app/features/shell/liquid-glass/surface-layer.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/glass-theme-state.utils.ts",
+      "name": "glass-theme-state.utils.ts",
+      "directory": "src/app/features/shell/liquid-glass",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 117,
+      "size_bytes": 4166,
+      "hash": "392b6ae5bfbc70bd",
+      "exports": [
+        "GlassThemeState",
+        "GLASS_THEME_STORAGE_KEY",
+        "createDefaultGlassThemeState",
+        "validateThemeMode",
+        "validateDensityMode",
+        "validateEffectIntensity",
+        "validateProfileOverride",
+        "resolveProfileToken",
+        "computeThemeRootVariables",
+        "parseStoredGlassTheme"
+      ],
+      "symbol_count": 10,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/glass-theme.engine.ts",
+      "name": "glass-theme.engine.ts",
+      "directory": "src/app/features/shell/liquid-glass",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "config",
+      "lines": 113,
+      "size_bytes": 3630,
+      "hash": "63f7c49562f6ee24",
+      "exports": [
+        "GlassThemeEngine"
+      ],
+      "symbol_count": 17,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
+        "src/app/features/shell/liquid-glass/glass-theme-state.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
+      "name": "liquid-glass-tokens.utils.ts",
+      "directory": "src/app/features/shell/liquid-glass",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 112,
+      "size_bytes": 6332,
+      "hash": "836366dd5f563f32",
+      "exports": [
+        "GlassThemeMode",
+        "GlassDensityMode",
+        "GlassMaterialProfile",
+        "GlassProfileToken",
+        "PRIMITIVE_TOKENS",
+        "ACCESSIBILITY_FLOOR_CONTRACT",
+        "GLASS_MATERIAL_PROFILES",
+        "DENSITY_SCALE",
+        "VALID_GLASS_PROFILES",
+        "buildRootCssVariables"
+      ],
+      "symbol_count": 10,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/surface-layer.service.ts",
+      "name": "surface-layer.service.ts",
+      "directory": "src/app/features/shell/liquid-glass",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "service",
+      "lines": 56,
+      "size_bytes": 1493,
+      "hash": "a52d2d74b33b4146",
+      "exports": [
+        "SurfaceLayerService"
+      ],
+      "symbol_count": 8,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
+        "src/app/features/shell/liquid-glass/surface-layer.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/surface-layer.utils.ts",
+      "name": "surface-layer.utils.ts",
+      "directory": "src/app/features/shell/liquid-glass",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 118,
+      "size_bytes": 3647,
+      "hash": "9f49debcdd9ac98a",
+      "exports": [
+        "ZLayerSlot",
+        "OverlayKind",
+        "Z_LAYER_INDEX_MAP",
+        "OVERLAY_LAYER_MAP",
+        "resolveLayerZIndex",
+        "resolveOverlayLayer",
+        "RegisteredSurface",
+        "SurfaceRegistryEngine"
+      ],
+      "symbol_count": 14,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/wallpaper-presets.utils.ts",
+      "name": "wallpaper-presets.utils.ts",
+      "directory": "src/app/features/shell/liquid-glass",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 119,
+      "size_bytes": 4117,
+      "hash": "f15a271c6a2889b2",
+      "exports": [
+        "Z0WallpaperPresetId",
+        "Z0WallpaperPreset",
+        "Z0WallpaperRuntimeState",
+        "Z0_TILEABLE_NOISE_DATA_URI",
+        "Z0_WALLPAPER_PRESETS",
+        "resolveZ0WallpaperPreset",
+        "resolveZ0WallpaperRuntime"
+      ],
+      "symbol_count": 7,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/wallpaper.engine.ts",
+      "name": "wallpaper.engine.ts",
+      "directory": "src/app/features/shell/liquid-glass",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "config",
+      "lines": 49,
+      "size_bytes": 1639,
+      "hash": "aeb5274775576960",
+      "exports": [
+        "WallpaperEngine"
+      ],
+      "symbol_count": 9,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/glass-theme.engine.ts",
+        "src/app/features/shell/liquid-glass/wallpaper-presets.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/z0-environment.component.ts",
+      "name": "z0-environment.component.ts",
+      "directory": "src/app/features/shell/liquid-glass",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 41,
+      "size_bytes": 1414,
+      "hash": "147487176d8ce096",
+      "exports": [
+        "Z0EnvironmentComponent"
+      ],
+      "symbol_count": 1,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/surface-layer.service.ts",
+        "src/app/features/shell/liquid-glass/wallpaper.engine.ts"
+      ]
+    },
+    {
       "path": "src/app/features/shell/logic/appearance-studio.utils.ts",
       "name": "appearance-studio.utils.ts",
       "directory": "src/app/features/shell/logic",
@@ -67160,9 +67507,9 @@
       "language": "typescript",
       "module": "features/shell",
       "layer": "barrel",
-      "lines": 39,
-      "size_bytes": 1338,
-      "hash": "62e8d1d13e96b748",
+      "lines": 42,
+      "size_bytes": 1497,
+      "hash": "5f32f98544869d0a",
       "exports": [
         "SHELL_NAV_COMPONENTS",
         "SHELL_MODAL_COMPONENTS",
@@ -67176,6 +67523,7 @@
         "src/app/features/shell/components/mobile-dock.component.ts",
         "src/app/features/shell/components/workspace-overlay.component.ts",
         "src/app/features/shell/components/workspace-shell.component.ts",
+        "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
         "src/app/features/shell/modals/custom-confirm-modal.component.ts",
         "src/app/features/shell/modals/print-preview-modal.component.ts",
         "src/app/features/shell/services/workspace-platform.service.ts"
@@ -67259,6 +67607,25 @@
         "src/app/features/shell/delivery/rollout-rollback-safety.utils.ts",
         "src/app/features/shell/delivery/delivery-roadmap-risk.utils.ts",
         "src/app/features/shell/delivery/reference-graph-query.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/tests/liquid-glass-foundation.spec.ts",
+      "name": "liquid-glass-foundation.spec.ts",
+      "directory": "src/app/features/shell/tests",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "test",
+      "lines": 169,
+      "size_bytes": 6951,
+      "hash": "462bd27f3f2171d9",
+      "exports": [],
+      "symbol_count": 4,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
+        "src/app/features/shell/liquid-glass/glass-theme-state.utils.ts",
+        "src/app/features/shell/liquid-glass/wallpaper-presets.utils.ts",
+        "src/app/features/shell/liquid-glass/surface-layer.utils.ts"
       ]
     },
     {
@@ -68133,9 +68500,9 @@
       "language": "css",
       "module": "app-entry",
       "layer": "config",
-      "lines": 112,
-      "size_bytes": 2453,
-      "hash": "90fe4b14d18c29be",
+      "lines": 113,
+      "size_bytes": 2499,
+      "hash": "cba1a911c208a660",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -68164,6 +68531,20 @@
       "lines": 80,
       "size_bytes": 2677,
       "hash": "bb9f96e855cb7263",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "src/styles/liquid-glass-profiles.css",
+      "name": "liquid-glass-profiles.css",
+      "directory": "src/styles",
+      "language": "css",
+      "module": "app-entry",
+      "layer": "config",
+      "lines": 106,
+      "size_bytes": 7362,
+      "hash": "e81ae2b95642bff2",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -76227,6 +76608,10 @@
     {
       "path": "database/ai/alembic.ini",
       "reason": "unsupported-extension:.ini"
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/06-component-inventory.csv",
+      "reason": "unsupported-extension:.csv"
     },
     {
       "path": "infrastructure/ollama/Modelfile.qwen4b",

@@ -2,29 +2,29 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T11:04:57.942Z",
-    "git_commit": "166363d",
+    "generated_at": "2026-12-22T11:14:56.326Z",
+    "git_commit": "d53ac53",
     "mode": "full",
-    "duration_ms": 2081,
+    "duration_ms": 2177,
     "cache_hits": 0,
-    "reparsed_files": 4430,
+    "reparsed_files": 4451,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_directories": 711,
-    "total_files": 4430,
-    "total_docs": 598,
+    "total_directories": 715,
+    "total_files": 4451,
+    "total_docs": 607,
     "by_language": {
-      "markdown": 598,
+      "markdown": 607,
       "yaml": 23,
       "json": 470,
-      "typescript": 863,
+      "typescript": 874,
       "toml": 12,
       "sql": 11,
       "python": 257,
       "javascript": 800,
       "firestore-rules": 1,
-      "css": 192,
+      "css": 193,
       "html": 1040,
       "shell": 59,
       "dockerfile": 6,
@@ -50,9 +50,9 @@
         "src"
       ],
       "file_count": 21,
-      "subtree_file_count": 4430,
+      "subtree_file_count": 4451,
       "total_lines": 2400,
-      "subtree_lines": 941830,
+      "subtree_lines": 943391,
       "total_bytes": 110837,
       "modules": [
         "ai-governance",
@@ -446,6 +446,7 @@
         "docs/architecture",
         "docs/domain",
         "docs/frontend-design",
+        "docs/liquid-glass",
         "docs/operations",
         "docs/product-intelligence",
         "docs/reports",
@@ -453,9 +454,9 @@
         "docs/security"
       ],
       "file_count": 1,
-      "subtree_file_count": 62,
+      "subtree_file_count": 71,
       "total_lines": 18,
-      "subtree_lines": 2444,
+      "subtree_lines": 2827,
       "total_bytes": 2711,
       "modules": [
         "docs"
@@ -603,6 +604,62 @@
       ],
       "subtree_languages": [
         "json",
+        "markdown"
+      ]
+    },
+    {
+      "path": "docs/liquid-glass",
+      "parent": "docs",
+      "children": [
+        "docs/liquid-glass/01-audit",
+        "docs/liquid-glass/02-foundation"
+      ],
+      "file_count": 0,
+      "subtree_file_count": 9,
+      "total_lines": 0,
+      "subtree_lines": 383,
+      "total_bytes": 0,
+      "modules": [],
+      "languages": [],
+      "subtree_languages": [
+        "markdown"
+      ]
+    },
+    {
+      "path": "docs/liquid-glass/01-audit",
+      "parent": "docs/liquid-glass",
+      "children": [],
+      "file_count": 8,
+      "subtree_file_count": 8,
+      "total_lines": 347,
+      "subtree_lines": 347,
+      "total_bytes": 37373,
+      "modules": [
+        "docs/liquid-glass"
+      ],
+      "languages": [
+        "markdown"
+      ],
+      "subtree_languages": [
+        "markdown"
+      ]
+    },
+    {
+      "path": "docs/liquid-glass/02-foundation",
+      "parent": "docs/liquid-glass",
+      "children": [],
+      "file_count": 1,
+      "subtree_file_count": 1,
+      "total_lines": 36,
+      "subtree_lines": 36,
+      "total_bytes": 3738,
+      "modules": [
+        "docs/liquid-glass"
+      ],
+      "languages": [
+        "markdown"
+      ],
+      "subtree_languages": [
         "markdown"
       ]
     },
@@ -13208,10 +13265,10 @@
         "src/styles"
       ],
       "file_count": 5,
-      "subtree_file_count": 916,
-      "total_lines": 175,
-      "subtree_lines": 82803,
-      "total_bytes": 4709,
+      "subtree_file_count": 928,
+      "total_lines": 176,
+      "subtree_lines": 83981,
+      "total_bytes": 4755,
       "modules": [
         "app-entry"
       ],
@@ -13240,10 +13297,10 @@
         "src/app/models"
       ],
       "file_count": 5,
-      "subtree_file_count": 907,
-      "total_lines": 315,
-      "subtree_lines": 82369,
-      "total_bytes": 11279,
+      "subtree_file_count": 918,
+      "total_lines": 319,
+      "subtree_lines": 83440,
+      "total_bytes": 11486,
       "modules": [
         "app-root"
       ],
@@ -14065,9 +14122,9 @@
         "src/app/features/tools"
       ],
       "file_count": 1,
-      "subtree_file_count": 684,
+      "subtree_file_count": 695,
       "total_lines": 22,
-      "subtree_lines": 55072,
+      "subtree_lines": 56139,
       "total_bytes": 708,
       "modules": [
         "features"
@@ -15346,6 +15403,7 @@
         "src/app/features/shell/components",
         "src/app/features/shell/delivery",
         "src/app/features/shell/design-system",
+        "src/app/features/shell/liquid-glass",
         "src/app/features/shell/logic",
         "src/app/features/shell/modals",
         "src/app/features/shell/quality",
@@ -15355,10 +15413,10 @@
         "src/app/features/shell/ui"
       ],
       "file_count": 1,
-      "subtree_file_count": 77,
-      "total_lines": 39,
-      "subtree_lines": 8313,
-      "total_bytes": 1338,
+      "subtree_file_count": 88,
+      "total_lines": 42,
+      "subtree_lines": 9380,
+      "total_bytes": 1497,
       "modules": [
         "features/shell"
       ],
@@ -15438,6 +15496,25 @@
       "total_lines": 279,
       "subtree_lines": 279,
       "total_bytes": 13092,
+      "modules": [
+        "features/shell"
+      ],
+      "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "typescript"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass",
+      "parent": "src/app/features/shell",
+      "children": [],
+      "file_count": 10,
+      "subtree_file_count": 10,
+      "total_lines": 895,
+      "subtree_lines": 895,
+      "total_bytes": 34363,
       "modules": [
         "features/shell"
       ],
@@ -15547,11 +15624,11 @@
       "path": "src/app/features/shell/tests",
       "parent": "src/app/features/shell",
       "children": [],
-      "file_count": 9,
-      "subtree_file_count": 9,
-      "total_lines": 1424,
-      "subtree_lines": 1424,
-      "total_bytes": 62374,
+      "file_count": 10,
+      "subtree_file_count": 10,
+      "total_lines": 1593,
+      "subtree_lines": 1593,
+      "total_bytes": 69325,
       "modules": [
         "features/shell"
       ],
@@ -15720,11 +15797,11 @@
       "path": "src/styles",
       "parent": "src",
       "children": [],
-      "file_count": 2,
-      "subtree_file_count": 2,
-      "total_lines": 195,
-      "subtree_lines": 195,
-      "total_bytes": 6588,
+      "file_count": 3,
+      "subtree_file_count": 3,
+      "total_lines": 301,
+      "subtree_lines": 301,
+      "total_bytes": 13950,
       "modules": [
         "app-entry"
       ],
@@ -15976,6 +16053,60 @@
       "group": "docs/frontend-design",
       "title": "Third-Party Notices & Asset License Inventory",
       "lines": 49
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/01-environment-and-submodules.md",
+      "group": "docs/liquid-glass",
+      "title": "1.1 Ortam, Git ve Submodule Doğrulaması",
+      "lines": 32
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/02-glasscn-deep-audit.md",
+      "group": "docs/liquid-glass",
+      "title": "1.2 Glasscn Derin Analizi (`references/frontend-design/glasscn-components`)",
+      "lines": 44
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/03-liquidgl-deep-audit.md",
+      "group": "docs/liquid-glass",
+      "title": "1.3 LiquidGL Derin Analizi (`references/frontend-design/liquidGL`)",
+      "lines": 51
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/04-license-and-distribution.md",
+      "group": "docs/liquid-glass",
+      "title": "1.4 Lisans, Atıf ve Dağıtım Raporu",
+      "lines": 35
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/05-ppstok-current-state.md",
+      "group": "docs/liquid-glass",
+      "title": "1.5 PPSTOK Mevcut Durum Denetimi",
+      "lines": 33
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/06-component-inventory.md",
+      "group": "docs/liquid-glass",
+      "title": "1.6 PPSTOK Bileşen Envanteri (243 Mevcut Bileşen + Eksikler)",
+      "lines": 34
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/07-subsystem-mapping-and-engines.md",
+      "group": "docs/liquid-glass",
+      "title": "1.7 Eşleme Tablosu & 1.8 Motor Bağımlılık Haritası",
+      "lines": 81
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/08-performance-baseline-and-risks.md",
+      "group": "docs/liquid-glass",
+      "title": "1.9 Başlangıç Performans Ölçümü & 1.10 Risk Kaydı ve Karar Listesi",
+      "lines": 37
+    },
+    {
+      "path": "docs/liquid-glass/02-foundation/DESIGN_FOUNDATION_AND_CONTRAST_REPORT.md",
+      "group": "docs/liquid-glass",
+      "title": "Faz 2 — Z0 ve Global Tasarım Temeli & Kontrast Kalibrasyon Raporu",
+      "lines": 36
     },
     {
       "path": "docs/operations/BACKUP_DR_RTO_RPO_MATRIX.md",
@@ -19904,6 +20035,87 @@
       "lang": "markdown",
       "lines": 49,
       "summary": "Third-Party Notices & Asset License Inventory"
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/01-environment-and-submodules.md",
+      "dir": "docs/liquid-glass/01-audit",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 32,
+      "summary": "1.1 Ortam, Git ve Submodule Doğrulaması"
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/02-glasscn-deep-audit.md",
+      "dir": "docs/liquid-glass/01-audit",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 44,
+      "summary": "1.2 Glasscn Derin Analizi (`references/frontend-design/glasscn-components`)"
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/03-liquidgl-deep-audit.md",
+      "dir": "docs/liquid-glass/01-audit",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 51,
+      "summary": "1.3 LiquidGL Derin Analizi (`references/frontend-design/liquidGL`)"
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/04-license-and-distribution.md",
+      "dir": "docs/liquid-glass/01-audit",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 35,
+      "summary": "1.4 Lisans, Atıf ve Dağıtım Raporu"
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/05-ppstok-current-state.md",
+      "dir": "docs/liquid-glass/01-audit",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 33,
+      "summary": "1.5 PPSTOK Mevcut Durum Denetimi"
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/06-component-inventory.md",
+      "dir": "docs/liquid-glass/01-audit",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 34,
+      "summary": "1.6 PPSTOK Bileşen Envanteri (243 Mevcut Bileşen + Eksikler)"
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/07-subsystem-mapping-and-engines.md",
+      "dir": "docs/liquid-glass/01-audit",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 81,
+      "summary": "1.7 Eşleme Tablosu & 1.8 Motor Bağımlılık Haritası"
+    },
+    {
+      "path": "docs/liquid-glass/01-audit/08-performance-baseline-and-risks.md",
+      "dir": "docs/liquid-glass/01-audit",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 37,
+      "summary": "1.9 Başlangıç Performans Ölçümü & 1.10 Risk Kaydı ve Karar Listesi"
+    },
+    {
+      "path": "docs/liquid-glass/02-foundation/DESIGN_FOUNDATION_AND_CONTRAST_REPORT.md",
+      "dir": "docs/liquid-glass/02-foundation",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 36,
+      "summary": "Faz 2 — Z0 ve Global Tasarım Temeli & Kontrast Kalibrasyon Raporu"
     },
     {
       "path": "docs/operations/BACKUP_DR_RTO_RPO_MATRIX.md",
@@ -48363,7 +48575,7 @@
       "module": "app-root",
       "layer": "ui-component",
       "lang": "html",
-      "lines": 176
+      "lines": 178
     },
     {
       "path": "src/app/app.ts",
@@ -48371,7 +48583,7 @@
       "module": "app-root",
       "layer": "ui-component",
       "lang": "typescript",
-      "lines": 113
+      "lines": 115
     },
     {
       "path": "src/app/core/AGENTS.md",
@@ -55056,6 +55268,86 @@
       "lines": 99
     },
     {
+      "path": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
+      "dir": "src/app/features/shell/liquid-glass",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lang": "typescript",
+      "lines": 104
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+      "dir": "src/app/features/shell/liquid-glass",
+      "module": "features/shell",
+      "layer": "config",
+      "lang": "typescript",
+      "lines": 66
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/glass-theme-state.utils.ts",
+      "dir": "src/app/features/shell/liquid-glass",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 117
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/glass-theme.engine.ts",
+      "dir": "src/app/features/shell/liquid-glass",
+      "module": "features/shell",
+      "layer": "config",
+      "lang": "typescript",
+      "lines": 113
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
+      "dir": "src/app/features/shell/liquid-glass",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 112
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/surface-layer.service.ts",
+      "dir": "src/app/features/shell/liquid-glass",
+      "module": "features/shell",
+      "layer": "service",
+      "lang": "typescript",
+      "lines": 56
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/surface-layer.utils.ts",
+      "dir": "src/app/features/shell/liquid-glass",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 118
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/wallpaper-presets.utils.ts",
+      "dir": "src/app/features/shell/liquid-glass",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 119
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/wallpaper.engine.ts",
+      "dir": "src/app/features/shell/liquid-glass",
+      "module": "features/shell",
+      "layer": "config",
+      "lang": "typescript",
+      "lines": 49
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/z0-environment.component.ts",
+      "dir": "src/app/features/shell/liquid-glass",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lang": "typescript",
+      "lines": 41
+    },
+    {
       "path": "src/app/features/shell/logic/appearance-studio.utils.ts",
       "dir": "src/app/features/shell/logic",
       "module": "features/shell",
@@ -55309,7 +55601,7 @@
       "module": "features/shell",
       "layer": "barrel",
       "lang": "typescript",
-      "lines": 39
+      "lines": 42
     },
     {
       "path": "src/app/features/shell/tests/ai-experience-and-safety.spec.ts",
@@ -55342,6 +55634,14 @@
       "layer": "test",
       "lang": "typescript",
       "lines": 82
+    },
+    {
+      "path": "src/app/features/shell/tests/liquid-glass-foundation.spec.ts",
+      "dir": "src/app/features/shell/tests",
+      "module": "features/shell",
+      "layer": "test",
+      "lang": "typescript",
+      "lines": 169
     },
     {
       "path": "src/app/features/shell/tests/quality-security-scorecard.spec.ts",
@@ -55653,7 +55953,7 @@
       "module": "app-entry",
       "layer": "config",
       "lang": "css",
-      "lines": 112
+      "lines": 113
     },
     {
       "path": "src/styles/design-tokens.css",
@@ -55670,6 +55970,14 @@
       "layer": "config",
       "lang": "css",
       "lines": 80
+    },
+    {
+      "path": "src/styles/liquid-glass-profiles.css",
+      "dir": "src/styles",
+      "module": "app-entry",
+      "layer": "config",
+      "lang": "css",
+      "lines": 106
     },
     {
       "path": "src/sw.js",
