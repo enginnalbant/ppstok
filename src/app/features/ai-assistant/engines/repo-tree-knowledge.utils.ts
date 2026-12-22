@@ -9,7 +9,7 @@ export interface RepoTreeIndexBundle {
   governance_rules: string[];
   modules: { name: string; files: number; services: string[]; tests: number }[];
   docs: { path: string; group: string; title: string; lines: number }[];
-  top_directories: { path: string; parent: string | null; children: string[]; file_count: number; total_lines: number; modules: string[]; languages: string[] }[];
+  top_directories: { path: string; parent: string | null; children: string[]; file_count: number; subtree_file_count?: number; total_lines: number; subtree_lines?: number; modules: string[]; languages: string[]; subtree_languages?: string[] }[];
   relations_summary: Record<string, number>;
   sample_edges: { from: string; to: string; count: number }[];
   files: { p: string; m: string; l: string; g: string; n: number; s?: string }[];
@@ -110,7 +110,7 @@ export function formatRepoTreeAnswer(res: RepoTreeQueryResult): BiAnalysisResult
   const table: AiTablePayload | undefined = !isOverview && res.matchedFiles.length > 0
     ? { title: 'Eşleşen Depo Dosyaları', columns: ['Dosya Yolu', 'Modül', 'Katman', 'Dil', 'Satır'], numericCols: [4], rows: res.matchedFiles.map(f => [f.p, f.m, f.l, f.g, f.n]) }
     : res.matchedDirs.length > 0
-      ? { title: 'Klasör Ağacı Özeti', columns: ['Dizin', 'Dosya', 'Satır', 'Diller'], numericCols: [1, 2], rows: res.matchedDirs.map(d => [d.path === '.' ? './' : `${d.path}/`, d.file_count, d.total_lines, d.languages.slice(0, 3).join(', ')]) }
+      ? { title: 'Klasör Ağacı Özeti', columns: ['Dizin', 'Dosya', 'Satır', 'Diller'], numericCols: [1, 2], rows: res.matchedDirs.map(d => [d.path === '.' ? './' : `${d.path}/`, d.subtree_file_count ?? d.file_count, d.subtree_lines ?? d.total_lines, (d.subtree_languages ?? d.languages).slice(0, 3).join(', ')]) }
       : undefined;
   return {
     content: lines.join('\n\n'),

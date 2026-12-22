@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T15:01:57.073Z",
-    "git_commit": "9b71e0c",
+    "generated_at": "2026-12-21T15:11:20.453Z",
+    "git_commit": "09560ee",
     "mode": "incremental",
-    "duration_ms": 264,
-    "cache_hits": 1117,
-    "reparsed_files": 2,
+    "duration_ms": 210,
+    "cache_hits": 1118,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
@@ -48,8 +48,10 @@
         "src"
       ],
       "file_count": 21,
-      "total_lines": 2400,
-      "total_bytes": 110055,
+      "subtree_file_count": 1119,
+      "total_lines": 2394,
+      "subtree_lines": 101358,
+      "total_bytes": 109886,
       "modules": [
         "ai-governance",
         "root-config"
@@ -61,6 +63,21 @@
         "markdown",
         "toml",
         "yaml"
+      ],
+      "subtree_languages": [
+        "css",
+        "dockerfile",
+        "firestore-rules",
+        "html",
+        "javascript",
+        "json",
+        "markdown",
+        "python",
+        "rust",
+        "sql",
+        "toml",
+        "typescript",
+        "yaml"
       ]
     },
     {
@@ -70,22 +87,32 @@
         ".cursor/rules"
       ],
       "file_count": 0,
+      "subtree_file_count": 1,
       "total_lines": 0,
+      "subtree_lines": 15,
       "total_bytes": 0,
       "modules": [],
-      "languages": []
+      "languages": [],
+      "subtree_languages": [
+        "markdown"
+      ]
     },
     {
       "path": ".cursor/rules",
       "parent": ".cursor",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 15,
+      "subtree_lines": 15,
       "total_bytes": 563,
       "modules": [
         "ai-governance"
       ],
       "languages": [
+        "markdown"
+      ],
+      "subtree_languages": [
         "markdown"
       ]
     },
@@ -96,13 +123,19 @@
         ".github/workflows"
       ],
       "file_count": 1,
+      "subtree_file_count": 2,
       "total_lines": 10,
+      "subtree_lines": 116,
       "total_bytes": 604,
       "modules": [
         "ai-governance"
       ],
       "languages": [
         "markdown"
+      ],
+      "subtree_languages": [
+        "markdown",
+        "yaml"
       ]
     },
     {
@@ -110,12 +143,17 @@
       "parent": ".github",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 106,
+      "subtree_lines": 106,
       "total_bytes": 3549,
       "modules": [
         "ai-governance"
       ],
       "languages": [
+        "yaml"
+      ],
+      "subtree_languages": [
         "yaml"
       ]
     },
@@ -126,22 +164,32 @@
         ".kiro/steering"
       ],
       "file_count": 0,
+      "subtree_file_count": 1,
       "total_lines": 0,
+      "subtree_lines": 10,
       "total_bytes": 0,
       "modules": [],
-      "languages": []
+      "languages": [],
+      "subtree_languages": [
+        "markdown"
+      ]
     },
     {
       "path": ".kiro/steering",
       "parent": ".kiro",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 10,
+      "subtree_lines": 10,
       "total_bytes": 561,
       "modules": [
         "ai-governance"
       ],
       "languages": [
+        "markdown"
+      ],
+      "subtree_languages": [
         "markdown"
       ]
     },
@@ -153,13 +201,19 @@
         "backend/lib"
       ],
       "file_count": 1,
+      "subtree_file_count": 7,
       "total_lines": 22,
+      "subtree_lines": 265,
       "total_bytes": 631,
       "modules": [
         "backend"
       ],
       "languages": [
         "json"
+      ],
+      "subtree_languages": [
+        "json",
+        "typescript"
       ]
     },
     {
@@ -169,12 +223,18 @@
         "backend/db/drizzle"
       ],
       "file_count": 4,
+      "subtree_file_count": 5,
       "total_lines": 230,
+      "subtree_lines": 231,
       "total_bytes": 10244,
       "modules": [
         "backend/db"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "json",
         "typescript"
       ]
     },
@@ -185,22 +245,32 @@
         "backend/db/drizzle/meta"
       ],
       "file_count": 0,
+      "subtree_file_count": 1,
       "total_lines": 0,
+      "subtree_lines": 1,
       "total_bytes": 0,
       "modules": [],
-      "languages": []
+      "languages": [],
+      "subtree_languages": [
+        "json"
+      ]
     },
     {
       "path": "backend/db/drizzle/meta",
       "parent": "backend/db/drizzle",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 1,
+      "subtree_lines": 1,
       "total_bytes": 51,
       "modules": [
         "backend/db"
       ],
       "languages": [
+        "json"
+      ],
+      "subtree_languages": [
         "json"
       ]
     },
@@ -209,12 +279,17 @@
       "parent": "backend",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 12,
+      "subtree_lines": 12,
       "total_bytes": 343,
       "modules": [
         "backend/lib"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -227,10 +302,16 @@
         "database/core"
       ],
       "file_count": 0,
+      "subtree_file_count": 10,
       "total_lines": 0,
+      "subtree_lines": 1864,
       "total_bytes": 0,
       "modules": [],
-      "languages": []
+      "languages": [],
+      "subtree_languages": [
+        "python",
+        "sql"
+      ]
     },
     {
       "path": "database/ai",
@@ -240,12 +321,18 @@
         "database/ai/seeds"
       ],
       "file_count": 3,
+      "subtree_file_count": 6,
       "total_lines": 631,
+      "subtree_lines": 774,
       "total_bytes": 30173,
       "modules": [
         "database/ai"
       ],
       "languages": [
+        "sql"
+      ],
+      "subtree_languages": [
+        "python",
         "sql"
       ]
     },
@@ -256,12 +343,17 @@
         "database/ai/migrations/versions"
       ],
       "file_count": 1,
+      "subtree_file_count": 2,
       "total_lines": 53,
+      "subtree_lines": 107,
       "total_bytes": 1518,
       "modules": [
         "database/ai"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -270,12 +362,17 @@
       "parent": "database/ai/migrations",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 54,
+      "subtree_lines": 54,
       "total_bytes": 1450,
       "modules": [
         "database/ai"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -284,12 +381,17 @@
       "parent": "database/ai",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 36,
+      "subtree_lines": 36,
       "total_bytes": 1578,
       "modules": [
         "database/ai"
       ],
       "languages": [
+        "sql"
+      ],
+      "subtree_languages": [
         "sql"
       ]
     },
@@ -298,12 +400,17 @@
       "parent": "database",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 496,
+      "subtree_lines": 496,
       "total_bytes": 22052,
       "modules": [
         "database/aisrp"
       ],
       "languages": [
+        "sql"
+      ],
+      "subtree_languages": [
         "sql"
       ]
     },
@@ -312,12 +419,17 @@
       "parent": "database",
       "children": [],
       "file_count": 3,
+      "subtree_file_count": 3,
       "total_lines": 594,
+      "subtree_lines": 594,
       "total_bytes": 31950,
       "modules": [
         "database/core"
       ],
       "languages": [
+        "sql"
+      ],
+      "subtree_languages": [
         "sql"
       ]
     },
@@ -336,12 +448,18 @@
         "docs/security"
       ],
       "file_count": 1,
+      "subtree_file_count": 39,
       "total_lines": 17,
+      "subtree_lines": 1382,
       "total_bytes": 2363,
       "modules": [
         "docs"
       ],
       "languages": [
+        "markdown"
+      ],
+      "subtree_languages": [
+        "json",
         "markdown"
       ]
     },
@@ -350,12 +468,17 @@
       "parent": "docs",
       "children": [],
       "file_count": 10,
+      "subtree_file_count": 10,
       "total_lines": 188,
+      "subtree_lines": 188,
       "total_bytes": 19931,
       "modules": [
         "docs/adr"
       ],
       "languages": [
+        "markdown"
+      ],
+      "subtree_languages": [
         "markdown"
       ]
     },
@@ -364,12 +487,17 @@
       "parent": "docs",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 88,
+      "subtree_lines": 88,
       "total_bytes": 10880,
       "modules": [
         "docs/ai-bi"
       ],
       "languages": [
+        "markdown"
+      ],
+      "subtree_languages": [
         "markdown"
       ]
     },
@@ -380,12 +508,18 @@
         "docs/aisrp/catalog"
       ],
       "file_count": 2,
+      "subtree_file_count": 3,
       "total_lines": 393,
+      "subtree_lines": 394,
       "total_bytes": 33673,
       "modules": [
         "docs/aisrp"
       ],
       "languages": [
+        "markdown"
+      ],
+      "subtree_languages": [
+        "json",
         "markdown"
       ]
     },
@@ -394,12 +528,17 @@
       "parent": "docs/aisrp",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 1,
+      "subtree_lines": 1,
       "total_bytes": 257579,
       "modules": [
         "docs/aisrp"
       ],
       "languages": [
+        "json"
+      ],
+      "subtree_languages": [
         "json"
       ]
     },
@@ -408,12 +547,17 @@
       "parent": "docs",
       "children": [],
       "file_count": 3,
+      "subtree_file_count": 3,
       "total_lines": 155,
+      "subtree_lines": 155,
       "total_bytes": 17120,
       "modules": [
         "docs/architecture"
       ],
       "languages": [
+        "markdown"
+      ],
+      "subtree_languages": [
         "markdown"
       ]
     },
@@ -422,12 +566,17 @@
       "parent": "docs",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 62,
+      "subtree_lines": 62,
       "total_bytes": 5024,
       "modules": [
         "docs/domain"
       ],
       "languages": [
+        "markdown"
+      ],
+      "subtree_languages": [
         "markdown"
       ]
     },
@@ -436,12 +585,17 @@
       "parent": "docs",
       "children": [],
       "file_count": 10,
+      "subtree_file_count": 10,
       "total_lines": 193,
+      "subtree_lines": 193,
       "total_bytes": 17250,
       "modules": [
         "docs/product-intelligence"
       ],
       "languages": [
+        "markdown"
+      ],
+      "subtree_languages": [
         "markdown"
       ]
     },
@@ -450,12 +604,17 @@
       "parent": "docs",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 78,
+      "subtree_lines": 78,
       "total_bytes": 9204,
       "modules": [
         "docs/reports"
       ],
       "languages": [
+        "markdown"
+      ],
+      "subtree_languages": [
         "markdown"
       ]
     },
@@ -464,12 +623,17 @@
       "parent": "docs",
       "children": [],
       "file_count": 5,
+      "subtree_file_count": 5,
       "total_lines": 174,
+      "subtree_lines": 174,
       "total_bytes": 10982,
       "modules": [
         "docs/runbooks"
       ],
       "languages": [
+        "markdown"
+      ],
+      "subtree_languages": [
         "markdown"
       ]
     },
@@ -478,12 +642,17 @@
       "parent": "docs",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 33,
+      "subtree_lines": 33,
       "total_bytes": 3859,
       "modules": [
         "docs/security"
       ],
       "languages": [
+        "markdown"
+      ],
+      "subtree_languages": [
         "markdown"
       ]
     },
@@ -494,22 +663,32 @@
         "infrastructure/postgres"
       ],
       "file_count": 0,
+      "subtree_file_count": 2,
       "total_lines": 0,
+      "subtree_lines": 27,
       "total_bytes": 0,
       "modules": [],
-      "languages": []
+      "languages": [],
+      "subtree_languages": [
+        "sql"
+      ]
     },
     {
       "path": "infrastructure/postgres",
       "parent": "infrastructure",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 27,
+      "subtree_lines": 27,
       "total_bytes": 735,
       "modules": [
         "infrastructure"
       ],
       "languages": [
+        "sql"
+      ],
+      "subtree_languages": [
         "sql"
       ]
     },
@@ -520,13 +699,21 @@
         "rust/crates"
       ],
       "file_count": 1,
+      "subtree_file_count": 112,
       "total_lines": 17,
+      "subtree_lines": 13173,
       "total_bytes": 1760,
       "modules": [
         "rust-workspace"
       ],
       "languages": [
         "markdown"
+      ],
+      "subtree_languages": [
+        "dockerfile",
+        "markdown",
+        "rust",
+        "toml"
       ]
     },
     {
@@ -545,10 +732,17 @@
         "rust/crates/siparis-wasm"
       ],
       "file_count": 0,
+      "subtree_file_count": 111,
       "total_lines": 0,
+      "subtree_lines": 13156,
       "total_bytes": 0,
       "modules": [],
-      "languages": []
+      "languages": [],
+      "subtree_languages": [
+        "dockerfile",
+        "rust",
+        "toml"
+      ]
     },
     {
       "path": "rust/crates/ai-platform-api",
@@ -558,13 +752,20 @@
         "rust/crates/ai-platform-api/tests"
       ],
       "file_count": 2,
+      "subtree_file_count": 19,
       "total_lines": 34,
+      "subtree_lines": 2220,
       "total_bytes": 886,
       "modules": [
         "rust/ai-platform-api"
       ],
       "languages": [
         "dockerfile",
+        "toml"
+      ],
+      "subtree_languages": [
+        "dockerfile",
+        "rust",
         "toml"
       ]
     },
@@ -573,12 +774,17 @@
       "parent": "rust/crates/ai-platform-api",
       "children": [],
       "file_count": 16,
+      "subtree_file_count": 16,
       "total_lines": 1969,
+      "subtree_lines": 1969,
       "total_bytes": 65077,
       "modules": [
         "rust/ai-platform-api"
       ],
       "languages": [
+        "rust"
+      ],
+      "subtree_languages": [
         "rust"
       ]
     },
@@ -587,12 +793,17 @@
       "parent": "rust/crates/ai-platform-api",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 217,
+      "subtree_lines": 217,
       "total_bytes": 6827,
       "modules": [
         "rust/ai-platform-api"
       ],
       "languages": [
+        "rust"
+      ],
+      "subtree_languages": [
         "rust"
       ]
     },
@@ -603,12 +814,18 @@
         "rust/crates/aisrp-api/src"
       ],
       "file_count": 1,
+      "subtree_file_count": 6,
       "total_lines": 13,
+      "subtree_lines": 849,
       "total_bytes": 331,
       "modules": [
         "rust/aisrp-api"
       ],
       "languages": [
+        "toml"
+      ],
+      "subtree_languages": [
+        "rust",
         "toml"
       ]
     },
@@ -617,12 +834,17 @@
       "parent": "rust/crates/aisrp-api",
       "children": [],
       "file_count": 5,
+      "subtree_file_count": 5,
       "total_lines": 836,
+      "subtree_lines": 836,
       "total_bytes": 27672,
       "modules": [
         "rust/aisrp-api"
       ],
       "languages": [
+        "rust"
+      ],
+      "subtree_languages": [
         "rust"
       ]
     },
@@ -633,12 +855,18 @@
         "rust/crates/aisrp-core/src"
       ],
       "file_count": 1,
+      "subtree_file_count": 9,
       "total_lines": 10,
+      "subtree_lines": 1696,
       "total_bytes": 297,
       "modules": [
         "rust/aisrp-core"
       ],
       "languages": [
+        "toml"
+      ],
+      "subtree_languages": [
+        "rust",
         "toml"
       ]
     },
@@ -647,12 +875,17 @@
       "parent": "rust/crates/aisrp-core",
       "children": [],
       "file_count": 8,
+      "subtree_file_count": 8,
       "total_lines": 1686,
+      "subtree_lines": 1686,
       "total_bytes": 56369,
       "modules": [
         "rust/aisrp-core"
       ],
       "languages": [
+        "rust"
+      ],
+      "subtree_languages": [
         "rust"
       ]
     },
@@ -664,13 +897,20 @@
         "rust/crates/event-worker/tests"
       ],
       "file_count": 2,
+      "subtree_file_count": 12,
       "total_lines": 33,
+      "subtree_lines": 971,
       "total_bytes": 775,
       "modules": [
         "rust/event-worker"
       ],
       "languages": [
         "dockerfile",
+        "toml"
+      ],
+      "subtree_languages": [
+        "dockerfile",
+        "rust",
         "toml"
       ]
     },
@@ -679,12 +919,17 @@
       "parent": "rust/crates/event-worker",
       "children": [],
       "file_count": 9,
+      "subtree_file_count": 9,
       "total_lines": 851,
+      "subtree_lines": 851,
       "total_bytes": 28850,
       "modules": [
         "rust/event-worker"
       ],
       "languages": [
+        "rust"
+      ],
+      "subtree_languages": [
         "rust"
       ]
     },
@@ -693,12 +938,17 @@
       "parent": "rust/crates/event-worker",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 87,
+      "subtree_lines": 87,
       "total_bytes": 3771,
       "modules": [
         "rust/event-worker"
       ],
       "languages": [
+        "rust"
+      ],
+      "subtree_languages": [
         "rust"
       ]
     },
@@ -710,13 +960,20 @@
         "rust/crates/graph-service/tests"
       ],
       "file_count": 2,
+      "subtree_file_count": 12,
       "total_lines": 34,
+      "subtree_lines": 975,
       "total_bytes": 849,
       "modules": [
         "rust/graph-service"
       ],
       "languages": [
         "dockerfile",
+        "toml"
+      ],
+      "subtree_languages": [
+        "dockerfile",
+        "rust",
         "toml"
       ]
     },
@@ -725,12 +982,17 @@
       "parent": "rust/crates/graph-service",
       "children": [],
       "file_count": 9,
+      "subtree_file_count": 9,
       "total_lines": 828,
+      "subtree_lines": 828,
       "total_bytes": 27424,
       "modules": [
         "rust/graph-service"
       ],
       "languages": [
+        "rust"
+      ],
+      "subtree_languages": [
         "rust"
       ]
     },
@@ -739,12 +1001,17 @@
       "parent": "rust/crates/graph-service",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 113,
+      "subtree_lines": 113,
       "total_bytes": 4581,
       "modules": [
         "rust/graph-service"
       ],
       "languages": [
+        "rust"
+      ],
+      "subtree_languages": [
         "rust"
       ]
     },
@@ -755,12 +1022,18 @@
         "rust/crates/product-intelligence-api/src"
       ],
       "file_count": 1,
+      "subtree_file_count": 5,
       "total_lines": 13,
+      "subtree_lines": 519,
       "total_bytes": 386,
       "modules": [
         "rust/product-intelligence-api"
       ],
       "languages": [
+        "toml"
+      ],
+      "subtree_languages": [
+        "rust",
         "toml"
       ]
     },
@@ -769,12 +1042,17 @@
       "parent": "rust/crates/product-intelligence-api",
       "children": [],
       "file_count": 4,
+      "subtree_file_count": 4,
       "total_lines": 506,
+      "subtree_lines": 506,
       "total_bytes": 16281,
       "modules": [
         "rust/product-intelligence-api"
       ],
       "languages": [
+        "rust"
+      ],
+      "subtree_languages": [
         "rust"
       ]
     },
@@ -785,12 +1063,18 @@
         "rust/crates/product-intelligence-core/src"
       ],
       "file_count": 1,
+      "subtree_file_count": 14,
       "total_lines": 9,
+      "subtree_lines": 1761,
       "total_bytes": 268,
       "modules": [
         "rust/product-intelligence-core"
       ],
       "languages": [
+        "toml"
+      ],
+      "subtree_languages": [
+        "rust",
         "toml"
       ]
     },
@@ -799,12 +1083,17 @@
       "parent": "rust/crates/product-intelligence-core",
       "children": [],
       "file_count": 13,
+      "subtree_file_count": 13,
       "total_lines": 1752,
+      "subtree_lines": 1752,
       "total_bytes": 56402,
       "modules": [
         "rust/product-intelligence-core"
       ],
       "languages": [
+        "rust"
+      ],
+      "subtree_languages": [
         "rust"
       ]
     },
@@ -815,12 +1104,18 @@
         "rust/crates/siparis-cli/src"
       ],
       "file_count": 1,
+      "subtree_file_count": 12,
       "total_lines": 13,
+      "subtree_lines": 1563,
       "total_bytes": 296,
       "modules": [
         "rust/siparis-cli"
       ],
       "languages": [
+        "toml"
+      ],
+      "subtree_languages": [
+        "rust",
         "toml"
       ]
     },
@@ -829,12 +1124,17 @@
       "parent": "rust/crates/siparis-cli",
       "children": [],
       "file_count": 11,
+      "subtree_file_count": 11,
       "total_lines": 1550,
+      "subtree_lines": 1550,
       "total_bytes": 47036,
       "modules": [
         "rust/siparis-cli"
       ],
       "languages": [
+        "rust"
+      ],
+      "subtree_languages": [
         "rust"
       ]
     },
@@ -845,12 +1145,18 @@
         "rust/crates/siparis-domain/src"
       ],
       "file_count": 1,
+      "subtree_file_count": 14,
       "total_lines": 9,
+      "subtree_lines": 1450,
       "total_bytes": 179,
       "modules": [
         "rust/siparis-domain"
       ],
       "languages": [
+        "toml"
+      ],
+      "subtree_languages": [
+        "rust",
         "toml"
       ]
     },
@@ -859,12 +1165,17 @@
       "parent": "rust/crates/siparis-domain",
       "children": [],
       "file_count": 13,
+      "subtree_file_count": 13,
       "total_lines": 1441,
+      "subtree_lines": 1441,
       "total_bytes": 41952,
       "modules": [
         "rust/siparis-domain"
       ],
       "languages": [
+        "rust"
+      ],
+      "subtree_languages": [
         "rust"
       ]
     },
@@ -875,12 +1186,18 @@
         "rust/crates/siparis-wasm/src"
       ],
       "file_count": 1,
+      "subtree_file_count": 8,
       "total_lines": 16,
+      "subtree_lines": 1152,
       "total_bytes": 383,
       "modules": [
         "rust/siparis-wasm"
       ],
       "languages": [
+        "toml"
+      ],
+      "subtree_languages": [
+        "rust",
         "toml"
       ]
     },
@@ -889,12 +1206,17 @@
       "parent": "rust/crates/siparis-wasm",
       "children": [],
       "file_count": 7,
+      "subtree_file_count": 7,
       "total_lines": 1136,
+      "subtree_lines": 1136,
       "total_bytes": 35613,
       "modules": [
         "rust/siparis-wasm"
       ],
       "languages": [
+        "rust"
+      ],
+      "subtree_languages": [
         "rust"
       ]
     },
@@ -905,12 +1227,17 @@
         "scripts/indexer"
       ],
       "file_count": 11,
+      "subtree_file_count": 21,
       "total_lines": 1014,
+      "subtree_lines": 3120,
       "total_bytes": 36896,
       "modules": [
         "tooling"
       ],
       "languages": [
+        "javascript"
+      ],
+      "subtree_languages": [
         "javascript"
       ]
     },
@@ -919,12 +1246,17 @@
       "parent": "scripts",
       "children": [],
       "file_count": 10,
-      "total_lines": 2094,
-      "total_bytes": 83500,
+      "subtree_file_count": 10,
+      "total_lines": 2106,
+      "subtree_lines": 2106,
+      "total_bytes": 84001,
       "modules": [
         "tooling"
       ],
       "languages": [
+        "javascript"
+      ],
+      "subtree_languages": [
         "javascript"
       ]
     },
@@ -937,10 +1269,16 @@
         "services/graph-service"
       ],
       "file_count": 0,
+      "subtree_file_count": 56,
       "total_lines": 0,
+      "subtree_lines": 4035,
       "total_bytes": 0,
       "modules": [],
-      "languages": []
+      "languages": [],
+      "subtree_languages": [
+        "dockerfile",
+        "python"
+      ]
     },
     {
       "path": "services/ai-service",
@@ -958,12 +1296,18 @@
         "services/ai-service/tools"
       ],
       "file_count": 2,
+      "subtree_file_count": 32,
       "total_lines": 69,
+      "subtree_lines": 2161,
       "total_bytes": 2277,
       "modules": [
         "services/ai-service"
       ],
       "languages": [
+        "dockerfile",
+        "python"
+      ],
+      "subtree_languages": [
         "dockerfile",
         "python"
       ]
@@ -973,12 +1317,17 @@
       "parent": "services/ai-service",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 90,
+      "subtree_lines": 90,
       "total_bytes": 3796,
       "modules": [
         "services/ai-service"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -987,12 +1336,17 @@
       "parent": "services/ai-service",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 61,
+      "subtree_lines": 61,
       "total_bytes": 2743,
       "modules": [
         "services/ai-service"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -1001,12 +1355,17 @@
       "parent": "services/ai-service",
       "children": [],
       "file_count": 7,
+      "subtree_file_count": 7,
       "total_lines": 480,
+      "subtree_lines": 480,
       "total_bytes": 21195,
       "modules": [
         "services/ai-service"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -1015,12 +1374,17 @@
       "parent": "services/ai-service",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 132,
+      "subtree_lines": 132,
       "total_bytes": 6925,
       "modules": [
         "services/ai-service"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -1029,12 +1393,17 @@
       "parent": "services/ai-service",
       "children": [],
       "file_count": 6,
+      "subtree_file_count": 6,
       "total_lines": 442,
+      "subtree_lines": 442,
       "total_bytes": 25705,
       "modules": [
         "services/ai-service"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -1043,12 +1412,17 @@
       "parent": "services/ai-service",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 112,
+      "subtree_lines": 112,
       "total_bytes": 4494,
       "modules": [
         "services/ai-service"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -1057,12 +1431,17 @@
       "parent": "services/ai-service",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 87,
+      "subtree_lines": 87,
       "total_bytes": 2789,
       "modules": [
         "services/ai-service"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -1071,12 +1450,17 @@
       "parent": "services/ai-service",
       "children": [],
       "file_count": 3,
+      "subtree_file_count": 3,
       "total_lines": 200,
+      "subtree_lines": 200,
       "total_bytes": 9329,
       "modules": [
         "services/ai-service"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -1085,12 +1469,17 @@
       "parent": "services/ai-service",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 362,
+      "subtree_lines": 362,
       "total_bytes": 17457,
       "modules": [
         "services/ai-service"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -1099,12 +1488,17 @@
       "parent": "services/ai-service",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 126,
+      "subtree_lines": 126,
       "total_bytes": 5293,
       "modules": [
         "services/ai-service"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -1116,12 +1510,18 @@
         "services/event-worker/tests"
       ],
       "file_count": 4,
+      "subtree_file_count": 14,
       "total_lines": 230,
+      "subtree_lines": 1340,
       "total_bytes": 9638,
       "modules": [
         "services/event-worker"
       ],
       "languages": [
+        "dockerfile",
+        "python"
+      ],
+      "subtree_languages": [
         "dockerfile",
         "python"
       ]
@@ -1131,12 +1531,17 @@
       "parent": "services/event-worker",
       "children": [],
       "file_count": 7,
+      "subtree_file_count": 7,
       "total_lines": 717,
+      "subtree_lines": 717,
       "total_bytes": 32241,
       "modules": [
         "services/event-worker"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -1145,12 +1550,17 @@
       "parent": "services/event-worker",
       "children": [],
       "file_count": 3,
+      "subtree_file_count": 3,
       "total_lines": 393,
+      "subtree_lines": 393,
       "total_bytes": 18023,
       "modules": [
         "services/event-worker"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -1164,12 +1574,18 @@
         "services/graph-service/tests"
       ],
       "file_count": 2,
+      "subtree_file_count": 10,
       "total_lines": 39,
+      "subtree_lines": 534,
       "total_bytes": 1141,
       "modules": [
         "services/graph-service"
       ],
       "languages": [
+        "dockerfile",
+        "python"
+      ],
+      "subtree_languages": [
         "dockerfile",
         "python"
       ]
@@ -1179,12 +1595,17 @@
       "parent": "services/graph-service",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 89,
+      "subtree_lines": 89,
       "total_bytes": 2734,
       "modules": [
         "services/graph-service"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -1193,12 +1614,17 @@
       "parent": "services/graph-service",
       "children": [],
       "file_count": 3,
+      "subtree_file_count": 3,
       "total_lines": 252,
+      "subtree_lines": 252,
       "total_bytes": 12490,
       "modules": [
         "services/graph-service"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -1207,12 +1633,17 @@
       "parent": "services/graph-service",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 105,
+      "subtree_lines": 105,
       "total_bytes": 2994,
       "modules": [
         "services/graph-service"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -1221,12 +1652,17 @@
       "parent": "services/graph-service",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 49,
+      "subtree_lines": 49,
       "total_bytes": 2069,
       "modules": [
         "services/graph-service"
       ],
       "languages": [
+        "python"
+      ],
+      "subtree_languages": [
         "python"
       ]
     },
@@ -1238,7 +1674,9 @@
         "src/assets"
       ],
       "file_count": 5,
+      "subtree_file_count": 847,
       "total_lines": 173,
+      "subtree_lines": 74957,
       "total_bytes": 4631,
       "modules": [
         "app-entry"
@@ -1248,6 +1686,14 @@
         "html",
         "javascript",
         "json",
+        "typescript"
+      ],
+      "subtree_languages": [
+        "css",
+        "html",
+        "javascript",
+        "json",
+        "markdown",
         "typescript"
       ]
     },
@@ -1260,7 +1706,9 @@
         "src/app/models"
       ],
       "file_count": 5,
+      "subtree_file_count": 841,
       "total_lines": 312,
+      "subtree_lines": 74783,
       "total_bytes": 11117,
       "modules": [
         "app-root"
@@ -1268,6 +1716,12 @@
       "languages": [
         "css",
         "html",
+        "typescript"
+      ],
+      "subtree_languages": [
+        "css",
+        "html",
+        "markdown",
         "typescript"
       ]
     },
@@ -1289,13 +1743,19 @@
         "src/app/core/wasm"
       ],
       "file_count": 1,
+      "subtree_file_count": 188,
       "total_lines": 11,
+      "subtree_lines": 24081,
       "total_bytes": 584,
       "modules": [
         "core/AGENTS.md"
       ],
       "languages": [
         "markdown"
+      ],
+      "subtree_languages": [
+        "markdown",
+        "typescript"
       ]
     },
     {
@@ -1315,12 +1775,17 @@
         "src/app/core/aisrp/vision"
       ],
       "file_count": 1,
+      "subtree_file_count": 69,
       "total_lines": 46,
+      "subtree_lines": 9360,
       "total_bytes": 2326,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1329,12 +1794,17 @@
       "parent": "src/app/core/aisrp",
       "children": [],
       "file_count": 3,
+      "subtree_file_count": 3,
       "total_lines": 328,
+      "subtree_lines": 328,
       "total_bytes": 15428,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1355,12 +1825,17 @@
         "src/app/core/aisrp/catalog-knowledge/tests"
       ],
       "file_count": 2,
+      "subtree_file_count": 16,
       "total_lines": 102,
+      "subtree_lines": 1433,
       "total_bytes": 4259,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1369,12 +1844,17 @@
       "parent": "src/app/core/aisrp/catalog-knowledge",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 97,
+      "subtree_lines": 97,
       "total_bytes": 4616,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1383,12 +1863,17 @@
       "parent": "src/app/core/aisrp/catalog-knowledge",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 277,
+      "subtree_lines": 277,
       "total_bytes": 14870,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1397,12 +1882,17 @@
       "parent": "src/app/core/aisrp/catalog-knowledge",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 65,
+      "subtree_lines": 65,
       "total_bytes": 2574,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1411,12 +1901,17 @@
       "parent": "src/app/core/aisrp/catalog-knowledge",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 207,
+      "subtree_lines": 207,
       "total_bytes": 8061,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1425,12 +1920,17 @@
       "parent": "src/app/core/aisrp/catalog-knowledge",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 96,
+      "subtree_lines": 96,
       "total_bytes": 4519,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1439,12 +1939,17 @@
       "parent": "src/app/core/aisrp/catalog-knowledge",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 124,
+      "subtree_lines": 124,
       "total_bytes": 4959,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1453,12 +1958,17 @@
       "parent": "src/app/core/aisrp/catalog-knowledge",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 55,
+      "subtree_lines": 55,
       "total_bytes": 2130,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1467,12 +1977,17 @@
       "parent": "src/app/core/aisrp/catalog-knowledge",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 112,
+      "subtree_lines": 112,
       "total_bytes": 6347,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1481,12 +1996,17 @@
       "parent": "src/app/core/aisrp/catalog-knowledge",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 68,
+      "subtree_lines": 68,
       "total_bytes": 2639,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1495,12 +2015,17 @@
       "parent": "src/app/core/aisrp/catalog-knowledge",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 45,
+      "subtree_lines": 45,
       "total_bytes": 1367,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1509,12 +2034,17 @@
       "parent": "src/app/core/aisrp/catalog-knowledge",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 185,
+      "subtree_lines": 185,
       "total_bytes": 8652,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1523,12 +2053,17 @@
       "parent": "src/app/core/aisrp",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 147,
+      "subtree_lines": 147,
       "total_bytes": 9371,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1537,12 +2072,17 @@
       "parent": "src/app/core/aisrp",
       "children": [],
       "file_count": 3,
+      "subtree_file_count": 3,
       "total_lines": 463,
+      "subtree_lines": 463,
       "total_bytes": 21021,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1551,12 +2091,17 @@
       "parent": "src/app/core/aisrp",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 320,
+      "subtree_lines": 320,
       "total_bytes": 14137,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1565,12 +2110,17 @@
       "parent": "src/app/core/aisrp",
       "children": [],
       "file_count": 4,
+      "subtree_file_count": 4,
       "total_lines": 583,
+      "subtree_lines": 583,
       "total_bytes": 28707,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1579,12 +2129,17 @@
       "parent": "src/app/core/aisrp",
       "children": [],
       "file_count": 8,
+      "subtree_file_count": 8,
       "total_lines": 1000,
+      "subtree_lines": 1000,
       "total_bytes": 49358,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1593,12 +2148,17 @@
       "parent": "src/app/core/aisrp",
       "children": [],
       "file_count": 6,
+      "subtree_file_count": 6,
       "total_lines": 1097,
+      "subtree_lines": 1097,
       "total_bytes": 72364,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1607,12 +2167,17 @@
       "parent": "src/app/core/aisrp",
       "children": [],
       "file_count": 7,
+      "subtree_file_count": 7,
       "total_lines": 985,
+      "subtree_lines": 985,
       "total_bytes": 52049,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1621,12 +2186,17 @@
       "parent": "src/app/core/aisrp",
       "children": [],
       "file_count": 9,
+      "subtree_file_count": 9,
       "total_lines": 1739,
+      "subtree_lines": 1739,
       "total_bytes": 90638,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1635,12 +2205,17 @@
       "parent": "src/app/core/aisrp",
       "children": [],
       "file_count": 9,
+      "subtree_file_count": 9,
       "total_lines": 1219,
+      "subtree_lines": 1219,
       "total_bytes": 55875,
       "modules": [
         "core/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1649,12 +2224,17 @@
       "parent": "src/app/core",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 131,
+      "subtree_lines": 131,
       "total_bytes": 3778,
       "modules": [
         "core/charts"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1663,12 +2243,17 @@
       "parent": "src/app/core",
       "children": [],
       "file_count": 14,
+      "subtree_file_count": 14,
       "total_lines": 1772,
+      "subtree_lines": 1772,
       "total_bytes": 75678,
       "modules": [
         "core/database"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1680,12 +2265,17 @@
         "src/app/core/domain/tests"
       ],
       "file_count": 24,
+      "subtree_file_count": 52,
       "total_lines": 2927,
+      "subtree_lines": 6530,
       "total_bytes": 121598,
       "modules": [
         "core/domain"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1694,12 +2284,17 @@
       "parent": "src/app/core/domain",
       "children": [],
       "file_count": 14,
+      "subtree_file_count": 14,
       "total_lines": 1641,
+      "subtree_lines": 1641,
       "total_bytes": 89090,
       "modules": [
         "core/domain"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1708,12 +2303,17 @@
       "parent": "src/app/core/domain",
       "children": [],
       "file_count": 14,
+      "subtree_file_count": 14,
       "total_lines": 1962,
+      "subtree_lines": 1962,
       "total_bytes": 88852,
       "modules": [
         "core/domain"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1722,12 +2322,17 @@
       "parent": "src/app/core",
       "children": [],
       "file_count": 6,
+      "subtree_file_count": 6,
       "total_lines": 743,
+      "subtree_lines": 743,
       "total_bytes": 28730,
       "modules": [
         "core/import-export"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1736,12 +2341,17 @@
       "parent": "src/app/core",
       "children": [],
       "file_count": 6,
+      "subtree_file_count": 6,
       "total_lines": 714,
+      "subtree_lines": 714,
       "total_bytes": 27623,
       "modules": [
         "core/outbox"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1750,12 +2360,17 @@
       "parent": "src/app/core",
       "children": [],
       "file_count": 13,
+      "subtree_file_count": 13,
       "total_lines": 1425,
+      "subtree_lines": 1425,
       "total_bytes": 47313,
       "modules": [
         "core/pdf"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1764,12 +2379,17 @@
       "parent": "src/app/core",
       "children": [],
       "file_count": 4,
+      "subtree_file_count": 4,
       "total_lines": 528,
+      "subtree_lines": 528,
       "total_bytes": 21598,
       "modules": [
         "core/product-intelligence"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1780,12 +2400,17 @@
         "src/app/core/recognition/tests"
       ],
       "file_count": 8,
+      "subtree_file_count": 9,
       "total_lines": 1151,
+      "subtree_lines": 1319,
       "total_bytes": 49111,
       "modules": [
         "core/recognition"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1794,12 +2419,17 @@
       "parent": "src/app/core/recognition",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 168,
+      "subtree_lines": 168,
       "total_bytes": 9787,
       "modules": [
         "core/recognition"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1808,12 +2438,17 @@
       "parent": "src/app/core",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 182,
+      "subtree_lines": 182,
       "total_bytes": 11649,
       "modules": [
         "core/seed"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1822,12 +2457,17 @@
       "parent": "src/app/core",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 315,
+      "subtree_lines": 315,
       "total_bytes": 11666,
       "modules": [
         "core/state"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1836,12 +2476,17 @@
       "parent": "src/app/core",
       "children": [],
       "file_count": 9,
+      "subtree_file_count": 9,
       "total_lines": 1051,
+      "subtree_lines": 1051,
       "total_bytes": 38747,
       "modules": [
         "core/wasm"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1866,12 +2511,19 @@
         "src/app/features/tools"
       ],
       "file_count": 1,
+      "subtree_file_count": 628,
       "total_lines": 22,
+      "subtree_lines": 48276,
       "total_bytes": 708,
       "modules": [
         "features"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "html",
+        "markdown",
         "typescript"
       ]
     },
@@ -1884,12 +2536,18 @@
         "src/app/features/ai-assistant/services"
       ],
       "file_count": 1,
+      "subtree_file_count": 50,
       "total_lines": 8,
+      "subtree_lines": 5227,
       "total_bytes": 472,
       "modules": [
         "features/ai-assistant"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "html",
         "typescript"
       ]
     },
@@ -1898,12 +2556,18 @@
       "parent": "src/app/features/ai-assistant",
       "children": [],
       "file_count": 19,
+      "subtree_file_count": 19,
       "total_lines": 1672,
+      "subtree_lines": 1672,
       "total_bytes": 86043,
       "modules": [
         "features/ai-assistant"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -1913,12 +2577,17 @@
       "parent": "src/app/features/ai-assistant",
       "children": [],
       "file_count": 26,
+      "subtree_file_count": 26,
       "total_lines": 2756,
-      "total_bytes": 125419,
+      "subtree_lines": 2756,
+      "total_bytes": 125570,
       "modules": [
         "features/ai-assistant"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1927,12 +2596,17 @@
       "parent": "src/app/features/ai-assistant",
       "children": [],
       "file_count": 4,
+      "subtree_file_count": 4,
       "total_lines": 791,
+      "subtree_lines": 791,
       "total_bytes": 41123,
       "modules": [
         "features/ai-assistant"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -1943,12 +2617,18 @@
         "src/app/features/aisrp/components"
       ],
       "file_count": 1,
+      "subtree_file_count": 15,
       "total_lines": 28,
+      "subtree_lines": 1575,
       "total_bytes": 1094,
       "modules": [
         "features/aisrp"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "html",
         "typescript"
       ]
     },
@@ -1957,12 +2637,18 @@
       "parent": "src/app/features/aisrp",
       "children": [],
       "file_count": 14,
+      "subtree_file_count": 14,
       "total_lines": 1547,
+      "subtree_lines": 1547,
       "total_bytes": 101003,
       "modules": [
         "features/aisrp"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -1977,12 +2663,18 @@
         "src/app/features/cari/services"
       ],
       "file_count": 1,
+      "subtree_file_count": 51,
       "total_lines": 32,
+      "subtree_lines": 3394,
       "total_bytes": 1184,
       "modules": [
         "features/cari"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "html",
         "typescript"
       ]
     },
@@ -1991,12 +2683,18 @@
       "parent": "src/app/features/cari",
       "children": [],
       "file_count": 36,
+      "subtree_file_count": 36,
       "total_lines": 1989,
+      "subtree_lines": 1989,
       "total_bytes": 117371,
       "modules": [
         "features/cari"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2006,12 +2704,17 @@
       "parent": "src/app/features/cari",
       "children": [],
       "file_count": 7,
+      "subtree_file_count": 7,
       "total_lines": 662,
+      "subtree_lines": 662,
       "total_bytes": 24900,
       "modules": [
         "features/cari"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2020,12 +2723,18 @@
       "parent": "src/app/features/cari",
       "children": [],
       "file_count": 4,
+      "subtree_file_count": 4,
       "total_lines": 284,
+      "subtree_lines": 284,
       "total_bytes": 16069,
       "modules": [
         "features/cari"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2035,12 +2744,17 @@
       "parent": "src/app/features/cari",
       "children": [],
       "file_count": 3,
+      "subtree_file_count": 3,
       "total_lines": 427,
+      "subtree_lines": 427,
       "total_bytes": 15262,
       "modules": [
         "features/cari"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2055,12 +2769,18 @@
         "src/app/features/dashboard/tests"
       ],
       "file_count": 1,
+      "subtree_file_count": 23,
       "total_lines": 34,
+      "subtree_lines": 1604,
       "total_bytes": 1445,
       "modules": [
         "features/dashboard"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "html",
         "typescript"
       ]
     },
@@ -2069,12 +2789,18 @@
       "parent": "src/app/features/dashboard",
       "children": [],
       "file_count": 12,
+      "subtree_file_count": 12,
       "total_lines": 794,
+      "subtree_lines": 794,
       "total_bytes": 37518,
       "modules": [
         "features/dashboard"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2084,12 +2810,17 @@
       "parent": "src/app/features/dashboard",
       "children": [],
       "file_count": 4,
+      "subtree_file_count": 4,
       "total_lines": 386,
+      "subtree_lines": 386,
       "total_bytes": 17457,
       "modules": [
         "features/dashboard"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2098,12 +2829,18 @@
       "parent": "src/app/features/dashboard",
       "children": [],
       "file_count": 4,
+      "subtree_file_count": 4,
       "total_lines": 223,
+      "subtree_lines": 223,
       "total_bytes": 12836,
       "modules": [
         "features/dashboard"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2113,12 +2850,17 @@
       "parent": "src/app/features/dashboard",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 79,
+      "subtree_lines": 79,
       "total_bytes": 2541,
       "modules": [
         "features/dashboard"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2127,12 +2869,17 @@
       "parent": "src/app/features/dashboard",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 88,
+      "subtree_lines": 88,
       "total_bytes": 3263,
       "modules": [
         "features/dashboard"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2146,12 +2893,18 @@
         "src/app/features/fason/services"
       ],
       "file_count": 1,
+      "subtree_file_count": 37,
       "total_lines": 19,
+      "subtree_lines": 2144,
       "total_bytes": 923,
       "modules": [
         "features/fason"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "html",
         "typescript"
       ]
     },
@@ -2160,12 +2913,18 @@
       "parent": "src/app/features/fason",
       "children": [],
       "file_count": 14,
+      "subtree_file_count": 14,
       "total_lines": 575,
+      "subtree_lines": 575,
       "total_bytes": 31923,
       "modules": [
         "features/fason"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2175,12 +2934,17 @@
       "parent": "src/app/features/fason",
       "children": [],
       "file_count": 4,
+      "subtree_file_count": 4,
       "total_lines": 422,
+      "subtree_lines": 422,
       "total_bytes": 14838,
       "modules": [
         "features/fason"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2189,12 +2953,18 @@
       "parent": "src/app/features/fason",
       "children": [],
       "file_count": 16,
+      "subtree_file_count": 16,
       "total_lines": 764,
+      "subtree_lines": 764,
       "total_bytes": 48210,
       "modules": [
         "features/fason"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2204,12 +2974,17 @@
       "parent": "src/app/features/fason",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 364,
+      "subtree_lines": 364,
       "total_bytes": 21164,
       "modules": [
         "features/fason"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2226,12 +3001,19 @@
         "src/app/features/inventory/tests"
       ],
       "file_count": 2,
+      "subtree_file_count": 193,
       "total_lines": 60,
+      "subtree_lines": 18111,
       "total_bytes": 3899,
       "modules": [
         "features/inventory"
       ],
       "languages": [
+        "markdown",
+        "typescript"
+      ],
+      "subtree_languages": [
+        "html",
         "markdown",
         "typescript"
       ]
@@ -2243,12 +3025,18 @@
         "src/app/features/inventory/components/workspace"
       ],
       "file_count": 24,
+      "subtree_file_count": 94,
       "total_lines": 2018,
+      "subtree_lines": 7722,
       "total_bytes": 111793,
       "modules": [
         "features/inventory"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2258,12 +3046,18 @@
       "parent": "src/app/features/inventory/components",
       "children": [],
       "file_count": 70,
+      "subtree_file_count": 70,
       "total_lines": 5704,
+      "subtree_lines": 5704,
       "total_bytes": 311184,
       "modules": [
         "features/inventory"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2273,12 +3067,17 @@
       "parent": "src/app/features/inventory",
       "children": [],
       "file_count": 31,
+      "subtree_file_count": 31,
       "total_lines": 3860,
+      "subtree_lines": 3860,
       "total_bytes": 158595,
       "modules": [
         "features/inventory"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2287,12 +3086,17 @@
       "parent": "src/app/features/inventory",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 50,
+      "subtree_lines": 50,
       "total_bytes": 2006,
       "modules": [
         "features/inventory"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2301,12 +3105,17 @@
       "parent": "src/app/features/inventory",
       "children": [],
       "file_count": 6,
+      "subtree_file_count": 6,
       "total_lines": 710,
+      "subtree_lines": 710,
       "total_bytes": 25727,
       "modules": [
         "features/inventory"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2315,12 +3124,18 @@
       "parent": "src/app/features/inventory",
       "children": [],
       "file_count": 37,
+      "subtree_file_count": 37,
       "total_lines": 2447,
+      "subtree_lines": 2447,
       "total_bytes": 130794,
       "modules": [
         "features/inventory"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2330,12 +3145,17 @@
       "parent": "src/app/features/inventory",
       "children": [],
       "file_count": 10,
+      "subtree_file_count": 10,
       "total_lines": 1807,
+      "subtree_lines": 1807,
       "total_bytes": 86547,
       "modules": [
         "features/inventory"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2344,12 +3164,17 @@
       "parent": "src/app/features/inventory",
       "children": [],
       "file_count": 12,
+      "subtree_file_count": 12,
       "total_lines": 1455,
+      "subtree_lines": 1455,
       "total_bytes": 74811,
       "modules": [
         "features/inventory"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2363,12 +3188,18 @@
         "src/app/features/islerim/services"
       ],
       "file_count": 1,
+      "subtree_file_count": 44,
       "total_lines": 13,
+      "subtree_lines": 2439,
       "total_bytes": 524,
       "modules": [
         "features/islerim"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "html",
         "typescript"
       ]
     },
@@ -2377,12 +3208,18 @@
       "parent": "src/app/features/islerim",
       "children": [],
       "file_count": 36,
+      "subtree_file_count": 36,
       "total_lines": 1479,
+      "subtree_lines": 1479,
       "total_bytes": 79582,
       "modules": [
         "features/islerim"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2392,12 +3229,17 @@
       "parent": "src/app/features/islerim",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 181,
+      "subtree_lines": 181,
       "total_bytes": 5141,
       "modules": [
         "features/islerim"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2406,12 +3248,18 @@
       "parent": "src/app/features/islerim",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 141,
+      "subtree_lines": 141,
       "total_bytes": 9413,
       "modules": [
         "features/islerim"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2421,12 +3269,17 @@
       "parent": "src/app/features/islerim",
       "children": [],
       "file_count": 3,
+      "subtree_file_count": 3,
       "total_lines": 625,
+      "subtree_lines": 625,
       "total_bytes": 24176,
       "modules": [
         "features/islerim"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2440,12 +3293,18 @@
         "src/app/features/local-db/services"
       ],
       "file_count": 1,
+      "subtree_file_count": 19,
       "total_lines": 30,
+      "subtree_lines": 1336,
       "total_bytes": 1159,
       "modules": [
         "features/local-db"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "html",
         "typescript"
       ]
     },
@@ -2454,12 +3313,18 @@
       "parent": "src/app/features/local-db",
       "children": [],
       "file_count": 10,
+      "subtree_file_count": 10,
       "total_lines": 501,
+      "subtree_lines": 501,
       "total_bytes": 28643,
       "modules": [
         "features/local-db"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2469,12 +3334,17 @@
       "parent": "src/app/features/local-db",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 228,
+      "subtree_lines": 228,
       "total_bytes": 10008,
       "modules": [
         "features/local-db"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2483,12 +3353,18 @@
       "parent": "src/app/features/local-db",
       "children": [],
       "file_count": 4,
+      "subtree_file_count": 4,
       "total_lines": 278,
+      "subtree_lines": 278,
       "total_bytes": 16493,
       "modules": [
         "features/local-db"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2498,12 +3374,17 @@
       "parent": "src/app/features/local-db",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 299,
+      "subtree_lines": 299,
       "total_bytes": 11330,
       "modules": [
         "features/local-db"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2516,12 +3397,18 @@
         "src/app/features/mal-kabul/services"
       ],
       "file_count": 1,
+      "subtree_file_count": 18,
       "total_lines": 8,
+      "subtree_lines": 1318,
       "total_bytes": 224,
       "modules": [
         "features/mal-kabul"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "html",
         "typescript"
       ]
     },
@@ -2530,12 +3417,18 @@
       "parent": "src/app/features/mal-kabul",
       "children": [],
       "file_count": 12,
+      "subtree_file_count": 12,
       "total_lines": 644,
+      "subtree_lines": 644,
       "total_bytes": 37123,
       "modules": [
         "features/mal-kabul"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2545,12 +3438,17 @@
       "parent": "src/app/features/mal-kabul",
       "children": [],
       "file_count": 4,
+      "subtree_file_count": 4,
       "total_lines": 463,
+      "subtree_lines": 463,
       "total_bytes": 19563,
       "modules": [
         "features/mal-kabul"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2559,12 +3457,17 @@
       "parent": "src/app/features/mal-kabul",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 203,
+      "subtree_lines": 203,
       "total_bytes": 10666,
       "modules": [
         "features/mal-kabul"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2578,12 +3481,18 @@
         "src/app/features/orders/services"
       ],
       "file_count": 1,
+      "subtree_file_count": 41,
       "total_lines": 24,
+      "subtree_lines": 2730,
       "total_bytes": 866,
       "modules": [
         "features/orders"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "html",
         "typescript"
       ]
     },
@@ -2592,12 +3501,18 @@
       "parent": "src/app/features/orders",
       "children": [],
       "file_count": 20,
+      "subtree_file_count": 20,
       "total_lines": 1102,
+      "subtree_lines": 1102,
       "total_bytes": 63582,
       "modules": [
         "features/orders"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2607,12 +3522,17 @@
       "parent": "src/app/features/orders",
       "children": [],
       "file_count": 4,
+      "subtree_file_count": 4,
       "total_lines": 442,
+      "subtree_lines": 442,
       "total_bytes": 14107,
       "modules": [
         "features/orders"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2621,12 +3541,18 @@
       "parent": "src/app/features/orders",
       "children": [],
       "file_count": 12,
+      "subtree_file_count": 12,
       "total_lines": 583,
+      "subtree_lines": 583,
       "total_bytes": 33539,
       "modules": [
         "features/orders"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2636,12 +3562,17 @@
       "parent": "src/app/features/orders",
       "children": [],
       "file_count": 4,
+      "subtree_file_count": 4,
       "total_lines": 579,
+      "subtree_lines": 579,
       "total_bytes": 20948,
       "modules": [
         "features/orders"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2652,22 +3583,34 @@
         "src/app/features/planning/modals"
       ],
       "file_count": 0,
+      "subtree_file_count": 10,
       "total_lines": 0,
+      "subtree_lines": 353,
       "total_bytes": 0,
       "modules": [],
-      "languages": []
+      "languages": [],
+      "subtree_languages": [
+        "html",
+        "typescript"
+      ]
     },
     {
       "path": "src/app/features/planning/modals",
       "parent": "src/app/features/planning",
       "children": [],
       "file_count": 10,
+      "subtree_file_count": 10,
       "total_lines": 353,
+      "subtree_lines": 353,
       "total_bytes": 20940,
       "modules": [
         "features/planning"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2679,12 +3622,18 @@
         "src/app/features/product-intelligence/components"
       ],
       "file_count": 3,
+      "subtree_file_count": 29,
       "total_lines": 138,
+      "subtree_lines": 1847,
       "total_bytes": 6179,
       "modules": [
         "features/product-intelligence"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2694,12 +3643,18 @@
       "parent": "src/app/features/product-intelligence",
       "children": [],
       "file_count": 26,
+      "subtree_file_count": 26,
       "total_lines": 1709,
+      "subtree_lines": 1709,
       "total_bytes": 90702,
       "modules": [
         "features/product-intelligence"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2715,12 +3670,18 @@
         "src/app/features/purchasing/tests"
       ],
       "file_count": 1,
+      "subtree_file_count": 73,
       "total_lines": 31,
+      "subtree_lines": 4486,
       "total_bytes": 1633,
       "modules": [
         "features/purchasing"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "html",
         "typescript"
       ]
     },
@@ -2729,12 +3690,18 @@
       "parent": "src/app/features/purchasing",
       "children": [],
       "file_count": 14,
+      "subtree_file_count": 14,
       "total_lines": 809,
+      "subtree_lines": 809,
       "total_bytes": 49993,
       "modules": [
         "features/purchasing"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2744,12 +3711,17 @@
       "parent": "src/app/features/purchasing",
       "children": [],
       "file_count": 7,
+      "subtree_file_count": 7,
       "total_lines": 678,
+      "subtree_lines": 678,
       "total_bytes": 23498,
       "modules": [
         "features/purchasing"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2758,12 +3730,18 @@
       "parent": "src/app/features/purchasing",
       "children": [],
       "file_count": 46,
+      "subtree_file_count": 46,
       "total_lines": 2200,
+      "subtree_lines": 2200,
       "total_bytes": 126518,
       "modules": [
         "features/purchasing"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2773,12 +3751,17 @@
       "parent": "src/app/features/purchasing",
       "children": [],
       "file_count": 4,
+      "subtree_file_count": 4,
       "total_lines": 719,
+      "subtree_lines": 719,
       "total_bytes": 37544,
       "modules": [
         "features/purchasing"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2787,12 +3770,17 @@
       "parent": "src/app/features/purchasing",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 49,
+      "subtree_lines": 49,
       "total_bytes": 2019,
       "modules": [
         "features/purchasing"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2805,12 +3793,18 @@
         "src/app/features/shell/modals"
       ],
       "file_count": 1,
+      "subtree_file_count": 21,
       "total_lines": 25,
+      "subtree_lines": 1521,
       "total_bytes": 764,
       "modules": [
         "features/shell"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "html",
         "typescript"
       ]
     },
@@ -2819,12 +3813,18 @@
       "parent": "src/app/features/shell",
       "children": [],
       "file_count": 16,
+      "subtree_file_count": 16,
       "total_lines": 1156,
+      "subtree_lines": 1156,
       "total_bytes": 70284,
       "modules": [
         "features/shell"
       ],
       "languages": [
+        "html",
+        "typescript"
+      ],
+      "subtree_languages": [
         "html",
         "typescript"
       ]
@@ -2834,12 +3834,17 @@
       "parent": "src/app/features/shell",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 220,
+      "subtree_lines": 220,
       "total_bytes": 13223,
       "modules": [
         "features/shell"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2848,12 +3853,17 @@
       "parent": "src/app/features/shell",
       "children": [],
       "file_count": 2,
+      "subtree_file_count": 2,
       "total_lines": 120,
+      "subtree_lines": 120,
       "total_bytes": 5926,
       "modules": [
         "features/shell"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2865,12 +3875,17 @@
         "src/app/features/tools/services"
       ],
       "file_count": 1,
+      "subtree_file_count": 3,
       "total_lines": 8,
+      "subtree_lines": 169,
       "total_bytes": 290,
       "modules": [
         "features/tools"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2879,12 +3894,17 @@
       "parent": "src/app/features/tools",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 113,
+      "subtree_lines": 113,
       "total_bytes": 7984,
       "modules": [
         "features/tools"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2893,12 +3913,17 @@
       "parent": "src/app/features/tools",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 48,
+      "subtree_lines": 48,
       "total_bytes": 1771,
       "modules": [
         "features/tools"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2907,12 +3932,17 @@
       "parent": "src/app",
       "children": [],
       "file_count": 20,
+      "subtree_file_count": 20,
       "total_lines": 2114,
+      "subtree_lines": 2114,
       "total_bytes": 49694,
       "modules": [
         "models"
       ],
       "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -2923,22 +3953,32 @@
         "src/assets/catalog"
       ],
       "file_count": 0,
+      "subtree_file_count": 1,
       "total_lines": 0,
+      "subtree_lines": 1,
       "total_bytes": 0,
       "modules": [],
-      "languages": []
+      "languages": [],
+      "subtree_languages": [
+        "json"
+      ]
     },
     {
       "path": "src/assets/catalog",
       "parent": "src/assets",
       "children": [],
       "file_count": 1,
+      "subtree_file_count": 1,
       "total_lines": 1,
+      "subtree_lines": 1,
       "total_bytes": 173319,
       "modules": [
         "app-entry"
       ],
       "languages": [
+        "json"
+      ],
+      "subtree_languages": [
         "json"
       ]
     }
@@ -3923,7 +4963,7 @@
       "module": "root-config",
       "layer": "config",
       "lang": "json",
-      "lines": 76
+      "lines": 70
     },
     {
       "path": "README.md",
@@ -5050,7 +6090,7 @@
       "module": "tooling",
       "layer": "infrastructure",
       "lang": "javascript",
-      "lines": 281
+      "lines": 293
     },
     {
       "path": "scripts/indexer/ts-parser.mjs",

@@ -1,6 +1,6 @@
 # Repository Full-Tree & AI Knowledge Graph
 
-> Auto-generated on `2026-12-21T15:01:57.073Z` (commit `9b71e0c`). Do not hand-edit.
+> Auto-generated on `2026-12-21T15:11:20.453Z` (commit `09560ee`). Do not hand-edit.
 
 ## 1. Repository Root Tree
 

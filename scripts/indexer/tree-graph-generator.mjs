@@ -45,10 +45,13 @@ function buildDirectoryStats(files) {
         parent: dirPath === '.' ? null : (dirname(dirPath) === '.' ? '.' : dirname(dirPath)),
         children: new Set(),
         file_count: 0,
+        subtree_file_count: 0,
         total_lines: 0,
+        subtree_lines: 0,
         total_bytes: 0,
         modules: new Set(),
-        languages: new Set()
+        languages: new Set(),
+        subtree_languages: new Set()
       });
     }
     return dirs.get(dirPath);
@@ -58,11 +61,17 @@ function buildDirectoryStats(files) {
   for (const f of files) {
     const parts = f.path.split('/');
     let cur = '.';
+    ensure('.').subtree_file_count++;
+    ensure('.').subtree_lines += f.lines || 0;
+    ensure('.').subtree_languages.add(f.language);
     for (let i = 0; i < parts.length - 1; i++) {
       const next = cur === '.' ? parts[i] : `${cur}/${parts[i]}`;
       ensure(cur).children.add(next);
       cur = next;
-      ensure(cur);
+      const nd = ensure(cur);
+      nd.subtree_file_count++;
+      nd.subtree_lines += f.lines || 0;
+      nd.subtree_languages.add(f.language);
     }
     const d = ensure(cur);
     d.file_count++;
@@ -78,10 +87,13 @@ function buildDirectoryStats(files) {
       parent: d.parent,
       children: [...d.children].sort(),
       file_count: d.file_count,
+      subtree_file_count: d.subtree_file_count,
       total_lines: d.total_lines,
+      subtree_lines: d.subtree_lines,
       total_bytes: d.total_bytes,
       modules: [...d.modules].sort(),
-      languages: [...d.languages].sort()
+      languages: [...d.languages].sort(),
+      subtree_languages: [...d.subtree_languages].sort()
     }))
     .sort((a, b) => a.path.localeCompare(b.path));
 }
