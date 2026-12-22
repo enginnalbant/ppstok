@@ -1,23 +1,28 @@
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { AppStoreService } from '../../../core/state/app-store.service';
+import type { ShellCommandDefinition } from '../logic/command-registry.utils';
 import { WORKSPACE_APP_CATALOG } from '../logic/workspace-app-catalog.utils';
 import type { ContextMenuAction, WorkspaceWindowInstance } from '../logic/workspace-interaction.types';
 import { WorkspacePlatformService } from '../services/workspace-platform.service';
+import { AppearanceStudioComponent } from './appearance-studio.component';
+import { CommandPaletteComponent } from './command-palette.component';
 
 /**
  * Interactive Workspace Shell Host (?shell=workspace).
  * Enforces:
  *   - Structural Z0..Z9 layers NEVER apply liquid glass.
- *   - Components mounted ON TOP of layers (Header, Dock, Window Chrome, Cards, Context Menu) use Liquid Glass.
+ *   - Components mounted ON TOP of layers (Header, Dock, Window Chrome, Cards, Context Menu, Command Palette, Appearance Studio) use Liquid Glass.
  */
 @Component({
   selector: 'app-workspace-shell',
   standalone: true,
+  imports: [CommandPaletteComponent, AppearanceStudioComponent],
   templateUrl: './workspace-shell.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(window:resize)': 'platform.syncViewport()',
-    '(document:keydown.escape)': 'platform.dismissContextMenu()'
+    '(document:keydown.escape)': 'platform.dismissContextMenu()',
+    '(document:keydown.control.k)': 'onShortcutPalette($event)'
   }
 })
 export class WorkspaceShellComponent implements OnInit, OnDestroy {
@@ -89,12 +94,28 @@ export class WorkspaceShellComponent implements OnInit, OnDestroy {
     this.platform.dismissContextMenu();
     if (!action.enabled) return;
     if (action.id === 'new-workspace') this.platform.createDesktop();
-    else if (action.id === 'open-appearance') this.platform.openApp('ppstok.appearance-studio');
+    else if (action.id === 'open-appearance') this.platform.openAppearanceStudio();
     else if (action.id === 'reset-layout') this.platform.resetLayout();
     else if (menu?.windowId && action.id === 'win-snap-left') this.platform.snap(menu.windowId, 'left');
     else if (menu?.windowId && action.id === 'win-snap-right') this.platform.snap(menu.windowId, 'right');
     else if (menu?.windowId && action.id === 'win-maximize') this.platform.toggleMaximize(menu.windowId);
     else if (menu?.windowId && action.id === 'win-minimize') this.platform.minimize(menu.windowId);
     else if (menu?.windowId && action.id === 'win-close') this.platform.close(menu.windowId);
+  }
+
+  onShortcutPalette(ev: Event): void {
+    ev.preventDefault();
+    this.platform.toggleCommandPalette();
+  }
+
+  runPaletteCommand(cmd: ShellCommandDefinition): void {
+    this.platform.toggleCommandPalette(false);
+    if (cmd.targetAppId === 'ppstok.appearance-studio' || cmd.id === 'ws.appearance-studio') this.platform.openAppearanceStudio();
+    else if (cmd.targetAppId) this.platform.openApp(cmd.targetAppId);
+    else if (cmd.id === 'ws.split-50') this.platform.splitTopTwo();
+    else if (cmd.id === 'ws.new-desktop') this.platform.createDesktop();
+    else if (cmd.id === 'ws.toggle-theme') this.platform.toggleThemeMode();
+    else if (cmd.id === 'ws.reset-layout') this.platform.resetLayout();
+    else if (cmd.id === 'ws.legacy-shell') this.platform.setShellMode('legacy');
   }
 }

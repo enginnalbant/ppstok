@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T10:41:05.493Z",
-    "git_commit": "1262291",
-    "mode": "incremental",
-    "duration_ms": 799,
-    "cache_hits": 4392,
-    "reparsed_files": 3,
+    "generated_at": "2026-12-22T10:48:20.174Z",
+    "git_commit": "cabdbba",
+    "mode": "full",
+    "duration_ms": 2518,
+    "cache_hits": 0,
+    "reparsed_files": 4407,
     "analysis_status": "complete"
   },
   "modules": [
@@ -752,10 +752,11 @@
     },
     {
       "name": "docs/frontend-design",
-      "file_count": 7,
+      "file_count": 8,
       "files": [
         "docs/frontend-design/AI_DESIGN_WORKFLOW.md",
         "docs/frontend-design/ARCHITECTURE_AND_DESIGN_SYSTEM.md",
+        "docs/frontend-design/COMPONENTS_AND_SHELL_CATALOG.md",
         "docs/frontend-design/PRODUCT_EXPERIENCE_AND_CATALOG.md",
         "docs/frontend-design/REFERENCE_CATALOG.md",
         "docs/frontend-design/reference-graph.json",
@@ -2212,12 +2213,14 @@
     },
     {
       "name": "features/shell",
-      "file_count": 47,
+      "file_count": 58,
       "files": [
         "src/app/features/shell/components/app-header.component.html",
         "src/app/features/shell/components/app-header.component.ts",
         "src/app/features/shell/components/app-sidebar.component.html",
         "src/app/features/shell/components/app-sidebar.component.ts",
+        "src/app/features/shell/components/appearance-studio.component.ts",
+        "src/app/features/shell/components/command-palette.component.ts",
         "src/app/features/shell/components/glass-surface.component.ts",
         "src/app/features/shell/components/header-actions.component.html",
         "src/app/features/shell/components/header-actions.component.ts",
@@ -2237,6 +2240,8 @@
         "src/app/features/shell/design-system/design-tokens.utils.ts",
         "src/app/features/shell/design-system/liquid-lens-adapter.utils.ts",
         "src/app/features/shell/design-system/typography-icons.utils.ts",
+        "src/app/features/shell/logic/appearance-studio.utils.ts",
+        "src/app/features/shell/logic/command-registry.utils.ts",
         "src/app/features/shell/logic/routing-overlay-focus.utils.ts",
         "src/app/features/shell/logic/shell-catalog.utils.ts",
         "src/app/features/shell/logic/shell-governance-guard.utils.ts",
@@ -2253,14 +2258,21 @@
         "src/app/features/shell/logic/workspace-persistence.utils.ts",
         "src/app/features/shell/logic/workspace-state-machine.utils.ts",
         "src/app/features/shell/logic/z-layer-composition.utils.ts",
+        "src/app/features/shell/logic/z0-wallpaper-engine.utils.ts",
         "src/app/features/shell/modals/custom-confirm-modal.component.ts",
         "src/app/features/shell/modals/print-preview-modal.component.ts",
         "src/app/features/shell/services/workspace-platform.service.ts",
         "src/app/features/shell/shell.barrel.ts",
         "src/app/features/shell/tests/architecture-design-system.spec.ts",
+        "src/app/features/shell/tests/components-and-shell-subsystems.spec.ts",
         "src/app/features/shell/tests/shell-governance.spec.ts",
         "src/app/features/shell/tests/workspace-interaction-model.spec.ts",
-        "src/app/features/shell/tests/workspace-product-catalog.spec.ts"
+        "src/app/features/shell/tests/workspace-product-catalog.spec.ts",
+        "src/app/features/shell/ui/ai-suggestion.utils.ts",
+        "src/app/features/shell/ui/glass-badge.component.ts",
+        "src/app/features/shell/ui/glass-button.component.ts",
+        "src/app/features/shell/ui/operational-data-grid.utils.ts",
+        "src/app/features/shell/ui/wizard-feedback.utils.ts"
       ],
       "services": [
         "src/app/features/shell/services/workspace-platform.service.ts"
@@ -2270,6 +2282,8 @@
         "src/app/features/shell/components/app-header.component.ts",
         "src/app/features/shell/components/app-sidebar.component.html",
         "src/app/features/shell/components/app-sidebar.component.ts",
+        "src/app/features/shell/components/appearance-studio.component.ts",
+        "src/app/features/shell/components/command-palette.component.ts",
         "src/app/features/shell/components/glass-surface.component.ts",
         "src/app/features/shell/components/header-actions.component.html",
         "src/app/features/shell/components/header-actions.component.ts",
@@ -2287,12 +2301,16 @@
         "src/app/features/shell/components/workspace-shell.component.html",
         "src/app/features/shell/components/workspace-shell.component.ts",
         "src/app/features/shell/modals/custom-confirm-modal.component.ts",
-        "src/app/features/shell/modals/print-preview-modal.component.ts"
+        "src/app/features/shell/modals/print-preview-modal.component.ts",
+        "src/app/features/shell/ui/glass-badge.component.ts",
+        "src/app/features/shell/ui/glass-button.component.ts"
       ],
       "logic_files": [
         "src/app/features/shell/design-system/design-tokens.utils.ts",
         "src/app/features/shell/design-system/liquid-lens-adapter.utils.ts",
         "src/app/features/shell/design-system/typography-icons.utils.ts",
+        "src/app/features/shell/logic/appearance-studio.utils.ts",
+        "src/app/features/shell/logic/command-registry.utils.ts",
         "src/app/features/shell/logic/routing-overlay-focus.utils.ts",
         "src/app/features/shell/logic/shell-catalog.utils.ts",
         "src/app/features/shell/logic/shell-governance-guard.utils.ts",
@@ -2308,10 +2326,15 @@
         "src/app/features/shell/logic/workspace-layout.utils.ts",
         "src/app/features/shell/logic/workspace-persistence.utils.ts",
         "src/app/features/shell/logic/workspace-state-machine.utils.ts",
-        "src/app/features/shell/logic/z-layer-composition.utils.ts"
+        "src/app/features/shell/logic/z-layer-composition.utils.ts",
+        "src/app/features/shell/logic/z0-wallpaper-engine.utils.ts",
+        "src/app/features/shell/ui/ai-suggestion.utils.ts",
+        "src/app/features/shell/ui/operational-data-grid.utils.ts",
+        "src/app/features/shell/ui/wizard-feedback.utils.ts"
       ],
       "test_files": [
         "src/app/features/shell/tests/architecture-design-system.spec.ts",
+        "src/app/features/shell/tests/components-and-shell-subsystems.spec.ts",
         "src/app/features/shell/tests/shell-governance.spec.ts",
         "src/app/features/shell/tests/workspace-interaction-model.spec.ts",
         "src/app/features/shell/tests/workspace-product-catalog.spec.ts"

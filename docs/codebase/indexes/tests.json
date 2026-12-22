@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T10:41:05.493Z",
-    "git_commit": "1262291",
-    "mode": "incremental",
-    "duration_ms": 799,
-    "cache_hits": 4392,
-    "reparsed_files": 3,
+    "generated_at": "2026-12-22T10:48:20.174Z",
+    "git_commit": "cabdbba",
+    "mode": "full",
+    "duration_ms": 2518,
+    "cache_hits": 0,
+    "reparsed_files": 4407,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 88,
-    "total_test_cases": 354
+    "total_test_files": 89,
+    "total_test_cases": 360
   },
   "tested_modules": [
     "core/aisrp",
@@ -2796,6 +2796,53 @@
         "src/app/features/shell/design-system/liquid-lens-adapter.utils.ts"
       ],
       "tested_modules": [
+        "features/shell"
+      ]
+    },
+    {
+      "file": "src/app/features/shell/tests/components-and-shell-subsystems.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "04-components: Primitives, Operational Data Grid, Wizards & AI-Native UI",
+        "05-workspace-shell: Z0 Wallpaper, Unified Command Registry & Appearance Studio"
+      ],
+      "cases": [
+        {
+          "name": "caps badge counts at 99+ and enforces operational grid identity columns, numeric sort, and scope guards",
+          "line": 53
+        },
+        {
+          "name": "validates wizard steps, preserves draft on Back, and enforces offline inventory vs blocked finance policy",
+          "line": 85
+        },
+        {
+          "name": "escapes untrusted AI output and blocks prompt injection, missing citations, stale evidence, and unconfirmed proposals",
+          "line": 107
+        },
+        {
+          "name": "resolves Z0 wallpaper fallback chain, luminance chrome tone, tab-hidden pause, and user media validation",
+          "line": 134
+        },
+        {
+          "name": "re-checks RBAC at command invocation and enforces confirmation on destructive commands",
+          "line": 158
+        },
+        {
+          "name": "manages Appearance Studio draft/apply/cancel/reset, OS a11y overrides, and rejects CSS injection on import",
+          "line": 168
+        }
+      ],
+      "tested_files": [
+        "src/app/core/domain/access-control.utils.ts",
+        "src/app/features/shell/ui/operational-data-grid.utils.ts",
+        "src/app/features/shell/ui/wizard-feedback.utils.ts",
+        "src/app/features/shell/ui/ai-suggestion.utils.ts",
+        "src/app/features/shell/logic/z0-wallpaper-engine.utils.ts",
+        "src/app/features/shell/logic/command-registry.utils.ts",
+        "src/app/features/shell/logic/appearance-studio.utils.ts"
+      ],
+      "tested_modules": [
+        "core/domain",
         "features/shell"
       ]
     },

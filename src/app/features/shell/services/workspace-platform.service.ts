@@ -1,42 +1,17 @@
 import { Injectable, computed, signal } from '@angular/core';
-import {
-  SHELL_MODE_STORAGE_KEY,
-  resolveShellRuntimeMode,
-  type ShellRuntimeMode
-} from '../logic/shell-migration-registry.utils';
+import { SHELL_MODE_STORAGE_KEY, resolveShellRuntimeMode, type ShellRuntimeMode } from '../logic/shell-migration-registry.utils';
 import { WORKSPACE_APP_CATALOG, resolveAppPresentation } from '../logic/workspace-app-catalog.utils';
 import { buildContextMenuActions, computeDockItems } from '../logic/workspace-context-menu.utils';
-import type {
-  ContextMenuAction,
-  ContextMenuTarget,
-  SnapRegion,
-  ViewportSize,
-  WorkspaceShellState
-} from '../logic/workspace-interaction.types';
+import type { ContextMenuAction, ContextMenuTarget, SnapRegion, ViewportSize, WorkspaceShellState } from '../logic/workspace-interaction.types';
 import {
-  applySplitLayout,
-  beginSnapPreview,
-  commitSnap,
-  createInitialWorkspaceState,
-  createWorkspaceDesktop,
-  focusWindow,
-  minimizeWindow,
-  moveOrResizeWindow,
-  openOrFocusAppWindow,
-  reclampAllWindowsForViewport,
-  requestCloseWindow,
-  restoreWindow,
-  switchWorkspaceDesktop,
-  toggleMaximizeWindow
+  applySplitLayout, beginSnapPreview, commitSnap, createInitialWorkspaceState, createWorkspaceDesktop,
+  focusWindow, minimizeWindow, moveOrResizeWindow, openOrFocusAppWindow, reclampAllWindowsForViewport,
+  requestCloseWindow, restoreWindow, switchWorkspaceDesktop, toggleMaximizeWindow
 } from '../logic/workspace-state-machine.utils';
 import { computeClampedMenuPosition } from '../logic/routing-overlay-focus.utils';
-import {
-  DEFAULT_THEME_STATE,
-  type DensityToken,
-  type SerializableThemeState,
-  type ThemeModeToken,
-  type TransparencyModeToken
-} from '../design-system/design-tokens.utils';
+import { DEFAULT_THEME_STATE, type DensityToken, type SerializableThemeState, type ThemeModeToken, type TransparencyModeToken } from '../design-system/design-tokens.utils';
+import { applyAppearanceDraft, cancelAppearanceDraft, createAppearanceSession, resetAppearanceToDefault, updateAppearanceDraft, type AppearancePreferences, type AppearanceStudioSession } from '../logic/appearance-studio.utils';
+import { resolveWallpaperById } from '../logic/z0-wallpaper-engine.utils';
 
 export interface ActiveContextMenu {
   readonly x: number;
@@ -51,10 +26,14 @@ export class WorkspacePlatformService {
   readonly shellMode = signal<ShellRuntimeMode>(this.detectInitialShellMode());
   readonly viewport = signal<ViewportSize>(this.readViewport());
   readonly theme = signal<SerializableThemeState>({ ...DEFAULT_THEME_STATE });
+  readonly appearanceSession = signal<AppearanceStudioSession>(createAppearanceSession());
+  readonly isCommandPaletteOpen = signal<boolean>(false);
+  readonly isAppearanceStudioOpen = signal<boolean>(false);
   readonly shellState = signal<WorkspaceShellState>(this.buildStarterWorkspace());
   readonly contextMenu = signal<ActiveContextMenu | null>(null);
   readonly statusBanner = signal<string | null>(null);
 
+  readonly activeWallpaperCss = computed(() => resolveWallpaperById(this.appearanceSession().draft.wallpaperId).cssBackground);
   readonly activeWorkspace = computed(() =>
     this.shellState().workspaces.find(w => w.id === this.shellState().activeWorkspaceId) ?? this.shellState().workspaces[0]
   );
@@ -198,5 +177,42 @@ export class WorkspacePlatformService {
     this.shellState.set(this.buildStarterWorkspace());
     this.contextMenu.set(null);
     this.statusBanner.set('Varsayılan çalışma alanı düzenine sıfırlandı');
+  }
+
+  toggleCommandPalette(open?: boolean): void {
+    this.contextMenu.set(null);
+    this.isCommandPaletteOpen.set(open ?? !this.isCommandPaletteOpen());
+  }
+
+  openAppearanceStudio(): void {
+    this.contextMenu.set(null);
+    this.isCommandPaletteOpen.set(false);
+    this.isAppearanceStudioOpen.set(true);
+  }
+
+  previewAppearance(patch: Partial<AppearancePreferences>): void {
+    this.appearanceSession.update(s => updateAppearanceDraft(s, patch));
+    const d = this.appearanceSession().draft;
+    this.theme.set({ ...this.theme(), mode: d.themeMode, accent: d.accentId, density: d.density, transparency: d.transparencyMode, motion: d.motionMode });
+  }
+
+  applyAppearance(): void {
+    this.appearanceSession.update(s => applyAppearanceDraft(s));
+    this.isAppearanceStudioOpen.set(false);
+    this.statusBanner.set('Görünüm tercihleri uygulandı');
+  }
+
+  cancelAppearance(): void {
+    this.appearanceSession.update(s => cancelAppearanceDraft(s));
+    const c = this.appearanceSession().committed;
+    this.theme.set({ ...this.theme(), mode: c.themeMode, accent: c.accentId, density: c.density, transparency: c.transparencyMode, motion: c.motionMode });
+    this.isAppearanceStudioOpen.set(false);
+  }
+
+  resetAppearance(): void {
+    this.appearanceSession.update(s => resetAppearanceToDefault(s));
+    const c = this.appearanceSession().committed;
+    this.theme.set({ ...this.theme(), mode: c.themeMode, accent: c.accentId, density: c.density, transparency: c.transparencyMode, motion: c.motionMode });
+    this.statusBanner.set('Görünüm varsayılan ayarlara sıfırlandı');
   }
 }

@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 88
-- **Total Test Cases:** 354
+- **Test Files:** 89
+- **Total Test Cases:** 360
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -93,6 +93,7 @@
 | `src/app/features/mal-kabul/logic/mal-kabul-vertical-slice.spec.ts` | node:test | 3 | core/domain, models, features/mal-kabul |
 | `src/app/features/purchasing/tests/requisition-selection.spec.ts` | node:test | 5 | features/purchasing |
 | `src/app/features/shell/tests/architecture-design-system.spec.ts` | node:test | 6 | features/shell |
+| `src/app/features/shell/tests/components-and-shell-subsystems.spec.ts` | node:test | 6 | core/domain, features/shell |
 | `src/app/features/shell/tests/shell-governance.spec.ts` | node:test | 8 | core/state, features/shell |
 | `src/app/features/shell/tests/workspace-interaction-model.spec.ts` | node:test | 6 | features/shell |
 | `src/app/features/shell/tests/workspace-product-catalog.spec.ts` | node:test | 6 | core/domain, features/shell |

@@ -8,7 +8,7 @@
   (click)="platform.dismissContextMenu()"
 >
   <!-- Z0: Structural Environment Layer (NO liquid glass on layer) -->
-  <div class="pp-layer-env fixed inset-0" data-layer="Z0" aria-hidden="true"></div>
+  <div class="pp-layer-env fixed inset-0" data-layer="Z0" [style.background]="platform.activeWallpaperCss()" aria-hidden="true"></div>
 
   <!-- Z4: Structural Chrome Layer (pointer-events: none; Liquid Glass ONLY on mounted components) -->
   <div class="pp-layer-chrome fixed top-3 inset-x-3 flex items-center justify-between gap-2" data-layer="Z4">
@@ -31,15 +31,11 @@
 
     <!-- Liquid Glass Toolbar Controls Component -->
     <div class="pp-glass-liquid pointer-events-auto flex items-center gap-1.5 px-2 py-1.5 rounded-full shrink-0">
+      <button type="button" (click)="platform.toggleCommandPalette(true)" class="px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap pp-glass-subtle">Komut (Ctrl+K)</button>
+      <button type="button" (click)="platform.openAppearanceStudio()" class="hidden sm:inline-flex px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap pp-glass-subtle">Görünüm</button>
       <button type="button" (click)="platform.splitTopTwo()" class="hidden md:inline-flex px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap pp-glass-subtle">Böl (50/50)</button>
-      <button type="button" (click)="platform.toggleThemeMode()" class="px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap pp-glass-subtle">
+      <button type="button" (click)="platform.toggleThemeMode()" class="hidden lg:inline-flex px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap pp-glass-subtle">
         {{ platform.theme().mode === 'dark-graphite' ? 'Açık Tema' : 'Koyu Grafit' }}
-      </button>
-      <button type="button" (click)="platform.cycleDensity()" class="hidden lg:inline-flex px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap pp-glass-subtle">
-        Yoğunluk: {{ platform.theme().density }}
-      </button>
-      <button type="button" (click)="platform.toggleReducedTransparency()" class="hidden lg:inline-flex px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap pp-glass-subtle">
-        {{ platform.theme().transparency === 'reduced' ? 'Camı Aç' : 'Opak Mod' }}
       </button>
       <button type="button" (click)="platform.setShellMode('legacy')" class="px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap"
               style="background: var(--pp-accent-soft); color: var(--pp-text-primary);">Klasik Kabuk</button>
@@ -163,4 +159,7 @@
       </div>
     </div>
   }
+
+  <app-command-palette [open]="platform.isCommandPaletteOpen()" (closed)="platform.toggleCommandPalette(false)" (commandSelected)="runPaletteCommand($event)" />
+  <app-appearance-studio [open]="platform.isAppearanceStudioOpen()" [draft]="platform.appearanceSession().draft" (patch)="platform.previewAppearance($event)" (applied)="platform.applyAppearance()" (cancelled)="platform.cancelAppearance()" (resetRequested)="platform.resetAppearance()" />
 </div>

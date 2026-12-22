@@ -2,24 +2,24 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T10:41:05.493Z",
-    "git_commit": "1262291",
-    "mode": "incremental",
-    "duration_ms": 799,
-    "cache_hits": 4392,
-    "reparsed_files": 3,
+    "generated_at": "2026-12-22T10:48:20.174Z",
+    "git_commit": "cabdbba",
+    "mode": "full",
+    "duration_ms": 2518,
+    "cache_hits": 0,
+    "reparsed_files": 4407,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 6624,
-    "total_indexed": 4395,
+    "total_discovered": 6636,
+    "total_indexed": 4407,
     "total_excluded": 1995,
     "total_unindexed": 257,
     "by_language": {
-      "markdown": 593,
+      "markdown": 594,
       "yaml": 23,
       "json": 470,
-      "typescript": 833,
+      "typescript": 844,
       "toml": 12,
       "sql": 11,
       "python": 257,
@@ -846,6 +846,20 @@
       "lines": 17,
       "size_bytes": 2816,
       "hash": "77503afe7bcbbcba",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/frontend-design/COMPONENTS_AND_SHELL_CATALOG.md",
+      "name": "COMPONENTS_AND_SHELL_CATALOG.md",
+      "directory": "docs/frontend-design",
+      "language": "markdown",
+      "module": "docs/frontend-design",
+      "layer": "documentation",
+      "lines": 17,
+      "size_bytes": 2708,
+      "hash": "fc73ef1cdf5a4f24",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -65758,6 +65772,44 @@
       ]
     },
     {
+      "path": "src/app/features/shell/components/appearance-studio.component.ts",
+      "name": "appearance-studio.component.ts",
+      "directory": "src/app/features/shell/components",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 123,
+      "size_bytes": 6608,
+      "hash": "573a605b37006ebc",
+      "exports": [
+        "AppearanceStudioComponent"
+      ],
+      "symbol_count": 8,
+      "dependencies": [
+        "src/app/features/shell/design-system/design-tokens.utils.ts",
+        "src/app/features/shell/logic/appearance-studio.utils.ts",
+        "src/app/features/shell/logic/z0-wallpaper-engine.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/components/command-palette.component.ts",
+      "name": "command-palette.component.ts",
+      "directory": "src/app/features/shell/components",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 93,
+      "size_bytes": 4021,
+      "hash": "8a9456c5d24fcd83",
+      "exports": [
+        "CommandPaletteComponent"
+      ],
+      "symbol_count": 12,
+      "dependencies": [
+        "src/app/features/shell/logic/command-registry.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/features/shell/components/glass-surface.component.ts",
       "name": "glass-surface.component.ts",
       "directory": "src/app/features/shell/components",
@@ -66014,9 +66066,9 @@
       "language": "html",
       "module": "features/shell",
       "layer": "ui-component",
-      "lines": 167,
-      "size_bytes": 11551,
-      "hash": "bb925ad6f2cfbfdd",
+      "lines": 166,
+      "size_bytes": 11934,
+      "hash": "657432ec0ec411eb",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -66028,18 +66080,21 @@
       "language": "typescript",
       "module": "features/shell",
       "layer": "ui-component",
-      "lines": 101,
-      "size_bytes": 4064,
-      "hash": "c18e0882729a0964",
+      "lines": 122,
+      "size_bytes": 5233,
+      "hash": "72c233ad8ce3dd9a",
       "exports": [
         "WorkspaceShellComponent"
       ],
-      "symbol_count": 10,
+      "symbol_count": 12,
       "dependencies": [
         "src/app/core/state/app-store.service.ts",
+        "src/app/features/shell/logic/command-registry.utils.ts",
         "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
         "src/app/features/shell/logic/workspace-interaction.types.ts",
-        "src/app/features/shell/services/workspace-platform.service.ts"
+        "src/app/features/shell/services/workspace-platform.service.ts",
+        "src/app/features/shell/components/appearance-studio.component.ts",
+        "src/app/features/shell/components/command-palette.component.ts"
       ]
     },
     {
@@ -66118,6 +66173,61 @@
       ],
       "symbol_count": 9,
       "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/logic/appearance-studio.utils.ts",
+      "name": "appearance-studio.utils.ts",
+      "directory": "src/app/features/shell/logic",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "business-logic",
+      "lines": 133,
+      "size_bytes": 4980,
+      "hash": "4fe7b75df889e81a",
+      "exports": [
+        "DockVisibilityMode",
+        "HeaderVisibilityMode",
+        "AppearancePreferences",
+        "OsAccessibilityOverrides",
+        "AppearanceStudioSession",
+        "DEFAULT_APPEARANCE_PREFERENCES",
+        "createAppearanceSession",
+        "updateAppearanceDraft",
+        "applyAppearanceDraft",
+        "cancelAppearanceDraft",
+        "resetAppearanceToDefault",
+        "resolveEffectiveAppearance",
+        "validateImportedAppearance"
+      ],
+      "symbol_count": 13,
+      "dependencies": [
+        "src/app/features/shell/design-system/design-tokens.utils.ts",
+        "src/app/features/shell/logic/z0-wallpaper-engine.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/logic/command-registry.utils.ts",
+      "name": "command-registry.utils.ts",
+      "directory": "src/app/features/shell/logic",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "business-logic",
+      "lines": 82,
+      "size_bytes": 4651,
+      "hash": "80552d1f777b2c0c",
+      "exports": [
+        "CommandGroup",
+        "CommandOutcomeKind",
+        "ShellCommandDefinition",
+        "CommandInvocationResult",
+        "GLOBAL_COMMAND_REGISTRY",
+        "searchGlobalCommands",
+        "invokeRegisteredCommand"
+      ],
+      "symbol_count": 7,
+      "dependencies": [
+        "src/app/core/domain/access-control.utils.ts"
+      ]
     },
     {
       "path": "src/app/features/shell/logic/routing-overlay-focus.utils.ts",
@@ -66548,6 +66658,31 @@
       "dependencies": []
     },
     {
+      "path": "src/app/features/shell/logic/z0-wallpaper-engine.utils.ts",
+      "name": "z0-wallpaper-engine.utils.ts",
+      "directory": "src/app/features/shell/logic",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "business-logic",
+      "lines": 130,
+      "size_bytes": 4876,
+      "hash": "96fc37d67e9ebdb4",
+      "exports": [
+        "WallpaperKind",
+        "WallpaperRenderMode",
+        "ChromeTone",
+        "WallpaperDefinition",
+        "WallpaperRuntimeCapabilities",
+        "WallpaperEngineResolution",
+        "WALLPAPER_CATALOG",
+        "resolveWallpaperById",
+        "resolveWallpaperEngineState",
+        "validateUserWallpaperMedia"
+      ],
+      "symbol_count": 10,
+      "dependencies": []
+    },
+    {
       "path": "src/app/features/shell/modals/custom-confirm-modal.component.ts",
       "name": "custom-confirm-modal.component.ts",
       "directory": "src/app/features/shell/modals",
@@ -66590,14 +66725,14 @@
       "language": "typescript",
       "module": "features/shell",
       "layer": "service",
-      "lines": 203,
-      "size_bytes": 7647,
-      "hash": "fcaf4c83dcaf328a",
+      "lines": 219,
+      "size_bytes": 9837,
+      "hash": "dd514907b21541f6",
       "exports": [
         "ActiveContextMenu",
         "WorkspacePlatformService"
       ],
-      "symbol_count": 34,
+      "symbol_count": 44,
       "dependencies": [
         "src/app/features/shell/logic/shell-migration-registry.utils.ts",
         "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
@@ -66605,7 +66740,9 @@
         "src/app/features/shell/logic/workspace-interaction.types.ts",
         "src/app/features/shell/logic/workspace-state-machine.utils.ts",
         "src/app/features/shell/logic/routing-overlay-focus.utils.ts",
-        "src/app/features/shell/design-system/design-tokens.utils.ts"
+        "src/app/features/shell/design-system/design-tokens.utils.ts",
+        "src/app/features/shell/logic/appearance-studio.utils.ts",
+        "src/app/features/shell/logic/z0-wallpaper-engine.utils.ts"
       ]
     },
     {
@@ -66656,6 +66793,28 @@
         "src/app/features/shell/design-system/design-tokens.utils.ts",
         "src/app/features/shell/design-system/typography-icons.utils.ts",
         "src/app/features/shell/design-system/liquid-lens-adapter.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/tests/components-and-shell-subsystems.spec.ts",
+      "name": "components-and-shell-subsystems.spec.ts",
+      "directory": "src/app/features/shell/tests",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "test",
+      "lines": 191,
+      "size_bytes": 9523,
+      "hash": "caac2fc792a94147",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/core/domain/access-control.utils.ts",
+        "src/app/features/shell/ui/operational-data-grid.utils.ts",
+        "src/app/features/shell/ui/wizard-feedback.utils.ts",
+        "src/app/features/shell/ui/ai-suggestion.utils.ts",
+        "src/app/features/shell/logic/z0-wallpaper-engine.utils.ts",
+        "src/app/features/shell/logic/command-registry.utils.ts",
+        "src/app/features/shell/logic/appearance-studio.utils.ts"
       ]
     },
     {
@@ -66712,6 +66871,119 @@
         "src/app/features/shell/logic/workspace-experience.utils.ts",
         "src/app/features/shell/logic/workspace-app-catalog.utils.ts"
       ]
+    },
+    {
+      "path": "src/app/features/shell/ui/ai-suggestion.utils.ts",
+      "name": "ai-suggestion.utils.ts",
+      "directory": "src/app/features/shell/ui",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 91,
+      "size_bytes": 3331,
+      "hash": "03476b4fb8603eff",
+      "exports": [
+        "AiSuggestionKind",
+        "AiExecutionStatus",
+        "AiSourceCitation",
+        "AiActionProposal",
+        "AiSuggestionCardModel",
+        "AiProposalValidationResult",
+        "sanitizeUntrustedAiText",
+        "detectPromptInjection",
+        "validateAiSuggestionExecution"
+      ],
+      "symbol_count": 9,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/ui/glass-badge.component.ts",
+      "name": "glass-badge.component.ts",
+      "directory": "src/app/features/shell/ui",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 41,
+      "size_bytes": 1337,
+      "hash": "a80c8ee72773703e",
+      "exports": [
+        "GlassBadgeTone",
+        "GlassBadgeComponent"
+      ],
+      "symbol_count": 8,
+      "dependencies": [
+        "src/app/features/shell/ui/operational-data-grid.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/ui/glass-button.component.ts",
+      "name": "glass-button.component.ts",
+      "directory": "src/app/features/shell/ui",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 80,
+      "size_bytes": 3043,
+      "hash": "5d4477f85972b246",
+      "exports": [
+        "GlassButtonVariant",
+        "GlassButtonSize",
+        "GlassButtonComponent"
+      ],
+      "symbol_count": 16,
+      "dependencies": [
+        "src/app/features/shell/design-system/typography-icons.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/ui/operational-data-grid.utils.ts",
+      "name": "operational-data-grid.utils.ts",
+      "directory": "src/app/features/shell/ui",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 117,
+      "size_bytes": 4111,
+      "hash": "a23c8791574bc5a1",
+      "exports": [
+        "GridDataType",
+        "formatCappedCount",
+        "GridColumnDef",
+        "GridSortSpec",
+        "GridViewPreset",
+        "GridEmptyKind",
+        "GridQueryResult",
+        "enforceRequiredIdentityColumns",
+        "parseLocaleNumberStrict",
+        "queryOperationalGrid",
+        "canRunBulkAction"
+      ],
+      "symbol_count": 11,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/ui/wizard-feedback.utils.ts",
+      "name": "wizard-feedback.utils.ts",
+      "directory": "src/app/features/shell/ui",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 78,
+      "size_bytes": 3062,
+      "hash": "412a1b826cf5d2b7",
+      "exports": [
+        "WizardOperationCategory",
+        "WizardStepDef",
+        "WizardRuntimeState",
+        "WizardSubmitDecision",
+        "createWizardState",
+        "updateWizardDraft",
+        "advanceWizardStep",
+        "retreatWizardStep",
+        "evaluateWizardSubmission"
+      ],
+      "symbol_count": 9,
+      "dependencies": []
     },
     {
       "path": "src/app/features/tools/components/tools-tab.component.ts",
