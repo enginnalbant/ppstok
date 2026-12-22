@@ -1,6 +1,6 @@
 # Repository Full-Tree & AI Knowledge Graph
 
-> Auto-generated on `2026-12-22T11:56:48.563Z` (commit `9ef0435`). Do not hand-edit.
+> Auto-generated on `2026-12-22T12:00:00.781Z` (commit `e933ff2`). Do not hand-edit.
 
 ## 1. Repository Root Tree
 
@@ -27,14 +27,14 @@ flowchart LR
 |---|---:|
 | `CONTAINS` | 5211 |
 | `REFERENCES` | 3203 |
-| `IMPORTS` | 2388 |
+| `IMPORTS` | 2389 |
 | `BELONGS_TO` | 1203 |
 | `TESTS` | 134 |
 | `DOCUMENTS` | 82 |
 | `CONFIGURES` | 6 |
 
 - **Total Graph Nodes:** 5287
-- **Total Graph Edges:** 12227
+- **Total Graph Edges:** 12228
 
 ## 3. Cross-Layer Architecture Flow
 

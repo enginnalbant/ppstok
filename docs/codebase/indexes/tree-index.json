@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T11:56:48.563Z",
-    "git_commit": "9ef0435",
+    "generated_at": "2026-12-22T12:00:00.781Z",
+    "git_commit": "e933ff2",
     "mode": "incremental",
-    "duration_ms": 1049,
-    "cache_hits": 4466,
-    "reparsed_files": 28,
+    "duration_ms": 660,
+    "cache_hits": 4492,
+    "reparsed_files": 2,
     "analysis_status": "complete"
   },
   "summary": {
@@ -52,7 +52,7 @@
       "file_count": 21,
       "subtree_file_count": 4494,
       "total_lines": 2411,
-      "subtree_lines": 946668,
+      "subtree_lines": 946680,
       "total_bytes": 111279,
       "modules": [
         "ai-governance",
@@ -13288,7 +13288,7 @@
       "file_count": 5,
       "subtree_file_count": 968,
       "total_lines": 178,
-      "subtree_lines": 87141,
+      "subtree_lines": 87153,
       "total_bytes": 4760,
       "modules": [
         "app-entry"
@@ -13320,7 +13320,7 @@
       "file_count": 5,
       "subtree_file_count": 956,
       "total_lines": 216,
-      "subtree_lines": 86408,
+      "subtree_lines": 86420,
       "total_bytes": 10810,
       "modules": [
         "app-root"
@@ -14145,7 +14145,7 @@
       "file_count": 1,
       "subtree_file_count": 733,
       "total_lines": 22,
-      "subtree_lines": 59210,
+      "subtree_lines": 59222,
       "total_bytes": 708,
       "modules": [
         "features"
@@ -15437,7 +15437,7 @@
       "file_count": 1,
       "subtree_file_count": 126,
       "total_lines": 42,
-      "subtree_lines": 12451,
+      "subtree_lines": 12463,
       "total_bytes": 1497,
       "modules": [
         "features/shell"
@@ -15534,9 +15534,9 @@
       "children": [],
       "file_count": 31,
       "subtree_file_count": 31,
-      "total_lines": 2425,
-      "subtree_lines": 2425,
-      "total_bytes": 92135,
+      "total_lines": 2437,
+      "subtree_lines": 2437,
+      "total_bytes": 92605,
       "modules": [
         "features/shell"
       ],
@@ -15555,7 +15555,7 @@
       "subtree_file_count": 15,
       "total_lines": 1427,
       "subtree_lines": 1427,
-      "total_bytes": 57715,
+      "total_bytes": 57670,
       "modules": [
         "features/shell"
       ],
@@ -55461,7 +55461,7 @@
       "module": "features/shell",
       "layer": "ui-component",
       "lang": "typescript",
-      "lines": 128
+      "lines": 140
     },
     {
       "path": "src/app/features/shell/glasscn/glass-focus-ring.directive.ts",

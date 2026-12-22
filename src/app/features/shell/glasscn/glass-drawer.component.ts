@@ -1,6 +1,7 @@
 import { ChangeDetectionStrategy, Component, ElementRef, effect, inject, input, output, viewChild } from '@angular/core';
 import { AccessibilityEngine } from '../liquid-glass/accessibility.engine';
 import { GlassSurfaceDirective } from '../liquid-glass/glass-surface.directive';
+import { SurfaceLayerService } from '../liquid-glass/surface-layer.service';
 import { GlassButtonComponent } from './glass-button.component';
 import { GlassDialogComponent } from './glass-dialog.component';
 
@@ -9,10 +10,14 @@ import { GlassDialogComponent } from './glass-dialog.component';
   standalone: true,
   imports: [GlassSurfaceDirective, GlassButtonComponent],
   changeDetection: ChangeDetectionStrategy.OnPush,
+  host: {
+    '(document:keydown.escape)': 'onDocumentEscape()'
+  },
   template: `
     @if (open()) {
       <div
         [class]="mode() === 'modal' ? 'fixed inset-0 flex justify-end' : 'h-full flex justify-end'"
+        [style.z-index]="mode() === 'modal' ? layers.resolveOverlay('modal').zIndex : null"
         (keydown)="onKeydown($event)"
       >
         @if (mode() === 'modal') {
@@ -20,13 +25,14 @@ import { GlassDialogComponent } from './glass-dialog.component';
         }
         <aside
           #drawerPanel
+          tabindex="-1"
           [ppGlassSurface]="mode() === 'modal' ? 'glass-modal' : 'glass-floating'"
           [surfaceRole]="mode() === 'modal' ? 'glass-drawer' : 'glass-side-panel'"
           [surfaceLayer]="mode() === 'modal' ? 'Z8' : 'Z4'"
           role="dialog"
           [attr.aria-modal]="mode() === 'modal'"
           [attr.aria-label]="title()"
-          class="relative w-full max-w-md h-full flex flex-col rounded-l-[var(--lg-radius-modal)] overflow-hidden"
+          class="relative w-full max-w-md h-full flex flex-col rounded-l-[var(--lg-radius-modal)] overflow-hidden outline-none"
         >
           <header class="flex items-center justify-between gap-2 px-4 py-3 border-b border-current/10">
             <div>
@@ -62,6 +68,7 @@ export class GlassDrawerComponent {
   readonly mode = input<'modal' | 'side'>('modal');
   readonly closed = output<void>();
 
+  readonly layers = inject(SurfaceLayerService);
   private readonly a11y = inject(AccessibilityEngine);
   private readonly panelRef = viewChild<ElementRef<HTMLElement>>('drawerPanel');
   private wasOpen = false;
@@ -71,11 +78,16 @@ export class GlassDrawerComponent {
       const isOpen = this.open();
       if (isOpen && !this.wasOpen && this.mode() === 'modal') {
         this.a11y.pushFocusReturn();
+        queueMicrotask(() => this.panelRef()?.nativeElement?.focus());
       } else if (!isOpen && this.wasOpen && this.mode() === 'modal') {
         this.a11y.restoreFocus();
       }
       this.wasOpen = isOpen;
     });
+  }
+
+  onDocumentEscape(): void {
+    if (this.open()) this.closed.emit();
   }
 
   onKeydown(ev: KeyboardEvent): void {
