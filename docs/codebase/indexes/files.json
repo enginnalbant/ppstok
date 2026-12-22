@@ -2,31 +2,31 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T10:26:39.103Z",
-    "git_commit": "f4b40ff",
-    "mode": "full",
-    "duration_ms": 5298,
-    "cache_hits": 0,
-    "reparsed_files": 4382,
+    "generated_at": "2026-12-22T10:41:05.493Z",
+    "git_commit": "1262291",
+    "mode": "incremental",
+    "duration_ms": 799,
+    "cache_hits": 4392,
+    "reparsed_files": 3,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 6611,
-    "total_indexed": 4382,
+    "total_discovered": 6624,
+    "total_indexed": 4395,
     "total_excluded": 1995,
     "total_unindexed": 257,
     "by_language": {
-      "markdown": 592,
+      "markdown": 593,
       "yaml": 23,
       "json": 470,
-      "typescript": 824,
+      "typescript": 833,
       "toml": 12,
       "sql": 11,
       "python": 257,
       "javascript": 800,
       "firestore-rules": 1,
-      "css": 190,
-      "html": 1039,
+      "css": 192,
+      "html": 1040,
       "shell": 59,
       "dockerfile": 6,
       "rust": 98
@@ -832,6 +832,20 @@
       "lines": 62,
       "size_bytes": 5595,
       "hash": "db0b7e2b468f4a04",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/frontend-design/ARCHITECTURE_AND_DESIGN_SYSTEM.md",
+      "name": "ARCHITECTURE_AND_DESIGN_SYSTEM.md",
+      "directory": "docs/frontend-design",
+      "language": "markdown",
+      "module": "docs/frontend-design",
+      "layer": "documentation",
+      "lines": 17,
+      "size_bytes": 2816,
+      "hash": "77503afe7bcbbcba",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -49753,9 +49767,9 @@
       "language": "html",
       "module": "app-root",
       "layer": "ui-component",
-      "lines": 174,
-      "size_bytes": 5737,
-      "hash": "6f99db19e1ffc44b",
+      "lines": 176,
+      "size_bytes": 5816,
+      "hash": "e9cac7def5297a9f",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -49767,9 +49781,9 @@
       "language": "typescript",
       "module": "app-root",
       "layer": "ui-component",
-      "lines": 112,
-      "size_bytes": 4848,
-      "hash": "38222e80da196904",
+      "lines": 113,
+      "size_bytes": 4931,
+      "hash": "1d21a5f2f635d8bd",
       "exports": [
         "App"
       ],
@@ -65994,6 +66008,149 @@
       ]
     },
     {
+      "path": "src/app/features/shell/components/workspace-shell.component.html",
+      "name": "workspace-shell.component.html",
+      "directory": "src/app/features/shell/components",
+      "language": "html",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 167,
+      "size_bytes": 11551,
+      "hash": "bb925ad6f2cfbfdd",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/components/workspace-shell.component.ts",
+      "name": "workspace-shell.component.ts",
+      "directory": "src/app/features/shell/components",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 101,
+      "size_bytes": 4064,
+      "hash": "c18e0882729a0964",
+      "exports": [
+        "WorkspaceShellComponent"
+      ],
+      "symbol_count": 10,
+      "dependencies": [
+        "src/app/core/state/app-store.service.ts",
+        "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
+        "src/app/features/shell/logic/workspace-interaction.types.ts",
+        "src/app/features/shell/services/workspace-platform.service.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/design-system/design-tokens.utils.ts",
+      "name": "design-tokens.utils.ts",
+      "directory": "src/app/features/shell/design-system",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 93,
+      "size_bytes": 4811,
+      "hash": "aae60a8507b2ac79",
+      "exports": [
+        "ThemeModeToken",
+        "AccentFamily",
+        "ContrastModeToken",
+        "TransparencyModeToken",
+        "MotionModeToken",
+        "DensityToken",
+        "SerializableThemeState",
+        "DEFAULT_THEME_STATE",
+        "SPACING_SCALE_PX",
+        "SEMANTIC_CONTRAST_PAIRS",
+        "ACCENT_PALETTE_ROLES",
+        "computeContrastRatio",
+        "normalizeThemeState"
+      ],
+      "symbol_count": 14,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/design-system/liquid-lens-adapter.utils.ts",
+      "name": "liquid-lens-adapter.utils.ts",
+      "directory": "src/app/features/shell/design-system",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 87,
+      "size_bytes": 2918,
+      "hash": "e4385d6df6a9c0de",
+      "exports": [
+        "LiquidRenderBackend",
+        "LiquidTargetKind",
+        "ComponentGlassVariant",
+        "LiquidLensRegistration",
+        "LiquidLensHandle",
+        "GpuProbeCapabilities",
+        "resolveLiquidBackend",
+        "LiquidLensAdapter"
+      ],
+      "symbol_count": 11,
+      "dependencies": [
+        "src/app/features/shell/logic/shell-governance-guard.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/design-system/typography-icons.utils.ts",
+      "name": "typography-icons.utils.ts",
+      "directory": "src/app/features/shell/design-system",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 99,
+      "size_bytes": 5363,
+      "hash": "c2744531bcacf5f0",
+      "exports": [
+        "TypographyRole",
+        "TypographySpec",
+        "TYPOGRAPHY_ROLES",
+        "SemanticIconId",
+        "IconSizePx",
+        "SemanticIconEntry",
+        "ICON_REGISTRY",
+        "resolveSemanticIcon",
+        "normalizeTurkishText"
+      ],
+      "symbol_count": 9,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/logic/routing-overlay-focus.utils.ts",
+      "name": "routing-overlay-focus.utils.ts",
+      "directory": "src/app/features/shell/logic",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "business-logic",
+      "lines": 111,
+      "size_bytes": 4083,
+      "hash": "09b34d5116b7a180",
+      "exports": [
+        "FocusScope",
+        "OverlayFocusPolicy",
+        "OverlayDismissPolicy",
+        "ActiveOverlayRecord",
+        "pushOverlay",
+        "dismissOverlayByTrigger",
+        "resolveActiveFocusScope",
+        "ShortcutBinding",
+        "ShortcutEventContext",
+        "shouldSuppressGlobalShortcut",
+        "resolveShortcutBinding",
+        "listShortcutConflicts",
+        "computeClampedMenuPosition"
+      ],
+      "symbol_count": 13,
+      "dependencies": [
+        "src/app/features/shell/logic/workspace-interaction.types.ts",
+        "src/app/features/shell/logic/z-layer-composition.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/features/shell/logic/shell-catalog.utils.ts",
       "name": "shell-catalog.utils.ts",
       "directory": "src/app/features/shell/logic",
@@ -66293,9 +66450,9 @@
       "language": "typescript",
       "module": "features/shell",
       "layer": "business-logic",
-      "lines": 108,
-      "size_bytes": 3727,
-      "hash": "7a5601033872d7de",
+      "lines": 114,
+      "size_bytes": 4031,
+      "hash": "758f552a5dcc2628",
       "exports": [
         "beginSnapPreview",
         "cancelWindowInteraction",
@@ -66308,6 +66465,34 @@
       "symbol_count": 7,
       "dependencies": [
         "src/app/features/shell/logic/workspace-geometry.utils.ts",
+        "src/app/features/shell/logic/workspace-interaction.types.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/logic/workspace-persistence.utils.ts",
+      "name": "workspace-persistence.utils.ts",
+      "directory": "src/app/features/shell/logic",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "business-logic",
+      "lines": 139,
+      "size_bytes": 5132,
+      "hash": "6cc21cd3a2ba9848",
+      "exports": [
+        "WORKSPACE_SCHEMA_VERSION",
+        "WORKSPACE_SNAPSHOT_KEY",
+        "LayoutTreeNode",
+        "PersistedWorkspaceSnapshot",
+        "PersistenceLoadResult",
+        "normalizeLayoutTree",
+        "serializeWorkspaceSnapshot",
+        "migrateWorkspaceSnapshot",
+        "sanitizeExportedLayout",
+        "resolveTabConflict"
+      ],
+      "symbol_count": 10,
+      "dependencies": [
+        "src/app/features/shell/logic/shell-governance-guard.utils.ts",
         "src/app/features/shell/logic/workspace-interaction.types.ts"
       ]
     },
@@ -66339,6 +66524,28 @@
         "src/app/features/shell/logic/workspace-interaction.types.ts",
         "src/app/features/shell/logic/workspace-layout.utils.ts"
       ]
+    },
+    {
+      "path": "src/app/features/shell/logic/z-layer-composition.utils.ts",
+      "name": "z-layer-composition.utils.ts",
+      "directory": "src/app/features/shell/logic",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "business-logic",
+      "lines": 56,
+      "size_bytes": 4265,
+      "hash": "02e6d74a524b6fcf",
+      "exports": [
+        "ZLayerId",
+        "ZLayerPolicy",
+        "Z_LAYER_COMPOSITION_MAP",
+        "resolveLayerPolicy",
+        "isLayerAbove",
+        "assertNoLiquidGlassOnLayer",
+        "validateLayerStackOrder"
+      ],
+      "symbol_count": 7,
+      "dependencies": []
     },
     {
       "path": "src/app/features/shell/modals/custom-confirm-modal.component.ts",
@@ -66377,15 +66584,40 @@
       ]
     },
     {
+      "path": "src/app/features/shell/services/workspace-platform.service.ts",
+      "name": "workspace-platform.service.ts",
+      "directory": "src/app/features/shell/services",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "service",
+      "lines": 203,
+      "size_bytes": 7647,
+      "hash": "fcaf4c83dcaf328a",
+      "exports": [
+        "ActiveContextMenu",
+        "WorkspacePlatformService"
+      ],
+      "symbol_count": 34,
+      "dependencies": [
+        "src/app/features/shell/logic/shell-migration-registry.utils.ts",
+        "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
+        "src/app/features/shell/logic/workspace-context-menu.utils.ts",
+        "src/app/features/shell/logic/workspace-interaction.types.ts",
+        "src/app/features/shell/logic/workspace-state-machine.utils.ts",
+        "src/app/features/shell/logic/routing-overlay-focus.utils.ts",
+        "src/app/features/shell/design-system/design-tokens.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/features/shell/shell.barrel.ts",
       "name": "shell.barrel.ts",
       "directory": "src/app/features/shell",
       "language": "typescript",
       "module": "features/shell",
       "layer": "barrel",
-      "lines": 34,
-      "size_bytes": 1092,
-      "hash": "b34451c877cfa853",
+      "lines": 39,
+      "size_bytes": 1338,
+      "hash": "62e8d1d13e96b748",
       "exports": [
         "SHELL_NAV_COMPONENTS",
         "SHELL_MODAL_COMPONENTS",
@@ -66398,8 +66630,32 @@
         "src/app/features/shell/components/glass-surface.component.ts",
         "src/app/features/shell/components/mobile-dock.component.ts",
         "src/app/features/shell/components/workspace-overlay.component.ts",
+        "src/app/features/shell/components/workspace-shell.component.ts",
         "src/app/features/shell/modals/custom-confirm-modal.component.ts",
-        "src/app/features/shell/modals/print-preview-modal.component.ts"
+        "src/app/features/shell/modals/print-preview-modal.component.ts",
+        "src/app/features/shell/services/workspace-platform.service.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/tests/architecture-design-system.spec.ts",
+      "name": "architecture-design-system.spec.ts",
+      "directory": "src/app/features/shell/tests",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "test",
+      "lines": 179,
+      "size_bytes": 8902,
+      "hash": "2dd99137cd8404e2",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/features/shell/logic/z-layer-composition.utils.ts",
+        "src/app/features/shell/logic/workspace-persistence.utils.ts",
+        "src/app/features/shell/logic/routing-overlay-focus.utils.ts",
+        "src/app/features/shell/logic/workspace-state-machine.utils.ts",
+        "src/app/features/shell/design-system/design-tokens.utils.ts",
+        "src/app/features/shell/design-system/typography-icons.utils.ts",
+        "src/app/features/shell/design-system/liquid-lens-adapter.utils.ts"
       ]
     },
     {
@@ -67122,9 +67378,37 @@
       "language": "css",
       "module": "app-entry",
       "layer": "config",
-      "lines": 110,
-      "size_bytes": 2375,
-      "hash": "ab8e1434a1d0fbaf",
+      "lines": 112,
+      "size_bytes": 2453,
+      "hash": "90fe4b14d18c29be",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "src/styles/design-tokens.css",
+      "name": "design-tokens.css",
+      "directory": "src/styles",
+      "language": "css",
+      "module": "app-entry",
+      "layer": "config",
+      "lines": 115,
+      "size_bytes": 3911,
+      "hash": "d22b154910879893",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "src/styles/glass-materials.css",
+      "name": "glass-materials.css",
+      "directory": "src/styles",
+      "language": "css",
+      "module": "app-entry",
+      "layer": "config",
+      "lines": 80,
+      "size_bytes": 2677,
+      "hash": "bb9f96e855cb7263",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []

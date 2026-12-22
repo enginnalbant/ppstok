@@ -17,6 +17,8 @@
       </button>
     </div>
   </div>
+} @else if (workspace.shellMode() === 'workspace') {
+  <app-workspace-shell />
 } @else {
 <div class="min-h-screen flex flex-col lg:flex-row layer-bg text-slate-900 antialiased font-sans pb-20 lg:pb-0 relative overflow-x-clip">
   <!-- GLOBAL SHELL NAVIGATION -->

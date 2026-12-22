@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T10:26:39.103Z",
-    "git_commit": "f4b40ff",
-    "mode": "full",
-    "duration_ms": 5298,
-    "cache_hits": 0,
-    "reparsed_files": 4382,
+    "generated_at": "2026-12-22T10:41:05.493Z",
+    "git_commit": "1262291",
+    "mode": "incremental",
+    "duration_ms": 799,
+    "cache_hits": 4392,
+    "reparsed_files": 3,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 87,
-    "total_test_cases": 348
+    "total_test_files": 88,
+    "total_test_cases": 354
   },
   "tested_modules": [
     "core/aisrp",
@@ -2751,6 +2751,52 @@
       ],
       "tested_modules": [
         "features/purchasing"
+      ]
+    },
+    {
+      "file": "src/app/features/shell/tests/architecture-design-system.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "02-architecture: Z0-Z9 Layer Composition (Component-Only Liquid Glass)",
+        "03-design-system: Tokens, WCAG Contrast, Typography, Icons & LiquidLensAdapter"
+      ],
+      "cases": [
+        {
+          "name": "enforces strict Z0..Z9 ordering and forbids liquid glass on structural layers",
+          "line": 45
+        },
+        {
+          "name": "migrates workspace snapshots v1->v3, sanitizes exported layouts, and resolves tab conflicts",
+          "line": 65
+        },
+        {
+          "name": "coordinates overlays, IME/input shortcut suppression, conflict detection, and clamped menus",
+          "line": 96
+        },
+        {
+          "name": "passes WCAG AA (>= 4.5:1) contrast for all dark-graphite and light semantic pairs",
+          "line": 126
+        },
+        {
+          "name": "defines all 13 typography roles (tabular numerals on KPI/numeric), Turkish casing, and single-family icon registry",
+          "line": 142
+        },
+        {
+          "name": "rejects structural layers in LiquidLensAdapter and follows WebGPU -> WebGL2 -> WebGL -> CSS -> solid fallback chain",
+          "line": 153
+        }
+      ],
+      "tested_files": [
+        "src/app/features/shell/logic/z-layer-composition.utils.ts",
+        "src/app/features/shell/logic/workspace-persistence.utils.ts",
+        "src/app/features/shell/logic/routing-overlay-focus.utils.ts",
+        "src/app/features/shell/logic/workspace-state-machine.utils.ts",
+        "src/app/features/shell/design-system/design-tokens.utils.ts",
+        "src/app/features/shell/design-system/typography-icons.utils.ts",
+        "src/app/features/shell/design-system/liquid-lens-adapter.utils.ts"
+      ],
+      "tested_modules": [
+        "features/shell"
       ]
     },
     {

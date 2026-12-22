@@ -1,0 +1,114 @@
+/*
+ * PPSTOK 3-Tier Design Token System & Structural Z0-Z9 Layers
+ * Rule: Structural Z0..Z9 layers NEVER apply liquid glass; ONLY mounted components use Liquid Glass.
+ */
+
+:root,
+[data-pp-theme='dark-graphite'] {
+  --layer-env: 0;
+  --layer-workspace: 10;
+  --layer-window: 100;
+  --layer-window-local: 300;
+  --layer-chrome: 400;
+  --layer-global-overlay: 500;
+  --layer-modal: 600;
+  --layer-critical: 700;
+  --layer-dev: 800;
+
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+
+  --radius-control: 0.625rem;
+  --radius-card: 0.875rem;
+  --radius-window: 1.125rem;
+  --radius-panel: 1rem;
+  --radius-pill: 9999px;
+
+  --pp-sapphire-500: #2563eb;
+  --pp-azure-500: #0ea5e9;
+  --pp-teal-500: #14b8a6;
+  --pp-emerald-500: #10b981;
+  --pp-amber-500: #f59e0b;
+  --pp-coral-500: #ef4444;
+  --pp-violet-500: #8b5cf6;
+  --pp-cyan-500: #06b6d4;
+  --pp-rose-500: #f43f5e;
+
+  --pp-canvas: #0f141e;
+  --pp-surface-1: #171e2b;
+  --pp-surface-2: #1f2937;
+  --pp-surface-3: #283446;
+  --pp-text-primary: #f1f5f9;
+  --pp-text-secondary: #cbd5e1;
+  --pp-text-muted: #94a3b8;
+  --pp-border-subtle: rgba(255, 255, 255, 0.12);
+  --pp-border-strong: rgba(255, 255, 255, 0.24);
+  --pp-accent: #3b82f6;
+  --pp-accent-soft: rgba(59, 130, 246, 0.22);
+  --pp-accent-fg: #ffffff;
+  --pp-focus-ring: #60a5fa;
+  --pp-status-success: #34d399;
+  --pp-status-warning: #fbbf24;
+  --pp-status-danger: #f87171;
+  --pp-status-info: #38bdf8;
+
+  --pp-glass-fill-clear: rgba(15, 23, 42, 0.34);
+  --pp-glass-fill-frosted: rgba(20, 28, 42, 0.72);
+  --pp-glass-fill-subtle: rgba(255, 255, 255, 0.06);
+  --pp-glass-fill-liquid: rgba(22, 32, 48, 0.56);
+  --pp-glass-border: rgba(255, 255, 255, 0.16);
+  --pp-glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.28), inset 0 -10px 22px -10px rgba(148, 197, 255, 0.16);
+  --pp-glass-shadow: 0 22px 52px -16px rgba(0, 0, 0, 0.58), 0 8px 20px -8px rgba(0, 0, 0, 0.42);
+}
+
+[data-pp-theme='light'] {
+  --pp-canvas: #eef2f7;
+  --pp-surface-1: #ffffff;
+  --pp-surface-2: #f1f5f9;
+  --pp-surface-3: #e2e8f0;
+  --pp-text-primary: #0f172a;
+  --pp-text-secondary: #334155;
+  --pp-text-muted: #64748b;
+  --pp-border-subtle: rgba(15, 23, 42, 0.12);
+  --pp-border-strong: rgba(15, 23, 42, 0.24);
+  --pp-accent: #2563eb;
+  --pp-accent-soft: rgba(37, 99, 235, 0.14);
+  --pp-accent-fg: #ffffff;
+  --pp-focus-ring: #2563eb;
+  --pp-status-success: #059669;
+  --pp-status-warning: #d97706;
+  --pp-status-danger: #dc2626;
+  --pp-status-info: #0284c7;
+
+  --pp-glass-fill-clear: rgba(255, 255, 255, 0.46);
+  --pp-glass-fill-frosted: rgba(255, 255, 255, 0.78);
+  --pp-glass-fill-subtle: rgba(255, 255, 255, 0.52);
+  --pp-glass-fill-liquid: rgba(255, 255, 255, 0.62);
+  --pp-glass-border: rgba(255, 255, 255, 0.68);
+  --pp-glass-specular: inset 0 1px 0 0 rgba(255, 255, 255, 0.85), inset 0 -10px 20px -10px rgba(59, 130, 246, 0.12);
+  --pp-glass-shadow: 0 20px 48px -16px rgba(15, 23, 42, 0.18), 0 6px 18px -6px rgba(15, 23, 42, 0.12);
+}
+
+@supports (color: color(display-p3 1 1 1)) {
+  [data-pp-theme='dark-graphite'] .pp-layer-env {
+    background-image:
+      radial-gradient(60% 45% at 18% 12%, color(display-p3 0.14 0.34 0.72 / 0.24), transparent 70%),
+      radial-gradient(50% 45% at 84% 82%, color(display-p3 0.08 0.56 0.54 / 0.20), transparent 70%);
+  }
+}
+
+/* Structural Z0..Z9 Layers — STRICTLY NO LIQUID GLASS ON LAYERS */
+.pp-layer-env { z-index: var(--layer-env); background-color: var(--pp-canvas); pointer-events: none; }
+.pp-layer-workspace { z-index: var(--layer-workspace); }
+.pp-layer-window { z-index: var(--layer-window); }
+.pp-layer-chrome { z-index: var(--layer-chrome); pointer-events: none; }
+.pp-layer-global-overlay { z-index: var(--layer-global-overlay); }
+.pp-layer-modal { z-index: var(--layer-modal); }
+.pp-layer-critical { z-index: var(--layer-critical); }

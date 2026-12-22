@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T10:26:39.103Z",
-    "git_commit": "f4b40ff",
-    "mode": "full",
-    "duration_ms": 5298,
-    "cache_hits": 0,
-    "reparsed_files": 4382,
+    "generated_at": "2026-12-22T10:41:05.493Z",
+    "git_commit": "1262291",
+    "mode": "incremental",
+    "duration_ms": 799,
+    "cache_hits": 4392,
+    "reparsed_files": 3,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 2191,
+    "confirmed_static_edges": 2216,
     "runtime_dynamic_edges": 9,
     "circular_dependencies": 0,
     "boundary_violations": 0
@@ -53,6 +53,11 @@
       "count": 73
     },
     {
+      "from": "features/shell",
+      "to": "features/shell",
+      "count": 66
+    },
+    {
       "from": "features/orders",
       "to": "features/orders",
       "count": 47
@@ -61,11 +66,6 @@
       "from": "features/islerim",
       "to": "features/islerim",
       "count": 43
-    },
-    {
-      "from": "features/shell",
-      "to": "features/shell",
-      "count": 42
     },
     {
       "from": "core/aisrp",
@@ -115,7 +115,7 @@
     {
       "from": "features/shell",
       "to": "core/state",
-      "count": 21
+      "count": 22
     },
     {
       "from": "core/pdf",
@@ -13548,6 +13548,48 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/features/shell/components/workspace-shell.component.ts",
+      "to": "src/app/core/state/app-store.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/components/workspace-shell.component.ts",
+      "to": "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/components/workspace-shell.component.ts",
+      "to": "src/app/features/shell/logic/workspace-interaction.types.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/components/workspace-shell.component.ts",
+      "to": "src/app/features/shell/services/workspace-platform.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/design-system/liquid-lens-adapter.utils.ts",
+      "to": "src/app/features/shell/logic/shell-governance-guard.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/logic/routing-overlay-focus.utils.ts",
+      "to": "src/app/features/shell/logic/workspace-interaction.types.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/logic/routing-overlay-focus.utils.ts",
+      "to": "src/app/features/shell/logic/z-layer-composition.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
       "from": "src/app/features/shell/logic/shell-catalog.utils.ts",
       "to": "src/app/core/state/app-ui.service.ts",
       "kind": "confirmed_static",
@@ -13668,6 +13710,18 @@
       "is_type_only": true
     },
     {
+      "from": "src/app/features/shell/logic/workspace-persistence.utils.ts",
+      "to": "src/app/features/shell/logic/shell-governance-guard.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/logic/workspace-persistence.utils.ts",
+      "to": "src/app/features/shell/logic/workspace-interaction.types.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
       "from": "src/app/features/shell/logic/workspace-state-machine.utils.ts",
       "to": "src/app/features/shell/logic/workspace-app-catalog.types.ts",
       "kind": "confirmed_static",
@@ -13704,6 +13758,48 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/features/shell/services/workspace-platform.service.ts",
+      "to": "src/app/features/shell/logic/shell-migration-registry.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/services/workspace-platform.service.ts",
+      "to": "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/services/workspace-platform.service.ts",
+      "to": "src/app/features/shell/logic/workspace-context-menu.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/services/workspace-platform.service.ts",
+      "to": "src/app/features/shell/logic/workspace-interaction.types.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/services/workspace-platform.service.ts",
+      "to": "src/app/features/shell/logic/workspace-state-machine.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/services/workspace-platform.service.ts",
+      "to": "src/app/features/shell/logic/routing-overlay-focus.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/services/workspace-platform.service.ts",
+      "to": "src/app/features/shell/design-system/design-tokens.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/features/shell/shell.barrel.ts",
       "to": "src/app/features/shell/components/app-header.component.ts",
       "kind": "confirmed_static",
@@ -13735,6 +13831,12 @@
     },
     {
       "from": "src/app/features/shell/shell.barrel.ts",
+      "to": "src/app/features/shell/components/workspace-shell.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/shell.barrel.ts",
       "to": "src/app/features/shell/modals/custom-confirm-modal.component.ts",
       "kind": "confirmed_static",
       "is_type_only": false
@@ -13742,6 +13844,54 @@
     {
       "from": "src/app/features/shell/shell.barrel.ts",
       "to": "src/app/features/shell/modals/print-preview-modal.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/shell.barrel.ts",
+      "to": "src/app/features/shell/services/workspace-platform.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/architecture-design-system.spec.ts",
+      "to": "src/app/features/shell/logic/z-layer-composition.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/architecture-design-system.spec.ts",
+      "to": "src/app/features/shell/logic/workspace-persistence.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/architecture-design-system.spec.ts",
+      "to": "src/app/features/shell/logic/routing-overlay-focus.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/architecture-design-system.spec.ts",
+      "to": "src/app/features/shell/logic/workspace-state-machine.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/architecture-design-system.spec.ts",
+      "to": "src/app/features/shell/design-system/design-tokens.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/architecture-design-system.spec.ts",
+      "to": "src/app/features/shell/design-system/typography-icons.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/architecture-design-system.spec.ts",
+      "to": "src/app/features/shell/design-system/liquid-lens-adapter.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -14102,7 +14252,7 @@
     },
     {
       "file": "src/app/core/state/app-store.service.ts",
-      "fan_in": 83
+      "fan_in": 84
     },
     {
       "file": "src/app/core/state/app-ui.service.ts",

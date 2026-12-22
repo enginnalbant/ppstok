@@ -2,30 +2,30 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T10:26:39.103Z",
-    "git_commit": "f4b40ff",
-    "mode": "full",
-    "duration_ms": 5298,
-    "cache_hits": 0,
-    "reparsed_files": 4382,
+    "generated_at": "2026-12-22T10:41:05.493Z",
+    "git_commit": "1262291",
+    "mode": "incremental",
+    "duration_ms": 799,
+    "cache_hits": 4392,
+    "reparsed_files": 3,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_directories": 703,
-    "total_files": 4382,
-    "total_docs": 592,
+    "total_directories": 706,
+    "total_files": 4395,
+    "total_docs": 593,
     "by_language": {
-      "markdown": 592,
+      "markdown": 593,
       "yaml": 23,
       "json": 470,
-      "typescript": 824,
+      "typescript": 833,
       "toml": 12,
       "sql": 11,
       "python": 257,
       "javascript": 800,
       "firestore-rules": 1,
-      "css": 190,
-      "html": 1039,
+      "css": 192,
+      "html": 1040,
       "shell": 59,
       "dockerfile": 6,
       "rust": 98
@@ -50,9 +50,9 @@
         "src"
       ],
       "file_count": 21,
-      "subtree_file_count": 4382,
+      "subtree_file_count": 4395,
       "total_lines": 2400,
-      "subtree_lines": 936613,
+      "subtree_lines": 938076,
       "total_bytes": 110837,
       "modules": [
         "ai-governance",
@@ -453,9 +453,9 @@
         "docs/security"
       ],
       "file_count": 1,
-      "subtree_file_count": 56,
+      "subtree_file_count": 57,
       "total_lines": 18,
-      "subtree_lines": 2265,
+      "subtree_lines": 2282,
       "total_bytes": 2711,
       "modules": [
         "docs"
@@ -589,11 +589,11 @@
       "path": "docs/frontend-design",
       "parent": "docs",
       "children": [],
-      "file_count": 6,
-      "subtree_file_count": 6,
-      "total_lines": 497,
-      "subtree_lines": 497,
-      "total_bytes": 33309,
+      "file_count": 7,
+      "subtree_file_count": 7,
+      "total_lines": 514,
+      "subtree_lines": 514,
+      "total_bytes": 36125,
       "modules": [
         "docs/frontend-design"
       ],
@@ -13204,13 +13204,14 @@
       "parent": ".",
       "children": [
         "src/app",
-        "src/assets"
+        "src/assets",
+        "src/styles"
       ],
       "file_count": 5,
-      "subtree_file_count": 874,
-      "total_lines": 173,
-      "subtree_lines": 77765,
-      "total_bytes": 4631,
+      "subtree_file_count": 886,
+      "total_lines": 175,
+      "subtree_lines": 79211,
+      "total_bytes": 4709,
       "modules": [
         "app-entry"
       ],
@@ -13239,10 +13240,10 @@
         "src/app/models"
       ],
       "file_count": 5,
-      "subtree_file_count": 867,
-      "total_lines": 312,
-      "subtree_lines": 77528,
-      "total_bytes": 11117,
+      "subtree_file_count": 877,
+      "total_lines": 315,
+      "subtree_lines": 78777,
+      "total_bytes": 11279,
       "modules": [
         "app-root"
       ],
@@ -14064,9 +14065,9 @@
         "src/app/features/tools"
       ],
       "file_count": 1,
-      "subtree_file_count": 644,
+      "subtree_file_count": 654,
       "total_lines": 22,
-      "subtree_lines": 50234,
+      "subtree_lines": 51480,
       "total_bytes": 708,
       "modules": [
         "features"
@@ -15342,15 +15343,17 @@
       "parent": "src/app/features",
       "children": [
         "src/app/features/shell/components",
+        "src/app/features/shell/design-system",
         "src/app/features/shell/logic",
         "src/app/features/shell/modals",
+        "src/app/features/shell/services",
         "src/app/features/shell/tests"
       ],
       "file_count": 1,
-      "subtree_file_count": 37,
-      "total_lines": 34,
-      "subtree_lines": 3475,
-      "total_bytes": 1092,
+      "subtree_file_count": 47,
+      "total_lines": 39,
+      "subtree_lines": 4721,
+      "total_bytes": 1338,
       "modules": [
         "features/shell"
       ],
@@ -15366,11 +15369,11 @@
       "path": "src/app/features/shell/components",
       "parent": "src/app/features/shell",
       "children": [],
-      "file_count": 18,
-      "subtree_file_count": 18,
-      "total_lines": 1416,
-      "subtree_lines": 1416,
-      "total_bytes": 78521,
+      "file_count": 20,
+      "subtree_file_count": 20,
+      "total_lines": 1684,
+      "subtree_lines": 1684,
+      "total_bytes": 94136,
       "modules": [
         "features/shell"
       ],
@@ -15384,14 +15387,33 @@
       ]
     },
     {
+      "path": "src/app/features/shell/design-system",
+      "parent": "src/app/features/shell",
+      "children": [],
+      "file_count": 3,
+      "subtree_file_count": 3,
+      "total_lines": 279,
+      "subtree_lines": 279,
+      "total_bytes": 13092,
+      "modules": [
+        "features/shell"
+      ],
+      "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "typescript"
+      ]
+    },
+    {
       "path": "src/app/features/shell/logic",
       "parent": "src/app/features/shell",
       "children": [],
-      "file_count": 13,
-      "subtree_file_count": 13,
-      "total_lines": 1393,
-      "subtree_lines": 1393,
-      "total_bytes": 63848,
+      "file_count": 16,
+      "subtree_file_count": 16,
+      "total_lines": 1705,
+      "subtree_lines": 1705,
+      "total_bytes": 77632,
       "modules": [
         "features/shell"
       ],
@@ -15422,14 +15444,33 @@
       ]
     },
     {
+      "path": "src/app/features/shell/services",
+      "parent": "src/app/features/shell",
+      "children": [],
+      "file_count": 1,
+      "subtree_file_count": 1,
+      "total_lines": 203,
+      "subtree_lines": 203,
+      "total_bytes": 7647,
+      "modules": [
+        "features/shell"
+      ],
+      "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "typescript"
+      ]
+    },
+    {
       "path": "src/app/features/shell/tests",
       "parent": "src/app/features/shell",
       "children": [],
-      "file_count": 3,
-      "subtree_file_count": 3,
-      "total_lines": 512,
-      "subtree_lines": 512,
-      "total_bytes": 22269,
+      "file_count": 4,
+      "subtree_file_count": 4,
+      "total_lines": 691,
+      "subtree_lines": 691,
+      "total_bytes": 31171,
       "modules": [
         "features/shell"
       ],
@@ -15573,6 +15614,25 @@
       ],
       "subtree_languages": [
         "json"
+      ]
+    },
+    {
+      "path": "src/styles",
+      "parent": "src",
+      "children": [],
+      "file_count": 2,
+      "subtree_file_count": 2,
+      "total_lines": 195,
+      "subtree_lines": 195,
+      "total_bytes": 6588,
+      "modules": [
+        "app-entry"
+      ],
+      "languages": [
+        "css"
+      ],
+      "subtree_languages": [
+        "css"
       ]
     }
   ],
@@ -15762,6 +15822,12 @@
       "group": "docs/frontend-design",
       "title": "AI Agent Design & Implementation Workflow (PPSTOK Frontend)",
       "lines": 62
+    },
+    {
+      "path": "docs/frontend-design/ARCHITECTURE_AND_DESIGN_SYSTEM.md",
+      "group": "docs/frontend-design",
+      "title": "Architecture & Design System Implementation Summary (`02-architecture` & `03-design-system`)",
+      "lines": 17
     },
     {
       "path": "docs/frontend-design/PRODUCT_EXPERIENCE_AND_CATALOG.md",
@@ -19611,6 +19677,15 @@
       "lang": "markdown",
       "lines": 62,
       "summary": "AI Agent Design & Implementation Workflow (PPSTOK Frontend)"
+    },
+    {
+      "path": "docs/frontend-design/ARCHITECTURE_AND_DESIGN_SYSTEM.md",
+      "dir": "docs/frontend-design",
+      "module": "docs/frontend-design",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 17,
+      "summary": "Architecture & Design System Implementation Summary (`02-architecture` & `03-design-system`)"
     },
     {
       "path": "docs/frontend-design/PRODUCT_EXPERIENCE_AND_CATALOG.md",
@@ -48113,7 +48188,7 @@
       "module": "app-root",
       "layer": "ui-component",
       "lang": "html",
-      "lines": 174
+      "lines": 176
     },
     {
       "path": "src/app/app.ts",
@@ -48121,7 +48196,7 @@
       "module": "app-root",
       "layer": "ui-component",
       "lang": "typescript",
-      "lines": 112
+      "lines": 113
     },
     {
       "path": "src/app/core/AGENTS.md",
@@ -54702,6 +54777,54 @@
       "lines": 157
     },
     {
+      "path": "src/app/features/shell/components/workspace-shell.component.html",
+      "dir": "src/app/features/shell/components",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lang": "html",
+      "lines": 167
+    },
+    {
+      "path": "src/app/features/shell/components/workspace-shell.component.ts",
+      "dir": "src/app/features/shell/components",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lang": "typescript",
+      "lines": 101
+    },
+    {
+      "path": "src/app/features/shell/design-system/design-tokens.utils.ts",
+      "dir": "src/app/features/shell/design-system",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 93
+    },
+    {
+      "path": "src/app/features/shell/design-system/liquid-lens-adapter.utils.ts",
+      "dir": "src/app/features/shell/design-system",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 87
+    },
+    {
+      "path": "src/app/features/shell/design-system/typography-icons.utils.ts",
+      "dir": "src/app/features/shell/design-system",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 99
+    },
+    {
+      "path": "src/app/features/shell/logic/routing-overlay-focus.utils.ts",
+      "dir": "src/app/features/shell/logic",
+      "module": "features/shell",
+      "layer": "business-logic",
+      "lang": "typescript",
+      "lines": 111
+    },
+    {
       "path": "src/app/features/shell/logic/shell-catalog.utils.ts",
       "dir": "src/app/features/shell/logic",
       "module": "features/shell",
@@ -54795,7 +54918,15 @@
       "module": "features/shell",
       "layer": "business-logic",
       "lang": "typescript",
-      "lines": 108
+      "lines": 114
+    },
+    {
+      "path": "src/app/features/shell/logic/workspace-persistence.utils.ts",
+      "dir": "src/app/features/shell/logic",
+      "module": "features/shell",
+      "layer": "business-logic",
+      "lang": "typescript",
+      "lines": 139
     },
     {
       "path": "src/app/features/shell/logic/workspace-state-machine.utils.ts",
@@ -54804,6 +54935,14 @@
       "layer": "business-logic",
       "lang": "typescript",
       "lines": 146
+    },
+    {
+      "path": "src/app/features/shell/logic/z-layer-composition.utils.ts",
+      "dir": "src/app/features/shell/logic",
+      "module": "features/shell",
+      "layer": "business-logic",
+      "lang": "typescript",
+      "lines": 56
     },
     {
       "path": "src/app/features/shell/modals/custom-confirm-modal.component.ts",
@@ -54822,12 +54961,28 @@
       "lines": 86
     },
     {
+      "path": "src/app/features/shell/services/workspace-platform.service.ts",
+      "dir": "src/app/features/shell/services",
+      "module": "features/shell",
+      "layer": "service",
+      "lang": "typescript",
+      "lines": 203
+    },
+    {
       "path": "src/app/features/shell/shell.barrel.ts",
       "dir": "src/app/features/shell",
       "module": "features/shell",
       "layer": "barrel",
       "lang": "typescript",
-      "lines": 34
+      "lines": 39
+    },
+    {
+      "path": "src/app/features/shell/tests/architecture-design-system.spec.ts",
+      "dir": "src/app/features/shell/tests",
+      "module": "features/shell",
+      "layer": "test",
+      "lang": "typescript",
+      "lines": 179
     },
     {
       "path": "src/app/features/shell/tests/shell-governance.spec.ts",
@@ -55083,7 +55238,23 @@
       "module": "app-entry",
       "layer": "config",
       "lang": "css",
-      "lines": 110
+      "lines": 112
+    },
+    {
+      "path": "src/styles/design-tokens.css",
+      "dir": "src/styles",
+      "module": "app-entry",
+      "layer": "config",
+      "lang": "css",
+      "lines": 115
+    },
+    {
+      "path": "src/styles/glass-materials.css",
+      "dir": "src/styles",
+      "module": "app-entry",
+      "layer": "config",
+      "lang": "css",
+      "lines": 80
     },
     {
       "path": "src/sw.js",

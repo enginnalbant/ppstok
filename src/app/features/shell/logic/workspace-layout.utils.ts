@@ -96,7 +96,7 @@ export function switchWorkspaceDesktop(state: WorkspaceShellState, workspaceId: 
 }
 
 export function reclampAllWindowsForViewport(state: WorkspaceShellState, viewport: ViewportSize): WorkspaceShellState {
-  return {
+  let next: WorkspaceShellState = {
     ...state,
     windows: state.windows.map(w => ({
       ...w,
@@ -104,4 +104,10 @@ export function reclampAllWindowsForViewport(state: WorkspaceShellState, viewpor
       restoreBounds: w.restoreBounds ? clampWindowBounds(w.restoreBounds, w.minWidth, w.minHeight, viewport) : null
     }))
   };
+  const activeWs = next.workspaces.find(ws => ws.id === next.activeWorkspaceId);
+  if (activeWs?.splitLayout) {
+    const sl = activeWs.splitLayout;
+    next = applySplitLayout(next, sl.direction, sl.primaryWindowId, sl.secondaryWindowId, sl.ratio, viewport);
+  }
+  return next;
 }

@@ -12,7 +12,7 @@ import { MAL_KABUL_FEATURE_COMPONENTS } from './features/mal-kabul/mal-kabul.bar
 import { PLANNING_MODAL_COMPONENTS } from './features/modals.barrel';
 import { ORDERS_FEATURE_COMPONENTS, OrdersService } from './features/orders/orders.barrel';
 import { PURCHASING_FEATURE_COMPONENTS, RequisitionsService } from './features/purchasing/purchasing.barrel';
-import { SHELL_MODAL_COMPONENTS, SHELL_NAV_COMPONENTS } from './features/shell/shell.barrel';
+import { SHELL_MODAL_COMPONENTS, SHELL_NAV_COMPONENTS, WorkspacePlatformService } from './features/shell/shell.barrel';
 import { TOOLS_FEATURE_COMPONENTS } from './features/tools/tools.barrel';
 import { AI_ASSISTANT_FEATURE_COMPONENTS } from './features/ai-assistant/ai-assistant.barrel';
 import { AISRP_FEATURE_COMPONENTS } from './features/aisrp/aisrp.barrel';
@@ -46,6 +46,7 @@ export class App implements OnInit, OnDestroy {
   readonly auth = inject(AuthService);
   readonly store = inject(AppStoreService);
   readonly ui = inject(AppUiService);
+  readonly workspace = inject(WorkspacePlatformService);
   private readonly orders = inject(OrdersService);
   private readonly bulkImport = inject(BulkImportService);
   private readonly fasonPricing = inject(FasonPricingService);

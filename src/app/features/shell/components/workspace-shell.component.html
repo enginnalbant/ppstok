@@ -1,0 +1,166 @@
+<div
+  class="relative h-screen w-full overflow-hidden select-none"
+  [attr.data-pp-theme]="platform.theme().mode"
+  [attr.data-pp-transparency]="platform.theme().transparency"
+  [attr.data-pp-contrast]="platform.theme().contrast"
+  [attr.data-pp-density]="platform.theme().density"
+  style="color: var(--pp-text-primary); background-color: var(--pp-canvas);"
+  (click)="platform.dismissContextMenu()"
+>
+  <!-- Z0: Structural Environment Layer (NO liquid glass on layer) -->
+  <div class="pp-layer-env fixed inset-0" data-layer="Z0" aria-hidden="true"></div>
+
+  <!-- Z4: Structural Chrome Layer (pointer-events: none; Liquid Glass ONLY on mounted components) -->
+  <div class="pp-layer-chrome fixed top-3 inset-x-3 flex items-center justify-between gap-2" data-layer="Z4">
+    <!-- Liquid Glass Header Component -->
+    <header class="pp-glass-liquid pointer-events-auto flex items-center gap-1.5 px-2.5 py-1.5 rounded-full min-w-0 shrink overflow-hidden">
+      <span class="font-bold text-xs tracking-wide px-1.5 whitespace-nowrap">PPSTOK</span>
+      <div class="hidden md:flex items-center gap-1">
+        @for (ws of platform.shellState().workspaces; track ws.id) {
+          <button type="button" (click)="platform.switchDesktop(ws.id)"
+                  class="px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap transition-colors"
+                  [style.background]="ws.id === platform.shellState().activeWorkspaceId ? 'var(--pp-accent)' : 'transparent'"
+                  [style.color]="ws.id === platform.shellState().activeWorkspaceId ? 'var(--pp-accent-fg)' : 'var(--pp-text-secondary)'">
+            {{ ws.name }}
+          </button>
+        }
+        <button type="button" (click)="platform.createDesktop()" title="Yeni Çalışma Alanı"
+                class="px-2 py-1 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap pp-glass-subtle">+ Masaüstü</button>
+      </div>
+    </header>
+
+    <!-- Liquid Glass Toolbar Controls Component -->
+    <div class="pp-glass-liquid pointer-events-auto flex items-center gap-1.5 px-2 py-1.5 rounded-full shrink-0">
+      <button type="button" (click)="platform.splitTopTwo()" class="hidden md:inline-flex px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap pp-glass-subtle">Böl (50/50)</button>
+      <button type="button" (click)="platform.toggleThemeMode()" class="px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap pp-glass-subtle">
+        {{ platform.theme().mode === 'dark-graphite' ? 'Açık Tema' : 'Koyu Grafit' }}
+      </button>
+      <button type="button" (click)="platform.cycleDensity()" class="hidden lg:inline-flex px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap pp-glass-subtle">
+        Yoğunluk: {{ platform.theme().density }}
+      </button>
+      <button type="button" (click)="platform.toggleReducedTransparency()" class="hidden lg:inline-flex px-2.5 py-1 rounded-full text-xs font-medium cursor-pointer whitespace-nowrap pp-glass-subtle">
+        {{ platform.theme().transparency === 'reduced' ? 'Camı Aç' : 'Opak Mod' }}
+      </button>
+      <button type="button" (click)="platform.setShellMode('legacy')" class="px-2.5 py-1 rounded-full text-xs font-semibold cursor-pointer whitespace-nowrap"
+              style="background: var(--pp-accent-soft); color: var(--pp-text-primary);">Klasik Kabuk</button>
+    </div>
+  </div>
+
+  <!-- Z1 + Z2: Structural Workspace & Window Stage (NO liquid glass on layers) -->
+  <section class="pp-layer-workspace relative w-full h-screen pt-16 pb-20 px-3" data-layer="Z1" (contextmenu)="onStageContextMenu($event)">
+    @if (platform.statusBanner()) {
+      <div class="mb-2 inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs pp-glass-frosted">
+        <span class="material-icons text-sm" aria-hidden="true">info</span>
+        <span>{{ platform.statusBanner() }}</span>
+      </div>
+    }
+
+    @if (platform.isMobileMode()) {
+      <!-- Mobile single-task presentation (no shrunk desktop windows) -->
+      <div class="space-y-3" data-presentation="mobile-full-page">
+        @for (win of platform.visibleWindows().slice(-1); track win.id) {
+          <article class="rounded-2xl overflow-hidden pp-glass-frosted">
+            <header class="px-4 py-3 flex items-center justify-between border-b" style="border-color: var(--pp-border-subtle);">
+              <div class="flex items-center gap-2">
+                <span class="material-icons text-base" aria-hidden="true">{{ appIcon(win.appId) }}</span>
+                <h2 class="text-sm font-semibold">{{ appLabel(win.appId) }}</h2>
+              </div>
+              <button type="button" (click)="platform.close(win.id)" aria-label="Kapat" class="p-1.5 rounded-lg pp-glass-subtle">
+                <span class="material-icons text-sm">close</span>
+              </button>
+            </header>
+            <div class="p-4 pp-glass-solid text-xs space-y-2">
+              <p style="color: var(--pp-text-secondary);">{{ appPrimaryTask(win.appId) }}</p>
+              <div class="grid grid-cols-2 gap-2 pp-tabular">
+                <div class="p-3 rounded-xl pp-glass-subtle"><div class="text-[11px]" style="color: var(--pp-text-muted);">Stok Kartı</div><div class="text-base font-bold">{{ store.stoklar().length }}</div></div>
+                <div class="p-3 rounded-xl pp-glass-subtle"><div class="text-[11px]" style="color: var(--pp-text-muted);">Aktif Sipariş</div><div class="text-base font-bold">{{ store.siparisler().length }}</div></div>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    } @else {
+      <!-- Desktop Z2 Window Stage (NO glass on stage; Liquid Glass on Window Chrome Components) -->
+      <div class="pp-layer-window relative w-full" style="height: calc(100vh - 148px);" data-layer="Z2">
+        @for (win of platform.visibleWindows(); track win.id) {
+          <article
+            class="absolute flex flex-col overflow-hidden rounded-2xl transition-shadow"
+            [style.left.px]="win.bounds.x"
+            [style.top.px]="win.bounds.y"
+            [style.width.px]="win.bounds.width"
+            [style.height.px]="win.bounds.height"
+            [style.z-index]="win.zIndex"
+            [attr.data-window-id]="win.id"
+            [attr.data-window-state]="win.state"
+            (mousedown)="platform.focusWindow(win.id)"
+          >
+            <!-- Liquid Glass Window Titlebar Component (explicit drag handle) -->
+            <header
+              class="pp-glass-liquid flex items-center justify-between gap-2 px-3 py-2 cursor-move shrink-0"
+              data-drag-handle="window-titlebar"
+              (pointerdown)="startDrag($event, win)"
+              (dblclick)="platform.toggleMaximize(win.id)"
+              (contextmenu)="onWindowContextMenu($event, win)"
+            >
+              <div class="flex items-center gap-2 min-w-0">
+                <span class="material-icons text-base" aria-hidden="true">{{ appIcon(win.appId) }}</span>
+                <span class="text-xs font-semibold truncate">{{ appLabel(win.appId) }}</span>
+              </div>
+              <div class="flex items-center gap-1 shrink-0" (pointerdown)="$event.stopPropagation()">
+                <button type="button" (click)="platform.snap(win.id, 'left')" title="Sola Yasla" class="p-1 rounded-md pp-glass-subtle cursor-pointer"><span class="material-icons text-sm">align_horizontal_left</span></button>
+                <button type="button" (click)="platform.snap(win.id, 'right')" title="Sağa Yasla" class="p-1 rounded-md pp-glass-subtle cursor-pointer"><span class="material-icons text-sm">align_horizontal_right</span></button>
+                <button type="button" (click)="platform.minimize(win.id)" title="Küçült" class="p-1 rounded-md pp-glass-subtle cursor-pointer"><span class="material-icons text-sm">minimize</span></button>
+                <button type="button" (click)="platform.toggleMaximize(win.id)" title="Tam Ekran" class="p-1 rounded-md pp-glass-subtle cursor-pointer"><span class="material-icons text-sm">open_in_full</span></button>
+                <button type="button" (click)="platform.close(win.id)" title="Kapat" class="p-1 rounded-md pp-glass-subtle cursor-pointer"><span class="material-icons text-sm">close</span></button>
+              </div>
+            </header>
+
+            <!-- Crisp Opaque Business Content Surface + Liquid Glass KPI Cards inside -->
+            <div class="pp-glass-solid flex-1 p-4 overflow-auto select-text space-y-3">
+              <p class="text-xs" style="color: var(--pp-text-secondary);">{{ appPrimaryTask(win.appId) }}</p>
+              <div class="grid grid-cols-3 gap-2.5 pp-tabular">
+                <div class="p-3 rounded-xl pp-glass-subtle"><div class="text-[11px]" style="color: var(--pp-text-muted);">Stok Kartı</div><div class="text-lg font-bold">{{ store.stoklar().length }}</div></div>
+                <div class="p-3 rounded-xl pp-glass-subtle"><div class="text-[11px]" style="color: var(--pp-text-muted);">Sipariş</div><div class="text-lg font-bold">{{ store.siparisler().length }}</div></div>
+                <div class="p-3 rounded-xl pp-glass-subtle"><div class="text-[11px]" style="color: var(--pp-text-muted);">Cari</div><div class="text-lg font-bold">{{ store.cariler().length }}</div></div>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+
+  <!-- Z4: Floating Liquid Glass Dock Component -->
+  <div class="pp-layer-chrome fixed bottom-3 inset-x-3 flex justify-center" data-layer="Z4">
+    <nav aria-label="Uygulama Dock" class="pp-glass-liquid pointer-events-auto flex items-center gap-1.5 px-3 py-2 rounded-2xl max-w-full overflow-x-auto">
+      @for (item of platform.dockItems(); track item.appId) {
+        <button type="button" (click)="platform.openApp(item.appId)"
+                class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-medium cursor-pointer shrink-0 transition-colors"
+                [style.background]="item.isFocused ? 'var(--pp-accent)' : 'transparent'"
+                [style.color]="item.isFocused ? 'var(--pp-accent-fg)' : 'var(--pp-text-primary)'">
+          <span class="material-icons text-base" aria-hidden="true">{{ item.icon }}</span>
+          <span class="hidden sm:inline">{{ item.label }}</span>
+          @if (item.isOpen) {
+            <span class="w-1.5 h-1.5 rounded-full" [style.background]="item.isMinimized ? 'var(--pp-status-warning)' : 'var(--pp-status-success)'"></span>
+          }
+        </button>
+      }
+    </nav>
+  </div>
+
+  <!-- Z5: Liquid Glass Context Menu Component -->
+  @if (platform.contextMenu(); as menu) {
+    <div class="pp-layer-global-overlay fixed inset-0 pointer-events-none" data-layer="Z5">
+      <div role="menu" class="pp-glass-frosted pointer-events-auto fixed w-56 rounded-xl p-1.5 space-y-0.5"
+           [style.left.px]="menu.x" [style.top.px]="menu.y" (click)="$event.stopPropagation()">
+        @for (act of menu.actions; track act.id) {
+          <button type="button" role="menuitem" [disabled]="!act.enabled" (click)="runContextAction(act)"
+                  class="w-full flex items-center justify-between px-2.5 py-1.5 rounded-lg text-xs text-left cursor-pointer disabled:opacity-45 hover:bg-white/10">
+            <span>{{ act.label }}</span>
+            @if (act.shortcut) { <span class="text-[10px]" style="color: var(--pp-text-muted);">{{ act.shortcut }}</span> }
+          </button>
+        }
+      </div>
+    </div>
+  }
+</div>

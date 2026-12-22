@@ -1,6 +1,6 @@
 # Dependency Catalog
 
-- **Confirmed Static File Edges:** 2191
+- **Confirmed Static File Edges:** 2216
 - **Runtime Dynamic Edges:** 9
 - **Circular Dependencies:** 0
 - **Layer Boundary Violations:** 0
@@ -9,7 +9,7 @@
 | File | Incoming Static Imports |
 |---|---:|
 | `src/app/models/index.ts` | 276 |
-| `src/app/core/state/app-store.service.ts` | 83 |
+| `src/app/core/state/app-store.service.ts` | 84 |
 | `src/app/core/state/app-ui.service.ts` | 62 |
 | `src/app/features/inventory/services/inventory-dashboard.service.ts` | 39 |
 | `src/app/core/database/firestore-helpers.ts` | 23 |

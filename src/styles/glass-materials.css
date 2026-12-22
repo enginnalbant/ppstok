@@ -1,0 +1,79 @@
+/*
+ * PPSTOK Component-Only Liquid Glass Materials (glasscn + liquidGL CSS baseline)
+ * Applied strictly to mounted UI components (never to Z0..Z9 structural layers).
+ */
+
+.pp-glass-clear {
+  background: var(--pp-glass-fill-clear);
+  backdrop-filter: blur(4px) saturate(1.75);
+  -webkit-backdrop-filter: blur(4px) saturate(1.75);
+  border: 1px solid var(--pp-glass-border);
+  box-shadow: var(--pp-glass-shadow);
+}
+
+.pp-glass-frosted {
+  background: var(--pp-glass-fill-frosted);
+  backdrop-filter: blur(16px) saturate(1.6);
+  -webkit-backdrop-filter: blur(16px) saturate(1.6);
+  border: 1px solid var(--pp-glass-border);
+  box-shadow: var(--pp-glass-specular), var(--pp-glass-shadow);
+}
+
+.pp-glass-subtle {
+  background: var(--pp-glass-fill-subtle);
+  backdrop-filter: blur(8px) saturate(1.45);
+  -webkit-backdrop-filter: blur(8px) saturate(1.45);
+  border: 1px solid var(--pp-border-subtle);
+}
+
+.pp-glass-liquid,
+.pp-glass-liquid-refract {
+  background:
+    radial-gradient(120% 85% at 15% 8%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 42%, transparent 72%),
+    radial-gradient(110% 80% at 85% 100%, rgba(56, 189, 248, 0.14) 0%, transparent 62%),
+    var(--pp-glass-fill-liquid);
+  backdrop-filter: blur(14px) saturate(1.85) brightness(1.04);
+  -webkit-backdrop-filter: blur(14px) saturate(1.85) brightness(1.04);
+  border: 1px solid var(--pp-glass-border);
+  box-shadow: var(--pp-glass-specular), var(--pp-glass-shadow);
+}
+
+.pp-glass-solid {
+  background: var(--pp-surface-1);
+  border: 1px solid var(--pp-border-subtle);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+
+.pp-tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-transparency: reduce) {
+  .pp-glass-clear,
+  .pp-glass-frosted,
+  .pp-glass-subtle,
+  .pp-glass-liquid,
+  .pp-glass-liquid-refract {
+    background: var(--pp-surface-1) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-color: var(--pp-border-strong) !important;
+  }
+}
+
+[data-pp-transparency='reduced'] .pp-glass-clear,
+[data-pp-transparency='reduced'] .pp-glass-frosted,
+[data-pp-transparency='reduced'] .pp-glass-subtle,
+[data-pp-transparency='reduced'] .pp-glass-liquid,
+[data-pp-transparency='reduced'] .pp-glass-liquid-refract,
+[data-pp-contrast='high'] .pp-glass-clear,
+[data-pp-contrast='high'] .pp-glass-frosted,
+[data-pp-contrast='high'] .pp-glass-subtle,
+[data-pp-contrast='high'] .pp-glass-liquid,
+[data-pp-contrast='high'] .pp-glass-liquid-refract {
+  background: var(--pp-surface-1) !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border-color: var(--pp-border-strong) !important;
+}
