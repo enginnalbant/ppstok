@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T09:44:10.181Z",
-    "git_commit": "27039e4",
+    "generated_at": "2026-12-22T10:26:39.103Z",
+    "git_commit": "f4b40ff",
     "mode": "full",
-    "duration_ms": 1993,
+    "duration_ms": 5298,
     "cache_hits": 0,
-    "reparsed_files": 4371,
+    "reparsed_files": 4382,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 2167,
+    "confirmed_static_edges": 2191,
     "runtime_dynamic_edges": 9,
     "circular_dependencies": 0,
     "boundary_violations": 0
@@ -63,6 +63,11 @@
       "count": 43
     },
     {
+      "from": "features/shell",
+      "to": "features/shell",
+      "count": 42
+    },
+    {
       "from": "core/aisrp",
       "to": "models",
       "count": 39
@@ -109,8 +114,8 @@
     },
     {
       "from": "features/shell",
-      "to": "features/shell",
-      "count": 23
+      "to": "core/state",
+      "count": 21
     },
     {
       "from": "core/pdf",
@@ -130,11 +135,6 @@
     {
       "from": "features/inventory",
       "to": "core/domain",
-      "count": 19
-    },
-    {
-      "from": "features/shell",
-      "to": "core/state",
       "count": 19
     },
     {
@@ -545,6 +545,11 @@
     {
       "from": "features/shell",
       "to": "features/tools",
+      "count": 3
+    },
+    {
+      "from": "features/shell",
+      "to": "core/domain",
       "count": 3
     },
     {
@@ -13585,6 +13590,108 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/features/shell/logic/workspace-app-catalog.types.ts",
+      "to": "src/app/core/domain/access-control.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/logic/workspace-app-catalog.types.ts",
+      "to": "src/app/core/state/app-ui.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/logic/workspace-app-catalog.types.ts",
+      "to": "src/app/features/shell/logic/shell-governance-guard.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
+      "to": "src/app/core/domain/access-control.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
+      "to": "src/app/core/state/app-ui.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
+      "to": "src/app/features/shell/logic/workspace-app-catalog.types.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/logic/workspace-context-menu.utils.ts",
+      "to": "src/app/features/shell/logic/workspace-app-catalog.types.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/logic/workspace-context-menu.utils.ts",
+      "to": "src/app/features/shell/logic/workspace-interaction.types.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/logic/workspace-experience.utils.ts",
+      "to": "src/app/features/shell/logic/shell-governance-guard.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/logic/workspace-geometry.utils.ts",
+      "to": "src/app/features/shell/logic/workspace-interaction.types.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/logic/workspace-interaction.types.ts",
+      "to": "src/app/features/shell/logic/workspace-app-catalog.types.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/logic/workspace-layout.utils.ts",
+      "to": "src/app/features/shell/logic/workspace-geometry.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/logic/workspace-layout.utils.ts",
+      "to": "src/app/features/shell/logic/workspace-interaction.types.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/logic/workspace-state-machine.utils.ts",
+      "to": "src/app/features/shell/logic/workspace-app-catalog.types.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/logic/workspace-state-machine.utils.ts",
+      "to": "src/app/features/shell/logic/workspace-geometry.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/logic/workspace-state-machine.utils.ts",
+      "to": "src/app/features/shell/logic/workspace-interaction.types.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/logic/workspace-state-machine.utils.ts",
+      "to": "src/app/features/shell/logic/workspace-layout.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/features/shell/modals/custom-confirm-modal.component.ts",
       "to": "src/app/core/state/app-ui.service.ts",
       "kind": "confirmed_static",
@@ -13653,6 +13760,48 @@
     {
       "from": "src/app/features/shell/tests/shell-governance.spec.ts",
       "to": "src/app/features/shell/logic/shell-governance-guard.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/workspace-interaction-model.spec.ts",
+      "to": "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/workspace-interaction-model.spec.ts",
+      "to": "src/app/features/shell/logic/workspace-state-machine.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/workspace-interaction-model.spec.ts",
+      "to": "src/app/features/shell/logic/workspace-geometry.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/workspace-interaction-model.spec.ts",
+      "to": "src/app/features/shell/logic/workspace-context-menu.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/workspace-product-catalog.spec.ts",
+      "to": "src/app/core/domain/access-control.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/tests/workspace-product-catalog.spec.ts",
+      "to": "src/app/features/shell/logic/workspace-experience.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/workspace-product-catalog.spec.ts",
+      "to": "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -13957,7 +14106,7 @@
     },
     {
       "file": "src/app/core/state/app-ui.service.ts",
-      "fan_in": 60
+      "fan_in": 62
     },
     {
       "file": "src/app/features/inventory/services/inventory-dashboard.service.ts",

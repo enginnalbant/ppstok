@@ -2,24 +2,24 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T09:44:10.181Z",
-    "git_commit": "27039e4",
+    "generated_at": "2026-12-22T10:26:39.103Z",
+    "git_commit": "f4b40ff",
     "mode": "full",
-    "duration_ms": 1993,
+    "duration_ms": 5298,
     "cache_hits": 0,
-    "reparsed_files": 4371,
+    "reparsed_files": 4382,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 6600,
-    "total_indexed": 4371,
+    "total_discovered": 6611,
+    "total_indexed": 4382,
     "total_excluded": 1995,
     "total_unindexed": 257,
     "by_language": {
-      "markdown": 591,
+      "markdown": 592,
       "yaml": 23,
       "json": 470,
-      "typescript": 814,
+      "typescript": 824,
       "toml": 12,
       "sql": 11,
       "python": 257,
@@ -832,6 +832,20 @@
       "lines": 62,
       "size_bytes": 5595,
       "hash": "db0b7e2b468f4a04",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/frontend-design/PRODUCT_EXPERIENCE_AND_CATALOG.md",
+      "name": "PRODUCT_EXPERIENCE_AND_CATALOG.md",
+      "directory": "docs/frontend-design",
+      "language": "markdown",
+      "module": "docs/frontend-design",
+      "layer": "documentation",
+      "lines": 36,
+      "size_bytes": 4149,
+      "hash": "f1b48687aabad499",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -66103,6 +66117,230 @@
       "dependencies": []
     },
     {
+      "path": "src/app/features/shell/logic/workspace-app-catalog.types.ts",
+      "name": "workspace-app-catalog.types.ts",
+      "directory": "src/app/features/shell/logic",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "business-logic",
+      "lines": 68,
+      "size_bytes": 2051,
+      "hash": "aec0f0e290bf975b",
+      "exports": [
+        "AppPresentation",
+        "AppInstancePolicy",
+        "AppMemoryPolicy",
+        "AppCategory",
+        "AppWindowSize",
+        "AppPermissionDescriptor",
+        "LoadedAppDescriptor",
+        "AppComponentLoader",
+        "AppDefinition",
+        "AppAccessResolution",
+        "AppCatalogValidationReport"
+      ],
+      "symbol_count": 11,
+      "dependencies": [
+        "src/app/core/domain/access-control.utils.ts",
+        "src/app/core/state/app-ui.service.ts",
+        "src/app/features/shell/logic/shell-governance-guard.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
+      "name": "workspace-app-catalog.utils.ts",
+      "directory": "src/app/features/shell/logic",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "business-logic",
+      "lines": 155,
+      "size_bytes": 12129,
+      "hash": "dd25799673e98630",
+      "exports": [
+        "WORKSPACE_APP_CATALOG",
+        "validateAppCatalog",
+        "resolveAppByDeepLink",
+        "resolveAppPresentation",
+        "resolveAppAccessState",
+        "searchAppCatalog"
+      ],
+      "symbol_count": 7,
+      "dependencies": [
+        "src/app/core/domain/access-control.utils.ts",
+        "src/app/core/state/app-ui.service.ts",
+        "src/app/features/shell/logic/workspace-app-catalog.types.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/logic/workspace-context-menu.utils.ts",
+      "name": "workspace-context-menu.utils.ts",
+      "directory": "src/app/features/shell/logic",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "business-logic",
+      "lines": 76,
+      "size_bytes": 3051,
+      "hash": "5874a5191fc6139c",
+      "exports": [
+        "ContextMenuPermissionHints",
+        "buildContextMenuActions",
+        "computeDockItems"
+      ],
+      "symbol_count": 3,
+      "dependencies": [
+        "src/app/features/shell/logic/workspace-app-catalog.types.ts",
+        "src/app/features/shell/logic/workspace-interaction.types.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/logic/workspace-experience.utils.ts",
+      "name": "workspace-experience.utils.ts",
+      "directory": "src/app/features/shell/logic",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "business-logic",
+      "lines": 135,
+      "size_bytes": 5716,
+      "hash": "21b5fc780f579da6",
+      "exports": [
+        "WorkspaceThemeMode",
+        "WorkspaceAccentMode",
+        "WorkspaceDensity",
+        "PointerClass",
+        "WorkspaceSurfaceRole",
+        "GlassMaterialVariant",
+        "WorkspaceExperienceProfile",
+        "WorkspaceExperienceSession",
+        "DensityFloorSpec",
+        "SurfaceMaterialContract",
+        "OfflineDataClassification",
+        "OfflineClassificationMeta",
+        "DEFAULT_EXPERIENCE_PROFILE",
+        "OFFLINE_DATA_CLASSIFICATIONS",
+        "previewExperiencePatch",
+        "commitExperiencePatch",
+        "undoExperienceChange",
+        "resetExperienceProfile",
+        "validateDensityFloor",
+        "resolveSurfaceMaterialContract"
+      ],
+      "symbol_count": 20,
+      "dependencies": [
+        "src/app/features/shell/logic/shell-governance-guard.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/logic/workspace-geometry.utils.ts",
+      "name": "workspace-geometry.utils.ts",
+      "directory": "src/app/features/shell/logic",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "business-logic",
+      "lines": 100,
+      "size_bytes": 4232,
+      "hash": "2bf5ea70c8394908",
+      "exports": [
+        "isDragHandleAllowed",
+        "normalizeBounds",
+        "clampWindowBounds",
+        "computeSnapBounds",
+        "SplitPaneComputation",
+        "computeSplitPaneBounds"
+      ],
+      "symbol_count": 6,
+      "dependencies": [
+        "src/app/features/shell/logic/workspace-interaction.types.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/logic/workspace-interaction.types.ts",
+      "name": "workspace-interaction.types.ts",
+      "directory": "src/app/features/shell/logic",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "business-logic",
+      "lines": 138,
+      "size_bytes": 3254,
+      "hash": "7f1e37263d9c5af6",
+      "exports": [
+        "WindowLifecycleState",
+        "WorkspaceLifecycleState",
+        "SnapRegion",
+        "SplitDirection",
+        "ViewportSize",
+        "WindowBounds",
+        "NormalizedBounds",
+        "SplitLayoutState",
+        "WorkspaceWindowInstance",
+        "WorkspaceDesktop",
+        "WorkspaceShellState",
+        "WindowOpenResult",
+        "WindowCloseResult",
+        "DragInitiatorKind",
+        "ContextMenuTarget",
+        "ContextMenuAction",
+        "DockItemState"
+      ],
+      "symbol_count": 17,
+      "dependencies": [
+        "src/app/features/shell/logic/workspace-app-catalog.types.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/logic/workspace-layout.utils.ts",
+      "name": "workspace-layout.utils.ts",
+      "directory": "src/app/features/shell/logic",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "business-logic",
+      "lines": 108,
+      "size_bytes": 3727,
+      "hash": "7a5601033872d7de",
+      "exports": [
+        "beginSnapPreview",
+        "cancelWindowInteraction",
+        "commitSnap",
+        "applySplitLayout",
+        "createWorkspaceDesktop",
+        "switchWorkspaceDesktop",
+        "reclampAllWindowsForViewport"
+      ],
+      "symbol_count": 7,
+      "dependencies": [
+        "src/app/features/shell/logic/workspace-geometry.utils.ts",
+        "src/app/features/shell/logic/workspace-interaction.types.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/logic/workspace-state-machine.utils.ts",
+      "name": "workspace-state-machine.utils.ts",
+      "directory": "src/app/features/shell/logic",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "business-logic",
+      "lines": 146,
+      "size_bytes": 6149,
+      "hash": "7f2dd7a0748f1b76",
+      "exports": [
+        "createInitialWorkspaceState",
+        "focusWindow",
+        "openOrFocusAppWindow",
+        "moveOrResizeWindow",
+        "toggleMaximizeWindow",
+        "minimizeWindow",
+        "restoreWindow",
+        "setWindowDirtyOrBusy",
+        "requestCloseWindow"
+      ],
+      "symbol_count": 10,
+      "dependencies": [
+        "src/app/features/shell/logic/workspace-app-catalog.types.ts",
+        "src/app/features/shell/logic/workspace-geometry.utils.ts",
+        "src/app/features/shell/logic/workspace-interaction.types.ts",
+        "src/app/features/shell/logic/workspace-layout.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/features/shell/modals/custom-confirm-modal.component.ts",
       "name": "custom-confirm-modal.component.ts",
       "directory": "src/app/features/shell/modals",
@@ -66180,6 +66418,43 @@
         "src/app/core/state/app-ui.service.ts",
         "src/app/features/shell/logic/shell-migration-registry.utils.ts",
         "src/app/features/shell/logic/shell-governance-guard.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/tests/workspace-interaction-model.spec.ts",
+      "name": "workspace-interaction-model.spec.ts",
+      "directory": "src/app/features/shell/tests",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "test",
+      "lines": 172,
+      "size_bytes": 7947,
+      "hash": "b5443b4346d7eddf",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
+        "src/app/features/shell/logic/workspace-state-machine.utils.ts",
+        "src/app/features/shell/logic/workspace-geometry.utils.ts",
+        "src/app/features/shell/logic/workspace-context-menu.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/tests/workspace-product-catalog.spec.ts",
+      "name": "workspace-product-catalog.spec.ts",
+      "directory": "src/app/features/shell/tests",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "test",
+      "lines": 134,
+      "size_bytes": 5694,
+      "hash": "875eadb8cf80bd6c",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/core/domain/access-control.utils.ts",
+        "src/app/features/shell/logic/workspace-experience.utils.ts",
+        "src/app/features/shell/logic/workspace-app-catalog.utils.ts"
       ]
     },
     {

@@ -1,7 +1,7 @@
 # Test Coverage & Gap Report
 
-- **Confirmed Test Files:** 85
-- **Confirmed Test Cases:** 336
+- **Confirmed Test Files:** 87
+- **Confirmed Test Cases:** 348
 - **Modules with Confirmed Tests:** 26
 - **Modules Without Direct Unit Tests:** 13
 

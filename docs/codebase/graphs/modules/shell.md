@@ -1,7 +1,7 @@
 # Module Graph: `features/shell`
 
 - **Services (0):** none
-- **Logic / Utils (5):** `shell-catalog.utils.ts`, `shell-governance-guard.utils.ts`, `shell-migration-registry.utils.ts`, `shell-nav.utils.ts`, `shell-reference-routing.utils.ts`
+- **Logic / Utils (13):** `shell-catalog.utils.ts`, `shell-governance-guard.utils.ts`, `shell-migration-registry.utils.ts`, `shell-nav.utils.ts`, `shell-reference-routing.utils.ts`, `workspace-app-catalog.types.ts`, `workspace-app-catalog.utils.ts`, `workspace-context-menu.utils.ts`, `workspace-experience.utils.ts`, `workspace-geometry.utils.ts`, `workspace-interaction.types.ts`, `workspace-layout.utils.ts`, `workspace-state-machine.utils.ts`
 - **UI Components & Modals (12):** 12 TypeScript components
 
 ```mermaid
@@ -12,11 +12,20 @@ flowchart LR
     shell_migration_registry_utils_ts["shell-migration-registry.utils.ts"]
     shell_nav_utils_ts["shell-nav.utils.ts"]
     shell_reference_routing_utils_ts["shell-reference-routing.utils.ts"]
+    workspace_app_catalog_types_ts["workspace-app-catalog.types.ts"]
+    workspace_app_catalog_utils_ts["workspace-app-catalog.utils.ts"]
+    workspace_context_menu_utils_ts["workspace-context-menu.utils.ts"]
+    workspace_experience_utils_ts["workspace-experience.utils.ts"]
+    workspace_geometry_utils_ts["workspace-geometry.utils.ts"]
+    workspace_interaction_types_ts["workspace-interaction.types.ts"]
+    workspace_layout_utils_ts["workspace-layout.utils.ts"]
+    workspace_state_machine_utils_ts["workspace-state-machine.utils.ts"]
   end
-  features_shell -->|19| core_state["core/state"]
+  features_shell -->|21| core_state["core/state"]
   features_shell -->|5| features_inventory["features/inventory"]
   features_shell -->|5| features_islerim["features/islerim"]
   features_shell -->|3| features_tools["features/tools"]
+  features_shell -->|3| core_domain["core/domain"]
   features_shell -->|2| core_database["core/database"]
   features_shell -->|2| features_cari["features/cari"]
   features_shell -->|2| features_local_db["features/local-db"]
