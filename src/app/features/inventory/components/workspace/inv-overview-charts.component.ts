@@ -27,7 +27,7 @@ export class InvOverviewChartsComponent {
     return [
       { key: 'out', label: 'Tükendi', dot: '#be123c', count: d.out },
       { key: 'critical', label: 'Kritik', dot: '#fb7185', count: d.critical },
-      { key: 'warning', label: 'Uyarı', dot: '#f59e0b', count: d.warning },
+      { key: 'warning', label: 'Uyarı', dot: 'var(--pp-amber-500)', count: d.warning },
       { key: 'healthy', label: 'Sağlıklı', dot: '#34d399', count: d.healthy },
       { key: 'excess', label: 'Fazla', dot: '#38bdf8', count: d.excess }
     ];
@@ -77,7 +77,7 @@ export class InvOverviewChartsComponent {
           datasets: [{
             label: 'SKU',
             data: [health.out, health.critical, health.warning, health.healthy, health.excess],
-            backgroundColor: ['#be123c', '#fb7185', '#f59e0b', '#34d399', '#38bdf8'],
+            backgroundColor: ['#be123c', '#fb7185', 'var(--pp-amber-500)', '#34d399', '#38bdf8'],
             borderColor: '#ffffff',
             borderWidth: 2
           }]

@@ -71,7 +71,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ metrics().warehouseCount | number }}</span>
-        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="qtySpark()" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="qtySpark()" fill="none" stroke="var(--pp-azure-500)" stroke-width="2" stroke-linecap="round"/></svg>
       </div>
       <div class="text-[11px] text-slate-500">{{ metrics().warningCount }} depo kapasite uyarısı veriyor</div>
     </div>
@@ -99,7 +99,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-emerald-700">%{{ metrics().avgUtilizationPct }}</span>
-        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="utilSpark()" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="utilSpark()" fill="none" stroke="var(--pp-emerald-500)" stroke-width="2" stroke-linecap="round"/></svg>
       </div>
       <div class="text-[11px] text-emerald-700/80">Toplam {{ metrics().totalQty | number }} birim yerleştirildi</div>
     </div>
@@ -113,7 +113,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ metrics().totalValue | number:'1.0-0' }} ₺</span>
-        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="valSpark()" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="valSpark()" fill="none" stroke="var(--pp-amber-500)" stroke-width="2" stroke-linecap="round"/></svg>
       </div>
       <div class="text-[11px] text-slate-500">Tüm aktif depoların toplam stok değeri</div>
     </div>

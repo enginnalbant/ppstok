@@ -84,7 +84,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ dash.kpiOverview().totalAvailableUnits | number }}</span>
-        <svg viewBox="0 0 64 24" class="w-12 h-5 shrink-0" aria-hidden="true"><path [attr.d]="availSpark()" fill="none" stroke="#0ea5e9" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 64 24" class="w-12 h-5 shrink-0" aria-hidden="true"><path [attr.d]="availSpark()" fill="none" stroke="var(--pp-azure-500)" stroke-width="1.8" stroke-linecap="round"/></svg>
       </div>
     </div>
 
@@ -119,7 +119,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-rose-700">{{ dash.kpiOverview().lowStockCount }} / {{ dash.kpiOverview().outOfStockCount }}</span>
-        <svg viewBox="0 0 64 24" class="w-12 h-5 shrink-0" aria-hidden="true"><path [attr.d]="critSpark()" fill="none" stroke="#f43f5e" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 64 24" class="w-12 h-5 shrink-0" aria-hidden="true"><path [attr.d]="critSpark()" fill="none" stroke="var(--pp-rose-500)" stroke-width="1.8" stroke-linecap="round"/></svg>
       </div>
     </div>
 
@@ -130,7 +130,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-emerald-700">+{{ totalIn() | number }}</span>
-        <svg viewBox="0 0 64 24" class="w-12 h-5 shrink-0" aria-hidden="true"><path [attr.d]="inSpark()" fill="none" stroke="#10b981" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 64 24" class="w-12 h-5 shrink-0" aria-hidden="true"><path [attr.d]="inSpark()" fill="none" stroke="var(--pp-emerald-500)" stroke-width="1.8" stroke-linecap="round"/></svg>
       </div>
     </div>
 
@@ -141,7 +141,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-slate-900">-{{ totalOut() | number }}</span>
-        <svg viewBox="0 0 64 24" class="w-12 h-5 shrink-0" aria-hidden="true"><path [attr.d]="outSpark()" fill="none" stroke="#ef4444" stroke-width="1.8" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 64 24" class="w-12 h-5 shrink-0" aria-hidden="true"><path [attr.d]="outSpark()" fill="none" stroke="var(--pp-coral-500)" stroke-width="1.8" stroke-linecap="round"/></svg>
       </div>
     </div>
   </section>

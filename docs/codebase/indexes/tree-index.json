@@ -2,20 +2,20 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T12:13:44.275Z",
-    "git_commit": "dc1b04e",
+    "generated_at": "2026-12-22T12:25:44.282Z",
+    "git_commit": "c125e41",
     "mode": "incremental",
-    "duration_ms": 772,
-    "cache_hits": 4492,
-    "reparsed_files": 8,
+    "duration_ms": 745,
+    "cache_hits": 4469,
+    "reparsed_files": 33,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_directories": 720,
-    "total_files": 4500,
-    "total_docs": 610,
+    "total_directories": 721,
+    "total_files": 4502,
+    "total_docs": 612,
     "by_language": {
-      "markdown": 610,
+      "markdown": 612,
       "yaml": 23,
       "json": 470,
       "typescript": 917,
@@ -50,9 +50,9 @@
         "src"
       ],
       "file_count": 21,
-      "subtree_file_count": 4500,
+      "subtree_file_count": 4502,
       "total_lines": 2411,
-      "subtree_lines": 947308,
+      "subtree_lines": 947365,
       "total_bytes": 111279,
       "modules": [
         "ai-governance",
@@ -454,9 +454,9 @@
         "docs/security"
       ],
       "file_count": 1,
-      "subtree_file_count": 74,
+      "subtree_file_count": 76,
       "total_lines": 18,
-      "subtree_lines": 2950,
+      "subtree_lines": 3007,
       "total_bytes": 2711,
       "modules": [
         "docs"
@@ -614,15 +614,20 @@
         "docs/liquid-glass/01-audit",
         "docs/liquid-glass/02-foundation",
         "docs/liquid-glass/03-glasscn-kit",
-        "docs/liquid-glass/04-liquidgl"
+        "docs/liquid-glass/04-liquidgl",
+        "docs/liquid-glass/05-migration"
       ],
-      "file_count": 0,
-      "subtree_file_count": 12,
-      "total_lines": 0,
-      "subtree_lines": 506,
-      "total_bytes": 0,
-      "modules": [],
-      "languages": [],
+      "file_count": 1,
+      "subtree_file_count": 14,
+      "total_lines": 20,
+      "subtree_lines": 563,
+      "total_bytes": 777,
+      "modules": [
+        "docs/liquid-glass"
+      ],
+      "languages": [
+        "markdown"
+      ],
       "subtree_languages": [
         "markdown"
       ]
@@ -693,6 +698,25 @@
       "total_lines": 53,
       "subtree_lines": 53,
       "total_bytes": 5000,
+      "modules": [
+        "docs/liquid-glass"
+      ],
+      "languages": [
+        "markdown"
+      ],
+      "subtree_languages": [
+        "markdown"
+      ]
+    },
+    {
+      "path": "docs/liquid-glass/05-migration",
+      "parent": "docs/liquid-glass",
+      "children": [],
+      "file_count": 1,
+      "subtree_file_count": 1,
+      "total_lines": 37,
+      "subtree_lines": 37,
+      "total_bytes": 2827,
       "modules": [
         "docs/liquid-glass"
       ],
@@ -14338,7 +14362,7 @@
       "subtree_file_count": 36,
       "total_lines": 1989,
       "subtree_lines": 1989,
-      "total_bytes": 117371,
+      "total_bytes": 117590,
       "modules": [
         "features/cari"
       ],
@@ -14444,7 +14468,7 @@
       "subtree_file_count": 12,
       "total_lines": 794,
       "subtree_lines": 794,
-      "total_bytes": 37518,
+      "total_bytes": 37566,
       "modules": [
         "features/dashboard"
       ],
@@ -14680,7 +14704,7 @@
       "subtree_file_count": 94,
       "total_lines": 2018,
       "subtree_lines": 7722,
-      "total_bytes": 111793,
+      "total_bytes": 111831,
       "modules": [
         "features/inventory"
       ],
@@ -14701,7 +14725,7 @@
       "subtree_file_count": 70,
       "total_lines": 5704,
       "subtree_lines": 5704,
-      "total_bytes": 311184,
+      "total_bytes": 311617,
       "modules": [
         "features/inventory"
       ],
@@ -14722,7 +14746,7 @@
       "subtree_file_count": 31,
       "total_lines": 3860,
       "subtree_lines": 3860,
-      "total_bytes": 158595,
+      "total_bytes": 158686,
       "modules": [
         "features/inventory"
       ],
@@ -14779,7 +14803,7 @@
       "subtree_file_count": 37,
       "total_lines": 2447,
       "subtree_lines": 2447,
-      "total_bytes": 130794,
+      "total_bytes": 130814,
       "modules": [
         "features/inventory"
       ],
@@ -14968,7 +14992,7 @@
       "subtree_file_count": 10,
       "total_lines": 501,
       "subtree_lines": 501,
-      "total_bytes": 28643,
+      "total_bytes": 28657,
       "modules": [
         "features/local-db"
       ],
@@ -15254,7 +15278,7 @@
       "subtree_file_count": 10,
       "total_lines": 353,
       "subtree_lines": 353,
-      "total_bytes": 20940,
+      "total_bytes": 21002,
       "modules": [
         "features/planning"
       ],
@@ -15497,7 +15521,7 @@
       "subtree_file_count": 23,
       "total_lines": 2003,
       "subtree_lines": 2003,
-      "total_bytes": 111539,
+      "total_bytes": 111577,
       "modules": [
         "features/shell"
       ],
@@ -16228,6 +16252,18 @@
       "group": "docs/liquid-glass",
       "title": "Faz 4 — LiquidGL Entegrasyonu: Tasarım, Eşleme ve Benchmark Durumu",
       "lines": 53
+    },
+    {
+      "path": "docs/liquid-glass/05-migration/PHASE5_MIGRATION_PLAN.md",
+      "group": "docs/liquid-glass",
+      "title": "Faz 5.1 — Migrasyon Planı (ONAY BEKLİYOR)",
+      "lines": 37
+    },
+    {
+      "path": "docs/liquid-glass/migration-status.md",
+      "group": "docs/liquid-glass",
+      "title": "Migrasyon Durumu",
+      "lines": 20
     },
     {
       "path": "docs/operations/BACKUP_DR_RTO_RPO_MATRIX.md",
@@ -20264,6 +20300,24 @@
       "lang": "markdown",
       "lines": 53,
       "summary": "Faz 4 — LiquidGL Entegrasyonu: Tasarım, Eşleme ve Benchmark Durumu"
+    },
+    {
+      "path": "docs/liquid-glass/05-migration/PHASE5_MIGRATION_PLAN.md",
+      "dir": "docs/liquid-glass/05-migration",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 37,
+      "summary": "Faz 5.1 — Migrasyon Planı (ONAY BEKLİYOR)"
+    },
+    {
+      "path": "docs/liquid-glass/migration-status.md",
+      "dir": "docs/liquid-glass",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 20,
+      "summary": "Migrasyon Durumu"
     },
     {
       "path": "docs/operations/BACKUP_DR_RTO_RPO_MATRIX.md",

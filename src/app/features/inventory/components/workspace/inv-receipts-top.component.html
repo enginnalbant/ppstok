@@ -75,7 +75,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ summary().totalReceipts | number }}</span>
-        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="totalSpark()" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="totalSpark()" fill="none" stroke="var(--pp-azure-500)" stroke-width="2" stroke-linecap="round"/></svg>
       </div>
       <div class="text-[11px] text-slate-500">Toplam {{ summary().totalItems | number }} ürün kalemi işlendi</div>
     </div>
@@ -89,7 +89,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-emerald-700">+{{ summary().inboundQty | number }}</span>
-        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="inSpark()" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="inSpark()" fill="none" stroke="var(--pp-emerald-500)" stroke-width="2" stroke-linecap="round"/></svg>
       </div>
       <div class="text-[11px] text-emerald-700/80">Mal kabul ve iade fişleri toplamı</div>
     </div>
@@ -103,7 +103,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-rose-700">{{ summary().outboundQty > 0 ? '-' : '' }}{{ summary().outboundQty | number }}</span>
-        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="outSpark()" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="outSpark()" fill="none" stroke="var(--pp-rose-500)" stroke-width="2" stroke-linecap="round"/></svg>
       </div>
       <div class="text-[11px] text-rose-700/80">Üretim sarfı, çıkış ve fire fişleri</div>
     </div>

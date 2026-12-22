@@ -18,7 +18,7 @@
     <div class="flex items-end justify-between gap-2">
       <span class="text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap">{{ dashboard.dashboardStats().activeTotalTry | number:'1.0-0' }} ₺</span>
       <svg viewBox="0 0 84 28" class="w-16 h-6 shrink-0" aria-hidden="true">
-        <path [attr.d]="spendSparkline()" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+        <path [attr.d]="spendSparkline()" fill="none" stroke="var(--pp-emerald-500)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
       </svg>
     </div>
     <p class="text-[11px] text-slate-500 truncate">
@@ -42,7 +42,7 @@
         <span class="text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap">%{{ dashboard.dashboardStats().fulfillmentRatio }}</span>
       }
       <svg viewBox="0 0 84 28" class="w-16 h-6 shrink-0" aria-hidden="true">
-        <path [attr.d]="fulfillmentSparkline()" fill="none" stroke="#14b8a6" stroke-width="2" stroke-linecap="round" />
+        <path [attr.d]="fulfillmentSparkline()" fill="none" stroke="var(--pp-teal-500)" stroke-width="2" stroke-linecap="round" />
       </svg>
     </div>
     <p class="text-[11px] text-slate-500 truncate">{{ (dashboard.dashboardStats().activeOrdersCount === 0 && dashboard.dashboardStats().completedTotalTry === 0) ? 'Henüz teslimat verisi bulunmuyor' : 'Zamanında ve eksiksiz mal kabul oranı' }}</p>
@@ -67,7 +67,7 @@
     <div class="flex items-end justify-between gap-2">
       <span class="text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap">{{ store.kritikStoklarList().length }} Kritik</span>
       <svg viewBox="0 0 84 28" class="w-16 h-6 shrink-0" aria-hidden="true">
-        <path [attr.d]="inventorySparkline()" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round" />
+        <path [attr.d]="inventorySparkline()" fill="none" stroke="var(--pp-rose-500)" stroke-width="2" stroke-linecap="round" />
       </svg>
     </div>
     <p class="text-[11px] text-slate-500 truncate">{{ invDash.purchaseRequirements().length }} Acil Sipariş Önerisi</p>
@@ -85,7 +85,7 @@
     <div class="flex items-end justify-between gap-2">
       <span class="text-xl font-bold tracking-tight text-slate-900 whitespace-nowrap">{{ dashboard.acikTaleplerList().length + dashboard.onayBekleyenSiparislerList().length }} İşlem</span>
       <svg viewBox="0 0 84 28" class="w-16 h-6 shrink-0" aria-hidden="true">
-        <path [attr.d]="urgentSparkline()" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round" />
+        <path [attr.d]="urgentSparkline()" fill="none" stroke="var(--pp-amber-500)" stroke-width="2" stroke-linecap="round" />
       </svg>
     </div>
     <p class="text-[11px] text-slate-500 truncate">{{ dashboard.acikTaleplerList().length }} Bekleyen Talep · {{ dashboard.onayBekleyenSiparislerList().length }} Onay</p>

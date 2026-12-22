@@ -10,7 +10,7 @@
     </div>
     <div class="flex items-end justify-between gap-2">
       <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ Math.abs(summary.netBalance) | currency:'TRY':'symbol-narrow':'1.0-0' }}</span>
-      <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="netSpark()" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="netSpark()" fill="none" stroke="var(--pp-emerald-500)" stroke-width="2" stroke-linecap="round"/></svg>
     </div>
     <div class="text-[11px] font-medium" [class.text-rose-700]="summary.netBalance > 0" [class.text-emerald-700]="summary.netBalance <= 0">
       {{ summary.netBalance > 0 ? 'Net Alacaklı (Ödeme Yükümlülüğü)' : 'Net Borçlu (Alacağımız Mevcut)' }}
@@ -26,7 +26,7 @@
     </div>
     <div class="flex items-end justify-between gap-2">
       <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ summary.totalCredit | currency:'TRY':'symbol-narrow':'1.0-0' }}</span>
-      <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="creditSpark()" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="creditSpark()" fill="none" stroke="var(--pp-azure-500)" stroke-width="2" stroke-linecap="round"/></svg>
     </div>
     <div class="text-[11px] text-slate-500 font-mono tabular-nums">Ödenen / Borç: {{ summary.totalDebit | currency:'TRY':'symbol-narrow':'1.0-0' }}</div>
   </div>
@@ -40,7 +40,7 @@
     </div>
     <div class="flex items-end justify-between gap-2">
       <span class="text-xl font-bold font-mono tabular-nums text-amber-800">{{ summary.upcomingCount }} İşlem</span>
-      <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="debitSpark()" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="debitSpark()" fill="none" stroke="var(--pp-amber-500)" stroke-width="2" stroke-linecap="round"/></svg>
     </div>
     <div class="text-[11px] text-amber-800/80 font-mono tabular-nums">Toplam: {{ summary.upcomingTotal | currency:'TRY':'symbol-narrow':'1.0-0' }}</div>
   </div>
@@ -58,7 +58,7 @@
     </div>
     <div class="flex items-end justify-between gap-2">
       <span class="text-xl font-bold font-mono tabular-nums" [class.text-rose-700]="summary.overdueCount > 0" [class.text-slate-950]="summary.overdueCount === 0">{{ summary.overdueCount }} İşlem</span>
-      <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="countSpark()" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round"/></svg>
+      <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="countSpark()" fill="none" stroke="var(--pp-rose-500)" stroke-width="2" stroke-linecap="round"/></svg>
     </div>
     <div class="text-[11px] font-mono tabular-nums" [class.text-rose-700/80]="summary.overdueCount > 0" [class.text-slate-500]="summary.overdueCount === 0">
       {{ summary.overdueCount > 0 ? ('Geciken: ' + (summary.overdueTotal | currency:'TRY':'symbol-narrow':'1.0-0')) : 'Gecikmiş vade bulunmuyor' }}

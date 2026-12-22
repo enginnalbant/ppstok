@@ -125,7 +125,7 @@ const OVERLAY_Z_INDEX: Readonly<Record<WorkspaceOverlayLayer, number>> = {
       }
 
       .pp-overlay-close:focus-visible {
-        outline: 2px solid #2563eb;
+        outline: 2px solid var(--pp-sapphire-500);
         outline-offset: 2px;
       }
 

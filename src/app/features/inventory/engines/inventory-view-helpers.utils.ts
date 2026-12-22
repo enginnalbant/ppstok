@@ -108,7 +108,7 @@ export function buildCategoryValueChartDataset(
       {
         label: hasValue ? 'Envanter Değeri (₺)' : 'Kategori SKU Adedi',
         data: top.map(c => (hasValue ? Math.round(c.totalValue) : c.skuCount)),
-        backgroundColor: hasValue ? '#18181b' : '#2563eb',
+        backgroundColor: hasValue ? '#18181b' : 'var(--pp-sapphire-500)',
         borderRadius: 4
       }
     ]

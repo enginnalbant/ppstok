@@ -69,7 +69,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ store.cariler().length | number }}</span>
-        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="countSpark()" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="countSpark()" fill="none" stroke="var(--pp-azure-500)" stroke-width="2" stroke-linecap="round"/></svg>
       </div>
       <div class="text-[11px] text-slate-500">{{ completeInfoCount() }} kartta VKN ve telefon eksiksiz</div>
     </div>
@@ -83,7 +83,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-rose-700">{{ cari.totalCariBalance() | currency:'TRY':'symbol-narrow':'1.0-0' }}</span>
-        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="balSpark()" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="balSpark()" fill="none" stroke="var(--pp-rose-500)" stroke-width="2" stroke-linecap="round"/></svg>
       </div>
       <div class="text-[11px] text-rose-700/80">{{ activeBalanceCount() }} tedarikçide aktif bakiye mevcut</div>
     </div>
@@ -97,7 +97,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-amber-800">{{ cari.totalCariOverdue() | currency:'TRY':'symbol-narrow':'1.0-0' }}</span>
-        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="overSpark()" fill="none" stroke="#f59e0b" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="overSpark()" fill="none" stroke="var(--pp-amber-500)" stroke-width="2" stroke-linecap="round"/></svg>
       </div>
       <div class="text-[11px] text-amber-800/80">Ortalama ödeme vadesi: {{ cari.avgCariVade() }} gün</div>
     </div>
@@ -111,7 +111,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-emerald-700">{{ totalOpenOrders() | number }}</span>
-        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="openSpark()" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="openSpark()" fill="none" stroke="var(--pp-emerald-500)" stroke-width="2" stroke-linecap="round"/></svg>
       </div>
       <div class="text-[11px] text-emerald-700/80">Teslimatı devam eden tedarikçi siparişleri</div>
     </div>

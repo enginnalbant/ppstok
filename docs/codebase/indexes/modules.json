@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T12:13:44.275Z",
-    "git_commit": "dc1b04e",
+    "generated_at": "2026-12-22T12:25:44.282Z",
+    "git_commit": "c125e41",
     "mode": "incremental",
-    "duration_ms": 772,
-    "cache_hits": 4492,
-    "reparsed_files": 8,
+    "duration_ms": 745,
+    "cache_hits": 4469,
+    "reparsed_files": 33,
     "analysis_status": "complete"
   },
   "modules": [
@@ -779,7 +779,7 @@
     },
     {
       "name": "docs/liquid-glass",
-      "file_count": 12,
+      "file_count": 14,
       "files": [
         "docs/liquid-glass/01-audit/01-environment-and-submodules.md",
         "docs/liquid-glass/01-audit/02-glasscn-deep-audit.md",
@@ -792,7 +792,9 @@
         "docs/liquid-glass/02-foundation/DESIGN_FOUNDATION_AND_CONTRAST_REPORT.md",
         "docs/liquid-glass/03-glasscn-kit/GLASSCN_ANGULAR_KIT_REPORT.md",
         "docs/liquid-glass/03-glasscn-kit/PHASE3_ARCHITECTURE_AND_API_CONTRACT.md",
-        "docs/liquid-glass/04-liquidgl/PHASE4_INTEGRATION_DESIGN.md"
+        "docs/liquid-glass/04-liquidgl/PHASE4_INTEGRATION_DESIGN.md",
+        "docs/liquid-glass/05-migration/PHASE5_MIGRATION_PLAN.md",
+        "docs/liquid-glass/migration-status.md"
       ],
       "services": [],
       "components": [],

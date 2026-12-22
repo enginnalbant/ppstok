@@ -44,7 +44,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ stats.totalCount | number }}</span>
-        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="ordSpark()" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="ordSpark()" fill="none" stroke="var(--pp-azure-500)" stroke-width="2" stroke-linecap="round"/></svg>
       </div>
       <div class="text-[11px] text-slate-500">Bağımlılık yoğunlaşma oranı: %{{ stats.dependencyRatio }}</div>
     </div>
@@ -62,7 +62,7 @@
         } @else {
           <span class="text-xl font-bold font-mono tabular-nums text-emerald-700">%{{ stats.avgOtif }}</span>
         }
-        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="otifSpark()" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="otifSpark()" fill="none" stroke="var(--pp-emerald-500)" stroke-width="2" stroke-linecap="round"/></svg>
       </div>
       <div class="text-[11px]" [class.text-slate-500]="stats.totalCount === 0" [class.text-emerald-700]="stats.totalCount > 0 && stats.avgOtif >= 85" [class.text-amber-700]="stats.totalCount > 0 && stats.avgOtif < 85 && stats.avgOtif >= 70" [class.text-rose-700]="stats.totalCount > 0 && stats.avgOtif < 70">
         {{ stats.totalCount === 0 ? 'Henüz cari performans verisi yok' : (stats.avgOtif >= 85 ? 'Mükemmel teslimat performansı' : stats.avgOtif >= 70 ? 'Orta derece teslimat uyumu' : 'Kritik teslimat performansı') }}
@@ -78,7 +78,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-rose-700">{{ stats.avgDelay }} Gün</span>
-        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="delaySpark()" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="delaySpark()" fill="none" stroke="var(--pp-rose-500)" stroke-width="2" stroke-linecap="round"/></svg>
       </div>
       <div class="text-[11px] text-rose-700/80">Sipariş vadesi sonrası ortalama sapma</div>
     </div>

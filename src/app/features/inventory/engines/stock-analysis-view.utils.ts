@@ -72,7 +72,7 @@ export function computeAbcXyzSummary(summaries: PartStockSummary[]) {
   const dots = summaries.slice(0, 10).map((s, idx) => ({
     x: s.health === 'out' ? 22 + (idx % 3) * 14 : s.health === 'critical' ? 42 + (idx % 3) * 12 : 64 + (idx % 4) * 8,
     y: s.safetyStock > 0 ? Math.min(78, Math.max(16, 78 - Math.round((s.available / Math.max(1, s.safetyStock)) * 35) - (idx % 3) * 6)) : 48,
-    color: s.health === 'out' || s.health === 'critical' ? '#8b5cf6' : s.health === 'warning' ? '#f59e0b' : '#10b981'
+    color: s.health === 'out' || s.health === 'critical' ? 'var(--pp-violet-500)' : s.health === 'warning' ? 'var(--pp-amber-500)' : 'var(--pp-emerald-500)'
   }));
   return { axPct, byPct, czPct, efficiencyPct, dots };
 }
@@ -94,10 +94,10 @@ export function buildMultiScenarioChartData(
     { type: 'line', label: 'Tahmin (Base)', data: baseForecast, borderColor: '#3b82f6', borderDash: [5, 5], borderWidth: 2, tension: 0.35, pointRadius: 3 }
   ];
   if (opts.showOptimistic) {
-    datasets.push({ type: 'line', label: 'İyimser (+20%)', data: optimistic, borderColor: '#10b981', borderWidth: 2, tension: 0.35, pointRadius: 3 });
+    datasets.push({ type: 'line', label: 'İyimser (+20%)', data: optimistic, borderColor: 'var(--pp-emerald-500)', borderWidth: 2, tension: 0.35, pointRadius: 3 });
   }
   if (opts.showPessimistic) {
-    datasets.push({ type: 'line', label: 'Kötümser (-15%)', data: pessimistic, borderColor: '#f43f5e', borderWidth: 2, tension: 0.35, pointRadius: 3 });
+    datasets.push({ type: 'line', label: 'Kötümser (-15%)', data: pessimistic, borderColor: 'var(--pp-rose-500)', borderWidth: 2, tension: 0.35, pointRadius: 3 });
   }
   if (opts.showSeasonality) {
     datasets.push({ type: 'line', label: 'Sezonsallık Dalgası', data: seasonality, borderColor: '#fb7185', backgroundColor: 'rgba(251, 113, 133, 0.12)', fill: true, borderWidth: 2, tension: 0.45, pointRadius: 2 });

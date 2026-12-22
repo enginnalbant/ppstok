@@ -10,5 +10,5 @@ import { PlanningWorkspaceService } from '../../islerim/services/planning-worksp
 })
 export class NotebookModalComponent {
   readonly planning = inject(PlanningWorkspaceService);
-  readonly colors = ['#3b82f6', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6', '#ec4899', '#14b8a6', '#64748b'];
+  readonly colors = ['#3b82f6', 'var(--pp-emerald-500)', 'var(--pp-amber-500)', 'var(--pp-coral-500)', 'var(--pp-violet-500)', '#ec4899', 'var(--pp-teal-500)', '#64748b'];
 }

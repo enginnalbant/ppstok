@@ -25,10 +25,12 @@
 | `docs/architecture` | 3 |
 | `docs/domain` | 2 |
 | `docs/frontend-design` | 12 |
+| `docs/liquid-glass` | 1 |
 | `docs/liquid-glass/01-audit` | 8 |
 | `docs/liquid-glass/02-foundation` | 1 |
 | `docs/liquid-glass/03-glasscn-kit` | 2 |
 | `docs/liquid-glass/04-liquidgl` | 1 |
+| `docs/liquid-glass/05-migration` | 1 |
 | `docs/operations` | 2 |
 | `docs/product-intelligence` | 10 |
 | `docs/reports` | 7 |

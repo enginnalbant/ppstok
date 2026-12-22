@@ -10,7 +10,7 @@
     <div class="flex items-center justify-between gap-2">
       <div class="text-xl font-bold font-mono tabular-nums text-slate-950 whitespace-nowrap">{{ formattedValue() }}</div>
       <svg viewBox="0 0 84 30" class="w-16 h-6 shrink-0" fill="none" aria-hidden="true">
-        <path [attr.d]="valueSpark()" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+        <path [attr.d]="valueSpark()" stroke="var(--pp-emerald-500)" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </div>
     <div class="text-[11px] text-slate-500 font-mono tabular-nums truncate">
@@ -48,7 +48,7 @@
         {{ dash.kpiOverview().criticalCount }} Ürün
       </div>
       <svg viewBox="0 0 84 30" class="w-16 h-6 shrink-0" fill="none" aria-hidden="true">
-        <path [attr.d]="criticalSpark()" stroke="#f43f5e" stroke-width="2" stroke-linecap="round"/>
+        <path [attr.d]="criticalSpark()" stroke="var(--pp-rose-500)" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </div>
     <div class="flex items-center gap-1.5 text-[11px] text-slate-500 truncate">

@@ -31,7 +31,7 @@
 | `docs/architecture` | 3 | 0 | 0 | 0 | 0 |
 | `docs/domain` | 2 | 0 | 0 | 0 | 0 |
 | `docs/frontend-design` | 12 | 0 | 0 | 0 | 0 |
-| `docs/liquid-glass` | 12 | 0 | 0 | 0 | 0 |
+| `docs/liquid-glass` | 14 | 0 | 0 | 0 | 0 |
 | `docs/operations` | 2 | 0 | 0 | 0 | 0 |
 | `docs/product-intelligence` | 10 | 0 | 0 | 0 | 0 |
 | `docs/reports` | 7 | 0 | 0 | 0 | 0 |

@@ -75,7 +75,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-slate-950">{{ slipCount() | number }}</span>
-        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="moveSpark()" fill="none" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="moveSpark()" fill="none" stroke="var(--pp-azure-500)" stroke-width="2" stroke-linecap="round"/></svg>
       </div>
       <div class="text-[11px] text-slate-500">Denetim defteri: {{ ledgerCount() | number }} atomik kayıt</div>
     </div>
@@ -89,7 +89,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-emerald-700">+{{ inQty() | number }}</span>
-        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="inSpark()" fill="none" stroke="#10b981" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="inSpark()" fill="none" stroke="var(--pp-emerald-500)" stroke-width="2" stroke-linecap="round"/></svg>
       </div>
       <div class="text-[11px] text-emerald-700/80">Mal kabul ve stok giriş fişleri</div>
     </div>
@@ -103,7 +103,7 @@
       </div>
       <div class="flex items-end justify-between gap-2">
         <span class="text-xl font-bold font-mono tabular-nums text-rose-700">-{{ outQty() | number }}</span>
-        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="outSpark()" fill="none" stroke="#f43f5e" stroke-width="2" stroke-linecap="round"/></svg>
+        <svg viewBox="0 0 68 24" class="w-16 h-6 shrink-0" aria-hidden="true"><path [attr.d]="outSpark()" fill="none" stroke="var(--pp-rose-500)" stroke-width="2" stroke-linecap="round"/></svg>
       </div>
       <div class="text-[11px] text-rose-700/80">Üretim sarfı, çıkış ve fire kayıtları</div>
     </div>

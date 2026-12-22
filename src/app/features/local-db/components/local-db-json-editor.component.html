@@ -27,7 +27,7 @@
       <div class="flex gap-2">
         @if (localDb.localDbEditingRecordId() === 'new') {
           <button (click)="localDb.saveNewDbRecord()"
-                  class="flex-1 py-2.5 bg-[#10B981] hover:bg-[#0D9668] text-white text-xs font-bold rounded-xl cursor-pointer shadow-sm shadow-emerald-500/10 transition-colors">
+                  class="flex-1 py-2.5 bg-[var(--pp-emerald-500)] hover:bg-[#0D9668] text-white text-xs font-bold rounded-xl cursor-pointer shadow-sm shadow-emerald-500/10 transition-colors">
             Sisteme Ekle (Insert)
           </button>
         } @else {

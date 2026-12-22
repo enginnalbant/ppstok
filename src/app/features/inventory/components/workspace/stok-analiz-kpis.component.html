@@ -10,7 +10,7 @@
     <div class="flex items-center justify-between gap-2">
       <div class="text-xl font-bold font-mono tabular-nums text-slate-950 whitespace-nowrap">%{{ inv.fulfillmentRatio() }}</div>
       <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
-        <path [attr.d]="forecastSpark()" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+        <path [attr.d]="forecastSpark()" stroke="var(--pp-emerald-500)" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </div>
     <div class="text-[11px] text-slate-500 truncate">Stok Sağlığı %{{ healthPct() }} · Baz & Sezon</div>
@@ -31,7 +31,7 @@
         {{ dash.criticalSummaries().length }} Ürün
       </div>
       <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
-        <path [attr.d]="riskSpark()" stroke="#f43f5e" stroke-width="2" stroke-linecap="round"/>
+        <path [attr.d]="riskSpark()" stroke="var(--pp-rose-500)" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </div>
     <div class="text-[11px] text-slate-500 truncate">Emniyet stoğu altı & gecikme riski</div>
@@ -48,7 +48,7 @@
     <div class="flex items-center justify-between gap-2">
       <div class="text-xl font-bold font-mono tabular-nums text-slate-950 whitespace-nowrap">{{ savingsLabel() }}</div>
       <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
-        <path [attr.d]="savingsSpark()" stroke="#14b8a6" stroke-width="2" stroke-linecap="round"/>
+        <path [attr.d]="savingsSpark()" stroke="var(--pp-teal-500)" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </div>
     <div class="text-[11px] text-slate-500 truncate">Teklif & fazla stok tasarrufu</div>
@@ -66,7 +66,7 @@
     <div class="flex items-center justify-between gap-2">
       <div class="text-xl font-bold font-mono tabular-nums text-slate-950 whitespace-nowrap">{{ dash.purchaseRequirements().length }} Kalem</div>
       <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
-        <path [attr.d]="ropSpark()" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"/>
+        <path [attr.d]="ropSpark()" stroke="var(--pp-violet-500)" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </div>
     <div class="text-[11px] text-slate-500 truncate">Acil tedarik gereksinimi · Planla →</div>
@@ -83,7 +83,7 @@
     <div class="flex items-center justify-between gap-2">
       <div class="text-xl font-bold font-mono tabular-nums text-slate-950 whitespace-nowrap">{{ turnoverLabel() }}</div>
       <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
-        <path [attr.d]="turnoverSpark()" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/>
+        <path [attr.d]="turnoverSpark()" stroke="var(--pp-azure-500)" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </div>
     <div class="text-[11px] text-slate-500 font-mono truncate">{{ dash.kpiOverview().totalSkus }} aktif SKU · Yıllıklandırılmış</div>

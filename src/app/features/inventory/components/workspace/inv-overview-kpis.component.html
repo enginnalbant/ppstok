@@ -11,7 +11,7 @@
     <div class="flex items-center justify-between gap-2">
       <div class="text-xl font-bold font-mono tabular-nums text-slate-950 whitespace-nowrap">{{ formattedValue() }}</div>
       <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
-        <path [attr.d]="valueSpark()" stroke="#10b981" stroke-width="2" stroke-linecap="round"/>
+        <path [attr.d]="valueSpark()" stroke="var(--pp-emerald-500)" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </div>
     <div class="text-[11px] text-slate-500 font-mono tabular-nums truncate">
@@ -33,7 +33,7 @@
         {{ dash.kpiOverview().criticalCount }}
       </div>
       <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
-        <path [attr.d]="criticalSpark()" stroke="#f43f5e" stroke-width="2" stroke-linecap="round"/>
+        <path [attr.d]="criticalSpark()" stroke="var(--pp-rose-500)" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </div>
     <div>
@@ -57,7 +57,7 @@
     <div class="flex items-center justify-between gap-2">
       <div class="text-xl font-bold font-mono tabular-nums text-slate-950 whitespace-nowrap">{{ dash.kpiOverview().incomingCount }} Kalem</div>
       <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
-        <path [attr.d]="incomingSpark()" stroke="#8b5cf6" stroke-width="2" stroke-linecap="round"/>
+        <path [attr.d]="incomingSpark()" stroke="var(--pp-violet-500)" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </div>
     <div class="text-[11px] text-slate-500 font-mono tabular-nums truncate">{{ openOrderCount() }} Açık Sipariş</div>
@@ -75,7 +75,7 @@
     <div class="flex items-center justify-between gap-2">
       <div class="text-xl font-bold font-mono tabular-nums text-slate-950 whitespace-nowrap">%{{ dash.kpiOverview().avgWarehouseUtilPct }}</div>
       <svg viewBox="0 0 84 30" class="w-14 h-6 shrink-0" fill="none" aria-hidden="true">
-        <path [attr.d]="whSpark()" stroke="#0ea5e9" stroke-width="2" stroke-linecap="round"/>
+        <path [attr.d]="whSpark()" stroke="var(--pp-azure-500)" stroke-width="2" stroke-linecap="round"/>
       </svg>
     </div>
     <div class="text-[11px] text-slate-500 font-mono tabular-nums truncate">

@@ -1,6 +1,6 @@
 # Repository Full-Tree & AI Knowledge Graph
 
-> Auto-generated on `2026-12-22T12:13:44.275Z` (commit `dc1b04e`). Do not hand-edit.
+> Auto-generated on `2026-12-22T12:25:44.282Z` (commit `c125e41`). Do not hand-edit.
 
 ## 1. Repository Root Tree
 
@@ -12,7 +12,7 @@ flowchart LR
   ROOT --> D__kiro[".kiro/ (1 indexed)"]
   ROOT --> D_backend["backend/ (7 indexed)"]
   ROOT --> D_database["database/ (11 indexed)"]
-  ROOT --> D_docs["docs/ (74 indexed)"]
+  ROOT --> D_docs["docs/ (76 indexed)"]
   ROOT --> D_infrastructure["infrastructure/ (2 indexed)"]
   ROOT --> D_references["references/ (3203 indexed)"]
   ROOT --> D_rust["rust/ (112 indexed)"]
@@ -25,16 +25,16 @@ flowchart LR
 
 | Relation | Edge Count |
 |---|---:|
-| `CONTAINS` | 5219 |
+| `CONTAINS` | 5222 |
 | `REFERENCES` | 3203 |
 | `IMPORTS` | 2402 |
 | `BELONGS_TO` | 1208 |
 | `TESTS` | 135 |
-| `DOCUMENTS` | 83 |
+| `DOCUMENTS` | 85 |
 | `CONFIGURES` | 6 |
 
-- **Total Graph Nodes:** 5295
-- **Total Graph Edges:** 12256
+- **Total Graph Nodes:** 5298
+- **Total Graph Edges:** 12261
 
 ## 3. Cross-Layer Architecture Flow
 

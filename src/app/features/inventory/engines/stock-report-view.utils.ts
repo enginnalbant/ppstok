@@ -107,7 +107,7 @@ export function buildMonthlyBalanceLineData(timeline: MovementDayPoint[]) {
 }
 
 export function buildCategoryShareSummary(categories: CategoryDistributionItem[]) {
-  const palette = ['#f59e0b', '#0d9488', '#3b82f6', '#94a3b8'];
+  const palette = ['var(--pp-amber-500)', '#0d9488', '#3b82f6', '#94a3b8'];
   const totalSku = Math.max(1, categories.reduce((s, c) => s + c.skuCount, 0));
   const sorted = [...categories].sort((a, b) => b.totalValue - a.totalValue || b.skuCount - a.skuCount);
   const top = sorted.slice(0, 3);
