@@ -1,0 +1,24 @@
+[submodule "references/frontend-design/superpowers"]
+	path = references/frontend-design/superpowers
+	url = https://github.com/obra/superpowers.git
+	branch = main
+[submodule "references/frontend-design/apple-design-skill"]
+	path = references/frontend-design/apple-design-skill
+	url = https://github.com/dickwu/apple-design-skill.git
+	branch = main
+[submodule "references/frontend-design/taste-skill"]
+	path = references/frontend-design/taste-skill
+	url = https://github.com/Leonxlnx/taste-skill.git
+	branch = main
+[submodule "references/frontend-design/ui-ux-pro-max-skill"]
+	path = references/frontend-design/ui-ux-pro-max-skill
+	url = https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git
+	branch = main
+[submodule "references/frontend-design/liquidGL"]
+	path = references/frontend-design/liquidGL
+	url = https://github.com/naughtyduk/liquidGL.git
+	branch = main
+[submodule "references/frontend-design/glasscn-components"]
+	path = references/frontend-design/glasscn-components
+	url = https://github.com/kostyniuk/glasscn-components.git
+	branch = master
