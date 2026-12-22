@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T15:11:20.453Z",
-    "git_commit": "09560ee",
+    "generated_at": "2026-12-22T05:39:17.146Z",
+    "git_commit": "5dfe4ee",
     "mode": "incremental",
-    "duration_ms": 210,
-    "cache_hits": 1118,
+    "duration_ms": 212,
+    "cache_hits": 1124,
     "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 77,
+    "total_test_files": 79,
     "total_test_cases": 314
   },
   "tested_modules": [
@@ -338,6 +338,14 @@
       "tested_modules": []
     },
     {
+      "file": "services/ai-service/tests/test_rag_persistence_and_embedding.py",
+      "framework": "node:test",
+      "suites": [],
+      "cases": [],
+      "tested_files": [],
+      "tested_modules": []
+    },
+    {
       "file": "services/ai-service/tests/test_security_and_gateway_remediation.py",
       "framework": "node:test",
       "suites": [],
@@ -363,6 +371,14 @@
     },
     {
       "file": "services/event-worker/tests/test_outbox_bridge_and_graph.py",
+      "framework": "node:test",
+      "suites": [],
+      "cases": [],
+      "tested_files": [],
+      "tested_modules": []
+    },
+    {
+      "file": "services/event-worker/tests/test_relay_checkpoint_persistence.py",
       "framework": "node:test",
       "suites": [],
       "cases": [],
@@ -1874,27 +1890,27 @@
       "cases": [
         {
           "name": "blocks viewer from DRAFT and APPROVAL_REQUIRED tools and logs immutable audit",
-          "line": 18
+          "line": 19
         },
         {
           "name": "rejects raw SQL injection and excessive quantity/TRY limits",
-          "line": 35
+          "line": 36
         },
         {
           "name": "queues APPROVAL_REQUIRED tools as PENDING_APPROVAL for authorized managers",
-          "line": 59
+          "line": 60
         },
         {
           "name": "keeps TypeScript tool catalog synchronized with Python action_gateway.py",
-          "line": 74
+          "line": 75
         },
         {
           "name": "extracts multi-page quote rows, creates 384d vectors, and excludes REJECTED documents",
-          "line": 83
+          "line": 84
         },
         {
-          "name": "aligns RAG embedding model & verification states with Python document_engine.py",
-          "line": 102
+          "name": "aligns honest RAG embedding model, durable persistence & verification states with Python",
+          "line": 103
         }
       ],
       "tested_files": [

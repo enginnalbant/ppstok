@@ -83,10 +83,16 @@ class TestFirestoreOutboxRelay(unittest.TestCase):
         self.assertEqual(first["dlq_routed"], 1)
         self.assertEqual(relay.checkpoint.last_event_id, "evt_bad")
 
-        # Simulate crash-window re-read of the same batch -> 0 new inserts, 1 duplicate
+        # Same relay: compound cursor (occurred_at, event_id) skips already-checkpointed batch
         second = relay.relay_once(conn)
+        self.assertEqual(second["fetched"], 0)
         self.assertEqual(second["inserted"], 0)
-        self.assertEqual(second["duplicates"], 1)
+
+        # Simulate crash-window re-read from a fresh relay without checkpoint -> 0 new inserts, 1 duplicate
+        replay_relay = FirestoreOutboxRelay(lambda cursor, limit: docs, batch_size=50)
+        replay = replay_relay.relay_once(conn)
+        self.assertEqual(replay["inserted"], 0)
+        self.assertEqual(replay["duplicates"], 1)
 
 
 if __name__ == "__main__":

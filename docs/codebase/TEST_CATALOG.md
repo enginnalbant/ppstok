@@ -1,6 +1,6 @@
 # Test & Validation Catalog
 
-- **Test Files:** 77
+- **Test Files:** 79
 - **Total Test Cases:** 314
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
@@ -19,10 +19,12 @@
 | `rust/crates/siparis-domain/src/tests_extended.rs` | cargo test | 5 | rust/siparis-domain |
 | `rust/crates/siparis-wasm/src/tests.rs` | cargo test | 5 | rust/siparis-wasm |
 | `services/ai-service/tests/test_gateway_rag_d2.py` | node:test | 0 | inferred |
+| `services/ai-service/tests/test_rag_persistence_and_embedding.py` | node:test | 0 | inferred |
 | `services/ai-service/tests/test_security_and_gateway_remediation.py` | node:test | 0 | inferred |
 | `services/event-worker/tests/fake_pg_helpers.py` | node:test | 0 | inferred |
 | `services/event-worker/tests/test_firestore_relay.py` | node:test | 0 | inferred |
 | `services/event-worker/tests/test_outbox_bridge_and_graph.py` | node:test | 0 | inferred |
+| `services/event-worker/tests/test_relay_checkpoint_persistence.py` | node:test | 0 | inferred |
 | `services/graph-service/tests/test_snapshot_and_health.py` | node:test | 0 | inferred |
 | `src/app/core/aisrp/catalog-knowledge/tests/catalog-codes.spec.ts` | node:test | 6 | core/aisrp |
 | `src/app/core/aisrp/catalog-knowledge/tests/catalog-intelligence.spec.ts` | node:test | 5 | core/aisrp |

@@ -7,7 +7,11 @@ import re
 from datetime import datetime, timezone
 from typing import Any
 
-EMBEDDING_MODEL = "elastic/multilingual-e5-small"
+# Honest active embedding identity (G-02). Swap to an external encoder adapter
+# before advertising DECLARED_SEMANTIC_MODEL as the active vector engine.
+EMBEDDING_MODEL = "lexical-hash-v1"
+EMBEDDING_MODE = "lexical-hash"
+DECLARED_SEMANTIC_MODEL = "elastic/multilingual-e5-small"
 EMBEDDING_DIM = 384
 DEFAULT_ALLOWED_ROLES: tuple[str, ...] = ("viewer", "operator", "procurement_manager", "finance_manager", "admin")
 PRICE_ROW_RE = re.compile(
@@ -70,7 +74,8 @@ def chunk_document_pages(doc_id: str, clean_scope: str, file_name: str, raw_text
                 "id": f"chk_{doc_id}_{chunk_idx}", "documentId": doc_id, "scopeId": clean_scope,
                 "fileName": file_name, "chunkIndex": chunk_idx, "pageNumber": page_num,
                 "sectionHeading": f"Sayfa {page_num}", "text": piece,
-                "embeddingModel": EMBEDDING_MODEL, "embedding": deterministic_embed(piece),
+                "embeddingModel": EMBEDDING_MODEL, "embeddingMode": EMBEDDING_MODE,
+                "embedding": deterministic_embed(piece),
             })
             chunk_idx += 1
     return pages, extracted_rows, chunks

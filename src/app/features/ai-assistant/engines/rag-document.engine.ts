@@ -7,7 +7,8 @@ import type {
 import { DEFAULT_RAG_ALLOWED_ROLES, passesRagPolicy, type RagSearchPolicy } from './rag-policy.utils';
 
 export type { RagSearchPolicy };
-export const RAG_EMBEDDING_MODEL = 'elastic/multilingual-e5-small';
+export const RAG_EMBEDDING_MODEL = 'lexical-hash-v1';
+export const RAG_EMBEDDING_MODE = 'lexical-hash';
 export const RAG_EMBEDDING_DIM = 384;
 
 const PRICE_ROW_RE =

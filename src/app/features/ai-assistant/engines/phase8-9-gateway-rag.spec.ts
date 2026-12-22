@@ -10,6 +10,7 @@ import {
 import { SAMPLE_SUPPLIER_QUOTE_DOC } from './gateway-rag-storage.utils.ts';
 import {
   RAG_EMBEDDING_DIM,
+  RAG_EMBEDDING_MODEL,
   parseAndChunkDocument,
   searchRagChunks
 } from './rag-document.engine.ts';
@@ -99,9 +100,11 @@ describe('Phase 9 RAG Document Engine', () => {
     assert.equal(hitsRejected.length, 0);
   });
 
-  it('aligns RAG embedding model & verification states with Python document_engine.py', () => {
+  it('aligns honest RAG embedding model, durable persistence & verification states with Python', () => {
     const py = `${readFileSync(resolve('services/ai-service/rag/document_engine.py'), 'utf8')}\n${readFileSync(resolve('services/ai-service/rag/chunker.py'), 'utf8')}`;
-    assert.ok(py.includes('elastic/multilingual-e5-small'));
+    assert.ok(py.includes('lexical-hash-v1'));
+    assert.ok(py.includes('create_rag_repository'));
+    assert.equal(RAG_EMBEDDING_MODEL, 'lexical-hash-v1');
     assert.ok(py.includes('PENDING_VERIFICATION'));
     assert.ok(py.includes('VERIFIED'));
     assert.ok(py.includes('REJECTED'));

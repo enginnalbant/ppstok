@@ -17,6 +17,7 @@ from api.schemas import ChatRequest
 from config import ProviderKind, settings
 from gateway.action_gateway import gateway_store
 from models.provider import create_model_provider
+from rag.document_engine import EMBEDDING_MODE, EMBEDDING_MODEL, rag_store
 from tools.business_tools import AgentRuntimeContext
 
 app = FastAPI(title="Local AI Business Intelligence Service", version="1.0.0")
@@ -43,7 +44,8 @@ async def health_ai(provider: ProviderKind | None = None, base_url: str | None =
         "service": "ai-service", "provider": status.provider, "baseUrl": status.base_url,
         "defaultModel": runtime.model_name, "reachable": status.reachable,
         "availableModels": status.available_models, "gatewayPersistence": gateway_store.persistence_backend,
-        "error": status.error,
+        "ragPersistence": rag_store.persistence_backend, "embeddingModel": EMBEDDING_MODEL,
+        "embeddingMode": EMBEDDING_MODE, "error": status.error,
     }
 
 

@@ -16,7 +16,7 @@
 | `database/ai/migrations/versions` | 1 |
 | `database/ai/seeds` | 1 |
 | `database/aisrp` | 1 |
-| `database/core` | 3 |
+| `database/core` | 4 |
 | `docs` | 1 |
 | `docs/adr` | 10 |
 | `docs/ai-bi` | 1 |
@@ -25,7 +25,7 @@
 | `docs/architecture` | 3 |
 | `docs/domain` | 2 |
 | `docs/product-intelligence` | 10 |
-| `docs/reports` | 2 |
+| `docs/reports` | 3 |
 | `docs/runbooks` | 5 |
 | `docs/security` | 2 |
 | `infrastructure/postgres` | 2 |
@@ -53,7 +53,7 @@
 | `rust/crates/siparis-domain/src` | 13 |
 | `rust/crates/siparis-wasm` | 1 |
 | `rust/crates/siparis-wasm/src` | 7 |
-| `scripts` | 11 |
+| `scripts` | 12 |
 | `scripts/indexer` | 10 |
 | `services/ai-service` | 2 |
 | `services/ai-service/agents` | 2 |
@@ -63,12 +63,12 @@
 | `services/ai-service/gateway` | 6 |
 | `services/ai-service/learning` | 2 |
 | `services/ai-service/models` | 2 |
-| `services/ai-service/rag` | 3 |
-| `services/ai-service/tests` | 2 |
+| `services/ai-service/rag` | 4 |
+| `services/ai-service/tests` | 3 |
 | `services/ai-service/tools` | 2 |
 | `services/event-worker` | 4 |
 | `services/event-worker/handlers` | 7 |
-| `services/event-worker/tests` | 3 |
+| `services/event-worker/tests` | 4 |
 | `services/graph-service` | 2 |
 | `services/graph-service/api` | 2 |
 | `services/graph-service/engine` | 3 |

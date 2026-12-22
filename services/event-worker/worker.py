@@ -88,7 +88,7 @@ def main() -> None:
     parser.add_argument("--once", action="store_true", help="Process a single batch and exit")
     parser.add_argument("--relay-firestore", action="store_true", default=os.getenv("FIRESTORE_RELAY_ENABLED", "").lower() in ("1", "true", "yes"))
     args = parser.parse_args()
-    relay = FirestoreOutboxRelay(build_firebase_admin_fetcher(), batch_size=settings.outbox_batch_size) if args.relay_firestore else None
+    relay = FirestoreOutboxRelay(build_firebase_admin_fetcher(), batch_size=settings.outbox_batch_size, persist_checkpoint=True) if args.relay_firestore else None
     logger.info("Starting Outbox Event Worker (graph=%s relay=%s)", settings.graph_api_url, bool(relay))
     with psycopg.connect(settings.core_database_url) as core_conn, psycopg.connect(settings.ai_database_url) as ai_conn, httpx.Client() as http_client:
         while True:

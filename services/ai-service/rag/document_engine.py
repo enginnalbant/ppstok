@@ -1,7 +1,8 @@
-"""RAG & Document Knowledge Engine (delegates chunking & embeddings to rag/chunker)."""
+"""RAG & Document Knowledge Engine (durable repository + honest lexical-hash-v1)."""
 from __future__ import annotations
 
 import hashlib
+import os
 import threading
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -10,6 +11,7 @@ from typing import Any
 from rag.chunker import (
     DEFAULT_ALLOWED_ROLES,
     EMBEDDING_DIM,
+    EMBEDDING_MODE,
     EMBEDDING_MODEL,
     chunk_document_pages,
     cosine,
@@ -17,15 +19,23 @@ from rag.chunker import (
     lexical_overlap,
     parse_iso,
 )
+from rag.persistence import RagRepository, create_rag_repository
 
-__all__ = ["DEFAULT_ALLOWED_ROLES", "EMBEDDING_DIM", "EMBEDDING_MODEL", "RagDocumentStore", "rag_store"]
+__all__ = ["DEFAULT_ALLOWED_ROLES", "EMBEDDING_DIM", "EMBEDDING_MODE", "EMBEDDING_MODEL", "RagDocumentStore", "rag_store"]
 
 
 class RagDocumentStore:
-    def __init__(self) -> None:
+    def __init__(self, repository: RagRepository | None = None) -> None:
         self._lock = threading.RLock()
-        self._documents: dict[str, dict[str, Any]] = {}
-        self._chunks: list[dict[str, Any]] = []
+        self._repo = repository
+        self.persistence_backend = repository.backend_name if repository is not None else "in-memory"
+        if repository is not None:
+            docs, chunks = repository.load_all()
+            self._documents: dict[str, dict[str, Any]] = docs
+            self._chunks: list[dict[str, Any]] = chunks
+        else:
+            self._documents = {}
+            self._chunks = []
 
     def ingest_document(
         self, *, file_name: str, mime_type: str, raw_text: str, uploaded_by: str = "operator",
@@ -48,12 +58,16 @@ class RagDocumentStore:
             "extractedRows": extracted_rows[:30], "verificationStatus": "PENDING_VERIFICATION",
             "relatedEntityType": related_entity_type, "relatedEntityId": related_entity_id,
             "uploadedBy": uploaded_by, "createdAt": created_at or datetime.now(timezone.utc).isoformat(),
-            "embeddingModel": EMBEDDING_MODEL, "embeddingDimension": EMBEDDING_DIM,
+            "embeddingModel": EMBEDDING_MODEL, "embeddingMode": EMBEDDING_MODE, "embeddingDimension": EMBEDDING_DIM,
         }
         with self._lock:
+            supersede_ids: list[str] = []
             for existing in self._documents.values():
                 if existing["scopeId"] == clean_scope and existing["fileName"] == file_name and int(existing["sourceVersion"]) < source_version:
                     existing["superseded"] = True
+                    supersede_ids.append(existing["id"])
+            if self._repo is not None:
+                self._repo.save_document(doc_record, created_chunks, supersede_ids)
             self._documents[doc_id] = doc_record
             self._chunks.extend(created_chunks)
         return doc_record
@@ -65,6 +79,8 @@ class RagDocumentStore:
             doc = self._documents.get(doc_id)
             if not doc:
                 raise KeyError(f"Document not found: {doc_id}")
+            if self._repo is not None:
+                self._repo.update_verification(doc_id, status)
             doc["verificationStatus"] = status
             return doc
 
@@ -111,10 +127,17 @@ class RagDocumentStore:
                         "scopeId": doc.get("scopeId", "default"), "sourceVersion": doc.get("sourceVersion", 1),
                         "freshnessStatus": "FRESH", "fileName": ch["fileName"], "pageNumber": ch["pageNumber"],
                         "sectionHeading": ch["sectionHeading"], "verificationStatus": doc["verificationStatus"],
+                        "embeddingModel": doc.get("embeddingModel", EMBEDDING_MODEL),
+                        "embeddingMode": doc.get("embeddingMode", EMBEDDING_MODE),
                         "score": round(score, 4), "excerpt": ch["text"][:280],
                     }))
             scored.sort(key=lambda pair: pair[0], reverse=True)
             return [item for _, item in scored[:top_k]]
 
 
-rag_store = RagDocumentStore()
+rag_store = RagDocumentStore(
+    repository=create_rag_repository(
+        database_url=os.getenv("AI_DATABASE_URL", ""),
+        sqlite_path=os.getenv("RAG_SQLITE_PATH", "/tmp/siparis_ai_rag.db"),
+    )
+)

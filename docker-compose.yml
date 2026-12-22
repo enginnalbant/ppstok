@@ -25,6 +25,7 @@ services:
       - ./database/core/001_core_schema.sql:/docker-entrypoint-initdb.d/02_core_schema.sql:ro
       - ./database/core/002_outbox_bridge_hardening.sql:/docker-entrypoint-initdb.d/03_outbox_bridge_hardening.sql:ro
       - ./database/core/003_consumer_deliveries.sql:/docker-entrypoint-initdb.d/04_consumer_deliveries.sql:ro
+      - ./database/core/004_relay_checkpoints.sql:/docker-entrypoint-initdb.d/05_relay_checkpoints.sql:ro
     networks:
       - core-net
     healthcheck:

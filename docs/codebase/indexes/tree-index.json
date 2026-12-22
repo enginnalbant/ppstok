@@ -2,27 +2,27 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-21T15:11:20.453Z",
-    "git_commit": "09560ee",
+    "generated_at": "2026-12-22T05:39:17.146Z",
+    "git_commit": "5dfe4ee",
     "mode": "incremental",
-    "duration_ms": 210,
-    "cache_hits": 1118,
+    "duration_ms": 212,
+    "cache_hits": 1124,
     "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
     "total_directories": 190,
-    "total_files": 1119,
-    "total_docs": 51,
+    "total_files": 1125,
+    "total_docs": 52,
     "by_language": {
-      "markdown": 51,
+      "markdown": 52,
       "yaml": 2,
       "json": 14,
       "typescript": 615,
       "toml": 12,
-      "sql": 10,
-      "python": 55,
-      "javascript": 23,
+      "sql": 11,
+      "python": 58,
+      "javascript": 24,
       "firestore-rules": 1,
       "dockerfile": 6,
       "rust": 98,
@@ -48,10 +48,10 @@
         "src"
       ],
       "file_count": 21,
-      "subtree_file_count": 1119,
-      "total_lines": 2394,
-      "subtree_lines": 101358,
-      "total_bytes": 109886,
+      "subtree_file_count": 1125,
+      "total_lines": 2395,
+      "subtree_lines": 101919,
+      "total_bytes": 109992,
       "modules": [
         "ai-governance",
         "root-config"
@@ -302,9 +302,9 @@
         "database/core"
       ],
       "file_count": 0,
-      "subtree_file_count": 10,
+      "subtree_file_count": 11,
       "total_lines": 0,
-      "subtree_lines": 1864,
+      "subtree_lines": 1881,
       "total_bytes": 0,
       "modules": [],
       "languages": [],
@@ -418,11 +418,11 @@
       "path": "database/core",
       "parent": "database",
       "children": [],
-      "file_count": 3,
-      "subtree_file_count": 3,
-      "total_lines": 594,
-      "subtree_lines": 594,
-      "total_bytes": 31950,
+      "file_count": 4,
+      "subtree_file_count": 4,
+      "total_lines": 611,
+      "subtree_lines": 611,
+      "total_bytes": 32877,
       "modules": [
         "database/core"
       ],
@@ -448,9 +448,9 @@
         "docs/security"
       ],
       "file_count": 1,
-      "subtree_file_count": 39,
+      "subtree_file_count": 40,
       "total_lines": 17,
-      "subtree_lines": 1382,
+      "subtree_lines": 1420,
       "total_bytes": 2363,
       "modules": [
         "docs"
@@ -603,11 +603,11 @@
       "path": "docs/reports",
       "parent": "docs",
       "children": [],
-      "file_count": 2,
-      "subtree_file_count": 2,
-      "total_lines": 78,
-      "subtree_lines": 78,
-      "total_bytes": 9204,
+      "file_count": 3,
+      "subtree_file_count": 3,
+      "total_lines": 116,
+      "subtree_lines": 116,
+      "total_bytes": 15118,
       "modules": [
         "docs/reports"
       ],
@@ -1226,11 +1226,11 @@
       "children": [
         "scripts/indexer"
       ],
-      "file_count": 11,
-      "subtree_file_count": 21,
-      "total_lines": 1014,
-      "subtree_lines": 3120,
-      "total_bytes": 36896,
+      "file_count": 12,
+      "subtree_file_count": 22,
+      "total_lines": 1081,
+      "subtree_lines": 3187,
+      "total_bytes": 39454,
       "modules": [
         "tooling"
       ],
@@ -1269,9 +1269,9 @@
         "services/graph-service"
       ],
       "file_count": 0,
-      "subtree_file_count": 56,
+      "subtree_file_count": 59,
       "total_lines": 0,
-      "subtree_lines": 4035,
+      "subtree_lines": 4469,
       "total_bytes": 0,
       "modules": [],
       "languages": [],
@@ -1296,9 +1296,9 @@
         "services/ai-service/tools"
       ],
       "file_count": 2,
-      "subtree_file_count": 32,
+      "subtree_file_count": 34,
       "total_lines": 69,
-      "subtree_lines": 2161,
+      "subtree_lines": 2442,
       "total_bytes": 2277,
       "modules": [
         "services/ai-service"
@@ -1356,9 +1356,9 @@
       "children": [],
       "file_count": 7,
       "subtree_file_count": 7,
-      "total_lines": 480,
-      "subtree_lines": 480,
-      "total_bytes": 21195,
+      "total_lines": 482,
+      "subtree_lines": 482,
+      "total_bytes": 21395,
       "modules": [
         "services/ai-service"
       ],
@@ -1449,11 +1449,11 @@
       "path": "services/ai-service/rag",
       "parent": "services/ai-service",
       "children": [],
-      "file_count": 3,
-      "subtree_file_count": 3,
-      "total_lines": 200,
-      "subtree_lines": 200,
-      "total_bytes": 9329,
+      "file_count": 4,
+      "subtree_file_count": 4,
+      "total_lines": 405,
+      "subtree_lines": 405,
+      "total_bytes": 20288,
       "modules": [
         "services/ai-service"
       ],
@@ -1468,11 +1468,11 @@
       "path": "services/ai-service/tests",
       "parent": "services/ai-service",
       "children": [],
-      "file_count": 2,
-      "subtree_file_count": 2,
-      "total_lines": 362,
-      "subtree_lines": 362,
-      "total_bytes": 17457,
+      "file_count": 3,
+      "subtree_file_count": 3,
+      "total_lines": 436,
+      "subtree_lines": 436,
+      "total_bytes": 21115,
       "modules": [
         "services/ai-service"
       ],
@@ -1510,10 +1510,10 @@
         "services/event-worker/tests"
       ],
       "file_count": 4,
-      "subtree_file_count": 14,
+      "subtree_file_count": 15,
       "total_lines": 230,
-      "subtree_lines": 1340,
-      "total_bytes": 9638,
+      "subtree_lines": 1493,
+      "total_bytes": 9663,
       "modules": [
         "services/event-worker"
       ],
@@ -1532,9 +1532,9 @@
       "children": [],
       "file_count": 7,
       "subtree_file_count": 7,
-      "total_lines": 717,
-      "subtree_lines": 717,
-      "total_bytes": 32241,
+      "total_lines": 768,
+      "subtree_lines": 768,
+      "total_bytes": 34971,
       "modules": [
         "services/event-worker"
       ],
@@ -1549,11 +1549,11 @@
       "path": "services/event-worker/tests",
       "parent": "services/event-worker",
       "children": [],
-      "file_count": 3,
-      "subtree_file_count": 3,
-      "total_lines": 393,
-      "subtree_lines": 393,
-      "total_bytes": 18023,
+      "file_count": 4,
+      "subtree_file_count": 4,
+      "total_lines": 495,
+      "subtree_lines": 495,
+      "total_bytes": 22311,
       "modules": [
         "services/event-worker"
       ],
@@ -1676,7 +1676,7 @@
       "file_count": 5,
       "subtree_file_count": 847,
       "total_lines": 173,
-      "subtree_lines": 74957,
+      "subtree_lines": 74961,
       "total_bytes": 4631,
       "modules": [
         "app-entry"
@@ -1708,7 +1708,7 @@
       "file_count": 5,
       "subtree_file_count": 841,
       "total_lines": 312,
-      "subtree_lines": 74783,
+      "subtree_lines": 74787,
       "total_bytes": 11117,
       "modules": [
         "app-root"
@@ -2513,7 +2513,7 @@
       "file_count": 1,
       "subtree_file_count": 628,
       "total_lines": 22,
-      "subtree_lines": 48276,
+      "subtree_lines": 48280,
       "total_bytes": 708,
       "modules": [
         "features"
@@ -2538,7 +2538,7 @@
       "file_count": 1,
       "subtree_file_count": 50,
       "total_lines": 8,
-      "subtree_lines": 5227,
+      "subtree_lines": 5231,
       "total_bytes": 472,
       "modules": [
         "features/ai-assistant"
@@ -2559,7 +2559,7 @@
       "subtree_file_count": 19,
       "total_lines": 1672,
       "subtree_lines": 1672,
-      "total_bytes": 86043,
+      "total_bytes": 86036,
       "modules": [
         "features/ai-assistant"
       ],
@@ -2578,9 +2578,9 @@
       "children": [],
       "file_count": 26,
       "subtree_file_count": 26,
-      "total_lines": 2756,
-      "subtree_lines": 2756,
-      "total_bytes": 125570,
+      "total_lines": 2760,
+      "subtree_lines": 2760,
+      "total_bytes": 125735,
       "modules": [
         "features/ai-assistant"
       ],
@@ -4219,6 +4219,12 @@
       "lines": 45
     },
     {
+      "path": "docs/reports/TEN_OF_TEN_GAP_CLOSURE_PLAN.md",
+      "group": "docs/reports",
+      "title": "PPSTOK 10/10 Development Plan — Gap Register & Closure Report",
+      "lines": 38
+    },
+    {
       "path": "docs/runbooks/BACKUP_RESTORE_AND_RECONCILIATION_DRILL.md",
       "group": "docs/runbooks",
       "title": "Runbook: Yedekleme, Geri Yükleme ve Salt-Okunur Mutabakat Tatbikatı",
@@ -4535,12 +4541,20 @@
       "lines": 39
     },
     {
+      "path": "database/core/004_relay_checkpoints.sql",
+      "dir": "database/core",
+      "module": "database/core",
+      "layer": "database-schema",
+      "lang": "sql",
+      "lines": 17
+    },
+    {
       "path": "docker-compose.yml",
       "dir": ".",
       "module": "root-config",
       "layer": "config",
       "lang": "yaml",
-      "lines": 152
+      "lines": 153
     },
     {
       "path": "docs/adr/0001-data-ownership-and-outbox-bridge.md",
@@ -4828,6 +4842,15 @@
       "lang": "markdown",
       "lines": 45,
       "summary": "PPSTOK Quality Scorecard & Implementation Evidence Report"
+    },
+    {
+      "path": "docs/reports/TEN_OF_TEN_GAP_CLOSURE_PLAN.md",
+      "dir": "docs/reports",
+      "module": "docs/reports",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 38,
+      "summary": "PPSTOK 10/10 Development Plan — Gap Register & Closure Report"
     },
     {
       "path": "docs/runbooks/BACKUP_RESTORE_AND_RECONCILIATION_DRILL.md",
@@ -5973,6 +5996,14 @@
       "lines": 132
     },
     {
+      "path": "scripts/audit-stock-writers.mjs",
+      "dir": "scripts",
+      "module": "tooling",
+      "layer": "infrastructure",
+      "lang": "javascript",
+      "lines": 67
+    },
+    {
       "path": "scripts/benchmark-load-p50-p95.mjs",
       "dir": "scripts",
       "module": "tooling",
@@ -6199,7 +6230,7 @@
       "module": "services/ai-service",
       "layer": "python-service",
       "lang": "python",
-      "lines": 77,
+      "lines": 79,
       "summary": "FastAPI SSE server for Local AI Business Intelligence (slim entrypoint)."
     },
     {
@@ -6376,7 +6407,7 @@
       "module": "services/ai-service",
       "layer": "python-service",
       "lang": "python",
-      "lines": 77,
+      "lines": 82,
       "summary": "Chunking, embedding, row extraction & similarity helpers for RAG engine."
     },
     {
@@ -6385,8 +6416,17 @@
       "module": "services/ai-service",
       "layer": "python-service",
       "lang": "python",
-      "lines": 121,
-      "summary": "RAG & Document Knowledge Engine (delegates chunking & embeddings to rag/chunker)."
+      "lines": 144,
+      "summary": "RAG & Document Knowledge Engine (durable repository + honest lexical-hash-v1)."
+    },
+    {
+      "path": "services/ai-service/rag/persistence.py",
+      "dir": "services/ai-service/rag",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lang": "python",
+      "lines": 177,
+      "summary": "Durable Repository Adapters for RAG Documents & Chunks (G-01 / ADR-002)."
     },
     {
       "path": "services/ai-service/tests/test_gateway_rag_d2.py",
@@ -6396,6 +6436,15 @@
       "lang": "python",
       "lines": 215,
       "summary": "Wave D / Paket D2 Verification Tests (stdlib unittest — zero external deps)."
+    },
+    {
+      "path": "services/ai-service/tests/test_rag_persistence_and_embedding.py",
+      "dir": "services/ai-service/tests",
+      "module": "services/ai-service",
+      "layer": "test",
+      "lang": "python",
+      "lines": 74,
+      "summary": "Unit tests for G-01 (durable RAG persistence across restart) and G-02 (honest embedding identity)."
     },
     {
       "path": "services/ai-service/tests/test_security_and_gateway_remediation.py",
@@ -6491,8 +6540,8 @@
       "module": "services/event-worker",
       "layer": "python-service",
       "lang": "python",
-      "lines": 108,
-      "summary": "Firestore -> PostgreSQL Outbox Relay (Wave 3 / P1 Remediation)."
+      "lines": 159,
+      "summary": "Firestore -> PostgreSQL Outbox Relay (G-03: Durable compound cursor checkpoint)."
     },
     {
       "path": "services/event-worker/handlers/retry_policy.py",
@@ -6527,7 +6576,7 @@
       "module": "services/event-worker",
       "layer": "test",
       "lang": "python",
-      "lines": 94,
+      "lines": 100,
       "summary": "Wave 3 Remediation Tests: FirestoreOutboxRelay checkpoint & crash-safe idempotency."
     },
     {
@@ -6538,6 +6587,15 @@
       "lang": "python",
       "lines": 192,
       "summary": "Wave D / Paket D1 Verification Tests (stdlib unittest — zero external deps)."
+    },
+    {
+      "path": "services/event-worker/tests/test_relay_checkpoint_persistence.py",
+      "dir": "services/event-worker/tests",
+      "module": "services/event-worker",
+      "layer": "test",
+      "lang": "python",
+      "lines": 96,
+      "summary": "Tests for G-03: Persistent RelayCheckpoint & compound (occurred_at, event_id) cursor."
     },
     {
       "path": "services/event-worker/worker.py",
@@ -8507,7 +8565,7 @@
       "module": "features/ai-assistant",
       "layer": "test",
       "lang": "typescript",
-      "lines": 110
+      "lines": 113
     },
     {
       "path": "src/app/features/ai-assistant/engines/rag-document.engine.ts",
@@ -8515,7 +8573,7 @@
       "module": "features/ai-assistant",
       "layer": "config",
       "lang": "typescript",
-      "lines": 161
+      "lines": 162
     },
     {
       "path": "src/app/features/ai-assistant/engines/rag-policy.utils.ts",

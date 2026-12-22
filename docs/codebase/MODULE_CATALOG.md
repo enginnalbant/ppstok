@@ -23,7 +23,7 @@
 | `core/wasm` | 9 | 0 | 0 | 0 | 3 |
 | `database/ai` | 6 | 0 | 0 | 0 | 0 |
 | `database/aisrp` | 1 | 0 | 0 | 0 | 0 |
-| `database/core` | 3 | 0 | 0 | 0 | 0 |
+| `database/core` | 4 | 0 | 0 | 0 | 0 |
 | `docs` | 1 | 0 | 0 | 0 | 0 |
 | `docs/adr` | 10 | 0 | 0 | 0 | 0 |
 | `docs/ai-bi` | 1 | 0 | 0 | 0 | 0 |
@@ -31,7 +31,7 @@
 | `docs/architecture` | 3 | 0 | 0 | 0 | 0 |
 | `docs/domain` | 2 | 0 | 0 | 0 | 0 |
 | `docs/product-intelligence` | 10 | 0 | 0 | 0 | 0 |
-| `docs/reports` | 2 | 0 | 0 | 0 | 0 |
+| `docs/reports` | 3 | 0 | 0 | 0 | 0 |
 | `docs/runbooks` | 5 | 0 | 0 | 0 | 0 |
 | `docs/security` | 2 | 0 | 0 | 0 | 0 |
 | `features` | 1 | 0 | 0 | 0 | 0 |
@@ -64,7 +64,7 @@
 | `rust/siparis-cli` | 12 | 0 | 0 | 0 | 1 |
 | `rust/siparis-domain` | 14 | 0 | 0 | 0 | 2 |
 | `rust/siparis-wasm` | 8 | 0 | 0 | 0 | 1 |
-| `services/ai-service` | 32 | 0 | 0 | 0 | 2 |
-| `services/event-worker` | 14 | 0 | 0 | 0 | 3 |
+| `services/ai-service` | 34 | 0 | 0 | 0 | 3 |
+| `services/event-worker` | 15 | 0 | 0 | 0 | 4 |
 | `services/graph-service` | 10 | 0 | 0 | 0 | 1 |
-| `tooling` | 21 | 0 | 0 | 0 | 0 |
+| `tooling` | 22 | 0 | 0 | 0 | 0 |
