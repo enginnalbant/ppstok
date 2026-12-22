@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T06:35:08.919Z",
-    "git_commit": "fb46e8a",
-    "mode": "incremental",
-    "duration_ms": 212,
-    "cache_hits": 1149,
-    "reparsed_files": 1,
+    "generated_at": "2026-12-22T09:44:10.181Z",
+    "git_commit": "27039e4",
+    "mode": "full",
+    "duration_ms": 1993,
+    "cache_hits": 0,
+    "reparsed_files": 4371,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 84,
-    "total_test_cases": 328
+    "total_test_files": 85,
+    "total_test_cases": 336
   },
   "tested_modules": [
     "core/aisrp",
@@ -22,6 +22,7 @@
     "core/outbox",
     "core/pdf",
     "core/recognition",
+    "core/state",
     "core/wasm",
     "features/ai-assistant",
     "features/cari",
@@ -29,6 +30,7 @@
     "features/inventory",
     "features/mal-kabul",
     "features/purchasing",
+    "features/shell",
     "models",
     "rust/ai-platform-api",
     "rust/aisrp-api",
@@ -45,7 +47,6 @@
     "core/charts",
     "core/product-intelligence",
     "core/seed",
-    "core/state",
     "features/aisrp",
     "features/fason",
     "features/islerim",
@@ -53,7 +54,6 @@
     "features/orders",
     "features/planning",
     "features/product-intelligence",
-    "features/shell",
     "features/tools",
     "rust/product-intelligence-api"
   ],
@@ -2751,6 +2751,58 @@
       ],
       "tested_modules": [
         "features/purchasing"
+      ]
+    },
+    {
+      "file": "src/app/features/shell/tests/shell-governance.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "Frontend Workspace Governance — Route Registry & Shell Switch (00-program-charter)",
+        "Frontend Workspace Governance — Capability Fallback, Storage Boundary & AI Routing",
+        "Frontend Workspace Governance — Filesystem, Reference Citations & Zero-React Contracts"
+      ],
+      "cases": [
+        {
+          "name": "registers all 21 AppTab routes with unique appId, owner, wave, deep link, and legacy rollback",
+          "line": 33
+        },
+        {
+          "name": "assigns high-frequency workflows to first migration wave W5-P1",
+          "line": 52
+        },
+        {
+          "name": "preserves deep link resolution and defaults shell switch safely to legacy escape route",
+          "line": 57
+        },
+        {
+          "name": "enforces reduced-a11y and CSS-only fallbacks before allowing optional GPU enhancement",
+          "line": 72
+        },
+        {
+          "name": "strictly isolates versioned workspace preference keys from authoritative ERP collections",
+          "line": 125
+        },
+        {
+          "name": "routes AI design tasks to narrow reference subsets without excluded HIG/demo paths",
+          "line": 143
+        },
+        {
+          "name": "has all required Wave W0 governance artifacts, ADRs, and pinned SHAs",
+          "line": 162
+        },
+        {
+          "name": "verifies workflow exercise primitives cite pinned references and Angular-native fallbacks",
+          "line": 189
+        }
+      ],
+      "tested_files": [
+        "src/app/core/state/app-ui.service.ts",
+        "src/app/features/shell/logic/shell-migration-registry.utils.ts",
+        "src/app/features/shell/logic/shell-governance-guard.utils.ts"
+      ],
+      "tested_modules": [
+        "core/state",
+        "features/shell"
       ]
     }
   ]

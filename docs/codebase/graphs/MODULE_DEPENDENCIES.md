@@ -11,7 +11,7 @@ flowchart LR
   features_ai_assistant["features/ai-assistant"] -->|32| models["models"]
   features_orders["features/orders"] -->|20| core_domain["core/domain"]
   features_inventory["features/inventory"] -->|19| core_domain["core/domain"]
-  features_shell["features/shell"] -->|17| core_state["core/state"]
+  features_shell["features/shell"] -->|19| core_state["core/state"]
   features_product_intelligence["features/product-intelligence"] -->|14| core_product_intelligence["core/product-intelligence"]
   features_cari["features/cari"] -->|13| core_state["core/state"]
   features_orders["features/orders"] -->|13| core_state["core/state"]

@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T06:35:08.919Z",
-    "git_commit": "fb46e8a",
-    "mode": "incremental",
-    "duration_ms": 212,
-    "cache_hits": 1149,
-    "reparsed_files": 1,
+    "generated_at": "2026-12-22T09:44:10.181Z",
+    "git_commit": "27039e4",
+    "mode": "full",
+    "duration_ms": 1993,
+    "cache_hits": 0,
+    "reparsed_files": 4371,
     "analysis_status": "complete"
   },
   "nodes": [
@@ -45,7 +45,7 @@
     },
     {
       "id": "docs/adr",
-      "file_count": 10
+      "file_count": 14
     },
     {
       "id": "docs/ai-bi",
@@ -62,6 +62,10 @@
     {
       "id": "docs/domain",
       "file_count": 2
+    },
+    {
+      "id": "docs/frontend-design",
+      "file_count": 5
     },
     {
       "id": "docs/operations",
@@ -90,6 +94,30 @@
     {
       "id": "infrastructure",
       "file_count": 2
+    },
+    {
+      "id": "references/apple-design-skill",
+      "file_count": 164
+    },
+    {
+      "id": "references/glasscn-components",
+      "file_count": 219
+    },
+    {
+      "id": "references/liquidGL",
+      "file_count": 18
+    },
+    {
+      "id": "references/superpowers",
+      "file_count": 214
+    },
+    {
+      "id": "references/taste-skill",
+      "file_count": 2027
+    },
+    {
+      "id": "references/ui-ux-pro-max-skill",
+      "file_count": 561
     },
     {
       "id": "rust-workspace",
@@ -137,7 +165,7 @@
     },
     {
       "id": "tooling",
-      "file_count": 24
+      "file_count": 26
     },
     {
       "id": "services/ai-service",
@@ -265,7 +293,7 @@
     },
     {
       "id": "features/shell",
-      "file_count": 21
+      "file_count": 27
     },
     {
       "id": "features/tools",
@@ -277,7 +305,7 @@
     },
     {
       "id": "app-entry",
-      "file_count": 6
+      "file_count": 7
     }
   ],
   "edges": [
@@ -372,6 +400,11 @@
       "count": 24
     },
     {
+      "from": "features/shell",
+      "to": "features/shell",
+      "count": 23
+    },
+    {
       "from": "core/pdf",
       "to": "core/pdf",
       "count": 20
@@ -392,19 +425,14 @@
       "count": 19
     },
     {
+      "from": "features/shell",
+      "to": "core/state",
+      "count": 19
+    },
+    {
       "from": "features/mal-kabul",
       "to": "features/mal-kabul",
       "count": 17
-    },
-    {
-      "from": "features/shell",
-      "to": "core/state",
-      "count": 17
-    },
-    {
-      "from": "features/shell",
-      "to": "features/shell",
-      "count": 15
     },
     {
       "from": "rust/ai-platform-api",

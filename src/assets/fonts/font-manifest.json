@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-12-22",
+  "localeCoverage": {
+    "requiredLocale": "tr-TR",
+    "requiredTurkishGlyphs": ["Ç", "ç", "Ğ", "ğ", "İ", "ı", "Ö", "ö", "Ş", "ş", "Ü", "ü"],
+    "unicodeSubsets": ["latin", "latin-ext"]
+  },
+  "iconPolicy": {
+    "singleIconFamily": "Material Icons",
+    "banMixedEmojiInCoreChrome": true,
+    "banUnverifiedBrandedGlyphs": true
+  },
+  "fonts": [
+    {
+      "family": "Inter",
+      "role": "ui-sans",
+      "source": "Google Fonts / Rasmus Andersson (Inter)",
+      "upstreamUrl": "https://fonts.google.com/specimen/Inter",
+      "version": "4.x (Google Fonts CSS2)",
+      "license": "SIL Open Font License 1.1 (OFL-1.1)",
+      "licenseUrl": "https://openfontlicense.org/",
+      "weights": [400, 500, 600, 700, 800],
+      "turkishLatinExtended": true,
+      "bundlingStatus": "external-stylesheet-pending-local-ofl-bundle",
+      "declaredIn": "src/index.html",
+      "localFiles": []
+    },
+    {
+      "family": "JetBrains Mono",
+      "role": "tabular-code-mono",
+      "source": "Google Fonts / JetBrains s.r.o.",
+      "upstreamUrl": "https://fonts.google.com/specimen/JetBrains+Mono",
+      "version": "2.x (Google Fonts CSS2)",
+      "license": "SIL Open Font License 1.1 (OFL-1.1)",
+      "licenseUrl": "https://openfontlicense.org/",
+      "weights": [400, 500, 600, 700],
+      "turkishLatinExtended": true,
+      "bundlingStatus": "external-stylesheet-pending-local-ofl-bundle",
+      "declaredIn": "src/index.html",
+      "localFiles": []
+    },
+    {
+      "family": "Material Icons",
+      "role": "ui-icon-font",
+      "source": "Google Material Design Icons",
+      "upstreamUrl": "https://fonts.google.com/icons",
+      "version": "Google Fonts Icon Stylesheet",
+      "license": "Apache License 2.0 (Apache-2.0)",
+      "licenseUrl": "https://www.apache.org/licenses/LICENSE-2.0",
+      "weights": [400],
+      "turkishLatinExtended": false,
+      "bundlingStatus": "external-stylesheet-pending-local-bundle",
+      "declaredIn": "src/index.html",
+      "localFiles": []
+    }
+  ],
+  "excludedReferenceFonts": [
+    "references/frontend-design/liquidGL/assets/fonts/NeueHaasDisplay*.woff2",
+    "references/frontend-design/liquidGL/assets/fonts/PPSupplyMono-Regular.woff2"
+  ]
+}

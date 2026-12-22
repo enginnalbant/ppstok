@@ -3,7 +3,7 @@
 | Module | Files | Services | Components/Modals | Logic/Utils | Tests |
 |---|---:|---:|---:|---:|---:|
 | `ai-governance` | 11 | 0 | 0 | 0 | 0 |
-| `app-entry` | 6 | 0 | 0 | 0 | 0 |
+| `app-entry` | 7 | 0 | 0 | 0 | 0 |
 | `app-root` | 5 | 0 | 2 | 0 | 0 |
 | `backend` | 1 | 0 | 0 | 0 | 0 |
 | `backend/db` | 5 | 0 | 0 | 0 | 0 |
@@ -25,11 +25,12 @@
 | `database/aisrp` | 1 | 0 | 0 | 0 | 0 |
 | `database/core` | 4 | 0 | 0 | 0 | 0 |
 | `docs` | 1 | 0 | 0 | 0 | 0 |
-| `docs/adr` | 10 | 0 | 0 | 0 | 0 |
+| `docs/adr` | 14 | 0 | 0 | 0 | 0 |
 | `docs/ai-bi` | 1 | 0 | 0 | 0 | 0 |
 | `docs/aisrp` | 3 | 0 | 0 | 0 | 0 |
 | `docs/architecture` | 3 | 0 | 0 | 0 | 0 |
 | `docs/domain` | 2 | 0 | 0 | 0 | 0 |
+| `docs/frontend-design` | 5 | 0 | 0 | 0 | 0 |
 | `docs/operations` | 2 | 0 | 0 | 0 | 0 |
 | `docs/product-intelligence` | 10 | 0 | 0 | 0 | 0 |
 | `docs/reports` | 7 | 0 | 0 | 0 | 0 |
@@ -49,10 +50,16 @@
 | `features/planning` | 10 | 0 | 10 | 0 | 0 |
 | `features/product-intelligence` | 29 | 0 | 28 | 0 | 0 |
 | `features/purchasing` | 73 | 4 | 60 | 7 | 1 |
-| `features/shell` | 21 | 0 | 18 | 2 | 0 |
+| `features/shell` | 27 | 0 | 20 | 5 | 1 |
 | `features/tools` | 3 | 1 | 1 | 0 | 0 |
 | `infrastructure` | 2 | 0 | 0 | 0 | 0 |
 | `models` | 20 | 0 | 0 | 0 | 0 |
+| `references/apple-design-skill` | 164 | 0 | 0 | 0 | 0 |
+| `references/glasscn-components` | 219 | 0 | 0 | 0 | 0 |
+| `references/liquidGL` | 18 | 0 | 0 | 0 | 0 |
+| `references/superpowers` | 214 | 0 | 0 | 0 | 0 |
+| `references/taste-skill` | 2027 | 0 | 0 | 0 | 0 |
+| `references/ui-ux-pro-max-skill` | 561 | 0 | 0 | 0 | 0 |
 | `root-config` | 15 | 0 | 0 | 0 | 0 |
 | `rust-workspace` | 1 | 0 | 0 | 0 | 0 |
 | `rust/ai-platform-api` | 19 | 0 | 0 | 0 | 1 |
@@ -68,4 +75,4 @@
 | `services/ai-service` | 40 | 0 | 0 | 0 | 5 |
 | `services/event-worker` | 15 | 0 | 0 | 0 | 4 |
 | `services/graph-service` | 10 | 0 | 0 | 0 | 1 |
-| `tooling` | 24 | 0 | 0 | 0 | 0 |
+| `tooling` | 26 | 0 | 0 | 0 | 0 |

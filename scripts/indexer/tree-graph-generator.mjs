@@ -117,7 +117,17 @@ function buildTypedGraph(dirs, files, staticEdges, testFiles) {
   const modMap = new Map();
   for (const f of files) {
     const fid = `file:${f.path}`;
-    addNode(fid, f.layer === 'documentation' ? 'doc' : f.layer === 'container' ? 'container' : f.layer === 'database-schema' ? 'schema' : 'file', f.name, { module: f.module, layer: f.layer, language: f.language, lines: f.lines });
+    const nodeKind =
+      f.layer === 'design-reference'
+        ? 'reference'
+        : f.layer === 'documentation'
+          ? 'doc'
+          : f.layer === 'container'
+            ? 'container'
+            : f.layer === 'database-schema'
+              ? 'schema'
+              : 'file';
+    addNode(fid, nodeKind, f.name, { module: f.module, layer: f.layer, language: f.language, lines: f.lines });
     edges.push({ from: `dir:${f.directory}`, to: fid, relation: 'CONTAINS' });
 
     const mid = `module:${f.module}`;
@@ -125,7 +135,15 @@ function buildTypedGraph(dirs, files, staticEdges, testFiles) {
       modMap.set(mid, true);
       addNode(mid, 'module', f.module);
     }
-    edges.push({ from: fid, to: mid, relation: f.layer === 'documentation' ? 'DOCUMENTS' : f.layer === 'container' ? 'CONFIGURES' : 'BELONGS_TO' });
+    const modRel =
+      f.layer === 'design-reference'
+        ? 'REFERENCES'
+        : f.layer === 'documentation'
+          ? 'DOCUMENTS'
+          : f.layer === 'container'
+            ? 'CONFIGURES'
+            : 'BELONGS_TO';
+    edges.push({ from: fid, to: mid, relation: modRel });
   }
 
   for (const e of staticEdges) {
@@ -184,9 +202,10 @@ flowchart TD
   CORE -.-> RS_GRAPH["rust/crates/graph-service (Knowledge Graph)"]
   CORE -.-> RS_EW["rust/crates/event-worker (Outbox Relay & DLQ)"]
   RS_EW --> DB["database/ & backend/db/ (PostgreSQL Schemas)"]
-  DOCS["docs/ (ADR, Security, Runbooks, Reports)"] -.-> UI
+  DOCS["docs/ (ADR, Security, Runbooks, Reports, Frontend Design)"] -.-> UI
   DOCS -.-> CORE
   DOCS -.-> RS_AI
+  REFS["references/frontend-design/ (6 Pinned Submodules)"] -.-> DOCS
 \`\`\`
 `;
 }
@@ -238,23 +257,43 @@ export function generateTreeIndexAndGraph(root, outDir, payload) {
     tests: m.test_files.length
   }));
 
+  const governanceRules = [
+    'Layer boundaries: models -> none; core -> models; features -> core & models (never app.ts).',
+    'Effective line limits: UI/utils/models <= 150, services/logic/DB/Rust/Python <= 200, tests <= 250.',
+    'Zero silent except/pass blocks in Python services; 0 circular dependencies.',
+    'Frontend design references live in pinned submodules under references/frontend-design/ and are never vendored into runtime.',
+    'Refresh index after edits: bun run index:build && bun run index:check.'
+  ];
+  const topDirectories = dirs.filter(d => d.path === '.' || !d.path.includes('/') || d.path.split('/').length === 2 || d.path.startsWith('references/frontend-design/') && d.path.split('/').length === 3);
+  const relationsSummary = graph.edges.reduce((acc, e) => { acc[e.relation] = (acc[e.relation] || 0) + 1; return acc; }, {});
+
   const aiContext = {
     schema_version: '2.0.0',
     generated_at: payload.meta.generated_at,
     git_commit: payload.meta.git_commit,
     summary: treeIndex.summary,
-    governance_rules: [
-      'Layer boundaries: models -> none; core -> models; features -> core & models (never app.ts).',
-      'Effective line limits: UI/utils/models <= 150, services/logic/DB/Rust/Python <= 200, tests <= 250.',
-      'Zero silent except/pass blocks in Python services; 0 circular dependencies.',
-      'Refresh index after edits: bun run index:build && bun run index:check.'
-    ],
+    governance_rules: governanceRules,
     modules: modSummaries,
     docs: docsCatalog,
-    top_directories: dirs.filter(d => d.path === '.' || !d.path.includes('/') || d.path.split('/').length === 2),
-    relations_summary: graph.edges.reduce((acc, e) => { acc[e.relation] = (acc[e.relation] || 0) + 1; return acc; }, {}),
+    top_directories: topDirectories,
+    relations_summary: relationsSummary,
     sample_edges: payload.dependencies.module_edges.slice(0, 60),
     files: enrichedFiles.map(f => ({
+      p: f.path,
+      m: f.module,
+      l: f.layer,
+      g: f.language,
+      n: f.lines,
+      s: f.summary ? f.summary.slice(0, 80) : undefined
+    }))
+  };
+
+  const firstPartyFiles = enrichedFiles.filter(f => !f.path.startsWith('references/'));
+  const firstPartyDocs = docsCatalog.filter(d => !d.path.startsWith('references/'));
+  const runtimeAiContext = {
+    ...aiContext,
+    docs: firstPartyDocs,
+    files: firstPartyFiles.map(f => ({
       p: f.path,
       m: f.module,
       l: f.layer,
@@ -271,13 +310,13 @@ export function generateTreeIndexAndGraph(root, outDir, payload) {
 
   const runtimeAssetDir = resolve(root, 'src/assets/ai');
   if (!existsSync(runtimeAssetDir)) mkdirSync(runtimeAssetDir, { recursive: true });
-  writeFileSync(join(runtimeAssetDir, 'repo-tree-index.json'), JSON.stringify(aiContext));
+  writeFileSync(join(runtimeAssetDir, 'repo-tree-index.json'), JSON.stringify(runtimeAiContext));
 
   const guideMd = `# AI Assistant Repository Tree Index & Graph Guide
 
 - \`docs/codebase/indexes/tree-index.json\` — Full nested directory & file tree (${dirs.length} dirs, ${enrichedFiles.length} files, ${docsCatalog.length} docs).
-- \`docs/codebase/indexes/tree-graph.json\` — Typed directed graph (${graph.nodes.length} nodes, ${graph.edges.length} edges: \`CONTAINS\`, \`BELONGS_TO\`, \`IMPORTS\`, \`DOCUMENTS\`, \`TESTS\`, \`CONFIGURES\`).
-- \`docs/codebase/indexes/ai-assistant-context.json\` — Compact AI-ready context pack (also synced to \`src/assets/ai/repo-tree-index.json\` for the built-in Angular AI Assistant).
+- \`docs/codebase/indexes/tree-graph.json\` — Typed directed graph (${graph.nodes.length} nodes, ${graph.edges.length} edges: \`CONTAINS\`, \`BELONGS_TO\`, \`IMPORTS\`, \`DOCUMENTS\`, \`REFERENCES\`, \`TESTS\`, \`CONFIGURES\`).
+- \`docs/codebase/indexes/ai-assistant-context.json\` — Complete AI context pack; first-party subset synced to \`src/assets/ai/repo-tree-index.json\` for the built-in Angular AI Assistant.
 - \`docs/codebase/graphs/REPOSITORY_TREE_GRAPH.md\` — Mermaid architecture & folder tree graph.
 
 ## CLI Navigation Commands

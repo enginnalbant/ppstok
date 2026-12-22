@@ -77,7 +77,7 @@
 | `rust/crates/siparis-cli/src/arch_check.rs` | 175 | `SizeRule`, `classify_file`, `count_effective_lines`, `run` |
 | `rust/crates/siparis-cli/src/arch_graph.rs` | 171 | `normalize_path`, `extract_relative_imports`, `build_import_graph`, `detect_cycles`, `detect_boundary_violations` |
 | `rust/crates/siparis-cli/src/audit.rs` | 84 | `run` |
-| `rust/crates/siparis-cli/src/index_check.rs` | 187 | `run` |
+| `rust/crates/siparis-cli/src/index_check.rs` | 188 | `run` |
 | `rust/crates/siparis-cli/src/index_query_catalog.rs` | 193 | `query_deps`, `query_impact`, `query_db`, `query_api`, `query_tests` |
 | `rust/crates/siparis-cli/src/index_query_tree.rs` | 167 | `query_tree`, `query_docs`, `query_graph`, `query_ai_context` |
 | `rust/crates/siparis-cli/src/index_query.rs` | 184 | `load_index`, `matches_term`, `run` |

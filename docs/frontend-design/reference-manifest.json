@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "generatedFor": "PPSTOK frontend workspace rebuild",
+  "generatedAt": "2026-12-22",
+  "project": {
+    "repository": "https://github.com/enginnalbant/ppstok",
+    "baseBranch": "main",
+    "baseCommit": "27039e49bdbefa326a4e7ce323f1055b031f2f66",
+    "framework": "Angular 21",
+    "typescript": "5.9.x"
+  },
+  "checkout": {
+    "fresh": "git clone --recurse-submodules https://github.com/enginnalbant/ppstok.git",
+    "existing": "git submodule sync --recursive && git submodule update --init --recursive",
+    "verify": "node scripts/sync-frontend-references.mjs",
+    "index": "bun run index:full && bun run index:check"
+  },
+  "repositories": [
+    {
+      "id": "superpowers",
+      "name": "Superpowers",
+      "url": "https://github.com/obra/superpowers.git",
+      "branch": "main",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "licenseClass": "MIT",
+      "copyright": "Copyright (c) 2025 Jesse Vincent",
+      "license": "MIT (inspect included files individually)",
+      "role": "Agent workflow, brainstorming, plan writing, TDD, review and implementation discipline",
+      "use": "Engineering process and task orchestration",
+      "do_not_use": "Runtime UI components or visual tokens",
+      "exclusions": [],
+      "path": "references/frontend-design/superpowers"
+    },
+    {
+      "id": "apple-design-skill",
+      "name": "Apple Design Skill",
+      "url": "https://github.com/dickwu/apple-design-skill.git",
+      "branch": "main",
+      "commit": "eb3fb3a0dccdd957c53a48a28c258cd9163d942b",
+      "licenseClass": "MIT-code-with-non-MIT-HIG-exclusions",
+      "copyright": "Copyright (c) 2026 Peilin Wu",
+      "license": "MIT for skill code; bundled Apple HIG text under references/hig/ and references/hig-lookup.md is not covered by the MIT license per NOTICE.md",
+      "role": "Platform-aware design review, accessibility, materials, Liquid Glass, layout and motion guidance",
+      "use": "Paraphrase and cite relevant guidance; apply web/Angular translations",
+      "do_not_use": "Redistributing the full reproduced Apple HIG text",
+      "exclusions": [
+        "references/hig/",
+        "references/hig-lookup.md"
+      ],
+      "path": "references/frontend-design/apple-design-skill"
+    },
+    {
+      "id": "taste-skill",
+      "name": "Taste Skill",
+      "url": "https://github.com/Leonxlnx/taste-skill.git",
+      "branch": "main",
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "licenseClass": "MIT-with-media-review",
+      "copyright": "Copyright (c) 2026 Leonxlnx",
+      "license": "MIT at repository root; inspect any bundled assets separately",
+      "role": "Art direction, visual distinction, layout craft, motion, typography, copy and browser visual inspection",
+      "use": "Dashboard/product UI craft checks and anti-generic design review",
+      "do_not_use": "Applying marketing landing-page section quotas to operational dashboards",
+      "exclusions": [
+        "assets/",
+        "examples/"
+      ],
+      "path": "references/frontend-design/taste-skill"
+    },
+    {
+      "id": "ui-ux-pro-max-skill",
+      "name": "UI UX Pro Max",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "branch": "main",
+      "commit": "08bf7cb659675b8a5a7957904bc36315f0f798fe",
+      "licenseClass": "MIT-with-font-icon-audit",
+      "copyright": "Copyright (c) 2024 Next Level Builder",
+      "license": "MIT at repository root; verify bundled font/icon provenance where assets are copied",
+      "role": "Searchable UI patterns, palettes, font pairings, UX rules, icons, chart patterns and stack-specific guidance",
+      "use": "Angular-specific reference guidance, accessibility and design-system research",
+      "do_not_use": "Copying Angular 22 examples into Angular 21 without compatibility verification",
+      "exclusions": [
+        "cli/assets/fonts/"
+      ],
+      "path": "references/frontend-design/ui-ux-pro-max-skill"
+    },
+    {
+      "id": "liquidgl",
+      "name": "liquidGL",
+      "url": "https://github.com/naughtyduk/liquidGL.git",
+      "branch": "main",
+      "commit": "88f681ab7035fd55b04f63edff1841e32c4199e9",
+      "licenseClass": "MIT-source-only-assets-excluded",
+      "copyright": "Copyright (c) NaughtyDuk",
+      "license": "MIT for scripts/ and package/ source directories only; LICENSE explicitly excludes assets/ (demo audio, fonts, images, videos)",
+      "role": "Optical glass/refraction rendering and low-level GPU surface integration",
+      "use": "Package source and implementation concepts behind a PPSTOK adapter",
+      "do_not_use": "Bundling demo assets or making the whole application depend on GPU rendering",
+      "exclusions": [
+        "assets/"
+      ],
+      "path": "references/frontend-design/liquidGL"
+    },
+    {
+      "id": "glasscn-components",
+      "name": "glasscn-components",
+      "url": "https://github.com/kostyniuk/glasscn-components.git",
+      "branch": "master",
+      "commit": "15aa50012e6b7e3c84861e66c41f2b911237c685",
+      "licenseClass": "MIT",
+      "copyright": "Copyright (c) 2026 Alex Kostyniuk",
+      "license": "MIT at repository root",
+      "role": "Glass material variants and component interaction/style references",
+      "use": "Translate visual variants and component contracts into Angular",
+      "do_not_use": "Importing its React/Next/shadcn runtime into PPSTOK",
+      "exclusions": [
+        "app/",
+        "public/"
+      ],
+      "path": "references/frontend-design/glasscn-components"
+    }
+  ]
+}

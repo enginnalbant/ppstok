@@ -21,6 +21,7 @@ export const EXCLUDED_FILES = new Set([
   'package-lock.json',
   'Cargo.lock',
   '.DS_Store',
+  '.git',
   'repo-tree-index.json'
 ]);
 
@@ -34,9 +35,10 @@ export const SENSITIVE_PATTERNS = [
 ];
 
 export const BINARY_EXTENSIONS = new Set([
-  '.wasm', '.png', '.jpg', '.jpeg', '.gif', '.ico', '.webp', '.svg',
-  '.pdf', '.zip', '.tar', '.gz', '.woff', '.woff2', '.ttf', '.eot',
-  '.mp4', '.mp3', '.o', '.rlib', '.so', '.bin'
+  '.wasm', '.png', '.jpg', '.jpeg', '.gif', '.ico', '.webp', '.svg', '.avif',
+  '.pdf', '.zip', '.tar', '.gz', '.woff', '.woff2', '.ttf', '.otf', '.eot',
+  '.mp4', '.mp3', '.wav', '.ogg', '.mov', '.webm', '.icns', '.psd',
+  '.o', '.rlib', '.so', '.bin'
 ]);
 
 export const SUPPORTED_EXTENSIONS = new Set([
@@ -76,6 +78,11 @@ export function detectLanguage(relPath) {
 }
 
 export function classifyModule(relPath) {
+  if (relPath.startsWith('references/frontend-design/')) {
+    const refRepo = relPath.split('/')[2];
+    return refRepo ? `references/${refRepo}` : 'references';
+  }
+  if (relPath.startsWith('references/')) return 'references';
   if (relPath.startsWith('rust/crates/')) {
     const crate = relPath.split('/')[2];
     return crate ? `rust/${crate}` : 'rust-workspace';
@@ -116,6 +123,7 @@ export function classifyModule(relPath) {
 }
 
 export function classifyLayer(relPath) {
+  if (relPath.startsWith('references/frontend-design/')) return 'design-reference';
   const base = relPath.split('/').pop() || '';
   if (
     relPath.endsWith('.spec.ts') ||

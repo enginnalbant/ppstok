@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T06:35:08.919Z",
-    "git_commit": "fb46e8a",
-    "mode": "incremental",
-    "duration_ms": 212,
-    "cache_hits": 1149,
-    "reparsed_files": 1,
+    "generated_at": "2026-12-22T09:44:10.181Z",
+    "git_commit": "27039e4",
+    "mode": "full",
+    "duration_ms": 1993,
+    "cache_hits": 0,
+    "reparsed_files": 4371,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 2157,
+    "confirmed_static_edges": 2167,
     "runtime_dynamic_edges": 9,
     "circular_dependencies": 0,
     "boundary_violations": 0
@@ -108,6 +108,11 @@
       "count": 24
     },
     {
+      "from": "features/shell",
+      "to": "features/shell",
+      "count": 23
+    },
+    {
       "from": "core/pdf",
       "to": "core/pdf",
       "count": 20
@@ -128,19 +133,14 @@
       "count": 19
     },
     {
+      "from": "features/shell",
+      "to": "core/state",
+      "count": 19
+    },
+    {
       "from": "features/mal-kabul",
       "to": "features/mal-kabul",
       "count": 17
-    },
-    {
-      "from": "features/shell",
-      "to": "core/state",
-      "count": 17
-    },
-    {
-      "from": "features/shell",
-      "to": "features/shell",
-      "count": 15
     },
     {
       "from": "rust/ai-platform-api",
@@ -13375,6 +13375,12 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/features/shell/components/glass-surface.component.ts",
+      "to": "src/app/features/shell/logic/shell-governance-guard.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
       "from": "src/app/features/shell/components/header-actions.component.ts",
       "to": "src/app/core/database/auth.service.ts",
       "kind": "confirmed_static",
@@ -13525,6 +13531,18 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/features/shell/components/workspace-overlay.component.ts",
+      "to": "src/app/features/shell/logic/shell-governance-guard.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/components/workspace-overlay.component.ts",
+      "to": "src/app/features/shell/components/glass-surface.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/features/shell/logic/shell-catalog.utils.ts",
       "to": "src/app/core/state/app-ui.service.ts",
       "kind": "confirmed_static",
@@ -13533,6 +13551,18 @@
     {
       "from": "src/app/features/shell/logic/shell-catalog.utils.ts",
       "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/logic/shell-governance-guard.utils.ts",
+      "to": "src/app/features/shell/logic/shell-reference-routing.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/logic/shell-migration-registry.utils.ts",
+      "to": "src/app/core/state/app-ui.service.ts",
       "kind": "confirmed_static",
       "is_type_only": true
     },
@@ -13580,7 +13610,19 @@
     },
     {
       "from": "src/app/features/shell/shell.barrel.ts",
+      "to": "src/app/features/shell/components/glass-surface.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/shell.barrel.ts",
       "to": "src/app/features/shell/components/mobile-dock.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/shell.barrel.ts",
+      "to": "src/app/features/shell/components/workspace-overlay.component.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -13593,6 +13635,24 @@
     {
       "from": "src/app/features/shell/shell.barrel.ts",
       "to": "src/app/features/shell/modals/print-preview-modal.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/shell-governance.spec.ts",
+      "to": "src/app/core/state/app-ui.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/tests/shell-governance.spec.ts",
+      "to": "src/app/features/shell/logic/shell-migration-registry.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/shell-governance.spec.ts",
+      "to": "src/app/features/shell/logic/shell-governance-guard.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -13897,7 +13957,7 @@
     },
     {
       "file": "src/app/core/state/app-ui.service.ts",
-      "fan_in": 58
+      "fan_in": 60
     },
     {
       "file": "src/app/features/inventory/services/inventory-dashboard.service.ts",

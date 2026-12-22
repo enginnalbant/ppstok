@@ -1,6 +1,6 @@
 # Repository Full-Tree & AI Knowledge Graph
 
-> Auto-generated on `2026-12-22T06:35:08.919Z` (commit `fb46e8a`). Do not hand-edit.
+> Auto-generated on `2026-12-22T09:44:10.181Z` (commit `27039e4`). Do not hand-edit.
 
 ## 1. Repository Root Tree
 
@@ -12,27 +12,29 @@ flowchart LR
   ROOT --> D__kiro[".kiro/ (1 indexed)"]
   ROOT --> D_backend["backend/ (7 indexed)"]
   ROOT --> D_database["database/ (11 indexed)"]
-  ROOT --> D_docs["docs/ (46 indexed)"]
+  ROOT --> D_docs["docs/ (55 indexed)"]
   ROOT --> D_infrastructure["infrastructure/ (2 indexed)"]
+  ROOT --> D_references["references/ (3203 indexed)"]
   ROOT --> D_rust["rust/ (112 indexed)"]
-  ROOT --> D_scripts["scripts/ (24 indexed)"]
+  ROOT --> D_scripts["scripts/ (26 indexed)"]
   ROOT --> D_services["services/ (65 indexed)"]
-  ROOT --> D_src["src/ (857 indexed)"]
+  ROOT --> D_src["src/ (864 indexed)"]
 ```
 
 ## 2. Typed Graph Statistics
 
 | Relation | Edge Count |
 |---|---:|
-| `IMPORTS` | 2157 |
-| `CONTAINS` | 1341 |
-| `BELONGS_TO` | 1087 |
-| `TESTS` | 120 |
-| `DOCUMENTS` | 57 |
+| `CONTAINS` | 5073 |
+| `REFERENCES` | 3203 |
+| `IMPORTS` | 2167 |
+| `BELONGS_TO` | 1098 |
+| `TESTS` | 122 |
+| `DOCUMENTS` | 64 |
 | `CONFIGURES` | 6 |
 
-- **Total Graph Nodes:** 1409
-- **Total Graph Edges:** 4768
+- **Total Graph Nodes:** 5148
+- **Total Graph Edges:** 11733
 
 ## 3. Cross-Layer Architecture Flow
 
@@ -46,7 +48,8 @@ flowchart TD
   CORE -.-> RS_GRAPH["rust/crates/graph-service (Knowledge Graph)"]
   CORE -.-> RS_EW["rust/crates/event-worker (Outbox Relay & DLQ)"]
   RS_EW --> DB["database/ & backend/db/ (PostgreSQL Schemas)"]
-  DOCS["docs/ (ADR, Security, Runbooks, Reports)"] -.-> UI
+  DOCS["docs/ (ADR, Security, Runbooks, Reports, Frontend Design)"] -.-> UI
   DOCS -.-> CORE
   DOCS -.-> RS_AI
+  REFS["references/frontend-design/ (6 Pinned Submodules)"] -.-> DOCS
 ```

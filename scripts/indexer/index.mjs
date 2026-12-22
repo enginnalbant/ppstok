@@ -168,9 +168,12 @@ function run() {
     reparsed++;
     const content = buf.toString('utf8');
     const lines = content.split('\n').length;
+    const layer = classifyLayer(f.rel);
     let parsed;
     try {
-      if (language === 'typescript' || language === 'javascript') {
+      if (layer === 'design-reference') {
+        parsed = parseGenericFile(f.rel, content, language);
+      } else if (language === 'typescript' || language === 'javascript') {
         parsed = parseTypeScriptFile(f.rel, content);
       } else if (language === 'rust') {
         parsed = parseRustFile(f.rel, content);
@@ -191,7 +194,7 @@ function run() {
       extension: extname(f.rel),
       language,
       module: classifyModule(f.rel),
-      layer: classifyLayer(f.rel),
+      layer,
       size_bytes: f.size,
       lines,
       hash,

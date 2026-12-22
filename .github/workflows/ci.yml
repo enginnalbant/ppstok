@@ -11,6 +11,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          submodules: recursive
 
       - name: Verify single lockfile policy (bun.lock only)
         run: |
@@ -37,6 +39,9 @@ jobs:
 
       - name: Install dependencies (frozen bun.lock)
         run: bun install --frozen-lockfile
+
+      - name: Verify frontend design references, licenses & repo hygiene
+        run: bun run verify:frontend-governance
 
       - name: Verify wasm32-unknown-unknown target is installed
         run: |

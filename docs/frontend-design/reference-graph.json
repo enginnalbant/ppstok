@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-22",
+  "sourceManifest": "docs/frontend-design/reference-manifest.json",
+  "nodes": [
+    {
+      "id": "repo:superpowers",
+      "kind": "repository",
+      "label": "Superpowers",
+      "url": "https://github.com/obra/superpowers.git",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "path": "references/frontend-design/superpowers"
+    },
+    {
+      "id": "role:superpowers",
+      "kind": "reference-role",
+      "label": "Agent workflow, brainstorming, plan writing, TDD, review and implementation discipline"
+    },
+    {
+      "id": "repo:apple-design-skill",
+      "kind": "repository",
+      "label": "Apple Design Skill",
+      "url": "https://github.com/dickwu/apple-design-skill.git",
+      "commit": "eb3fb3a0dccdd957c53a48a28c258cd9163d942b",
+      "path": "references/frontend-design/apple-design-skill"
+    },
+    {
+      "id": "role:apple-design-skill",
+      "kind": "reference-role",
+      "label": "Platform-aware design review, accessibility, materials, Liquid Glass, layout and motion guidance"
+    },
+    {
+      "id": "repo:taste-skill",
+      "kind": "repository",
+      "label": "Taste Skill",
+      "url": "https://github.com/Leonxlnx/taste-skill.git",
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "path": "references/frontend-design/taste-skill"
+    },
+    {
+      "id": "role:taste-skill",
+      "kind": "reference-role",
+      "label": "Art direction, visual distinction, layout craft, motion, typography, copy and browser visual inspection"
+    },
+    {
+      "id": "repo:ui-ux-pro-max-skill",
+      "kind": "repository",
+      "label": "UI UX Pro Max",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "commit": "08bf7cb659675b8a5a7957904bc36315f0f798fe",
+      "path": "references/frontend-design/ui-ux-pro-max-skill"
+    },
+    {
+      "id": "role:ui-ux-pro-max-skill",
+      "kind": "reference-role",
+      "label": "Searchable UI patterns, palettes, font pairings, UX rules, icons, chart patterns and stack-specific guidance"
+    },
+    {
+      "id": "repo:liquidgl",
+      "kind": "repository",
+      "label": "liquidGL",
+      "url": "https://github.com/naughtyduk/liquidGL.git",
+      "commit": "88f681ab7035fd55b04f63edff1841e32c4199e9",
+      "path": "references/frontend-design/liquidGL"
+    },
+    {
+      "id": "role:liquidgl",
+      "kind": "reference-role",
+      "label": "Optical glass/refraction rendering and low-level GPU surface integration"
+    },
+    {
+      "id": "repo:glasscn-components",
+      "kind": "repository",
+      "label": "glasscn-components",
+      "url": "https://github.com/kostyniuk/glasscn-components.git",
+      "commit": "15aa50012e6b7e3c84861e66c41f2b911237c685",
+      "path": "references/frontend-design/glasscn-components"
+    },
+    {
+      "id": "role:glasscn-components",
+      "kind": "reference-role",
+      "label": "Glass material variants and component interaction/style references"
+    },
+    {
+      "id": "ppstok:angular-shell",
+      "kind": "ppstok-subsystem",
+      "label": "Angular shell and workspace"
+    },
+    {
+      "id": "ppstok:tokens",
+      "kind": "ppstok-subsystem",
+      "label": "Design tokens"
+    },
+    {
+      "id": "ppstok:glass",
+      "kind": "ppstok-subsystem",
+      "label": "Glass material system"
+    },
+    {
+      "id": "ppstok:windowing",
+      "kind": "ppstok-subsystem",
+      "label": "Window manager and split layout"
+    },
+    {
+      "id": "ppstok:motion",
+      "kind": "ppstok-subsystem",
+      "label": "Motion system"
+    },
+    {
+      "id": "ppstok:rendering",
+      "kind": "ppstok-subsystem",
+      "label": "GPU rendering adapters"
+    },
+    {
+      "id": "ppstok:accessibility",
+      "kind": "ppstok-subsystem",
+      "label": "Accessibility and reduced effects"
+    },
+    {
+      "id": "ppstok:ai-ui",
+      "kind": "ppstok-subsystem",
+      "label": "AI workspace orchestration"
+    },
+    {
+      "id": "ppstok:quality",
+      "kind": "ppstok-subsystem",
+      "label": "Visual and interaction quality gates"
+    },
+    {
+      "id": "ppstok:delivery",
+      "kind": "ppstok-subsystem",
+      "label": "Agent delivery workflow"
+    }
+  ],
+  "edges": [
+    { "from": "repo:superpowers", "to": "role:superpowers", "relation": "PROVIDES" },
+    { "from": "repo:apple-design-skill", "to": "role:apple-design-skill", "relation": "PROVIDES" },
+    { "from": "repo:taste-skill", "to": "role:taste-skill", "relation": "PROVIDES" },
+    { "from": "repo:ui-ux-pro-max-skill", "to": "role:ui-ux-pro-max-skill", "relation": "PROVIDES" },
+    { "from": "repo:liquidgl", "to": "role:liquidgl", "relation": "PROVIDES" },
+    { "from": "repo:glasscn-components", "to": "role:glasscn-components", "relation": "PROVIDES" },
+    { "from": "repo:superpowers", "to": "ppstok:delivery", "relation": "INFORMS" },
+    { "from": "repo:apple-design-skill", "to": "ppstok:accessibility", "relation": "CONSTRAINS" },
+    { "from": "repo:apple-design-skill", "to": "ppstok:glass", "relation": "CONSTRAINS" },
+    { "from": "repo:taste-skill", "to": "ppstok:quality", "relation": "INFORMS" },
+    { "from": "repo:taste-skill", "to": "ppstok:tokens", "relation": "INFORMS" },
+    { "from": "repo:ui-ux-pro-max-skill", "to": "ppstok:tokens", "relation": "INFORMS" },
+    { "from": "repo:ui-ux-pro-max-skill", "to": "ppstok:angular-shell", "relation": "INFORMS" },
+    { "from": "repo:ui-ux-pro-max-skill", "to": "ppstok:accessibility", "relation": "INFORMS" },
+    { "from": "repo:glasscn-components", "to": "ppstok:glass", "relation": "INFORMS" },
+    { "from": "repo:glasscn-components", "to": "ppstok:tokens", "relation": "INFORMS" },
+    { "from": "repo:liquidgl", "to": "ppstok:rendering", "relation": "IMPLEMENTS" },
+    { "from": "repo:liquidgl", "to": "ppstok:glass", "relation": "IMPLEMENTS" },
+    { "from": "ppstok:glass", "to": "ppstok:angular-shell", "relation": "COMPOSES" },
+    { "from": "ppstok:windowing", "to": "ppstok:angular-shell", "relation": "COMPOSES" },
+    { "from": "ppstok:rendering", "to": "ppstok:glass", "relation": "ENHANCES" },
+    { "from": "ppstok:accessibility", "to": "ppstok:glass", "relation": "GOVERNS" },
+    { "from": "ppstok:ai-ui", "to": "ppstok:windowing", "relation": "ORCHESTRATES" },
+    { "from": "ppstok:quality", "to": "ppstok:angular-shell", "relation": "TESTS" },
+    { "from": "ppstok:delivery", "to": "ppstok:quality", "relation": "GOVERNS" }
+  ]
+}

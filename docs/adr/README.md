@@ -21,4 +21,13 @@ Bu dizin, PPSTOK çekirdek ERP ve AI/graf/Rust servislerinin tüm aktif mimari k
 | [ADR-004](./ADR-004-security-membership-rbac.md) | Verified Identity, Membership Model & Deny-by-Default RBAC/ABAC | Accepted | `src/app/core/database/auth.service.ts`, `services/ai-service/api/auth.py` |
 | [ADR-005](./ADR-005-rust-backend-consolidation.md) | Rust Backend Consolidation (`graph-service`, `event-worker`, `ai-platform-api`) | Accepted | `rust/crates/{graph-service,event-worker,ai-platform-api}/` |
 
-İlgili merkezler: [`docs/README.md`](../README.md) · [`docs/runbooks/README.md`](../runbooks/README.md) · [`docs/security/README.md`](../security/README.md)
+## Frontend Workspace Yeniden İnşa Kararları (`ADR-006`–`ADR-009`)
+
+| ADR | Başlık | Durum | İlgili Kod / Yönetişim |
+|---|---|---|---|
+| [ADR-006](./ADR-006-angular-native-glass-layer.md) | Angular-Native Glass Layer (Zero React Runtime) | Accepted | `src/app/features/shell/`, `docs/frontend-design/`, `scripts/verify-frontend-licenses.mjs` |
+| [ADR-007](./ADR-007-workspace-window-manager.md) | In-Page Workspace Window Manager & Staged Route-to-Window Adapter | Accepted | `src/app/features/shell/logic/shell-migration-registry.utils.ts` |
+| [ADR-008](./ADR-008-optional-gpu-rendering-fallback.md) | Optional GPU Rendering Adapter & Mandatory CSS-Only Fallback | Accepted | `src/app/features/shell/logic/shell-governance-guard.utils.ts`, `references/frontend-design/liquidGL` |
+| [ADR-009](./ADR-009-workspace-persistence-separation.md) | Workspace Persistence Separation from Business Data | Accepted | `src/app/features/shell/logic/shell-governance-guard.utils.ts`, `firestore.rules` |
+
+İlgili merkezler: [`docs/README.md`](../README.md) · [`docs/frontend-design/REFERENCE_CATALOG.md`](../frontend-design/REFERENCE_CATALOG.md) · [`docs/runbooks/README.md`](../runbooks/README.md) · [`docs/security/README.md`](../security/README.md)

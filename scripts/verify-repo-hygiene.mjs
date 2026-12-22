@@ -20,11 +20,11 @@ for (const bad of ['package-lock.json', 'yarn.lock', 'pnpm-lock.yaml']) {
   if (existsSync(join(ROOT, bad))) errors.push(`Competing lockfile present: ${bad}`);
 }
 
-// 2. Server-only deps isolated from root frontend manifest
+// 2. Server-only & non-Angular runtime deps isolated from root frontend manifest
 const rootPkg = JSON.parse(readFileSync(join(ROOT, 'package.json'), 'utf8'));
 const allRootDeps = { ...(rootPkg.dependencies || {}), ...(rootPkg.devDependencies || {}) };
-for (const dep of ['pg', '@types/pg', 'drizzle-orm', 'drizzle-kit', 'firebase-admin', 'dotenv']) {
-  if (dep in allRootDeps) errors.push(`Server-only dependency leaked into root package.json: ${dep}`);
+for (const dep of ['pg', '@types/pg', 'drizzle-orm', 'drizzle-kit', 'firebase-admin', 'dotenv', 'react', 'react-dom', 'next']) {
+  if (dep in allRootDeps) errors.push(`Forbidden server-only or non-Angular runtime dependency in root package.json: ${dep}`);
 }
 
 // 3. Tracked sensitive/binary artifact scan

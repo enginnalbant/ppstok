@@ -24,6 +24,7 @@ const EXCLUDED_FILES: &[&str] = &[
     "package-lock.json",
     "Cargo.lock",
     ".DS_Store",
+    ".git",
     "repo-tree-index.json",
 ];
 

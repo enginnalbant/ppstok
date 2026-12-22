@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 84
-- **Total Test Cases:** 328
+- **Test Files:** 85
+- **Total Test Cases:** 336
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -92,13 +92,13 @@
 | `src/app/features/inventory/tests/stock-wizard-view.spec.ts` | node:test | 6 | models, core/import-export, features/inventory |
 | `src/app/features/mal-kabul/logic/mal-kabul-vertical-slice.spec.ts` | node:test | 3 | core/domain, models, features/mal-kabul |
 | `src/app/features/purchasing/tests/requisition-selection.spec.ts` | node:test | 5 | features/purchasing |
+| `src/app/features/shell/tests/shell-governance.spec.ts` | node:test | 8 | core/state, features/shell |
 
 ## Modules Without Direct Unit Tests
 - `core/AGENTS.md`
 - `core/charts`
 - `core/product-intelligence`
 - `core/seed`
-- `core/state`
 - `features/aisrp`
 - `features/fason`
 - `features/islerim`
@@ -106,6 +106,5 @@
 - `features/orders`
 - `features/planning`
 - `features/product-intelligence`
-- `features/shell`
 - `features/tools`
 - `rust/product-intelligence-api`
