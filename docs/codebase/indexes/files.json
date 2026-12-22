@@ -2,24 +2,24 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T12:00:00.781Z",
-    "git_commit": "e933ff2",
+    "generated_at": "2026-12-22T12:13:44.275Z",
+    "git_commit": "dc1b04e",
     "mode": "incremental",
-    "duration_ms": 660,
+    "duration_ms": 772,
     "cache_hits": 4492,
-    "reparsed_files": 2,
+    "reparsed_files": 8,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 6724,
-    "total_indexed": 4494,
+    "total_discovered": 6730,
+    "total_indexed": 4500,
     "total_excluded": 1995,
     "total_unindexed": 258,
     "by_language": {
-      "markdown": 609,
+      "markdown": 610,
       "yaml": 23,
       "json": 470,
-      "typescript": 912,
+      "typescript": 917,
       "toml": 12,
       "sql": 11,
       "python": 257,
@@ -1140,6 +1140,20 @@
       "lines": 40,
       "size_bytes": 6451,
       "hash": "54129e3448487b6e",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/liquid-glass/04-liquidgl/PHASE4_INTEGRATION_DESIGN.md",
+      "name": "PHASE4_INTEGRATION_DESIGN.md",
+      "directory": "docs/liquid-glass/04-liquidgl",
+      "language": "markdown",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lines": 53,
+      "size_bytes": 5000,
+      "hash": "0224f8f1c067e0cf",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -66075,14 +66089,16 @@
       "language": "typescript",
       "module": "features/shell",
       "layer": "ui-component",
-      "lines": 123,
-      "size_bytes": 6608,
-      "hash": "573a605b37006ebc",
+      "lines": 141,
+      "size_bytes": 7855,
+      "hash": "5a93cccc57179c18",
       "exports": [
         "AppearanceStudioComponent"
       ],
       "symbol_count": 8,
       "dependencies": [
+        "src/app/features/shell/liquid-glass/liquid-glass-runtime.engine.ts",
+        "src/app/features/shell/liquid-glass/engine/glass-quality.utils.ts",
         "src/app/features/shell/design-system/design-tokens.utils.ts",
         "src/app/features/shell/logic/appearance-studio.utils.ts",
         "src/app/features/shell/logic/z0-wallpaper-engine.utils.ts"
@@ -67232,6 +67248,115 @@
       "dependencies": []
     },
     {
+      "path": "src/app/features/shell/liquid-glass/engine/glass-quality.utils.ts",
+      "name": "glass-quality.utils.ts",
+      "directory": "src/app/features/shell/liquid-glass/engine",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 124,
+      "size_bytes": 4837,
+      "hash": "41cbfb7b4e223534",
+      "exports": [
+        "QualityTier",
+        "EffectsMode",
+        "GlassCapabilities",
+        "MAX_GL_SURFACES",
+        "LENS_RESOLUTION",
+        "detectCapabilities",
+        "selectTier",
+        "FrameSamplerOptions",
+        "DEFAULT_SAMPLER",
+        "FrameSampler"
+      ],
+      "symbol_count": 12,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/engine/lens-params.utils.ts",
+      "name": "lens-params.utils.ts",
+      "directory": "src/app/features/shell/liquid-glass/engine",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 52,
+      "size_bytes": 1666,
+      "hash": "a92c3e2507a31701",
+      "exports": [
+        "LensParams",
+        "FROST_MAX_PX",
+        "SNAPSHOT_SELECTOR",
+        "mapProfileToLensParams"
+      ],
+      "symbol_count": 4,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
+        "src/app/features/shell/liquid-glass/engine/glass-quality.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/engine/liquid-glass-core.ts",
+      "name": "liquid-glass-core.ts",
+      "directory": "src/app/features/shell/liquid-glass/engine",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "config",
+      "lines": 154,
+      "size_bytes": 6220,
+      "hash": "638ffafc7cc29c54",
+      "exports": [
+        "LensHandle",
+        "LensFactory",
+        "SurfaceOptions",
+        "EngineCounters",
+        "LiquidGlassCore"
+      ],
+      "symbol_count": 25,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
+        "src/app/features/shell/liquid-glass/engine/glass-quality.utils.ts",
+        "src/app/features/shell/liquid-glass/engine/lens-params.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/engine/liquid-glass-engine.spec.ts",
+      "name": "liquid-glass-engine.spec.ts",
+      "directory": "src/app/features/shell/liquid-glass/engine",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "test",
+      "lines": 157,
+      "size_bytes": 6557,
+      "hash": "7c3beae3b5415a8a",
+      "exports": [],
+      "symbol_count": 1,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/engine/liquid-glass-core.ts",
+        "src/app/features/shell/liquid-glass/engine/glass-quality.utils.ts",
+        "src/app/features/shell/liquid-glass/engine/lens-params.utils.ts",
+        "src/app/features/shell/liquid-glass/engine/motion-ownership.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/engine/motion-ownership.utils.ts",
+      "name": "motion-ownership.utils.ts",
+      "directory": "src/app/features/shell/liquid-glass/engine",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 34,
+      "size_bytes": 1961,
+      "hash": "9609a241afa9dc78",
+      "exports": [
+        "MotionOwner",
+        "MotionOwnership",
+        "MOTION_OWNERSHIP",
+        "findOwnershipConflicts"
+      ],
+      "symbol_count": 4,
+      "dependencies": []
+    },
+    {
       "path": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.html",
       "name": "glass-catalog-preview.component.html",
       "directory": "src/app/features/shell/liquid-glass",
@@ -67374,17 +67499,19 @@
       "language": "typescript",
       "module": "features/shell",
       "layer": "config",
-      "lines": 120,
-      "size_bytes": 4070,
-      "hash": "e57c015eb6f70565",
+      "lines": 156,
+      "size_bytes": 6424,
+      "hash": "e3c6f8cafdaba256",
       "exports": [
         "ActiveGlassBackend",
         "LiquidGlassRuntimeEngine"
       ],
-      "symbol_count": 13,
+      "symbol_count": 26,
       "dependencies": [
         "src/app/features/shell/liquid-glass/glass-theme.engine.ts",
-        "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts"
+        "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
+        "src/app/features/shell/liquid-glass/engine/liquid-glass-core.ts",
+        "src/app/features/shell/liquid-glass/engine/glass-quality.utils.ts"
       ]
     },
     {

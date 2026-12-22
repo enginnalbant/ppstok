@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T12:00:00.781Z",
-    "git_commit": "e933ff2",
+    "generated_at": "2026-12-22T12:13:44.275Z",
+    "git_commit": "dc1b04e",
     "mode": "incremental",
-    "duration_ms": 660,
+    "duration_ms": 772,
     "cache_hits": 4492,
-    "reparsed_files": 2,
+    "reparsed_files": 8,
     "analysis_status": "complete"
   },
   "modules": [
@@ -779,7 +779,7 @@
     },
     {
       "name": "docs/liquid-glass",
-      "file_count": 11,
+      "file_count": 12,
       "files": [
         "docs/liquid-glass/01-audit/01-environment-and-submodules.md",
         "docs/liquid-glass/01-audit/02-glasscn-deep-audit.md",
@@ -791,7 +791,8 @@
         "docs/liquid-glass/01-audit/08-performance-baseline-and-risks.md",
         "docs/liquid-glass/02-foundation/DESIGN_FOUNDATION_AND_CONTRAST_REPORT.md",
         "docs/liquid-glass/03-glasscn-kit/GLASSCN_ANGULAR_KIT_REPORT.md",
-        "docs/liquid-glass/03-glasscn-kit/PHASE3_ARCHITECTURE_AND_API_CONTRACT.md"
+        "docs/liquid-glass/03-glasscn-kit/PHASE3_ARCHITECTURE_AND_API_CONTRACT.md",
+        "docs/liquid-glass/04-liquidgl/PHASE4_INTEGRATION_DESIGN.md"
       ],
       "services": [],
       "components": [],
@@ -2243,7 +2244,7 @@
     },
     {
       "name": "features/shell",
-      "file_count": 126,
+      "file_count": 131,
       "files": [
         "src/app/features/shell/ai-experience/adaptive-personalization.utils.ts",
         "src/app/features/shell/ai-experience/ai-action-safety.utils.ts",
@@ -2309,6 +2310,11 @@
         "src/app/features/shell/glasscn/glass-workspace-skeletons.component.ts",
         "src/app/features/shell/glasscn/hybrid-icon-registry.utils.ts",
         "src/app/features/shell/liquid-glass/accessibility.engine.ts",
+        "src/app/features/shell/liquid-glass/engine/glass-quality.utils.ts",
+        "src/app/features/shell/liquid-glass/engine/lens-params.utils.ts",
+        "src/app/features/shell/liquid-glass/engine/liquid-glass-core.ts",
+        "src/app/features/shell/liquid-glass/engine/liquid-glass-engine.spec.ts",
+        "src/app/features/shell/liquid-glass/engine/motion-ownership.utils.ts",
         "src/app/features/shell/liquid-glass/glass-catalog-preview.component.html",
         "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
         "src/app/features/shell/liquid-glass/glass-motion-runtime.engine.ts",
@@ -2446,6 +2452,9 @@
         "src/app/features/shell/design-system/liquid-lens-adapter.utils.ts",
         "src/app/features/shell/design-system/typography-icons.utils.ts",
         "src/app/features/shell/glasscn/hybrid-icon-registry.utils.ts",
+        "src/app/features/shell/liquid-glass/engine/glass-quality.utils.ts",
+        "src/app/features/shell/liquid-glass/engine/lens-params.utils.ts",
+        "src/app/features/shell/liquid-glass/engine/motion-ownership.utils.ts",
         "src/app/features/shell/liquid-glass/glass-theme-state.utils.ts",
         "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
         "src/app/features/shell/liquid-glass/surface-layer.utils.ts",
@@ -2483,6 +2492,7 @@
         "src/app/features/shell/ui/wizard-feedback.utils.ts"
       ],
       "test_files": [
+        "src/app/features/shell/liquid-glass/engine/liquid-glass-engine.spec.ts",
         "src/app/features/shell/tests/ai-experience-and-safety.spec.ts",
         "src/app/features/shell/tests/architecture-design-system.spec.ts",
         "src/app/features/shell/tests/components-and-shell-subsystems.spec.ts",

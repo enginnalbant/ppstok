@@ -31,7 +31,7 @@
 | `docs/architecture` | 3 | 0 | 0 | 0 | 0 |
 | `docs/domain` | 2 | 0 | 0 | 0 | 0 |
 | `docs/frontend-design` | 12 | 0 | 0 | 0 | 0 |
-| `docs/liquid-glass` | 11 | 0 | 0 | 0 | 0 |
+| `docs/liquid-glass` | 12 | 0 | 0 | 0 | 0 |
 | `docs/operations` | 2 | 0 | 0 | 0 | 0 |
 | `docs/product-intelligence` | 10 | 0 | 0 | 0 | 0 |
 | `docs/reports` | 7 | 0 | 0 | 0 | 0 |
@@ -51,7 +51,7 @@
 | `features/planning` | 10 | 0 | 10 | 0 | 0 |
 | `features/product-intelligence` | 29 | 0 | 28 | 0 | 0 |
 | `features/purchasing` | 73 | 4 | 60 | 7 | 1 |
-| `features/shell` | 126 | 3 | 56 | 45 | 11 |
+| `features/shell` | 131 | 3 | 56 | 48 | 12 |
 | `features/tools` | 3 | 1 | 1 | 0 | 0 |
 | `infrastructure` | 2 | 0 | 0 | 0 | 0 |
 | `models` | 20 | 0 | 0 | 0 | 0 |

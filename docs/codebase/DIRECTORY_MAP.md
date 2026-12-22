@@ -28,6 +28,7 @@
 | `docs/liquid-glass/01-audit` | 8 |
 | `docs/liquid-glass/02-foundation` | 1 |
 | `docs/liquid-glass/03-glasscn-kit` | 2 |
+| `docs/liquid-glass/04-liquidgl` | 1 |
 | `docs/operations` | 2 |
 | `docs/product-intelligence` | 10 |
 | `docs/reports` | 7 |
@@ -665,6 +666,7 @@
 | `src/app/features/shell/design-system` | 3 |
 | `src/app/features/shell/glasscn` | 31 |
 | `src/app/features/shell/liquid-glass` | 15 |
+| `src/app/features/shell/liquid-glass/engine` | 5 |
 | `src/app/features/shell/logic` | 19 |
 | `src/app/features/shell/modals` | 2 |
 | `src/app/features/shell/quality` | 4 |

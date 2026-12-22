@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T12:00:00.781Z",
-    "git_commit": "e933ff2",
+    "generated_at": "2026-12-22T12:13:44.275Z",
+    "git_commit": "dc1b04e",
     "mode": "incremental",
-    "duration_ms": 660,
+    "duration_ms": 772,
     "cache_hits": 4492,
-    "reparsed_files": 2,
+    "reparsed_files": 8,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 96,
-    "total_test_cases": 389
+    "total_test_files": 97,
+    "total_test_cases": 399
   },
   "tested_modules": [
     "core/aisrp",
@@ -2751,6 +2751,65 @@
       ],
       "tested_modules": [
         "features/purchasing"
+      ]
+    },
+    {
+      "file": "src/app/features/shell/liquid-glass/engine/liquid-glass-engine.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "Phase 4 LiquidGlassCore",
+        "Phase 4 tiers, sampler, mapping, motion matrix"
+      ],
+      "cases": [
+        {
+          "name": "registers, caps GL surfaces at 3 and drops lowest priority first",
+          "line": 28
+        },
+        {
+          "name": "never creates lenses for business-critical surfaces or at tier <= 1",
+          "line": 40
+        },
+        {
+          "name": "tier 2 allows a single lens; pause/resume and context loss tear down",
+          "line": 53
+        },
+        {
+          "name": "leak test: 200 create/destroy cycles return GPU handles to baseline",
+          "line": 72
+        },
+        {
+          "name": "destroys a lens that finishes creating after its surface was unregistered",
+          "line": 87
+        },
+        {
+          "name": "survives factory failure (WebGL off → no lenses, no throw)",
+          "line": 105
+        },
+        {
+          "name": "selects tiers from capabilities and user mode",
+          "line": 114
+        },
+        {
+          "name": "downgrades after 2 bad windows and upgrades only after cooldown + 5 good windows",
+          "line": 125
+        },
+        {
+          "name": "maps profiles within liquid-gl ranges and disables specular on reduced motion / lower tiers",
+          "line": 141
+        },
+        {
+          "name": "motion ownership matrix has no conflicts",
+          "line": 150
+        }
+      ],
+      "tested_files": [
+        "src/app/features/shell/liquid-glass/engine/liquid-glass-core.ts",
+        "src/app/features/shell/liquid-glass/engine/glass-quality.utils.ts",
+        "src/app/features/shell/liquid-glass/engine/lens-params.utils.ts",
+        "src/app/features/shell/liquid-glass/engine/motion-ownership.utils.ts"
+      ],
+      "tested_modules": [
+        "features/shell"
       ]
     },
     {

@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T12:00:00.781Z",
-    "git_commit": "e933ff2",
+    "generated_at": "2026-12-22T12:13:44.275Z",
+    "git_commit": "dc1b04e",
     "mode": "incremental",
-    "duration_ms": 660,
+    "duration_ms": 772,
     "cache_hits": 4492,
-    "reparsed_files": 2,
+    "reparsed_files": 8,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 2389,
+    "confirmed_static_edges": 2402,
     "runtime_dynamic_edges": 9,
     "circular_dependencies": 0,
     "boundary_violations": 0
@@ -23,13 +23,13 @@
       "count": 360
     },
     {
-      "from": "core/aisrp",
-      "to": "core/aisrp",
-      "count": 235
-    },
-    {
       "from": "features/shell",
       "to": "features/shell",
+      "count": 248
+    },
+    {
+      "from": "core/aisrp",
+      "to": "core/aisrp",
       "count": 235
     },
     {
@@ -13399,6 +13399,18 @@
     },
     {
       "from": "src/app/features/shell/components/appearance-studio.component.ts",
+      "to": "src/app/features/shell/liquid-glass/liquid-glass-runtime.engine.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/components/appearance-studio.component.ts",
+      "to": "src/app/features/shell/liquid-glass/engine/glass-quality.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/components/appearance-studio.component.ts",
       "to": "src/app/features/shell/design-system/design-tokens.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": true
@@ -14160,6 +14172,60 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/features/shell/liquid-glass/engine/lens-params.utils.ts",
+      "to": "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/engine/lens-params.utils.ts",
+      "to": "src/app/features/shell/liquid-glass/engine/glass-quality.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/engine/liquid-glass-core.ts",
+      "to": "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/engine/liquid-glass-core.ts",
+      "to": "src/app/features/shell/liquid-glass/engine/glass-quality.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/engine/liquid-glass-core.ts",
+      "to": "src/app/features/shell/liquid-glass/engine/lens-params.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/engine/liquid-glass-engine.spec.ts",
+      "to": "src/app/features/shell/liquid-glass/engine/liquid-glass-core.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/engine/liquid-glass-engine.spec.ts",
+      "to": "src/app/features/shell/liquid-glass/engine/glass-quality.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/engine/liquid-glass-engine.spec.ts",
+      "to": "src/app/features/shell/liquid-glass/engine/lens-params.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/engine/liquid-glass-engine.spec.ts",
+      "to": "src/app/features/shell/liquid-glass/engine/motion-ownership.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
       "to": "src/app/features/shell/glasscn/glass-alert.component.ts",
       "kind": "confirmed_static",
@@ -14336,6 +14402,18 @@
     {
       "from": "src/app/features/shell/liquid-glass/liquid-glass-runtime.engine.ts",
       "to": "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/liquid-glass-runtime.engine.ts",
+      "to": "src/app/features/shell/liquid-glass/engine/liquid-glass-core.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/liquid-glass-runtime.engine.ts",
+      "to": "src/app/features/shell/liquid-glass/engine/glass-quality.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -15357,6 +15435,10 @@
       "fan_in": 14
     },
     {
+      "file": "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
+      "fan_in": 14
+    },
+    {
       "file": "src/app/core/domain/order-summary.utils.ts",
       "fan_in": 13
     },
@@ -15398,10 +15480,6 @@
     },
     {
       "file": "src/app/features/shell/glasscn/glass-icon.component.ts",
-      "fan_in": 12
-    },
-    {
-      "file": "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
       "fan_in": 12
     }
   ]

@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T12:00:00.781Z",
-    "git_commit": "e933ff2",
+    "generated_at": "2026-12-22T12:13:44.275Z",
+    "git_commit": "dc1b04e",
     "mode": "incremental",
-    "duration_ms": 660,
+    "duration_ms": 772,
     "cache_hits": 4492,
-    "reparsed_files": 2,
+    "reparsed_files": 8,
     "analysis_status": "complete"
   },
   "architecture_note": "Client-side Angular SPA with Firebase Cloud Firestore and local Rust/WASM engine; no custom HTTP backend server.",

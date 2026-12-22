@@ -1,4 +1,6 @@
-import { ChangeDetectionStrategy, Component, input, output } from '@angular/core';
+import { ChangeDetectionStrategy, Component, inject, input, output } from '@angular/core';
+import { LiquidGlassRuntimeEngine } from '../liquid-glass/liquid-glass-runtime.engine';
+import type { EffectsMode } from '../liquid-glass/engine/glass-quality.utils';
 import type { AccentFamily, DensityToken, ThemeModeToken, TransparencyModeToken } from '../design-system/design-tokens.utils';
 import type { AppearancePreferences } from '../logic/appearance-studio.utils';
 import { WALLPAPER_CATALOG } from '../logic/z0-wallpaper-engine.utils';
@@ -81,6 +83,17 @@ import { WALLPAPER_CATALOG } from '../logic/z0-wallpaper-engine.utils';
                 </div>
               </div>
             </div>
+            <div class="space-y-1.5">
+              <div class="font-semibold" style="color: var(--pp-text-secondary);">Efektler (Kalite: Seviye {{ gl.tier() }})</div>
+              <div class="flex gap-1.5" role="radiogroup" aria-label="Efektler">
+                @for (e of effects; track e.id) {
+                  <button type="button" role="radio" [attr.aria-checked]="gl.effectsMode() === e.id" (click)="gl.setEffectsMode(e.id)"
+                          class="px-2.5 py-1 rounded-lg cursor-pointer pp-glass-subtle"
+                          [style.background]="gl.effectsMode() === e.id ? 'var(--pp-accent)' : ''"
+                          [style.color]="gl.effectsMode() === e.id ? 'var(--pp-accent-fg)' : ''">{{ e.label }}</button>
+                }
+              </div>
+            </div>
           </div>
 
           <footer class="px-5 py-3 flex items-center justify-between border-t" style="border-color: var(--pp-border-subtle);">
@@ -104,6 +117,11 @@ export class AppearanceStudioComponent {
   readonly cancelled = output<void>();
   readonly resetRequested = output<void>();
 
+  readonly gl = inject(LiquidGlassRuntimeEngine);
+  readonly effects: readonly { id: EffectsMode; label: string }[] = [
+    { id: 'full', label: 'Tam' }, { id: 'reduced', label: 'Azaltılmış' },
+    { id: 'off', label: 'Kapalı' }, { id: 'auto', label: 'Otomatik' }
+  ];
   readonly wallpapers = WALLPAPER_CATALOG;
   readonly themes: readonly { id: ThemeModeToken; label: string }[] = [
     { id: 'dark-graphite', label: 'Koyu Grafit' },

@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 96
-- **Total Test Cases:** 389
+- **Test Files:** 97
+- **Total Test Cases:** 399
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -92,6 +92,7 @@
 | `src/app/features/inventory/tests/stock-wizard-view.spec.ts` | node:test | 6 | models, core/import-export, features/inventory |
 | `src/app/features/mal-kabul/logic/mal-kabul-vertical-slice.spec.ts` | node:test | 3 | core/domain, models, features/mal-kabul |
 | `src/app/features/purchasing/tests/requisition-selection.spec.ts` | node:test | 5 | features/purchasing |
+| `src/app/features/shell/liquid-glass/engine/liquid-glass-engine.spec.ts` | node:test | 10 | features/shell |
 | `src/app/features/shell/tests/ai-experience-and-safety.spec.ts` | node:test | 3 | features/shell |
 | `src/app/features/shell/tests/architecture-design-system.spec.ts` | node:test | 6 | features/shell |
 | `src/app/features/shell/tests/components-and-shell-subsystems.spec.ts` | node:test | 6 | core/domain, features/shell |
