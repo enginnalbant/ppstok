@@ -56,6 +56,8 @@ export class App implements OnInit, OnDestroy {
   // Cross-domain host bridge bindings used by Cari & Inventory tabs
   readonly selectedCariFilter = this.orders.selectedCariFilter;
   readonly searchQuery = this.orders.searchQuery;
+  readonly isGlassCatalogMode =
+    typeof window !== 'undefined' && new URLSearchParams(window.location.search).get('shell') === 'catalog';
 
   constructor() {
     this.ui.initResizeListener();

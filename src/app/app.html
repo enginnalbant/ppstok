@@ -17,6 +17,8 @@
       </button>
     </div>
   </div>
+} @else if (isGlassCatalogMode) {
+  <app-glass-catalog-preview />
 } @else if (workspace.shellMode() === 'workspace') {
   <app-workspace-shell />
 } @else {

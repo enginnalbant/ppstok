@@ -1,6 +1,7 @@
 @import "tailwindcss" source(".");
 @import "./styles/design-tokens.css";
 @import "./styles/glass-materials.css";
+@import "./styles/liquid-glass-profiles.css";
 
 @layer base {
   html,
