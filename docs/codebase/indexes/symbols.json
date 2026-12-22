@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T05:45:03.976Z",
-    "git_commit": "c27fe0e",
+    "generated_at": "2026-12-22T05:56:53.744Z",
+    "git_commit": "6e76891",
     "mode": "incremental",
-    "duration_ms": 273,
-    "cache_hits": 1122,
-    "reparsed_files": 12,
+    "duration_ms": 263,
+    "cache_hits": 1134,
+    "reparsed_files": 5,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_symbols": 4774
+    "total_symbols": 4788
   },
   "symbols": [
     {
@@ -16769,6 +16769,83 @@
       "module": "core/domain"
     },
     {
+      "symbol": "normalizeTurkishProductText",
+      "type": "function",
+      "file": "src/app/core/domain/core-domain-policies.utils.ts",
+      "start_line": 8,
+      "end_line": 16,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function normalizeTurkishProductText(raw: string): string",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "FasonVarianceInput",
+      "type": "interface",
+      "file": "src/app/core/domain/core-domain-policies.utils.ts",
+      "start_line": 18,
+      "end_line": 24,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface FasonVarianceInput",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "FasonVarianceResult",
+      "type": "interface",
+      "file": "src/app/core/domain/core-domain-policies.utils.ts",
+      "start_line": 26,
+      "end_line": 33,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface FasonVarianceResult",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "evaluateFasonVariance",
+      "type": "function",
+      "file": "src/app/core/domain/core-domain-policies.utils.ts",
+      "start_line": 35,
+      "end_line": 53,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function evaluateFasonVariance(input: FasonVarianceInput): FasonVarianceResult",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "AutomationTier",
+      "type": "type",
+      "file": "src/app/core/domain/core-domain-policies.utils.ts",
+      "start_line": 55,
+      "end_line": 55,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type AutomationTier",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "SensitiveAutomationAction",
+      "type": "type",
+      "file": "src/app/core/domain/core-domain-policies.utils.ts",
+      "start_line": 56,
+      "end_line": 62,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type SensitiveAutomationAction",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "isAutomationTierAllowed",
+      "type": "function",
+      "file": "src/app/core/domain/core-domain-policies.utils.ts",
+      "start_line": 71,
+      "end_line": 82,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function isAutomationTierAllowed( tier: AutomationTier, action: SensitiveAutomationAction ): { readonly allowed: boolean; readonly reason?: string }",
+      "module": "core/domain"
+    },
+    {
       "symbol": "ImportCellStatus",
       "type": "type",
       "file": "src/app/core/domain/csv-import-review.utils.ts",
@@ -17385,6 +17462,28 @@
       "module": "core/domain"
     },
     {
+      "symbol": "ExtendedReconciliationOptions",
+      "type": "interface",
+      "file": "src/app/core/domain/inventory-reconciliation-extended.utils.ts",
+      "start_line": 13,
+      "end_line": 16,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface ExtendedReconciliationOptions",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "buildExtendedInventoryReconciliationReport",
+      "type": "function",
+      "file": "src/app/core/domain/inventory-reconciliation-extended.utils.ts",
+      "start_line": 18,
+      "end_line": 112,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function buildExtendedInventoryReconciliationReport( parts: readonly StokKarti[], stockItems: readonly StockItem[], ledgerEntries: readonly InventoryLedg",
+      "module": "core/domain"
+    },
+    {
       "symbol": "ReconciliationStatus",
       "type": "type",
       "file": "src/app/core/domain/inventory-reconciliation.utils.ts",
@@ -17558,6 +17657,61 @@
       "parent": null,
       "visibility": "exported",
       "signature": "export function computeCanonicalInventoryStats( parts: readonly StokKarti[], stockItems: readonly StockItem[], lowStockWarningRatio = 1.25 ): CanonicalInventory",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "LocationNodeRef",
+      "type": "interface",
+      "file": "src/app/core/domain/location-governance.utils.ts",
+      "start_line": 6,
+      "end_line": 13,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface LocationNodeRef",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "LocationTreeIssue",
+      "type": "interface",
+      "file": "src/app/core/domain/location-governance.utils.ts",
+      "start_line": 15,
+      "end_line": 19,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface LocationTreeIssue",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "validateLocationTree",
+      "type": "function",
+      "file": "src/app/core/domain/location-governance.utils.ts",
+      "start_line": 21,
+      "end_line": 64,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function validateLocationTree(locations: readonly LocationNodeRef[]): LocationTreeIssue[]",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "LocationDeactivationCheck",
+      "type": "interface",
+      "file": "src/app/core/domain/location-governance.utils.ts",
+      "start_line": 66,
+      "end_line": 71,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface LocationDeactivationCheck",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "canDeactivateLocation",
+      "type": "function",
+      "file": "src/app/core/domain/location-governance.utils.ts",
+      "start_line": 73,
+      "end_line": 93,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function canDeactivateLocation( locationId: string, stockItems: readonly StockItem[] ): LocationDeactivationCheck",
       "module": "core/domain"
     },
     {

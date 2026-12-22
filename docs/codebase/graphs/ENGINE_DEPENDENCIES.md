@@ -3,7 +3,7 @@
 ```mermaid
 flowchart LR
   core_aisrp["core/aisrp"] -->|39| models["models"]
-  core_domain["core/domain"] -->|36| models["models"]
+  core_domain["core/domain"] -->|39| models["models"]
   features_inventory["features/inventory"] -->|35| core_state["core/state"]
   features_orders["features/orders"] -->|20| core_domain["core/domain"]
   features_inventory["features/inventory"] -->|19| core_domain["core/domain"]

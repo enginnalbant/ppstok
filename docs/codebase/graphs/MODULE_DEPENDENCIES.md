@@ -6,7 +6,7 @@ Generated from confirmed static TypeScript & Rust imports (`dependencies.json`).
 flowchart LR
   features_inventory["features/inventory"] -->|73| models["models"]
   core_aisrp["core/aisrp"] -->|39| models["models"]
-  core_domain["core/domain"] -->|36| models["models"]
+  core_domain["core/domain"] -->|39| models["models"]
   features_inventory["features/inventory"] -->|35| core_state["core/state"]
   features_ai_assistant["features/ai-assistant"] -->|32| models["models"]
   features_orders["features/orders"] -->|20| core_domain["core/domain"]

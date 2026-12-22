@@ -2,23 +2,23 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T05:45:03.976Z",
-    "git_commit": "c27fe0e",
+    "generated_at": "2026-12-22T05:56:53.744Z",
+    "git_commit": "6e76891",
     "mode": "incremental",
-    "duration_ms": 273,
-    "cache_hits": 1122,
-    "reparsed_files": 12,
+    "duration_ms": 263,
+    "cache_hits": 1134,
+    "reparsed_files": 5,
     "analysis_status": "complete"
   },
   "summary": {
     "total_directories": 191,
-    "total_files": 1134,
-    "total_docs": 54,
+    "total_files": 1139,
+    "total_docs": 55,
     "by_language": {
-      "markdown": 54,
+      "markdown": 55,
       "yaml": 3,
       "json": 15,
-      "typescript": 615,
+      "typescript": 619,
       "toml": 12,
       "sql": 11,
       "python": 61,
@@ -48,9 +48,9 @@
         "src"
       ],
       "file_count": 21,
-      "subtree_file_count": 1134,
+      "subtree_file_count": 1139,
       "total_lines": 2395,
-      "subtree_lines": 102458,
+      "subtree_lines": 102848,
       "total_bytes": 109992,
       "modules": [
         "ai-governance",
@@ -449,9 +449,9 @@
         "docs/security"
       ],
       "file_count": 1,
-      "subtree_file_count": 43,
+      "subtree_file_count": 44,
       "total_lines": 17,
-      "subtree_lines": 1609,
+      "subtree_lines": 1625,
       "total_bytes": 2363,
       "modules": [
         "docs"
@@ -623,11 +623,11 @@
       "path": "docs/reports",
       "parent": "docs",
       "children": [],
-      "file_count": 4,
-      "subtree_file_count": 4,
-      "total_lines": 258,
-      "subtree_lines": 258,
-      "total_bytes": 19017,
+      "file_count": 5,
+      "subtree_file_count": 5,
+      "total_lines": 274,
+      "subtree_lines": 274,
+      "total_bytes": 21588,
       "modules": [
         "docs/reports"
       ],
@@ -1696,9 +1696,9 @@
         "src/assets"
       ],
       "file_count": 5,
-      "subtree_file_count": 847,
+      "subtree_file_count": 851,
       "total_lines": 173,
-      "subtree_lines": 74961,
+      "subtree_lines": 75335,
       "total_bytes": 4631,
       "modules": [
         "app-entry"
@@ -1728,9 +1728,9 @@
         "src/app/models"
       ],
       "file_count": 5,
-      "subtree_file_count": 841,
+      "subtree_file_count": 845,
       "total_lines": 312,
-      "subtree_lines": 74787,
+      "subtree_lines": 75161,
       "total_bytes": 11117,
       "modules": [
         "app-root"
@@ -1765,9 +1765,9 @@
         "src/app/core/wasm"
       ],
       "file_count": 1,
-      "subtree_file_count": 188,
+      "subtree_file_count": 192,
       "total_lines": 11,
-      "subtree_lines": 24081,
+      "subtree_lines": 24455,
       "total_bytes": 584,
       "modules": [
         "core/AGENTS.md"
@@ -2286,11 +2286,11 @@
         "src/app/core/domain/product-intelligence",
         "src/app/core/domain/tests"
       ],
-      "file_count": 24,
-      "subtree_file_count": 52,
-      "total_lines": 2927,
-      "subtree_lines": 6530,
-      "total_bytes": 121598,
+      "file_count": 28,
+      "subtree_file_count": 56,
+      "total_lines": 3301,
+      "subtree_lines": 6904,
+      "total_bytes": 137193,
       "modules": [
         "core/domain"
       ],
@@ -4241,6 +4241,12 @@
       "lines": 17
     },
     {
+      "path": "docs/reports/CORE_DOMAIN_01_11_COMPLIANCE.md",
+      "group": "docs/reports",
+      "title": "Core Domain Specifications (`01`–`11`) — Compliance Matrix",
+      "lines": 16
+    },
+    {
       "path": "docs/reports/PERFORMANCE_BASELINE.md",
       "group": "docs/reports",
       "title": "PPSTOK Performance Baseline Report",
@@ -4884,6 +4890,15 @@
       "lang": "markdown",
       "lines": 17,
       "summary": "PPSTOK Dokümantasyon Merkezi"
+    },
+    {
+      "path": "docs/reports/CORE_DOMAIN_01_11_COMPLIANCE.md",
+      "dir": "docs/reports",
+      "module": "docs/reports",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 16,
+      "summary": "Core Domain Specifications (`01`–`11`) — Compliance Matrix"
     },
     {
       "path": "docs/reports/PERFORMANCE_BASELINE.md",
@@ -7520,6 +7535,22 @@
       "lines": 149
     },
     {
+      "path": "src/app/core/domain/core-domain-invariants.spec.ts",
+      "dir": "src/app/core/domain",
+      "module": "core/domain",
+      "layer": "test",
+      "lang": "typescript",
+      "lines": 84
+    },
+    {
+      "path": "src/app/core/domain/core-domain-policies.utils.ts",
+      "dir": "src/app/core/domain",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lang": "typescript",
+      "lines": 83
+    },
+    {
       "path": "src/app/core/domain/csv-import-review.utils.ts",
       "dir": "src/app/core/domain",
       "module": "core/domain",
@@ -7576,6 +7607,14 @@
       "lines": 117
     },
     {
+      "path": "src/app/core/domain/inventory-reconciliation-extended.utils.ts",
+      "dir": "src/app/core/domain",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lang": "typescript",
+      "lines": 113
+    },
+    {
       "path": "src/app/core/domain/inventory-reconciliation.spec.ts",
       "dir": "src/app/core/domain",
       "module": "core/domain",
@@ -7606,6 +7645,14 @@
       "layer": "business-logic",
       "lang": "typescript",
       "lines": 67
+    },
+    {
+      "path": "src/app/core/domain/location-governance.utils.ts",
+      "dir": "src/app/core/domain",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lang": "typescript",
+      "lines": 94
     },
     {
       "path": "src/app/core/domain/order-math.utils.ts",

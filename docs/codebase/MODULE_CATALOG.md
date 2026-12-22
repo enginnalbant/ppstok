@@ -12,7 +12,7 @@
 | `core/aisrp` | 69 | 6 | 0 | 50 | 11 |
 | `core/charts` | 1 | 0 | 0 | 1 | 0 |
 | `core/database` | 14 | 0 | 0 | 0 | 1 |
-| `core/domain` | 52 | 0 | 0 | 35 | 17 |
+| `core/domain` | 56 | 0 | 0 | 38 | 18 |
 | `core/import-export` | 6 | 0 | 0 | 6 | 0 |
 | `core/outbox` | 6 | 1 | 0 | 1 | 3 |
 | `core/pdf` | 13 | 0 | 0 | 13 | 0 |
@@ -32,7 +32,7 @@
 | `docs/domain` | 2 | 0 | 0 | 0 | 0 |
 | `docs/operations` | 2 | 0 | 0 | 0 | 0 |
 | `docs/product-intelligence` | 10 | 0 | 0 | 0 | 0 |
-| `docs/reports` | 4 | 0 | 0 | 0 | 0 |
+| `docs/reports` | 5 | 0 | 0 | 0 | 0 |
 | `docs/runbooks` | 5 | 0 | 0 | 0 | 0 |
 | `docs/security` | 2 | 0 | 0 | 0 | 0 |
 | `features` | 1 | 0 | 0 | 0 | 0 |

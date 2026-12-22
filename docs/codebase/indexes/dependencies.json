@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T05:45:03.976Z",
-    "git_commit": "c27fe0e",
+    "generated_at": "2026-12-22T05:56:53.744Z",
+    "git_commit": "6e76891",
     "mode": "incremental",
-    "duration_ms": 273,
-    "cache_hits": 1122,
-    "reparsed_files": 12,
+    "duration_ms": 263,
+    "cache_hits": 1134,
+    "reparsed_files": 5,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 2145,
+    "confirmed_static_edges": 2152,
     "runtime_dynamic_edges": 9,
     "circular_dependencies": 0,
     "boundary_violations": 0
@@ -30,7 +30,7 @@
     {
       "from": "core/domain",
       "to": "core/domain",
-      "count": 103
+      "count": 107
     },
     {
       "from": "features/purchasing",
@@ -68,14 +68,14 @@
       "count": 39
     },
     {
+      "from": "core/domain",
+      "to": "models",
+      "count": 39
+    },
+    {
       "from": "features/fason",
       "to": "features/fason",
       "count": 37
-    },
-    {
-      "from": "core/domain",
-      "to": "models",
-      "count": 36
     },
     {
       "from": "features/dashboard",
@@ -3541,6 +3541,30 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/core/domain/core-domain-invariants.spec.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/domain/core-domain-invariants.spec.ts",
+      "to": "src/app/core/domain/core-domain-policies.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/domain/core-domain-invariants.spec.ts",
+      "to": "src/app/core/domain/inventory-reconciliation-extended.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/core/domain/core-domain-invariants.spec.ts",
+      "to": "src/app/core/domain/location-governance.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/core/domain/csv-import-review.utils.ts",
       "to": "src/app/core/domain/currency.utils.ts",
       "kind": "confirmed_static",
@@ -3679,6 +3703,18 @@
       "is_type_only": true
     },
     {
+      "from": "src/app/core/domain/inventory-reconciliation-extended.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/domain/inventory-reconciliation-extended.utils.ts",
+      "to": "src/app/core/domain/inventory-reconciliation.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/core/domain/inventory-reconciliation.spec.ts",
       "to": "src/app/models/index.ts",
       "kind": "confirmed_static",
@@ -3698,6 +3734,12 @@
     },
     {
       "from": "src/app/core/domain/inventory-stats.utils.ts",
+      "to": "src/app/models/index.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/core/domain/location-governance.utils.ts",
       "to": "src/app/models/index.ts",
       "kind": "confirmed_static",
       "is_type_only": true
@@ -13817,7 +13859,7 @@
   "high_coupling": [
     {
       "file": "src/app/models/index.ts",
-      "fan_in": 273
+      "fan_in": 276
     },
     {
       "file": "src/app/core/state/app-store.service.ts",

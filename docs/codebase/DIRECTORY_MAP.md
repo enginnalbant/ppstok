@@ -26,7 +26,7 @@
 | `docs/domain` | 2 |
 | `docs/operations` | 2 |
 | `docs/product-intelligence` | 10 |
-| `docs/reports` | 4 |
+| `docs/reports` | 5 |
 | `docs/runbooks` | 5 |
 | `docs/security` | 2 |
 | `infrastructure/postgres` | 2 |
@@ -103,7 +103,7 @@
 | `src/app/core/aisrp/vision` | 9 |
 | `src/app/core/charts` | 1 |
 | `src/app/core/database` | 14 |
-| `src/app/core/domain` | 24 |
+| `src/app/core/domain` | 28 |
 | `src/app/core/domain/product-intelligence` | 14 |
 | `src/app/core/domain/tests` | 14 |
 | `src/app/core/import-export` | 6 |

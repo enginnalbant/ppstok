@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 80
-- **Total Test Cases:** 314
+- **Test Files:** 81
+- **Total Test Cases:** 319
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -39,6 +39,7 @@
 | `src/app/core/aisrp/tests/session-engine.spec.ts` | node:test | 6 | models, core/aisrp |
 | `src/app/core/aisrp/tests/visual-recognition.spec.ts` | node:test | 5 | models, core/aisrp |
 | `src/app/core/database/firestore-rules-matrix.spec.ts` | node:test | 4 | inferred |
+| `src/app/core/domain/core-domain-invariants.spec.ts` | node:test | 5 | models, core/domain |
 | `src/app/core/domain/inventory-reconciliation.spec.ts` | node:test | 2 | models, core/domain |
 | `src/app/core/domain/product-intelligence/pi-port-classifier.spec.ts` | node:test | 3 | core/domain |
 | `src/app/core/domain/product-intelligence/product-intelligence.spec.ts` | node:test | 5 | core/domain |

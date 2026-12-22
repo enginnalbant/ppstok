@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T05:45:03.976Z",
-    "git_commit": "c27fe0e",
+    "generated_at": "2026-12-22T05:56:53.744Z",
+    "git_commit": "6e76891",
     "mode": "incremental",
-    "duration_ms": 273,
-    "cache_hits": 1122,
-    "reparsed_files": 12,
+    "duration_ms": 263,
+    "cache_hits": 1134,
+    "reparsed_files": 5,
     "analysis_status": "complete"
   },
   "modules": [
@@ -304,9 +304,11 @@
     },
     {
       "name": "core/domain",
-      "file_count": 52,
+      "file_count": 56,
       "files": [
         "src/app/core/domain/access-control.utils.ts",
+        "src/app/core/domain/core-domain-invariants.spec.ts",
+        "src/app/core/domain/core-domain-policies.utils.ts",
         "src/app/core/domain/csv-import-review.utils.ts",
         "src/app/core/domain/currency.utils.ts",
         "src/app/core/domain/data-quality.utils.ts",
@@ -314,10 +316,12 @@
         "src/app/core/domain/financial-document.utils.ts",
         "src/app/core/domain/index.ts",
         "src/app/core/domain/inventory-ledger-balance.utils.ts",
+        "src/app/core/domain/inventory-reconciliation-extended.utils.ts",
         "src/app/core/domain/inventory-reconciliation.spec.ts",
         "src/app/core/domain/inventory-reconciliation.utils.ts",
         "src/app/core/domain/inventory-scope.utils.ts",
         "src/app/core/domain/inventory-stats.utils.ts",
+        "src/app/core/domain/location-governance.utils.ts",
         "src/app/core/domain/order-math.utils.ts",
         "src/app/core/domain/order-status.utils.ts",
         "src/app/core/domain/order-summary.utils.ts",
@@ -363,6 +367,7 @@
       "components": [],
       "logic_files": [
         "src/app/core/domain/access-control.utils.ts",
+        "src/app/core/domain/core-domain-policies.utils.ts",
         "src/app/core/domain/csv-import-review.utils.ts",
         "src/app/core/domain/currency.utils.ts",
         "src/app/core/domain/data-quality.utils.ts",
@@ -370,9 +375,11 @@
         "src/app/core/domain/financial-document.utils.ts",
         "src/app/core/domain/index.ts",
         "src/app/core/domain/inventory-ledger-balance.utils.ts",
+        "src/app/core/domain/inventory-reconciliation-extended.utils.ts",
         "src/app/core/domain/inventory-reconciliation.utils.ts",
         "src/app/core/domain/inventory-scope.utils.ts",
         "src/app/core/domain/inventory-stats.utils.ts",
+        "src/app/core/domain/location-governance.utils.ts",
         "src/app/core/domain/order-math.utils.ts",
         "src/app/core/domain/order-status.utils.ts",
         "src/app/core/domain/order-summary.utils.ts",
@@ -399,6 +406,7 @@
         "src/app/core/domain/vendor-kpi.utils.ts"
       ],
       "test_files": [
+        "src/app/core/domain/core-domain-invariants.spec.ts",
         "src/app/core/domain/inventory-reconciliation.spec.ts",
         "src/app/core/domain/product-intelligence/pi-port-classifier.spec.ts",
         "src/app/core/domain/product-intelligence/product-intelligence.spec.ts",
@@ -757,8 +765,9 @@
     },
     {
       "name": "docs/reports",
-      "file_count": 4,
+      "file_count": 5,
       "files": [
+        "docs/reports/CORE_DOMAIN_01_11_COMPLIANCE.md",
         "docs/reports/PERFORMANCE_BASELINE.md",
         "docs/reports/QUALITY_SCORECARD_EVIDENCE.md",
         "docs/reports/sbom-inventory.json",
