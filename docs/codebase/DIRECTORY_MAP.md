@@ -26,7 +26,7 @@
 | `docs/domain` | 2 |
 | `docs/operations` | 2 |
 | `docs/product-intelligence` | 10 |
-| `docs/reports` | 5 |
+| `docs/reports` | 7 |
 | `docs/runbooks` | 5 |
 | `docs/security` | 2 |
 | `infrastructure/postgres` | 2 |
@@ -61,11 +61,11 @@
 | `services/ai-service/analytics` | 2 |
 | `services/ai-service/api` | 8 |
 | `services/ai-service/evaluation` | 2 |
-| `services/ai-service/gateway` | 6 |
+| `services/ai-service/gateway` | 7 |
 | `services/ai-service/learning` | 2 |
-| `services/ai-service/models` | 2 |
+| `services/ai-service/models` | 3 |
 | `services/ai-service/rag` | 4 |
-| `services/ai-service/tests` | 4 |
+| `services/ai-service/tests` | 5 |
 | `services/ai-service/tools` | 2 |
 | `services/event-worker` | 4 |
 | `services/event-worker/handlers` | 7 |
@@ -92,6 +92,7 @@
 | `src/app/core/aisrp/catalog-knowledge/learning` | 1 |
 | `src/app/core/aisrp/catalog-knowledge/management` | 1 |
 | `src/app/core/aisrp/catalog-knowledge/tests` | 2 |
+| `src/app/core/aisrp/engines` | 1 |
 | `src/app/core/aisrp/graph` | 1 |
 | `src/app/core/aisrp/identity` | 3 |
 | `src/app/core/aisrp/indexing` | 2 |
@@ -99,12 +100,12 @@
 | `src/app/core/aisrp/recognition` | 8 |
 | `src/app/core/aisrp/services` | 6 |
 | `src/app/core/aisrp/sessions` | 7 |
-| `src/app/core/aisrp/tests` | 9 |
+| `src/app/core/aisrp/tests` | 10 |
 | `src/app/core/aisrp/vision` | 9 |
 | `src/app/core/charts` | 1 |
 | `src/app/core/database` | 14 |
-| `src/app/core/domain` | 28 |
-| `src/app/core/domain/product-intelligence` | 14 |
+| `src/app/core/domain` | 31 |
+| `src/app/core/domain/product-intelligence` | 15 |
 | `src/app/core/domain/tests` | 14 |
 | `src/app/core/import-export` | 6 |
 | `src/app/core/outbox` | 6 |

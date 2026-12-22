@@ -2,12 +2,12 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T05:56:53.744Z",
-    "git_commit": "6e76891",
+    "generated_at": "2026-12-22T06:35:08.919Z",
+    "git_commit": "fb46e8a",
     "mode": "incremental",
-    "duration_ms": 263,
-    "cache_hits": 1134,
-    "reparsed_files": 5,
+    "duration_ms": 212,
+    "cache_hits": 1149,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "nodes": [
@@ -77,7 +77,7 @@
     },
     {
       "id": "docs/reports",
-      "file_count": 5
+      "file_count": 7
     },
     {
       "id": "docs/runbooks",
@@ -141,7 +141,7 @@
     },
     {
       "id": "services/ai-service",
-      "file_count": 37
+      "file_count": 40
     },
     {
       "id": "services/event-worker",
@@ -161,7 +161,7 @@
     },
     {
       "id": "core/aisrp",
-      "file_count": 69
+      "file_count": 71
     },
     {
       "id": "core/charts",
@@ -173,7 +173,7 @@
     },
     {
       "id": "core/domain",
-      "file_count": 56
+      "file_count": 60
     },
     {
       "id": "core/import-export",
@@ -289,12 +289,12 @@
     {
       "from": "core/aisrp",
       "to": "core/aisrp",
-      "count": 234
+      "count": 235
     },
     {
       "from": "core/domain",
       "to": "core/domain",
-      "count": 107
+      "count": 110
     },
     {
       "from": "features/purchasing",
@@ -672,6 +672,11 @@
       "count": 4
     },
     {
+      "from": "core/aisrp",
+      "to": "core/domain",
+      "count": 4
+    },
+    {
       "from": "core/domain",
       "to": "core/outbox",
       "count": 4
@@ -729,11 +734,6 @@
     {
       "from": "core/aisrp",
       "to": "core/state",
-      "count": 3
-    },
-    {
-      "from": "core/aisrp",
-      "to": "core/domain",
       "count": 3
     },
     {

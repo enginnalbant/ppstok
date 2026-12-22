@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T05:56:53.744Z",
-    "git_commit": "6e76891",
+    "generated_at": "2026-12-22T06:35:08.919Z",
+    "git_commit": "fb46e8a",
     "mode": "incremental",
-    "duration_ms": 263,
-    "cache_hits": 1134,
-    "reparsed_files": 5,
+    "duration_ms": 212,
+    "cache_hits": 1149,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 81,
-    "total_test_cases": 319
+    "total_test_files": 84,
+    "total_test_cases": 328
   },
   "tested_modules": [
     "core/aisrp",
@@ -338,6 +338,14 @@
       "tested_modules": []
     },
     {
+      "file": "services/ai-service/tests/test_intelligence_guardrails.py",
+      "framework": "node:test",
+      "suites": [],
+      "cases": [],
+      "tested_files": [],
+      "tested_modules": []
+    },
+    {
       "file": "services/ai-service/tests/test_observability_and_config.py",
       "framework": "node:test",
       "suites": [],
@@ -510,6 +518,39 @@
       "tested_modules": [
         "models",
         "core/aisrp"
+      ]
+    },
+    {
+      "file": "src/app/core/aisrp/tests/aisrp-intelligence-compliance.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "Intelligence Specs 01, 02 & 07 Compliance"
+      ],
+      "cases": [
+        {
+          "name": "prevents stationary duplicate emits via ABSENT -> PRESENT_EMITTED -> REARMING -> ABSENT (Spec 01)",
+          "line": 15
+        },
+        {
+          "name": "rejects stale or closed-session sequence numbers (Spec 01)",
+          "line": 43
+        },
+        {
+          "name": "classifies QR payloads safely with autoNavigate always false (Spec 01)",
+          "line": 50
+        },
+        {
+          "name": "blocks unsafe SIMILAR_TO -> SUBSTITUTE_FOR and unverified alias promotion (Spec 07)",
+          "line": 62
+        }
+      ],
+      "tested_files": [
+        "src/app/core/aisrp/engines/aisrp-capture-safety.utils.ts",
+        "src/app/core/domain/product-intelligence/pi-edge-policy.utils.ts"
+      ],
+      "tested_modules": [
+        "core/aisrp",
+        "core/domain"
       ]
     },
     {
@@ -923,6 +964,43 @@
       ],
       "tested_files": [],
       "tested_modules": []
+    },
+    {
+      "file": "src/app/core/domain/client-platform-and-tenant.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "Client Platform (01–05) & Tenant Isolation Matrix (Delivery 06)"
+      ],
+      "cases": [
+        {
+          "name": "blocks high-impact financial, reversal & approval actions offline (Spec 03)",
+          "line": 16
+        },
+        {
+          "name": "rejects queued offline replay when membership is revoked, scope mismatches, or key missing (Specs 03 & 06)",
+          "line": 27
+        },
+        {
+          "name": "parses TR/EN localized numbers strictly without coercing invalid values to zero (Spec 04)",
+          "line": 40
+        },
+        {
+          "name": "ranks exact verified identifiers strictly above semantic suggestions (Spec 05)",
+          "line": 50
+        },
+        {
+          "name": "enforces role & revoked-membership tenant isolation matrix (Delivery Spec 06)",
+          "line": 60
+        }
+      ],
+      "tested_files": [
+        "src/app/core/domain/access-control.utils.ts",
+        "src/app/core/domain/import-search-safety.utils.ts",
+        "src/app/core/domain/offline-command-policy.utils.ts"
+      ],
+      "tested_modules": [
+        "core/domain"
+      ]
     },
     {
       "file": "src/app/core/domain/core-domain-invariants.spec.ts",

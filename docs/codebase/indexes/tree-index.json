@@ -2,26 +2,26 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T05:56:53.744Z",
-    "git_commit": "6e76891",
+    "generated_at": "2026-12-22T06:35:08.919Z",
+    "git_commit": "fb46e8a",
     "mode": "incremental",
-    "duration_ms": 263,
-    "cache_hits": 1134,
-    "reparsed_files": 5,
+    "duration_ms": 212,
+    "cache_hits": 1149,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_directories": 191,
-    "total_files": 1139,
-    "total_docs": 55,
+    "total_directories": 192,
+    "total_files": 1150,
+    "total_docs": 57,
     "by_language": {
-      "markdown": 55,
+      "markdown": 57,
       "yaml": 3,
       "json": 15,
-      "typescript": 619,
+      "typescript": 625,
       "toml": 12,
       "sql": 11,
-      "python": 61,
+      "python": 64,
       "javascript": 26,
       "firestore-rules": 1,
       "dockerfile": 6,
@@ -48,9 +48,9 @@
         "src"
       ],
       "file_count": 21,
-      "subtree_file_count": 1139,
+      "subtree_file_count": 1150,
       "total_lines": 2395,
-      "subtree_lines": 102848,
+      "subtree_lines": 103468,
       "total_bytes": 109992,
       "modules": [
         "ai-governance",
@@ -449,9 +449,9 @@
         "docs/security"
       ],
       "file_count": 1,
-      "subtree_file_count": 44,
+      "subtree_file_count": 46,
       "total_lines": 17,
-      "subtree_lines": 1625,
+      "subtree_lines": 1673,
       "total_bytes": 2363,
       "modules": [
         "docs"
@@ -623,11 +623,11 @@
       "path": "docs/reports",
       "parent": "docs",
       "children": [],
-      "file_count": 5,
-      "subtree_file_count": 5,
-      "total_lines": 274,
-      "subtree_lines": 274,
-      "total_bytes": 21588,
+      "file_count": 7,
+      "subtree_file_count": 7,
+      "total_lines": 322,
+      "subtree_lines": 322,
+      "total_bytes": 27515,
       "modules": [
         "docs/reports"
       ],
@@ -1291,9 +1291,9 @@
         "services/graph-service"
       ],
       "file_count": 0,
-      "subtree_file_count": 62,
+      "subtree_file_count": 65,
       "total_lines": 0,
-      "subtree_lines": 4680,
+      "subtree_lines": 4839,
       "total_bytes": 0,
       "modules": [],
       "languages": [],
@@ -1318,9 +1318,9 @@
         "services/ai-service/tools"
       ],
       "file_count": 3,
-      "subtree_file_count": 37,
+      "subtree_file_count": 40,
       "total_lines": 114,
-      "subtree_lines": 2633,
+      "subtree_lines": 2792,
       "total_bytes": 4266,
       "modules": [
         "services/ai-service"
@@ -1414,11 +1414,11 @@
       "path": "services/ai-service/gateway",
       "parent": "services/ai-service",
       "children": [],
-      "file_count": 6,
-      "subtree_file_count": 6,
-      "total_lines": 442,
-      "subtree_lines": 442,
-      "total_bytes": 25705,
+      "file_count": 7,
+      "subtree_file_count": 7,
+      "total_lines": 482,
+      "subtree_lines": 482,
+      "total_bytes": 27052,
       "modules": [
         "services/ai-service"
       ],
@@ -1452,11 +1452,11 @@
       "path": "services/ai-service/models",
       "parent": "services/ai-service",
       "children": [],
-      "file_count": 2,
-      "subtree_file_count": 2,
-      "total_lines": 87,
-      "subtree_lines": 87,
-      "total_bytes": 2789,
+      "file_count": 3,
+      "subtree_file_count": 3,
+      "total_lines": 148,
+      "subtree_lines": 148,
+      "total_bytes": 4831,
       "modules": [
         "services/ai-service"
       ],
@@ -1490,11 +1490,11 @@
       "path": "services/ai-service/tests",
       "parent": "services/ai-service",
       "children": [],
-      "file_count": 4,
-      "subtree_file_count": 4,
-      "total_lines": 495,
-      "subtree_lines": 495,
-      "total_bytes": 24017,
+      "file_count": 5,
+      "subtree_file_count": 5,
+      "total_lines": 553,
+      "subtree_lines": 553,
+      "total_bytes": 26930,
       "modules": [
         "services/ai-service"
       ],
@@ -1696,9 +1696,9 @@
         "src/assets"
       ],
       "file_count": 5,
-      "subtree_file_count": 851,
+      "subtree_file_count": 857,
       "total_lines": 173,
-      "subtree_lines": 75335,
+      "subtree_lines": 75748,
       "total_bytes": 4631,
       "modules": [
         "app-entry"
@@ -1728,9 +1728,9 @@
         "src/app/models"
       ],
       "file_count": 5,
-      "subtree_file_count": 845,
+      "subtree_file_count": 851,
       "total_lines": 312,
-      "subtree_lines": 75161,
+      "subtree_lines": 75574,
       "total_bytes": 11117,
       "modules": [
         "app-root"
@@ -1765,9 +1765,9 @@
         "src/app/core/wasm"
       ],
       "file_count": 1,
-      "subtree_file_count": 192,
+      "subtree_file_count": 198,
       "total_lines": 11,
-      "subtree_lines": 24455,
+      "subtree_lines": 24868,
       "total_bytes": 584,
       "modules": [
         "core/AGENTS.md"
@@ -1786,6 +1786,7 @@
       "children": [
         "src/app/core/aisrp/capture",
         "src/app/core/aisrp/catalog-knowledge",
+        "src/app/core/aisrp/engines",
         "src/app/core/aisrp/graph",
         "src/app/core/aisrp/identity",
         "src/app/core/aisrp/indexing",
@@ -1797,9 +1798,9 @@
         "src/app/core/aisrp/vision"
       ],
       "file_count": 1,
-      "subtree_file_count": 69,
+      "subtree_file_count": 71,
       "total_lines": 46,
-      "subtree_lines": 9360,
+      "subtree_lines": 9513,
       "total_bytes": 2326,
       "modules": [
         "core/aisrp"
@@ -2071,6 +2072,25 @@
       ]
     },
     {
+      "path": "src/app/core/aisrp/engines",
+      "parent": "src/app/core/aisrp",
+      "children": [],
+      "file_count": 1,
+      "subtree_file_count": 1,
+      "total_lines": 80,
+      "subtree_lines": 80,
+      "total_bytes": 2957,
+      "modules": [
+        "core/aisrp"
+      ],
+      "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
+        "typescript"
+      ]
+    },
+    {
       "path": "src/app/core/aisrp/graph",
       "parent": "src/app/core/aisrp",
       "children": [],
@@ -2207,11 +2227,11 @@
       "path": "src/app/core/aisrp/tests",
       "parent": "src/app/core/aisrp",
       "children": [],
-      "file_count": 9,
-      "subtree_file_count": 9,
-      "total_lines": 1739,
-      "subtree_lines": 1739,
-      "total_bytes": 90638,
+      "file_count": 10,
+      "subtree_file_count": 10,
+      "total_lines": 1812,
+      "subtree_lines": 1812,
+      "total_bytes": 94143,
       "modules": [
         "core/aisrp"
       ],
@@ -2286,11 +2306,11 @@
         "src/app/core/domain/product-intelligence",
         "src/app/core/domain/tests"
       ],
-      "file_count": 28,
-      "subtree_file_count": 56,
-      "total_lines": 3301,
-      "subtree_lines": 6904,
-      "total_bytes": 137193,
+      "file_count": 31,
+      "subtree_file_count": 60,
+      "total_lines": 3514,
+      "subtree_lines": 7164,
+      "total_bytes": 146874,
       "modules": [
         "core/domain"
       ],
@@ -2305,11 +2325,11 @@
       "path": "src/app/core/domain/product-intelligence",
       "parent": "src/app/core/domain",
       "children": [],
-      "file_count": 14,
-      "subtree_file_count": 14,
-      "total_lines": 1641,
-      "subtree_lines": 1641,
-      "total_bytes": 89090,
+      "file_count": 15,
+      "subtree_file_count": 15,
+      "total_lines": 1688,
+      "subtree_lines": 1688,
+      "total_bytes": 90803,
       "modules": [
         "core/domain"
       ],
@@ -4241,10 +4261,22 @@
       "lines": 17
     },
     {
+      "path": "docs/reports/CLIENT_AND_DELIVERY_COMPLIANCE.md",
+      "group": "docs/reports",
+      "title": "Client Platform (`03-client-platform/`) & Delivery Execution (`04-delivery-execution/`) — Compliance & Risk Ledger",
+      "lines": 35
+    },
+    {
       "path": "docs/reports/CORE_DOMAIN_01_11_COMPLIANCE.md",
       "group": "docs/reports",
       "title": "Core Domain Specifications (`01`–`11`) — Compliance Matrix",
       "lines": 16
+    },
+    {
+      "path": "docs/reports/INTELLIGENCE_01_08_COMPLIANCE.md",
+      "group": "docs/reports",
+      "title": "Intelligence Specifications (`01`–`08`) — Compliance Matrix",
+      "lines": 13
     },
     {
       "path": "docs/reports/PERFORMANCE_BASELINE.md",
@@ -4892,6 +4924,15 @@
       "summary": "PPSTOK Dokümantasyon Merkezi"
     },
     {
+      "path": "docs/reports/CLIENT_AND_DELIVERY_COMPLIANCE.md",
+      "dir": "docs/reports",
+      "module": "docs/reports",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 35,
+      "summary": "Client Platform (`03-client-platform/`) & Delivery Execution (`04-delivery-execution/`) — Compliance & Risk Ledger"
+    },
+    {
       "path": "docs/reports/CORE_DOMAIN_01_11_COMPLIANCE.md",
       "dir": "docs/reports",
       "module": "docs/reports",
@@ -4899,6 +4940,15 @@
       "lang": "markdown",
       "lines": 16,
       "summary": "Core Domain Specifications (`01`–`11`) — Compliance Matrix"
+    },
+    {
+      "path": "docs/reports/INTELLIGENCE_01_08_COMPLIANCE.md",
+      "dir": "docs/reports",
+      "module": "docs/reports",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 13,
+      "summary": "Intelligence Specifications (`01`–`08`) — Compliance Matrix"
     },
     {
       "path": "docs/reports/PERFORMANCE_BASELINE.md",
@@ -6439,6 +6489,15 @@
       "summary": "AI Action Gateway — Identity, RBAC, Policy Limits, Persistent Approvals & Audit."
     },
     {
+      "path": "services/ai-service/gateway/approval_hash.py",
+      "dir": "services/ai-service/gateway",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lang": "python",
+      "lines": 40,
+      "summary": "Immutable parameter-hash binding for AI Action Gateway approvals (Intelligence Spec 06 §3 & §5)."
+    },
+    {
       "path": "services/ai-service/gateway/catalog.py",
       "dir": "services/ai-service/gateway",
       "module": "services/ai-service",
@@ -6501,6 +6560,15 @@
       "summary": "Local AI Service package."
     },
     {
+      "path": "services/ai-service/models/circuit_breaker.py",
+      "dir": "services/ai-service/models",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lang": "python",
+      "lines": 61,
+      "summary": "Provider circuit breaker & capability/residency failover guard (Intelligence Spec 04 §3 & §5)."
+    },
+    {
       "path": "services/ai-service/models/provider.py",
       "dir": "services/ai-service/models",
       "module": "services/ai-service",
@@ -6553,6 +6621,15 @@
       "lang": "python",
       "lines": 215,
       "summary": "Wave D / Paket D2 Verification Tests (stdlib unittest — zero external deps)."
+    },
+    {
+      "path": "services/ai-service/tests/test_intelligence_guardrails.py",
+      "dir": "services/ai-service/tests",
+      "module": "services/ai-service",
+      "layer": "test",
+      "lang": "python",
+      "lines": 58,
+      "summary": "Unit tests for Intelligence Specs 04 (circuit breaker/failover) & 06 (approval hash binding)."
     },
     {
       "path": "services/ai-service/tests/test_observability_and_config.py",
@@ -7015,6 +7092,14 @@
       "lines": 120
     },
     {
+      "path": "src/app/core/aisrp/engines/aisrp-capture-safety.utils.ts",
+      "dir": "src/app/core/aisrp/engines",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 80
+    },
+    {
       "path": "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
       "dir": "src/app/core/aisrp/graph",
       "module": "core/aisrp",
@@ -7269,6 +7354,14 @@
       "layer": "test",
       "lang": "typescript",
       "lines": 98
+    },
+    {
+      "path": "src/app/core/aisrp/tests/aisrp-intelligence-compliance.spec.ts",
+      "dir": "src/app/core/aisrp/tests",
+      "module": "core/aisrp",
+      "layer": "test",
+      "lang": "typescript",
+      "lines": 73
     },
     {
       "path": "src/app/core/aisrp/tests/aisrp-stabilization.spec.ts",
@@ -7535,6 +7628,14 @@
       "lines": 149
     },
     {
+      "path": "src/app/core/domain/client-platform-and-tenant.spec.ts",
+      "dir": "src/app/core/domain",
+      "module": "core/domain",
+      "layer": "test",
+      "lang": "typescript",
+      "lines": 75
+    },
+    {
       "path": "src/app/core/domain/core-domain-invariants.spec.ts",
       "dir": "src/app/core/domain",
       "module": "core/domain",
@@ -7589,6 +7690,14 @@
       "layer": "business-logic",
       "lang": "typescript",
       "lines": 191
+    },
+    {
+      "path": "src/app/core/domain/import-search-safety.utils.ts",
+      "dir": "src/app/core/domain",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lang": "typescript",
+      "lines": 63
     },
     {
       "path": "src/app/core/domain/index.ts",
@@ -7655,6 +7764,14 @@
       "lines": 94
     },
     {
+      "path": "src/app/core/domain/offline-command-policy.utils.ts",
+      "dir": "src/app/core/domain",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lang": "typescript",
+      "lines": 75
+    },
+    {
       "path": "src/app/core/domain/order-math.utils.ts",
       "dir": "src/app/core/domain",
       "module": "core/domain",
@@ -7701,6 +7818,14 @@
       "layer": "business-logic",
       "lang": "typescript",
       "lines": 198
+    },
+    {
+      "path": "src/app/core/domain/product-intelligence/pi-edge-policy.utils.ts",
+      "dir": "src/app/core/domain/product-intelligence",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lang": "typescript",
+      "lines": 47
     },
     {
       "path": "src/app/core/domain/product-intelligence/pi-evaluation.ts",

@@ -2,27 +2,27 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T05:56:53.744Z",
-    "git_commit": "6e76891",
+    "generated_at": "2026-12-22T06:35:08.919Z",
+    "git_commit": "fb46e8a",
     "mode": "incremental",
-    "duration_ms": 263,
-    "cache_hits": 1134,
-    "reparsed_files": 5,
+    "duration_ms": 212,
+    "cache_hits": 1149,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 1159,
-    "total_indexed": 1139,
+    "total_discovered": 1170,
+    "total_indexed": 1150,
     "total_excluded": 29,
     "total_unindexed": 14,
     "by_language": {
-      "markdown": 55,
+      "markdown": 57,
       "yaml": 3,
       "json": 15,
-      "typescript": 619,
+      "typescript": 625,
       "toml": 12,
       "sql": 11,
-      "python": 61,
+      "python": 64,
       "javascript": 26,
       "firestore-rules": 1,
       "dockerfile": 6,
@@ -948,6 +948,20 @@
       "dependencies": []
     },
     {
+      "path": "docs/reports/CLIENT_AND_DELIVERY_COMPLIANCE.md",
+      "name": "CLIENT_AND_DELIVERY_COMPLIANCE.md",
+      "directory": "docs/reports",
+      "language": "markdown",
+      "module": "docs/reports",
+      "layer": "documentation",
+      "lines": 35,
+      "size_bytes": 3906,
+      "hash": "95f966e0c34deeb9",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
       "path": "docs/reports/CORE_DOMAIN_01_11_COMPLIANCE.md",
       "name": "CORE_DOMAIN_01_11_COMPLIANCE.md",
       "directory": "docs/reports",
@@ -957,6 +971,20 @@
       "lines": 16,
       "size_bytes": 2571,
       "hash": "9eea785693408333",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/reports/INTELLIGENCE_01_08_COMPLIANCE.md",
+      "name": "INTELLIGENCE_01_08_COMPLIANCE.md",
+      "directory": "docs/reports",
+      "language": "markdown",
+      "module": "docs/reports",
+      "layer": "documentation",
+      "lines": 13,
+      "size_bytes": 2021,
+      "hash": "3ab1732cdaff1467",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -998,7 +1026,7 @@
       "layer": "config",
       "lines": 142,
       "size_bytes": 3899,
-      "hash": "9524d783448fadff",
+      "hash": "7970bd89d34eb3a3",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -4047,6 +4075,20 @@
       "dependencies": []
     },
     {
+      "path": "services/ai-service/gateway/approval_hash.py",
+      "name": "approval_hash.py",
+      "directory": "services/ai-service/gateway",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 40,
+      "size_bytes": 1347,
+      "hash": "b1d608f46469710e",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
       "path": "services/ai-service/gateway/catalog.py",
       "name": "catalog.py",
       "directory": "services/ai-service/gateway",
@@ -4145,6 +4187,20 @@
       "dependencies": []
     },
     {
+      "path": "services/ai-service/models/circuit_breaker.py",
+      "name": "circuit_breaker.py",
+      "directory": "services/ai-service/models",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lines": 61,
+      "size_bytes": 2042,
+      "hash": "ae9fb1a7150ee32b",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
       "path": "services/ai-service/models/provider.py",
       "name": "provider.py",
       "directory": "services/ai-service/models",
@@ -4224,6 +4280,20 @@
       "lines": 215,
       "size_bytes": 10171,
       "hash": "96651640b3c559d6",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "services/ai-service/tests/test_intelligence_guardrails.py",
+      "name": "test_intelligence_guardrails.py",
+      "directory": "services/ai-service/tests",
+      "language": "python",
+      "module": "services/ai-service",
+      "layer": "test",
+      "lines": 58,
+      "size_bytes": 2913,
+      "hash": "aea38e7b3b59ef8a",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -5216,6 +5286,29 @@
       ]
     },
     {
+      "path": "src/app/core/aisrp/engines/aisrp-capture-safety.utils.ts",
+      "name": "aisrp-capture-safety.utils.ts",
+      "directory": "src/app/core/aisrp/engines",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "utility",
+      "lines": 80,
+      "size_bytes": 2957,
+      "hash": "076a7bd9d1b076fe",
+      "exports": [
+        "PresenceState",
+        "PresenceSnapshot",
+        "PresenceStepResult",
+        "stepPresenceState",
+        "isAcceptedSequence",
+        "QrPayloadKind",
+        "QrSafetyClassification",
+        "classifyQrPayload"
+      ],
+      "symbol_count": 8,
+      "dependencies": []
+    },
+    {
       "path": "src/app/core/aisrp/graph/knowledge-graph.utils.ts",
       "name": "knowledge-graph.utils.ts",
       "directory": "src/app/core/aisrp/graph",
@@ -6052,6 +6145,23 @@
       ]
     },
     {
+      "path": "src/app/core/aisrp/tests/aisrp-intelligence-compliance.spec.ts",
+      "name": "aisrp-intelligence-compliance.spec.ts",
+      "directory": "src/app/core/aisrp/tests",
+      "language": "typescript",
+      "module": "core/aisrp",
+      "layer": "test",
+      "lines": 73,
+      "size_bytes": 3505,
+      "hash": "0d60f0b892b1d4e4",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/core/aisrp/engines/aisrp-capture-safety.utils.ts",
+        "src/app/core/domain/product-intelligence/pi-edge-policy.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/core/aisrp/tests/aisrp-stabilization.spec.ts",
       "name": "aisrp-stabilization.spec.ts",
       "directory": "src/app/core/aisrp/tests",
@@ -6838,6 +6948,24 @@
       ]
     },
     {
+      "path": "src/app/core/domain/client-platform-and-tenant.spec.ts",
+      "name": "client-platform-and-tenant.spec.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "test",
+      "lines": 75,
+      "size_bytes": 4686,
+      "hash": "6f752094fbcb4e1f",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/core/domain/access-control.utils.ts",
+        "src/app/core/domain/import-search-safety.utils.ts",
+        "src/app/core/domain/offline-command-policy.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/core/domain/core-domain-invariants.spec.ts",
       "name": "core-domain-invariants.spec.ts",
       "directory": "src/app/core/domain",
@@ -7008,6 +7136,28 @@
         "src/app/core/domain/domain-errors.utils.ts",
         "src/app/core/domain/order-math.utils.ts"
       ]
+    },
+    {
+      "path": "src/app/core/domain/import-search-safety.utils.ts",
+      "name": "import-search-safety.utils.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 63,
+      "size_bytes": 2044,
+      "hash": "469b02fba8fcfd1e",
+      "exports": [
+        "NumberLocale",
+        "ParsedNumberResult",
+        "parseLocalizedNumberStrict",
+        "neutralizeSpreadsheetFormula",
+        "SearchMatchKind",
+        "searchRankScore",
+        "sortSearchResultsByPrecedence"
+      ],
+      "symbol_count": 7,
+      "dependencies": []
     },
     {
       "path": "src/app/core/domain/index.ts",
@@ -7184,6 +7334,30 @@
       ]
     },
     {
+      "path": "src/app/core/domain/offline-command-policy.utils.ts",
+      "name": "offline-command-policy.utils.ts",
+      "directory": "src/app/core/domain",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 75,
+      "size_bytes": 2951,
+      "hash": "0c5a649b24452fe0",
+      "exports": [
+        "TransactionalWriteState",
+        "OfflineQueueState",
+        "OfflineOperationKind",
+        "OfflineBehavior",
+        "OFFLINE_CAPABILITY_MATRIX",
+        "evaluateOfflineCapability",
+        "ReplayAuthInput",
+        "validateQueueReplayAuthorization",
+        "isTransactionalWriteFinal"
+      ],
+      "symbol_count": 9,
+      "dependencies": []
+    },
+    {
       "path": "src/app/core/domain/order-math.utils.ts",
       "name": "order-math.utils.ts",
       "directory": "src/app/core/domain",
@@ -7338,6 +7512,26 @@
         "src/app/core/domain/product-intelligence/pi-terminology.ts",
         "src/app/core/domain/product-intelligence/pi-understanding.ts"
       ]
+    },
+    {
+      "path": "src/app/core/domain/product-intelligence/pi-edge-policy.utils.ts",
+      "name": "pi-edge-policy.utils.ts",
+      "directory": "src/app/core/domain/product-intelligence",
+      "language": "typescript",
+      "module": "core/domain",
+      "layer": "business-logic",
+      "lines": 47,
+      "size_bytes": 1713,
+      "hash": "b396d8408d6c301d",
+      "exports": [
+        "AliasState",
+        "PiEdgeRelation",
+        "EdgePromotionCheck",
+        "canPromoteEdgeRelation",
+        "canPromoteAliasToExactIndex"
+      ],
+      "symbol_count": 5,
+      "dependencies": []
     },
     {
       "path": "src/app/core/domain/product-intelligence/pi-evaluation.ts",

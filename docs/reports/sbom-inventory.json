@@ -1,7 +1,7 @@
 {
   "schema": "ppstok-sbom-inventory/v1",
-  "generated_at": "2026-12-22T05:44:25.131Z",
-  "git_commit": "c27fe0e",
+  "generated_at": "2026-12-22T06:34:27.285Z",
+  "git_commit": "fb46e8a",
   "lockfile": {
     "path": "bun.lock",
     "package_manager": "bun@1.4.5",

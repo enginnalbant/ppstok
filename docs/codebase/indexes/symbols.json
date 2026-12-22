@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T05:56:53.744Z",
-    "git_commit": "6e76891",
+    "generated_at": "2026-12-22T06:35:08.919Z",
+    "git_commit": "fb46e8a",
     "mode": "incremental",
-    "duration_ms": 263,
-    "cache_hits": 1134,
-    "reparsed_files": 5,
+    "duration_ms": 212,
+    "cache_hits": 1149,
+    "reparsed_files": 1,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_symbols": 4788
+    "total_symbols": 4817
   },
   "symbols": [
     {
@@ -8509,6 +8509,94 @@
       "parent": null,
       "visibility": "exported",
       "signature": "export function buildVaultArchiveBatch(firestoreCards: readonly StokKarti[]): StokKarti[]",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "PresenceState",
+      "type": "type",
+      "file": "src/app/core/aisrp/engines/aisrp-capture-safety.utils.ts",
+      "start_line": 6,
+      "end_line": 6,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type PresenceState",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "PresenceSnapshot",
+      "type": "interface",
+      "file": "src/app/core/aisrp/engines/aisrp-capture-safety.utils.ts",
+      "start_line": 8,
+      "end_line": 12,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface PresenceSnapshot",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "PresenceStepResult",
+      "type": "interface",
+      "file": "src/app/core/aisrp/engines/aisrp-capture-safety.utils.ts",
+      "start_line": 14,
+      "end_line": 17,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface PresenceStepResult",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "stepPresenceState",
+      "type": "function",
+      "file": "src/app/core/aisrp/engines/aisrp-capture-safety.utils.ts",
+      "start_line": 19,
+      "end_line": 43,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function stepPresenceState( current: PresenceSnapshot, observedCode: string | null, minAbsentFrames = 3 ): PresenceStepResult",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "isAcceptedSequence",
+      "type": "function",
+      "file": "src/app/core/aisrp/engines/aisrp-capture-safety.utils.ts",
+      "start_line": 45,
+      "end_line": 53,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function isAcceptedSequence( sessionActive: boolean, lastSequence: number, incomingSequence: number ): boolean",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "QrPayloadKind",
+      "type": "type",
+      "file": "src/app/core/aisrp/engines/aisrp-capture-safety.utils.ts",
+      "start_line": 55,
+      "end_line": 55,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type QrPayloadKind",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "QrSafetyClassification",
+      "type": "interface",
+      "file": "src/app/core/aisrp/engines/aisrp-capture-safety.utils.ts",
+      "start_line": 57,
+      "end_line": 62,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface QrSafetyClassification",
+      "module": "core/aisrp"
+    },
+    {
+      "symbol": "classifyQrPayload",
+      "type": "function",
+      "file": "src/app/core/aisrp/engines/aisrp-capture-safety.utils.ts",
+      "start_line": 64,
+      "end_line": 79,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function classifyQrPayload(raw: string): QrSafetyClassification",
       "module": "core/aisrp"
     },
     {
@@ -17418,6 +17506,83 @@
       "module": "core/domain"
     },
     {
+      "symbol": "NumberLocale",
+      "type": "type",
+      "file": "src/app/core/domain/import-search-safety.utils.ts",
+      "start_line": 6,
+      "end_line": 6,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type NumberLocale",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "ParsedNumberResult",
+      "type": "type",
+      "file": "src/app/core/domain/import-search-safety.utils.ts",
+      "start_line": 7,
+      "end_line": 9,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type ParsedNumberResult",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "parseLocalizedNumberStrict",
+      "type": "function",
+      "file": "src/app/core/domain/import-search-safety.utils.ts",
+      "start_line": 11,
+      "end_line": 31,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function parseLocalizedNumberStrict(raw: string, locale: NumberLocale = 'tr-TR'): ParsedNumberResult",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "neutralizeSpreadsheetFormula",
+      "type": "function",
+      "file": "src/app/core/domain/import-search-safety.utils.ts",
+      "start_line": 33,
+      "end_line": 37,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function neutralizeSpreadsheetFormula(value: string): string",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "SearchMatchKind",
+      "type": "type",
+      "file": "src/app/core/domain/import-search-safety.utils.ts",
+      "start_line": 39,
+      "end_line": 44,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type SearchMatchKind",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "searchRankScore",
+      "type": "function",
+      "file": "src/app/core/domain/import-search-safety.utils.ts",
+      "start_line": 54,
+      "end_line": 56,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function searchRankScore(kind: SearchMatchKind): number",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "sortSearchResultsByPrecedence",
+      "type": "function",
+      "file": "src/app/core/domain/import-search-safety.utils.ts",
+      "start_line": 58,
+      "end_line": 62,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function sortSearchResultsByPrecedence<T extends { readonly matchKind: SearchMatchKind }>( items: readonly T[] ): T[]",
+      "module": "core/domain"
+    },
+    {
       "symbol": "InventoryReconciliationMismatch",
       "type": "interface",
       "file": "src/app/core/domain/inventory-ledger-balance.utils.ts",
@@ -17712,6 +17877,105 @@
       "parent": null,
       "visibility": "exported",
       "signature": "export function canDeactivateLocation( locationId: string, stockItems: readonly StockItem[] ): LocationDeactivationCheck",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "TransactionalWriteState",
+      "type": "type",
+      "file": "src/app/core/domain/offline-command-policy.utils.ts",
+      "start_line": 6,
+      "end_line": 6,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type TransactionalWriteState",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "OfflineQueueState",
+      "type": "type",
+      "file": "src/app/core/domain/offline-command-policy.utils.ts",
+      "start_line": 7,
+      "end_line": 7,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type OfflineQueueState",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "OfflineOperationKind",
+      "type": "type",
+      "file": "src/app/core/domain/offline-command-policy.utils.ts",
+      "start_line": 9,
+      "end_line": 17,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type OfflineOperationKind",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "OfflineBehavior",
+      "type": "type",
+      "file": "src/app/core/domain/offline-command-policy.utils.ts",
+      "start_line": 19,
+      "end_line": 19,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type OfflineBehavior",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "OFFLINE_CAPABILITY_MATRIX",
+      "type": "constant",
+      "file": "src/app/core/domain/offline-command-policy.utils.ts",
+      "start_line": 21,
+      "end_line": 30,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "const OFFLINE_CAPABILITY_MATRIX",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "evaluateOfflineCapability",
+      "type": "function",
+      "file": "src/app/core/domain/offline-command-policy.utils.ts",
+      "start_line": 32,
+      "end_line": 46,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function evaluateOfflineCapability(op: OfflineOperationKind): { readonly behavior: OfflineBehavior; readonly allowedOffline: boolean; readonly reason?: s",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "ReplayAuthInput",
+      "type": "interface",
+      "file": "src/app/core/domain/offline-command-policy.utils.ts",
+      "start_line": 48,
+      "end_line": 57,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface ReplayAuthInput",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "validateQueueReplayAuthorization",
+      "type": "function",
+      "file": "src/app/core/domain/offline-command-policy.utils.ts",
+      "start_line": 59,
+      "end_line": 70,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function validateQueueReplayAuthorization(input: ReplayAuthInput): { readonly allowed: boolean; readonly code?: 'AUTH_REQUIRED' | 'MEMBERSHIP_REVOKED' | ",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "isTransactionalWriteFinal",
+      "type": "function",
+      "file": "src/app/core/domain/offline-command-policy.utils.ts",
+      "start_line": 72,
+      "end_line": 74,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function isTransactionalWriteFinal(state: TransactionalWriteState): boolean",
       "module": "core/domain"
     },
     {
@@ -18130,6 +18394,61 @@
       "parent": null,
       "visibility": "exported",
       "signature": "export function buildPiKnowledgeGraph( results: PiClassificationResult[], categories: PiCategoryNode[], rules: PiTerminologyRule[] ): PiKnowledgeEdge[]",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "AliasState",
+      "type": "type",
+      "file": "src/app/core/domain/product-intelligence/pi-edge-policy.utils.ts",
+      "start_line": 5,
+      "end_line": 5,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type AliasState",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "PiEdgeRelation",
+      "type": "type",
+      "file": "src/app/core/domain/product-intelligence/pi-edge-policy.utils.ts",
+      "start_line": 6,
+      "end_line": 6,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type PiEdgeRelation",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "EdgePromotionCheck",
+      "type": "interface",
+      "file": "src/app/core/domain/product-intelligence/pi-edge-policy.utils.ts",
+      "start_line": 8,
+      "end_line": 11,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface EdgePromotionCheck",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "canPromoteEdgeRelation",
+      "type": "function",
+      "file": "src/app/core/domain/product-intelligence/pi-edge-policy.utils.ts",
+      "start_line": 13,
+      "end_line": 27,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function canPromoteEdgeRelation( fromRelation: PiEdgeRelation, toRelation: PiEdgeRelation, opts: { readonly humanApproved: boolean; readonly hasEvidence?",
+      "module": "core/domain"
+    },
+    {
+      "symbol": "canPromoteAliasToExactIndex",
+      "type": "function",
+      "file": "src/app/core/domain/product-intelligence/pi-edge-policy.utils.ts",
+      "start_line": 29,
+      "end_line": 46,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function canPromoteAliasToExactIndex( state: AliasState, opts: { readonly hasCollision: boolean; readonly regressionPassed: boolean; readonly humanApprov",
       "module": "core/domain"
     },
     {

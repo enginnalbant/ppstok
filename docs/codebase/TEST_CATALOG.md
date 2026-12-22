@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 81
-- **Total Test Cases:** 319
+- **Test Files:** 84
+- **Total Test Cases:** 328
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -19,6 +19,7 @@
 | `rust/crates/siparis-domain/src/tests_extended.rs` | cargo test | 5 | rust/siparis-domain |
 | `rust/crates/siparis-wasm/src/tests.rs` | cargo test | 5 | rust/siparis-wasm |
 | `services/ai-service/tests/test_gateway_rag_d2.py` | node:test | 0 | inferred |
+| `services/ai-service/tests/test_intelligence_guardrails.py` | node:test | 0 | inferred |
 | `services/ai-service/tests/test_observability_and_config.py` | node:test | 0 | inferred |
 | `services/ai-service/tests/test_rag_persistence_and_embedding.py` | node:test | 0 | inferred |
 | `services/ai-service/tests/test_security_and_gateway_remediation.py` | node:test | 0 | inferred |
@@ -30,6 +31,7 @@
 | `src/app/core/aisrp/catalog-knowledge/tests/catalog-codes.spec.ts` | node:test | 6 | core/aisrp |
 | `src/app/core/aisrp/catalog-knowledge/tests/catalog-intelligence.spec.ts` | node:test | 5 | core/aisrp |
 | `src/app/core/aisrp/tests/ai-camera-intelligence.spec.ts` | node:test | 5 | models, core/aisrp |
+| `src/app/core/aisrp/tests/aisrp-intelligence-compliance.spec.ts` | node:test | 4 | core/aisrp, core/domain |
 | `src/app/core/aisrp/tests/aisrp-stabilization.spec.ts` | node:test | 6 | models, core/aisrp |
 | `src/app/core/aisrp/tests/identity-and-graph.spec.ts` | node:test | 9 | models, core/aisrp |
 | `src/app/core/aisrp/tests/inventory-scope-cutover.spec.ts` | node:test | 5 | core/domain, core/aisrp, models |
@@ -39,6 +41,7 @@
 | `src/app/core/aisrp/tests/session-engine.spec.ts` | node:test | 6 | models, core/aisrp |
 | `src/app/core/aisrp/tests/visual-recognition.spec.ts` | node:test | 5 | models, core/aisrp |
 | `src/app/core/database/firestore-rules-matrix.spec.ts` | node:test | 4 | inferred |
+| `src/app/core/domain/client-platform-and-tenant.spec.ts` | node:test | 5 | core/domain |
 | `src/app/core/domain/core-domain-invariants.spec.ts` | node:test | 5 | models, core/domain |
 | `src/app/core/domain/inventory-reconciliation.spec.ts` | node:test | 2 | models, core/domain |
 | `src/app/core/domain/product-intelligence/pi-port-classifier.spec.ts` | node:test | 3 | core/domain |

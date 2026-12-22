@@ -9,10 +9,10 @@
 | `backend/db` | 5 | 0 | 0 | 0 | 0 |
 | `backend/lib` | 1 | 0 | 0 | 0 | 0 |
 | `core/AGENTS.md` | 1 | 0 | 0 | 0 | 0 |
-| `core/aisrp` | 69 | 6 | 0 | 50 | 11 |
+| `core/aisrp` | 71 | 6 | 0 | 51 | 12 |
 | `core/charts` | 1 | 0 | 0 | 1 | 0 |
 | `core/database` | 14 | 0 | 0 | 0 | 1 |
-| `core/domain` | 56 | 0 | 0 | 38 | 18 |
+| `core/domain` | 60 | 0 | 0 | 41 | 19 |
 | `core/import-export` | 6 | 0 | 0 | 6 | 0 |
 | `core/outbox` | 6 | 1 | 0 | 1 | 3 |
 | `core/pdf` | 13 | 0 | 0 | 13 | 0 |
@@ -32,7 +32,7 @@
 | `docs/domain` | 2 | 0 | 0 | 0 | 0 |
 | `docs/operations` | 2 | 0 | 0 | 0 | 0 |
 | `docs/product-intelligence` | 10 | 0 | 0 | 0 | 0 |
-| `docs/reports` | 5 | 0 | 0 | 0 | 0 |
+| `docs/reports` | 7 | 0 | 0 | 0 | 0 |
 | `docs/runbooks` | 5 | 0 | 0 | 0 | 0 |
 | `docs/security` | 2 | 0 | 0 | 0 | 0 |
 | `features` | 1 | 0 | 0 | 0 | 0 |
@@ -65,7 +65,7 @@
 | `rust/siparis-cli` | 12 | 0 | 0 | 0 | 1 |
 | `rust/siparis-domain` | 14 | 0 | 0 | 0 | 2 |
 | `rust/siparis-wasm` | 8 | 0 | 0 | 0 | 1 |
-| `services/ai-service` | 37 | 0 | 0 | 0 | 4 |
+| `services/ai-service` | 40 | 0 | 0 | 0 | 5 |
 | `services/event-worker` | 15 | 0 | 0 | 0 | 4 |
 | `services/graph-service` | 10 | 0 | 0 | 0 | 1 |
 | `tooling` | 24 | 0 | 0 | 0 | 0 |
