@@ -33,7 +33,8 @@
     "verify:compose": "CORE_DB_PASSWORD=ci AI_DB_PASSWORD=ci docker compose --profile ai config -q",
     "check:all": "bun run typecheck && bun run test:ci && bun run test:python && bun run check:python-arch && bun run check:rust && bun run check:arch",
     "verify:release": "bun run check:all && bun run verify:wasm && bun run index:check && bun run verify:compose && bun run build",
-    "compile": "NG_BUILD_MAX_WORKERS=1 NG_PERSISTENT_BUILD_CACHE=0 NODE_OPTIONS=--max-old-space-size=960 ng build --progress=false"
+    "compile": "NG_BUILD_MAX_WORKERS=1 NG_PERSISTENT_BUILD_CACHE=0 NODE_OPTIONS=--max-old-space-size=960 ng build --progress=false",
+    "references:sync": "node scripts/sync-frontend-references.mjs"
   },
   "dependencies": {
     "@angular/cdk": "^21.0.0",
