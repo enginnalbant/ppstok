@@ -2,27 +2,27 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T05:39:17.146Z",
-    "git_commit": "5dfe4ee",
+    "generated_at": "2026-12-22T05:45:03.976Z",
+    "git_commit": "c27fe0e",
     "mode": "incremental",
-    "duration_ms": 212,
-    "cache_hits": 1124,
-    "reparsed_files": 1,
+    "duration_ms": 273,
+    "cache_hits": 1122,
+    "reparsed_files": 12,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_directories": 190,
-    "total_files": 1125,
-    "total_docs": 52,
+    "total_directories": 191,
+    "total_files": 1134,
+    "total_docs": 54,
     "by_language": {
-      "markdown": 52,
-      "yaml": 2,
-      "json": 14,
+      "markdown": 54,
+      "yaml": 3,
+      "json": 15,
       "typescript": 615,
       "toml": 12,
       "sql": 11,
-      "python": 58,
-      "javascript": 24,
+      "python": 61,
+      "javascript": 26,
       "firestore-rules": 1,
       "dockerfile": 6,
       "rust": 98,
@@ -48,9 +48,9 @@
         "src"
       ],
       "file_count": 21,
-      "subtree_file_count": 1125,
+      "subtree_file_count": 1134,
       "total_lines": 2395,
-      "subtree_lines": 101919,
+      "subtree_lines": 102458,
       "total_bytes": 109992,
       "modules": [
         "ai-governance",
@@ -123,9 +123,9 @@
         ".github/workflows"
       ],
       "file_count": 1,
-      "subtree_file_count": 2,
+      "subtree_file_count": 3,
       "total_lines": 10,
-      "subtree_lines": 116,
+      "subtree_lines": 139,
       "total_bytes": 604,
       "modules": [
         "ai-governance"
@@ -142,11 +142,11 @@
       "path": ".github/workflows",
       "parent": ".github",
       "children": [],
-      "file_count": 1,
-      "subtree_file_count": 1,
-      "total_lines": 106,
-      "subtree_lines": 106,
-      "total_bytes": 3549,
+      "file_count": 2,
+      "subtree_file_count": 2,
+      "total_lines": 129,
+      "subtree_lines": 129,
+      "total_bytes": 4072,
       "modules": [
         "ai-governance"
       ],
@@ -442,15 +442,16 @@
         "docs/aisrp",
         "docs/architecture",
         "docs/domain",
+        "docs/operations",
         "docs/product-intelligence",
         "docs/reports",
         "docs/runbooks",
         "docs/security"
       ],
       "file_count": 1,
-      "subtree_file_count": 40,
+      "subtree_file_count": 43,
       "total_lines": 17,
-      "subtree_lines": 1420,
+      "subtree_lines": 1609,
       "total_bytes": 2363,
       "modules": [
         "docs"
@@ -581,6 +582,25 @@
       ]
     },
     {
+      "path": "docs/operations",
+      "parent": "docs",
+      "children": [],
+      "file_count": 2,
+      "subtree_file_count": 2,
+      "total_lines": 47,
+      "subtree_lines": 47,
+      "total_bytes": 3730,
+      "modules": [
+        "docs/operations"
+      ],
+      "languages": [
+        "markdown"
+      ],
+      "subtree_languages": [
+        "markdown"
+      ]
+    },
+    {
       "path": "docs/product-intelligence",
       "parent": "docs",
       "children": [],
@@ -603,18 +623,20 @@
       "path": "docs/reports",
       "parent": "docs",
       "children": [],
-      "file_count": 3,
-      "subtree_file_count": 3,
-      "total_lines": 116,
-      "subtree_lines": 116,
-      "total_bytes": 15118,
+      "file_count": 4,
+      "subtree_file_count": 4,
+      "total_lines": 258,
+      "subtree_lines": 258,
+      "total_bytes": 19017,
       "modules": [
         "docs/reports"
       ],
       "languages": [
+        "json",
         "markdown"
       ],
       "subtree_languages": [
+        "json",
         "markdown"
       ]
     },
@@ -1226,11 +1248,11 @@
       "children": [
         "scripts/indexer"
       ],
-      "file_count": 12,
-      "subtree_file_count": 22,
-      "total_lines": 1081,
-      "subtree_lines": 3187,
-      "total_bytes": 39454,
+      "file_count": 14,
+      "subtree_file_count": 24,
+      "total_lines": 1197,
+      "subtree_lines": 3303,
+      "total_bytes": 44677,
       "modules": [
         "tooling"
       ],
@@ -1269,9 +1291,9 @@
         "services/graph-service"
       ],
       "file_count": 0,
-      "subtree_file_count": 59,
+      "subtree_file_count": 62,
       "total_lines": 0,
-      "subtree_lines": 4469,
+      "subtree_lines": 4680,
       "total_bytes": 0,
       "modules": [],
       "languages": [],
@@ -1295,11 +1317,11 @@
         "services/ai-service/tests",
         "services/ai-service/tools"
       ],
-      "file_count": 2,
-      "subtree_file_count": 34,
-      "total_lines": 69,
-      "subtree_lines": 2442,
-      "total_bytes": 2277,
+      "file_count": 3,
+      "subtree_file_count": 37,
+      "total_lines": 114,
+      "subtree_lines": 2633,
+      "total_bytes": 4266,
       "modules": [
         "services/ai-service"
       ],
@@ -1354,11 +1376,11 @@
       "path": "services/ai-service/api",
       "parent": "services/ai-service",
       "children": [],
-      "file_count": 7,
-      "subtree_file_count": 7,
-      "total_lines": 482,
-      "subtree_lines": 482,
-      "total_bytes": 21395,
+      "file_count": 8,
+      "subtree_file_count": 8,
+      "total_lines": 569,
+      "subtree_lines": 569,
+      "total_bytes": 24534,
       "modules": [
         "services/ai-service"
       ],
@@ -1468,11 +1490,11 @@
       "path": "services/ai-service/tests",
       "parent": "services/ai-service",
       "children": [],
-      "file_count": 3,
-      "subtree_file_count": 3,
-      "total_lines": 436,
-      "subtree_lines": 436,
-      "total_bytes": 21115,
+      "file_count": 4,
+      "subtree_file_count": 4,
+      "total_lines": 495,
+      "subtree_lines": 495,
+      "total_bytes": 24017,
       "modules": [
         "services/ai-service"
       ],
@@ -1511,9 +1533,9 @@
       ],
       "file_count": 4,
       "subtree_file_count": 15,
-      "total_lines": 230,
-      "subtree_lines": 1493,
-      "total_bytes": 9663,
+      "total_lines": 250,
+      "subtree_lines": 1513,
+      "total_bytes": 10572,
       "modules": [
         "services/event-worker"
       ],
@@ -4141,6 +4163,18 @@
       "lines": 37
     },
     {
+      "path": "docs/operations/BACKUP_DR_RTO_RPO_MATRIX.md",
+      "group": "docs/operations",
+      "title": "Backup, Restore & Disaster Recovery Matrix (Doc 13)",
+      "lines": 19
+    },
+    {
+      "path": "docs/operations/PERFORMANCE_AND_SLO_TARGETS.md",
+      "group": "docs/operations",
+      "title": "Performance Workload Profiles & SLO Targets (Docs 12 & 14)",
+      "lines": 28
+    },
+    {
       "path": "docs/product-intelligence/API_CONTRACTS.md",
       "group": "docs/product-intelligence",
       "title": "Product Intelligence Engine — Versioned API Contracts",
@@ -4323,6 +4357,14 @@
       "layer": "infrastructure",
       "lang": "yaml",
       "lines": 106
+    },
+    {
+      "path": ".github/workflows/runner-health.yml",
+      "dir": ".github/workflows",
+      "module": "ai-governance",
+      "layer": "infrastructure",
+      "lang": "yaml",
+      "lines": 23
     },
     {
       "path": ".kiro/steering/ai-governance.md",
@@ -4727,6 +4769,24 @@
       "summary": "Alan Kılavuzu: Stok Yaşam Döngüsü, Defter ve Mutabakat"
     },
     {
+      "path": "docs/operations/BACKUP_DR_RTO_RPO_MATRIX.md",
+      "dir": "docs/operations",
+      "module": "docs/operations",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 19,
+      "summary": "Backup, Restore & Disaster Recovery Matrix (Doc 13)"
+    },
+    {
+      "path": "docs/operations/PERFORMANCE_AND_SLO_TARGETS.md",
+      "dir": "docs/operations",
+      "module": "docs/operations",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 28,
+      "summary": "Performance Workload Profiles & SLO Targets (Docs 12 & 14)"
+    },
+    {
       "path": "docs/product-intelligence/API_CONTRACTS.md",
       "dir": "docs/product-intelligence",
       "module": "docs/product-intelligence",
@@ -4842,6 +4902,14 @@
       "lang": "markdown",
       "lines": 45,
       "summary": "PPSTOK Quality Scorecard & Implementation Evidence Report"
+    },
+    {
+      "path": "docs/reports/sbom-inventory.json",
+      "dir": "docs/reports",
+      "module": "docs/reports",
+      "layer": "config",
+      "lang": "json",
+      "lines": 142
     },
     {
       "path": "docs/reports/TEN_OF_TEN_GAP_CLOSURE_PLAN.md",
@@ -6052,6 +6120,14 @@
       "lines": 77
     },
     {
+      "path": "scripts/generate-sbom.mjs",
+      "dir": "scripts",
+      "module": "tooling",
+      "layer": "infrastructure",
+      "lang": "javascript",
+      "lines": 60
+    },
+    {
       "path": "scripts/indexer/config.mjs",
       "dir": "scripts/indexer",
       "module": "tooling",
@@ -6164,6 +6240,14 @@
       "lines": 100
     },
     {
+      "path": "scripts/verify-repo-hygiene.mjs",
+      "dir": "scripts",
+      "module": "tooling",
+      "layer": "infrastructure",
+      "lang": "javascript",
+      "lines": 56
+    },
+    {
       "path": "scripts/verify-wasm-smoke.mjs",
       "dir": "scripts",
       "module": "tooling",
@@ -6230,8 +6314,17 @@
       "module": "services/ai-service",
       "layer": "python-service",
       "lang": "python",
-      "lines": 79,
+      "lines": 84,
       "summary": "FastAPI SSE server for Local AI Business Intelligence (slim entrypoint)."
+    },
+    {
+      "path": "services/ai-service/api/observability.py",
+      "dir": "services/ai-service/api",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lang": "python",
+      "lines": 82,
+      "summary": "Structured observability, correlation ID propagation, and secret redaction (Doc 12)."
     },
     {
       "path": "services/ai-service/api/permissions.py",
@@ -6270,13 +6363,22 @@
       "summary": "Pydantic request schemas for ai-service FastAPI routes."
     },
     {
+      "path": "services/ai-service/config_validation.py",
+      "dir": "services/ai-service",
+      "module": "services/ai-service",
+      "layer": "python-service",
+      "lang": "python",
+      "lines": 31,
+      "summary": "Pure stdlib startup validation & redacted summary helpers for AI Service config (Doc 15)."
+    },
+    {
       "path": "services/ai-service/config.py",
       "dir": "services/ai-service",
       "module": "services/ai-service",
       "layer": "python-service",
       "lang": "python",
-      "lines": 46,
-      "summary": "Provider-agnostic configuration for the Local AI Service (Phase 4 & 5)."
+      "lines": 60,
+      "summary": "Provider-agnostic configuration & startup validation for Local AI Service (Doc 15)."
     },
     {
       "path": "services/ai-service/Dockerfile",
@@ -6438,6 +6540,15 @@
       "summary": "Wave D / Paket D2 Verification Tests (stdlib unittest — zero external deps)."
     },
     {
+      "path": "services/ai-service/tests/test_observability_and_config.py",
+      "dir": "services/ai-service/tests",
+      "module": "services/ai-service",
+      "layer": "test",
+      "lang": "python",
+      "lines": 59,
+      "summary": "Unit tests for Docs 12 & 15: secret redaction, JSON logs, runtime meta, and config startup validation."
+    },
+    {
       "path": "services/ai-service/tests/test_rag_persistence_and_embedding.py",
       "dir": "services/ai-service/tests",
       "module": "services/ai-service",
@@ -6479,7 +6590,8 @@
       "module": "services/event-worker",
       "layer": "python-service",
       "lang": "python",
-      "lines": 20
+      "lines": 40,
+      "summary": "Typed configuration & startup validation for Event Worker (Doc 15)."
     },
     {
       "path": "services/event-worker/db_ops.py",

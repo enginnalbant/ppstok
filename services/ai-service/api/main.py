@@ -11,6 +11,7 @@ from fastapi.responses import StreamingResponse
 
 from agents.bi_agent import build_bi_agent
 from api.auth import VerifiedPrincipal, require_verified_principal
+from api.observability import CorrelationIdMiddleware, build_runtime_meta
 from api.routes_gateway_rag import router as gateway_rag_router
 from api.routes_ops import router as ops_router
 from api.schemas import ChatRequest
@@ -21,9 +22,10 @@ from rag.document_engine import EMBEDDING_MODE, EMBEDDING_MODEL, rag_store
 from tools.business_tools import AgentRuntimeContext
 
 app = FastAPI(title="Local AI Business Intelligence Service", version="1.0.0")
+app.add_middleware(CorrelationIdMiddleware)
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["http://localhost:3000", "http://localhost:4200", "http://127.0.0.1:3000", "http://127.0.0.1:4200"],
+    allow_origins=[o.strip() for o in settings.cors_origins.split(",") if o.strip()],
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],
@@ -40,12 +42,15 @@ def _sse(event: str, data: dict[str, Any]) -> str:
 async def health_ai(provider: ProviderKind | None = None, base_url: str | None = None) -> dict[str, Any]:
     runtime = create_model_provider(provider_id=provider, base_url=base_url)
     status = await runtime.check_health()
+    meta = build_runtime_meta("ai-service", "1.0.0", runtime_mode=f"{gateway_store.persistence_backend}/{EMBEDDING_MODE}")
     return {
-        "service": "ai-service", "provider": status.provider, "baseUrl": status.base_url,
+        **meta,
+        "liveness": True, "readiness": bool(gateway_store.persistence_backend and rag_store.persistence_backend),
+        "provider": status.provider, "baseUrl": status.base_url,
         "defaultModel": runtime.model_name, "reachable": status.reachable,
         "availableModels": status.available_models, "gatewayPersistence": gateway_store.persistence_backend,
         "ragPersistence": rag_store.persistence_backend, "embeddingModel": EMBEDDING_MODEL,
-        "embeddingMode": EMBEDDING_MODE, "error": status.error,
+        "embeddingMode": EMBEDDING_MODE, "config": settings.redacted_summary(), "error": status.error,
     }
 
 

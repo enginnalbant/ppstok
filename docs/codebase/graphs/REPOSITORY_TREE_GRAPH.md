@@ -1,6 +1,6 @@
 # Repository Full-Tree & AI Knowledge Graph
 
-> Auto-generated on `2026-12-22T05:39:17.146Z` (commit `5dfe4ee`). Do not hand-edit.
+> Auto-generated on `2026-12-22T05:45:03.976Z` (commit `c27fe0e`). Do not hand-edit.
 
 ## 1. Repository Root Tree
 
@@ -8,15 +8,15 @@
 flowchart LR
   ROOT["ppstok/ (Repository Root)"]
   ROOT --> D__cursor[".cursor/ (1 indexed)"]
-  ROOT --> D__github[".github/ (2 indexed)"]
+  ROOT --> D__github[".github/ (3 indexed)"]
   ROOT --> D__kiro[".kiro/ (1 indexed)"]
   ROOT --> D_backend["backend/ (7 indexed)"]
   ROOT --> D_database["database/ (11 indexed)"]
-  ROOT --> D_docs["docs/ (40 indexed)"]
+  ROOT --> D_docs["docs/ (43 indexed)"]
   ROOT --> D_infrastructure["infrastructure/ (2 indexed)"]
   ROOT --> D_rust["rust/ (112 indexed)"]
-  ROOT --> D_scripts["scripts/ (22 indexed)"]
-  ROOT --> D_services["services/ (59 indexed)"]
+  ROOT --> D_scripts["scripts/ (24 indexed)"]
+  ROOT --> D_services["services/ (62 indexed)"]
   ROOT --> D_src["src/ (847 indexed)"]
 ```
 
@@ -25,14 +25,14 @@ flowchart LR
 | Relation | Edge Count |
 |---|---:|
 | `IMPORTS` | 2145 |
-| `CONTAINS` | 1314 |
-| `BELONGS_TO` | 1067 |
+| `CONTAINS` | 1324 |
+| `BELONGS_TO` | 1074 |
 | `TESTS` | 115 |
-| `DOCUMENTS` | 52 |
+| `DOCUMENTS` | 54 |
 | `CONFIGURES` | 6 |
 
-- **Total Graph Nodes:** 1381
-- **Total Graph Edges:** 4699
+- **Total Graph Nodes:** 1392
+- **Total Graph Edges:** 4718
 
 ## 3. Cross-Layer Architecture Flow
 

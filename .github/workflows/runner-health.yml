@@ -1,0 +1,22 @@
+name: Runner Health
+
+on:
+  schedule:
+    - cron: "0 6 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  runner-probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check runner identity and toolchain availability
+        run: |
+          echo "Runner: ${RUNNER_NAME:-unknown} (${RUNNER_OS:-unknown}/${RUNNER_ARCH:-unknown})"
+          node --version
+          python3 --version
+          echo "Commit: ${GITHUB_SHA}"
+          echo "Timestamp: $(date -u +%Y-%m-%dT%H:%M:%SZ)"

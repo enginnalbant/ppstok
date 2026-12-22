@@ -1,6 +1,6 @@
 # Test & Validation Catalog
 
-- **Test Files:** 79
+- **Test Files:** 80
 - **Total Test Cases:** 314
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
@@ -19,6 +19,7 @@
 | `rust/crates/siparis-domain/src/tests_extended.rs` | cargo test | 5 | rust/siparis-domain |
 | `rust/crates/siparis-wasm/src/tests.rs` | cargo test | 5 | rust/siparis-wasm |
 | `services/ai-service/tests/test_gateway_rag_d2.py` | node:test | 0 | inferred |
+| `services/ai-service/tests/test_observability_and_config.py` | node:test | 0 | inferred |
 | `services/ai-service/tests/test_rag_persistence_and_embedding.py` | node:test | 0 | inferred |
 | `services/ai-service/tests/test_security_and_gateway_remediation.py` | node:test | 0 | inferred |
 | `services/event-worker/tests/fake_pg_helpers.py` | node:test | 0 | inferred |

@@ -2,7 +2,7 @@
 
 | Module | Files | Services | Components/Modals | Logic/Utils | Tests |
 |---|---:|---:|---:|---:|---:|
-| `ai-governance` | 10 | 0 | 0 | 0 | 0 |
+| `ai-governance` | 11 | 0 | 0 | 0 | 0 |
 | `app-entry` | 6 | 0 | 0 | 0 | 0 |
 | `app-root` | 5 | 0 | 2 | 0 | 0 |
 | `backend` | 1 | 0 | 0 | 0 | 0 |
@@ -30,8 +30,9 @@
 | `docs/aisrp` | 3 | 0 | 0 | 0 | 0 |
 | `docs/architecture` | 3 | 0 | 0 | 0 | 0 |
 | `docs/domain` | 2 | 0 | 0 | 0 | 0 |
+| `docs/operations` | 2 | 0 | 0 | 0 | 0 |
 | `docs/product-intelligence` | 10 | 0 | 0 | 0 | 0 |
-| `docs/reports` | 3 | 0 | 0 | 0 | 0 |
+| `docs/reports` | 4 | 0 | 0 | 0 | 0 |
 | `docs/runbooks` | 5 | 0 | 0 | 0 | 0 |
 | `docs/security` | 2 | 0 | 0 | 0 | 0 |
 | `features` | 1 | 0 | 0 | 0 | 0 |
@@ -64,7 +65,7 @@
 | `rust/siparis-cli` | 12 | 0 | 0 | 0 | 1 |
 | `rust/siparis-domain` | 14 | 0 | 0 | 0 | 2 |
 | `rust/siparis-wasm` | 8 | 0 | 0 | 0 | 1 |
-| `services/ai-service` | 34 | 0 | 0 | 0 | 3 |
+| `services/ai-service` | 37 | 0 | 0 | 0 | 4 |
 | `services/event-worker` | 15 | 0 | 0 | 0 | 4 |
 | `services/graph-service` | 10 | 0 | 0 | 0 | 1 |
-| `tooling` | 22 | 0 | 0 | 0 | 0 |
+| `tooling` | 24 | 0 | 0 | 0 | 0 |

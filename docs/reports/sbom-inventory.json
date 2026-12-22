@@ -1,0 +1,141 @@
+{
+  "schema": "ppstok-sbom-inventory/v1",
+  "generated_at": "2026-12-22T05:44:25.131Z",
+  "git_commit": "c27fe0e",
+  "lockfile": {
+    "path": "bun.lock",
+    "package_manager": "bun@1.4.5",
+    "sha256": "30f8d44c124c5717eff9fee1a5f2cd1230790a27c810ee1d00b99ad1defbf5e8"
+  },
+  "frontend_dependencies": {
+    "@angular/cdk": "^21.0.0",
+    "@angular/common": "^21.0.0",
+    "@angular/compiler": "^21.0.0",
+    "@angular/core": "^21.0.0",
+    "@angular/forms": "^21.0.0",
+    "@angular/material": "^21.0.0",
+    "@angular/platform-browser": "^21.0.0",
+    "@types/d3": "^7.4.3",
+    "@zxing/browser": "^0.2.1",
+    "@zxing/library": "^0.23.0",
+    "chart.js": "^4.6.3",
+    "d3": "^7.9.0",
+    "firebase": "^11.10.0",
+    "jspdf": "^4.2.1",
+    "jspdf-autotable": "^5.0.8",
+    "rxjs": "~7.8.0",
+    "tesseract.js": "^7.0.0",
+    "tslib": "^2.3.0",
+    "xlsx": "^0.18.5"
+  },
+  "frontend_dev_dependencies": {
+    "@angular/build": "^21.0.0",
+    "@angular/cli": "^21.0.0",
+    "@angular/compiler-cli": "^21.0.0",
+    "@firebase/eslint-plugin-security-rules": "^0.0.2",
+    "@tailwindcss/postcss": "^4.3.1",
+    "eslint": "^10.17.0",
+    "postcss": "^8.5.15",
+    "typescript": "~5.9.2"
+  },
+  "backend_isolated_dependencies": {
+    "dotenv": "^18.0.10",
+    "drizzle-orm": "^0.45.4",
+    "firebase-admin": "^14.7.0",
+    "pg": "^8.23.1"
+  },
+  "backend_isolated_dev_dependencies": {
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11"
+  },
+  "python_requirements": [
+    {
+      "source": "services/ai-service/requirements.txt",
+      "spec": "fastapi==0.115.12"
+    },
+    {
+      "source": "services/ai-service/requirements.txt",
+      "spec": "uvicorn[standard]==0.34.0"
+    },
+    {
+      "source": "services/ai-service/requirements.txt",
+      "spec": "pydantic==2.10.6"
+    },
+    {
+      "source": "services/ai-service/requirements.txt",
+      "spec": "pydantic-settings==2.7.1"
+    },
+    {
+      "source": "services/ai-service/requirements.txt",
+      "spec": "pydantic-ai-slim[openai]==0.1.9"
+    },
+    {
+      "source": "services/ai-service/requirements.txt",
+      "spec": "opentelemetry-api==1.31.1"
+    },
+    {
+      "source": "services/ai-service/requirements.txt",
+      "spec": "httpx==0.28.1"
+    },
+    {
+      "source": "services/ai-service/requirements.txt",
+      "spec": "psycopg[binary]==3.2.6"
+    },
+    {
+      "source": "services/ai-service/requirements.txt",
+      "spec": "pgvector==0.3.6"
+    },
+    {
+      "source": "services/ai-service/requirements.txt",
+      "spec": "firebase-admin==6.6.0"
+    },
+    {
+      "source": "services/graph-service/requirements.txt",
+      "spec": "fastapi==0.115.12"
+    },
+    {
+      "source": "services/graph-service/requirements.txt",
+      "spec": "uvicorn[standard]==0.34.0"
+    },
+    {
+      "source": "services/graph-service/requirements.txt",
+      "spec": "pydantic==2.10.6"
+    },
+    {
+      "source": "services/graph-service/requirements.txt",
+      "spec": "pydantic-settings==2.7.1"
+    },
+    {
+      "source": "services/event-worker/requirements.txt",
+      "spec": "httpx==0.28.1"
+    },
+    {
+      "source": "services/event-worker/requirements.txt",
+      "spec": "psycopg[binary]==3.2.6"
+    },
+    {
+      "source": "services/event-worker/requirements.txt",
+      "spec": "pydantic==2.10.6"
+    },
+    {
+      "source": "services/event-worker/requirements.txt",
+      "spec": "pydantic-settings==2.7.1"
+    },
+    {
+      "source": "services/event-worker/requirements.txt",
+      "spec": "firebase-admin==6.6.0"
+    }
+  ],
+  "rust_workspace_crates": [
+    "rust/crates/siparis-domain",
+    "rust/crates/siparis-wasm",
+    "rust/crates/siparis-cli",
+    "rust/crates/product-intelligence-core",
+    "rust/crates/product-intelligence-api",
+    "rust/crates/aisrp-core",
+    "rust/crates/aisrp-api",
+    "rust/crates/graph-service",
+    "rust/crates/event-worker",
+    "rust/crates/ai-platform-api"
+  ]
+}

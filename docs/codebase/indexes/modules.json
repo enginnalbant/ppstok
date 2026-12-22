@@ -2,22 +2,23 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T05:39:17.146Z",
-    "git_commit": "5dfe4ee",
+    "generated_at": "2026-12-22T05:45:03.976Z",
+    "git_commit": "c27fe0e",
     "mode": "incremental",
-    "duration_ms": 212,
-    "cache_hits": 1124,
-    "reparsed_files": 1,
+    "duration_ms": 273,
+    "cache_hits": 1122,
+    "reparsed_files": 12,
     "analysis_status": "complete"
   },
   "modules": [
     {
       "name": "ai-governance",
-      "file_count": 10,
+      "file_count": 11,
       "files": [
         ".cursor/rules/ai-governance.mdc",
         ".github/copilot-instructions.md",
         ".github/workflows/ci.yml",
+        ".github/workflows/runner-health.yml",
         ".kiro/steering/ai-governance.md",
         "AGENTS.md",
         "AI_CHANGE_PROTOCOL.md",
@@ -723,6 +724,18 @@
       "test_files": []
     },
     {
+      "name": "docs/operations",
+      "file_count": 2,
+      "files": [
+        "docs/operations/BACKUP_DR_RTO_RPO_MATRIX.md",
+        "docs/operations/PERFORMANCE_AND_SLO_TARGETS.md"
+      ],
+      "services": [],
+      "components": [],
+      "logic_files": [],
+      "test_files": []
+    },
+    {
       "name": "docs/product-intelligence",
       "file_count": 10,
       "files": [
@@ -744,10 +757,11 @@
     },
     {
       "name": "docs/reports",
-      "file_count": 3,
+      "file_count": 4,
       "files": [
         "docs/reports/PERFORMANCE_BASELINE.md",
         "docs/reports/QUALITY_SCORECARD_EVIDENCE.md",
+        "docs/reports/sbom-inventory.json",
         "docs/reports/TEN_OF_TEN_GAP_CLOSURE_PLAN.md"
       ],
       "services": [],
@@ -2529,7 +2543,7 @@
     },
     {
       "name": "services/ai-service",
-      "file_count": 34,
+      "file_count": 37,
       "files": [
         "services/ai-service/agents/__init__.py",
         "services/ai-service/agents/bi_agent.py",
@@ -2538,10 +2552,12 @@
         "services/ai-service/api/__init__.py",
         "services/ai-service/api/auth.py",
         "services/ai-service/api/main.py",
+        "services/ai-service/api/observability.py",
         "services/ai-service/api/permissions.py",
         "services/ai-service/api/routes_gateway_rag.py",
         "services/ai-service/api/routes_ops.py",
         "services/ai-service/api/schemas.py",
+        "services/ai-service/config_validation.py",
         "services/ai-service/config.py",
         "services/ai-service/Dockerfile",
         "services/ai-service/evaluation/__init__.py",
@@ -2561,6 +2577,7 @@
         "services/ai-service/rag/document_engine.py",
         "services/ai-service/rag/persistence.py",
         "services/ai-service/tests/test_gateway_rag_d2.py",
+        "services/ai-service/tests/test_observability_and_config.py",
         "services/ai-service/tests/test_rag_persistence_and_embedding.py",
         "services/ai-service/tests/test_security_and_gateway_remediation.py",
         "services/ai-service/tools/__init__.py",
@@ -2571,6 +2588,7 @@
       "logic_files": [],
       "test_files": [
         "services/ai-service/tests/test_gateway_rag_d2.py",
+        "services/ai-service/tests/test_observability_and_config.py",
         "services/ai-service/tests/test_rag_persistence_and_embedding.py",
         "services/ai-service/tests/test_security_and_gateway_remediation.py"
       ]
@@ -2629,7 +2647,7 @@
     },
     {
       "name": "tooling",
-      "file_count": 22,
+      "file_count": 24,
       "files": [
         "scripts/audit-stock-writers.mjs",
         "scripts/benchmark-load-p50-p95.mjs",
@@ -2638,6 +2656,7 @@
         "scripts/build-reference-catalog.mjs",
         "scripts/check-architecture.mjs",
         "scripts/check-python-arch.mjs",
+        "scripts/generate-sbom.mjs",
         "scripts/indexer/config.mjs",
         "scripts/indexer/docs-generator.mjs",
         "scripts/indexer/graph-generator.mjs",
@@ -2652,6 +2671,7 @@
         "scripts/run-tests-ci.mjs",
         "scripts/ts-resolve-hook.mjs",
         "scripts/verify-firestore-emulator.mjs",
+        "scripts/verify-repo-hygiene.mjs",
         "scripts/verify-wasm-smoke.mjs"
       ],
       "services": [],
