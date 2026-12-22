@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "generatedAt": "2026-12-22",
+  "project": {
+    "repository": "enginnalbant/ppstok",
+    "baseBranch": "main",
+    "baseCommit": "27039e49bdbefa326a4e7ce323f1055b031f2f66",
+    "framework": "Angular 21",
+    "typescript": "5.9.x"
+  },
+  "checkout": {
+    "fresh": "git clone --recurse-submodules https://github.com/enginnalbant/ppstok.git",
+    "existing": "git submodule sync --recursive && git submodule update --init --recursive",
+    "index": "bun run index:full && bun run index:check"
+  },
+  "repositories": [
+    {
+      "id": "superpowers",
+      "name": "Superpowers",
+      "path": "references/frontend-design/superpowers",
+      "url": "https://github.com/obra/superpowers.git",
+      "branch": "main",
+      "commit": "522986dabe61efd8bee711a6ffe30df679cf6195",
+      "license": "MIT (review individual files on updates)",
+      "role": "Agent workflow, task decomposition, TDD and review",
+      "use": "Engineering process only; not a runtime UI library",
+      "constraints": [
+        "PPSTOK governance remains authoritative",
+        "Load only task-relevant skill files"
+      ]
+    },
+    {
+      "id": "apple-design-skill",
+      "name": "Apple Design Skill",
+      "path": "references/frontend-design/apple-design-skill",
+      "url": "https://github.com/dickwu/apple-design-skill.git",
+      "branch": "main",
+      "commit": "eb3fb3a0dccdd957c53a48a28c258cd9163d942b",
+      "license": "MIT for skill code; reproduced Apple HIG text is not covered by repository MIT per NOTICE.md",
+      "role": "Accessibility, platform-aware design review, material and Liquid Glass guidance",
+      "use": "Paraphrase guidance and link to Apple source",
+      "constraints": [
+        "Do not redistribute bundled Apple HIG text verbatim"
+      ]
+    },
+    {
+      "id": "taste-skill",
+      "name": "Taste Skill",
+      "path": "references/frontend-design/taste-skill",
+      "url": "https://github.com/Leonxlnx/taste-skill.git",
+      "branch": "main",
+      "commit": "bada7b70eb0c0f0d59ebfeac5c3022d54646b0eb",
+      "license": "MIT at repository root; review assets individually",
+      "role": "Art direction, distinctive composition, typography, motion and visual browser checks",
+      "use": "Operational dashboard craft and anti-generic UI review",
+      "constraints": [
+        "Do not apply marketing landing-page section quotas to dashboards"
+      ]
+    },
+    {
+      "id": "ui-ux-pro-max-skill",
+      "name": "UI UX Pro Max",
+      "path": "references/frontend-design/ui-ux-pro-max-skill",
+      "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill.git",
+      "branch": "main",
+      "commit": "08bf7cb659675b8a5a7957904bc36315f0f798fe",
+      "license": "MIT at repository root; verify copied fonts/icons individually",
+      "role": "Searchable styles, palettes, font pairings, UX rules, icon/chart guidance and stack advice",
+      "use": "Angular and product UX reference",
+      "constraints": [
+        "Repository Angular data references Angular 22 in some rows; adapt and verify against Angular 21"
+      ]
+    },
+    {
+      "id": "liquidGL",
+      "name": "liquidGL",
+      "path": "references/frontend-design/liquidGL",
+      "url": "https://github.com/naughtyduk/liquidGL.git",
+      "branch": "main",
+      "commit": "88f681ab7035fd55b04f63edff1841e32c4199e9",
+      "license": "MIT for covered source; root license excludes demo assets directory",
+      "role": "Optical refraction renderer for selected glass surfaces",
+      "use": "Package source behind a PPSTOK Angular adapter",
+      "constraints": [
+        "Do not bundle excluded demo assets without independent licensing",
+        "CSS fallback is mandatory"
+      ]
+    },
+    {
+      "id": "glasscn-components",
+      "name": "glasscn-components",
+      "path": "references/frontend-design/glasscn-components",
+      "url": "https://github.com/kostyniuk/glasscn-components.git",
+      "branch": "master",
+      "commit": "15aa50012e6b7e3c84861e66c41f2b911237c685",
+      "license": "MIT at repository root",
+      "role": "Glass surface variants and component design references",
+      "use": "Translate component contracts to Angular-native components",
+      "constraints": [
+        "Do not import React/Next/shadcn runtime into PPSTOK"
+      ]
+    }
+  ]
+}
