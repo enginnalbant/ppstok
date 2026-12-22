@@ -1,3 +1,4 @@
+import { NgTemplateOutlet } from '@angular/common';
 import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, effect, inject } from '@angular/core';
 import { AuthService } from './core/database/auth.service';
 import { AppStoreService } from './core/state/app-store.service';
@@ -21,6 +22,7 @@ import { PRODUCT_INTELLIGENCE_FEATURE_COMPONENTS } from './features/product-inte
 @Component({
   selector: 'app-root',
   imports: [
+    NgTemplateOutlet,
     ...SHELL_NAV_COMPONENTS,
     ...SHELL_MODAL_COMPONENTS,
     ...DASHBOARD_FEATURE_COMPONENTS,

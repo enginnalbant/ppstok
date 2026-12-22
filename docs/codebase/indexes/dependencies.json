@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T11:14:56.326Z",
-    "git_commit": "d53ac53",
+    "generated_at": "2026-12-22T11:38:44.959Z",
+    "git_commit": "da5a1c1",
     "mode": "full",
-    "duration_ms": 2177,
+    "duration_ms": 2189,
     "cache_hits": 0,
-    "reparsed_files": 4451,
+    "reparsed_files": 4472,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 2282,
+    "confirmed_static_edges": 2328,
     "runtime_dynamic_edges": 9,
     "circular_dependencies": 0,
     "boundary_violations": 0
@@ -30,7 +30,7 @@
     {
       "from": "features/shell",
       "to": "features/shell",
-      "count": 129
+      "count": 174
     },
     {
       "from": "core/domain",
@@ -115,7 +115,7 @@
     {
       "from": "features/shell",
       "to": "core/state",
-      "count": 22
+      "count": 23
     },
     {
       "from": "core/pdf",
@@ -13578,6 +13578,12 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/features/shell/components/workspace-app-launcher.component.ts",
+      "to": "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/features/shell/components/workspace-overlay.component.ts",
       "to": "src/app/features/shell/logic/shell-governance-guard.utils.ts",
       "kind": "confirmed_static",
@@ -13592,6 +13598,36 @@
     {
       "from": "src/app/features/shell/components/workspace-shell.component.ts",
       "to": "src/app/core/state/app-store.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/components/workspace-shell.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-toast-host.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/components/workspace-shell.component.ts",
+      "to": "src/app/features/shell/liquid-glass/glass-motion-runtime.engine.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/components/workspace-shell.component.ts",
+      "to": "src/app/features/shell/liquid-glass/liquid-glass-runtime.engine.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/components/workspace-shell.component.ts",
+      "to": "src/app/features/shell/liquid-glass/z0-environment.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/components/workspace-shell.component.ts",
+      "to": "src/app/features/shell/liquid-glass/z0-three-background.engine.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -13632,10 +13668,214 @@
       "is_type_only": false
     },
     {
+      "from": "src/app/features/shell/components/workspace-shell.component.ts",
+      "to": "src/app/features/shell/components/workspace-app-launcher.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/features/shell/design-system/liquid-lens-adapter.utils.ts",
       "to": "src/app/features/shell/logic/shell-governance-guard.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-alert.component.ts",
+      "to": "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-alert.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-icon.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-card.component.ts",
+      "to": "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-card.component.ts",
+      "to": "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-card.component.ts",
+      "to": "src/app/features/shell/liquid-glass/surface-layer.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": true
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-dialog.component.ts",
+      "to": "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-dialog.component.ts",
+      "to": "src/app/features/shell/liquid-glass/surface-layer.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-dialog.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-icon.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-icon.component.ts",
+      "to": "src/app/features/shell/glasscn/hybrid-icon-registry.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-input.component.ts",
+      "to": "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-input.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-icon.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-popover.component.ts",
+      "to": "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-progress-skeleton.component.ts",
+      "to": "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-select.component.ts",
+      "to": "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-select.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-icon.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-switch.component.ts",
+      "to": "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-tabs.component.ts",
+      "to": "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-toast-host.component.ts",
+      "to": "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-toast-host.component.ts",
+      "to": "src/app/features/shell/liquid-glass/surface-layer.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-toast-host.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-icon.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/glasscn/glass-toast-host.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-toast.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-alert.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-card.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-dialog.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-icon.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-input.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-popover.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-progress-skeleton.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-select.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-switch.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-tabs.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-toast-host.component.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
+      "to": "src/app/features/shell/glasscn/glass-toast.service.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
     },
     {
       "from": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
@@ -13680,6 +13920,12 @@
       "is_type_only": true
     },
     {
+      "from": "src/app/features/shell/liquid-glass/glass-motion-runtime.engine.ts",
+      "to": "src/app/features/shell/rendering/motion-policy.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
       "from": "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
       "to": "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
       "kind": "confirmed_static",
@@ -13712,6 +13958,18 @@
     {
       "from": "src/app/features/shell/liquid-glass/glass-theme.engine.ts",
       "to": "src/app/features/shell/liquid-glass/glass-theme-state.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/liquid-glass-runtime.engine.ts",
+      "to": "src/app/features/shell/liquid-glass/glass-theme.engine.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/liquid-glass-runtime.engine.ts",
+      "to": "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -13760,6 +14018,12 @@
     {
       "from": "src/app/features/shell/liquid-glass/z0-environment.component.ts",
       "to": "src/app/features/shell/liquid-glass/wallpaper.engine.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/liquid-glass/z0-three-background.engine.ts",
+      "to": "src/app/features/shell/rendering/scene-host-registry.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -13964,6 +14228,12 @@
     {
       "from": "src/app/features/shell/rendering/liquid-lens-manager.utils.ts",
       "to": "src/app/features/shell/design-system/liquid-lens-adapter.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/services/workspace-platform.service.ts",
+      "to": "src/app/core/state/app-ui.service.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -14198,6 +14468,12 @@
     {
       "from": "src/app/features/shell/tests/delivery-and-reference-graph.spec.ts",
       "to": "src/app/features/shell/delivery/reference-graph-query.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/glasscn-component-kit.spec.ts",
+      "to": "src/app/features/shell/glasscn/hybrid-icon-registry.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },
@@ -14652,7 +14928,7 @@
     },
     {
       "file": "src/app/core/state/app-ui.service.ts",
-      "fan_in": 62
+      "fan_in": 63
     },
     {
       "file": "src/app/features/inventory/services/inventory-dashboard.service.ts",

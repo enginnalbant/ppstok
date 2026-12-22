@@ -2,31 +2,31 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T11:14:56.326Z",
-    "git_commit": "d53ac53",
+    "generated_at": "2026-12-22T11:38:44.959Z",
+    "git_commit": "da5a1c1",
     "mode": "full",
-    "duration_ms": 2177,
+    "duration_ms": 2189,
     "cache_hits": 0,
-    "reparsed_files": 4451,
+    "reparsed_files": 4472,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 6681,
-    "total_indexed": 4451,
+    "total_discovered": 6702,
+    "total_indexed": 4472,
     "total_excluded": 1995,
     "total_unindexed": 258,
     "by_language": {
-      "markdown": 607,
+      "markdown": 608,
       "yaml": 23,
       "json": 470,
-      "typescript": 874,
+      "typescript": 892,
       "toml": 12,
       "sql": 11,
       "python": 257,
       "javascript": 800,
       "firestore-rules": 1,
-      "css": 193,
-      "html": 1040,
+      "css": 194,
+      "html": 1041,
       "shell": 59,
       "dockerfile": 6,
       "rust": 98
@@ -1117,6 +1117,20 @@
       "dependencies": []
     },
     {
+      "path": "docs/liquid-glass/03-glasscn-kit/GLASSCN_ANGULAR_KIT_REPORT.md",
+      "name": "GLASSCN_ANGULAR_KIT_REPORT.md",
+      "directory": "docs/liquid-glass/03-glasscn-kit",
+      "language": "markdown",
+      "module": "docs/liquid-glass",
+      "layer": "documentation",
+      "lines": 30,
+      "size_bytes": 3368,
+      "hash": "926d59c8af11df9d",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
       "path": "docs/operations/BACKUP_DR_RTO_RPO_MATRIX.md",
       "name": "BACKUP_DR_RTO_RPO_MATRIX.md",
       "directory": "docs/operations",
@@ -1613,9 +1627,9 @@
       "language": "json",
       "module": "root-config",
       "layer": "config",
-      "lines": 73,
-      "size_bytes": 4296,
-      "hash": "e1ef79f76ab1924b",
+      "lines": 83,
+      "size_bytes": 4669,
+      "hash": "8a0f5d3af6980601",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -49963,9 +49977,9 @@
       "language": "html",
       "module": "app-root",
       "layer": "ui-component",
-      "lines": 178,
-      "size_bytes": 5882,
-      "hash": "b81e0b17694ce1a2",
+      "lines": 76,
+      "size_bytes": 5253,
+      "hash": "c90fe17c303b9258",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -49977,9 +49991,9 @@
       "language": "typescript",
       "module": "app-root",
       "layer": "ui-component",
-      "lines": 115,
-      "size_bytes": 5072,
-      "hash": "44632ded0e697853",
+      "lines": 117,
+      "size_bytes": 5146,
+      "hash": "46d03eb51d7bc591",
       "exports": [
         "App"
       ],
@@ -66295,6 +66309,24 @@
       ]
     },
     {
+      "path": "src/app/features/shell/components/workspace-app-launcher.component.ts",
+      "name": "workspace-app-launcher.component.ts",
+      "directory": "src/app/features/shell/components",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 64,
+      "size_bytes": 2912,
+      "hash": "30649900dd298efd",
+      "exports": [
+        "WorkspaceAppLauncherComponent"
+      ],
+      "symbol_count": 8,
+      "dependencies": [
+        "src/app/features/shell/logic/workspace-app-catalog.utils.ts"
+      ]
+    },
+    {
       "path": "src/app/features/shell/components/workspace-overlay.component.ts",
       "name": "workspace-overlay.component.ts",
       "directory": "src/app/features/shell/components",
@@ -66321,9 +66353,9 @@
       "language": "html",
       "module": "features/shell",
       "layer": "ui-component",
-      "lines": 166,
-      "size_bytes": 11934,
-      "hash": "657432ec0ec411eb",
+      "lines": 141,
+      "size_bytes": 10939,
+      "hash": "fa29986dae53a3c3",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -66335,21 +66367,27 @@
       "language": "typescript",
       "module": "features/shell",
       "layer": "ui-component",
-      "lines": 122,
-      "size_bytes": 5233,
-      "hash": "72c233ad8ce3dd9a",
+      "lines": 142,
+      "size_bytes": 6522,
+      "hash": "f84275b809440b51",
       "exports": [
         "WorkspaceShellComponent"
       ],
-      "symbol_count": 12,
+      "symbol_count": 15,
       "dependencies": [
         "src/app/core/state/app-store.service.ts",
+        "src/app/features/shell/glasscn/glass-toast-host.component.ts",
+        "src/app/features/shell/liquid-glass/glass-motion-runtime.engine.ts",
+        "src/app/features/shell/liquid-glass/liquid-glass-runtime.engine.ts",
+        "src/app/features/shell/liquid-glass/z0-environment.component.ts",
+        "src/app/features/shell/liquid-glass/z0-three-background.engine.ts",
         "src/app/features/shell/logic/command-registry.utils.ts",
         "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
         "src/app/features/shell/logic/workspace-interaction.types.ts",
         "src/app/features/shell/services/workspace-platform.service.ts",
         "src/app/features/shell/components/appearance-studio.component.ts",
-        "src/app/features/shell/components/command-palette.component.ts"
+        "src/app/features/shell/components/command-palette.component.ts",
+        "src/app/features/shell/components/workspace-app-launcher.component.ts"
       ]
     },
     {
@@ -66498,20 +66536,295 @@
       "dependencies": []
     },
     {
+      "path": "src/app/features/shell/glasscn/glass-alert.component.ts",
+      "name": "glass-alert.component.ts",
+      "directory": "src/app/features/shell/glasscn",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 50,
+      "size_bytes": 1706,
+      "hash": "06004bf30af002d4",
+      "exports": [
+        "GlassAlertTone",
+        "GlassAlertComponent"
+      ],
+      "symbol_count": 6,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+        "src/app/features/shell/glasscn/glass-icon.component.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/glasscn/glass-card.component.ts",
+      "name": "glass-card.component.ts",
+      "directory": "src/app/features/shell/glasscn",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 43,
+      "size_bytes": 1523,
+      "hash": "5099766ca36b8bcd",
+      "exports": [
+        "GlassCardComponent"
+      ],
+      "symbol_count": 6,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+        "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
+        "src/app/features/shell/liquid-glass/surface-layer.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/glasscn/glass-dialog.component.ts",
+      "name": "glass-dialog.component.ts",
+      "directory": "src/app/features/shell/glasscn",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 61,
+      "size_bytes": 2090,
+      "hash": "a8ed30e656ac2fd4",
+      "exports": [
+        "GlassDialogComponent"
+      ],
+      "symbol_count": 5,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+        "src/app/features/shell/liquid-glass/surface-layer.service.ts",
+        "src/app/features/shell/glasscn/glass-icon.component.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/glasscn/glass-icon.component.ts",
+      "name": "glass-icon.component.ts",
+      "directory": "src/app/features/shell/glasscn",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 33,
+      "size_bytes": 1012,
+      "hash": "0bb56291913ecc2e",
+      "exports": [
+        "GlassIconComponent"
+      ],
+      "symbol_count": 5,
+      "dependencies": [
+        "src/app/features/shell/glasscn/hybrid-icon-registry.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/glasscn/glass-input.component.ts",
+      "name": "glass-input.component.ts",
+      "directory": "src/app/features/shell/glasscn",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 62,
+      "size_bytes": 2457,
+      "hash": "a667133766e4018a",
+      "exports": [
+        "GlassInputComponent"
+      ],
+      "symbol_count": 13,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+        "src/app/features/shell/glasscn/glass-icon.component.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/glasscn/glass-popover.component.ts",
+      "name": "glass-popover.component.ts",
+      "directory": "src/app/features/shell/glasscn",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 41,
+      "size_bytes": 1276,
+      "hash": "95cf70ed495097b9",
+      "exports": [
+        "GlassPopoverComponent"
+      ],
+      "symbol_count": 3,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/glass-surface.directive.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/glasscn/glass-progress-skeleton.component.ts",
+      "name": "glass-progress-skeleton.component.ts",
+      "directory": "src/app/features/shell/glasscn",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 58,
+      "size_bytes": 1843,
+      "hash": "f2fb5825811206db",
+      "exports": [
+        "GlassProgressComponent",
+        "GlassSkeletonComponent"
+      ],
+      "symbol_count": 7,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/glass-surface.directive.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/glasscn/glass-select.component.ts",
+      "name": "glass-select.component.ts",
+      "directory": "src/app/features/shell/glasscn",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 84,
+      "size_bytes": 2930,
+      "hash": "61599100263d19b5",
+      "exports": [
+        "GlassSelectOption",
+        "GlassSelectComponent"
+      ],
+      "symbol_count": 12,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+        "src/app/features/shell/glasscn/glass-icon.component.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/glasscn/glass-switch.component.ts",
+      "name": "glass-switch.component.ts",
+      "directory": "src/app/features/shell/glasscn",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 46,
+      "size_bytes": 1519,
+      "hash": "b5718bf8f8ca932f",
+      "exports": [
+        "GlassSwitchComponent"
+      ],
+      "symbol_count": 6,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/glass-surface.directive.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/glasscn/glass-tabs.component.ts",
+      "name": "glass-tabs.component.ts",
+      "directory": "src/app/features/shell/glasscn",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 44,
+      "size_bytes": 1440,
+      "hash": "d15a9fa0b474acc5",
+      "exports": [
+        "GlassTabItem",
+        "GlassTabsComponent"
+      ],
+      "symbol_count": 6,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/glass-surface.directive.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/glasscn/glass-toast-host.component.ts",
+      "name": "glass-toast-host.component.ts",
+      "directory": "src/app/features/shell/glasscn",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 55,
+      "size_bytes": 2113,
+      "hash": "14e42e9a8481d5df",
+      "exports": [
+        "GlassToastHostComponent"
+      ],
+      "symbol_count": 2,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
+        "src/app/features/shell/liquid-glass/surface-layer.service.ts",
+        "src/app/features/shell/glasscn/glass-icon.component.ts",
+        "src/app/features/shell/glasscn/glass-toast.service.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/glasscn/glass-toast.service.ts",
+      "name": "glass-toast.service.ts",
+      "directory": "src/app/features/shell/glasscn",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "service",
+      "lines": 36,
+      "size_bytes": 971,
+      "hash": "794125cf92fb93e7",
+      "exports": [
+        "GlassToastTone",
+        "GlassToastItem",
+        "GlassToastService"
+      ],
+      "symbol_count": 7,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/glasscn/hybrid-icon-registry.utils.ts",
+      "name": "hybrid-icon-registry.utils.ts",
+      "directory": "src/app/features/shell/glasscn",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 44,
+      "size_bytes": 5091,
+      "hash": "b219468b287ddc75",
+      "exports": [
+        "GlassIconSize",
+        "HybridIconDefinition",
+        "HYBRID_ICON_REGISTRY",
+        "resolveHybridIcon"
+      ],
+      "symbol_count": 4,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.html",
+      "name": "glass-catalog-preview.component.html",
+      "directory": "src/app/features/shell/liquid-glass",
+      "language": "html",
+      "module": "features/shell",
+      "layer": "ui-component",
+      "lines": 139,
+      "size_bytes": 9361,
+      "hash": "587f661a9b31ba76",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
       "path": "src/app/features/shell/liquid-glass/glass-catalog-preview.component.ts",
       "name": "glass-catalog-preview.component.ts",
       "directory": "src/app/features/shell/liquid-glass",
       "language": "typescript",
       "module": "features/shell",
       "layer": "ui-component",
-      "lines": 104,
-      "size_bytes": 5624,
-      "hash": "45624f5724a49771",
+      "lines": 88,
+      "size_bytes": 4478,
+      "hash": "dd3592e0d2005aad",
       "exports": [
         "GlassCatalogPreviewComponent"
       ],
-      "symbol_count": 5,
+      "symbol_count": 13,
       "dependencies": [
+        "src/app/features/shell/glasscn/glass-alert.component.ts",
+        "src/app/features/shell/glasscn/glass-card.component.ts",
+        "src/app/features/shell/glasscn/glass-dialog.component.ts",
+        "src/app/features/shell/glasscn/glass-icon.component.ts",
+        "src/app/features/shell/glasscn/glass-input.component.ts",
+        "src/app/features/shell/glasscn/glass-popover.component.ts",
+        "src/app/features/shell/glasscn/glass-progress-skeleton.component.ts",
+        "src/app/features/shell/glasscn/glass-select.component.ts",
+        "src/app/features/shell/glasscn/glass-switch.component.ts",
+        "src/app/features/shell/glasscn/glass-tabs.component.ts",
+        "src/app/features/shell/glasscn/glass-toast-host.component.ts",
+        "src/app/features/shell/glasscn/glass-toast.service.ts",
         "src/app/features/shell/liquid-glass/glass-surface.directive.ts",
         "src/app/features/shell/liquid-glass/glass-theme.engine.ts",
         "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
@@ -66519,6 +66832,24 @@
         "src/app/features/shell/liquid-glass/wallpaper.engine.ts",
         "src/app/features/shell/liquid-glass/z0-environment.component.ts",
         "src/app/features/shell/liquid-glass/wallpaper-presets.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/glass-motion-runtime.engine.ts",
+      "name": "glass-motion-runtime.engine.ts",
+      "directory": "src/app/features/shell/liquid-glass",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "config",
+      "lines": 60,
+      "size_bytes": 2036,
+      "hash": "5117c6cda212f018",
+      "exports": [
+        "GlassMotionRuntimeEngine"
+      ],
+      "symbol_count": 5,
+      "dependencies": [
+        "src/app/features/shell/rendering/motion-policy.utils.ts"
       ]
     },
     {
@@ -66585,6 +66916,26 @@
       "dependencies": [
         "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts",
         "src/app/features/shell/liquid-glass/glass-theme-state.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/liquid-glass-runtime.engine.ts",
+      "name": "liquid-glass-runtime.engine.ts",
+      "directory": "src/app/features/shell/liquid-glass",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "config",
+      "lines": 119,
+      "size_bytes": 4046,
+      "hash": "9d348cdba1f6cd1a",
+      "exports": [
+        "ActiveGlassBackend",
+        "LiquidGlassRuntimeEngine"
+      ],
+      "symbol_count": 13,
+      "dependencies": [
+        "src/app/features/shell/liquid-glass/glass-theme.engine.ts",
+        "src/app/features/shell/liquid-glass/liquid-glass-tokens.utils.ts"
       ]
     },
     {
@@ -66716,6 +67067,24 @@
       "dependencies": [
         "src/app/features/shell/liquid-glass/surface-layer.service.ts",
         "src/app/features/shell/liquid-glass/wallpaper.engine.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/liquid-glass/z0-three-background.engine.ts",
+      "name": "z0-three-background.engine.ts",
+      "directory": "src/app/features/shell/liquid-glass",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "config",
+      "lines": 74,
+      "size_bytes": 2766,
+      "hash": "f9c693e63835c688",
+      "exports": [
+        "Z0ThreeBackgroundEngine"
+      ],
+      "symbol_count": 4,
+      "dependencies": [
+        "src/app/features/shell/rendering/scene-host-registry.utils.ts"
       ]
     },
     {
@@ -67480,15 +67849,16 @@
       "language": "typescript",
       "module": "features/shell",
       "layer": "service",
-      "lines": 219,
-      "size_bytes": 9837,
-      "hash": "dd514907b21541f6",
+      "lines": 227,
+      "size_bytes": 10464,
+      "hash": "a82df682580d4888",
       "exports": [
         "ActiveContextMenu",
         "WorkspacePlatformService"
       ],
-      "symbol_count": 44,
+      "symbol_count": 46,
       "dependencies": [
+        "src/app/core/state/app-ui.service.ts",
         "src/app/features/shell/logic/shell-migration-registry.utils.ts",
         "src/app/features/shell/logic/workspace-app-catalog.utils.ts",
         "src/app/features/shell/logic/workspace-context-menu.utils.ts",
@@ -67607,6 +67977,22 @@
         "src/app/features/shell/delivery/rollout-rollback-safety.utils.ts",
         "src/app/features/shell/delivery/delivery-roadmap-risk.utils.ts",
         "src/app/features/shell/delivery/reference-graph-query.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/tests/glasscn-component-kit.spec.ts",
+      "name": "glasscn-component-kit.spec.ts",
+      "directory": "src/app/features/shell/tests",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "test",
+      "lines": 41,
+      "size_bytes": 1856,
+      "hash": "1121fc62ee8ed278",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/features/shell/glasscn/hybrid-icon-registry.utils.ts"
       ]
     },
     {
@@ -68442,9 +68828,9 @@
       "language": "json",
       "module": "app-entry",
       "layer": "config",
-      "lines": 63,
-      "size_bytes": 2271,
-      "hash": "af90319a0d4817e0",
+      "lines": 75,
+      "size_bytes": 2603,
+      "hash": "34a6d55e69dd1ce2",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -68456,9 +68842,9 @@
       "language": "html",
       "module": "app-entry",
       "layer": "config",
-      "lines": 23,
-      "size_bytes": 1244,
-      "hash": "dac5ebed88ba6c23",
+      "lines": 20,
+      "size_bytes": 950,
+      "hash": "ac4483c0e43d053d",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -68500,9 +68886,9 @@
       "language": "css",
       "module": "app-entry",
       "layer": "config",
-      "lines": 113,
-      "size_bytes": 2499,
-      "hash": "cba1a911c208a660",
+      "lines": 118,
+      "size_bytes": 2798,
+      "hash": "db25fa0838478b29",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -68516,7 +68902,7 @@
       "layer": "config",
       "lines": 115,
       "size_bytes": 3911,
-      "hash": "d22b154910879893",
+      "hash": "c032ec94d4c4174b",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -68528,9 +68914,9 @@
       "language": "css",
       "module": "app-entry",
       "layer": "config",
-      "lines": 80,
-      "size_bytes": 2677,
-      "hash": "bb9f96e855cb7263",
+      "lines": 99,
+      "size_bytes": 3860,
+      "hash": "b33fc5761acc3c0d",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -68545,6 +68931,20 @@
       "lines": 106,
       "size_bytes": 7362,
       "hash": "e81ae2b95642bff2",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "src/styles/liquid-glass-workspace-skin.css",
+      "name": "liquid-glass-workspace-skin.css",
+      "directory": "src/styles",
+      "language": "css",
+      "module": "app-entry",
+      "layer": "config",
+      "lines": 62,
+      "size_bytes": 2484,
+      "hash": "2133b2b227aa4a25",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []

@@ -1,41 +1,66 @@
 /*
- * PPSTOK Component-Only Liquid Glass Materials (glasscn + liquidGL CSS baseline)
- * Applied strictly to mounted UI components (never to Z0..Z9 structural layers).
+ * PPSTOK Colorless Transparent Liquid Glass Materials (glasscn + liquidGL)
+ * Strictly applied to mounted UI components (never to Z0..Z9 structural layers).
+ * Colorless neutral glass lets the underlying layer show through with blur, bevel & specular highlight.
  */
 
 .pp-glass-clear {
-  background: var(--pp-glass-fill-clear);
-  backdrop-filter: blur(4px) saturate(1.75);
-  -webkit-backdrop-filter: blur(4px) saturate(1.75);
-  border: 1px solid var(--pp-glass-border);
-  box-shadow: var(--pp-glass-shadow);
+  background: rgba(255, 255, 255, 0.10);
+  backdrop-filter: blur(8px) saturate(1.75) brightness(1.03);
+  -webkit-backdrop-filter: blur(8px) saturate(1.75) brightness(1.03);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.72), 0 4px 18px rgba(15, 23, 42, 0.06);
 }
 
 .pp-glass-frosted {
-  background: var(--pp-glass-fill-frosted);
-  backdrop-filter: blur(16px) saturate(1.6);
-  -webkit-backdrop-filter: blur(16px) saturate(1.6);
-  border: 1px solid var(--pp-glass-border);
-  box-shadow: var(--pp-glass-specular), var(--pp-glass-shadow);
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0.16) 100%);
+  backdrop-filter: blur(22px) saturate(1.75) brightness(1.03);
+  -webkit-backdrop-filter: blur(22px) saturate(1.75) brightness(1.03);
+  border: 1px solid rgba(255, 255, 255, 0.62);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.84),
+    inset 0 -10px 22px -12px rgba(255, 255, 255, 0.45),
+    0 18px 46px -14px rgba(15, 23, 42, 0.14),
+    0 4px 16px -4px rgba(15, 23, 42, 0.07);
 }
 
 .pp-glass-subtle {
-  background: var(--pp-glass-fill-subtle);
-  backdrop-filter: blur(8px) saturate(1.45);
-  -webkit-backdrop-filter: blur(8px) saturate(1.45);
-  border: 1px solid var(--pp-border-subtle);
+  background: rgba(255, 255, 255, 0.14);
+  backdrop-filter: blur(10px) saturate(1.55);
+  -webkit-backdrop-filter: blur(10px) saturate(1.55);
+  border: 1px solid rgba(255, 255, 255, 0.48);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.65);
 }
 
 .pp-glass-liquid,
 .pp-glass-liquid-refract {
   background:
-    radial-gradient(120% 85% at 15% 8%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0.04) 42%, transparent 72%),
-    radial-gradient(110% 80% at 85% 100%, rgba(56, 189, 248, 0.14) 0%, transparent 62%),
-    var(--pp-glass-fill-liquid);
-  backdrop-filter: blur(14px) saturate(1.85) brightness(1.04);
-  -webkit-backdrop-filter: blur(14px) saturate(1.85) brightness(1.04);
-  border: 1px solid var(--pp-glass-border);
-  box-shadow: var(--pp-glass-specular), var(--pp-glass-shadow);
+    radial-gradient(125% 90% at 14% 6%, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.10) 42%, transparent 72%),
+    radial-gradient(110% 80% at 86% 100%, rgba(255, 255, 255, 0.24) 0%, transparent 62%),
+    rgba(255, 255, 255, 0.16);
+  backdrop-filter: blur(18px) saturate(1.9) brightness(1.05);
+  -webkit-backdrop-filter: blur(18px) saturate(1.9) brightness(1.05);
+  border: 1px solid rgba(255, 255, 255, 0.66);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.88),
+    inset 0 -12px 24px -12px rgba(255, 255, 255, 0.50),
+    inset 1px 0 0 rgba(255, 255, 255, 0.36),
+    inset -1px 0 0 rgba(255, 255, 255, 0.28),
+    0 20px 50px -16px rgba(15, 23, 42, 0.15),
+    0 6px 18px -6px rgba(15, 23, 42, 0.08);
+}
+
+[data-pp-theme='dark-graphite'] .pp-glass-liquid,
+[data-pp-theme='dark-graphite'] .pp-glass-liquid-refract,
+[data-pp-theme='dark-graphite'] .pp-glass-frosted {
+  background:
+    radial-gradient(120% 85% at 15% 8%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.02) 45%, transparent 72%),
+    rgba(255, 255, 255, 0.06);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 22px 52px -16px rgba(0, 0, 0, 0.55);
 }
 
 .pp-glass-solid {
@@ -45,16 +70,10 @@
   -webkit-backdrop-filter: none;
 }
 
-.pp-tabular {
-  font-variant-numeric: tabular-nums;
-}
+.pp-tabular { font-variant-numeric: tabular-nums; }
 
 @media (prefers-reduced-transparency: reduce) {
-  .pp-glass-clear,
-  .pp-glass-frosted,
-  .pp-glass-subtle,
-  .pp-glass-liquid,
-  .pp-glass-liquid-refract {
+  .pp-glass-clear, .pp-glass-frosted, .pp-glass-subtle, .pp-glass-liquid, .pp-glass-liquid-refract {
     background: var(--pp-surface-1) !important;
     backdrop-filter: none !important;
     -webkit-backdrop-filter: none !important;

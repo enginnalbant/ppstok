@@ -1,7 +1,7 @@
 # AI Assistant Repository Tree Index & Graph Guide
 
-- `docs/codebase/indexes/tree-index.json` — Full nested directory & file tree (715 dirs, 4451 files, 607 docs).
-- `docs/codebase/indexes/tree-graph.json` — Typed directed graph (5241 nodes, 12031 edges: `CONTAINS`, `BELONGS_TO`, `IMPORTS`, `DOCUMENTS`, `REFERENCES`, `TESTS`, `CONFIGURES`).
+- `docs/codebase/indexes/tree-index.json` — Full nested directory & file tree (717 dirs, 4472 files, 608 docs).
+- `docs/codebase/indexes/tree-graph.json` — Typed directed graph (5264 nodes, 12122 edges: `CONTAINS`, `BELONGS_TO`, `IMPORTS`, `DOCUMENTS`, `REFERENCES`, `TESTS`, `CONFIGURES`).
 - `docs/codebase/indexes/ai-assistant-context.json` — Complete AI context pack; first-party subset synced to `src/assets/ai/repo-tree-index.json` for the built-in Angular AI Assistant.
 - `docs/codebase/graphs/REPOSITORY_TREE_GRAPH.md` — Mermaid architecture & folder tree graph.
 

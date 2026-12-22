@@ -3,7 +3,7 @@
 | Module | Files | Services | Components/Modals | Logic/Utils | Tests |
 |---|---:|---:|---:|---:|---:|
 | `ai-governance` | 11 | 0 | 0 | 0 | 0 |
-| `app-entry` | 10 | 0 | 0 | 0 | 0 |
+| `app-entry` | 11 | 0 | 0 | 0 | 0 |
 | `app-root` | 5 | 0 | 2 | 0 | 0 |
 | `backend` | 1 | 0 | 0 | 0 | 0 |
 | `backend/db` | 5 | 0 | 0 | 0 | 0 |
@@ -31,7 +31,7 @@
 | `docs/architecture` | 3 | 0 | 0 | 0 | 0 |
 | `docs/domain` | 2 | 0 | 0 | 0 | 0 |
 | `docs/frontend-design` | 12 | 0 | 0 | 0 | 0 |
-| `docs/liquid-glass` | 9 | 0 | 0 | 0 | 0 |
+| `docs/liquid-glass` | 10 | 0 | 0 | 0 | 0 |
 | `docs/operations` | 2 | 0 | 0 | 0 | 0 |
 | `docs/product-intelligence` | 10 | 0 | 0 | 0 | 0 |
 | `docs/reports` | 7 | 0 | 0 | 0 | 0 |
@@ -51,7 +51,7 @@
 | `features/planning` | 10 | 0 | 10 | 0 | 0 |
 | `features/product-intelligence` | 29 | 0 | 28 | 0 | 0 |
 | `features/purchasing` | 73 | 4 | 60 | 7 | 1 |
-| `features/shell` | 88 | 2 | 28 | 44 | 10 |
+| `features/shell` | 107 | 3 | 41 | 45 | 11 |
 | `features/tools` | 3 | 1 | 1 | 0 | 0 |
 | `infrastructure` | 2 | 0 | 0 | 0 | 0 |
 | `models` | 20 | 0 | 0 | 0 | 0 |

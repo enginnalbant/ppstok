@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T11:14:56.326Z",
-    "git_commit": "d53ac53",
+    "generated_at": "2026-12-22T11:38:44.959Z",
+    "git_commit": "da5a1c1",
     "mode": "full",
-    "duration_ms": 2177,
+    "duration_ms": 2189,
     "cache_hits": 0,
-    "reparsed_files": 4451,
+    "reparsed_files": 4472,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 94,
-    "total_test_cases": 383
+    "total_test_files": 95,
+    "total_test_cases": 385
   },
   "tested_modules": [
     "core/aisrp",
@@ -2906,6 +2906,29 @@
         "src/app/features/shell/delivery/rollout-rollback-safety.utils.ts",
         "src/app/features/shell/delivery/delivery-roadmap-risk.utils.ts",
         "src/app/features/shell/delivery/reference-graph-query.utils.ts"
+      ],
+      "tested_modules": [
+        "features/shell"
+      ]
+    },
+    {
+      "file": "src/app/features/shell/tests/glasscn-component-kit.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "Phase 3: Hybrid Icon Registry, Self-Hosted Fonts & Package Readiness"
+      ],
+      "cases": [
+        {
+          "name": "provides unified hybrid SVG icons with non-empty paths and safe fallback",
+          "line": 8
+        },
+        {
+          "name": "verifies 4 self-hosted SIL OFL variable fonts in font-manifest.json and package.json",
+          "line": 18
+        }
+      ],
+      "tested_files": [
+        "src/app/features/shell/glasscn/hybrid-icon-registry.utils.ts"
       ],
       "tested_modules": [
         "features/shell"

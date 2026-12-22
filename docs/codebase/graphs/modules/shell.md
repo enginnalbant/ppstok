@@ -1,12 +1,13 @@
 # Module Graph: `features/shell`
 
-- **Services (2):** `surface-layer.service.ts`, `workspace-platform.service.ts`
-- **Logic / Utils (44):** `adaptive-personalization.utils.ts`, `ai-action-safety.utils.ts`, `ai-workspace-orchestrator.utils.ts`, `delivery-roadmap-risk.utils.ts`, `reference-graph-query.utils.ts`, `rollout-rollback-safety.utils.ts`, `design-tokens.utils.ts`, `liquid-lens-adapter.utils.ts`, `typography-icons.utils.ts`, `glass-theme-state.utils.ts`, `liquid-glass-tokens.utils.ts`, `surface-layer.utils.ts`, `wallpaper-presets.utils.ts`, `appearance-studio.utils.ts`, `command-registry.utils.ts`, `routing-overlay-focus.utils.ts`, `shell-catalog.utils.ts`, `shell-governance-guard.utils.ts`, `shell-migration-registry.utils.ts`, `shell-nav.utils.ts`, `shell-reference-routing.utils.ts`, `workspace-app-catalog.types.ts`, `workspace-app-catalog.utils.ts`, `workspace-context-menu.utils.ts`, `workspace-experience.utils.ts`, `workspace-geometry.utils.ts`, `workspace-interaction.types.ts`, `workspace-layout.utils.ts`, `workspace-persistence.utils.ts`, `workspace-state-machine.utils.ts`, `z-layer-composition.utils.ts`, `z0-wallpaper-engine.utils.ts`, `accessibility-interaction.utils.ts`, `design-quality-scorecard.utils.ts`, `responsive-adaptation.utils.ts`, `security-privacy-boundary.utils.ts`, `liquid-a11y-policy.utils.ts`, `liquid-lens-manager.utils.ts`, `motion-policy.utils.ts`, `render-capability-budget.utils.ts`, `scene-host-registry.utils.ts`, `ai-suggestion.utils.ts`, `operational-data-grid.utils.ts`, `wizard-feedback.utils.ts`
-- **UI Components & Modals (19):** 19 TypeScript components
+- **Services (3):** `glass-toast.service.ts`, `surface-layer.service.ts`, `workspace-platform.service.ts`
+- **Logic / Utils (45):** `adaptive-personalization.utils.ts`, `ai-action-safety.utils.ts`, `ai-workspace-orchestrator.utils.ts`, `delivery-roadmap-risk.utils.ts`, `reference-graph-query.utils.ts`, `rollout-rollback-safety.utils.ts`, `design-tokens.utils.ts`, `liquid-lens-adapter.utils.ts`, `typography-icons.utils.ts`, `hybrid-icon-registry.utils.ts`, `glass-theme-state.utils.ts`, `liquid-glass-tokens.utils.ts`, `surface-layer.utils.ts`, `wallpaper-presets.utils.ts`, `appearance-studio.utils.ts`, `command-registry.utils.ts`, `routing-overlay-focus.utils.ts`, `shell-catalog.utils.ts`, `shell-governance-guard.utils.ts`, `shell-migration-registry.utils.ts`, `shell-nav.utils.ts`, `shell-reference-routing.utils.ts`, `workspace-app-catalog.types.ts`, `workspace-app-catalog.utils.ts`, `workspace-context-menu.utils.ts`, `workspace-experience.utils.ts`, `workspace-geometry.utils.ts`, `workspace-interaction.types.ts`, `workspace-layout.utils.ts`, `workspace-persistence.utils.ts`, `workspace-state-machine.utils.ts`, `z-layer-composition.utils.ts`, `z0-wallpaper-engine.utils.ts`, `accessibility-interaction.utils.ts`, `design-quality-scorecard.utils.ts`, `responsive-adaptation.utils.ts`, `security-privacy-boundary.utils.ts`, `liquid-a11y-policy.utils.ts`, `liquid-lens-manager.utils.ts`, `motion-policy.utils.ts`, `render-capability-budget.utils.ts`, `scene-host-registry.utils.ts`, `ai-suggestion.utils.ts`, `operational-data-grid.utils.ts`, `wizard-feedback.utils.ts`
+- **UI Components & Modals (31):** 31 TypeScript components
 
 ```mermaid
 flowchart LR
   subgraph features_shell["features/shell"]
+    glass_toast_service_ts["glass-toast.service.ts"]
     surface_layer_service_ts["surface-layer.service.ts"]
     workspace_platform_service_ts["workspace-platform.service.ts"]
     adaptive_personalization_utils_ts["adaptive-personalization.utils.ts"]
@@ -18,6 +19,7 @@ flowchart LR
     design_tokens_utils_ts["design-tokens.utils.ts"]
     liquid_lens_adapter_utils_ts["liquid-lens-adapter.utils.ts"]
     typography_icons_utils_ts["typography-icons.utils.ts"]
+    hybrid_icon_registry_utils_ts["hybrid-icon-registry.utils.ts"]
     glass_theme_state_utils_ts["glass-theme-state.utils.ts"]
     liquid_glass_tokens_utils_ts["liquid-glass-tokens.utils.ts"]
     surface_layer_utils_ts["surface-layer.utils.ts"]
@@ -54,7 +56,7 @@ flowchart LR
     operational_data_grid_utils_ts["operational-data-grid.utils.ts"]
     wizard_feedback_utils_ts["wizard-feedback.utils.ts"]
   end
-  features_shell -->|22| core_state["core/state"]
+  features_shell -->|23| core_state["core/state"]
   features_shell -->|6| core_domain["core/domain"]
   features_shell -->|5| features_inventory["features/inventory"]
   features_shell -->|5| features_islerim["features/islerim"]

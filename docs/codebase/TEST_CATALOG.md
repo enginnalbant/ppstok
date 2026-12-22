@@ -1,7 +1,7 @@
 # Test & Validation Catalog
 
-- **Test Files:** 94
-- **Total Test Cases:** 383
+- **Test Files:** 95
+- **Total Test Cases:** 385
 - **Node Unit Test Command:** `npm test`
 - **Rust Unit Test Command:** `npm run check:rust`
 
@@ -96,6 +96,7 @@
 | `src/app/features/shell/tests/architecture-design-system.spec.ts` | node:test | 6 | features/shell |
 | `src/app/features/shell/tests/components-and-shell-subsystems.spec.ts` | node:test | 6 | core/domain, features/shell |
 | `src/app/features/shell/tests/delivery-and-reference-graph.spec.ts` | node:test | 4 | features/shell |
+| `src/app/features/shell/tests/glasscn-component-kit.spec.ts` | node:test | 2 | features/shell |
 | `src/app/features/shell/tests/liquid-glass-foundation.spec.ts` | node:test | 5 | features/shell |
 | `src/app/features/shell/tests/quality-security-scorecard.spec.ts` | node:test | 5 | features/shell |
 | `src/app/features/shell/tests/rendering-engines.spec.ts` | node:test | 6 | features/shell |

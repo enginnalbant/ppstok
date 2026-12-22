@@ -1,33 +1,42 @@
-import { ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
+import { AfterViewInit, ChangeDetectionStrategy, Component, OnDestroy, OnInit, inject } from '@angular/core';
 import { AppStoreService } from '../../../core/state/app-store.service';
+import { GlassToastHostComponent } from '../glasscn/glass-toast-host.component';
+import { GlassMotionRuntimeEngine } from '../liquid-glass/glass-motion-runtime.engine';
+import { LiquidGlassRuntimeEngine } from '../liquid-glass/liquid-glass-runtime.engine';
+import { Z0EnvironmentComponent } from '../liquid-glass/z0-environment.component';
+import { Z0ThreeBackgroundEngine } from '../liquid-glass/z0-three-background.engine';
 import type { ShellCommandDefinition } from '../logic/command-registry.utils';
 import { WORKSPACE_APP_CATALOG } from '../logic/workspace-app-catalog.utils';
 import type { ContextMenuAction, WorkspaceWindowInstance } from '../logic/workspace-interaction.types';
 import { WorkspacePlatformService } from '../services/workspace-platform.service';
 import { AppearanceStudioComponent } from './appearance-studio.component';
 import { CommandPaletteComponent } from './command-palette.component';
+import { WorkspaceAppLauncherComponent } from './workspace-app-launcher.component';
 
-/**
- * Interactive Workspace Shell Host (?shell=workspace).
- * Enforces:
- *   - Structural Z0..Z9 layers NEVER apply liquid glass.
- *   - Components mounted ON TOP of layers (Header, Dock, Window Chrome, Cards, Context Menu, Command Palette, Appearance Studio) use Liquid Glass.
- */
 @Component({
   selector: 'app-workspace-shell',
   standalone: true,
-  imports: [CommandPaletteComponent, AppearanceStudioComponent],
+  imports: [
+    Z0EnvironmentComponent,
+    CommandPaletteComponent,
+    AppearanceStudioComponent,
+    WorkspaceAppLauncherComponent,
+    GlassToastHostComponent
+  ],
   templateUrl: './workspace-shell.component.html',
   changeDetection: ChangeDetectionStrategy.OnPush,
   host: {
     '(window:resize)': 'platform.syncViewport()',
-    '(document:keydown.escape)': 'platform.dismissContextMenu()',
+    '(document:keydown.escape)': 'onEscape()',
     '(document:keydown.control.k)': 'onShortcutPalette($event)'
   }
 })
-export class WorkspaceShellComponent implements OnInit, OnDestroy {
+export class WorkspaceShellComponent implements OnInit, AfterViewInit, OnDestroy {
   readonly platform = inject(WorkspacePlatformService);
   readonly store = inject(AppStoreService);
+  readonly liquidGl = inject(LiquidGlassRuntimeEngine);
+  private readonly motion = inject(GlassMotionRuntimeEngine);
+  private readonly threeBg = inject(Z0ThreeBackgroundEngine);
 
   private dragWinId: string | null = null;
   private dragOffsetX = 0;
@@ -37,10 +46,7 @@ export class WorkspaceShellComponent implements OnInit, OnDestroy {
     if (!this.dragWinId) return;
     this.platform.moveWindow(this.dragWinId, ev.clientX - this.dragOffsetX, ev.clientY - this.dragOffsetY);
   };
-
-  private readonly onPointerUp = (): void => {
-    this.dragWinId = null;
-  };
+  private readonly onPointerUp = (): void => { this.dragWinId = null; };
 
   ngOnInit(): void {
     if (typeof window !== 'undefined') {
@@ -50,24 +56,33 @@ export class WorkspaceShellComponent implements OnInit, OnDestroy {
     }
   }
 
+  ngAfterViewInit(): void {
+    void this.liquidGl.attachSurface('shell-header', '#pp-lg-header', 'glass-toolbar', { zIndex: 400 });
+    void this.liquidGl.attachSurface('shell-dock', '#pp-lg-dock', 'glass-floating', { zIndex: 400 });
+  }
+
   ngOnDestroy(): void {
     if (typeof window !== 'undefined') {
       window.removeEventListener('pointermove', this.onPointerMove);
       window.removeEventListener('pointerup', this.onPointerUp);
       window.removeEventListener('pointercancel', this.onPointerUp);
     }
+    this.liquidGl.disposeAll();
+    this.motion.cancelAll();
+    this.threeBg.dispose();
   }
 
-  appLabel(appId: string): string {
-    return WORKSPACE_APP_CATALOG.find(a => a.id === appId)?.label ?? appId;
-  }
+  appLabel(appId: string): string { return WORKSPACE_APP_CATALOG.find(a => a.id === appId)?.label ?? appId; }
+  appIcon(appId: string): string { return WORKSPACE_APP_CATALOG.find(a => a.id === appId)?.icon ?? 'apps'; }
+  appPrimaryTask(appId: string): string { return WORKSPACE_APP_CATALOG.find(a => a.id === appId)?.primaryTask ?? ''; }
 
-  appIcon(appId: string): string {
-    return WORKSPACE_APP_CATALOG.find(a => a.id === appId)?.icon ?? 'apps';
-  }
-
-  appPrimaryTask(appId: string): string {
-    return WORKSPACE_APP_CATALOG.find(a => a.id === appId)?.primaryTask ?? '';
+  toggleLiquidGpu(): void {
+    const next = !this.liquidGl.gpuEnabled();
+    this.liquidGl.setGpuEnabled(next);
+    if (next) {
+      void this.liquidGl.attachSurface('shell-header', '#pp-lg-header', 'glass-toolbar', { zIndex: 400 });
+      void this.liquidGl.attachSurface('shell-dock', '#pp-lg-dock', 'glass-floating', { zIndex: 400 });
+    }
   }
 
   startDrag(ev: PointerEvent, win: WorkspaceWindowInstance): void {
@@ -87,6 +102,11 @@ export class WorkspaceShellComponent implements OnInit, OnDestroy {
     ev.preventDefault();
     ev.stopPropagation();
     this.platform.openContextMenu(ev.clientX, ev.clientY, 'window-titlebar', win.id);
+  }
+
+  onEscape(): void {
+    this.platform.dismissContextMenu();
+    this.platform.isAppLauncherOpen.set(false);
   }
 
   runContextAction(action: ContextMenuAction): void {

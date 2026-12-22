@@ -1,0 +1,138 @@
+<app-z0-environment />
+<app-glass-toast-host />
+
+<div class="relative min-h-screen p-5 sm:p-6 space-y-5 max-w-7xl mx-auto" [style.z-index]="layers.resolveZIndex('Z1')">
+  <header ppGlassSurface="glass-toolbar" surfaceLayer="Z5" surfaceRole="catalog-header"
+          class="rounded-[var(--lg-radius-window)] px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5">
+      <app-glass-icon name="layers" [size]="20" />
+      <div>
+        <h1 class="text-sm sm:text-base font-semibold tracking-tight">PPSTOK Glasscn + Liquid Glass — Kapsamlı Katalog (Faz 3)</h1>
+        <p class="text-xs opacity-75">Self-Host OFL Fontlar · Türkçe: ğüşıİöçĞÜŞÖÇ · <span class="lg-tabular-nums font-mono">12.450,75 TRY</span></p>
+      </div>
+    </div>
+    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+      @for (p of wallpaper.presets; track p.id) {
+        <button type="button" ppGlassSurface="glass-control" surfaceLayer="Z5" class="px-2.5 py-1.5 rounded-[var(--lg-radius-control)] font-medium cursor-pointer"
+                [attr.aria-pressed]="wallpaper.activePresetId() === p.id" (click)="selectPreset(p.id)">{{ p.label }}</button>
+      }
+      <button type="button" ppGlassSurface="glass-control" surfaceLayer="Z5"
+              class="px-2.5 py-1.5 rounded-[var(--lg-radius-control)] font-medium inline-flex items-center gap-1.5 cursor-pointer" (click)="toggleTheme()">
+        <app-glass-icon [name]="theme.activeTheme() === 'light-soft' ? 'moon' : 'sun'" [size]="14" />
+        <span>{{ theme.activeTheme() === 'light-soft' ? 'Koyu Grafit' : 'Açık Beyaz' }}</span>
+      </button>
+      <button type="button" ppGlassSurface="glass-control" surfaceLayer="Z5"
+              class="px-2.5 py-1.5 rounded-[var(--lg-radius-control)] font-medium cursor-pointer" (click)="theme.setReducedEffects(!theme.reducedEffects())">
+        Reduced Effects: {{ theme.reducedEffects() ? 'Açık' : 'Kapalı' }}
+      </button>
+    </div>
+  </header>
+
+  <section ppGlassSurface="glass-standard" surfaceLayer="Z2" surfaceRole="token-demo"
+           class="rounded-[var(--lg-radius-card)] p-4 flex flex-wrap items-center justify-between gap-4">
+    <div class="flex flex-wrap items-center gap-3 text-xs">
+      <label for="std-blur-slider" class="font-semibold lg-tabular-nums">glass-standard Blur: {{ standardBlurPx() }}px</label>
+      <input id="std-blur-slider" type="range" min="4" max="32" [value]="standardBlurPx()" (input)="onStandardBlurInput($event)" />
+      @for (d of densities; track d) {
+        <button type="button" ppGlassSurface="glass-control" surfaceLayer="Z2" class="px-2.5 py-1 rounded-[var(--lg-radius-control)] cursor-pointer"
+                [attr.aria-pressed]="theme.density() === d" (click)="theme.setDensity(d)">{{ d }}</button>
+      }
+    </div>
+    <div class="flex flex-wrap items-center gap-1.5 text-xs">
+      @for (f of fontOptions; track f.id) {
+        <button type="button" ppGlassSurface="glass-control" surfaceLayer="Z2" class="px-2.5 py-1 rounded-[var(--lg-radius-control)] cursor-pointer"
+                [attr.aria-pressed]="activeFont() === f.id" (click)="selectFont(f.id, f.stack)">{{ f.label }}</button>
+      }
+    </div>
+  </section>
+
+  <app-glass-tabs ariaLabel="Katalog Bölümleri" [tabs]="catalogTabs" [activeId]="activeSection()" (activeIdChange)="activeSection.set($event)" />
+
+  @if (activeSection() === 'all' || activeSection() === 'profiles') {
+    <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+      @for (profile of profiles; track profile) {
+        <article [ppGlassSurface]="profile" surfaceLayer="Z2" [surfaceRole]="'demo-' + profile" class="rounded-[var(--lg-radius-card)] p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-sm font-semibold">{{ profile }}</span>
+            <span class="text-[11px] font-mono lg-tabular-nums opacity-75">blur {{ theme.resolveProfile(profile).blurPx }}px · α{{ theme.resolveProfile(profile).fillAlpha }}</span>
+          </div>
+          <p class="text-xs opacity-80">Örnek stok satırı: ğüşıİöçĞÜŞÖÇ — <span class="lg-tabular-nums">1.240 adet · 84.500,00 TL</span></p>
+        </article>
+      }
+    </section>
+  }
+
+  @if (activeSection() === 'all' || activeSection() === 'components') {
+    <section class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+      <app-glass-card title="Form & Kontroller" subtitle="GlassInput, GlassSelect, GlassSwitch" profile="glass-standard">
+        <div class="space-y-3">
+          <app-glass-input inputId="cat-sku" label="Stok Kodu" placeholder="SKU-1042" leadingIcon="search"
+                           [value]="skuQuery()" (valueChange)="skuQuery.set($event)" hint="Opak iş-kritik form alanı (WebGL yok)" />
+          <app-glass-select label="Depo Seçimi" [options]="warehouseOptions" [value]="selectedWarehouse()" (valueChange)="selectedWarehouse.set($event)" />
+          <app-glass-switch label="Otomatik Yeniden Sipariş" [checked]="autoReorder()" (checkedChange)="autoReorder.set($event)" />
+        </div>
+      </app-glass-card>
+
+      <app-glass-card title="Overlay & Bildirimler" subtitle="Z6 Popover, Z8 Dialog, Z9 Toast" profile="glass-elevated">
+        <div class="space-y-3">
+          <div class="flex flex-wrap gap-2">
+            <button type="button" ppGlassSurface="glass-interactive" surfaceLayer="Z2"
+                    class="px-3 py-1.5 rounded-[var(--lg-radius-control)] text-xs font-medium inline-flex items-center gap-1.5" (click)="dialogOpen.set(true)">
+              <app-glass-icon name="sparkles" [size]="14" /> Modal Aç (Z8)
+            </button>
+            <button type="button" ppGlassSurface="glass-control" surfaceLayer="Z2"
+                    class="px-3 py-1.5 rounded-[var(--lg-radius-control)] text-xs font-medium inline-flex items-center gap-1.5 cursor-pointer" (click)="triggerToast()">
+              <app-glass-icon name="bell" [size]="14" /> Toast Gönder (Z9)
+            </button>
+            <app-glass-popover triggerLabel="Popover (Z6)">
+              <p class="font-semibold">Depo Özet Bilgisi</p>
+              <p class="opacity-75">Ana Depo doluluk oranı <span class="lg-tabular-nums">%78</span>.</p>
+            </app-glass-popover>
+          </div>
+          <app-glass-progress label="Mal Kabul İlerlemesi" [value]="74" />
+          <div class="space-y-1.5 pt-1">
+            <app-glass-skeleton [heightPx]="10" width="75%" />
+            <app-glass-skeleton [heightPx]="10" width="50%" />
+          </div>
+        </div>
+      </app-glass-card>
+
+      <app-glass-card title="Uyarılar & Hibrit İkonlar" subtitle="1.5px çizgi, sıfır emoji" profile="glass-standard">
+        <div class="space-y-2.5">
+          <app-glass-alert tone="success" title="Stok Mutabakatı Tamam">Tüm depolar WCAG AA kontrastlı opak tablo ile doğrulandı.</app-glass-alert>
+          <app-glass-alert tone="warning" title="Kritik Stok Eşiği">3 üründe güvenli stok seviyesi altında bakiye.</app-glass-alert>
+          <div class="flex flex-wrap gap-2 pt-1">
+            @for (ic of iconNames; track ic) {
+              <span ppGlassSurface="glass-control" surfaceLayer="Z2" [title]="ic" class="w-8 h-8 rounded-lg inline-flex items-center justify-center">
+                <app-glass-icon [name]="ic" [size]="16" />
+              </span>
+            }
+          </div>
+        </div>
+      </app-glass-card>
+    </section>
+  }
+
+  <section ppGlassSurface="glass-standard" [businessCritical]="true" surfaceLayer="Z2" surfaceRole="critical-table"
+           class="rounded-[var(--lg-radius-card)] p-4 space-y-2">
+    <div class="flex items-center justify-between">
+      <h2 class="text-sm font-semibold">İş-Kritik ERP Stok Tablosu (Opak CSS ≥ 0.85, WebGL Yasak)</h2>
+      <span class="text-[11px] font-mono opacity-70">tabular-nums · yüksek kontrast</span>
+    </div>
+    <div class="overflow-x-auto">
+      <table class="w-full text-xs text-left border-collapse">
+        <thead><tr class="border-b border-slate-900/10 opacity-75"><th class="py-1.5 pr-3">Kod</th><th class="py-1.5 pr-3">Ürün</th><th class="py-1.5 pr-3">Depo</th><th class="py-1.5 text-right">Bakiye</th></tr></thead>
+        <tbody class="lg-tabular-nums">
+          <tr class="border-b border-slate-900/5 hover:bg-slate-900/5"><td class="py-1.5 pr-3 font-mono">SKU-1042</td><td class="py-1.5 pr-3">Galvaniz Sac 2mm</td><td class="py-1.5 pr-3">Ana Depo</td><td class="py-1.5 text-right font-semibold">1.480 kg</td></tr>
+          <tr class="hover:bg-slate-900/5"><td class="py-1.5 pr-3 font-mono">SKU-2088</td><td class="py-1.5 pr-3">Çelik Profil 40x40</td><td class="py-1.5 pr-3">Fason Depo</td><td class="py-1.5 text-right font-semibold">620 adet</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</div>
+
+<app-glass-dialog [open]="dialogOpen()" title="GlassModal Önizlemesi (Z8)" (closed)="dialogOpen.set(false)">
+  <p>Bu diyalog <code>glass-modal</code> profilini ve Z8 scrim katmanını kullanır. <strong>Escape</strong> veya dışına tıklayarak kapatabilirsiniz.</p>
+  <button dialogActions type="button" ppGlassSurface="glass-control" surfaceLayer="Z8"
+          class="px-3 py-1.5 rounded-[var(--lg-radius-control)] text-xs font-medium cursor-pointer" (click)="dialogOpen.set(false)">Kapat</button>
+</app-glass-dialog>

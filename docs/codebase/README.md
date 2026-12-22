@@ -1,6 +1,6 @@
 # Codebase Intelligence & Navigation Hub
 
-Generated at `2026-12-22T11:14:56.326Z` | Commit: `d53ac53` | Schema: `v1.0.0`
+Generated at `2026-12-22T11:38:44.959Z` | Commit: `da5a1c1` | Schema: `v1.0.0`
 
 ## Quick Navigation
 - [INDEX.md](./INDEX.md) — Master catalog of all generated indexes, docs, and graphs

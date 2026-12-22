@@ -1,4 +1,5 @@
-import { Injectable, computed, signal } from '@angular/core';
+import { Injectable, computed, inject, signal } from '@angular/core';
+import { AppUiService } from '../../../core/state/app-ui.service';
 import { SHELL_MODE_STORAGE_KEY, resolveShellRuntimeMode, type ShellRuntimeMode } from '../logic/shell-migration-registry.utils';
 import { WORKSPACE_APP_CATALOG, resolveAppPresentation } from '../logic/workspace-app-catalog.utils';
 import { buildContextMenuActions, computeDockItems } from '../logic/workspace-context-menu.utils';
@@ -10,7 +11,7 @@ import {
 } from '../logic/workspace-state-machine.utils';
 import { computeClampedMenuPosition } from '../logic/routing-overlay-focus.utils';
 import { DEFAULT_THEME_STATE, type DensityToken, type SerializableThemeState, type ThemeModeToken, type TransparencyModeToken } from '../design-system/design-tokens.utils';
-import { applyAppearanceDraft, cancelAppearanceDraft, createAppearanceSession, resetAppearanceToDefault, updateAppearanceDraft, type AppearancePreferences, type AppearanceStudioSession } from '../logic/appearance-studio.utils';
+import { DEFAULT_APPEARANCE_PREFERENCES, applyAppearanceDraft, cancelAppearanceDraft, createAppearanceSession, resetAppearanceToDefault, updateAppearanceDraft, type AppearancePreferences, type AppearanceStudioSession } from '../logic/appearance-studio.utils';
 import { resolveWallpaperById } from '../logic/z0-wallpaper-engine.utils';
 
 export interface ActiveContextMenu {
@@ -23,12 +24,14 @@ export interface ActiveContextMenu {
 
 @Injectable({ providedIn: 'root' })
 export class WorkspacePlatformService {
+  private readonly ui = inject(AppUiService);
   readonly shellMode = signal<ShellRuntimeMode>(this.detectInitialShellMode());
   readonly viewport = signal<ViewportSize>(this.readViewport());
-  readonly theme = signal<SerializableThemeState>({ ...DEFAULT_THEME_STATE });
-  readonly appearanceSession = signal<AppearanceStudioSession>(createAppearanceSession());
+  readonly theme = signal<SerializableThemeState>({ ...DEFAULT_THEME_STATE, mode: 'light' });
+  readonly appearanceSession = signal<AppearanceStudioSession>(createAppearanceSession({ ...DEFAULT_APPEARANCE_PREFERENCES, themeMode: 'light', wallpaperId: 'porcelain-mist' }));
   readonly isCommandPaletteOpen = signal<boolean>(false);
   readonly isAppearanceStudioOpen = signal<boolean>(false);
+  readonly isAppLauncherOpen = signal<boolean>(false);
   readonly shellState = signal<WorkspaceShellState>(this.buildStarterWorkspace());
   readonly contextMenu = signal<ActiveContextMenu | null>(null);
   readonly statusBanner = signal<string | null>(null);
@@ -40,14 +43,15 @@ export class WorkspacePlatformService {
   readonly visibleWindows = computed(() =>
     this.shellState().windows.filter(w => w.workspaceId === this.shellState().activeWorkspaceId && w.state !== 'minimized')
   );
+  readonly focusedWindowId = computed(() => this.shellState().focusedWindowId ?? this.visibleWindows().at(-1)?.id ?? null);
   readonly dockItems = computed(() => computeDockItems(this.shellState(), WORKSPACE_APP_CATALOG));
   readonly isMobileMode = computed(() => this.viewport().width < 768);
 
   private detectInitialShellMode(): ShellRuntimeMode {
-    if (typeof window === 'undefined') return 'legacy';
+    if (typeof window === 'undefined') return 'workspace';
     let stored: string | null = null;
     try { stored = window.localStorage.getItem(SHELL_MODE_STORAGE_KEY); } catch { stored = null; }
-    return resolveShellRuntimeMode({ querySearch: window.location.search, storedValue: stored, defaultMode: 'legacy' });
+    return resolveShellRuntimeMode({ querySearch: window.location.search, storedValue: stored, defaultMode: 'workspace' });
   }
 
   private readViewport(): ViewportSize {
@@ -62,11 +66,10 @@ export class WorkspacePlatformService {
     const vp = this.readViewport();
     let state = createInitialWorkspaceState(vp);
     const dash = WORKSPACE_APP_CATALOG.find(a => a.id === 'ppstok.dashboard')!;
-    const inv = WORKSPACE_APP_CATALOG.find(a => a.id === 'ppstok.inventory')!;
     const r1 = openOrFocusAppWindow(state, dash, vp);
-    const r2 = openOrFocusAppWindow(r1.state, inv, vp);
-    state = r2.state;
-    return vp.width >= 1024 ? applySplitLayout(state, 'vertical', r1.windowId, r2.windowId, 0.48, vp) : state;
+    state = r1.state;
+    if (dash.tab) this.ui.activeTab.set(dash.tab);
+    return vp.width >= 1024 ? toggleMaximizeWindow(state, r1.windowId, vp) : state;
   }
 
   setShellMode(mode: ShellRuntimeMode): void {
@@ -85,15 +88,20 @@ export class WorkspacePlatformService {
   openApp(appId: string): void {
     const app = WORKSPACE_APP_CATALOG.find(a => a.id === appId);
     if (!app) return;
+    if (app.tab) this.ui.activeTab.set(app.tab);
     const res = openOrFocusAppWindow(this.shellState(), app, this.viewport());
     this.shellState.set(res.state);
     this.contextMenu.set(null);
+    this.isAppLauncherOpen.set(false);
     const pres = resolveAppPresentation(app, this.viewport().width);
     this.statusBanner.set(`${app.label} (${pres}) odaklandı`);
   }
 
   focusWindow(windowId: string): void {
     this.shellState.update(s => focusWindow(s, windowId));
+    const win = this.shellState().windows.find(w => w.id === windowId);
+    const app = win ? WORKSPACE_APP_CATALOG.find(a => a.id === win.appId) : undefined;
+    if (app?.tab) this.ui.activeTab.set(app.tab);
     this.contextMenu.set(null);
   }
 
