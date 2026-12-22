@@ -1,7 +1,7 @@
 # Module Graph: `features/shell`
 
 - **Services (1):** `workspace-platform.service.ts`
-- **Logic / Utils (37):** `adaptive-personalization.utils.ts`, `ai-action-safety.utils.ts`, `ai-workspace-orchestrator.utils.ts`, `design-tokens.utils.ts`, `liquid-lens-adapter.utils.ts`, `typography-icons.utils.ts`, `appearance-studio.utils.ts`, `command-registry.utils.ts`, `routing-overlay-focus.utils.ts`, `shell-catalog.utils.ts`, `shell-governance-guard.utils.ts`, `shell-migration-registry.utils.ts`, `shell-nav.utils.ts`, `shell-reference-routing.utils.ts`, `workspace-app-catalog.types.ts`, `workspace-app-catalog.utils.ts`, `workspace-context-menu.utils.ts`, `workspace-experience.utils.ts`, `workspace-geometry.utils.ts`, `workspace-interaction.types.ts`, `workspace-layout.utils.ts`, `workspace-persistence.utils.ts`, `workspace-state-machine.utils.ts`, `z-layer-composition.utils.ts`, `z0-wallpaper-engine.utils.ts`, `accessibility-interaction.utils.ts`, `design-quality-scorecard.utils.ts`, `responsive-adaptation.utils.ts`, `security-privacy-boundary.utils.ts`, `liquid-a11y-policy.utils.ts`, `liquid-lens-manager.utils.ts`, `motion-policy.utils.ts`, `render-capability-budget.utils.ts`, `scene-host-registry.utils.ts`, `ai-suggestion.utils.ts`, `operational-data-grid.utils.ts`, `wizard-feedback.utils.ts`
+- **Logic / Utils (40):** `adaptive-personalization.utils.ts`, `ai-action-safety.utils.ts`, `ai-workspace-orchestrator.utils.ts`, `delivery-roadmap-risk.utils.ts`, `reference-graph-query.utils.ts`, `rollout-rollback-safety.utils.ts`, `design-tokens.utils.ts`, `liquid-lens-adapter.utils.ts`, `typography-icons.utils.ts`, `appearance-studio.utils.ts`, `command-registry.utils.ts`, `routing-overlay-focus.utils.ts`, `shell-catalog.utils.ts`, `shell-governance-guard.utils.ts`, `shell-migration-registry.utils.ts`, `shell-nav.utils.ts`, `shell-reference-routing.utils.ts`, `workspace-app-catalog.types.ts`, `workspace-app-catalog.utils.ts`, `workspace-context-menu.utils.ts`, `workspace-experience.utils.ts`, `workspace-geometry.utils.ts`, `workspace-interaction.types.ts`, `workspace-layout.utils.ts`, `workspace-persistence.utils.ts`, `workspace-state-machine.utils.ts`, `z-layer-composition.utils.ts`, `z0-wallpaper-engine.utils.ts`, `accessibility-interaction.utils.ts`, `design-quality-scorecard.utils.ts`, `responsive-adaptation.utils.ts`, `security-privacy-boundary.utils.ts`, `liquid-a11y-policy.utils.ts`, `liquid-lens-manager.utils.ts`, `motion-policy.utils.ts`, `render-capability-budget.utils.ts`, `scene-host-registry.utils.ts`, `ai-suggestion.utils.ts`, `operational-data-grid.utils.ts`, `wizard-feedback.utils.ts`
 - **UI Components & Modals (17):** 17 TypeScript components
 
 ```mermaid
@@ -11,6 +11,9 @@ flowchart LR
     adaptive_personalization_utils_ts["adaptive-personalization.utils.ts"]
     ai_action_safety_utils_ts["ai-action-safety.utils.ts"]
     ai_workspace_orchestrator_utils_ts["ai-workspace-orchestrator.utils.ts"]
+    delivery_roadmap_risk_utils_ts["delivery-roadmap-risk.utils.ts"]
+    reference_graph_query_utils_ts["reference-graph-query.utils.ts"]
+    rollout_rollback_safety_utils_ts["rollout-rollback-safety.utils.ts"]
     design_tokens_utils_ts["design-tokens.utils.ts"]
     liquid_lens_adapter_utils_ts["liquid-lens-adapter.utils.ts"]
     typography_icons_utils_ts["typography-icons.utils.ts"]

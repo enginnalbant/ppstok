@@ -24,7 +24,7 @@
 | `docs/aisrp/catalog` | 1 |
 | `docs/architecture` | 3 |
 | `docs/domain` | 2 |
-| `docs/frontend-design` | 9 |
+| `docs/frontend-design` | 12 |
 | `docs/operations` | 2 |
 | `docs/product-intelligence` | 10 |
 | `docs/reports` | 7 |
@@ -658,13 +658,14 @@
 | `src/app/features/shell` | 1 |
 | `src/app/features/shell/ai-experience` | 3 |
 | `src/app/features/shell/components` | 22 |
+| `src/app/features/shell/delivery` | 3 |
 | `src/app/features/shell/design-system` | 3 |
 | `src/app/features/shell/logic` | 19 |
 | `src/app/features/shell/modals` | 2 |
 | `src/app/features/shell/quality` | 4 |
 | `src/app/features/shell/rendering` | 5 |
 | `src/app/features/shell/services` | 1 |
-| `src/app/features/shell/tests` | 8 |
+| `src/app/features/shell/tests` | 9 |
 | `src/app/features/shell/ui` | 5 |
 | `src/app/features/tools` | 1 |
 | `src/app/features/tools/components` | 1 |

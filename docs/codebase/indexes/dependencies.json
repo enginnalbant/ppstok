@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T11:00:40.147Z",
-    "git_commit": "06af617",
+    "generated_at": "2026-12-22T11:04:57.942Z",
+    "git_commit": "166363d",
     "mode": "full",
-    "duration_ms": 2122,
+    "duration_ms": 2081,
     "cache_hits": 0,
-    "reparsed_files": 4423,
+    "reparsed_files": 4430,
     "analysis_status": "complete"
   },
   "summary": {
-    "confirmed_static_edges": 2253,
+    "confirmed_static_edges": 2256,
     "runtime_dynamic_edges": 9,
     "circular_dependencies": 0,
     "boundary_violations": 0
@@ -35,7 +35,7 @@
     {
       "from": "features/shell",
       "to": "features/shell",
-      "count": 100
+      "count": 103
     },
     {
       "from": "features/purchasing",
@@ -14048,6 +14048,24 @@
     {
       "from": "src/app/features/shell/tests/components-and-shell-subsystems.spec.ts",
       "to": "src/app/features/shell/logic/appearance-studio.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/delivery-and-reference-graph.spec.ts",
+      "to": "src/app/features/shell/delivery/rollout-rollback-safety.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/delivery-and-reference-graph.spec.ts",
+      "to": "src/app/features/shell/delivery/delivery-roadmap-risk.utils.ts",
+      "kind": "confirmed_static",
+      "is_type_only": false
+    },
+    {
+      "from": "src/app/features/shell/tests/delivery-and-reference-graph.spec.ts",
+      "to": "src/app/features/shell/delivery/reference-graph-query.utils.ts",
       "kind": "confirmed_static",
       "is_type_only": false
     },

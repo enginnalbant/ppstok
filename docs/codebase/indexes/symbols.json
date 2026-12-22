@@ -2,16 +2,16 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T11:00:40.147Z",
-    "git_commit": "06af617",
+    "generated_at": "2026-12-22T11:04:57.942Z",
+    "git_commit": "166363d",
     "mode": "full",
-    "duration_ms": 2122,
+    "duration_ms": 2081,
     "cache_hits": 0,
-    "reparsed_files": 4423,
+    "reparsed_files": 4430,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_symbols": 5292
+    "total_symbols": 5315
   },
   "symbols": [
     {
@@ -52867,6 +52867,259 @@
       "parent": "WorkspaceShellComponent",
       "visibility": "internal",
       "signature": "runPaletteCommand(cmd: ShellCommandDefinition): void",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "DeliveryWaveId",
+      "type": "type",
+      "file": "src/app/features/shell/delivery/delivery-roadmap-risk.utils.ts",
+      "start_line": 1,
+      "end_line": 1,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type DeliveryWaveId",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "RiskSeverity",
+      "type": "type",
+      "file": "src/app/features/shell/delivery/delivery-roadmap-risk.utils.ts",
+      "start_line": 2,
+      "end_line": 2,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type RiskSeverity",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "RiskClass",
+      "type": "type",
+      "file": "src/app/features/shell/delivery/delivery-roadmap-risk.utils.ts",
+      "start_line": 3,
+      "end_line": 11,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type RiskClass",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "DeliveryWaveSpec",
+      "type": "interface",
+      "file": "src/app/features/shell/delivery/delivery-roadmap-risk.utils.ts",
+      "start_line": 13,
+      "end_line": 18,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface DeliveryWaveSpec",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "DELIVERY_WAVE_BACKLOG",
+      "type": "constant",
+      "file": "src/app/features/shell/delivery/delivery-roadmap-risk.utils.ts",
+      "start_line": 20,
+      "end_line": 29,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "const DELIVERY_WAVE_BACKLOG",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "FrontendRiskEntry",
+      "type": "interface",
+      "file": "src/app/features/shell/delivery/delivery-roadmap-risk.utils.ts",
+      "start_line": 31,
+      "end_line": 42,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface FrontendRiskEntry",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "FRONTEND_RISK_REGISTER",
+      "type": "constant",
+      "file": "src/app/features/shell/delivery/delivery-roadmap-risk.utils.ts",
+      "start_line": 44,
+      "end_line": 105,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "const FRONTEND_RISK_REGISTER",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "validateWaveDependencies",
+      "type": "function",
+      "file": "src/app/features/shell/delivery/delivery-roadmap-risk.utils.ts",
+      "start_line": 107,
+      "end_line": 122,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function validateWaveDependencies(waves: readonly DeliveryWaveSpec[] = DELIVERY_WAVE_BACKLOG): { valid: boolean; errors: readonly string[]; }",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "auditRiskRegister",
+      "type": "function",
+      "file": "src/app/features/shell/delivery/delivery-roadmap-risk.utils.ts",
+      "start_line": 124,
+      "end_line": 140,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function auditRiskRegister(entries: readonly FrontendRiskEntry[] = FRONTEND_RISK_REGISTER): { passed: boolean; gaps: readonly string[]; }",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "ReferenceEdgeType",
+      "type": "type",
+      "file": "src/app/features/shell/delivery/reference-graph-query.utils.ts",
+      "start_line": 1,
+      "end_line": 1,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type ReferenceEdgeType",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "ReferenceRoutingResult",
+      "type": "interface",
+      "file": "src/app/features/shell/delivery/reference-graph-query.utils.ts",
+      "start_line": 3,
+      "end_line": 10,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface ReferenceRoutingResult",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "routeDesignReferenceQuery",
+      "type": "function",
+      "file": "src/app/features/shell/delivery/reference-graph-query.utils.ts",
+      "start_line": 17,
+      "end_line": 90,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function routeDesignReferenceQuery(rawQuery: string): ReferenceRoutingResult",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "GraphIntegrityReport",
+      "type": "interface",
+      "file": "src/app/features/shell/delivery/reference-graph-query.utils.ts",
+      "start_line": 92,
+      "end_line": 97,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface GraphIntegrityReport",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "validateReferenceGraphIntegrity",
+      "type": "function",
+      "file": "src/app/features/shell/delivery/reference-graph-query.utils.ts",
+      "start_line": 99,
+      "end_line": 129,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function validateReferenceGraphIntegrity(graph: { nodes?: ReadonlyArray<{ id: string; path?: string }>; edges?: ReadonlyArray<{ from?: string; to?: strin",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "ShellFeatureFlagId",
+      "type": "type",
+      "file": "src/app/features/shell/delivery/rollout-rollback-safety.utils.ts",
+      "start_line": 1,
+      "end_line": 6,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type ShellFeatureFlagId",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "RolloutCohort",
+      "type": "type",
+      "file": "src/app/features/shell/delivery/rollout-rollback-safety.utils.ts",
+      "start_line": 8,
+      "end_line": 8,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "type RolloutCohort",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "ShellFeatureFlagContract",
+      "type": "interface",
+      "file": "src/app/features/shell/delivery/rollout-rollback-safety.utils.ts",
+      "start_line": 10,
+      "end_line": 17,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface ShellFeatureFlagContract",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "SHELL_FEATURE_FLAGS",
+      "type": "constant",
+      "file": "src/app/features/shell/delivery/rollout-rollback-safety.utils.ts",
+      "start_line": 19,
+      "end_line": 60,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "const SHELL_FEATURE_FLAGS",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "isFlagEligibleForCohort",
+      "type": "function",
+      "file": "src/app/features/shell/delivery/rollout-rollback-safety.utils.ts",
+      "start_line": 69,
+      "end_line": 77,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function isFlagEligibleForCohort( flag: ShellFeatureFlagId, cohort: RolloutCohort, explicitOverride?: boolean ): boolean",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "RollbackRouteResult",
+      "type": "interface",
+      "file": "src/app/features/shell/delivery/rollout-rollback-safety.utils.ts",
+      "start_line": 79,
+      "end_line": 84,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface RollbackRouteResult",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "resolveRollbackRoute",
+      "type": "function",
+      "file": "src/app/features/shell/delivery/rollout-rollback-safety.utils.ts",
+      "start_line": 90,
+      "end_line": 99,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function resolveRollbackRoute(activeAppRoute: string): RollbackRouteResult",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "PreferenceMigrationOutcome",
+      "type": "interface",
+      "file": "src/app/features/shell/delivery/rollout-rollback-safety.utils.ts",
+      "start_line": 101,
+      "end_line": 106,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "interface PreferenceMigrationOutcome",
+      "module": "features/shell"
+    },
+    {
+      "symbol": "evaluateWorkspacePreferenceMigration",
+      "type": "function",
+      "file": "src/app/features/shell/delivery/rollout-rollback-safety.utils.ts",
+      "start_line": 108,
+      "end_line": 124,
+      "parent": null,
+      "visibility": "exported",
+      "signature": "export function evaluateWorkspacePreferenceMigration( storedSchemaVersion: number | null, currentSchemaVersion = 1 ): PreferenceMigrationOutcome",
       "module": "features/shell"
     },
     {

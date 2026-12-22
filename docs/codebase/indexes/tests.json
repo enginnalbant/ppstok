@@ -2,17 +2,17 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T11:00:40.147Z",
-    "git_commit": "06af617",
+    "generated_at": "2026-12-22T11:04:57.942Z",
+    "git_commit": "166363d",
     "mode": "full",
-    "duration_ms": 2122,
+    "duration_ms": 2081,
     "cache_hits": 0,
-    "reparsed_files": 4423,
+    "reparsed_files": 4430,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_test_files": 92,
-    "total_test_cases": 374
+    "total_test_files": 93,
+    "total_test_cases": 378
   },
   "tested_modules": [
     "core/aisrp",
@@ -2874,6 +2874,40 @@
       ],
       "tested_modules": [
         "core/domain",
+        "features/shell"
+      ]
+    },
+    {
+      "file": "src/app/features/shell/tests/delivery-and-reference-graph.spec.ts",
+      "framework": "node:test",
+      "suites": [
+        "09-delivery: Rollout Flags, Rollback Safety & Migration",
+        "10-references: Narrow AI Routing & Curated Reference Graph Integrity"
+      ],
+      "cases": [
+        {
+          "name": "defines all 5 shell flags defaulting safe and preserves active route on rollback",
+          "line": 23
+        },
+        {
+          "name": "validates 8-wave dependency graph and P0/P1 risk register completeness",
+          "line": 42
+        },
+        {
+          "name": "routes window drag, glass card, and font queries narrowly without excluded paths",
+          "line": 56
+        },
+        {
+          "name": "validates docs/frontend-design/reference-graph.json has zero dangling edges or excluded assets",
+          "line": 73
+        }
+      ],
+      "tested_files": [
+        "src/app/features/shell/delivery/rollout-rollback-safety.utils.ts",
+        "src/app/features/shell/delivery/delivery-roadmap-risk.utils.ts",
+        "src/app/features/shell/delivery/reference-graph-query.utils.ts"
+      ],
+      "tested_modules": [
         "features/shell"
       ]
     },

@@ -2,24 +2,24 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T11:00:40.147Z",
-    "git_commit": "06af617",
+    "generated_at": "2026-12-22T11:04:57.942Z",
+    "git_commit": "166363d",
     "mode": "full",
-    "duration_ms": 2122,
+    "duration_ms": 2081,
     "cache_hits": 0,
-    "reparsed_files": 4423,
+    "reparsed_files": 4430,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_discovered": 6652,
-    "total_indexed": 4423,
+    "total_discovered": 6659,
+    "total_indexed": 4430,
     "total_excluded": 1995,
     "total_unindexed": 257,
     "by_language": {
-      "markdown": 595,
+      "markdown": 598,
       "yaml": 23,
       "json": 470,
-      "typescript": 859,
+      "typescript": 863,
       "toml": 12,
       "sql": 11,
       "python": 257,
@@ -837,6 +837,20 @@
       "dependencies": []
     },
     {
+      "path": "docs/frontend-design/AI_REFERENCE_ROUTING.md",
+      "name": "AI_REFERENCE_ROUTING.md",
+      "directory": "docs/frontend-design",
+      "language": "markdown",
+      "module": "docs/frontend-design",
+      "layer": "documentation",
+      "lines": 22,
+      "size_bytes": 2582,
+      "hash": "3f42745d55fecb40",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
       "path": "docs/frontend-design/ARCHITECTURE_AND_DESIGN_SYSTEM.md",
       "name": "ARCHITECTURE_AND_DESIGN_SYSTEM.md",
       "directory": "docs/frontend-design",
@@ -865,6 +879,20 @@
       "dependencies": []
     },
     {
+      "path": "docs/frontend-design/DELIVERY_ROADMAP_AND_RISK_REGISTER.md",
+      "name": "DELIVERY_ROADMAP_AND_RISK_REGISTER.md",
+      "directory": "docs/frontend-design",
+      "language": "markdown",
+      "module": "docs/frontend-design",
+      "layer": "documentation",
+      "lines": 44,
+      "size_bytes": 4582,
+      "hash": "e1ffe9a7de46fa07",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
       "path": "docs/frontend-design/PRODUCT_EXPERIENCE_AND_CATALOG.md",
       "name": "PRODUCT_EXPERIENCE_AND_CATALOG.md",
       "directory": "docs/frontend-design",
@@ -888,6 +916,20 @@
       "lines": 63,
       "size_bytes": 6208,
       "hash": "add7f14701a3f37c",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": []
+    },
+    {
+      "path": "docs/frontend-design/REFERENCE_GRAPH.md",
+      "name": "REFERENCE_GRAPH.md",
+      "directory": "docs/frontend-design",
+      "language": "markdown",
+      "module": "docs/frontend-design",
+      "layer": "documentation",
+      "lines": 31,
+      "size_bytes": 1658,
+      "hash": "741cd95820cc2f97",
       "exports": [],
       "symbol_count": 0,
       "dependencies": []
@@ -66185,6 +66227,74 @@
       ]
     },
     {
+      "path": "src/app/features/shell/delivery/delivery-roadmap-risk.utils.ts",
+      "name": "delivery-roadmap-risk.utils.ts",
+      "directory": "src/app/features/shell/delivery",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 141,
+      "size_bytes": 5920,
+      "hash": "44ca09614562b59e",
+      "exports": [
+        "DeliveryWaveId",
+        "RiskSeverity",
+        "RiskClass",
+        "DeliveryWaveSpec",
+        "DELIVERY_WAVE_BACKLOG",
+        "FrontendRiskEntry",
+        "FRONTEND_RISK_REGISTER",
+        "validateWaveDependencies",
+        "auditRiskRegister"
+      ],
+      "symbol_count": 9,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/delivery/reference-graph-query.utils.ts",
+      "name": "reference-graph-query.utils.ts",
+      "directory": "src/app/features/shell/delivery",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 130,
+      "size_bytes": 5150,
+      "hash": "86fd75b87ab3c6cc",
+      "exports": [
+        "ReferenceEdgeType",
+        "ReferenceRoutingResult",
+        "routeDesignReferenceQuery",
+        "GraphIntegrityReport",
+        "validateReferenceGraphIntegrity"
+      ],
+      "symbol_count": 5,
+      "dependencies": []
+    },
+    {
+      "path": "src/app/features/shell/delivery/rollout-rollback-safety.utils.ts",
+      "name": "rollout-rollback-safety.utils.ts",
+      "directory": "src/app/features/shell/delivery",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "utility",
+      "lines": 125,
+      "size_bytes": 4405,
+      "hash": "c593a0751b375392",
+      "exports": [
+        "ShellFeatureFlagId",
+        "RolloutCohort",
+        "ShellFeatureFlagContract",
+        "SHELL_FEATURE_FLAGS",
+        "isFlagEligibleForCohort",
+        "RollbackRouteResult",
+        "resolveRollbackRoute",
+        "PreferenceMigrationOutcome",
+        "evaluateWorkspacePreferenceMigration"
+      ],
+      "symbol_count": 9,
+      "dependencies": []
+    },
+    {
       "path": "src/app/features/shell/design-system/design-tokens.utils.ts",
       "name": "design-tokens.utils.ts",
       "directory": "src/app/features/shell/design-system",
@@ -67131,6 +67241,24 @@
         "src/app/features/shell/logic/z0-wallpaper-engine.utils.ts",
         "src/app/features/shell/logic/command-registry.utils.ts",
         "src/app/features/shell/logic/appearance-studio.utils.ts"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/tests/delivery-and-reference-graph.spec.ts",
+      "name": "delivery-and-reference-graph.spec.ts",
+      "directory": "src/app/features/shell/tests",
+      "language": "typescript",
+      "module": "features/shell",
+      "layer": "test",
+      "lines": 82,
+      "size_bytes": 3738,
+      "hash": "f0fe3c6e1827fd74",
+      "exports": [],
+      "symbol_count": 0,
+      "dependencies": [
+        "src/app/features/shell/delivery/rollout-rollback-safety.utils.ts",
+        "src/app/features/shell/delivery/delivery-roadmap-risk.utils.ts",
+        "src/app/features/shell/delivery/reference-graph-query.utils.ts"
       ]
     },
     {

@@ -2,23 +2,23 @@
   "meta": {
     "schema_version": "1.0.0",
     "indexer_version": "1.0.0",
-    "generated_at": "2026-12-22T11:00:40.147Z",
-    "git_commit": "06af617",
+    "generated_at": "2026-12-22T11:04:57.942Z",
+    "git_commit": "166363d",
     "mode": "full",
-    "duration_ms": 2122,
+    "duration_ms": 2081,
     "cache_hits": 0,
-    "reparsed_files": 4423,
+    "reparsed_files": 4430,
     "analysis_status": "complete"
   },
   "summary": {
-    "total_directories": 710,
-    "total_files": 4423,
-    "total_docs": 595,
+    "total_directories": 711,
+    "total_files": 4430,
+    "total_docs": 598,
     "by_language": {
-      "markdown": 595,
+      "markdown": 598,
       "yaml": 23,
       "json": 470,
-      "typescript": 859,
+      "typescript": 863,
       "toml": 12,
       "sql": 11,
       "python": 257,
@@ -50,9 +50,9 @@
         "src"
       ],
       "file_count": 21,
-      "subtree_file_count": 4423,
+      "subtree_file_count": 4430,
       "total_lines": 2400,
-      "subtree_lines": 941255,
+      "subtree_lines": 941830,
       "total_bytes": 110837,
       "modules": [
         "ai-governance",
@@ -453,9 +453,9 @@
         "docs/security"
       ],
       "file_count": 1,
-      "subtree_file_count": 59,
+      "subtree_file_count": 62,
       "total_lines": 18,
-      "subtree_lines": 2347,
+      "subtree_lines": 2444,
       "total_bytes": 2711,
       "modules": [
         "docs"
@@ -589,11 +589,11 @@
       "path": "docs/frontend-design",
       "parent": "docs",
       "children": [],
-      "file_count": 9,
-      "subtree_file_count": 9,
-      "total_lines": 579,
-      "subtree_lines": 579,
-      "total_bytes": 44339,
+      "file_count": 12,
+      "subtree_file_count": 12,
+      "total_lines": 676,
+      "subtree_lines": 676,
+      "total_bytes": 53161,
       "modules": [
         "docs/frontend-design"
       ],
@@ -13208,9 +13208,9 @@
         "src/styles"
       ],
       "file_count": 5,
-      "subtree_file_count": 912,
+      "subtree_file_count": 916,
       "total_lines": 175,
-      "subtree_lines": 82325,
+      "subtree_lines": 82803,
       "total_bytes": 4709,
       "modules": [
         "app-entry"
@@ -13240,9 +13240,9 @@
         "src/app/models"
       ],
       "file_count": 5,
-      "subtree_file_count": 903,
+      "subtree_file_count": 907,
       "total_lines": 315,
-      "subtree_lines": 81891,
+      "subtree_lines": 82369,
       "total_bytes": 11279,
       "modules": [
         "app-root"
@@ -14065,9 +14065,9 @@
         "src/app/features/tools"
       ],
       "file_count": 1,
-      "subtree_file_count": 680,
+      "subtree_file_count": 684,
       "total_lines": 22,
-      "subtree_lines": 54594,
+      "subtree_lines": 55072,
       "total_bytes": 708,
       "modules": [
         "features"
@@ -15344,6 +15344,7 @@
       "children": [
         "src/app/features/shell/ai-experience",
         "src/app/features/shell/components",
+        "src/app/features/shell/delivery",
         "src/app/features/shell/design-system",
         "src/app/features/shell/logic",
         "src/app/features/shell/modals",
@@ -15354,9 +15355,9 @@
         "src/app/features/shell/ui"
       ],
       "file_count": 1,
-      "subtree_file_count": 73,
+      "subtree_file_count": 77,
       "total_lines": 39,
-      "subtree_lines": 7835,
+      "subtree_lines": 8313,
       "total_bytes": 1338,
       "modules": [
         "features/shell"
@@ -15406,6 +15407,25 @@
       ],
       "subtree_languages": [
         "html",
+        "typescript"
+      ]
+    },
+    {
+      "path": "src/app/features/shell/delivery",
+      "parent": "src/app/features/shell",
+      "children": [],
+      "file_count": 3,
+      "subtree_file_count": 3,
+      "total_lines": 396,
+      "subtree_lines": 396,
+      "total_bytes": 15475,
+      "modules": [
+        "features/shell"
+      ],
+      "languages": [
+        "typescript"
+      ],
+      "subtree_languages": [
         "typescript"
       ]
     },
@@ -15527,11 +15547,11 @@
       "path": "src/app/features/shell/tests",
       "parent": "src/app/features/shell",
       "children": [],
-      "file_count": 8,
-      "subtree_file_count": 8,
-      "total_lines": 1342,
-      "subtree_lines": 1342,
-      "total_bytes": 58636,
+      "file_count": 9,
+      "subtree_file_count": 9,
+      "total_lines": 1424,
+      "subtree_lines": 1424,
+      "total_bytes": 62374,
       "modules": [
         "features/shell"
       ],
@@ -15904,6 +15924,12 @@
       "lines": 62
     },
     {
+      "path": "docs/frontend-design/AI_REFERENCE_ROUTING.md",
+      "group": "docs/frontend-design",
+      "title": "AI Reference Routing Quick Map",
+      "lines": 22
+    },
+    {
       "path": "docs/frontend-design/ARCHITECTURE_AND_DESIGN_SYSTEM.md",
       "group": "docs/frontend-design",
       "title": "Architecture & Design System Implementation Summary (`02-architecture` & `03-design-system`)",
@@ -15916,6 +15942,12 @@
       "lines": 17
     },
     {
+      "path": "docs/frontend-design/DELIVERY_ROADMAP_AND_RISK_REGISTER.md",
+      "group": "docs/frontend-design",
+      "title": "Frontend Rebuild Delivery Roadmap, Module Map, Rollout Safety & Risk Register",
+      "lines": 44
+    },
+    {
       "path": "docs/frontend-design/PRODUCT_EXPERIENCE_AND_CATALOG.md",
       "group": "docs/frontend-design",
       "title": "Product Experience, Application Catalog & Workspace Interaction Model (`01-product`)",
@@ -15926,6 +15958,12 @@
       "group": "docs/frontend-design",
       "title": "Frontend Design Reference Catalog",
       "lines": 63
+    },
+    {
+      "path": "docs/frontend-design/REFERENCE_GRAPH.md",
+      "group": "docs/frontend-design",
+      "title": "Frontend Reference Knowledge Graph",
+      "lines": 31
     },
     {
       "path": "docs/frontend-design/RENDERING_AI_AND_QUALITY_GATES.md",
@@ -19771,6 +19809,15 @@
       "summary": "AI Agent Design & Implementation Workflow (PPSTOK Frontend)"
     },
     {
+      "path": "docs/frontend-design/AI_REFERENCE_ROUTING.md",
+      "dir": "docs/frontend-design",
+      "module": "docs/frontend-design",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 22,
+      "summary": "AI Reference Routing Quick Map"
+    },
+    {
       "path": "docs/frontend-design/ARCHITECTURE_AND_DESIGN_SYSTEM.md",
       "dir": "docs/frontend-design",
       "module": "docs/frontend-design",
@@ -19789,6 +19836,15 @@
       "summary": "Components Library & Workspace Shell Subsystems (`04-components` & `05-workspace-shell`)"
     },
     {
+      "path": "docs/frontend-design/DELIVERY_ROADMAP_AND_RISK_REGISTER.md",
+      "dir": "docs/frontend-design",
+      "module": "docs/frontend-design",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 44,
+      "summary": "Frontend Rebuild Delivery Roadmap, Module Map, Rollout Safety & Risk Register"
+    },
+    {
       "path": "docs/frontend-design/PRODUCT_EXPERIENCE_AND_CATALOG.md",
       "dir": "docs/frontend-design",
       "module": "docs/frontend-design",
@@ -19805,6 +19861,15 @@
       "lang": "markdown",
       "lines": 63,
       "summary": "Frontend Design Reference Catalog"
+    },
+    {
+      "path": "docs/frontend-design/REFERENCE_GRAPH.md",
+      "dir": "docs/frontend-design",
+      "module": "docs/frontend-design",
+      "layer": "documentation",
+      "lang": "markdown",
+      "lines": 31,
+      "summary": "Frontend Reference Knowledge Graph"
     },
     {
       "path": "docs/frontend-design/reference-graph.json",
@@ -54943,6 +55008,30 @@
       "lines": 122
     },
     {
+      "path": "src/app/features/shell/delivery/delivery-roadmap-risk.utils.ts",
+      "dir": "src/app/features/shell/delivery",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 141
+    },
+    {
+      "path": "src/app/features/shell/delivery/reference-graph-query.utils.ts",
+      "dir": "src/app/features/shell/delivery",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 130
+    },
+    {
+      "path": "src/app/features/shell/delivery/rollout-rollback-safety.utils.ts",
+      "dir": "src/app/features/shell/delivery",
+      "module": "features/shell",
+      "layer": "utility",
+      "lang": "typescript",
+      "lines": 125
+    },
+    {
       "path": "src/app/features/shell/design-system/design-tokens.utils.ts",
       "dir": "src/app/features/shell/design-system",
       "module": "features/shell",
@@ -55245,6 +55334,14 @@
       "layer": "test",
       "lang": "typescript",
       "lines": 191
+    },
+    {
+      "path": "src/app/features/shell/tests/delivery-and-reference-graph.spec.ts",
+      "dir": "src/app/features/shell/tests",
+      "module": "features/shell",
+      "layer": "test",
+      "lang": "typescript",
+      "lines": 82
     },
     {
       "path": "src/app/features/shell/tests/quality-security-scorecard.spec.ts",
